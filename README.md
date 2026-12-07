@@ -1,6 +1,6 @@
 # SHADE VERSUS - character asset packs
 
-Thirteen SHADE VERSUS characters, each packed as a single zip.
+Fourteen SHADE VERSUS characters, each packed as a single zip.
 
 | Character | Download | Size |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ Thirteen SHADE VERSUS characters, each packed as a single zip.
 | SHADE (player character, cold silver-white) | [SHADE.zip](SHADE.zip) | 34.1 MB |
 | WAR CRUSHER (Chapter 3: The Iron Abyss, iron orange, normal enemy) | [WAR_CRUSHER.zip](WAR_CRUSHER.zip) | 24.5 MB |
 | IRON BERSERKER (Chapter 3: The Iron Abyss, iron orange, elite enemy) | [IRON_BERSERKER.zip](IRON_BERSERKER.zip) | 30.9 MB |
+| IRON BRUTE (Chapter 3: The Iron Abyss, iron orange, normal enemy) | [IRON_BRUTE.zip](IRON_BRUTE.zip) | 26.4 MB |
 
 Click a file name, then the download button. Each zip is the complete character: base layers, effects, and all 13 animations drawn frame by frame.
 
@@ -32,6 +33,7 @@ Click a file name, then the download button. Each zip is the complete character:
 - SHADE: frames are 1024x640 RGBA, transparent, ground line at y = 600, 160 px in-game size, standing height 422 px. The player character: 13 animations, 80 frames, eight region-cut base layers, and four silver effects plus a transparent sprite.
 - WAR CRUSHER: frames are 1024x640 RGBA, transparent, ground line at y = 600, 128 px in-game size, drawn body 338 px. Chapter 3 normal enemy: 13 animations, 80 frames, seven region-cut base layers, and six iron-orange effects. Deliberately built on a slab-plate silhouette with a two-handed siege maul so he does not read as IRON BRUTE at 128 px.
 - IRON BERSERKER: frames are 1024x640 RGBA, transparent, ground line at y = 600, 160 px in-game size, drawn body 422 px. Chapter 3 elite enemy: 13 animations, 80 frames, eight region-cut base layers with the two chain layers cut separately plus chain attachment points in pivots.json, and six iron-orange effects. Weakest frames are listed in its README.txt and manifest.json, including chain swing drift on an idle-to-run blend.
+- IRON BRUTE: frames are 1024x640 RGBA, transparent, ground line at y = 600, 128 px in-game size, drawn body 338 px. Chapter 3 normal enemy: 13 animations, 80 frames, seven region-cut base layers, and six iron-orange effects. Weakest frames are listed in its README.txt and manifest.json: a faint ember fleck at the shoulder on hit_01, and uneven timing in get_up because every frame is a separate pose.
 - All characters face right and stand about 422 px tall, so they are the same size in game.
 - For the 128 px in-game height, scale the frame by 0.303.
 - Effect sheets are 6 frames of 512x512 at 12 fps, transparent, and never baked into a character sheet. They are built for additive or screen blending.
