@@ -1,6 +1,6 @@
 # SHADE VERSUS - character asset packs
 
-Eleven SHADE VERSUS characters, each packed as a single zip.
+Twelve SHADE VERSUS characters, each packed as a single zip.
 
 | Character | Download | Size |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Eleven SHADE VERSUS characters, each packed as a single zip.
 | BLADE DANCER (Chapter 2: The Cursed Lands, toxic green, normal enemy) | [BLADE_DANCER.zip](BLADE_DANCER.zip) | 20.4 MB |
 | DARK KNIGHT (Chapter 1: The Fallen Kingdom, blood red, elite enemy) | [DARK_KNIGHT.zip](DARK_KNIGHT.zip) | 26.4 MB |
 | SHADE (player character, cold silver-white) | [SHADE.zip](SHADE.zip) | 34.1 MB |
+| WAR CRUSHER (Chapter 3: The Iron Abyss, iron orange, normal enemy) | [WAR_CRUSHER.zip](WAR_CRUSHER.zip) | 24.5 MB |
 
 Click a file name, then the download button. Each zip is the complete character: base layers, effects, and all 13 animations drawn frame by frame.
 
@@ -28,6 +29,7 @@ Click a file name, then the download button. Each zip is the complete character:
 - BLADE DANCER: frames are 900x700 RGBA, transparent, ground line at y = 640. Its long cloak and two curved swords need the wider canvas; the body is 338 px tall, the 128 px in-game size.
 - DARK KNIGHT: frames are 1024x640 RGBA, transparent, ground line at y = 600, 160 px in-game size. The heavy greatsword needs the wider canvas; standing height 422 px.
 - SHADE: frames are 1024x640 RGBA, transparent, ground line at y = 600, 160 px in-game size, standing height 422 px. The player character: 13 animations, 80 frames, eight region-cut base layers, and four silver effects plus a transparent sprite.
+- WAR CRUSHER: frames are 1024x640 RGBA, transparent, ground line at y = 600, 128 px in-game size, drawn body 338 px. Chapter 3 normal enemy: 13 animations, 80 frames, seven region-cut base layers, and six iron-orange effects. Deliberately built on a slab-plate silhouette with a two-handed siege maul so he does not read as IRON BRUTE at 128 px.
 - All characters face right and stand about 422 px tall, so they are the same size in game.
 - For the 128 px in-game height, scale the frame by 0.303.
 - Effect sheets are 6 frames of 512x512 at 12 fps, transparent, and never baked into a character sheet. They are built for additive or screen blending.
