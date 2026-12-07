@@ -1,0 +1,223 @@
+{
+ "project": "THE_FORGOTTEN_KING",
+ "chapter": "SHADE VERSUS - Chapter 4: The Lost Dynasty",
+ "class": "chapter boss",
+ "theme_color": "Royal Gold",
+ "in_game_size_px": 224,
+ "description": "Complete boss package: 11 modular layers in base/, 6 effect sheets in effects/, and 13 animations in animations/ where every frame is an individually drawn pose (no rig, no rotated parts, no tweens).",
+ "order": [
+  "idle",
+  "walk",
+  "run",
+  "block",
+  "hit",
+  "attack_1",
+  "attack_2",
+  "special_attack",
+  "jump",
+  "fall",
+  "get_up",
+  "death",
+  "victory"
+ ],
+ "frame_canvas": [
+  1280,
+  900
+ ],
+ "ground_line_y": 840,
+ "standing_height_px": 591,
+ "base_canvas": 1024,
+ "base_ground_line_y": 988,
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/idle.png",
+   "frames_dir": "animations/frames/idle/",
+   "contact_sheet": "animations/contact_idle.png",
+   "mp4": "animations/idle.mp4"
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/walk.png",
+   "frames_dir": "animations/frames/walk/",
+   "contact_sheet": "animations/contact_walk.png",
+   "mp4": "animations/walk.mp4"
+  },
+  "run": {
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/run.png",
+   "frames_dir": "animations/frames/run/",
+   "contact_sheet": "animations/contact_run.png",
+   "mp4": "animations/run.mp4"
+  },
+  "block": {
+   "frames": 4,
+   "fps": 10,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/block.png",
+   "frames_dir": "animations/frames/block/",
+   "contact_sheet": "animations/contact_block.png",
+   "mp4": "animations/block.mp4"
+  },
+  "hit": {
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/hit.png",
+   "frames_dir": "animations/frames/hit/",
+   "contact_sheet": "animations/contact_hit.png",
+   "mp4": "animations/hit.mp4"
+  },
+  "attack_1": {
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/attack_1.png",
+   "frames_dir": "animations/frames/attack_1/",
+   "contact_sheet": "animations/contact_attack_1.png",
+   "mp4": "animations/attack_1.mp4"
+  },
+  "attack_2": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/attack_2.png",
+   "frames_dir": "animations/frames/attack_2/",
+   "contact_sheet": "animations/contact_attack_2.png",
+   "mp4": "animations/attack_2.mp4"
+  },
+  "special_attack": {
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/special_attack.png",
+   "frames_dir": "animations/frames/special_attack/",
+   "contact_sheet": "animations/contact_special_attack.png",
+   "mp4": "animations/special_attack.mp4"
+  },
+  "jump": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/jump.png",
+   "frames_dir": "animations/frames/jump/",
+   "contact_sheet": "animations/contact_jump.png",
+   "mp4": "animations/jump.mp4"
+  },
+  "fall": {
+   "frames": 4,
+   "fps": 12,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/fall.png",
+   "frames_dir": "animations/frames/fall/",
+   "contact_sheet": "animations/contact_fall.png",
+   "mp4": "animations/fall.mp4"
+  },
+  "get_up": {
+   "frames": 5,
+   "fps": 10,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/get_up.png",
+   "frames_dir": "animations/frames/get_up/",
+   "contact_sheet": "animations/contact_get_up.png",
+   "mp4": "animations/get_up.mp4"
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/death.png",
+   "frames_dir": "animations/frames/death/",
+   "contact_sheet": "animations/contact_death.png",
+   "mp4": "animations/death.mp4"
+  },
+  "victory": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "frame_size": [
+    1280,
+    900
+   ],
+   "ground_line_y": 840,
+   "sheet": "animations/victory.png",
+   "frames_dir": "animations/frames/victory/",
+   "contact_sheet": "animations/contact_victory.png",
+   "mp4": "animations/victory.mp4"
+  }
+ },
+ "effects": [
+  "royal_sword_slash.png",
+  "royal_ground_shockwave.png",
+  "royal_judgment_energy.png",
+  "royal_impact_burst.png",
+  "royal_block_effect.png",
+  "royal_death_effect.png"
+ ]
+}

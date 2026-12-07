@@ -1,0 +1,219 @@
+{
+ "pack": "SHADE VERSUS / THE FORGOTTEN KING - Chapter 4: The Lost Dynasty, v1",
+ "canvas": 1024,
+ "ground_line_y": 988,
+ "notes": "All 11 PNGs are cut from ONE approved master drawing and share the same 1024x1024 canvas, origin (0,0) top-left, scale and alignment. Pivots are pixels on that canvas. Draw order is bottom to top.",
+ "draw_order": [
+  "back_cloak",
+  "back_leg",
+  "back_arm",
+  "body",
+  "front_cloak",
+  "front_leg",
+  "head",
+  "crown",
+  "shoulder_armor",
+  "weapon",
+  "front_arm"
+ ],
+ "parts": {
+  "back_cloak": {
+   "file": "back_cloak.png",
+   "pivot": [
+    396,
+    236
+   ],
+   "pivot_name": "collar",
+   "bbox": [
+    304,
+    236,
+    488,
+    982
+   ],
+   "size": [
+    185,
+    747
+   ]
+  },
+  "back_leg": {
+   "file": "back_leg.png",
+   "pivot": [
+    480,
+    670
+   ],
+   "pivot_name": "hip",
+   "bbox": [
+    416,
+    642,
+    544,
+    987
+   ],
+   "size": [
+    129,
+    346
+   ]
+  },
+  "back_arm": {
+   "file": "back_arm.png",
+   "pivot": [
+    479,
+    312
+   ],
+   "pivot_name": "shoulder",
+   "bbox": [
+    428,
+    312,
+    530,
+    508
+   ],
+   "size": [
+    103,
+    197
+   ]
+  },
+  "body": {
+   "file": "body.png",
+   "pivot": [
+    526,
+    670
+   ],
+   "pivot_name": "hip / root",
+   "bbox": [
+    428,
+    282,
+    625,
+    670
+   ],
+   "size": [
+    198,
+    389
+   ]
+  },
+  "front_cloak": {
+   "file": "front_cloak.png",
+   "pivot": [
+    577,
+    440
+   ],
+   "pivot_name": "collar",
+   "bbox": [
+    528,
+    440,
+    627,
+    756
+   ],
+   "size": [
+    100,
+    317
+   ]
+  },
+  "front_leg": {
+   "file": "front_leg.png",
+   "pivot": [
+    540,
+    670
+   ],
+   "pivot_name": "hip",
+   "bbox": [
+    428,
+    642,
+    652,
+    987
+   ],
+   "size": [
+    225,
+    346
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "pivot": [
+    541,
+    308
+   ],
+   "pivot_name": "neck",
+   "bbox": [
+    462,
+    176,
+    620,
+    308
+   ],
+   "size": [
+    159,
+    133
+   ]
+  },
+  "crown": {
+   "file": "crown.png",
+   "pivot": [
+    561,
+    230
+   ],
+   "pivot_name": "head top",
+   "bbox": [
+    482,
+    83,
+    640,
+    230
+   ],
+   "size": [
+    159,
+    148
+   ]
+  },
+  "shoulder_armor": {
+   "file": "shoulder_armor.png",
+   "pivot": [
+    501,
+    230
+   ],
+   "pivot_name": "chest",
+   "bbox": [
+    389,
+    230,
+    613,
+    360
+   ],
+   "size": [
+    225,
+    131
+   ]
+  },
+  "weapon": {
+   "file": "weapon.png",
+   "pivot": [
+    601,
+    760
+   ],
+   "pivot_name": "grip",
+   "bbox": [
+    482,
+    540,
+    720,
+    980
+   ],
+   "size": [
+    239,
+    441
+   ]
+  },
+  "front_arm": {
+   "file": "front_arm.png",
+   "pivot": [
+    572,
+    282
+   ],
+   "pivot_name": "shoulder",
+   "bbox": [
+    520,
+    282,
+    625,
+    608
+   ],
+   "size": [
+    106,
+    327
+   ]
+  }
+ }
+}
