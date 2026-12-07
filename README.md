@@ -1,6 +1,6 @@
 # SHADE VERSUS - character asset packs
 
-Fifteen SHADE VERSUS characters, each packed as a single zip.
+Seventeen SHADE VERSUS characters, each packed as a single zip.
 
 | Character | Download | Size |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Fifteen SHADE VERSUS characters, each packed as a single zip.
 | IRON BERSERKER (Chapter 3: The Iron Abyss, iron orange, elite enemy) | [IRON_BERSERKER.zip](IRON_BERSERKER.zip) | 30.9 MB |
 | IRON BRUTE (Chapter 3: The Iron Abyss, iron orange, normal enemy) | [IRON_BRUTE.zip](IRON_BRUTE.zip) | 26.7 MB |
 | SHIELD BREAKER (Chapter 3: The Iron Abyss, iron orange, normal enemy) | [SHIELD_BREAKER.zip](SHIELD_BREAKER.zip) | 26.4 MB |
+| DESERT GUARD (Chapter 4: The Lost Dynasty, royal gold, normal enemy) | [DESERT_GUARD.zip](DESERT_GUARD.zip) | 14.7 MB |
 
 Five zips are present in the folder without a table entry: SHADOW_ASSASSIN.zip, SPEAR_HUNTER.zip, POISON_FIGHTER.zip, THE_EXECUTIONER.zip and THE_NIGHT_STALKER.zip. They download fine and they are not documented here yet.
 
@@ -38,6 +39,7 @@ Click a file name, then the download button. Each zip is the complete character:
 - IRON BERSERKER: frames are 1024x640 RGBA, transparent, ground line at y = 600, 160 px in-game size, drawn body 422 px. Chapter 3 elite enemy: 13 animations, 80 frames, eight region-cut base layers with the two chain layers cut separately plus chain attachment points in pivots.json, and six iron-orange effects. Weakest frames are listed in its README.txt and manifest.json, including chain swing drift on an idle-to-run blend.
 - IRON BRUTE: frames are 1024x640 RGBA, transparent, ground line at y = 600, 128 px in-game size, drawn body 338 px. Chapter 3 normal enemy: 13 animations, 80 frames, seven part illustrations plus a full-figure layer cut from the accepted idle frame, and six iron-orange effects. The seven parts are reference illustrations, not a rig: they do not assemble into one figure, which is stated plainly in its README.txt and manifest.json. Weakest frames are listed there too: a faint ember fleck at the shoulder on hit_01, and uneven timing in get_up because every frame is a separate pose.
 - SHIELD BREAKER: frames are 1024x640 RGBA, transparent, ground line at y = 600, 128 px in game.
+- DESERT GUARD: frames are 1024x640 RGBA, transparent, ground line at y = 600, 128 px in-game size, drawn body 338 px. Chapter 4 normal enemy: 13 animations, 80 frames, seven part illustrations cut from one master plus pivots.json, and five royal-gold effects. The curved scimitar ships as its own weapon layer with a brighter golden edge so it reads at 128 px. Two honest notes in its README.txt: the helmet reads with a pointed crown and neck lappet where the master has a rounder dome, uniform across all 80 frames, and the eye-glow scale gate could not isolate the muted gold glow, so frame consistency was checked by eye on the sheet instead.
 - All characters face right and stand about 422 px tall, so they are the same size in game.
 - For the 128 px in-game height, scale the frame by 0.303.
 - Effect sheets are 6 frames of 512x512 at 12 fps, transparent, and never baked into a character sheet. They are built for additive or screen blending.
