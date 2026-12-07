@@ -8,6 +8,7 @@ Four SHADE VERSUS characters, each packed as a single zip.
 | BRUTAL WARRIOR | [BRUTAL_WARRIOR.zip](BRUTAL_WARRIOR.zip) | 38.8 MB |
 | PHANTOM WARRIOR (Chapter 2: The Cursed Lands, toxic green, elite enemy) | [PHANTOM_WARRIOR.zip](PHANTOM_WARRIOR.zip) | 46.5 MB |
 | BLADE DANCER (Chapter 2: The Cursed Lands, toxic green, normal enemy) | [BLADE_DANCER.zip](BLADE_DANCER.zip) | 20.4 MB |
+| DARK KNIGHT (Chapter 1: The Fallen Kingdom, blood red, elite enemy) | [DARK_KNIGHT.zip](DARK_KNIGHT.zip) | 26.4 MB |
 
 Click a file name, then the download button. Each zip is the complete character: base layers, effects, and all 13 animations drawn frame by frame.
 
@@ -24,6 +25,7 @@ Click a file name, then the download button. Each zip is the complete character:
 - BRUTAL WARRIOR: frames are 640x620 RGBA, transparent, ground line at y = 580. Its widest and tallest poses do not fit in 512, hence the bigger canvas.
 - PHANTOM WARRIOR: frames are 512x512 RGBA, transparent, ground line at y = 480, 160 px in-game size. Its body is kept at partial alpha so it reads as a semi-transparent ghost, and it ships 12 base layers including five separate floating armour plates.
 - BLADE DANCER: frames are 900x700 RGBA, transparent, ground line at y = 640. Its long cloak and two curved swords need the wider canvas; the body is 338 px tall, the 128 px in-game size.
+- DARK KNIGHT: frames are 1024x640 RGBA, transparent, ground line at y = 600, 160 px in-game size. The heavy greatsword needs the wider canvas; standing height 422 px.
 - All characters face right and stand about 422 px tall, so they are the same size in game.
 - For the 128 px in-game height, scale the frame by 0.303.
 - Effect sheets are 6 frames of 512x512 at 12 fps, transparent, and never baked into a character sheet. They are built for additive or screen blending.
