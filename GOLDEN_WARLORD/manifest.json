@@ -1,0 +1,329 @@
+{
+ "project": "GOLDEN_WARLORD",
+ "character": "GOLDEN WARLORD",
+ "chapter": "SHADE VERSUS - Chapter 4: THE LOST DYNASTY",
+ "theme_color": "Royal Gold",
+ "class": "elite enemy",
+ "in_game_size_px": 160,
+ "description": "Complete character package: the 9 approved character layers in base/, 5 effect sprites in effects/, and 13 animations in animations/ where every frame is an individually drawn pose (no rig, no rotated parts, no tweens).",
+ "order": [
+  "walk",
+  "idle",
+  "run",
+  "attack_1",
+  "attack_2",
+  "hit",
+  "block",
+  "jump",
+  "special_attack",
+  "victory",
+  "fall",
+  "get_up",
+  "death"
+ ],
+ "animations": {
+  "walk": {
+   "frames": 8,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 10,
+   "loop": true,
+   "ground_line_y": 600,
+   "sheet": "animations/walk.png",
+   "frames_dir": "animations/frames/walk/",
+   "contact_sheet": "animations/contact_walk.png",
+   "mp4": "animations/walk.mp4"
+  },
+  "idle": {
+   "frames": 6,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 8,
+   "loop": true,
+   "ground_line_y": 600,
+   "sheet": "animations/idle.png",
+   "frames_dir": "animations/frames/idle/",
+   "contact_sheet": "animations/contact_idle.png",
+   "mp4": "animations/idle.mp4"
+  },
+  "run": {
+   "frames": 8,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 12,
+   "loop": true,
+   "ground_line_y": 600,
+   "sheet": "animations/run.png",
+   "frames_dir": "animations/frames/run/",
+   "contact_sheet": "animations/contact_run.png",
+   "mp4": "animations/run.mp4"
+  },
+  "attack_1": {
+   "frames": 6,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 12,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/attack_1.png",
+   "frames_dir": "animations/frames/attack_1/",
+   "contact_sheet": "animations/contact_attack_1.png",
+   "mp4": "animations/attack_1.mp4"
+  },
+  "attack_2": {
+   "frames": 8,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 12,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/attack_2.png",
+   "frames_dir": "animations/frames/attack_2/",
+   "contact_sheet": "animations/contact_attack_2.png",
+   "mp4": "animations/attack_2.mp4"
+  },
+  "hit": {
+   "frames": 3,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 12,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/hit.png",
+   "frames_dir": "animations/frames/hit/",
+   "contact_sheet": "animations/contact_hit.png",
+   "mp4": "animations/hit.mp4"
+  },
+  "block": {
+   "frames": 4,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 8,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/block.png",
+   "frames_dir": "animations/frames/block/",
+   "contact_sheet": "animations/contact_block.png",
+   "mp4": "animations/block.mp4"
+  },
+  "jump": {
+   "frames": 6,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 10,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/jump.png",
+   "frames_dir": "animations/frames/jump/",
+   "contact_sheet": "animations/contact_jump.png",
+   "mp4": "animations/jump.mp4"
+  },
+  "special_attack": {
+   "frames": 10,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 12,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/special_attack.png",
+   "frames_dir": "animations/frames/special_attack/",
+   "contact_sheet": "animations/contact_special_attack.png",
+   "mp4": "animations/special_attack.mp4"
+  },
+  "victory": {
+   "frames": 6,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 8,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/victory.png",
+   "frames_dir": "animations/frames/victory/",
+   "contact_sheet": "animations/contact_victory.png",
+   "mp4": "animations/victory.mp4"
+  },
+  "fall": {
+   "frames": 4,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 10,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/fall.png",
+   "frames_dir": "animations/frames/fall/",
+   "contact_sheet": "animations/contact_fall.png",
+   "mp4": "animations/fall.mp4"
+  },
+  "get_up": {
+   "frames": 5,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 10,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/get_up.png",
+   "frames_dir": "animations/frames/get_up/",
+   "contact_sheet": "animations/contact_get_up.png",
+   "mp4": "animations/get_up.mp4"
+  },
+  "death": {
+   "frames": 6,
+   "frame_size": [
+    1024,
+    640
+   ],
+   "fps": 10,
+   "loop": false,
+   "ground_line_y": 600,
+   "sheet": "animations/death.png",
+   "frames_dir": "animations/frames/death/",
+   "contact_sheet": "animations/contact_death.png",
+   "mp4": "animations/death.mp4"
+  }
+ },
+ "base": {
+  "what": "The approved character, 9 layers cut from one master drawing.",
+  "canvas": 1024,
+  "files": {
+   "head": "head.png",
+   "body": "body.png",
+   "front_arm": "front_arm.png",
+   "back_arm": "back_arm.png",
+   "front_leg": "front_leg.png",
+   "back_leg": "back_leg.png",
+   "front_weapon": "front_weapon.png",
+   "back_weapon": "back_weapon.png",
+   "shoulder_armor": "shoulder_armor.png"
+  },
+  "draw_order": [
+   "back_weapon",
+   "back_arm",
+   "back_leg",
+   "body",
+   "front_leg",
+   "shoulder_armor",
+   "head",
+   "front_arm",
+   "front_weapon"
+  ],
+  "pivots": {
+   "head": {
+    "file": "head.png",
+    "pivot": [
+     500,
+     330
+    ],
+    "pivot_name": "neck"
+   },
+   "shoulder_armor": {
+    "file": "shoulder_armor.png",
+    "pivot": [
+     400,
+     300
+    ],
+    "pivot_name": "shoulder"
+   },
+   "body": {
+    "file": "body.png",
+    "pivot": [
+     500,
+     420
+    ],
+    "pivot_name": "chest"
+   },
+   "front_arm": {
+    "file": "front_arm.png",
+    "pivot": [
+     540,
+     310
+    ],
+    "pivot_name": "shoulder"
+   },
+   "back_arm": {
+    "file": "back_arm.png",
+    "pivot": [
+     360,
+     540
+    ],
+    "pivot_name": "shoulder"
+   },
+   "front_leg": {
+    "file": "front_leg.png",
+    "pivot": [
+     450,
+     660
+    ],
+    "pivot_name": "hip"
+   },
+   "back_leg": {
+    "file": "back_leg.png",
+    "pivot": [
+     520,
+     700
+    ],
+    "pivot_name": "hip"
+   },
+   "front_weapon": {
+    "file": "front_weapon.png",
+    "pivot": [
+     596,
+     608
+    ],
+    "pivot_name": "grip"
+   },
+   "back_weapon": {
+    "file": "back_weapon.png",
+    "pivot": [
+     352,
+     566
+    ],
+    "pivot_name": "grip"
+   }
+  }
+ },
+ "effects": {
+  "what": "Separate effect sprites, 512x512 RGBA.",
+  "files": {
+   "golden_dual_slash": "effects/golden_dual_slash.png",
+   "golden_heavy_impact": "effects/golden_heavy_impact.png",
+   "golden_spin_energy": "effects/golden_spin_energy.png",
+   "golden_block_effect": "effects/golden_block_effect.png",
+   "golden_death_effect": "effects/golden_death_effect.png"
+  }
+ },
+ "canvas": 1024,
+ "frame_size": [
+  1024,
+  640
+ ],
+ "ground_line_y": 600,
+ "ground_note": "On a grounded frame the lowest solid pixel sits on y=600. Airborne frames are lifted.",
+ "scale_note": "Body height 422 px: 422 px at a 160 px enemy, the same standing height as the other chapter 4 packs.",
+ "body_x": 512,
+ "facing": "right, side view",
+ "total_frames": 80
+}

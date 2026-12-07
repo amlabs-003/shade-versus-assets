@@ -1,0 +1,74 @@
+{
+ "head": {
+  "file": "head.png",
+  "pivot": [
+   500,
+   330
+  ],
+  "pivot_name": "neck"
+ },
+ "shoulder_armor": {
+  "file": "shoulder_armor.png",
+  "pivot": [
+   400,
+   300
+  ],
+  "pivot_name": "shoulder"
+ },
+ "body": {
+  "file": "body.png",
+  "pivot": [
+   500,
+   420
+  ],
+  "pivot_name": "chest"
+ },
+ "front_arm": {
+  "file": "front_arm.png",
+  "pivot": [
+   540,
+   310
+  ],
+  "pivot_name": "shoulder"
+ },
+ "back_arm": {
+  "file": "back_arm.png",
+  "pivot": [
+   360,
+   540
+  ],
+  "pivot_name": "shoulder"
+ },
+ "front_leg": {
+  "file": "front_leg.png",
+  "pivot": [
+   450,
+   660
+  ],
+  "pivot_name": "hip"
+ },
+ "back_leg": {
+  "file": "back_leg.png",
+  "pivot": [
+   520,
+   700
+  ],
+  "pivot_name": "hip"
+ },
+ "front_weapon": {
+  "file": "front_weapon.png",
+  "pivot": [
+   596,
+   608
+  ],
+  "pivot_name": "grip"
+ },
+ "back_weapon": {
+  "file": "back_weapon.png",
+  "pivot": [
+   352,
+   566
+  ],
+  "pivot_name": "grip"
+ }
+}

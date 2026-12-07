@@ -47,3 +47,4 @@ Click a file name, then the download button. Each zip is the complete character:
 - All characters face right and stand about 422 px tall, so they are the same size in game.
 - For the 128 px in-game height, scale the frame by 0.303.
 - Effect sheets are 6 frames of 512x512 at 12 fps, transparent, and never baked into a character sheet. They are built for additive or screen blending.
+| GOLDEN WARLORD (Chapter 4: The Lost Dynasty, royal gold) | [GOLDEN_WARLORD.zip](GOLDEN_WARLORD.zip) | 55.7 MB |
