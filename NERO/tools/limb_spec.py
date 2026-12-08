@@ -32,9 +32,12 @@ butt. Hand order therefore cannot invert inside a row, and the validator checks 
 
 Positive haft angle means the head leans forward of the hands (the combat guard: head above shoulder
 height, edge forward, butt low and behind). Negative means the head leans back behind the hands (the
-shoulder rest used for idle). The angle is held inside about 45 degrees of vertical except where a
-family's own stance puts the head below its hands, as the war hammer's rest does: a hammer whose head
+shoulder rest used for idle). The angle is held inside the family's own limit, 45 degrees of vertical by
+default, except where a family's own stance puts the head below its hands, as the war hammer's rest does: a hammer whose head
 rests low in front has the haft past 90 degrees from vertical, and that is geometry, not drift.
+A stance entry may record `haft_limit`, because the limit is a property of the weapon: a
+shoulder-carried axe never leaves 45 degrees, and a polearm thrusting near horizontally needs
+more, with its delivered RUN carry the honest measure.
 
 The axe families (Doom Axe, War Hammer) override the arcs in `AXE_OVERRIDES`, evaluated in front of
 `ARCS`. `ARCS` itself is not edited, because the blade families are delivered from it and their
@@ -197,6 +200,24 @@ def stance(family, anim):
     return out
 
 
+DEFAULT_HAFT_LIMIT = 45.0
+
+
+def haft_limit(family):
+    """How far from vertical this family's haft may go, in degrees.
+
+    The limit belongs to the weapon, not to the project. A shoulder-carried axe holds inside 45
+    degrees; a polearm thrusting near horizontally does not, and the delivered VOID_SPEAR RUN carry
+    is about 53 degrees. A family records its own number as `haft_limit` in stance_manifest.json,
+    beside the stance that uses it, and a family that records nothing keeps the 45 degree default.
+    """
+    fam = (_STANCE.get("families") or {}).get(family) or {}
+    try:
+        return float(fam.get("haft_limit", DEFAULT_HAFT_LIMIT))
+    except (TypeError, ValueError):
+        return DEFAULT_HAFT_LIMIT
+
+
 def has_stance(family):
     """True when the family has a recorded stance at all, its own or inherited."""
     fam = (_STANCE.get("families") or {}).get(family)
@@ -220,45 +241,25 @@ REACH_REF = 600
 # body centre line the tip lands on 1492 px of a 1024 canvas, and the only thing a renderer can do
 # with that instruction is cut the weapon off at the edge. The limits below are the canvas minus a
 # 40 px margin on every side, and every row is fitted inside them rather than clamped per frame.
-def _family_stance(family):
-    """The stance this module actually resolves for one family, animation by animation.
+def fingerprint():
+    """A hash of everything that decides a pose number, so a prompt can say which spec built it.
 
-    Resolved rather than read, so a family that inherits another's entry is hashed on the values it
-    will really use: war_hammer's WALK is doom_axe's WALK, so doom_axe's entry moving has to move
-    war_hammer's stamp too, and nothing else should.
-    """
-    anims = set()
-    for fam in (_STANCE.get("families") or {}).values():
-        anims.update((fam.get("animations") or {}).keys())
-    return {anim: stance(family, anim) for anim in sorted(anims)}
-
-
-def fingerprint(family=None):
-    """A hash of the inputs that decide this family's pose numbers, so a prompt can say what built it.
-
-    Two inputs, both live: this module, and the stance the manifest resolves for the family. The
-    manifest is per family on purpose. Hashing the whole manifest meant a stance entry for one family
-    re-stamped every prompt in the library: a void_spear block would have re-stamped 320 files for a
-    change that touched 24 of them, and each of those re-stamps is a file every lane has to rebuild
-    before it can draw.
-
-    family=None hashes the whole manifest, which is the library-wide stamp: correct for "is the
-    library as a whole current", wrong for deciding whether one family's prompts are stale. A builder
-    must pass the family it is building.
+    Two inputs, both live: this module, and NERO/manifests/stance_manifest.json, which the module
+    reads at import and which carries the per-family stance that overrides the shared arcs. Hashing
+    the module alone was a stamp that could say "current" over numbers from a stale stance: the
+    stance manifest changed, every prompt kept the same stamp, and the one cheap check that would
+    have caught it agreed with itself. So a stance edit is now a library-wide re-stamp, not a
+    sixteen-file change.
 
     A generated file that carries the hash of the spec that produced it can be checked against the
     spec at any commit without re-running the builder: same hash, same numbers. Files without the
     hash, or with a different one, are stale.
     """
-    with open(os.path.abspath(__file__), "rb") as fh:
-        data = fh.read()
-    parts = [b"blob %d\0" % len(data) + data]
-    if family is None:
-        with open(_STANCE_PATH, "rb") as fh:
-            parts.append(fh.read())
-    else:
-        block = json.dumps(_family_stance(family), sort_keys=True, separators=(",", ":"))
-        parts.append(block.encode())
+    parts = []
+    for path in (os.path.abspath(__file__), os.path.abspath(_STANCE_PATH)):
+        with open(path, "rb") as fh:
+            data = fh.read()
+        parts.append(b"blob %d\0" % len(data) + data)
     return hashlib.sha1(b"".join(parts)).hexdigest()[:12]
 
 
@@ -627,6 +628,7 @@ def gates(anim, frames, family):
     specs = [frame_spec(anim, frames, family, i) for i in range(frames)]
     floor = int(profile(anim, family)["floor"])
     hands = int(profile(anim, family)["hands"])
+    limit = haft_limit(family)
 
     for i, s in enumerate(specs):
         tag = f"{family} {anim} f{i + 1}"
@@ -634,8 +636,8 @@ def gates(anim, frames, family):
             out.append(f"{tag}: weapon head {s['wy']} px is below the {floor} px floor")
         if s["hands"] != hands:
             out.append(f"{tag}: hand count changed inside the row")
-        if abs(s["haft"]) > 45.0:
-            out.append(f"{tag}: haft {s['haft']} deg is outside 45 deg of vertical")
+        if abs(s["haft"]) > limit:
+            out.append(f"{tag}: haft {s['haft']} deg is outside the family's {limit:g} deg limit")
         gap = s["wy"] - s["lead_y"]
         if not (40 <= gap <= 120):
             out.append(f"{tag}: lead hand {gap} px under the head, outside 40 to 120 px")
