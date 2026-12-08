@@ -801,3 +801,29 @@ So Muse is not closed by resolution: 1376x1824 clears the pack's 1024 bar. It is
 only, by my failure to land the Download button into a readable path in the time left. The next run's
 first job is that, not a re-draw: click Download, wait longer than ten seconds, find the file, check its
 dimensions and hash it.
+
+
+## The Muse capture window, measured (2026-12-08 22:52)
+
+Capture route: read the frame's `img` src out of the DOM with `cloud_browser execute-js`, write the url to a
+file, `tools workspace put` it, then `curl` it from the workspace box. The CDN returns the original bytes:
+HTTP 200, `image/webp`, 230-254 KB, 1376x1824. No canvas, no taint, no download directory, no CORS problem
+(the canvas refusal was about reading pixels, not about downloading the file).
+
+What is unreliable is whether the full-size image is in the DOM at all:
+
+  - f01 and f02, sent on a freshly acquired page, showed a 1376x1824 image within about 35-40 seconds of the
+    send, and both were captured at full size.
+  - f03 was sent three times, on pages that had already carried several sends. Every poll, at 2-second
+    intervals for 220 seconds, saw only the 900x1200 render. That render sits on a different CDN path
+    (`t0.71334-21`) from the original (`t39.105495-1`), so it is a different asset and cannot be upscaled
+    back.
+  - f04 was sent in the same batch and behaved like f03.
+  - reloading the thread does not recover them: after a reload the thread's images do not load at all
+    (naturalWidth 0) even after scrolling to the bottom and back.
+
+So the honest statement is not "the window is N seconds". It is: the full-size image appears reliably on the
+first send after a fresh page load and has not appeared on any later send in the same page session, and
+once the message has swapped to the 900 render the original is not reachable again from the page. That is a
+hypothesis with five sends behind it, not a law, and the next run should test it directly: one send per
+fresh page load, capture, then reload before the next frame.
