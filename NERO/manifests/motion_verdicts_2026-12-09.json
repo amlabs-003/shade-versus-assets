@@ -1104,9 +1104,9 @@
   {
    "family": "void_spear",
    "animation": "ATTACK_1",
-   "version": "v02",
+   "version": "v01",
    "row_class": "attack",
-   "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v02.png",
+   "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v01.png",
    "figure_height_px": 900,
    "alpha_min": 64,
    "bands": {
@@ -1146,7 +1146,10 @@
     "legs"
    ],
    "failed_rules": [],
-   "margin_note": null
+   "margin_note": null,
+   "version_before_repaste": "v02",
+   "strip_before_repaste": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v02.png",
+   "repaste_note": "the v02 sheet was removed by the spear lane in 84d31750 as a byte-identical copy of the old v01, and the row was re-pasted in v01 itself at the family scale in b9a25c2a; this table now measures the current v01"
   },
   {
    "family": "void_spear",

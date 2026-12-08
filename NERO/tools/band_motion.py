@@ -74,6 +74,13 @@ MASS_DEVIATION = 0.20
 # moves with the body keeps a steady mass and reads clean while the band is entirely weapon. A
 # hundred percent weapon with a clean mass status is a gate certifying a measurement it did not make.
 WEAPON_SHARE_MAX = 0.50
+# The mass guard is retired to context. It was a deviation of a band's mass from the row median, and
+# on the rows where it fired the weapon share inside the band was 0.00 to 0.37 while the mass spread
+# by up to 90 percent: it was measuring the tattered cape, which moves through hip height with the
+# pose and is not contamination at all. Same error as a blob count on cloth. The share of the band
+# that is weapon is the contamination guard; the mass deviation is reported beside it as context and
+# retires nothing.
+MASS_GUARD_GATES = False
 
 # Per-class rules. Each entry says whether its numbers come from what the animation must do or
 # from what we have shipped, because those two age differently: a requirement holds until the
@@ -579,7 +586,10 @@ def report_body_share(path, frames, family=None):
         st["weapon_share"] = [sh.get(name) if sh else None for sh in shares]
         st["weapon_frames"] = wf
         st["mass_frames"] = mass_frames
-        st["unavailable_frames"] = sorted(set(wf) | set(mass_frames))
+        st["mass_context"] = ("mass deviation from the row median, context only: the guard was retired because on every row it "
+                              "fired on, the weapon share inside the band was 0.00 to 0.37 while the mass spread by up to 90 "
+                              "percent, so it was measuring cloth rather than contamination")
+        st["unavailable_frames"] = sorted(set(wf) | (set(mass_frames) if MASS_GUARD_GATES else set()))
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
         st["canvas"] = canvas_of(path, frames)

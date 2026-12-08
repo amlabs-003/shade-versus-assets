@@ -136,10 +136,10 @@ judged gated band is unjudged.
 
 Applying that rule dropped the judged set sharply: 5 pass, 8 pass with a named gap, 12 fail, 6
 unjudged, against 17 pass and 14 fail when contaminated bands were still judged. That count was
-superseded the same night by the whole-body rule and then by the body-placed bands below, which are
-the rules that govern: 16 pass, 1 pass with a named gap, 10 fail, 4 unjudged across the library, of
-which the 23 upright rows are 8 pass, 1 gap, 10 fail, 4 unjudged and the 8 whole-body rows pass on
-the body box. That is the rule
+superseded the same night by the whole-body rule, then the body-placed bands, then the retirement of
+the mass guard below, which are the rules that govern: 19 pass and 12 fail across the library, of
+which the 23 upright rows are 11 pass and 12 fail with nothing unjudged, and the 8 whole-body rows
+pass on the body box. That is the rule
 working as written, and it also shows the 20 percent deviation threshold is too blunt at the row
 level: it was calibrated on two rows that barely move, and in a death or a jump the bands
 legitimately change mass by more than 20 percent as the figure compresses. Whether the threshold
@@ -268,6 +268,36 @@ One row needs its owner's eye again: shadow_blade WALK. The frame-placed measure
 body-placed measure the hips band is judged rather than unavailable, and it fails by 37 px, 91.0
 against 54.0, with legs at 54.4 against 54.0. The margin ruling was made on the only failure the
 frame box could show; the body box shows a larger one underneath it.
+
+## The mass guard measures cloth, so it is context
+
+The mass guard was a band's mass against the row median. It was calibrated on two nearly static rows
+and it retired verdicts on eight rows tonight before anyone asked what the spread was made of.
+
+It was asked, on the rows where it fired, with the weapon share measured inside the same band:
+
+| row | hips band mass, per frame | weapon share in the band |
+| --- | --- | --- |
+| soul_reaper BLOCK | 9.36M, 6.43M, 6.70M, 6.87M | 0.235, 0.154, 0.170, 0.157 |
+| soul_reaper ATTACK_2 | 7.92M down to 4.19M | 0.073 to 0.312 |
+| soul_reaper SPECIAL_ATTACK | 4.18M up to 8.96M | 0.000 to 0.311 |
+| void_spear HIT | 8.82M, 7.61M, 9.07M | 0.046, 0.175, 0.062 |
+| void_spear BLOCK | 9.25M down to 7.47M | 0.096 to 0.000 |
+
+The weapon share is low on every one of them and the mass still spreads by up to 90 percent. What is
+in the band is the tattered cape: it hangs through hip height and swings with the pose, which is not
+contamination at all. The guard was measuring the cloth, which is the same error as counting blobs on
+a garment.
+
+So the mass guard is retired to context. Each band still reports its mass and the frames that departed
+from the row median, beside the reason printed in the band, and it retires nothing. The weapon share
+is the contamination guard: a band more than half weapon is unjudged, and that is the only thing that
+retires a verdict.
+
+Retiring it judged the four rows it had been holding unavailable, and the answer was not comfortable:
+soul_reaper ATTACK_2 and SPECIAL_ATTACK pass, soul_reaper BLOCK and void_spear VICTORY fail. The guard
+was hiding failures as well as hiding passes, which is what a guard that measures the wrong thing
+does. The upright rows are 11 pass and 12 fail, with nothing unjudged.
 
 ## The canvas is a spec parameter
 
