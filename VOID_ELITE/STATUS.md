@@ -4,8 +4,8 @@ Chapter 5, THE VOID REALM, void purple. 160 px elite enemy, drawn 422 px on a
 1024x640 canvas, ground line 600.
 
 Rows placed: idle 6/6, walk 8/8, run 8/8, attack_1 6/6, attack_2 8/8, hit 3/3,
-block 4/4, jump 6/6, special_attack 10/10, victory 6/6. That is 65 of 80 frames.
-Still unbuilt: fall 4, get_up 5, death 6, and the six effect sprites.
+block 4/4, jump 6/6, special_attack 10/10, victory 6/6, fall 4/4. That is 69 of 80
+frames. Still unbuilt: get_up 5, death 6, and the six effect sprites.
 
 ## Known deviations (stated here so a reviewer reads them from us)
 
@@ -44,6 +44,12 @@ Still unbuilt: fall 4, get_up 5, death 6, and the six effect sprites.
 - The victory pose lines originally asked for a "chest glow" and the surface drew a
   glowing core set into the chest. 05 and 06 were redrawn with the accent described
   against the reference image instead (see NOTES.md).
+- fall/01's first draw dropped the blade on the ground (five components). Redrawn
+  with the pose line keeping the blade in the front hand; the same ambiguity was
+  removed from fall/04 and four death lines before those rows were drawn.
+- The fall, get_up and death prompts were still on the short template with a weak
+  fragment clause and no blade-length clause. All fifteen were rebuilt to the
+  standard body (see NOTES.md).
 - OPEN: folded frames (deep crouches, kneeling, prone) are placed on crown-to-feet
   height like every other frame, which may make the body larger than life by 25 to
   40 percent. Recorded with the audit numbers in NOTES.md; the scale pass runs after

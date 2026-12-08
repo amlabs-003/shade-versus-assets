@@ -546,3 +546,30 @@ than a third draw spent on the instrument.
 Prompt wording change, applied to victory/02 to 06 and carried forward: energy and
 flare words ("flaring", "chest glow") draw welded glow geometry. Describe the accent
 against the reference image instead.
+
+## fall row (4 frames)
+
+01 knocked off the feet with both feet in the air and the blade in the hand, 02
+inverted mid-fall with the legs up, 03 horizontal on the floor with both feet up,
+04 flat on the back with the legs down and the blade in the hand resting beside him.
+01 needed a second draw; the other three are first draws. Every frame carries the
+body plus exactly three fragments.
+
+- fall/01's first draw put the blade DETACHED on the ground, which is five
+  components and not this character: the pose line said "blade loose" and the
+  surface took that literally. The line now reads "the blade still in the front
+  hand", and the redraw keeps it there. The same wording was fixed in advance on
+  fall/04 ("blade on the ground beside the front hand" became "the blade still in
+  the front hand, resting on the ground beside him") and on death/01, death/03,
+  death/05 and death/06, which had the same ambiguity.
+- The fall, get_up and death prompts were still on the short template: "3 fragments
+  keep shape and place, off the body" with no blade-length clause. All fifteen
+  entries were rebuilt to the standard body used by the rows that worked, adding
+  "Exactly three armour fragments ... each floating clear of the body with white
+  space around it - three shards and no fourth shard, no debris" and "the blade the
+  same length as the blade in the reference image". prompt_audit.py still reports
+  0 missing parts across the 80 entries after the rebuild.
+
+fall/01 and fall/02 report the blade as unmeasured and fall/02 fails the shape gate
+on elongation; both blades are long, narrow and clearly in the hand on the sheet,
+so the frames stand with the numbers recorded.
