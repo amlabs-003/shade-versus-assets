@@ -97,12 +97,13 @@ The manifest flags every one of these with `values_require_designer_approval`:
 - **Upgrade costs.** No economy exists anywhere in the project, so costs are
   `PLACEHOLDER_CURRENCY` amounts 1 / 2 / 3. They rise at every rank because the
   brief requires that; they are not prices.
-- **STEADY FEET** — per-rank hit-recovery frame reduction. The library's HIT sheet
-  is 3 frames, so the value has to fit inside those 3 frames.
-- **EFFICIENT STANCE** — per-rank block resource reduction. Uses the existing
-  guard/stamina resource; no new resource may be added.
-- **NIMBLE** — per-rank post-dodge recovery frames, measured against the 8-frame
-  AFTERIMAGE_DODGE sheet.
+- **STEADY FEET** — 10 / 20 / 30% faster recovery after being hit. These are the
+  agent's picks, not values from the brief; the manifest marks them
+  `agent_pick` with `value_provenance`.
+- **EFFICIENT STANCE** — 10 / 20 / 30% cheaper block stamina. Agent's picks, same
+  flag. Uses the existing guard/stamina resource; no new resource may be added.
+- **NIMBLE** — 8 / 16 / 24% faster recovery after a dodge. Agent's picks, same
+  flag.
 - **SECOND WIND** — protection window length after the 1 HP save.
 - **AFTERIMAGE** — the frame counts (2 / 3 / 4 of 8 at 60 fps = 33 / 50 / 67 ms)
   are derived from the delivered sheet and must be confirmed against the runtime

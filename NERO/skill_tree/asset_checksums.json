@@ -16,8 +16,8 @@
   "sha256": "4d4d6099afd4d44006ac729992eede654c6e89c8d384218601413c5cfee05080"
  },
  "skill_tree/previews/skill_efficient_stance_ranks_v01.png": {
-  "bytes": 102217,
-  "sha256": "1354e512af9db50416dffd571dc36f1b02ee7fecfe77f67ac3fbf91cf5a93bb8"
+  "bytes": 112105,
+  "sha256": "722fdc47d77c8c32b04ff20e87d5c0069521b9cfa4598b69e56d1b50ffb7a481"
  },
  "skill_tree/previews/skill_free_runner_ranks_v01.png": {
   "bytes": 120920,
@@ -28,8 +28,8 @@
   "sha256": "2f80d43f236c6e59095b73423fbde50196a2256b6230a3f8f6808f8c6038995e"
  },
  "skill_tree/previews/skill_nimble_ranks_v01.png": {
-  "bytes": 101130,
-  "sha256": "b779f7cca0ed1d2825800bf23e66272aa995e45b1a7c7da3882a1f5c7ed25b71"
+  "bytes": 113456,
+  "sha256": "02e0f77d3ec23868912ba3439ae2390afa144672b7375ab17d806510503e4d39"
  },
  "skill_tree/previews/skill_relentless_ranks_v01.png": {
   "bytes": 108400,
@@ -48,8 +48,8 @@
   "sha256": "f3472009086551e92685da14731320bbdfe005cb0ec369be45f86827d85edc75"
  },
  "skill_tree/previews/skill_steady_feet_ranks_v01.png": {
-  "bytes": 99140,
-  "sha256": "ad99ac6c0ea20bd3dc65de6b5124e915551d5e84b198d406bd89a20b47f278bc"
+  "bytes": 112780,
+  "sha256": "018d3d7abb8e19e1d52c53fbd73cb213ff7057801cdc10302a6f75e1888ebedf"
  },
  "skill_tree/previews/skill_swift_step_ranks_v01.png": {
   "bytes": 113194,
@@ -60,8 +60,8 @@
   "sha256": "eed215ddff62305c58da0ee74ef3f0db46e5a584e4194e6d6fdb30659a04d22b"
  },
  "skill_tree/previews/skill_tree_overview_v01.png": {
-  "bytes": 1033320,
-  "sha256": "cc4b3396cd96f4ace008643a7784bdb1ba0fb1339433010351b0ad2b18fba06f"
+  "bytes": 1031466,
+  "sha256": "7f31e44049763e26b99a6227a1aa5fb1401eaa23cebc81536cd80161766fa17d"
  },
  "skill_tree/headers/branch_header_agility_v01.png": {
   "bytes": 819616,

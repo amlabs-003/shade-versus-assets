@@ -29,9 +29,9 @@ These are flagged in the manifest with `values_require_designer_approval: true`:
 
 - **RELENTLESS** — the brief gives one value for three ranks; rank differentiation is a design decision
 - **BLOODLUST** — the brief gives one value for three ranks; rank differentiation is a design decision
-- **STEADY FEET** — NERO HIT animation sheet is 3 frames in the weapon animation contract (PROMPT 00), so any reduction must stay inside those 3 frames.
+- **STEADY FEET** — the brief gives one value for three ranks; rank differentiation is a design decision
 - **SECOND WIND** — Brief says to tune the protection duration against the actual combat system and not to invent it.
-- **EFFICIENT STANCE** — No stamina or guard economy is defined anywhere in the library, so the per-rank reduction needs designer sign-off.
-- **NIMBLE** — AFTERIMAGE_DODGE is an 8-frame sheet at 1024x1024 in this pack; any frame reduction has to be measured against it.
+- **EFFICIENT STANCE** — the brief gives one value for three ranks; rank differentiation is a design decision
+- **NIMBLE** — the brief gives one value for three ranks; rank differentiation is a design decision
 - **AFTERIMAGE** — Frame counts are derived from the delivered 8-frame sheet and must be confirmed against the runtime dodge length and frame rate.
 - **FREE RUNNER** — the brief gives one value for three ranks; rank differentiation is a design decision

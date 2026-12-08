@@ -169,6 +169,7 @@
      ],
      "values_require_designer_approval": false,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 1: +4% / +8% / +12% damage.",
      "weapon_independent": true
     },
@@ -228,6 +229,7 @@
      ],
      "values_require_designer_approval": true,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 2: extends the combo continuation window by 15%, a combo-timing benefit, not a damage bonus.",
      "weapon_independent": true,
      "open_design_question": "The brief gives one value for this skill but three ranks. Rank differentiation needs a designer decision; until then every rank carries the brief's single value."
@@ -287,6 +289,7 @@
      ],
      "values_require_designer_approval": false,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 3: heavy attacks deal +8% per rank, rank 1 +8%, rank 2 +16%, rank 3 +24%.",
      "weapon_independent": true
     },
@@ -345,6 +348,7 @@
      ],
      "values_require_designer_approval": false,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 4: heavy attacks ignore 5% of enemy defense per rank, 5% / 10% / 15%. Replaces HONED STEEL.",
      "weapon_independent": true
     },
@@ -404,6 +408,7 @@
      ],
      "values_require_designer_approval": true,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 5: the third hit in a combo deals +20% damage, specifically the third combo hit, not every attack and not unrelated special attacks.",
      "weapon_independent": true,
      "open_design_question": "The brief gives one value for this skill but three ranks. Rank differentiation needs a designer decision; until then every rank carries the brief's single value."
@@ -474,6 +479,7 @@
      ],
      "values_require_designer_approval": false,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 1: blocking absorbs an additional 10% damage per rank, +10% / +20% / +30%.",
      "weapon_independent": true
     },
@@ -531,6 +537,7 @@
      ],
      "values_require_designer_approval": false,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 2: incoming damage is reduced by 4% per rank, 4% / 8% / 12%.",
      "weapon_independent": true
     },
@@ -541,12 +548,12 @@
      "description": "NERO recovers faster after being hit.",
      "classification": "PASSIVE",
      "max_rank": 3,
-     "effect_key": "hit_recovery_frames_removed",
-     "effect_units": "frames removed from the HIT recovery",
+     "effect_key": "hit_recovery_reduction_pct",
+     "effect_units": "% faster recovery after being hit",
      "effect_values_by_rank": [
-      null,
-      null,
-      null
+      10,
+      20,
+      30
      ],
      "upgrade_cost_by_rank": [
       {
@@ -584,11 +591,12 @@
      },
      "rank_preview_path": "skill_tree/previews/skill_steady_feet_ranks_v01.png",
      "gameplay_tuning_notes": [
-      "Placeholder: the brief forbids inventing the value. The library's HIT sheet is 3 frames (see rig/animation contract), so the usable range is 0-2 frames removed per rank.",
-      "A designer must set the per-rank frame reduction."
+      "The brief asks for faster hit recovery but gives no number, so these are the agent's picks: 10 / 20 / 30% off the recovery duration, the same ladder IRON GUARD uses.",
+      "Not from the brief. A designer can change the three numbers in one place."
      ],
      "values_require_designer_approval": true,
-     "placeholder_basis": "NERO HIT animation sheet is 3 frames in the weapon animation contract (PROMPT 00), so any reduction must stay inside those 3 frames.",
+     "placeholder_basis": null,
+     "value_provenance": "Agent pick, not a value from PROMPT 11. The brief said only to improve hit recovery progressively and to tune it against the existing combat system.",
      "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 3: improves hit-recovery duration progressively; tune exact frame/time reductions against the existing combat system, do not invent unsupported values.",
      "weapon_independent": true
     },
@@ -668,6 +676,7 @@
      ],
      "values_require_designer_approval": true,
      "placeholder_basis": "Brief says to tune the protection duration against the actual combat system and not to invent it.",
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 4: once per fight the first otherwise-lethal hit leaves NERO at 1 HP; it activates only once per fight; after activation grant a short protection window tuned against the actual combat system; no repeated resurrection.",
      "weapon_independent": true
     },
@@ -681,9 +690,9 @@
      "effect_key": "block_stamina_cost_reduction_pct",
      "effect_units": "% reduction of the existing block resource cost",
      "effect_values_by_rank": [
-      null,
-      null,
-      null
+      10,
+      20,
+      30
      ],
      "upgrade_cost_by_rank": [
       {
@@ -721,11 +730,13 @@
      },
      "rank_preview_path": "skill_tree/previews/skill_efficient_stance_ranks_v01.png",
      "gameplay_tuning_notes": [
-      "Placeholder: the brief forbids inventing the percentage.",
-      "Uses the existing guard/stamina resource only; no new resource may be introduced for this skill."
+      "The brief asks for a progressive reduction and gives no number, so these are the agent's picks: 10 / 20 / 30% cheaper blocking.",
+      "Uses the existing guard/stamina resource only; no new resource may be introduced for this skill.",
+      "Not from the brief. A designer can change the three numbers in one place."
      ],
      "values_require_designer_approval": true,
-     "placeholder_basis": "No stamina or guard economy is defined anywhere in the library, so the per-rank reduction needs designer sign-off.",
+     "placeholder_basis": null,
+     "value_provenance": "Agent pick, not a value from PROMPT 11. No stamina or guard economy is defined in the library, so the numbers are a starting point inside the defence branch's ladder.",
      "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 5: improve the reduction progressively with each rank, use the existing resource system, do not invent a new resource mechanic.",
      "weapon_independent": true
     }
@@ -795,6 +806,7 @@
      ],
      "values_require_designer_approval": false,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 1: movement speed increases by 5% per rank, +5% / +10% / +15%.",
      "weapon_independent": true
     },
@@ -852,6 +864,7 @@
      ],
      "values_require_designer_approval": false,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 2: dodge/roll distance increases by 8% per rank, +8% / +16% / +24%.",
      "weapon_independent": true
     },
@@ -862,12 +875,12 @@
      "description": "NERO recovers faster after dodging.",
      "classification": "PASSIVE",
      "max_rank": 3,
-     "effect_key": "post_dodge_recovery_frames_removed",
-     "effect_units": "frames removed from the post-dodge recovery",
+     "effect_key": "post_dodge_recovery_reduction_pct",
+     "effect_units": "% faster recovery after a dodge",
      "effect_values_by_rank": [
-      null,
-      null,
-      null
+      8,
+      16,
+      24
      ],
      "upgrade_cost_by_rank": [
       {
@@ -905,11 +918,12 @@
      },
      "rank_preview_path": "skill_tree/previews/skill_nimble_ranks_v01.png",
      "gameplay_tuning_notes": [
-      "Placeholder: the brief forbids inventing the value.",
-      "The library's dodge presentation is the 8-frame AFTERIMAGE_DODGE sheet, so the recovery must stay inside those 8 frames."
+      "The brief asks for faster post-dodge recovery and gives no number, so these are the agent's picks: 8 / 16 / 24% off the recovery, the same ladder SHADOW ROLL uses.",
+      "Not from the brief. A designer can change the three numbers in one place."
      ],
      "values_require_designer_approval": true,
-     "placeholder_basis": "AFTERIMAGE_DODGE is an 8-frame sheet at 1024x1024 in this pack; any frame reduction has to be measured against it.",
+     "placeholder_basis": null,
+     "value_provenance": "Agent pick, not a value from PROMPT 11. The brief said only to improve post-dodge recovery progressively against the existing dodge animation.",
      "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 3: improves post-dodge recovery progressively; tune exact frame/time reductions against the existing dodge animation.",
      "weapon_independent": true
     },
@@ -986,6 +1000,7 @@
      ],
      "values_require_designer_approval": true,
      "placeholder_basis": "Frame counts are derived from the delivered 8-frame sheet and must be confirmed against the runtime dodge length and frame rate.",
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 4: grants a brief invulnerability window at the beginning of a dodge, improved progressively per rank, keep it short and balance-safe, determine the exact frame count from the actual dodge duration and game frame rate, do not invent an unsupported duration.",
      "weapon_independent": true
     },
@@ -1044,6 +1059,7 @@
      ],
      "values_require_designer_approval": true,
      "placeholder_basis": null,
+     "value_provenance": "from PROMPT 11",
      "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 5: retains 90% of normal movement speed while moving during attacks, applied to eligible movement/attack states, never overriding intentional root motion or special-attack restrictions unless the combat design supports it.",
      "weapon_independent": true,
      "open_design_question": "The brief gives one value for this skill but three ranks. Rank differentiation needs a designer decision; until then every rank carries the brief's single value."

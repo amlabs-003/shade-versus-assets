@@ -264,12 +264,12 @@ def effect_text(sk, i):
         return "+%d%% dodge distance" % v
     if k == "attack_move_speed_retained_pct":
         return "keep %d%% move speed while attacking" % v
-    if k == "hit_recovery_frames_removed":
-        return "faster hit recovery"
+    if k == "hit_recovery_reduction_pct":
+        return "%d%% faster recovery after being hit" % v
     if k == "block_stamina_cost_reduction_pct":
-        return "cheaper block stamina"
-    if k == "post_dodge_recovery_frames_removed":
-        return "faster post-dodge recovery"
+        return "-%d%% block stamina cost" % v
+    if k == "post_dodge_recovery_reduction_pct":
+        return "%d%% faster recovery after a dodge" % v
     return str(v)
 
 
@@ -443,8 +443,9 @@ def build_manifest():
                 "skill_icon_paths": icon_entry(sk),
                 "rank_preview_path": "skill_tree/previews/skill_%s_ranks_v01.png" % sk["id"],
                 "gameplay_tuning_notes": sk["tuning_notes"],
-                "values_require_designer_approval": bool(sk.get("placeholder") or sk.get("rank_curve_unresolved")),
+                "values_require_designer_approval": bool(sk.get("placeholder") or sk.get("rank_curve_unresolved") or sk.get("agent_pick")),
                 "placeholder_basis": sk.get("placeholder_basis"),
+                "value_provenance": sk.get("provenance", "from PROMPT 11"),
                 "source_in_prompt": sk["source"],
                 "weapon_independent": True,
             }
