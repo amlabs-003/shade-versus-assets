@@ -269,21 +269,37 @@ def strip_series(path, frames=None):
     return series, masses, bad
 
 
-def stats(series):
-    """Loop and step numbers for one band's series. The wrap step is an adjacent step."""
+LOOPING_ANIMATIONS = ("IDLE", "WALK", "RUN", "FALL")
+
+
+def loops(animation):
+    """Does this animation loop? From the brief's typing: IDLE, WALK, RUN and FALL loop, the other
+    nine are holds or one-shots that never play the wrap step."""
+    return str(animation).upper() in LOOPING_ANIMATIONS
+
+
+def stats(series, loop=True):
+    """Loop and step numbers for one band's series.
+
+    The wrap step, frame N back to frame 1, is an adjacent step only on a row that loops. A hold or
+    a one-shot never plays it, so counting it there reports a step the row does not contain: on
+    BLOCK's first draw the wrap was 62.0 px of reported worst step on a motion that never plays.
+    """
     vals = [v for v in series if v is not None]
     if len(vals) < 2:
-        return {"available": False}
+        return {"available": False, "loop": loop}
     steps = [round(b - a, 1) for a, b in zip(vals, vals[1:])]
     wrap = round(vals[0] - vals[-1], 1)          # frame N back to frame 1
-    signs = [(1 if s > 0.5 else -1 if s < -0.5 else 0) for s in steps + [wrap]]
+    counted = steps + ([wrap] if loop else [])
+    signs = [(1 if s > 0.5 else -1 if s < -0.5 else 0) for s in counted]
     reversals = sum(1 for a, b in zip(signs, signs[1:]) if a and b and a != b)
     return {
         "available": True,
+        "loop": loop,
         "series_px": [round(v, 1) for v in vals],
         "steps_px": steps,
-        "wrap_step_px": abs(wrap),
-        "worst_step_px": max(abs(s) for s in steps + [wrap]),
+        "wrap_step_px": abs(wrap) if loop else None,
+        "worst_step_px": max(abs(s) for s in counted),
         "reversals": reversals,
     }
 
@@ -464,14 +480,14 @@ def strip_series_body(path, frames, family=None):
     return series, masses, bad, boxes, sorted(set(notes))
 
 
-def report_body(path, frames, family=None):
+def report_body(path, frames, family=None, loop=True):
     """report() with the bands on the body box and the tolerance denominator the body height."""
     ser, masses, bad, boxes, notes = strip_series_body(path, frames, family)
     hs = [b[3] - b[1] + 1 for b in boxes if b]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        st = stats([f[name] for f in ser])
+        st = stats([f[name] for f in ser], loop=loop)
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
@@ -506,7 +522,7 @@ def band_weapon_share(frame, family=None, box=None):
     return out
 
 
-def report_share(path, frames, family=None):
+def report_share(path, frames, family=None, loop=True):
     """report() with each band's weapon share, and bands that are mostly weapon made unjudged."""
     ser, masses, bad = strip_series(path, frames)
     a, w = _frames(path, frames)
@@ -515,7 +531,7 @@ def report_share(path, frames, family=None):
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        st = stats([f[name] for f in ser])
+        st = stats([f[name] for f in ser], loop=loop)
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         wf = sorted(i + 1 for i, sh in enumerate(shares)
@@ -558,7 +574,7 @@ def contaminated_body(masses, body_mass):
     return bad, shares
 
 
-def report_body_share(path, frames, family=None):
+def report_body_share(path, frames, family=None, loop=True):
     """The full instrument: bands on the body box, weapon share per band, mass guard on body mass."""
     a, w = _frames(path, frames)
     series, masses, shares, body_mass, boxes, notes = [], [], [], [], [], []
@@ -577,7 +593,7 @@ def report_body_share(path, frames, family=None):
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        st = stats([f[name] for f in series])
+        st = stats([f[name] for f in series], loop=loop)
         st["mass_px"] = [int(m[name]) for m in masses]
         st["mass_share_of_body"] = [round(v, 4) if v else None for v in mshare[name]]
         mass_frames = sorted(i + 1 for i, b in bad.items() if name in b)
@@ -607,13 +623,13 @@ def canvas_of(path, frames):
             "ok": bool(w == CANVAS and im.height == CANVAS)}
 
 
-def report(path, frames):
+def report(path, frames, loop=True):
     ser, masses, bad = strip_series(path, frames)
     hs = [h for h in figure_heights(path, frames) if h]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        st = stats([f[name] for f in ser])
+        st = stats([f[name] for f in ser], loop=loop)
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
