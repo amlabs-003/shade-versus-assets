@@ -18,6 +18,12 @@ kept here so another lane can adopt the same scheme instead of re-deriving it.
   `NERO/tools/check_prompt_numbers.py` and exits non-zero if any prompt's numbers or spec hash
   disagree with what the spec computes, the same gate `build_prompts.py` ends with for the other
   four families, so a rebuild of these two families cannot ship a number nobody checked.
+- `family_row()` in that generator is the one derivation of the gripping hand and the blade head.
+  Neither number is in `limb_spec`, so the value check cannot compare them against the shared spec;
+  it re-derives a whole row from the joints it parsed out of the row's own files, with this
+  function, and compares the result to what each file states. The fit is row-wide, which is why the
+  check works a row at a time rather than a frame at a time. A stated head that drifted from the
+  joints now fails the build instead of reaching the canvas.
 
 ## The model, in three layers
 

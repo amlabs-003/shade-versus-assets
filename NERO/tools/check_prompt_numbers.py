@@ -142,6 +142,105 @@ def check_compact():
     return checked, bad
 
 
+# Families whose prompt text is written by the weapons lane's own generator. Their gripping hand
+# and blade head are not in limb_spec: the generator derives them from the joints. The patterns
+# below read what the file states for them, and check_derived re-derives it from the file's own
+# joints with the generator's own function.
+DERIVED_FAMILIES = ("shadow_blade", "twin_fangs")
+DERIVED_RE = {
+    "shadow_blade": re.compile(
+        r"sword head at x=(-?\d+) px from the body centre line, y=(-?\d+) px above the ground line, "
+        r"the gripping hand at x=(-?\d+) y=(-?\d+)"),
+    "twin_fangs": re.compile(
+        r"right-hand blade head at x=(-?\d+) px from the body centre line, y=(-?\d+) px above the "
+        r"ground line, the gripping hand at x=(-?\d+) y=(-?\d+)"),
+}
+LEFT_RE = re.compile(
+    r"left-hand blade head at x=(-?\d+) y=(-?\d+) above the ground line, carried by the other hand "
+    r"at x=(-?\d+) y=(-?\d+)")
+JOINT_RES = {
+    "sh": r"shoulder \+(-?\d+\.?\d*) raised forward",
+    "el": r"elbow (-?\d+\.?\d*) flexed",
+    "fsh": r"(?:far arm|left arm|left hand): shoulder \+(-?\d+\.?\d*)",
+    "fel": r"(?:far arm|left arm|left hand): shoulder \+[-\d.]+, ?elbow (-?\d+\.?\d*)",
+}
+
+
+def _num(pat, line):
+    m = re.search(pat, line)
+    return float(m.group(1)) if m else None
+
+
+def check_derived():
+    """(frames checked, mismatches) for the numbers the weapons lane derives instead of reading.
+
+    The gripping hand and the blade head are not in limb_spec: build_weapon_frame_prompts derives
+    them from the joints, and the row-wide fit is part of that derivation. So a prompt could carry a
+    head that clipped the canvas while every compared joint still matched, which is exactly how the
+    blade head went unchecked. This re-derives a row from the joints parsed out of its own files,
+    with the generator's own function, and compares the result to what the file states. Two fault
+    injections that changed the stated hand and head did nothing before this existed.
+    """
+    lane_tools = os.path.join(N, "weapons", "shadow_blade", "tools")
+    if lane_tools not in sys.path:
+        sys.path.insert(0, lane_tools)
+    import build_weapon_frame_prompts as G
+
+    bad = []
+    checked = 0
+    for fam in DERIVED_FAMILIES:
+        d = os.path.join(FRAMES_DIR, fam)
+        if not os.path.isdir(d):
+            continue
+        for anim, frames in ANIM_FRAMES.items():
+            joints, stated = [], []
+            complete = True
+            for idx in range(1, frames + 1):
+                fn = f"{anim}_f{idx:02d}.txt"
+                path = os.path.join(d, fn)
+                if not os.path.exists(path):
+                    complete = False
+                    break
+                line = next((l for l in open(path).read().splitlines()
+                             if l.startswith("LIMB SPEC")), None)
+                if line is None:
+                    bad.append((fam, fn, "LIMB SPEC", "missing", ""))
+                    complete = False
+                    break
+                m = DERIVED_RE[fam].search(line)
+                if not m:
+                    bad.append((fam, fn, "hand and head", "absent", "not stated in the LIMB SPEC line"))
+                    complete = False
+                    break
+                j = {k: _num(p, line) for k, p in JOINT_RES.items()}
+                if any(v is None for v in j.values()):
+                    bad.append((fam, fn, "joints", "absent", "cannot re-derive without them"))
+                    complete = False
+                    break
+                joints.append(j)
+                entry = {"head_r": (int(m.group(1)), int(m.group(2))),
+                         "hand_r": (int(m.group(3)), int(m.group(4)))}
+                if fam == "twin_fangs":
+                    ml = LEFT_RE.search(line)
+                    if not ml:
+                        bad.append((fam, fn, "left hand and head", "absent", ""))
+                        complete = False
+                        break
+                    entry["head_l"] = (int(ml.group(1)), int(ml.group(2)))
+                    entry["hand_l"] = (int(ml.group(3)), int(ml.group(4)))
+                stated.append(entry)
+            if not complete:
+                continue
+            geom = G.family_row(fam, joints)
+            for idx, (want, got) in enumerate(zip(stated, geom), start=1):
+                fn = f"{anim}_f{idx:02d}.txt"
+                checked += 1
+                for key in ("hand_r", "head_r", "hand_l", "head_l"):
+                    if key in want and want[key] != got[key]:
+                        bad.append((fam, fn, key, want[key], got[key]))
+    return checked, bad
+
+
 if __name__ == "__main__":
     checked, bad = check_all()
     print(f"frame prompts checked: {checked} against limb_spec {L.fingerprint()}")
@@ -153,4 +252,9 @@ if __name__ == "__main__":
     print(f"compact mismatches: {len(compact_bad)}")
     for row in compact_bad[:40]:
         print("  ", row[0], row[1], row[2], row[3], row[4])
-    sys.exit(1 if (bad or compact_bad) else 0)
+    derived_checked, derived_bad = check_derived()
+    print(f"derived hand and blade head checked: {derived_checked}")
+    print(f"derived mismatches: {len(derived_bad)}")
+    for row in derived_bad[:40]:
+        print("  ", row[0], row[1], row[2], "file", row[3], "derived", row[4])
+    sys.exit(1 if (bad or compact_bad or derived_bad) else 0)

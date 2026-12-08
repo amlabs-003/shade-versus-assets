@@ -85,6 +85,35 @@ def fit_row(raw, hands):
     return out
 
 
+def family_row(family, joints):
+    """The derived numbers for one row, from that row's joints alone.
+
+    joints is one dict per frame carrying the shoulder and elbow values. Everything the prompt
+    states about the gripping hand and the blade head comes out of here, so the writer and the value
+    check call the same code and cannot disagree. The row is derived as a row: the fit is row-wide.
+    """
+    fam = next(w for w in D.WEAPONS if w["id"] == family)
+    reach = fam["reach_px"]
+    single = fam["hands"] == "one"
+    hands = [hand_at(sp["sh"], sp["el"]) for sp in joints]
+    raw_r = [head_raw(h[0], h[1], sp["sh"], reach) for h, sp in zip(hands, joints)]
+    fitted_r = fit_row(raw_r, hands)
+    if single:
+        return [{"hand_r": (int(round(hx)), int(round(hy))), "head_r": (bx, by)}
+                for (hx, hy), (bx, by) in zip(hands, fitted_r)]
+    hands_l = [hand_at(sp["fsh"], sp["fel"]) for sp in joints]
+    raw_l = [head_raw(h[0], h[1], sp["fsh"], reach, 0.9, -22.0) for h, sp in zip(hands_l, joints)]
+    fitted_l = fit_row(raw_l, hands_l)
+    out = []
+    for i, ((hx, hy), (bx, by), (lx, ly)) in enumerate(zip(hands, fitted_r, fitted_l)):
+        if abs(lx - bx) < 12:
+            lx = max(-X_LIMIT, lx - 30)
+        out.append({"hand_r": (int(round(hx)), int(round(hy))), "head_r": (bx, by),
+                    "hand_l": (int(round(hands_l[i][0])), int(round(hands_l[i][1]))),
+                    "head_l": (lx, ly)})
+    return out
+
+
 def build(family):
     fam = next(w for w in D.WEAPONS if w["id"] == family)
     reach = fam["reach_px"]
@@ -105,17 +134,11 @@ full extension.""")
     n = 0
     for anim, frames, *_ in D.ANIMATIONS:
         specs = [limb_spec.frame_spec(anim, frames, family, i) for i in range(frames)]
-        hands = [hand_at(sp["sh"], sp["el"]) for sp in specs]
-        raw_r = [head_raw(h[0], h[1], sp["sh"], reach) for h, sp in zip(hands, specs)]
-        fitted_r = fit_row(raw_r, hands)
-        if not single:
-            hands_l = [hand_at(sp["fsh"], sp["fel"]) for sp in specs]
-            raw_l = [head_raw(h[0], h[1], sp["fsh"], reach, 0.9, -22.0) for h, sp in zip(hands_l, specs)]
-            fitted_l = fit_row(raw_l, hands_l)
+        geom = family_row(family, specs)
         prev = None
         for i, spec in enumerate(specs):
-            hx, hy = int(round(hands[i][0])), int(round(hands[i][1]))
-            bx, by = fitted_r[i]
+            hx, hy = geom[i]["hand_r"]
+            bx, by = geom[i]["head_r"]
             if single:
                 blades = (f"sword head at x={bx} px from the body centre line, y={by} px above the "
                           f"ground line, the gripping hand at x={hx} y={hy}, "
@@ -127,9 +150,7 @@ full extension.""")
                              f"flexed, gripping hand at x={hx} y={hy}; left arm: shoulder +{spec['fsh']:.1f}, "
                              f"elbow {spec['fel']:.1f}, empty hand balancing away from the blade")
             else:
-                lx, ly = fitted_l[i]
-                if abs(lx - bx) < 12:
-                    lx = max(-X_LIMIT, lx - 30)
+                lx, ly = geom[i]["head_l"]
                 blades = (f"right-hand blade head at x={bx} px from the body centre line, y={by} px "
                           f"above the ground line, the gripping hand at x={hx} y={hy}, "
                           + ("the first frame of the row, so it sets the right-hand blade position the "
@@ -137,11 +158,11 @@ full extension.""")
                              f"the right-hand blade travelling {bx - prev[0]:+d} px horizontally and "
                              f"{by - prev[1]:+d} px vertically from the previous frame")
                           + f"; left-hand blade head at x={lx} y={ly} above the ground line, carried by "
-                            f"the other hand at x={int(round(hands_l[i][0]))} y={int(round(hands_l[i][1]))}, at a different "
+                            f"the other hand at x={geom[i]['hand_l'][0]} y={geom[i]['hand_l'][1]}, at a different "
                             f"height and angle from the right-hand blade")
                 hands_txt = (f"right hand: shoulder +{spec['sh']:.1f} raised forward, elbow {spec['el']:.1f} "
                              f"flexed, gripping hand at x={hx} y={hy}; left hand: shoulder +{spec['fsh']:.1f}, "
-                             f"elbow {spec['fel']:.1f}, gripping hand at x={int(round(hands_l[i][0]))} y={int(round(hands_l[i][1]))}")
+                             f"elbow {spec['fel']:.1f}, gripping hand at x={geom[i]['hand_l'][0]} y={geom[i]['hand_l'][1]}")
             limb = (
                 "LIMB SPEC, for this frame only, side view facing right, angles in degrees from the "
                 f"neutral joint, every y measured up from the ground line: {hands_txt}; haft "
@@ -185,48 +206,56 @@ x=512, the whole weapon inside the frame with margin at every point of the arc.
             n += 1
     return n, outs[0]
 
-for family in ("shadow_blade", "twin_fangs"):
-    n, path = build(family)
-    print(f"{family}: {n} files -> {path}")
+def main():
+    for family in ("shadow_blade", "twin_fangs"):
+        n, path = build(family)
+        print(f"{family}: {n} files -> {path}")
 
-import re
-bad_clause = []; bad_head = []; dup = []; same_blades = []
-req = ["LIMB SPEC", "Canvas: 1024x1024", "full reach stays inside the frame", "feet on the ground line at y=968"]
-for family in ("shadow_blade", "twin_fangs"):
-    for anim, frames, *_ in D.ANIMATIONS:
-        lines = []
-        for i in range(frames):
-            p = os.path.join(REPO, f"prompts/frames/{family}/{anim}_f{i + 1:02d}.txt")
-            t = open(p).read()
-            for r in req:
-                if r not in t: bad_clause.append((family, anim, i + 1, r))
-            lim = [l for l in t.splitlines() if l.startswith("LIMB SPEC")][0]
-            lines.append(lim)
-            for m in re.finditer(r"head at x=(-?\d+) px[^;]*?y=(-?\d+) px", lim):
-                x, y = int(m.group(1)), int(m.group(2))
-                if abs(x) > X_LIMIT or not (Y_BOTTOM <= y <= Y_TOP):
-                    bad_head.append((family, anim, i + 1, x, y))
-            if family == "twin_fangs":
-                mm = re.findall(r"blade head at x=(-?\d+)", lim)
-                if len(mm) == 2 and mm[0] == mm[1]:
-                    same_blades.append((anim, i + 1))
-        if len(set(lines)) != len(lines): dup.append((family, anim))
-print("files missing a required clause:", len(bad_clause))
-print("blade heads outside the margin:", len(bad_head), bad_head[:3])
-print("rows with a duplicate limb line:", len(dup))
-print("frames where both blades share x:", len(same_blades))
-still = [(f, a) for f in ("shadow_blade", "twin_fangs") for a, fr, *_ in D.ANIMATIONS if limb_spec.too_still(a, fr, f)]
-print("rows too still under the shared check:", len(still), still[:4])
+    import re
+    bad_clause = []; bad_head = []; dup = []; same_blades = []
+    req = ["LIMB SPEC", "Canvas: 1024x1024", "full reach stays inside the frame", "feet on the ground line at y=968"]
+    for family in ("shadow_blade", "twin_fangs"):
+        for anim, frames, *_ in D.ANIMATIONS:
+            lines = []
+            for i in range(frames):
+                p = os.path.join(REPO, f"prompts/frames/{family}/{anim}_f{i + 1:02d}.txt")
+                t = open(p).read()
+                for r in req:
+                    if r not in t: bad_clause.append((family, anim, i + 1, r))
+                lim = [l for l in t.splitlines() if l.startswith("LIMB SPEC")][0]
+                lines.append(lim)
+                for m in re.finditer(r"head at x=(-?\d+) px[^;]*?y=(-?\d+) px", lim):
+                    x, y = int(m.group(1)), int(m.group(2))
+                    if abs(x) > X_LIMIT or not (Y_BOTTOM <= y <= Y_TOP):
+                        bad_head.append((family, anim, i + 1, x, y))
+                if family == "twin_fangs":
+                    mm = re.findall(r"blade head at x=(-?\d+)", lim)
+                    if len(mm) == 2 and mm[0] == mm[1]:
+                        same_blades.append((anim, i + 1))
+            if len(set(lines)) != len(lines): dup.append((family, anim))
+    print("files missing a required clause:", len(bad_clause))
+    print("blade heads outside the margin:", len(bad_head), bad_head[:3])
+    print("rows with a duplicate limb line:", len(dup))
+    print("frames where both blades share x:", len(same_blades))
+    still = [(f, a) for f in ("shadow_blade", "twin_fangs") for a, fr, *_ in D.ANIMATIONS if limb_spec.too_still(a, fr, f)]
+    print("rows too still under the shared check:", len(still), still[:4])
 
-# Last step, same shape as build_prompts.py: a prompt whose numbers or spec hash do not
-# match what limb_spec computes for that frame fails the build instead of shipping.
-checked, bad = C.check_all()
-compact_checked, compact_bad = C.check_compact()
-print(f"value check: {checked} frame prompts against limb_spec {limb_spec.fingerprint()}")
-print(f"value check: {compact_checked} compact prompts against their full prompts")
-if bad or compact_bad:
-    for row in (bad + compact_bad)[:40]:
-        print("   MISMATCH", row)
-    print(f"value check FAILED: {len(bad)} frame prompts and {len(compact_bad)} compact prompts disagree with the spec")
-    raise SystemExit(1)
-print("value check: 0 mismatches")
+    # Last step, same shape as build_prompts.py: a prompt whose numbers or spec hash do not
+    # match what limb_spec computes for that frame fails the build instead of shipping.
+    checked, bad = C.check_all()
+    compact_checked, compact_bad = C.check_compact()
+    derived_checked, derived_bad = C.check_derived()
+    print(f"value check: {checked} frame prompts against limb_spec {limb_spec.fingerprint()}")
+    print(f"value check: {compact_checked} compact prompts against their full prompts")
+    print(f"value check: {derived_checked} derived hand and blade head values")
+    if bad or compact_bad or derived_bad:
+        for row in (bad + compact_bad + derived_bad)[:40]:
+            print("   MISMATCH", row)
+        print(f"value check FAILED: {len(bad)} frame prompts, {len(compact_bad)} compact prompts and "
+          f"{len(derived_bad)} derived values disagree with the spec")
+        raise SystemExit(1)
+    print("value check: 0 mismatches")
+
+
+if __name__ == "__main__":
+    main()
