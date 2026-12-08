@@ -34,6 +34,8 @@ import nero_data as D
 
 OUT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "compact", "frames")
 
+# 1550 carries the grip-and-carry clause on top of the blade and pommel wording.
+# The composers in use take far more than this (meta.ai accepted 1812 characters on 2026-12-08).
 LIMIT = 1550
 
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
@@ -47,16 +49,18 @@ HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white 
             "no mask. "
             "Hands: black plated gauntlets, gold fracture lines, fingers segmented, no bare skin. ")
 
-AXE_GRIP_TWO = ("Grip: both hands closed on the haft, haft in front of the palms behind the "
-                "fingers, thumbs on the near side, hands about a forearm apart, head clear of the "
-                "hands, no open hand, the haft never crossing a palm. ")
-AXE_GRIP_ONE = ("Grip: one hand closed on the haft just under the head, haft in front of the palm "
-                "behind the fingers, thumb on the near side, the other hand empty and off the "
-                "weapon. ")
-CLAW_GRIP = ("Grip: both hands open, each claw assembly strapped to its own hand and forearm, three "
-             "blades past the fingers, nothing gripped in a fist. ")
-STAFF_GRIP = ("Grip: both hands closed around the central grip, one end forward and one behind, neither "
-              "hand off the weapon, the haft never crossing a palm. ")
+AXE_GRIP_TWO = ("Grip: both hands closed on the haft, the upper hand in front of the shoulder at "
+                "chest height, weapon across the shoulder, head up and behind, haft in front of "
+                "the palms, thumbs on the near side, hands a forearm apart, no open hand, haft "
+                "never crossing a palm. ")
+AXE_GRIP_ONE = ("Grip: one hand closed on the haft under the head, in front of the shoulder at "
+                "chest height, weapon across the shoulder, head up and behind, haft in front of "
+                "the palm, thumb on the near side, the other hand empty and off the weapon. ")
+CLAW_GRIP = ("Grip: both hands open and forward at chest height, each claw assembly strapped to its "
+             "own hand and forearm, three blades past the fingers, nothing gripped in a fist. ")
+STAFF_GRIP = ("Grip: both hands closed around the central grip, the staff carried across the body at "
+              "chest height, one end forward and one behind, neither hand off the weapon, the haft "
+              "never crossing a palm. ")
 
 BLADE_TRAVEL = ("Blade: edge faces the direction the figure faces, right of frame, spine "
                 "toward the body. ")
