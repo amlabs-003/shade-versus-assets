@@ -137,3 +137,25 @@ that matters: a row that fails it cannot animate, whatever else is right about i
 
 A family adopting the scheme sets its stance baseline and its gain rows for that weapon's mass and
 arc, and leaves the profiles alone. Then run that generator's duplicate check before generating.
+
+### Closed for NERO, final
+
+The browser route is closed for NERO production. The reason is the prompt ceiling, not the art.
+
+Its composer mangles a 1,517-character prompt: the field came back holding 2,577 characters, having
+duplicated part of the text, and the pose and framing lines at the end were lost with it. The full
+frame prompt is 3,607 characters and does not fit at all. Compressing 320 prompts under 1,000
+characters with the pose first would throw away the joint precision that makes a row animate, which
+is the entire value of the limb spec. The platform image tool takes the long prompts natively, so it
+is the route for NERO.
+
+Two findings from the browser work are kept, because they are real:
+
+1. The per-family glow colour. Left as "the weapon's own glow" the model picks violet, which collapses
+   into the far-side rim colour and is wrong for a red and ember family. The frame prompts now name
+   it. That is the only thing the browser test added to the platform prompts.
+2. The rendering description above, for any future non-NERO job that needs this route. It does work:
+   the style gap closed once the rendering was described rather than named. It is not used in the NERO
+   frame prompts, because the platform tool already produces the delivered look and the block's own
+   failure mode is visible: "single dark silhouette mass, low contrast inside the body" flattened the
+   gold fracture lines the delivered sheets rely on.

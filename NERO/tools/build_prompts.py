@@ -244,14 +244,9 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Rendering: flat painted rendering, the figure reading almost as a single dark silhouette mass,
-minimal surface detail, no cel shading, no hard black outline, no specular highlights, soft painted
-edges, low contrast inside the body. Rim light: thin, one to two pixels, red on the near side and
-violet on the far side, a light grade rather than a bright wrap. The only bright element is the
-weapon's own glow, and that glow is {GLOW[fam_id]}; the glow is never the same colour as the rim
-light and never violet on a red family.
-
 Weapon: the {fam['name']}, {fam['construction']}. Grip: {fam['hands']}-handed, {fam['grip']}.
+The weapon's own glow is {GLOW[fam_id]}; it is the family's colour and never the same colour as the
+far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.
 Reach is {fam['reach_px']} px, mass {fam['mass']}, balance {fam['balance']}; the pose must show that
