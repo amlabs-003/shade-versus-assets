@@ -675,9 +675,11 @@ sequence the head top must rise monotonically on one ground line. Ignoring float
 fragments, the body component's top row read 406 (01), 153 (02), 177 (03), 67 (04),
 177 (05) - 02 and 04 stood above the standing frame that follows them.
 
-Both were brought down by plain arithmetic to meet 05's head top (424/449 and
-424/534), and the row now reads 406, 179, 177, 178, 177 with every foot on the ground
-line. Head-to-head comparison at 1:1 on the pack frames is the instrument that
+Matching every head top to the standing frame's height was the wrong target: a
+kneeling figure with the same head height as a standing one is drawn too large, and
+the strip still read bulky. The row is placed on a height LADDER instead - prone 406,
+kneeling 315, one knee 249, rising 212, standing 177, every foot on the ground line -
+which is the geometry of a rise and holds the head sizes together. Head-to-head comparison at 1:1 on the pack frames is the instrument that
 settled this row, and it stays as the tool for any future row of this kind.
 
 02 and 04 are listed in config as HEAD_SCALED and are exempt from the pack-wide body
