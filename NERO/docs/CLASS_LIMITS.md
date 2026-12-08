@@ -28,3 +28,20 @@ Every limit in band_motion.CLASS_RULES, with its source, in one unit, against on
 | victory | hips | reversals | 1 | requirement of the animation: one settle |
 
 Measure: band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only
+
+## A band is judged on every frame of the row, or it is unjudged
+
+No truncation, no partial series, no verdict computed over a subset presented as the row's. A guard
+that drops a frame and then reports a verdict over the rest can hide the worst step, because the
+frame it drops is often the frame whose motion is the outlier: soul_reaper BLOCK passed at 11.1 and
+12.1 over three of its four frames, and reads 50.1 and 74.1 on all four.
+
+The weapon share is the only thing that retires a band, and it retires the band as unjudged rather
+than as failed.
+
+## The band mass guard is retired
+
+It dropped a frame whose band mass left the row median, and it was measuring the tattered cape
+rather than weapon contamination: on soul_reaper BLOCK the weapon share inside the hips band was low
+on every frame where the guard fired while the mass still spread. Retiring it judged four rows that
+had been held.

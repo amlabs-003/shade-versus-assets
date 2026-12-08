@@ -317,6 +317,18 @@ def frame_series(frame, box="default"):
     return out, mass
 
 
+# RETIRED: the band mass guard. It dropped a frame whose band mass left the row median by more than
+# MASS_DEVIATION, and the gate lane's measurement showed it was reading the tattered cape rather than
+# weapon contamination: on soul_reaper BLOCK the weapon share inside the hips band was low on every
+# frame where the guard fired while the mass still spread. It also hid failures, because the frame it
+# dropped is often the frame whose motion is the outlier.
+#
+# The rule that replaces it: a band is judged on every frame of the row or it is unjudged. No
+# truncation, no partial series, no verdict computed over a subset presented as the row's. The weapon
+# share is the only thing that retires a band, and it retires the band as unjudged rather than failed.
+MASS_GUARD_RETIRED = True
+
+
 def contaminated(masses):
     """{frame index: set of bands whose mass is off the row median by more than MASS_DEVIATION}."""
     bad = {}
@@ -342,10 +354,7 @@ def strip_series(path, frames=None):
     pairs = [frame_series(a[:, i * w:(i + 1) * w, :]) for i in range(n)]
     series = [p[0] for p in pairs]
     masses = [p[1] for p in pairs]
-    bad = contaminated(masses)
-    for i, bands in bad.items():
-        for name in bands:
-            series[i][name] = None
+    bad = {}
     abs_series = [dict(f) for f in series]
     supports = [support_x(a[:, i * w:(i + 1) * w, 3]) for i in range(n)]
     return relative_series(series, supports), masses, bad, abs_series, supports
@@ -617,12 +626,92 @@ def strip_series_aligned(path, frames, family=None):
         supports.append(pick[0])
     series = [q[0] for q in pairs]
     masses = [q[1] for q in pairs]
-    bad = contaminated(masses)
-    for i, bands in bad.items():
-        for name in bands:
-            series[i][name] = None
+    bad = {}
     slides = [None if (a is None or b is None) else abs(b - a) for a, b in zip(supports, supports[1:])]
     return (series, masses, bad, boxes, supports, shifts, slides, sorted(set(notes)))
+
+
+FOOT_SLIDE_FRACTION = 0.25      # of the row's own foot length; a foot that moves a quarter of
+                                # itself reads as sliding, a twentieth does not
+HOLD_CLASSES = ("idle", "block", "victory")
+_FOOT_CACHE = {}
+
+
+def foot_lengths_in(path, frames):
+    """Foot length per frame, only from frames with a single ground contact group.
+
+    On a wide stance the two boots merge into one group and the group's width becomes the stance,
+    not the foot: BLOCK measured that way gives a 144 px foot and a 36 px slide limit, four times
+    looser than the row deserves. So a frame is used only when it has one contact group, and the
+    group being measured for a slide is never the group the scale is taken from.
+    """
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage as ndi
+    a = np.asarray(Image.open(path).convert("RGBA"))
+    w = a.shape[1] // frames
+    out = []
+    for i in range(frames):
+        fr = a[:, i * w:(i + 1) * w, :]
+        alpha = fr[:, :, 3]
+        gs = contact_groups(alpha)
+        if len(gs) != 1:
+            out.append(None)
+            continue
+        fig = alpha >= ALPHA_MIN
+        rows = np.where(fig.any(axis=1))[0]
+        if not len(rows):
+            out.append(None)
+            continue
+        y_low, y_top = int(rows.max()), int(rows.min())
+        band = max(CONTACT_BAND_MIN_PX, int(round(CONTACT_BAND_FRACTION * (y_low - y_top + 1))))
+        m = np.zeros_like(fig)
+        m[max(0, y_low - band + 1):y_low + 1, :] = fig[max(0, y_low - band + 1):y_low + 1, :]
+        lab, n = ndi.label(m)
+        if n != 1:
+            out.append(None)
+            continue
+        cols = np.where(m.any(axis=0))[0]
+        out.append(int(cols.max() - cols.min() + 1))
+    return out
+
+
+def _median(vals):
+    vals = [v for v in vals if v]
+    return int(sorted(vals)[len(vals) // 2]) if vals else None
+
+
+def foot_length(path, frames, family=None):
+    """(foot length px, where it came from). Row single-support frames, then family, then library."""
+    import glob
+    key = (path, frames)
+    if key in _FOOT_CACHE:
+        return _FOOT_CACHE[key]
+    row = _median(foot_lengths_in(path, frames))
+    if row:
+        ans = (row, "this row, frames with one contact group")
+        _FOOT_CACHE[key] = ans
+        return ans
+    if family:
+        fam = _median([v for q in sorted(glob.glob("NERO/anim/%s/anim_*.png" % family))
+                       if q != path
+                       for v in foot_lengths_in(q, _frames_of_name(q))])
+        if fam:
+            ans = (fam, "family %s median, borrowed: this row has no single-contact frame" % family)
+            _FOOT_CACHE[key] = ans
+            return ans
+    lib = _median([v for q in sorted(glob.glob("NERO/anim/*/anim_*.png"))
+                   for v in foot_lengths_in(q, _frames_of_name(q))])
+    ans = (lib, "library median, borrowed") if lib else (None, "no foot length available")
+    _FOOT_CACHE[key] = ans
+    return ans
+
+
+def _frames_of_name(path):
+    import os
+    import re
+    m = re.search(r"_(\d+)x1024_", os.path.basename(path))
+    return int(m.group(1)) if m else 1
 
 
 def report_aligned(path, frames, family=None, loop=True):
@@ -644,9 +733,12 @@ def report_aligned(path, frames, family=None, loop=True):
         st["support_px"] = [None if v is None else round(v, 1) for v in supports]
         out[name] = st
     foot = [v for v in slides if v is not None]
+    flen, ffrom = foot_length(path, frames, family)
     out["_align"] = {"shifts_px": shifts, "how": notes, "height_median_px": hmed, "boxes": boxes,
                      "foot_slide_px": round(max(foot), 1) if foot else None,
-                     "foot_slide_per_step_px": [None if v is None else round(v, 1) for v in slides]}
+                     "foot_slide_per_step_px": [None if v is None else round(v, 1) for v in slides],
+                     "foot_len_px": flen, "foot_len_from": ffrom,
+                     "foot_slide_limit_px": None if flen is None else round(FOOT_SLIDE_FRACTION * flen, 1)}
     return out
 
 
@@ -690,10 +782,7 @@ def strip_series_body(path, frames, family=None):
         pairs.append(frame_series(fr, box))
     series = [p[0] for p in pairs]
     masses = [p[1] for p in pairs]
-    bad = contaminated(masses)
-    for i, bands in bad.items():
-        for name in bands:
-            series[i][name] = None
+    bad = {}
     abs_series = [dict(f) for f in series]
     supports = [support_x(a[:, i * w:(i + 1) * w, 3]) for i in range(frames)]
     return (relative_series(series, supports), masses, bad, abs_series, supports,
@@ -817,7 +906,7 @@ def report_body_share(path, frames, family=None, loop=True):
     abs_ser = [dict(f) for f in series]
     supports = [support_x(fr[:, :, 3]) for fr in (a[:, i * w:(i + 1) * w, :] for i in range(frames))]
     series = relative_series(series, supports)
-    bad, mshare = contaminated_body(masses, body_mass)
+    bad, mshare = {}, {name: [None for _ in masses] for name, _, _ in BAND_FRACTIONS}
     hs = [b[3] - b[1] + 1 for b in boxes if b]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
