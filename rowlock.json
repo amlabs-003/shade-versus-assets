@@ -1,0 +1,119 @@
+{
+  "haft_angle_deg": -74.2,
+  "method": "haft_column_run on the accepted walk row master (raws/walk/01_r3.png), same measure as before",
+  "why": "the row lock must come from the frame the row actually uses: the character master reads -84.1 and the accepted walk/01 master reads -74.2, and every walk frame is drawn from that master as its reference",
+  "corroboration": {
+    "column_run_idle": -83.6,
+    "visual": "shaft is vertical on the master"
+  },
+  "superseded": {
+    "thin_set_master": -59.0,
+    "thin_set_idle": -60.0,
+    "masked_master": -37.0,
+    "character_master": -84.1
+  },
+  "other_frames_column_run": {
+    "walk01": -0.1,
+    "walk02": -76.5,
+    "walk03": -14.4
+  },
+  "boundary_max_deg": 25.0,
+  "blade_clearance_min_px": 20,
+  "note": "the prompt says the shaft is vertical; the gate now measures -84.1, i.e. 6 degrees off vertical, so prompt and gate agree. A pure shaft isolator is still not proven: the column measure includes the body's own vertical runs.",
+  "character_master_angle_deg": -84.1,
+  "row_master": {
+    "file": "work/raws/walk/01_r3.png",
+    "md5": "bc4a88c58f68a4510dc7d6e52fceede6",
+    "thread": "https://www.meta.ai/prompt/9c12e03d-f93d-43ed-b11d-c29bc20e4137",
+    "angle": -74.2,
+    "blade_clearance_gap": 129.0,
+    "scale": 0.478
+  },
+  "marginal": "walk/01 measured 9.9 deg from the old -84.1 lock: on the line, accepted, recorded as marginal",
+  "angle_status": "DIAGNOSTIC ONLY - does not gate",
+  "gate": {
+    "visual": "carry at full size against the accepted row master",
+    "carry_sentence": "written per frame at the moment of acceptance",
+    "blade_clearance_px": 20,
+    "warn_band_deg": 15
+  },
+  "why_not_a_gate": "the same frame reads +74.3 at threshold 0.35 and -77.1 at 0.5: the eigenvector flips sign and the value moves 28 degrees when its own threshold changes, so a 10 degree band cannot reject. Cause: the column set includes the robe's vertical runs and a billowing robe contributes more long columns than the shaft. Same class as the dense-span scaler and the shoulder band: a measure that includes something the pose controls.",
+  "promote_when": "a later instrument keeps the robe out of the column set and the spread across accepted frames collapses",
+  "per_frame": {
+    "walk01": {
+      "colrun_035": -74.2,
+      "colrun_050": -69.4
+    },
+    "walk02": {
+      "colrun_035": -69.9,
+      "colrun_050": -66.3
+    },
+    "walk03": {
+      "colrun_035": 74.3,
+      "colrun_050": -77.1,
+      "warn": "sign flip at 0.35"
+    },
+    "walk04": {
+      "colrun_035": -66.6,
+      "colrun_050": -66.7
+    }
+  },
+  "carry_sentence_scope": {
+    "rule": "the carry sentence constrains BUILD, BLADE SIZE and ATTITUDE. Where the brief describes the weapon's own action, the action's position wins and the carry sentence must not be restated as a position.",
+    "evidence": "brief.md animation rules: \"Preserve the exact hood, robe, scythe, and body proportions\", \"The scythe must follow believable hand movement\", \"Never crop the scythe, hood, or robe\", \"Every frame must show a meaningful movement\" - no per-frame weapon position for the walk row.",
+    "walk": "no conflict: the brief puts no position on walk frames, so the row follows the approved master carry",
+    "example": "attack_1 per brief: \"The reaper pulls the scythe backward and performs a powerful sweeping slash.\" That action position wins; the prompt keeps the carry sentence only for build, blade size and attitude.",
+    "never_variable": "weapon size relative to the body, measured by the equipment gate as length, area and thickness"
+  },
+  "weapon_gate_declaration": {
+    "note_quotes": [
+      "\"the shaft runs vertical from his hand at hip height up past his shoulder\"",
+      "\"the blade head sits above his shoulder\"",
+      "\"the hook curves away from his head and stays clear of the hood and shoulders\""
+    ],
+    "quantities": {
+      "blade_above_shoulder": {
+        "kind": "position",
+        "measure": "blade mask top vs head anchor + 0.22 body",
+        "walk_values_px": [
+          246,
+          184,
+          228,
+          262,
+          199,
+          242,
+          223,
+          246
+        ],
+        "min_required": "> 0",
+        "spread_px": 78,
+        "verdict": "pass on all 8"
+      },
+      "blade_head_clearance": {
+        "kind": "position",
+        "measure": "gate.blade_head_clearance",
+        "min_px": 20,
+        "verdict": "pass on all 8",
+        "origin": "JUDGEMENT, not a measurement",
+        "note": "20 px was chosen as a floor while the row was being built. The approved master itself measures a gap of 71.0 px, and accepted walk frames measure 61 to 134 px, so 20 is a floor well under every accepted frame rather than a value derived from the art.",
+        "master_gap_px": 71.0,
+        "accepted_range_px": [
+          61,
+          134
+        ]
+      },
+      "weapon_size": {
+        "kind": "size",
+        "measure": "gate.equipment_check length/area/thickness vs master",
+        "verdict": "pass"
+      },
+      "haft_angle": {
+        "kind": "diagnostic",
+        "measure": "gate.haft_column_run min_frac 0.35 + gate.angle_delta",
+        "warn_deg": 15,
+        "verdict": "not a gate"
+      }
+    },
+    "why": "the note constrains where the scythe is, not what angle it is at; an angle gate cannot see a height claim (VOID WARRIOR: 187 px tip spread passed an angle gate)"
+  }
+}

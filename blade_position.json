@@ -1,0 +1,122 @@
+[
+  {
+    "frame": "01_r3",
+    "blade_px": 2912,
+    "blade_top": 94,
+    "blade_bottom": 278,
+    "blade_cy": 171,
+    "shoulder_y": 340,
+    "top_above_shoulder": 246,
+    "bottom_above_shoulder": 62,
+    "blade_x_span": [
+      674,
+      915
+    ],
+    "head_x": 512
+  },
+  {
+    "frame": "02_r2",
+    "blade_px": 2268,
+    "blade_top": 156,
+    "blade_bottom": 317,
+    "blade_cy": 224,
+    "shoulder_y": 340,
+    "top_above_shoulder": 184,
+    "bottom_above_shoulder": 23,
+    "blade_x_span": [
+      634,
+      849
+    ],
+    "head_x": 512
+  },
+  {
+    "frame": "03c2",
+    "blade_px": 2610,
+    "blade_top": 112,
+    "blade_bottom": 294,
+    "blade_cy": 185,
+    "shoulder_y": 340,
+    "top_above_shoulder": 228,
+    "bottom_above_shoulder": 46,
+    "blade_x_span": [
+      662,
+      874
+    ],
+    "head_x": 512
+  },
+  {
+    "frame": "04c1",
+    "blade_px": 3246,
+    "blade_top": 76,
+    "blade_bottom": 277,
+    "blade_cy": 158,
+    "shoulder_y": 338,
+    "top_above_shoulder": 262,
+    "bottom_above_shoulder": 61,
+    "blade_x_span": [
+      673,
+      927
+    ],
+    "head_x": 512
+  },
+  {
+    "frame": "05c1",
+    "blade_px": 1907,
+    "blade_top": 141,
+    "blade_bottom": 328,
+    "blade_cy": 209,
+    "shoulder_y": 340,
+    "top_above_shoulder": 199,
+    "bottom_above_shoulder": 12,
+    "blade_x_span": [
+      606,
+      812
+    ],
+    "head_x": 512
+  },
+  {
+    "frame": "06c3",
+    "blade_px": 2903,
+    "blade_top": 98,
+    "blade_bottom": 280,
+    "blade_cy": 177,
+    "shoulder_y": 340,
+    "top_above_shoulder": 242,
+    "bottom_above_shoulder": 60,
+    "blade_x_span": [
+      656,
+      891
+    ],
+    "head_x": 512
+  },
+  {
+    "frame": "07c1",
+    "blade_px": 2607,
+    "blade_top": 117,
+    "blade_bottom": 292,
+    "blade_cy": 191,
+    "shoulder_y": 340,
+    "top_above_shoulder": 223,
+    "bottom_above_shoulder": 48,
+    "blade_x_span": [
+      679,
+      899
+    ],
+    "head_x": 512
+  },
+  {
+    "frame": "08c2",
+    "blade_px": 2936,
+    "blade_top": 94,
+    "blade_bottom": 275,
+    "blade_cy": 171,
+    "shoulder_y": 340,
+    "top_above_shoulder": 246,
+    "bottom_above_shoulder": 65,
+    "blade_x_span": [
+      675,
+      917
+    ],
+    "head_x": 512
+  }
+]

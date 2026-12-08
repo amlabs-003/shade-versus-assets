@@ -1,0 +1,62 @@
+{
+  "walk/01": {
+    "file": "work/raws/walk/01_r3.png",
+    "md5": "bc4a88c58f68a4510dc7d6e52fceede6",
+    "thread": "https://www.meta.ai/prompt/9c12e03d-f93d-43ed-b11d-c29bc20e4137",
+    "accepted": "01_r3"
+  },
+  "walk/02": {
+    "file": "work/raws/walk/02_r2.png",
+    "md5": "b10b0b76bed173278d203ffb9e2006ce",
+    "thread": "https://www.meta.ai/prompt/deffa924-90e5-41a5-ac76-d2999072c190",
+    "accepted": "02_r2"
+  },
+  "walk/03": {
+    "file": "work/raws/walk/03c2.png",
+    "md5": "fd5a58b5bc69ff2c916a89e8f99552e5",
+    "thread": "https://www.meta.ai/prompt/37c74edc-8af6-4575-92de-b3475caae1c7",
+    "prompt": "prompts_chain/walk/03_redraw_823.txt",
+    "haft_colrun": -69.1,
+    "blade_gap": 117.0,
+    "scale": 0.459,
+    "superseded": "03c1 dc3c84ac: prompt dropped the spec clause \"weight on the front leg\" (POSE_BODY walk 3)"
+  },
+  "walk/04": {
+    "file": "work/raws/walk/04c1.png",
+    "md5": "140ce1a5cd8809a7322bb5e39fd9a0a8",
+    "thread": "https://www.meta.ai/prompt/1eec6787-4b4e-4df5-a1f3-be949520c874",
+    "accepted": "04c1"
+  },
+  "walk/05": {
+    "file": "work/raws/walk/05c1.png",
+    "md5": "d348fd1df9d8d8ab45cd98f3607ffe84",
+    "thread": "https://www.meta.ai/prompt/60c24fe1-7ddf-4f24-a66a-a538a133044f",
+    "accepted": "05c1"
+  },
+  "walk/06": {
+    "file": "work/raws/walk/06c3.png",
+    "md5": "cdab9e868a4294dd8f36840de68e3fcf",
+    "thread": "https://www.meta.ai/prompt/55e0a1b9-bbb8-41dc-bcc5-01f5891192a0",
+    "accepted": "06c3",
+    "rejected": [
+      "06c1 scale 0.315, blade clearance None",
+      "06c2 gap 19 (under 20)"
+    ]
+  },
+  "walk/07": {
+    "file": "work/raws/walk/07c1.png",
+    "md5": "9f981188726af3d908773098bcc85046",
+    "thread": "https://www.meta.ai/prompt/02e63dd4-f1c2-48f7-a249-ad872d238b8b",
+    "accepted": "07c1"
+  },
+  "walk/08": {
+    "file": "work/raws/walk/08c2.png",
+    "md5": "86f88566c5b7dd8394eb31c6e5f06c12",
+    "thread": "https://www.meta.ai/prompt/2ba95e2c-a50f-4351-97ff-b69c0caf9ff1",
+    "accepted": "08c2",
+    "rejected": [
+      "08c1 gap 11 (under 20)"
+    ]
+  },
+  "_gate": "visual carry vs row master + per-frame carry sentence + blade clearance >= 20 px; angle diagnostic only"
+}
