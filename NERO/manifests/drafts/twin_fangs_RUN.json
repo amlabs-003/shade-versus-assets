@@ -97,5 +97,20 @@
   },
   "superseded": "frames 3, 4 and 8 redrawn: the first pass rendered both blades gold and flame-lit. Frame 4 had no usable redraw on disk (the file was a byte-identical copy of the original) and was generated fresh.",
   "gates": "bottom 968, coverage, inside-canvas, matte and blade-material all pass on all 8"
+ },
+ "duplicate_check": {
+  "frames": 8,
+  "date": "2026-12-09",
+  "method": "every pair within the row compared on RGBA pixels; a duplicate is a byte-identical hash or a pair under 2.0 mean absolute RGB difference / under 1 percent of pixels differing by more than 8",
+  "closest_pair": [
+   6,
+   8
+  ],
+  "closest_mean_abs_rgb": 10.03,
+  "closest_pixel_share_over_8": [
+   24.6
+  ],
+  "duplicates_found": [],
+  "note": "a byte-identical copy reads 0.00, so the closest genuine pair being 7.6 or more is what makes this a test rather than an absence of evidence"
  }
 }

@@ -18,5 +18,20 @@
    127,
    160
   ]
+ },
+ "duplicate_check": {
+  "frames": 4,
+  "date": "2026-12-09",
+  "method": "every pair within the row compared on RGBA pixels; a duplicate is a byte-identical hash or a pair under 2.0 mean absolute RGB difference / under 1 percent of pixels differing by more than 8",
+  "closest_pair": [
+   1,
+   4
+  ],
+  "closest_mean_abs_rgb": 9.36,
+  "closest_pixel_share_over_8": [
+   22.7
+  ],
+  "duplicates_found": [],
+  "note": "a byte-identical copy reads 0.00, so the closest genuine pair being 7.6 or more is what makes this a test rather than an absence of evidence"
  }
 }
