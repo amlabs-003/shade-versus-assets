@@ -476,6 +476,22 @@ where the grip is refused: 6 of 6 void_spear IDLE frames and 6 of 6 soul_reaper 
 the fist test in `hand_locator` looks for an isolated 13 to 30 px bump on a haft with a clear body span,
 which a spear carrying a wide head does not present.
 
+Two decisions from 2026-12-08, recorded so they are not re-derived:
+
+The tip rule is the farthest weapon-component point from the grip, with no half-plane. A weapon carried
+across the body, the axe over the shoulder being the case in hand, puts its head behind the body core,
+so any rule that looks away from the core finds the pommel instead: doom_axe IDLE read 148.9, 174.4 and
+then 88.1 px that way, with the tip on the wrong end of the weapon.
+
+The fist test is the blocker, and it is real work rather than a threshold. `hand_locator` looks for an
+isolated bump of 13 to 30 px on a haft with a clear body span, which is a compact weapon on a shoulder;
+a haft carrying a long blade does not present that, and the grip is refused on 6 of 6 void_spear IDLE
+frames and 6 of 6 soul_reaper IDLE frames. Until a haft carrying a long blade yields a grip, there is no
+grip to tip number.
+
+So the blade check for now is the sheet and the eye, per row, which is how the drift was caught in the
+first place, and no number goes into a row record until there is one that means something.
+
 Next, in order: take the tip as the farthest weapon-component point from the grip with no half-plane,
 fix the fist test so a haft carrying a long blade still yields a grip, then report grip to tip per frame
 with the spread and the worst frame for all four families, with the sheet alongside, before anything is
