@@ -227,28 +227,28 @@
     }
   },
   "effects": {
-    "void_dominion_energy": {
+    "void_dominion_energy.png": {
       "file": "effects/void_dominion_energy.png"
     },
-    "void_weapon_transformation": {
+    "void_weapon_transformation.png": {
       "file": "effects/void_weapon_transformation.png"
     },
-    "massive_void_slash": {
+    "massive_void_slash.png": {
       "file": "effects/massive_void_slash.png"
     },
-    "purple_void_explosion": {
+    "purple_void_explosion.png": {
       "file": "effects/purple_void_explosion.png"
     },
-    "dark_energy_shockwave": {
+    "dark_energy_shockwave.png": {
       "file": "effects/dark_energy_shockwave.png"
     },
-    "floating_void_particles": {
+    "floating_void_particles.png": {
       "file": "effects/floating_void_particles.png"
     },
-    "void_block_effect": {
+    "void_block_effect.png": {
       "file": "effects/void_block_effect.png"
     },
-    "void_death_effect": {
+    "void_death_effect.png": {
       "file": "effects/void_death_effect.png"
     }
   },
@@ -362,5 +362,6 @@
       "zip": "release zip"
     },
     "note": "Frames only. Do not treat this pack as playable while pack_complete is false."
-  }
+  },
+  "effect_definitions": "effects/effects.json"
 }

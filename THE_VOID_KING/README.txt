@@ -11,7 +11,10 @@ WHAT IS FINISHED AND IN THIS FOLDER
 - manifest.json - the 15-key manifest: frame size, ground line, facing, scale note, per
   animation frame count / fps / loop flag, the sheet, contact sheet and video path for every
   row, the effect list, and a status block that reports frames present against frames
-  expected for every row.
+  expected for every row. The effect list in the manifest is only the eight file paths;
+  each effect's anchor, z-order, blend mode and lifecycle live in effects/effects.json,
+  which the manifest points at with effect_definitions. The manifest is an index, the
+  effects file is the data.
 - README.txt - this file.
 
 BASE LAYERS (base/, 1024x1024, ground line y = 988)
