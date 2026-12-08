@@ -542,18 +542,20 @@ def align_offset(ref_mask, mask, max_shift=MAX_ALIGN_PX):
     whatever the content box held. Both are shifts. Nothing here rotates or scales, so a pose that
     really moved still moves.
     """
-    best, best_shift = None, 0
     h, w = mask.shape
-    for d in range(-max_shift, max_shift + 1):
+
+    def score_of(d):
         moved = np.zeros_like(mask)
         if d >= 0:
             moved[:, d:w] = mask[:, 0:w - d]
         else:
             moved[:, 0:w + d] = mask[:, -d:w]
-        score = int(np.logical_xor(ref_mask, moved).sum())
-        if best is None or score < best:
-            best, best_shift = score, d
-    return best_shift
+        return int(np.logical_xor(ref_mask, moved).sum())
+
+    coarse = range(-max_shift, max_shift + 1, 4)
+    best_d = min(coarse, key=score_of)
+    fine = range(max(-max_shift, best_d - 3), min(max_shift, best_d + 3) + 1)
+    return min(fine, key=score_of)
 
 
 def align_frames(frames, family=None):
