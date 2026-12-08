@@ -11,10 +11,11 @@ WHAT IS FINISHED AND IN THIS FOLDER
 - manifest.json - the 15-key manifest: frame size, ground line, facing, scale note, per
   animation frame count / fps / loop flag, the sheet, contact sheet and video path for every
   row, the effect list, and a status block that reports frames present against frames
-  expected for every row. The effect list in the manifest is only the eight file paths;
-  each effect's anchor, z-order, blend mode and lifecycle live in effects/effects.json,
-  which the manifest points at with effect_definitions. The manifest is an index, the
-  effects file is the data.
+  expected for every row. The manifest's effects block is a map from effect file name to {file}: void_dominion_energy.png,
+  void_weapon_transformation.png, massive_void_slash.png, purple_void_explosion.png,
+  dark_energy_shockwave.png, floating_void_particles.png, void_block_effect.png and
+  void_death_effect.png, each pointing at effects/<name>.png. Each effect's anchor, z-order, blend
+  mode and lifecycle live in effects/effects.json, which the manifest names in effect_definitions.
 - README.txt - this file.
 
 BASE LAYERS (base/, 1024x1024, ground line y = 988)
@@ -70,16 +71,41 @@ the ground contact do not drift between frames. The browser app was used one fra
 each frame in its own thread, with the frame's own tag in the prompt so the draw could be tied
 back to the row it was made for.
 
-THE GATE EVERY FRAME PASSED
+THE GATES EVERY FRAME WAS CHECKED AGAINST
 - identity against the master: same crown, same plate breakup, same single wide blade.
 - the crown reads as three or four floating components with nothing floating above the head line.
 - three palm-sized dark stone slabs hang at his left plus at most one small fragment at his right.
 - slab widths are checked against the row median; anything outside about 2:1 is a redraw, not a trim.
 - the weapon tip sits about 1 px above the ground line on grounded frames.
 - no clipping at any edge of the frame.
-A frame that failed one of these was redrawn once, and only for a structural failure: no slabs at
-all, slabs outside the width band, the blade across the face, a malformed head, a clipped frame,
-a crown in the wrong material, or an energy trail or debris spray welded to the character.
+A frame that failed one of these was redrawn once, and only for a structural failure.
+
+WHAT THE FINAL AUTOMATED VERIFY REPORTED (run row by row on the shipped frames)
+The verify pass did not come back clean. It reported these, and nothing else:
+1. "Enclosed magenta-family pocket" on the frames listed below. These were looked at on bright green
+   (jump/05 and special_attack/08 by eye, and an enclosed-background test on all 80 frames): there is
+   no hole in the matte and no background shows through a body. The pockets are purple crack glow
+   inside a closed silhouette and small enclosed gaps between the blade, arm, torso and crown.
+   Accepted as warnings, no frame was reworked for them.
+  idle            01, 02, 04, 05, 06
+  walk            02, 03, 06, 07, 08
+  run             01, 02, 03, 04, 05, 06, 07, 08
+  attack_1        01, 02, 04, 05, 06
+  attack_2        01, 02, 03, 04, 05, 06, 07, 08
+  hit             01, 02, 03
+  block           01, 02, 03, 04
+  jump            01, 02, 03, 04, 05, 06
+  special_attack  01, 02, 03, 04, 05, 06, 07, 08, 10
+  victory         01, 02, 03, 04, 06
+  fall            01, 02, 03, 04
+  get_up          01, 02, 03, 04, 05
+  death           01, 02, 03, 04, 05, 06
+2. "Holds more than one character" on get_up/01, death/05 and death/06: the body is lying down and
+   spans the frame, so the wide-component ceiling reads it as two figures. One figure per frame.
+3. The pale neutral rim warning on all 80 frames: the void crack glow on the
+   silhouette edge, consistent across the set.
+4. One real fix: special_attack/08 had a single stray alpha pixel on the left edge of the canvas.
+   It was cleared and the row's sheet, contact sheet and video were rebuilt.
 
 HONEST NOTES ON INDIVIDUAL FRAMES
 - run/07 and run/08 each carry two small fragments on the right instead of one. Their slab widths
