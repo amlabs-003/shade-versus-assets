@@ -31,7 +31,12 @@ FRAMES_DIR = os.path.join(N, "prompts", "frames")
 COMPACT_DIR = os.path.join(N, "prompts", "compact", "frames")
 ANIM_FRAMES = {a[0]: a[1] for a in D.ANIMATIONS}
 # families whose prompt text is written by build_prompts.py and carries the spec's own weapon head
-BUILDER_FAMILIES = {"doom_axe", "war_hammer", "war_claws", "twinblade"}
+BUILDER_FAMILIES = {"doom_axe", "war_hammer", "war_claws", "twinblade", "void_spear"}
+# shadow_blade and twin_fangs are not in it: their generator derives the hand and the blade head
+# from the joints and the reach, so those values are checked by check_derived against the
+# generator itself rather than against frame_spec's direct numbers. Every other family that has
+# prompts in prompts/frames is compared here, because a family missing from this set has its
+# hand and head skipped, which is a green result for a number nobody measured.
 
 PATTERNS = [
     ("sh", r"shoulder \+(-?\d+\.?\d*) raised forward", float, 0.15),
