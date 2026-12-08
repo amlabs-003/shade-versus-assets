@@ -225,5 +225,22 @@
   ],
   "frames_that_fit_at_body_1005": 3,
   "frames_that_fit_at_body_933": 0
+ },
+ "scale_consistency": {
+  "question": "are the 24 raws of this family drawn at one scale, or do they disagree?",
+  "evidence": "all 24 raws bottom-aligned at the sole with a line at 900 raw px above it (sheet scale_check_void_spear.png): the spear reads the same length and the head the same size in every frame, while the crowns move with the poses",
+  "head_test": {
+   "ATTACK_2 frame 1": {
+    "widest hair px": 157,
+    "below ink top px": 225
+   },
+   "ATTACK_1 frame 1": {
+    "widest hair px": 144,
+    "below ink top px": 205
+   },
+   "difference_pct": 9.0,
+   "precision": "the hair is the least rigid part of the silhouette, so 9 percent is the honest precision of the only rigid-part test available, and it is not a proof of one scale"
+  },
+  "conclusion": "one drawing scale. The body-height spread is pose, crouch and lunge and leg spread, so a family scale is the right mechanism and per-frame normalisation at paste time would be wrong"
  }
 }
