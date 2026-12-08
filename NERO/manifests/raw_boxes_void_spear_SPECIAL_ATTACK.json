@@ -1,0 +1,269 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/SPECIAL_ATTACK",
+ "frames_count": 10,
+ "what": "raw figure bounding boxes, one entry per drawn frame, for the family-scale rule foundation owns",
+ "coordinate_system": "raw render pixels, origin top left, x right, y down; every raw is 1254x1254 RGBA on transparent, not white-background RGB",
+ "figure_rule": "figure = every pixel whose alpha is above 8, which is the render's own silhouette. The weapon is part of the figure where it is gripped, so these boxes include it where it extends past the body: on ATTACK_1 f01 the spear tip sits 145 px above the head and on f06 87 px. A box that excludes the weapon needs the row-mass measure, not this one.",
+ "shadow_rule": "no contact shadow to remove: these raws arrive with their own alpha, so there is no white background to key and no grey smear to subtract. The doom_axe rule's own colour test (light grey, min RGB 150..234, max-min 14 or less, within 45 px above the lowest dark pixel) returns zero pixels on every frame here, which is the evidence that the shadow stage is a no-op on alpha raws.",
+ "measured_by": "task agent (void spear lane), 2026-12-09, from the raw renders these three rows were built from",
+ "rows": [
+  {
+   "row": "SPECIAL_ATTACK",
+   "animation": "SPECIAL_ATTACK",
+   "strip": "NERO/anim/void_spear/anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/01_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      64,
+      88,
+      1202,
+      1185
+     ],
+     "bbox_including_shadow": [
+      64,
+      88,
+      1202,
+      1185
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 320743
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/02_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      32,
+      54,
+      1220,
+      1180
+     ],
+     "bbox_including_shadow": [
+      32,
+      54,
+      1220,
+      1180
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 319938
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/03_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      52,
+      57,
+      1217,
+      1194
+     ],
+     "bbox_including_shadow": [
+      52,
+      57,
+      1217,
+      1194
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 331972
+    },
+    {
+     "frame": "f04",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/04_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      20,
+      232,
+      1238,
+      1099
+     ],
+     "bbox_including_shadow": [
+      20,
+      232,
+      1238,
+      1099
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 279857
+    },
+    {
+     "frame": "f05",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/05_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      26,
+      195,
+      1229,
+      1129
+     ],
+     "bbox_including_shadow": [
+      26,
+      195,
+      1229,
+      1129
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 311160
+    },
+    {
+     "frame": "f06",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/06_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      22,
+      207,
+      1246,
+      1125
+     ],
+     "bbox_including_shadow": [
+      22,
+      207,
+      1246,
+      1125
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 315455
+    },
+    {
+     "frame": "f07",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/07_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      37,
+      168,
+      1226,
+      1145
+     ],
+     "bbox_including_shadow": [
+      37,
+      168,
+      1226,
+      1145
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 310254
+    },
+    {
+     "frame": "f08",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/08_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      31,
+      245,
+      1247,
+      1070
+     ],
+     "bbox_including_shadow": [
+      31,
+      245,
+      1247,
+      1070
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 279837
+    },
+    {
+     "frame": "f09",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/09_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      40,
+      200,
+      1233,
+      1132
+     ],
+     "bbox_including_shadow": [
+      40,
+      200,
+      1233,
+      1132
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 303635
+    },
+    {
+     "frame": "f10",
+     "raw": "NERO/raws/void_spear/SPECIAL_ATTACK/10_raw.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      86,
+      124,
+      1236,
+      1161
+     ],
+     "bbox_including_shadow": [
+      86,
+      124,
+      1236,
+      1161
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": false,
+     "shadow_px": 0,
+     "shadow_bbox": null,
+     "ink_px": 273312
+    }
+   ]
+  }
+ ]
+}
