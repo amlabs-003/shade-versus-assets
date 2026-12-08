@@ -6,6 +6,34 @@ sole on every frame, print scale 0.379. Faces right, one dark corrupted sword, n
 ## Row lengths (stated, not implied)
 idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6 | attack_2 8
 
+## Rules
+
+### The wording rule (main, 05:10)
+Name the arms and the grip. "Both arms drawn back with both hands on the grip beside the right shoulder"
+moved the blade; six pose-attitude phrasings ("wind up", "swing down", "blade above the head") returned the
+master's hanging carry every time. Any row that changes where the sword is gets arm-led wording: which
+shoulder the hands start from, both hands on the grip, and where the tip points. This is a rule, not a note.
+
+### Head-height scale (main, 05:10)
+Ingest normalises crown-to-sole on the alpha bbox, and the cape and a raised blade both inflate it. Every row
+is re-scaled on HEAD HEIGHT against the master's own ratio (master head 208 px on a 951 px body = 73.9 px on
+the pack's 338 px body) with the feet kept on the ground line. Head range per row, as drawn:
+
+| row | frames | head px |
+|---|---|---|
+| idle | 6 | 81-87 |
+| walk | 8 | 79-95 |
+| run | 8 | 75-78 |
+| block | 4 | 80-91 |
+| attack_1 | 5 | 80-93 |
+| hit | 2 | 81-89 |
+| jump | 6 | 76-82 |
+| attack_2 | 8 | 73-74 (rescaled) |
+
+The seven rows above attack_2 are the pre-fix draws, which is why they run 75-95. They are queued for the
+same mechanical rescale LAST, after the remaining rows and the effects (main 05:10); if the rescale ever
+needs a regeneration rather than a scale, it stops and reports instead.
+
 ## Rows complete and gated (47 frames)
 - idle 6/6 - blade angle, band +/-10 of the 47.2 deg master: 47.4, 47.5, 49.6, 39.6, 42.3, 54.7
 - walk 8/8 - tip height above the ground line, band 0..169 px; reads as a walk cycle on the strip
