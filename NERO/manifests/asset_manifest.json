@@ -10,8 +10,8 @@
   },
   "counts": {
     "assets_total": 197,
-    "delivered": 42,
-    "planned": 155,
+    "delivered": 65,
+    "planned": 132,
     "by_category": {
       "animation_sheet": 104,
       "armor": 15,
@@ -21,7 +21,7 @@
       "weapon": 24
     },
     "by_category_delivered": {
-      "animation_sheet": 0,
+      "animation_sheet": 23,
       "armor": 15,
       "character_base": 3,
       "effect": 0,
@@ -1664,10 +1664,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear IDLE sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 2577900
+      }
     },
     {
       "id": "anim_void_spear_WALK",
@@ -1678,10 +1683,15 @@
       "expected_width": 8192,
       "expected_height": 1024,
       "frame_count": 8,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear WALK sheet, 8 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 8192,
+        "height": 1024,
+        "frame_count": 8,
+        "bytes": 3390395
+      }
     },
     {
       "id": "anim_void_spear_RUN",
@@ -1692,10 +1702,15 @@
       "expected_width": 8192,
       "expected_height": 1024,
       "frame_count": 8,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear RUN sheet, 8 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 8192,
+        "height": 1024,
+        "frame_count": 8,
+        "bytes": 4151481
+      }
     },
     {
       "id": "anim_void_spear_BLOCK",
@@ -1706,10 +1721,15 @@
       "expected_width": 4096,
       "expected_height": 1024,
       "frame_count": 4,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear BLOCK sheet, 4 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 4096,
+        "height": 1024,
+        "frame_count": 4,
+        "bytes": 2385464
+      }
     },
     {
       "id": "anim_void_spear_HIT",
@@ -1720,10 +1740,15 @@
       "expected_width": 3072,
       "expected_height": 1024,
       "frame_count": 3,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear HIT sheet, 3 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 3072,
+        "height": 1024,
+        "frame_count": 3,
+        "bytes": 1594549
+      }
     },
     {
       "id": "anim_void_spear_ATTACK_1",
@@ -1776,10 +1801,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear JUMP sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 1968628
+      }
     },
     {
       "id": "anim_void_spear_FALL",
@@ -1790,10 +1820,15 @@
       "expected_width": 4096,
       "expected_height": 1024,
       "frame_count": 4,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear FALL sheet, 4 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 4096,
+        "height": 1024,
+        "frame_count": 4,
+        "bytes": 1275519
+      }
     },
     {
       "id": "anim_void_spear_GET_UP",
@@ -1804,10 +1839,15 @@
       "expected_width": 5120,
       "expected_height": 1024,
       "frame_count": 5,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear GET_UP sheet, 5 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 5120,
+        "height": 1024,
+        "frame_count": 5,
+        "bytes": 1667319
+      }
     },
     {
       "id": "anim_void_spear_DEATH",
@@ -1818,10 +1858,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear DEATH sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 1731025
+      }
     },
     {
       "id": "anim_void_spear_VICTORY",
@@ -1832,10 +1877,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear VICTORY sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 1541227
+      }
     },
     {
       "id": "anim_soul_reaper_IDLE",
@@ -1846,10 +1896,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper IDLE sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 2019800
+      }
     },
     {
       "id": "anim_soul_reaper_WALK",
@@ -1860,10 +1915,15 @@
       "expected_width": 8192,
       "expected_height": 1024,
       "frame_count": 8,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper WALK sheet, 8 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 8192,
+        "height": 1024,
+        "frame_count": 8,
+        "bytes": 3130505
+      }
     },
     {
       "id": "anim_soul_reaper_RUN",
@@ -1874,10 +1934,15 @@
       "expected_width": 8192,
       "expected_height": 1024,
       "frame_count": 8,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper RUN sheet, 8 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 8192,
+        "height": 1024,
+        "frame_count": 8,
+        "bytes": 4291327
+      }
     },
     {
       "id": "anim_soul_reaper_BLOCK",
@@ -1888,10 +1953,15 @@
       "expected_width": 4096,
       "expected_height": 1024,
       "frame_count": 4,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper BLOCK sheet, 4 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 4096,
+        "height": 1024,
+        "frame_count": 4,
+        "bytes": 1950662
+      }
     },
     {
       "id": "anim_soul_reaper_HIT",
@@ -1902,10 +1972,15 @@
       "expected_width": 3072,
       "expected_height": 1024,
       "frame_count": 3,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper HIT sheet, 3 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 3072,
+        "height": 1024,
+        "frame_count": 3,
+        "bytes": 1475374
+      }
     },
     {
       "id": "anim_soul_reaper_ATTACK_1",
@@ -1916,10 +1991,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper ATTACK_1 sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 2781036
+      }
     },
     {
       "id": "anim_soul_reaper_ATTACK_2",
@@ -1930,10 +2010,15 @@
       "expected_width": 8192,
       "expected_height": 1024,
       "frame_count": 8,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper ATTACK_2 sheet, 8 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 8192,
+        "height": 1024,
+        "frame_count": 8,
+        "bytes": 3004277
+      }
     },
     {
       "id": "anim_soul_reaper_SPECIAL_ATTACK",
@@ -1944,10 +2029,15 @@
       "expected_width": 10240,
       "expected_height": 1024,
       "frame_count": 10,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper SPECIAL_ATTACK sheet, 10 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 10240,
+        "height": 1024,
+        "frame_count": 10,
+        "bytes": 3716965
+      }
     },
     {
       "id": "anim_soul_reaper_JUMP",
@@ -1958,10 +2048,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper JUMP sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 1774023
+      }
     },
     {
       "id": "anim_soul_reaper_FALL",
@@ -1972,10 +2067,15 @@
       "expected_width": 4096,
       "expected_height": 1024,
       "frame_count": 4,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper FALL sheet, 4 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 4096,
+        "height": 1024,
+        "frame_count": 4,
+        "bytes": 1492086
+      }
     },
     {
       "id": "anim_soul_reaper_GET_UP",
@@ -1986,10 +2086,15 @@
       "expected_width": 5120,
       "expected_height": 1024,
       "frame_count": 5,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper GET_UP sheet, 5 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 5120,
+        "height": 1024,
+        "frame_count": 5,
+        "bytes": 1777321
+      }
     },
     {
       "id": "anim_soul_reaper_DEATH",
@@ -2000,10 +2105,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper DEATH sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 2421013
+      }
     },
     {
       "id": "anim_soul_reaper_VICTORY",
@@ -2014,10 +2124,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Soul Reaper VICTORY sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 1621550
+      }
     },
     {
       "id": "anim_war_hammer_IDLE",

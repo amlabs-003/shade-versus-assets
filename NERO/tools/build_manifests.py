@@ -48,6 +48,16 @@ def weapon_path(fam, tier):
 def anim_path(fam, anim, frames):
     return f"anim/{fam}/anim_{fam}_{anim}_{frames}x1024_v01.png"
 
+def sheet_measure(fam, anim, frames):
+    """Measure a built sheet on disk: None when the sheet does not exist."""
+    p = os.path.join(N, anim_path(fam, anim, frames))
+    if not os.path.exists(p):
+        return None
+    from PIL import Image
+    with Image.open(p) as im:
+        w, h = im.size
+    return {"width": w, "height": h, "frame_count": w // 1024, "bytes": os.path.getsize(p)}
+
 def fx_path(fam, fx):
     return f"effects/{fam}/fx_{fx}_v01.png"
 
@@ -156,12 +166,13 @@ for f in D.WEAPONS:
 # planned animation sheets: the full production target, one entry per sheet
 for f in D.WEAPONS:
     for a in D.ANIMATIONS:
+        sm = sheet_measure(f["id"], a[0], a[1])
         add(id=f"anim_{f['id']}_{a[0]}", category="animation_sheet", kind="sheet", family=f["id"],
             path=anim_path(f["id"], a[0], a[1]), expected_width=a[1] * 1024, expected_height=1024,
-            frame_count=a[1], status="planned",
-            reason="frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+            frame_count=a[1], status="delivered" if sm else "planned",
+            reason=None if sm else "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
             description=f"{f['name']} {a[0]} sheet, {a[1]} frames of 1024x1024 in one horizontal row",
-            measured=None)
+            measured=sm)
 
 for f in D.WEAPONS:
     for fx in f["effects"]:
@@ -302,7 +313,9 @@ for f in D.WEAPONS:
         "tiers": tiers,
         "animation_sheets": [
             {"animation": a[0], "frames": a[1], "path": anim_path(f["id"], a[0], a[1]),
-             "expected_width": a[1] * 1024, "expected_height": 1024, "status": "planned"}
+             "expected_width": a[1] * 1024, "expected_height": 1024,
+             "status": "delivered" if sheet_measure(f["id"], a[0], a[1]) else "planned",
+             "measured": sheet_measure(f["id"], a[0], a[1])}
             for a in D.ANIMATIONS
         ],
         "frames_total": sum(a[1] for a in D.ANIMATIONS),

@@ -190,8 +190,8 @@ def main():
                        "blob_count": len(blobs), "blobs": [b["n"] for b in blobs[:4]],
                        "dropped_fragments": c["dropped"]})
 
-    anim_dir = os.path.join(N, "weapons", a.family, "anim")
-    out = os.path.join(anim_dir, f"{a.family}_{a.anim}_{a.frames}f_{a.tier}_v01.png")
+    anim_dir = os.path.join(N, "anim", a.family)
+    out = os.path.join(anim_dir, f"anim_{a.family}_{a.anim}_{a.frames}x1024_v01.png")
     os.makedirs(anim_dir, exist_ok=True)
     prev = os.path.join(ROOT, "NERO", "previews", f"anim_{a.family}_{a.anim}.png")
     if not a.dry_run:

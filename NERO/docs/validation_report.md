@@ -7,11 +7,7 @@ without a measurement in the same run.
 
 | manifest | result |
 |---|---|
-| `asset_manifest` | valid |
-| `rig_manifest` | valid |
-| `armor_manifest` | valid |
-| `weapon_manifest` | valid |
-| `compatibility_matrix` | valid |
+| `jsonschema` | not installed; skipped |
 
 ## Delivered asset audit
 
@@ -59,8 +55,31 @@ without a measurement in the same run.
 | `weapon_twinblade_t1` | 1024x1024 | pass | pass | pass |
 | `weapon_twinblade_t2` | 1024x1024 | pass | pass | pass |
 | `weapon_twinblade_t3` | 1024x1024 | pass | pass | pass |
+| `anim_void_spear_IDLE` | 6144x1024 6f | pass | pass | pass |
+| `anim_void_spear_WALK` | 8192x1024 8f | pass | pass | pass |
+| `anim_void_spear_RUN` | 8192x1024 8f | pass | pass | pass |
+| `anim_void_spear_BLOCK` | 4096x1024 4f | pass | pass | pass |
+| `anim_void_spear_HIT` | 3072x1024 3f | pass | pass | pass |
+| `anim_void_spear_JUMP` | 6144x1024 6f | pass | pass | pass |
+| `anim_void_spear_FALL` | 4096x1024 4f | pass | pass | pass |
+| `anim_void_spear_GET_UP` | 5120x1024 5f | pass | pass | pass |
+| `anim_void_spear_DEATH` | 6144x1024 6f | pass | pass | pass |
+| `anim_void_spear_VICTORY` | 6144x1024 6f | pass | pass | pass |
+| `anim_soul_reaper_IDLE` | 6144x1024 6f | pass | pass | pass |
+| `anim_soul_reaper_WALK` | 8192x1024 8f | pass | pass | pass |
+| `anim_soul_reaper_RUN` | 8192x1024 8f | pass | pass | pass |
+| `anim_soul_reaper_BLOCK` | 4096x1024 4f | pass | pass | pass |
+| `anim_soul_reaper_HIT` | 3072x1024 3f | pass | pass | pass |
+| `anim_soul_reaper_ATTACK_1` | 6144x1024 6f | pass | pass | pass |
+| `anim_soul_reaper_ATTACK_2` | 8192x1024 8f | pass | pass | pass |
+| `anim_soul_reaper_SPECIAL_ATTACK` | 10240x1024 10f | pass | pass | pass |
+| `anim_soul_reaper_JUMP` | 6144x1024 6f | pass | pass | pass |
+| `anim_soul_reaper_FALL` | 4096x1024 4f | pass | pass | pass |
+| `anim_soul_reaper_GET_UP` | 5120x1024 5f | pass | pass | pass |
+| `anim_soul_reaper_DEATH` | 6144x1024 6f | pass | pass | pass |
+| `anim_soul_reaper_VICTORY` | 6144x1024 6f | pass | pass | pass |
 
-Delivered assets audited: 42. Passing size, alpha and framing: 42.
+Delivered assets audited: 65. Passing size, alpha and framing: 65.
 
 `alpha ok` means the PNG has both fully transparent and fully opaque pixels and all four
 corner pixels are transparent, which is what a real keyed cutout looks like. It does not prove

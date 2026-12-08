@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit the NERO library: schemas, declared paths, dimensions, alpha, and the
 overview sheets. Writes docs/validation_report.md and previews/*.png."""
-import os, sys, json, glob
+import hashlib, os, sys, json, glob
 import numpy as np
 from PIL import Image
 
@@ -18,7 +18,7 @@ def line(s=""):
 # 1. schema validation
 schema_status = []
 try:
-    import jsonschema
+    import json, hashlibschema
     for name in ("asset_manifest", "rig_manifest", "armor_manifest", "weapon_manifest", "compatibility_matrix"):
         man = json.load(open(os.path.join(N, f"manifests/{name}.json")))
         sch = json.load(open(os.path.join(N, f"schemas/{name}.schema.json")))
@@ -43,6 +43,26 @@ for a in asset["assets"]:
         continue
     im = Image.open(p)
     arr = np.array(im.convert("RGBA"))
+    if a["category"] == "animation_sheet":
+        frames = a["frame_count"]
+        size_ok = im.size == (a["expected_width"], a["expected_height"])
+        per_ok, dup, seen = True, 0, {}
+        for k in range(frames):
+            cell = arr[:, k * 1024:(k + 1) * 1024]
+            al = cell[:, :, 3]
+            tr, op = int((al == 0).sum()), int((al == 255).sum())
+            cs = [int(al[0, 0]), int(al[0, -1]), int(al[-1, 0]), int(al[-1, -1])]
+            if not (tr > 0 and op > 0 and max(cs) == 0):
+                per_ok = False
+            h = hashlib.sha256(cell.tobytes()).hexdigest()
+            if h in seen:
+                dup += 1
+            seen[h] = k
+        rows.append((a["id"], f"{im.size[0]}x{im.size[1]} {frames}f",
+                     "pass" if size_ok else "FAIL",
+                     "pass" if per_ok else "FAIL",
+                     "pass" if dup == 0 else f"FAIL {dup} duplicate frame(s)"))
+        continue
     alpha = arr[:, :, 3]
     transparent = int((alpha == 0).sum())
     opaque = int((alpha == 255).sum())

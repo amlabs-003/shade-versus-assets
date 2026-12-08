@@ -36,8 +36,8 @@ NERO/
 
 - Manifests: all five written and schema-validated.
 - Assets contracted in `asset_manifest.json`: 197.
-- Delivered and measured: 42.
-- Planned: 155 (animation sheets, effect layers, armor component PNGs, form previews).
+- Delivered and measured: 65.
+- Planned: 132 (animation sheets, effect layers, armor component PNGs, form previews).
 
 Delivered means the file exists at the declared path and its width, height, colour mode,
 alpha coverage and SHA-256 are measured and stored in the manifest. Planned means the path and
@@ -160,8 +160,15 @@ the reference does not show any.
   layer set. The contract is fixed; the fit is still to be verified against real layers.
 - Weapon grip anchors are declared nominal per family. The exact grip pixel is measured when a
   family's sheets are cut, and then written back into `weapon_manifest.json`.
-- No animation sheet, effect layer, armor component PNG or assembled preview exists yet. All of
-  them are contracted with fixed paths and frame counts and marked planned.
+- No effect layer, armor component PNG or assembled form preview exists yet. All of them are
+  contracted with fixed paths and marked planned.
+- Animation sheets are model-authored rows, not hand-animated frames: the image model draws the
+  row and build_anim_sheets.py keys it, splits it and normalises every frame onto the rig.
+  Identity is anchored to the reference images, but the in-between motion is the model's.
+- Wide-motion rows are the known failure: the model draws neighbouring figures overlapping, so
+  the split drags a limb or cloak from the next pose into a frame. Void Spear ATTACK_1, ATTACK_2
+  and SPECIAL_ATTACK are held back for that reason. The next attempt generates one pose per
+  generation and composes the row.
 
 ## Regenerating
 

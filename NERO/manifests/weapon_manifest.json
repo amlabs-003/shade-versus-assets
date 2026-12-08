@@ -162,7 +162,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "WALK",
@@ -170,7 +171,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "RUN",
@@ -178,7 +180,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_RUN_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "BLOCK",
@@ -186,7 +189,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "HIT",
@@ -194,7 +198,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_HIT_3x1024_v01.png",
           "expected_width": 3072,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_1",
@@ -202,7 +207,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_ATTACK_1_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_2",
@@ -210,7 +216,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_ATTACK_2_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "SPECIAL_ATTACK",
@@ -218,7 +225,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png",
           "expected_width": 10240,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "JUMP",
@@ -226,7 +234,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_JUMP_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "FALL",
@@ -234,7 +243,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_FALL_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "GET_UP",
@@ -242,7 +252,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_GET_UP_5x1024_v01.png",
           "expected_width": 5120,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "DEATH",
@@ -250,7 +261,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_DEATH_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "VICTORY",
@@ -258,7 +270,8 @@
           "path": "anim/shadow_blade/anim_shadow_blade_VICTORY_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         }
       ],
       "frames_total": 80
@@ -415,7 +428,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "WALK",
@@ -423,7 +437,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_WALK_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "RUN",
@@ -431,7 +446,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "BLOCK",
@@ -439,7 +455,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "HIT",
@@ -447,7 +464,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_HIT_3x1024_v01.png",
           "expected_width": 3072,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_1",
@@ -455,7 +473,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_ATTACK_1_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_2",
@@ -463,7 +482,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_ATTACK_2_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "SPECIAL_ATTACK",
@@ -471,7 +491,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_SPECIAL_ATTACK_10x1024_v01.png",
           "expected_width": 10240,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "JUMP",
@@ -479,7 +500,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_JUMP_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "FALL",
@@ -487,7 +509,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_FALL_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "GET_UP",
@@ -495,7 +518,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_GET_UP_5x1024_v01.png",
           "expected_width": 5120,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "DEATH",
@@ -503,7 +527,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_DEATH_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "VICTORY",
@@ -511,7 +536,8 @@
           "path": "anim/twin_fangs/anim_twin_fangs_VICTORY_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         }
       ],
       "frames_total": 80
@@ -673,7 +699,13 @@
           "path": "anim/void_spear/anim_void_spear_IDLE_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 6144,
+            "height": 1024,
+            "frame_count": 6,
+            "bytes": 2577900
+          }
         },
         {
           "animation": "WALK",
@@ -681,7 +713,13 @@
           "path": "anim/void_spear/anim_void_spear_WALK_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 8192,
+            "height": 1024,
+            "frame_count": 8,
+            "bytes": 3390395
+          }
         },
         {
           "animation": "RUN",
@@ -689,7 +727,13 @@
           "path": "anim/void_spear/anim_void_spear_RUN_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 8192,
+            "height": 1024,
+            "frame_count": 8,
+            "bytes": 4151481
+          }
         },
         {
           "animation": "BLOCK",
@@ -697,7 +741,13 @@
           "path": "anim/void_spear/anim_void_spear_BLOCK_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 4096,
+            "height": 1024,
+            "frame_count": 4,
+            "bytes": 2385464
+          }
         },
         {
           "animation": "HIT",
@@ -705,7 +755,13 @@
           "path": "anim/void_spear/anim_void_spear_HIT_3x1024_v01.png",
           "expected_width": 3072,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 3072,
+            "height": 1024,
+            "frame_count": 3,
+            "bytes": 1594549
+          }
         },
         {
           "animation": "ATTACK_1",
@@ -713,7 +769,8 @@
           "path": "anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_2",
@@ -721,7 +778,8 @@
           "path": "anim/void_spear/anim_void_spear_ATTACK_2_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "SPECIAL_ATTACK",
@@ -729,7 +787,8 @@
           "path": "anim/void_spear/anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png",
           "expected_width": 10240,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "JUMP",
@@ -737,7 +796,13 @@
           "path": "anim/void_spear/anim_void_spear_JUMP_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 6144,
+            "height": 1024,
+            "frame_count": 6,
+            "bytes": 1968628
+          }
         },
         {
           "animation": "FALL",
@@ -745,7 +810,13 @@
           "path": "anim/void_spear/anim_void_spear_FALL_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 4096,
+            "height": 1024,
+            "frame_count": 4,
+            "bytes": 1275519
+          }
         },
         {
           "animation": "GET_UP",
@@ -753,7 +824,13 @@
           "path": "anim/void_spear/anim_void_spear_GET_UP_5x1024_v01.png",
           "expected_width": 5120,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 5120,
+            "height": 1024,
+            "frame_count": 5,
+            "bytes": 1667319
+          }
         },
         {
           "animation": "DEATH",
@@ -761,7 +838,13 @@
           "path": "anim/void_spear/anim_void_spear_DEATH_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 6144,
+            "height": 1024,
+            "frame_count": 6,
+            "bytes": 1731025
+          }
         },
         {
           "animation": "VICTORY",
@@ -769,7 +852,13 @@
           "path": "anim/void_spear/anim_void_spear_VICTORY_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 6144,
+            "height": 1024,
+            "frame_count": 6,
+            "bytes": 1541227
+          }
         }
       ],
       "frames_total": 80
@@ -931,7 +1020,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 6144,
+            "height": 1024,
+            "frame_count": 6,
+            "bytes": 2019800
+          }
         },
         {
           "animation": "WALK",
@@ -939,7 +1034,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_WALK_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 8192,
+            "height": 1024,
+            "frame_count": 8,
+            "bytes": 3130505
+          }
         },
         {
           "animation": "RUN",
@@ -947,7 +1048,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_RUN_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 8192,
+            "height": 1024,
+            "frame_count": 8,
+            "bytes": 4291327
+          }
         },
         {
           "animation": "BLOCK",
@@ -955,7 +1062,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 4096,
+            "height": 1024,
+            "frame_count": 4,
+            "bytes": 1950662
+          }
         },
         {
           "animation": "HIT",
@@ -963,7 +1076,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_HIT_3x1024_v01.png",
           "expected_width": 3072,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 3072,
+            "height": 1024,
+            "frame_count": 3,
+            "bytes": 1475374
+          }
         },
         {
           "animation": "ATTACK_1",
@@ -971,7 +1090,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_ATTACK_1_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 6144,
+            "height": 1024,
+            "frame_count": 6,
+            "bytes": 2781036
+          }
         },
         {
           "animation": "ATTACK_2",
@@ -979,7 +1104,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_ATTACK_2_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 8192,
+            "height": 1024,
+            "frame_count": 8,
+            "bytes": 3004277
+          }
         },
         {
           "animation": "SPECIAL_ATTACK",
@@ -987,7 +1118,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png",
           "expected_width": 10240,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 10240,
+            "height": 1024,
+            "frame_count": 10,
+            "bytes": 3716965
+          }
         },
         {
           "animation": "JUMP",
@@ -995,7 +1132,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_JUMP_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 6144,
+            "height": 1024,
+            "frame_count": 6,
+            "bytes": 1774023
+          }
         },
         {
           "animation": "FALL",
@@ -1003,7 +1146,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_FALL_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 4096,
+            "height": 1024,
+            "frame_count": 4,
+            "bytes": 1492086
+          }
         },
         {
           "animation": "GET_UP",
@@ -1011,7 +1160,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_GET_UP_5x1024_v01.png",
           "expected_width": 5120,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 5120,
+            "height": 1024,
+            "frame_count": 5,
+            "bytes": 1777321
+          }
         },
         {
           "animation": "DEATH",
@@ -1019,7 +1174,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_DEATH_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 6144,
+            "height": 1024,
+            "frame_count": 6,
+            "bytes": 2421013
+          }
         },
         {
           "animation": "VICTORY",
@@ -1027,7 +1188,13 @@
           "path": "anim/soul_reaper/anim_soul_reaper_VICTORY_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "delivered",
+          "measured": {
+            "width": 6144,
+            "height": 1024,
+            "frame_count": 6,
+            "bytes": 1621550
+          }
         }
       ],
       "frames_total": 80
@@ -1189,7 +1356,8 @@
           "path": "anim/war_hammer/anim_war_hammer_IDLE_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "WALK",
@@ -1197,7 +1365,8 @@
           "path": "anim/war_hammer/anim_war_hammer_WALK_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "RUN",
@@ -1205,7 +1374,8 @@
           "path": "anim/war_hammer/anim_war_hammer_RUN_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "BLOCK",
@@ -1213,7 +1383,8 @@
           "path": "anim/war_hammer/anim_war_hammer_BLOCK_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "HIT",
@@ -1221,7 +1392,8 @@
           "path": "anim/war_hammer/anim_war_hammer_HIT_3x1024_v01.png",
           "expected_width": 3072,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_1",
@@ -1229,7 +1401,8 @@
           "path": "anim/war_hammer/anim_war_hammer_ATTACK_1_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_2",
@@ -1237,7 +1410,8 @@
           "path": "anim/war_hammer/anim_war_hammer_ATTACK_2_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "SPECIAL_ATTACK",
@@ -1245,7 +1419,8 @@
           "path": "anim/war_hammer/anim_war_hammer_SPECIAL_ATTACK_10x1024_v01.png",
           "expected_width": 10240,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "JUMP",
@@ -1253,7 +1428,8 @@
           "path": "anim/war_hammer/anim_war_hammer_JUMP_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "FALL",
@@ -1261,7 +1437,8 @@
           "path": "anim/war_hammer/anim_war_hammer_FALL_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "GET_UP",
@@ -1269,7 +1446,8 @@
           "path": "anim/war_hammer/anim_war_hammer_GET_UP_5x1024_v01.png",
           "expected_width": 5120,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "DEATH",
@@ -1277,7 +1455,8 @@
           "path": "anim/war_hammer/anim_war_hammer_DEATH_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "VICTORY",
@@ -1285,7 +1464,8 @@
           "path": "anim/war_hammer/anim_war_hammer_VICTORY_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         }
       ],
       "frames_total": 80
@@ -1447,7 +1627,8 @@
           "path": "anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "WALK",
@@ -1455,7 +1636,8 @@
           "path": "anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "RUN",
@@ -1463,7 +1645,8 @@
           "path": "anim/doom_axe/anim_doom_axe_RUN_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "BLOCK",
@@ -1471,7 +1654,8 @@
           "path": "anim/doom_axe/anim_doom_axe_BLOCK_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "HIT",
@@ -1479,7 +1663,8 @@
           "path": "anim/doom_axe/anim_doom_axe_HIT_3x1024_v01.png",
           "expected_width": 3072,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_1",
@@ -1487,7 +1672,8 @@
           "path": "anim/doom_axe/anim_doom_axe_ATTACK_1_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_2",
@@ -1495,7 +1681,8 @@
           "path": "anim/doom_axe/anim_doom_axe_ATTACK_2_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "SPECIAL_ATTACK",
@@ -1503,7 +1690,8 @@
           "path": "anim/doom_axe/anim_doom_axe_SPECIAL_ATTACK_10x1024_v01.png",
           "expected_width": 10240,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "JUMP",
@@ -1511,7 +1699,8 @@
           "path": "anim/doom_axe/anim_doom_axe_JUMP_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "FALL",
@@ -1519,7 +1708,8 @@
           "path": "anim/doom_axe/anim_doom_axe_FALL_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "GET_UP",
@@ -1527,7 +1717,8 @@
           "path": "anim/doom_axe/anim_doom_axe_GET_UP_5x1024_v01.png",
           "expected_width": 5120,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "DEATH",
@@ -1535,7 +1726,8 @@
           "path": "anim/doom_axe/anim_doom_axe_DEATH_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "VICTORY",
@@ -1543,7 +1735,8 @@
           "path": "anim/doom_axe/anim_doom_axe_VICTORY_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         }
       ],
       "frames_total": 80
@@ -1704,7 +1897,8 @@
           "path": "anim/war_claws/anim_war_claws_IDLE_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "WALK",
@@ -1712,7 +1906,8 @@
           "path": "anim/war_claws/anim_war_claws_WALK_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "RUN",
@@ -1720,7 +1915,8 @@
           "path": "anim/war_claws/anim_war_claws_RUN_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "BLOCK",
@@ -1728,7 +1924,8 @@
           "path": "anim/war_claws/anim_war_claws_BLOCK_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "HIT",
@@ -1736,7 +1933,8 @@
           "path": "anim/war_claws/anim_war_claws_HIT_3x1024_v01.png",
           "expected_width": 3072,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_1",
@@ -1744,7 +1942,8 @@
           "path": "anim/war_claws/anim_war_claws_ATTACK_1_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_2",
@@ -1752,7 +1951,8 @@
           "path": "anim/war_claws/anim_war_claws_ATTACK_2_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "SPECIAL_ATTACK",
@@ -1760,7 +1960,8 @@
           "path": "anim/war_claws/anim_war_claws_SPECIAL_ATTACK_10x1024_v01.png",
           "expected_width": 10240,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "JUMP",
@@ -1768,7 +1969,8 @@
           "path": "anim/war_claws/anim_war_claws_JUMP_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "FALL",
@@ -1776,7 +1978,8 @@
           "path": "anim/war_claws/anim_war_claws_FALL_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "GET_UP",
@@ -1784,7 +1987,8 @@
           "path": "anim/war_claws/anim_war_claws_GET_UP_5x1024_v01.png",
           "expected_width": 5120,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "DEATH",
@@ -1792,7 +1996,8 @@
           "path": "anim/war_claws/anim_war_claws_DEATH_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "VICTORY",
@@ -1800,7 +2005,8 @@
           "path": "anim/war_claws/anim_war_claws_VICTORY_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         }
       ],
       "frames_total": 80
@@ -1964,7 +2170,8 @@
           "path": "anim/twinblade/anim_twinblade_IDLE_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "WALK",
@@ -1972,7 +2179,8 @@
           "path": "anim/twinblade/anim_twinblade_WALK_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "RUN",
@@ -1980,7 +2188,8 @@
           "path": "anim/twinblade/anim_twinblade_RUN_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "BLOCK",
@@ -1988,7 +2197,8 @@
           "path": "anim/twinblade/anim_twinblade_BLOCK_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "HIT",
@@ -1996,7 +2206,8 @@
           "path": "anim/twinblade/anim_twinblade_HIT_3x1024_v01.png",
           "expected_width": 3072,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_1",
@@ -2004,7 +2215,8 @@
           "path": "anim/twinblade/anim_twinblade_ATTACK_1_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "ATTACK_2",
@@ -2012,7 +2224,8 @@
           "path": "anim/twinblade/anim_twinblade_ATTACK_2_8x1024_v01.png",
           "expected_width": 8192,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "SPECIAL_ATTACK",
@@ -2020,7 +2233,8 @@
           "path": "anim/twinblade/anim_twinblade_SPECIAL_ATTACK_10x1024_v01.png",
           "expected_width": 10240,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "JUMP",
@@ -2028,7 +2242,8 @@
           "path": "anim/twinblade/anim_twinblade_JUMP_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "FALL",
@@ -2036,7 +2251,8 @@
           "path": "anim/twinblade/anim_twinblade_FALL_4x1024_v01.png",
           "expected_width": 4096,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "GET_UP",
@@ -2044,7 +2260,8 @@
           "path": "anim/twinblade/anim_twinblade_GET_UP_5x1024_v01.png",
           "expected_width": 5120,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "DEATH",
@@ -2052,7 +2269,8 @@
           "path": "anim/twinblade/anim_twinblade_DEATH_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         },
         {
           "animation": "VICTORY",
@@ -2060,7 +2278,8 @@
           "path": "anim/twinblade/anim_twinblade_VICTORY_6x1024_v01.png",
           "expected_width": 6144,
           "expected_height": 1024,
-          "status": "planned"
+          "status": "planned",
+          "measured": null
         }
       ],
       "frames_total": 80

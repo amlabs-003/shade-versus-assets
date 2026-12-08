@@ -1,3 +1,13 @@
+## Animation sheets
+
+Delivered sheets live at anim/<family>/anim_<family>_<ANIMATION>_<frames>x1024_v01.png, one
+horizontal row, every frame exactly 1024x1024, genuine alpha, character facing +X, ground line
+at y=968 and figure height 900px so every frame shares the rig.
+
+Built by tools/build_anim_sheets.py from the model's raw row, then tools/splice_frame.py when a
+single frame has to be replaced or cleaned. tools/build_anim_family.py rebuilds a whole family
+from tools/anim_raws.json, so a sheet can be reproduced rather than remembered.
+
 # Animation set specification
 
 ## Frame counts
