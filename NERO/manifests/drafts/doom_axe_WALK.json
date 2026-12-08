@@ -365,7 +365,7 @@
    "adjacent_step_px": 30,
    "calibration": "30 is the walk class band main ruled on 2026-12-09, and this row's gated bands sit well inside it at 22.6 and 10.8"
   },
-  "status": "passes the gate: hips wrap 3.5 and worst step 22.6, legs wrap 0.2 and worst step 10.8, both inside 30. Recorded as a pass on the bands",
+  "status": "passes the walk class gate: hips 22.6 and legs 10.8 against 30. Not final: this strip was pasted under the per-frame scale band that came out of build_anim_sheets.py at 06c1f31a, so the row is re-cut with the rest of the library and is not re-measured before that cut",
   "head_band_question": "closed, and the answer is the weapon: the head band's alpha mass runs 2.15, 1.71, 1.33, 2.37, 2.59, 2.82, 1.80, 1.85 million, swinging from -38 to +31 percent of the row median, so the axe head enters and leaves the top tenth of the box and drags that centroid. Frames 2, 3, 5 and 6 are therefore unavailable for the head band, and on the frames that remain it reads wrap 21.7 and worst step 21.7. The 37 px step that looked like a mid-row pose defect was the weapon",
   "why_head_and_shoulder_are_not_gated": "the head band is the most weapon-contaminated band in the figure, and gating it would reintroduce the contamination the weapon-head locator was removed for. Hips is the body's centre of mass and legs are where a walk lives, and they are the two bands a carried weapon is least likely to enter",
   "loop_closure": "no separate quantity: the wrap step is an adjacent step",
@@ -391,6 +391,30 @@
     }
    ],
    "lesson": "do not compare a number to a tolerance taken on a different measure. Two of these three were quoted as if they were the same quantity"
-  }
+  },
+  "row_class": "walk",
+  "class_gate": {
+   "passes": true,
+   "derived_from": "calibrated on doom_axe WALK v01, the only drawn walk with a trustworthy measurement (hips worst step 22.6, legs 10.8)",
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 22.6,
+     "max_px": 30,
+     "pass": true,
+     "reason": "the walk class band main ruled on 2026-12-09"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 10.8,
+     "max_px": 30,
+     "pass": true,
+     "reason": "same band"
+    }
+   ]
+  },
+  "do_not_remeasure": "do not measure this row again until the family-scale re-cut lands: the strip is a paste under a scale band that has since changed, so a number taken now describes an assembly that will not ship"
  }
 }
