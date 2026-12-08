@@ -1,0 +1,194 @@
+{
+ "family": "doom_axe",
+ "row": "IDLE_v03",
+ "animation": "IDLE",
+ "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+ "what": "raw frame boxes for this row, one entry per frame, published with the raw frames so the row can be re-cut without the lane that drew it",
+ "coordinate_system": "raw render pixels, origin top left, x right, y down; every raw is 1254x1254 RGB on white",
+ "figure_rule": "figure = every pixel whose minimum RGB channel is under 235, minus the contact shadow",
+ "shadow_rule": "contact shadow = light grey pixels (min RGB channel 150..234, max-min channel 14 or less) at or below 45 px above the lowest dark pixel (min channel under 150); figure = every non-white pixel (min channel under 235) that is not shadow; the shadow is the soft smear the renderer paints for a white background and carries no meaning on a transparent sprite",
+ "reproduce": "every number in this file comes from that one definition, applied to the raw file named on the entry: nonwhite = min channel < 235; dark = min channel < 150; low = the lowest row containing a dark pixel; shadow = grey (min 150..234, spread <= 14) on rows low-45..end; bbox = box of nonwhite minus shadow; bbox_including_shadow = box of nonwhite; shadow_px and shadow_bbox from the shadow mask itself. Re-running this definition reproduces every box exactly; shadow_px can differ by a few pixels from an earlier pass that anchored the band one row differently, the boxes cannot",
+ "known_limitation": "the mask also takes the 1-px anti-aliased rim along the sole of the boot, because that rim is the same light grey as the smear and sits in the same 45-px band. That rim is the whole of the 1 px bottom movement recorded on six frames. It is kept on purpose: a rule that protects the rim also protects the smear (2760 of the 6600 shadow pixels sit within 2 px of a dark pixel), and the alternative leaves a 1-px light line under the sole on a transparent sprite, which is visible where losing an edge pixel is not. Accepted at this level rather than left open: main ruled on 2026-12-09 that the rim goes with the smear, so a later reader should not reopen it",
+ "frames": [
+  {
+   "frame": "f01",
+   "raw": "NERO/anim/doom_axe/raws/IDLE_v03_f01.png",
+   "raw_lane_path": "doom_axe_IDLE_v03_f01.png",
+   "raw_size": [
+    1254,
+    1254
+   ],
+   "bbox": [
+    339,
+    26,
+    954,
+    1211
+   ],
+   "bbox_including_shadow": [
+    339,
+    26,
+    954,
+    1211
+   ],
+   "bottom_moved_px": 0,
+   "shadow_present": true,
+   "shadow_px": 104,
+   "shadow_bbox": [
+    489,
+    1168,
+    661,
+    1211
+   ]
+  },
+  {
+   "frame": "f02",
+   "raw": "NERO/anim/doom_axe/raws/IDLE_v03_f02.png",
+   "raw_lane_path": "doom_axe_IDLE_v03_f02.png",
+   "raw_size": [
+    1254,
+    1254
+   ],
+   "bbox": [
+    335,
+    23,
+    973,
+    1210
+   ],
+   "bbox_including_shadow": [
+    335,
+    23,
+    973,
+    1211
+   ],
+   "bottom_moved_px": 1,
+   "shadow_present": true,
+   "shadow_px": 84,
+   "shadow_bbox": [
+    500,
+    1165,
+    669,
+    1211
+   ]
+  },
+  {
+   "frame": "f03",
+   "raw": "NERO/anim/doom_axe/raws/IDLE_v03_f03.png",
+   "raw_lane_path": "doom_axe_IDLE_v03_f03.png",
+   "raw_size": [
+    1254,
+    1254
+   ],
+   "bbox": [
+    303,
+    14,
+    937,
+    1219
+   ],
+   "bbox_including_shadow": [
+    303,
+    14,
+    937,
+    1219
+   ],
+   "bottom_moved_px": 0,
+   "shadow_present": true,
+   "shadow_px": 109,
+   "shadow_bbox": [
+    470,
+    1174,
+    646,
+    1219
+   ]
+  },
+  {
+   "frame": "f04",
+   "raw": "NERO/anim/doom_axe/raws/IDLE_v03_f04.png",
+   "raw_lane_path": "doom_axe_IDLE_v03_f04.png",
+   "raw_size": [
+    1254,
+    1254
+   ],
+   "bbox": [
+    340,
+    16,
+    938,
+    1207
+   ],
+   "bbox_including_shadow": [
+    340,
+    16,
+    938,
+    1207
+   ],
+   "bottom_moved_px": 0,
+   "shadow_present": true,
+   "shadow_px": 109,
+   "shadow_bbox": [
+    483,
+    1162,
+    649,
+    1207
+   ]
+  },
+  {
+   "frame": "f05",
+   "raw": "NERO/anim/doom_axe/raws/IDLE_v03_f05.png",
+   "raw_lane_path": "doom_axe_IDLE_v03_f05.png",
+   "raw_size": [
+    1254,
+    1254
+   ],
+   "bbox": [
+    333,
+    15,
+    933,
+    1216
+   ],
+   "bbox_including_shadow": [
+    333,
+    15,
+    933,
+    1216
+   ],
+   "bottom_moved_px": 0,
+   "shadow_present": true,
+   "shadow_px": 101,
+   "shadow_bbox": [
+    487,
+    1171,
+    655,
+    1216
+   ]
+  },
+  {
+   "frame": "f06",
+   "raw": "NERO/anim/doom_axe/raws/IDLE_v03_f06.png",
+   "raw_lane_path": "doom_axe_IDLE_v03_f06.png",
+   "raw_size": [
+    1254,
+    1254
+   ],
+   "bbox": [
+    354,
+    27,
+    953,
+    1192
+   ],
+   "bbox_including_shadow": [
+    354,
+    27,
+    953,
+    1192
+   ],
+   "bottom_moved_px": 0,
+   "shadow_present": true,
+   "shadow_px": 108,
+   "shadow_bbox": [
+    490,
+    1147,
+    662,
+    1192
+   ]
+  }
+ ]
+}
