@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Void Spear ATTACK_1, frame 6 of 6
-Limb spec c661449d28c8 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 73dab218b031 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for ATTACK_1: a direct two-handed thrust: the shaft drawn back on the family's own guard diagonal, both hands driving the blade forward at chest height through contact, the shaft flattening toward horizontal as the arms go out, the butt travelling back behind him as the tip goes out, never a swing and never a chop
 
 POSE: recover.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=406 y=665, rear hand x=253 y=536, hands a forearm apart on the haft, haft +50.0 degrees from vertical; near arm: shoulder +112.0 raised forward, elbow 22.0 flexed; far arm: shoulder +112.0, elbow 22.0; hip 36.0 flexed, knee 49.0 flexed, head pitched +21.0; front foot 114 px ahead of the body centre line, back foot -104 px behind it, weight over the front foot; weapon head at x=460 px from the body centre line, y=710 px above the ground line, travelling +27 px horizontally and -6 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=345 y=665, rear hand x=192 y=536, hands a forearm apart on the haft, haft +50.0 degrees from vertical; near arm: shoulder +112.0 raised forward, elbow 22.0 flexed; far arm: shoulder +112.0, elbow 22.0; hip 36.0 flexed, knee 49.0 flexed, head pitched +21.0; front foot 114 px ahead of the body centre line, back foot -104 px behind it, weight over the front foot; weapon head at x=399 px from the body centre line, y=710 px above the ground line, travelling +24 px horizontally and -6 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

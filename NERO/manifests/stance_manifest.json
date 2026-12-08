@@ -406,6 +406,19 @@
           "a reduced reach for the thrust, which changes what the weapon is and how far it strikes"
         ],
         "decision": "the owner's, not a lane's: both options change what the pack is, so neither is taken on a lane's judgement. Until he decides, polearm rows keep the family scale and a clipped tip is reported as a named exception rather than quietly shrunk.",
+        "chosen": "B, a reduced reach for the strike rows: the forward extension of ATTACK_1, ATTACK_2 and SPECIAL_ATTACK is shortened so the tip lands inside the 40 px margin at 1024, and the delivered ATTACK_1 is redrawn to match. Chosen on 2026-12-09 after all three paths were priced. C was rejected on the read rather than the cost: the rotation it needs is 20 to 35 degrees, which turns a forward drive at chest height into an upward thrust at head height and leaves the carry-down with nowhere to go.",
+        "paths_priced": {
+          "A_larger_canvas": "about 98 frames: all thirteen void_spear rows move to one canvas, 80 of them already delivered, the pack becomes size-by-family and every later polearm family inherits the exception",
+          "B_reduced_reach": "24 frames: the 18 owed plus ATTACK_1's six redrawn. One canvas, one family scale, and the spear's 900 px length is true of the carry rows and false of the strike rows",
+          "C_angled_thrust": "24 frames and the full length is kept, but it costs 20 to 35 degrees of rotation, drops the haft from about 40 degrees above horizontal to 60 to 75, lands the tip at head height, and leaves the tip exactly on the margin line with no clearance for drawing variance"
+        },
+        "reversible": "B is the reversible one: if the owner later wants the full 900 px reach in the strike rows, these 24 frames are the only ones that get redrawn and nothing else in the pack moves",
+        "factors": {
+          "ATTACK_1": 0.8665,
+          "ATTACK_2": 0.8665,
+          "SPECIAL_ATTACK": 0.8568,
+          "note": "applied to the row's wx range only, so the strike keeps its height and its declared haft angle; each factor is solved so the spec tip lands at canvas x 978, six px inside the 984 margin line, on that row's furthest frame. The delivered ATTACK_1 render overshoots this model (its f03 and f04 ink reaches the 1023 edge), so the first drawn frame is measured before the rest are drawn and the factor is tightened if the render still clips."
+        },
         "recorded": "2026-12-08, after ATTACK_1 landed and the frame edge was the only failure it had"
       },
       "unrecorded_animations": [
@@ -446,10 +459,7 @@
               28.0,
               52.0
             ],
-            "wx": [
-              100.0,
-              307.0
-            ],
+            "wx": [86.6, 266.0],
             "wy": [
               520.0,
               473.0
@@ -482,10 +492,7 @@
               26.0,
               54.0
             ],
-            "wx": [
-              80.0,
-              307.0
-            ],
+            "wx": [69.3, 266.0],
             "wy": [
               500.0,
               420.0
@@ -518,10 +525,7 @@
               24.0,
               54.0
             ],
-            "wx": [
-              40.0,
-              313.0
-            ],
+            "wx": [34.3, 268.2],
             "wy": [
               560.0,
               440.0
