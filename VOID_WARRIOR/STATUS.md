@@ -176,3 +176,29 @@ family (a foreign hue: green, cyan, blue, red, orange, yellow) at alpha above 20
 (void_block_effect edge highlight), the other five at or under 0.7 percent. The corruption-particles draw came
 back on a green plate with teal cores; the plate was keyed, green bleed clamped to the blue level and the teal
 cores pulled to violet at the same luminance, which brought it from 30 percent off-palette to 0.66.
+
+## Two gates suspended, and why (06:26, main's ruling)
+1. The BUILD GATE (head/body ratio and mid-torso width) is suspended for this character. The head/body ratio
+   divides by the frame's own vertical extent, so a crouched or turned pose moves the number - the same fault
+   that killed the height measure on the lying frames, in the other direction. The mid-torso measure takes the
+   longest unbroken alpha run at 55 percent of the figure's height; the cape is ATTACHED to the figure, so the
+   run swallows it. Measured on the scanline: block/01 and block/04 cross cape plus forearms, attack_1/01 cape
+   plus body, attack_2/04 cape again. That produced +75 to +166 percent "torso" readings on frames that are the
+   same character at the same build. Suspension is recorded in packs/VOID_WARRIOR.json as build_gate_suspended,
+   with the reason, and tools/shadepipe.py honours it.
+   Still running and still passing: blade length, visor side, component count, ground line, md5 uniqueness,
+   palette.
+2. The elongated-component test stays suspended for horizontal poses (the fall/04 ruling): body axis within 20
+   degrees of horizontal, the 3x weapon crop mandatory on those frames, clipping still a hard fail.
+
+Two frames were genuinely small rather than off-build and were fixed by rescaling against a sibling in the same
+row: attack_2/08 (x1.22, head matched to attack_2/05). attack_1/02 measured within 4 percent of its sibling by
+height and was left alone rather than tuned.
+
+Matte check: two near-white patches were flagged inside special_attack/04 and fall/04. Both were inspected at 8x
+on the green render - they are the bright core of the armour crack and the burst at the sword hilt, the
+character's own light, not enclosed background - and acknowledged with shadepipe ack.
+
+## Package (06:29)
+VOID_WARRIOR.zip at the repo root, 77,922,022 bytes (74.3 MiB), 78 frames across 13 animations and the six
+effects. Raw URL tested with a HEAD: 200, content-type application/zip, content-length 77922022.
