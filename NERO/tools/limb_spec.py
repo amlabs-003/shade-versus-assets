@@ -56,6 +56,7 @@ import hashlib
 import math
 import json
 import os
+import sys
 
 import nero_data as D
 
@@ -241,16 +242,24 @@ def carry_class(family, anim):
     return fam.get("carry_class", HAFT_LIMIT_MEASURE)
 
 
-def grip_geometry(family, anim):
-    """The measured line the hands lie on, when a family declares one.
+GAUNTLET_PX = 45.0
 
-    The approved master does not carry the haft at the angle a hand offset assumes: the grip sits 297 px
-    along the rendered haft from the head centre at 19 degrees below horizontal, which is +281 px
-    forward and 96 px below the head. Deriving the hands down a line from vertical put them on the
-    wrong side of the body - behind the centre line, and the rear hand past the head end of the haft,
-    off the weapon. So a family may declare the measured line, in the animation's values first and then
-    on the family block, and a family that declares nothing keeps the haft-angle derivation it already
-    has. Declared per family so the default changes no other family's numbers.
+
+def grip_geometry(family, anim):
+    """The measured line the hands lie on, when a family declares one: (ux, uy, along_px).
+
+    The line is anchored at the butt end, not at the head. The approved master puts the lower hand
+    297 px along the rendered haft from the head centre at 19 degrees below horizontal, which is +281 px
+    forward and 96 px below the head, and the haft runs 115 px further to the butt spike. The upper hand
+    sits REAR_OFFSET further back up the same line toward the head.
+
+    Anchoring at the head instead put the pair 200 px too far toward the butt: on the walk row the lower
+    hand landed at or past the butt spike in five of eight frames, which is not a place a gauntlet can
+    go, and the model answered by dropping that hand to the waist in every frame. The separation never
+    changed; what changed is which end of it is measured.
+
+    Declared in the animation's values first, then on the family block, so a family or row that
+    declares nothing keeps the haft-angle derivation it already has.
     """
     st = stance(family, anim) or {}
     g = (st.get("values") or {}).get("grip")
@@ -264,7 +273,95 @@ def grip_geometry(family, anim):
     except (KeyError, TypeError, ValueError):
         return None
     rad = math.radians(below)
-    return (along * math.cos(rad), -along * math.sin(rad))
+    return (math.cos(rad), -math.sin(rad), along)
+
+
+# A family whose hand does not sit on the weapon at all is exempt by name, with the reason, so the
+# containment gate never passes a row by finding nothing to check.
+NO_GRIP_EXEMPT = {
+    "war_claws": "the claw assemblies mount on the hand and forearm; there is no haft or hilt for a "
+                 "hand to sit on, so there is no segment to contain a hand inside",
+}
+
+
+def haft_extent(family, anim=None):
+    """Head centre to butt spike in px, when the family records it.
+
+    Recorded per family because the haft is one physical object and keeps its length in every row.
+    None means nobody has measured it, and the containment gate says so by name rather than passing.
+    """
+    fam = (_STANCE.get("families") or {}).get(family) or {}
+    v = fam.get("haft_px", fam.get("hilt_px"))
+    if v is None and anim:
+        vals = (stance(family, anim) or {}).get("values") or {}
+        v = vals.get("haft_px", vals.get("hilt_px"))
+    try:
+        return float(v) if v is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def grip_segment_name(family):
+    """What the segment a hand must sit inside is called for this family: a haft, a hilt, or nothing."""
+    fam = (_STANCE.get("families") or {}).get(family) or {}
+    if "hilt_px" in fam:
+        return "hilt"
+    if "haft_px" in fam:
+        return "haft"
+    return "haft"
+
+
+def grip_exempt(family):
+    """The recorded reason this family has no segment to contain a hand inside, or None."""
+    return NO_GRIP_EXEMPT.get(family)
+
+
+def containment_failures(tag, s, family, anim):
+    """Every derived hand must sit inside the rendered haft, inset by a gauntlet at each end.
+
+    None means the haft extent is not recorded and the check cannot run; the caller reports that by
+    name. The number check compares a prompt against the table and never asks whether the number is a
+    place on the weapon, which is how a rear hand 57 px past the head end, and then one past the butt
+    spike, both passed every check and failed on the pixels.
+    """
+    if grip_exempt(family):
+        return []
+    ext = haft_extent(family, anim)
+    if ext is None:
+        return None
+    g = grip_geometry(family, anim)
+    if g:
+        ux, uy = g[0], g[1]
+    else:
+        rad = math.radians(float(s["haft"]))
+        ux, uy = -math.sin(rad), -math.cos(rad)     # head end toward the butt
+    out = []
+    for name, x, y in (("lead hand", s["lead_x"], s["lead_y"]),
+                       ("rear hand", s["rear_x"], s["rear_y"])):
+        if x is None or y is None:
+            continue
+        t = (x - s["wx"]) * ux + (y - s["wy"]) * uy
+        seg = grip_segment_name(family)
+        if t < GAUNTLET_PX:
+            out.append(f"{tag}: {name} sits {t:.0f} px along the {seg}, inside the {GAUNTLET_PX:.0f} px "
+                       f"gauntlet inset at the {seg}'s inner end")
+        elif t > ext - GAUNTLET_PX:
+            out.append(f"{tag}: {name} sits {t:.0f} px along a {ext:.0f} px {seg}, inside the "
+                       f"{GAUNTLET_PX:.0f} px gauntlet inset at the {seg}'s outer end")
+    return out
+
+
+def containment_unrecorded(families=None):
+    """Rows the containment gate cannot evaluate, by name, because no haft extent is recorded."""
+    out = []
+    for fam in (families or sorted((_STANCE.get("families") or {}))):
+        if grip_exempt(fam):
+            out.append(f"{fam}: exempt by name - {grip_exempt(fam)}")
+            continue
+        if haft_extent(fam) is not None:
+            continue
+        out.append(f"{fam}: no haft_px or hilt_px recorded, so hand containment cannot be evaluated")
+    return out
 
 
 def carry_failures(tag, s, family):
@@ -288,6 +385,56 @@ def carry_failures(tag, s, family):
     if s["wy"] <= 0:
         out.append(f"{tag}: head at {s['wy']} px is not above the ground line")
     return out
+
+
+def source_hashes():
+    """The two files a prompt's numbers come from, hashed as they are on disk right now."""
+    with open(os.path.abspath(__file__), "rb") as fh:
+        mod = hashlib.sha1(fh.read()).hexdigest()
+    with open(_STANCE_PATH, "rb") as fh:
+        stance = hashlib.sha1(fh.read()).hexdigest()
+    return {"NERO/tools/limb_spec.py": mod, "NERO/manifests/stance_manifest.json": stance}
+
+
+def assert_source_committed(allow=False):
+    """Refuse to build prompts from a source that is not the committed one.
+
+    A lane's tree held a limb_spec.py 58 lines behind the committed one, from a checkout that had been
+    cut off. The builder read the old geometry and wrote 24 prompts that looked freshly built and were
+    not; only the stamp caught it, and only because someone read the stamp instead of the diff. So the
+    builder now hashes both sources as it loads them, compares them with HEAD, names the file and both
+    hashes, and refuses to write. `allow` is for the ordinary edit-build-commit loop, where the source
+    is deliberately uncommitted, and it says so in the output rather than passing quietly.
+    """
+    import subprocess
+    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    bad = []
+    for rel, work in source_hashes().items():
+        try:
+            proc = subprocess.run(["git", "-C", root, "show", f"HEAD:{rel}"], capture_output=True)
+        except FileNotFoundError:
+            print("source check: git is not available, so HEAD cannot be compared")
+            return
+        if proc.returncode != 0:
+            print(f"source check: {rel} has no committed version at HEAD")
+            continue
+        head = hashlib.sha1(proc.stdout).hexdigest()
+        if work != head:
+            bad.append((rel, work, head))
+    if not bad:
+        print("source check: limb_spec.py and stance_manifest.json match HEAD")
+        return
+    for rel, work, head in bad:
+        if allow:
+            print(f"source check: {rel} differs from HEAD (working {work[:12]}, HEAD {head[:12]}), "
+                  f"allowed by --allow-uncommitted-source")
+        else:
+            print(f"refusing to write prompts: {rel} differs from the committed version at HEAD "
+                  f"(working {work[:12]}, HEAD {head[:12]}). Commit the source first, or pass "
+                  f"--allow-uncommitted-source when building from an edit you are about to commit.",
+                  file=sys.stderr)
+    if not allow:
+        sys.exit(2)
 
 
 def has_stance(family):
@@ -603,16 +750,16 @@ def _spec(anim, frames, family, i, boost, shift=0.0):
         lead_y = int(round(wy - math.cos(rad) * LEAD_OFFSET))
     grip = grip_geometry(family, anim)
     if grip:
-        # the hands lie on the measured haft line, forward and slightly below the head, and the rear
-        # hand further along that same line toward the butt
-        lead_x = int(round(wx + grip[0]))
-        lead_y = int(round(wy + grip[1]))
-        gx, gy = math.hypot(grip[0], grip[1]), 0.0
-        ux, uy = grip[0] / gx, grip[1] / gx
+        # anchored at the butt end: the lower hand sits at the measured distance along the haft from
+        # the head, and the upper hand REAR_OFFSET further back up the same line toward the head
+        ux, uy, along = grip
+        rear_x = int(round(wx + ux * along))
+        rear_y = int(round(wy + uy * along))
         if hands == 2:
-            rear_x = int(round(lead_x + ux * REAR_OFFSET))
-            rear_y = int(round(lead_y + uy * REAR_OFFSET))
+            lead_x = int(round(rear_x - ux * REAR_OFFSET))
+            lead_y = int(round(rear_y - uy * REAR_OFFSET))
         else:
+            lead_x, lead_y = rear_x, rear_y
             rear_x = rear_y = None
     elif hands == 2:
         rear_x = int(round(lead_x - math.sin(rad) * REAR_OFFSET))
@@ -754,13 +901,16 @@ def gates(anim, frames, family):
             out.append(f"{tag}: weapon head {s['wy']} px is below the {floor} px floor")
         if s["hands"] != hands:
             out.append(f"{tag}: hand count changed inside the row")
+        cont = containment_failures(tag, s, family, anim)
+        if cont:
+            out.extend(cont)
         if rested:
             out.extend(carry_failures(tag, s, family))
         else:
             if abs(s["haft"]) > limit:
                 out.append(f"{tag}: haft {s['haft']} deg is outside the family's {limit:g} deg limit")
             gap = s["wy"] - s["lead_y"]
-            if not (40 <= gap <= 120):
+            if not (40 <= gap <= 120) and not grip_geometry(family, anim):
                 out.append(f"{tag}: lead hand {gap} px under the head, outside 40 to 120 px")
             if s["hands"] == 2:
                 if grip_geometry(family, anim):
@@ -835,6 +985,8 @@ if __name__ == "__main__":
 
     print(f"rows checked: {rows}")
     print(f"gate failures: {len(failures)}")
+    for line in containment_unrecorded():
+        print("  cannot evaluate containment: " + line)
     for f in failures[:12]:
         print("  " + f)
     spans.sort(key=lambda s: s["travel"])

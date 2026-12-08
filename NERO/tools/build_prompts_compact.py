@@ -460,6 +460,7 @@ def build():
 
 
 if __name__ == "__main__":
+    limb_spec.assert_source_committed("--allow-uncommitted-source" in sys.argv)
     if "--check" in sys.argv:
         sys.exit(check())
     else:

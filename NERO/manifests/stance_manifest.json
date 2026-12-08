@@ -308,7 +308,8 @@
             "floor": 700
           }
         }
-      }
+      },
+      "haft_px": 412.0
     },
     "war_hammer": {
       "status": "own",

@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: War Hammer WALK, frame 5 of 8
-Limb spec 007cae8b1bcd (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec bddc480f4c07 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for WALK: two hands on the haft, guard carried lower than the attack rows, head up and forward
 
 POSE: contact opposite.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=178 y=643, rear hand x=367 y=578, hands a forearm apart on the haft, haft +25.8 degrees from vertical; near arm: shoulder +31.7 raised forward, elbow 101.5 flexed; far arm: shoulder +31.7, elbow 101.5; hip 27.7 flexed, knee 43.6 flexed, head pitched +10.9; front foot 123 px ahead of the body centre line, back foot -123 px behind it, weight over the front foot; weapon head at x=-103 px from the body centre line, y=740 px above the ground line, travelling +6 px horizontally and +3 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=-11 y=708, rear hand x=178 y=643, hands a forearm apart on the haft, haft +25.8 degrees from vertical; near arm: shoulder +31.7 raised forward, elbow 101.5 flexed; far arm: shoulder +31.7, elbow 101.5; hip 27.7 flexed, knee 43.6 flexed, head pitched +10.9; front foot 123 px ahead of the body centre line, back foot -123 px behind it, weight over the front foot; weapon head at x=-103 px from the body centre line, y=740 px above the ground line, travelling +6 px horizontally and +3 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

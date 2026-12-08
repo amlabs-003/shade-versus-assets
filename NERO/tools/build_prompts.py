@@ -17,6 +17,10 @@ N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 import nero_data as D
 
+if __name__ == "__main__":
+    # refuse to write prompts from a source that is not the committed one
+    limb_spec.assert_source_committed("--allow-uncommitted-source" in sys.argv)
+
 PROMPTS = os.path.join(N, "prompts")
 
 # The two-handed families carry a pose profile per animation (limb_spec.AXE_OVERRIDES), so their

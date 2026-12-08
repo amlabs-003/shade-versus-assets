@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Void Spear SPECIAL_ATTACK, frame 6 of 10
-Limb spec ac2f2d732709 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec c661449d28c8 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
