@@ -218,6 +218,52 @@ def haft_limit(family):
         return DEFAULT_HAFT_LIMIT
 
 
+HAFT_LIMIT_MEASURE = "haft_limit"
+HEAD_BELOW_HANDS = "head_below_hands"
+CARRY_CLASSES = (HAFT_LIMIT_MEASURE, HEAD_BELOW_HANDS)
+
+
+def carry_class(family, anim):
+    """Which measure this row's carry is gated on.
+
+    A shoulder-carried axe holds its haft inside the family's limit, measured from vertical. A heavy
+    head rested near the ground in front of the foot cannot: the head hangs below the grip by
+    construction, so the haft is past 90 degrees and a distance-from-vertical limit rejects a correct
+    pose. The two measures are not two thresholds on one number, they are two different poses, so a
+    family declares which one it is in its stance entry - in the animation's values first, then on the
+    family block - and a family that declares nothing keeps the haft-limit measure it already passes.
+    """
+    st = stance(family, anim) or {}
+    v = (st.get("values") or {}).get("carry_class")
+    if v:
+        return v
+    fam = (_STANCE.get("families") or {}).get(family) or {}
+    return fam.get("carry_class", HAFT_LIMIT_MEASURE)
+
+
+def carry_failures(tag, s, family):
+    """The head-below-hands measure: what a rest whose head hangs below the grip has to satisfy.
+
+    Three things, and the haft angle is not one of them: the head is below both hands, the shaft from
+    the rear hand to the head is inside the weapon's own recorded reach, and the head is above the
+    ground line. The angle follows from those three and is reported, not gated.
+    """
+    out = []
+    if s["hands"] != 2:
+        return [f"{tag}: a head-below-hands carry needs two hands on the haft"]
+    # y is measured up from the ground line, so a lower head is a smaller y
+    if not (s["wy"] < s["lead_y"] and s["wy"] < s["rear_y"]):
+        out.append(f"{tag}: head at {s['wy']} px is not below both hands "
+                   f"(lead {s['lead_y']}, rear {s['rear_y']})")
+    shaft = math.hypot(s["wx"] - s["rear_x"], s["wy"] - s["rear_y"])
+    reach = float(_fam(family)["reach_px"])
+    if shaft > reach:
+        out.append(f"{tag}: rear hand to head is {shaft:.1f} px, past the {reach:.0f} px reach")
+    if s["wy"] <= 0:
+        out.append(f"{tag}: head at {s['wy']} px is not above the ground line")
+    return out
+
+
 def has_stance(family):
     """True when the family has a recorded stance at all, its own or inherited."""
     fam = (_STANCE.get("families") or {}).get(family)
@@ -651,6 +697,8 @@ def gates(anim, frames, family):
     floor = int(profile(anim, family)["floor"])
     hands = int(profile(anim, family)["hands"])
     limit = haft_limit(family)
+    carry = carry_class(family, anim)
+    rested = carry == HEAD_BELOW_HANDS
 
     for i, s in enumerate(specs):
         tag = f"{family} {anim} f{i + 1}"
@@ -658,14 +706,17 @@ def gates(anim, frames, family):
             out.append(f"{tag}: weapon head {s['wy']} px is below the {floor} px floor")
         if s["hands"] != hands:
             out.append(f"{tag}: hand count changed inside the row")
-        if abs(s["haft"]) > limit:
-            out.append(f"{tag}: haft {s['haft']} deg is outside the family's {limit:g} deg limit")
-        gap = s["wy"] - s["lead_y"]
-        if not (40 <= gap <= 120):
-            out.append(f"{tag}: lead hand {gap} px under the head, outside 40 to 120 px")
-        if s["hands"] == 2:
-            if s["lead_y"] - s["rear_y"] < MIN_HAND_GAP:
-                out.append(f"{tag}: rear hand not below the lead hand on the haft")
+        if rested:
+            out.extend(carry_failures(tag, s, family))
+        else:
+            if abs(s["haft"]) > limit:
+                out.append(f"{tag}: haft {s['haft']} deg is outside the family's {limit:g} deg limit")
+            gap = s["wy"] - s["lead_y"]
+            if not (40 <= gap <= 120):
+                out.append(f"{tag}: lead hand {gap} px under the head, outside 40 to 120 px")
+            if s["hands"] == 2:
+                if s["lead_y"] - s["rear_y"] < MIN_HAND_GAP:
+                    out.append(f"{tag}: rear hand not below the lead hand on the haft")
     if anim in ("ATTACK_1", "ATTACK_2", "SPECIAL_ATTACK") and family in AXE_FAMILIES:
         if not (25.0 <= specs[0]["haft"] <= 45.0):
             out.append(f"{family} {anim}: opens at haft {specs[0]['haft']} deg, not the 25 to 45 "
@@ -673,7 +724,7 @@ def gates(anim, frames, family):
         if specs[0]["wy"] < 740:
             out.append(f"{family} {anim}: opens with the head at {specs[0]['wy']} px, below the "
                        f"shoulder-height guard")
-    if family in AXE_FAMILIES:
+    if family in AXE_FAMILIES and not rested:
         want = edge_faces(anim)
         if want == EDGE_AWAY:
             for i, s in enumerate(specs):
@@ -696,10 +747,11 @@ def gates(anim, frames, family):
         if s["travel"] < REST_MIN_TRAVEL:
             out.append(f"{family} {anim}: rest row settles only {s['travel']} px, under "
                        f"{REST_MIN_TRAVEL} px")
-        for i, sp in enumerate(specs):
-            if sp["wy"] < SHOULDER_Y:
-                out.append(f"{family} {anim} f{i + 1}: weapon head {sp['wy']} px, below the "
-                           f"{SHOULDER_Y} px shoulder line")
+        if not rested:
+            for i, sp in enumerate(specs):
+                if sp["wy"] < SHOULDER_Y:
+                    out.append(f"{family} {anim} f{i + 1}: weapon head {sp['wy']} px, below the "
+                               f"{SHOULDER_Y} px shoulder line")
     elif too_still(anim, frames, family):
         s = row_span(anim, frames, family)
         out.append(f"{family} {anim}: too still, travel {s['travel']} px")

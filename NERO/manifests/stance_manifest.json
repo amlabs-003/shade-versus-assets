@@ -320,18 +320,18 @@
           "values": {
             "hands": 2,
             "haft": [
-              132.0,
-              140.0
+              156.0,
+              163.0
             ],
             "wx": [
-              180.0,
-              300.0
+              110.0,
+              176.0
             ],
             "wy": [
-              110.0,
-              200.0
+              72.0,
+              117.0
             ],
-            "floor": 120,
+            "floor": 30,
             "lead_offset": 314.0,
             "lead_anchor": {
               "x": [
@@ -343,8 +343,10 @@
                 372.0
               ]
             },
-            "wy_min": 110.0
-          }
+            "wy_min": 30,
+            "carry_class": "head_below_hands"
+          },
+          "reason": "The head hangs below the grip, so the haft is past 90 degrees by construction and the distance-from-vertical limit does not describe this pose. Gated on the head-below-hands measure instead: head below both hands, rear hand to head inside the 560 px reach, head above the ground line. The tuple puts the head at x 110-176, y 72-117 px, in front of the lead foot at +38 and low enough to read as rested, with the haft at 156 to 163 degrees. The floor and wy_min come down with it because the head is now below 120 px, which is the pose the words describe and the old tuple contradicted."
         },
         "WALK": {
           "inherits": "doom_axe"
@@ -393,8 +395,150 @@
       "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
     },
     "void_spear": {
-      "status": "shared",
-      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
+      "status": "own",
+      "haft_limit": 60.0,
+      "haft_limit_reason": "a polearm's thrust is close to horizontal and this family's own delivered carry is already past the 45 degree default: VOID_SPEAR RUN frame 2 has the tip at wx +461, wy 648 and the butt at wx -364, wy 17, a shaft 52.6 degrees from vertical (atan 825/631). 60 leaves that honest pose inside the limit with margin, and the recorded attack rows stay at or below 54 so the lead hand keeps its 40 to 120 px gap under the head.",
+      "reason": "the reference the user sent is a nine-hundred-pixel polearm held in both hands on a diagonal, and the shared ARCS were written for a blade: with reach 900 the shared row is scaled 1.5x, hits the canvas limits and reads as the weapon raised overhead rather than as a thrust. Read from the delivered VOID_SPEAR sheets and the weapon master, not from the shared arc. Landmark: the blade tip is the upper-right extreme of the frame's alpha silhouette (max of x minus y) and the butt is the lower-left extreme (min of x minus y). IDLE: tip at wx +278 constant, wy 857 to 898; butt at wx -226 to -279, wy 6 to 13. That is a shaft 33.2 degrees from vertical (atan 557/851), the guard the attack rows open from. RUN: tip at wx +458 to +461, wy 648 to 733 on frames 2 to 8, which is the family's own full reach, at chest height, on a shaft about 52.6 degrees from vertical. BLOCK and HIT were not read: their tips sit on the canvas edge at wx +511, so a stance derived from them would bake the clip in. Every tuple is pre-reach-ratio, because limb_spec multiplies a family's wx and wy by reach_px/600, which is 1.5 for this weapon: tuple times 1.5 is the pixel target. ATTACK_1 is a thrust: head drawn back to 150 px at 780 up, driving to 460 px at 710 up, so it travels forward through contact instead of climbing the canvas, with the shaft flattening from 34 to 52 degrees as the arms go out. ATTACK_2 is thrust to sweep: 120 px at 750 up out to 460 px at 630 up, the head dropping to waist height as the arc carries and the shaft reaching 54 degrees. SPECIAL_ATTACK is the charged thrust: 60 px at 840 up cocked back, out to 470 px at 660 up at impact, shaft 24 to 54 degrees.",
+      "unrecorded_animations": [
+        "WALK",
+        "RUN",
+        "BLOCK",
+        "HIT",
+        "JUMP",
+        "FALL",
+        "GET_UP",
+        "DEATH",
+        "VICTORY"
+      ],
+      "unrecorded_note": "these nine still fall through to the shared ARCS. Their sheets are delivered and are not being regenerated, so the debt is recorded here rather than guessed at. Note that void_spear BLOCK already fails the too-still gate on the shared arc, travel 177 px against a floor of 180, and that failure predates this entry.",
+      "animations": {
+        "IDLE": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              30.0,
+              36.0
+            ],
+            "wx": [
+              180.0,
+              190.0
+            ],
+            "wy": [
+              571.0,
+              599.0
+            ],
+            "floor": 690
+          }
+        },
+        "ATTACK_1": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              28.0,
+              52.0
+            ],
+            "wx": [
+              100.0,
+              307.0
+            ],
+            "wy": [
+              520.0,
+              473.0
+            ],
+            "floor": 690
+          },
+          "haft_keys": [
+            [
+              0.0,
+              34.0
+            ],
+            [
+              0.28,
+              28.0
+            ],
+            [
+              0.6,
+              52.0
+            ],
+            [
+              1.0,
+              50.0
+            ]
+          ]
+        },
+        "ATTACK_2": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              26.0,
+              54.0
+            ],
+            "wx": [
+              80.0,
+              307.0
+            ],
+            "wy": [
+              500.0,
+              420.0
+            ],
+            "floor": 600
+          },
+          "haft_keys": [
+            [
+              0.0,
+              34.0
+            ],
+            [
+              0.3,
+              26.0
+            ],
+            [
+              0.65,
+              54.0
+            ],
+            [
+              1.0,
+              50.0
+            ]
+          ]
+        },
+        "SPECIAL_ATTACK": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              24.0,
+              54.0
+            ],
+            "wx": [
+              40.0,
+              313.0
+            ],
+            "wy": [
+              560.0,
+              440.0
+            ],
+            "floor": 620
+          },
+          "haft_keys": [
+            [
+              0.0,
+              33.0
+            ],
+            [
+              0.35,
+              24.0
+            ],
+            [
+              0.75,
+              54.0
+            ],
+            [
+              1.0,
+              46.0
+            ]
+          ]
+        }
+      }
     },
     "soul_reaper": {
       "status": "shared",
@@ -407,153 +551,6 @@
     "twinblade": {
       "status": "shared",
       "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
-    },
-    
-      "void_spear": {
-        "status": "own",
-        "haft_limit": 60.0,
-        "haft_limit_reason": "a polearm's thrust is close to horizontal and this family's own delivered carry is already past the 45 degree default: VOID_SPEAR RUN frame 2 has the tip at wx +461, wy 648 and the butt at wx -364, wy 17, a shaft 52.6 degrees from vertical (atan 825/631). 60 leaves that honest pose inside the limit with margin, and the recorded attack rows stay at or below 54 so the lead hand keeps its 40 to 120 px gap under the head.",
-        "reason": "the reference the user sent is a nine-hundred-pixel polearm held in both hands on a diagonal, and the shared ARCS were written for a blade: with reach 900 the shared row is scaled 1.5x, hits the canvas limits and reads as the weapon raised overhead rather than as a thrust. Read from the delivered VOID_SPEAR sheets and the weapon master, not from the shared arc. Landmark: the blade tip is the upper-right extreme of the frame's alpha silhouette (max of x minus y) and the butt is the lower-left extreme (min of x minus y). IDLE: tip at wx +278 constant, wy 857 to 898; butt at wx -226 to -279, wy 6 to 13. That is a shaft 33.2 degrees from vertical (atan 557/851), the guard the attack rows open from. RUN: tip at wx +458 to +461, wy 648 to 733 on frames 2 to 8, which is the family's own full reach, at chest height, on a shaft about 52.6 degrees from vertical. BLOCK and HIT were not read: their tips sit on the canvas edge at wx +511, so a stance derived from them would bake the clip in. Every tuple is pre-reach-ratio, because limb_spec multiplies a family's wx and wy by reach_px/600, which is 1.5 for this weapon: tuple times 1.5 is the pixel target. ATTACK_1 is a thrust: head drawn back to 150 px at 780 up, driving to 460 px at 710 up, so it travels forward through contact instead of climbing the canvas, with the shaft flattening from 34 to 52 degrees as the arms go out. ATTACK_2 is thrust to sweep: 120 px at 750 up out to 460 px at 630 up, the head dropping to waist height as the arc carries and the shaft reaching 54 degrees. SPECIAL_ATTACK is the charged thrust: 60 px at 840 up cocked back, out to 470 px at 660 up at impact, shaft 24 to 54 degrees.",
-        "unrecorded_animations": [
-          "WALK",
-          "RUN",
-          "BLOCK",
-          "HIT",
-          "JUMP",
-          "FALL",
-          "GET_UP",
-          "DEATH",
-          "VICTORY"
-        ],
-        "unrecorded_note": "these nine still fall through to the shared ARCS. Their sheets are delivered and are not being regenerated, so the debt is recorded here rather than guessed at. Note that void_spear BLOCK already fails the too-still gate on the shared arc, travel 177 px against a floor of 180, and that failure predates this entry.",
-        "animations": {
-          "IDLE": {
-            "values": {
-              "hands": 2,
-              "haft": [
-                30.0,
-                36.0
-              ],
-              "wx": [
-                180.0,
-                190.0
-              ],
-              "wy": [
-                571.0,
-                599.0
-              ],
-              "floor": 690
-            }
-          },
-          "ATTACK_1": {
-            "values": {
-              "hands": 2,
-              "haft": [
-                28.0,
-                52.0
-              ],
-              "wx": [
-                100.0,
-                307.0
-              ],
-              "wy": [
-                520.0,
-                473.0
-              ],
-              "floor": 690
-            },
-            "haft_keys": [
-              [
-                0.0,
-                34.0
-              ],
-              [
-                0.28,
-                28.0
-              ],
-              [
-                0.6,
-                52.0
-              ],
-              [
-                1.0,
-                50.0
-              ]
-            ]
-          },
-          "ATTACK_2": {
-            "values": {
-              "hands": 2,
-              "haft": [
-                26.0,
-                54.0
-              ],
-              "wx": [
-                80.0,
-                307.0
-              ],
-              "wy": [
-                500.0,
-                420.0
-              ],
-              "floor": 600
-            },
-            "haft_keys": [
-              [
-                0.0,
-                34.0
-              ],
-              [
-                0.3,
-                26.0
-              ],
-              [
-                0.65,
-                54.0
-              ],
-              [
-                1.0,
-                50.0
-              ]
-            ]
-          },
-          "SPECIAL_ATTACK": {
-            "values": {
-              "hands": 2,
-              "haft": [
-                24.0,
-                54.0
-              ],
-              "wx": [
-                40.0,
-                313.0
-              ],
-              "wy": [
-                560.0,
-                440.0
-              ],
-              "floor": 620
-            },
-            "haft_keys": [
-              [
-                0.0,
-                33.0
-              ],
-              [
-                0.35,
-                24.0
-              ],
-              [
-                0.75,
-                54.0
-              ],
-              [
-                1.0,
-                46.0
-              ]
-            ]
-          }
-        }
-      }
+    }
   }
 }

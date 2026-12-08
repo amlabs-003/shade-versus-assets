@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Twinblade VICTORY, frame 4 of 6
-Limb spec e56cb4bf7fbb (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 0a72ee4287f5 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second

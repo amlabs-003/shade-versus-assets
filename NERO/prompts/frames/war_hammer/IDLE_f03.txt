@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: War Hammer IDLE, frame 3 of 6
-Limb spec 31bf1ffbc406 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 069695bc5217 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for IDLE: head resting low in front: both hands on the haft at waist height, the haft running down and forward from the hands, the block head near the ground in front of the lead foot, head level, one haft, one head
 
 POSE: breath out.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=22 y=377, rear hand x=-110 y=527, hands a forearm apart on the haft, haft +138.8 degrees from vertical; near arm: shoulder +23.7 raised forward, elbow 108.2 flexed; far arm: shoulder +23.7, elbow 108.2; hip 15.6 flexed, knee 21.8 flexed, head pitched +11.6; front foot 57 px ahead of the body centre line, back foot -57 px behind it, weight over the front foot; weapon head at x=229 px from the body centre line, y=141 px above the ground line, travelling -34 px horizontally and -33 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=22 y=377, rear hand x=-40 y=567, hands a forearm apart on the haft, haft +162.0 degrees from vertical; near arm: shoulder +23.7 raised forward, elbow 108.2 flexed; far arm: shoulder +23.7, elbow 108.2; hip 15.6 flexed, knee 21.8 flexed, head pitched +11.6; front foot 57 px ahead of the body centre line, back foot -57 px behind it, weight over the front foot; weapon head at x=119 px from the body centre line, y=78 px above the ground line, travelling -37 px horizontally and -24 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
