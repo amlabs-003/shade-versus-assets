@@ -97,7 +97,7 @@
   "rule": "route is a property of the row, never of a frame: a row is never split across renderers, because that gives one row two edge treatments and two material responses"
  },
  "head_motion": {
-  "measure": "weapon-head x per frame, measured on the delivered strip in its 1024-frame coordinates with body centre at 512",
+  "measure": "weapon-head x per frame on the delivered strip in its 1024-frame coordinates, body centre 512; the strip is already centred so absolute and relative agree on this row",
   "measured_on": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
   "series_px": [
    356,
@@ -110,11 +110,51 @@
   "loop_closure_px": 12,
   "worst_adjacent_delta_px": 27,
   "tolerance": {
-   "loop_closure_px": 30,
-   "adjacent_delta_px": 60,
-   "marginal_above_px": 15
+   "loop_closure_px": null,
+   "adjacent_delta_px": null,
+   "marginal_above_px": 15,
+   "calibration": "no idle row in the library is clean, so this class cannot be calibrated from an accepted row: doom_axe IDLE v01 v02 v03 measure 20, 13 and 27 worst adjacent and all three jitter. The class number should be set from the first idle built from the master rather than drawn, and until then idle rows are gated on the animated preview, not on a number"
   },
-  "status": "marginal on the adjacent-delta channel: 27 px is above the 15 px marginal mark, while loop closure at 12 px is inside it. Main's marginal ruling named WALK; this row's numbers are recorded here under the same rule and flagged, not accepted on its behalf",
-  "why_this_test": "the retired travel test compared the render against the same table it was derived from, so a row could only pass by agreeing with the spec it was testing; this test asks whether the row closes its loop and whether the head lurches, and both questions can be answered wrong by a real defect"
+  "status": "previewed 2026-12-09: the row jitters, so it is not accepted as marginal. Two reversals in five steps, worst step 27.5 px, and the jitter is not confined to the weapon: alpha-weighted band centroids move between adjacent frames by up to 19 px at the head, 11 at the shoulder, 12 at the hips and 15 at the legs, alternating direction, and a leg in an idle should not move at all. Redraw held pending foundation's ruling on deriving the idle from the master with a controlled breathing transform instead of six independent renders",
+  "why_this_test": "the retired travel test compared the render against the same table it was derived from, so a row could only pass by agreeing with the spec it was testing; this test asks whether the row closes its loop and whether the head lurches, and both questions can be answered wrong by a real defect",
+  "reversals": 2,
+  "band_jitter_px": {
+   "head 60-160": [
+    -19.2,
+    12.0,
+    0.1,
+    16.2,
+    -20.8
+   ],
+   "shoulder 160-260": [
+    -4.0,
+    3.5,
+    11.3,
+    -5.1,
+    3.5
+   ],
+   "torso 260-420": [
+    1.9,
+    8.4,
+    -1.3,
+    -2.1,
+    -3.2
+   ],
+   "hips 420-560": [
+    4.4,
+    12.0,
+    -9.7,
+    6.1,
+    -13.3
+   ],
+   "legs 560-900": [
+    8.5,
+    10.7,
+    -15.4,
+    12.6,
+    -11.3
+   ]
+  },
+  "preview": "a 12 fps animated preview and an f03/f04 silhouette overlay were built and inspected; the overlay shows the axe, pauldron, skirt and both boots all displaced between the two frames"
  }
 }
