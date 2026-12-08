@@ -17,10 +17,14 @@ without a measurement in the same run.
 
 | asset | size | size ok | alpha ok | inside frame |
 |---|---|---|---|---|
+| `base_body` | 1024x1024 | pass | pass | pass |
+| `base_head_face` | 1024x1024 | pass | pass | pass |
+| `base_hair` | 1024x1024 | pass | pass | pass |
 | `armor_shadow_hunter_t1` | 1024x1024 | pass | pass | pass |
 | `armor_shadow_hunter_t2` | 1024x1024 | pass | pass | pass |
 | `armor_shadow_hunter_t3` | 1024x1024 | pass | pass | pass |
 | `armor_iron_reaper_t1` | 1024x1024 | pass | pass | pass |
+| `armor_iron_reaper_t2` | 1024x1024 | pass | pass | pass |
 | `armor_iron_reaper_t3` | 1024x1024 | pass | pass | pass |
 | `armor_night_stalker_t1` | 1024x1024 | pass | pass | pass |
 | `armor_night_stalker_t3` | 1024x1024 | pass | pass | pass |
@@ -28,6 +32,8 @@ without a measurement in the same run.
 | `armor_infernal_t2` | 1024x1024 | pass | pass | pass |
 | `armor_infernal_t3` | 1024x1024 | pass | pass | pass |
 | `armor_void_sovereign_t1` | 1024x1024 | pass | pass | pass |
+| `armor_void_sovereign_t2` | 1024x1024 | pass | pass | pass |
+| `armor_void_sovereign_t3` | 1024x1024 | pass | pass | pass |
 | `weapon_shadow_blade_t1` | 1024x1024 | pass | pass | pass |
 | `weapon_shadow_blade_t2` | 1024x1024 | pass | pass | pass |
 | `weapon_shadow_blade_t3` | 1024x1024 | pass | pass | pass |
@@ -44,8 +50,16 @@ without a measurement in the same run.
 | `weapon_war_hammer_t2` | 1024x1024 | pass | pass | pass |
 | `weapon_war_hammer_t3` | 1024x1024 | pass | pass | pass |
 | `weapon_doom_axe_t1` | 1024x1024 | pass | pass | pass |
+| `weapon_doom_axe_t2` | 1024x1024 | pass | pass | pass |
+| `weapon_doom_axe_t3` | 1024x1024 | pass | pass | pass |
+| `weapon_war_claws_t1` | 1024x1024 | pass | pass | pass |
+| `weapon_war_claws_t2` | 1024x1024 | pass | pass | pass |
+| `weapon_war_claws_t3` | 1024x1024 | pass | pass | pass |
+| `weapon_twinblade_t1` | 1024x1024 | pass | pass | pass |
+| `weapon_twinblade_t2` | 1024x1024 | pass | pass | pass |
+| `weapon_twinblade_t3` | 1024x1024 | pass | pass | pass |
 
-Delivered assets audited: 27. Passing size, alpha and framing: 27.
+Delivered assets audited: 41. Passing size, alpha and framing: 41.
 
 `alpha ok` means the PNG has both fully transparent and fully opaque pixels and all four
 corner pixels are transparent, which is what a real keyed cutout looks like. It does not prove
@@ -53,8 +67,8 @@ that the art itself is correct; that is a visual judgement recorded separately.
 
 ## Overview sheets
 
-- `previews/armor_overview_5x3.png`: 11 cells at 1536x2048
-- `previews/weapons_overview_8x3.png`: 16 cells at 1536x3072
+- `previews/armor_overview_5x3.png`: 14 cells at 1536x2560
+- `previews/weapons_overview_8x3.png`: 24 cells at 1536x4096
 
 ## What this report does not cover
 

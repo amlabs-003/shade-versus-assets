@@ -10,8 +10,8 @@
   },
   "counts": {
     "assets_total": 197,
-    "delivered": 27,
-    "planned": 170,
+    "delivered": 41,
+    "planned": 156,
     "by_category": {
       "animation_sheet": 104,
       "armor": 15,
@@ -22,11 +22,11 @@
     },
     "by_category_delivered": {
       "animation_sheet": 0,
-      "armor": 11,
-      "character_base": 0,
+      "armor": 14,
+      "character_base": 3,
       "effect": 0,
       "form_preview": 0,
-      "weapon": 16
+      "weapon": 24
     }
   },
   "status_legend": {
@@ -43,10 +43,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "base body, side view",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "eb3bccce74fc27bace018236317010b1f5db58db6cad479c863becc2a6967858",
+        "alpha_transparent_px": 943402,
+        "subject_coverage": 0.1003,
+        "bbox": {
+          "x": 416,
+          "y": 68,
+          "w": 192,
+          "h": 900
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "base_head_face",
@@ -57,10 +72,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "head and face identity layer",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "d0b68519912e1066fd91d695d84163f18fedd49d6300946140b40440ffd40fd9",
+        "alpha_transparent_px": 1020691,
+        "subject_coverage": 0.0266,
+        "bbox": {
+          "x": 407,
+          "y": 56,
+          "w": 210,
+          "h": 210
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "base_hair",
@@ -71,10 +101,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "hair layer",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "1e392bea119e9dc99b60fce97cebe70fb88ede180b94d8e944e0425fae55d85b",
+        "alpha_transparent_px": 1023287,
+        "subject_coverage": 0.0241,
+        "bbox": {
+          "x": 398,
+          "y": 44,
+          "w": 227,
+          "h": 230
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "armor_shadow_hunter_t1",
@@ -206,10 +251,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "iron_reaper tier 2 front-facing showcase pose",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "fc94f676163fecf82135ad54fcd2cf7a3a8c6d0b4e264bf5f2d330ee8659fa3a",
+        "alpha_transparent_px": 811342,
+        "subject_coverage": 0.2262,
+        "bbox": {
+          "x": 286,
+          "y": 68,
+          "w": 451,
+          "h": 900
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "armor_iron_reaper_t3",
@@ -446,10 +506,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "void_sovereign tier 2 front-facing showcase pose",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "6122889b88fab2a609a8bdfc988bfa56a573d7d2d6cb59b7be9cfe3edb55a1a8",
+        "alpha_transparent_px": 785600,
+        "subject_coverage": 0.2508,
+        "bbox": {
+          "x": 250,
+          "y": 68,
+          "w": 523,
+          "h": 900
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "armor_void_sovereign_t3",
@@ -461,10 +536,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "void_sovereign tier 3 front-facing showcase pose",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "bbf0ccb2c09ef71e35009440156d555d2d69b9c759e7743d3617ef37901dc30b",
+        "alpha_transparent_px": 811433,
+        "subject_coverage": 0.2262,
+        "bbox": {
+          "x": 296,
+          "y": 68,
+          "w": 431,
+          "h": 900
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "weapon_shadow_blade_t1",
@@ -956,10 +1046,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "Doom Axe tier 2 weapon sprite",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "bd441c7a7097e2cd89d18995364646d7b706ca292456a3f4a3485b0b61c0f4e8",
+        "alpha_transparent_px": 895112,
+        "subject_coverage": 0.1464,
+        "bbox": {
+          "x": 62,
+          "y": 65,
+          "w": 900,
+          "h": 893
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "weapon_doom_axe_t3",
@@ -971,10 +1076,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "Doom Axe tier 3 weapon sprite",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "49104fa635d0eccb7b86345b3b6e0181b6a1b42fb4d270578c6a976fd894b6e0",
+        "alpha_transparent_px": 892491,
+        "subject_coverage": 0.1489,
+        "bbox": {
+          "x": 62,
+          "y": 69,
+          "w": 900,
+          "h": 885
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "weapon_war_claws_t1",
@@ -986,10 +1106,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "War Claws tier 1 weapon sprite",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "d35cdeff388f3d4f42406f61d1fd9a87624bb9960d92101b3cef924b06bf8fd8",
+        "alpha_transparent_px": 789149,
+        "subject_coverage": 0.2474,
+        "bbox": {
+          "x": 62,
+          "y": 96,
+          "w": 900,
+          "h": 832
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "weapon_war_claws_t2",
@@ -1001,10 +1136,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "War Claws tier 2 weapon sprite",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "c101479bcf59c25f26fae3fa2c93f454468fc3013151733f7c6381abcf6cbf01",
+        "alpha_transparent_px": 789434,
+        "subject_coverage": 0.2471,
+        "bbox": {
+          "x": 62,
+          "y": 88,
+          "w": 900,
+          "h": 848
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "weapon_war_claws_t3",
@@ -1016,10 +1166,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "War Claws tier 3 weapon sprite",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "e96e9c2df76cd8674f61965001871bac0b93e318ff2ec7e266454fee2da6d13b",
+        "alpha_transparent_px": 799350,
+        "subject_coverage": 0.2377,
+        "bbox": {
+          "x": 62,
+          "y": 96,
+          "w": 900,
+          "h": 831
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "weapon_twinblade_t1",
@@ -1031,10 +1196,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "Twinblade tier 1 weapon sprite",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "e1e6cec75e930785377a423c0729e5a6ac86e3c9a12bdc1ee782628355228172",
+        "alpha_transparent_px": 995878,
+        "subject_coverage": 0.0503,
+        "bbox": {
+          "x": 62,
+          "y": 88,
+          "w": 900,
+          "h": 847
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "weapon_twinblade_t2",
@@ -1046,10 +1226,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "Twinblade tier 2 weapon sprite",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "689f46401f8b605007c30361b13926548a7f5e06eec5b0265dbec7c0efdd4d32",
+        "alpha_transparent_px": 985068,
+        "subject_coverage": 0.0606,
+        "bbox": {
+          "x": 62,
+          "y": 71,
+          "w": 900,
+          "h": 882
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "weapon_twinblade_t3",
@@ -1061,10 +1256,25 @@
       "expected_width": 1024,
       "expected_height": 1024,
       "frame_count": 1,
-      "status": "planned",
-      "reason": "art not produced yet",
+      "status": "delivered",
+      "reason": null,
       "description": "Twinblade tier 3 weapon sprite",
-      "measured": null
+      "measured": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "sha256": "6a5cd03957ac27c3ab7bcc83e9ce7788dd842dc7f98caa94ae7e6841133f1700",
+        "alpha_transparent_px": 959397,
+        "subject_coverage": 0.085,
+        "bbox": {
+          "x": 62,
+          "y": 72,
+          "w": 900,
+          "h": 880
+        },
+        "alpha_verified": true,
+        "normalized": true
+      }
     },
     {
       "id": "anim_shadow_blade_IDLE",

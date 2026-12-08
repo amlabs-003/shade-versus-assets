@@ -1105,5 +1105,579 @@
     "h": 881
    }
   }
+ },
+ "armor_iron_reaper_t2": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "fc94f676163fecf82135ad54fcd2cf7a3a8c6d0b4e264bf5f2d330ee8659fa3a",
+  "alpha_transparent_px": 811342,
+  "alpha_opaque_px": 218383,
+  "subject_coverage": 0.2262,
+  "bbox": {
+   "x": 286,
+   "y": 68,
+   "w": 451,
+   "h": 900
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_armor_iron_reaper_t2.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.75251,
+   "placed_at": {
+    "x": 286,
+    "y": 68
+   },
+   "placed_size": {
+    "w": 451,
+    "h": 900
+   }
+  }
+ },
+ "armor_void_sovereign_t2": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "6122889b88fab2a609a8bdfc988bfa56a573d7d2d6cb59b7be9cfe3edb55a1a8",
+  "alpha_transparent_px": 785600,
+  "alpha_opaque_px": 232119,
+  "subject_coverage": 0.2508,
+  "bbox": {
+   "x": 250,
+   "y": 68,
+   "w": 523,
+   "h": 900
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_armor_void_sovereign_t2.png",
+  "key": "magenta key",
+  "bg_colour": [
+   250,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.75063,
+   "placed_at": {
+    "x": 250,
+    "y": 68
+   },
+   "placed_size": {
+    "w": 523,
+    "h": 900
+   }
+  }
+ },
+ "armor_void_sovereign_t3": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "bbf0ccb2c09ef71e35009440156d555d2d69b9c759e7743d3617ef37901dc30b",
+  "alpha_transparent_px": 811433,
+  "alpha_opaque_px": 204569,
+  "subject_coverage": 0.2262,
+  "bbox": {
+   "x": 296,
+   "y": 68,
+   "w": 431,
+   "h": 900
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_armor_void_sovereign_t3.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   2,
+   250
+  ],
+  "placement": {
+   "scale": 0.7377,
+   "placed_at": {
+    "x": 296,
+    "y": 68
+   },
+   "placed_size": {
+    "w": 431,
+    "h": 900
+   }
+  }
+ },
+ "base_body": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "eb3bccce74fc27bace018236317010b1f5db58db6cad479c863becc2a6967858",
+  "alpha_transparent_px": 943402,
+  "alpha_opaque_px": 89989,
+  "subject_coverage": 0.1003,
+  "bbox": {
+   "x": 416,
+   "y": 68,
+   "w": 192,
+   "h": 900
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_base_body.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.7544,
+   "placed_at": {
+    "x": 416,
+    "y": 68
+   },
+   "placed_size": {
+    "w": 192,
+    "h": 900
+   }
+  }
+ },
+ "base_hair": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "1e392bea119e9dc99b60fce97cebe70fb88ede180b94d8e944e0425fae55d85b",
+  "alpha_transparent_px": 1023287,
+  "alpha_opaque_px": 17394,
+  "subject_coverage": 0.0241,
+  "bbox": {
+   "x": 398,
+   "y": 44,
+   "w": 227,
+   "h": 230
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_base_hair.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   2,
+   250
+  ],
+  "placement": {
+   "scale": 0.19896,
+   "placed_at": {
+    "x": 398,
+    "y": 44
+   },
+   "placed_size": {
+    "w": 227,
+    "h": 230
+   }
+  }
+ },
+ "base_head_face": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "d0b68519912e1066fd91d695d84163f18fedd49d6300946140b40440ffd40fd9",
+  "alpha_transparent_px": 1020691,
+  "alpha_opaque_px": 24707,
+  "subject_coverage": 0.0266,
+  "bbox": {
+   "x": 407,
+   "y": 56,
+   "w": 210,
+   "h": 210
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_base_head_face.png",
+  "key": "global magenta key",
+  "bg_colour": [
+   255,
+   0,
+   255
+  ],
+  "placement": {
+   "scale": 0.16746,
+   "placed_at": {
+    "x": 407,
+    "y": 56
+   },
+   "placed_size": {
+    "w": 210,
+    "h": 210
+   }
+  }
+ },
+ "weapon_doom_axe_t2": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "bd441c7a7097e2cd89d18995364646d7b706ca292456a3f4a3485b0b61c0f4e8",
+  "alpha_transparent_px": 895112,
+  "alpha_opaque_px": 141393,
+  "subject_coverage": 0.1464,
+  "bbox": {
+   "x": 62,
+   "y": 65,
+   "w": 900,
+   "h": 893
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_weapon_doom_axe_t2.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   3,
+   251
+  ],
+  "placement": {
+   "scale": 0.76726,
+   "placed_at": {
+    "x": 62,
+    "y": 65
+   },
+   "placed_size": {
+    "w": 900,
+    "h": 893
+   }
+  }
+ },
+ "weapon_doom_axe_t3": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "49104fa635d0eccb7b86345b3b6e0181b6a1b42fb4d270578c6a976fd894b6e0",
+  "alpha_transparent_px": 892491,
+  "alpha_opaque_px": 133939,
+  "subject_coverage": 0.1489,
+  "bbox": {
+   "x": 62,
+   "y": 69,
+   "w": 900,
+   "h": 885
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_weapon_doom_axe_t3.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.7732,
+   "placed_at": {
+    "x": 62,
+    "y": 69
+   },
+   "placed_size": {
+    "w": 900,
+    "h": 885
+   }
+  }
+ },
+ "weapon_twinblade_t1": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "e1e6cec75e930785377a423c0729e5a6ac86e3c9a12bdc1ee782628355228172",
+  "alpha_transparent_px": 995878,
+  "alpha_opaque_px": 45073,
+  "subject_coverage": 0.0503,
+  "bbox": {
+   "x": 62,
+   "y": 88,
+   "w": 900,
+   "h": 847
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_weapon_twinblade_t1.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.77386,
+   "placed_at": {
+    "x": 62,
+    "y": 88
+   },
+   "placed_size": {
+    "w": 900,
+    "h": 847
+   }
+  }
+ },
+ "weapon_twinblade_t2": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "689f46401f8b605007c30361b13926548a7f5e06eec5b0265dbec7c0efdd4d32",
+  "alpha_transparent_px": 985068,
+  "alpha_opaque_px": 52271,
+  "subject_coverage": 0.0606,
+  "bbox": {
+   "x": 62,
+   "y": 71,
+   "w": 900,
+   "h": 882
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_weapon_twinblade_t2.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.76857,
+   "placed_at": {
+    "x": 62,
+    "y": 71
+   },
+   "placed_size": {
+    "w": 900,
+    "h": 882
+   }
+  }
+ },
+ "weapon_twinblade_t3": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "6a5cd03957ac27c3ab7bcc83e9ce7788dd842dc7f98caa94ae7e6841133f1700",
+  "alpha_transparent_px": 959397,
+  "alpha_opaque_px": 66554,
+  "subject_coverage": 0.085,
+  "bbox": {
+   "x": 62,
+   "y": 72,
+   "w": 900,
+   "h": 880
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_weapon_twinblade_t3.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.7438,
+   "placed_at": {
+    "x": 62,
+    "y": 72
+   },
+   "placed_size": {
+    "w": 900,
+    "h": 880
+   }
+  }
+ },
+ "weapon_war_claws_t1": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "d35cdeff388f3d4f42406f61d1fd9a87624bb9960d92101b3cef924b06bf8fd8",
+  "alpha_transparent_px": 789149,
+  "alpha_opaque_px": 235997,
+  "subject_coverage": 0.2474,
+  "bbox": {
+   "x": 62,
+   "y": 96,
+   "w": 900,
+   "h": 832
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_weapon_war_claws_t1.png",
+  "key": "magenta key",
+  "bg_colour": [
+   250,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.76989,
+   "placed_at": {
+    "x": 62,
+    "y": 96
+   },
+   "placed_size": {
+    "w": 900,
+    "h": 832
+   }
+  }
+ },
+ "weapon_war_claws_t2": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "c101479bcf59c25f26fae3fa2c93f454468fc3013151733f7c6381abcf6cbf01",
+  "alpha_transparent_px": 789434,
+  "alpha_opaque_px": 229832,
+  "subject_coverage": 0.2471,
+  "bbox": {
+   "x": 62,
+   "y": 88,
+   "w": 900,
+   "h": 848
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_weapon_war_claws_t2.png",
+  "key": "magenta key",
+  "bg_colour": [
+   251,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.77121,
+   "placed_at": {
+    "x": 62,
+    "y": 88
+   },
+   "placed_size": {
+    "w": 900,
+    "h": 848
+   }
+  }
+ },
+ "weapon_war_claws_t3": {
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "sha256": "e96e9c2df76cd8674f61965001871bac0b93e318ff2ec7e266454fee2da6d13b",
+  "alpha_transparent_px": 799350,
+  "alpha_opaque_px": 216284,
+  "subject_coverage": 0.2377,
+  "bbox": {
+   "x": 62,
+   "y": 96,
+   "w": 900,
+   "h": 831
+  },
+  "corner_alpha": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alpha_verified": true,
+  "normalized": true,
+  "source": "raw_weapon_war_claws_t3.png",
+  "key": "magenta key",
+  "bg_colour": [
+   250,
+   3,
+   250
+  ],
+  "placement": {
+   "scale": 0.74565,
+   "placed_at": {
+    "x": 62,
+    "y": 96
+   },
+   "placed_size": {
+    "w": 900,
+    "h": 831
+   }
+  }
  }
 }

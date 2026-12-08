@@ -945,7 +945,7 @@
       "gold_fracture": "along the rib motif",
       "energy": "red rim with dull heat in the cracks",
       "showcase_path": "armor/iron_reaper/t2/armor_iron_reaper_t2_showcase_front_v01.png",
-      "showcase_status": "planned",
+      "showcase_status": "delivered",
       "components": [
         {
           "slot": "helmet",
@@ -2755,7 +2755,7 @@
       "gold_fracture": "thin lines on the bevels",
       "energy": "violet light bleeding from seams",
       "showcase_path": "armor/void_sovereign/t2/armor_void_sovereign_t2_showcase_front_v01.png",
-      "showcase_status": "planned",
+      "showcase_status": "delivered",
       "components": [
         {
           "slot": "helmet",
@@ -2956,7 +2956,7 @@
       "gold_fracture": "chest and both forearms",
       "energy": "void light through every seam, dominant violet rim with red near side",
       "showcase_path": "armor/void_sovereign/t3/armor_void_sovereign_t3_showcase_front_v01.png",
-      "showcase_status": "planned",
+      "showcase_status": "delivered",
       "components": [
         {
           "slot": "helmet",

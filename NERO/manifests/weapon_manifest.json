@@ -1352,25 +1352,55 @@
           "tier": 2,
           "summary": "reinforced cheek, gold fracture lines on the crescent, dull red heat",
           "path": "weapons/doom_axe/t2/weapon_doom_axe_t2_sprite_v01.png",
-          "status": "planned",
+          "status": "delivered",
           "grip_anchor_px": {
             "x": 380,
             "y": 690
           },
           "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
-          "measured": null
+          "measured": {
+            "width": 1024,
+            "height": 1024,
+            "mode": "RGBA",
+            "sha256": "bd441c7a7097e2cd89d18995364646d7b706ca292456a3f4a3485b0b61c0f4e8",
+            "alpha_transparent_px": 895112,
+            "subject_coverage": 0.1464,
+            "bbox": {
+              "x": 62,
+              "y": 65,
+              "w": 900,
+              "h": 893
+            },
+            "alpha_verified": true,
+            "normalized": true
+          }
         },
         {
           "tier": 3,
           "summary": "black steel crescent with gold-etched cheek, glowing red edge, violet embers",
           "path": "weapons/doom_axe/t3/weapon_doom_axe_t3_sprite_v01.png",
-          "status": "planned",
+          "status": "delivered",
           "grip_anchor_px": {
             "x": 380,
             "y": 690
           },
           "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
-          "measured": null
+          "measured": {
+            "width": 1024,
+            "height": 1024,
+            "mode": "RGBA",
+            "sha256": "49104fa635d0eccb7b86345b3b6e0181b6a1b42fb4d270578c6a976fd894b6e0",
+            "alpha_transparent_px": 892491,
+            "subject_coverage": 0.1489,
+            "bbox": {
+              "x": 62,
+              "y": 69,
+              "w": 900,
+              "h": 885
+            },
+            "alpha_verified": true,
+            "normalized": true
+          }
         }
       ],
       "animation_sheets": [
@@ -1546,37 +1576,82 @@
           "tier": 1,
           "summary": "three plain curved blades per assembly, strapped leather and iron brace",
           "path": "weapons/war_claws/t1/weapon_war_claws_t1_sprite_v01.png",
-          "status": "planned",
+          "status": "delivered",
           "grip_anchor_px": {
             "x": 330,
             "y": 620
           },
           "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
-          "measured": null
+          "measured": {
+            "width": 1024,
+            "height": 1024,
+            "mode": "RGBA",
+            "sha256": "d35cdeff388f3d4f42406f61d1fd9a87624bb9960d92101b3cef924b06bf8fd8",
+            "alpha_transparent_px": 789149,
+            "subject_coverage": 0.2474,
+            "bbox": {
+              "x": 62,
+              "y": 96,
+              "w": 900,
+              "h": 832
+            },
+            "alpha_verified": true,
+            "normalized": true
+          }
         },
         {
           "tier": 2,
           "summary": "four blades per hand with a hooked outer blade, gold fracture lines on the braces",
           "path": "weapons/war_claws/t2/weapon_war_claws_t2_sprite_v01.png",
-          "status": "planned",
+          "status": "delivered",
           "grip_anchor_px": {
             "x": 330,
             "y": 620
           },
           "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
-          "measured": null
+          "measured": {
+            "width": 1024,
+            "height": 1024,
+            "mode": "RGBA",
+            "sha256": "c101479bcf59c25f26fae3fa2c93f454468fc3013151733f7c6381abcf6cbf01",
+            "alpha_transparent_px": 789434,
+            "subject_coverage": 0.2471,
+            "bbox": {
+              "x": 62,
+              "y": 88,
+              "w": 900,
+              "h": 848
+            },
+            "alpha_verified": true,
+            "normalized": true
+          }
         },
         {
           "tier": 3,
           "summary": "black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light",
           "path": "weapons/war_claws/t3/weapon_war_claws_t3_sprite_v01.png",
-          "status": "planned",
+          "status": "delivered",
           "grip_anchor_px": {
             "x": 330,
             "y": 620
           },
           "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
-          "measured": null
+          "measured": {
+            "width": 1024,
+            "height": 1024,
+            "mode": "RGBA",
+            "sha256": "e96e9c2df76cd8674f61965001871bac0b93e318ff2ec7e266454fee2da6d13b",
+            "alpha_transparent_px": 799350,
+            "subject_coverage": 0.2377,
+            "bbox": {
+              "x": 62,
+              "y": 96,
+              "w": 900,
+              "h": 831
+            },
+            "alpha_verified": true,
+            "normalized": true
+          }
         }
       ],
       "animation_sheets": [
@@ -1753,37 +1828,82 @@
           "tier": 1,
           "summary": "two plain dark blades joined at a plain central grip, thin red edge lines",
           "path": "weapons/twinblade/t1/weapon_twinblade_t1_sprite_v01.png",
-          "status": "planned",
+          "status": "delivered",
           "grip_anchor_px": {
             "x": 512,
             "y": 640
           },
           "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
-          "measured": null
+          "measured": {
+            "width": 1024,
+            "height": 1024,
+            "mode": "RGBA",
+            "sha256": "e1e6cec75e930785377a423c0729e5a6ac86e3c9a12bdc1ee782628355228172",
+            "alpha_transparent_px": 995878,
+            "subject_coverage": 0.0503,
+            "bbox": {
+              "x": 62,
+              "y": 88,
+              "w": 900,
+              "h": 847
+            },
+            "alpha_verified": true,
+            "normalized": true
+          }
         },
         {
           "tier": 2,
           "summary": "gold fracture lines on both blades, reinforced central collar, violet joint light",
           "path": "weapons/twinblade/t2/weapon_twinblade_t2_sprite_v01.png",
-          "status": "planned",
+          "status": "delivered",
           "grip_anchor_px": {
             "x": 512,
             "y": 640
           },
           "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
-          "measured": null
+          "measured": {
+            "width": 1024,
+            "height": 1024,
+            "mode": "RGBA",
+            "sha256": "689f46401f8b605007c30361b13926548a7f5e06eec5b0265dbec7c0efdd4d32",
+            "alpha_transparent_px": 985068,
+            "subject_coverage": 0.0606,
+            "bbox": {
+              "x": 62,
+              "y": 71,
+              "w": 900,
+              "h": 882
+            },
+            "alpha_verified": true,
+            "normalized": true
+          }
         },
         {
           "tier": 3,
           "summary": "black steel blades with gold-etched fullers, ornate central collar, red edges, violet mist",
           "path": "weapons/twinblade/t3/weapon_twinblade_t3_sprite_v01.png",
-          "status": "planned",
+          "status": "delivered",
           "grip_anchor_px": {
             "x": 512,
             "y": 640
           },
           "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
-          "measured": null
+          "measured": {
+            "width": 1024,
+            "height": 1024,
+            "mode": "RGBA",
+            "sha256": "6a5cd03957ac27c3ab7bcc83e9ce7788dd842dc7f98caa94ae7e6841133f1700",
+            "alpha_transparent_px": 959397,
+            "subject_coverage": 0.085,
+            "bbox": {
+              "x": 62,
+              "y": 72,
+              "w": 900,
+              "h": 880
+            },
+            "alpha_verified": true,
+            "normalized": true
+          }
         }
       ],
       "animation_sheets": [

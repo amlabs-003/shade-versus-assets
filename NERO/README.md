@@ -34,8 +34,8 @@ NERO/
 
 - Manifests: all five written and schema-validated.
 - Assets contracted in `asset_manifest.json`: 197.
-- Delivered and measured: 27.
-- Planned: 170 (animation sheets, effect layers, armor component PNGs, form previews).
+- Delivered and measured: 41.
+- Planned: 156 (animation sheets, effect layers, armor component PNGs, form previews).
 
 Delivered means the file exists at the declared path and its width, height, colour mode,
 alpha coverage and SHA-256 are measured and stored in the manifest. Planned means the path and
