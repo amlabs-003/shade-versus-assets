@@ -8,7 +8,8 @@ they are written down where the next lane will trip over them.
 Tested 2026-12-08 on meta.ai (browser route, config-h, image mode) with a Doom Axe idle frame, then
 compared at 1:1 against the delivered Soul Reaper IDLE sheet.
 
-**Verdict: rejected.** It is a different illustrator, not a different grade. The browser output is
+**Verdict at the time: rejected.** It is a different illustrator, not a different grade. Superseded
+by the re-test below: the rejection was a prompt defect, not a route limit. The browser output is
 cel-shaded: hard black line work, visible plate facets, specular highlights on shoulder and thigh,
 gold fracture lines at high contrast. The delivered sheets are soft painted near-silhouette: one flat
 black mass, almost no surface texture, and the only bright element is the weapon's own glow. A curve
@@ -36,6 +37,24 @@ Fair caveat kept from that test: the delivered sheets were generated as one mult
 image while the browser test used one pose per generation, so generation mode is a confound in the
 style comparison. It does not change the decision, because the platform image tool is the only route
 that has produced the delivered look.
+
+### Re-test with the rendering described
+
+Re-tested the same day with a style block that describes the delivered rendering instead of naming a
+look: flat painted rendering, the figure reading almost as a single dark silhouette mass, minimal
+surface detail, no cel shading, no hard black outline, no specular highlights, soft painted edges, the
+weapon's own glow as the only bright element. One frame, Doom Axe idle, compared at 1:1 against the
+delivered Soul Reaper IDLE frame 1 at the same figure height and ground line.
+
+That frame matched. Median luminance inside the figure 11.0 against the delivered 11.7, where the
+cel-shaded attempt sat at 0.7. The route is viable; the earlier verdict was a prompt defect.
+
+Two prompt requirements before a run on this route:
+
+1. Name the glow colour per family. Left as "the weapon's own glow" the model picks violet, which
+   collides with the far-side rim colour and is wrong for a red and ember family.
+2. Ask for a thin rim light, one or two pixels. Unqualified, the rim wraps thicker and brighter than
+   the delivered sheets and no longer matches their edge weight.
 
 ## The reference image is not what holds identity
 
