@@ -25,6 +25,14 @@
     "hips_step_max": 27,
     "legs_step_max": 27,
     "hips_reversals_max": 1
+   },
+   "drawn": {
+    "draws": 2,
+    "retries": 1,
+    "frames_drawn": 9,
+    "frames_pasted": 4,
+    "outcome": "pasted from the second draw",
+    "note": "failed twice on registration, not on drawing"
    }
   },
   "HIT": {

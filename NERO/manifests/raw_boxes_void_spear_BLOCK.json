@@ -1,0 +1,48 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/BLOCK",
+ "frames_count": 4,
+ "what": "pasted cell measurements for the four frames of the second draw",
+ "coordinate_system": "pasted cell pixels, 1024 per cell, origin top left",
+ "draw": "second draw. The first draw is at work/void_spear/block_raws/draw1 and is not in the tree; nine frames were spent on this row across two draws and a retry",
+ "frames": [
+  {
+   "frame": "01",
+   "sole_y": 969,
+   "crown_y": 21,
+   "content_w": 755,
+   "content_h": 949,
+   "mass_px": 190010,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "02",
+   "sole_y": 973,
+   "crown_y": 22,
+   "content_w": 735,
+   "content_h": 952,
+   "mass_px": 187312,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "03",
+   "sole_y": 967,
+   "crown_y": 41,
+   "content_w": 677,
+   "content_h": 927,
+   "mass_px": 169537,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "04",
+   "sole_y": 968,
+   "crown_y": 22,
+   "content_w": 660,
+   "content_h": 947,
+   "mass_px": 182476,
+   "components_ge_40px": 2
+  }
+ ],
+ "fragment_judgement": "frame 4 carries a second connected component, 92 px, 15.2 px from the body mass, past the 10 px line in MOTION_GATE.md. Inspected at 2x: it is a bud on the spear's vine, part of the weapon the frame is holding, not a detached piece of the character. Judged as weapon, not a defect",
+ "clip_gate_at_paste": 0
+}

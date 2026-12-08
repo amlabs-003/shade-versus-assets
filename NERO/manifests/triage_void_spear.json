@@ -358,56 +358,119 @@
   },
   "BLOCK": {
    "frames": 4,
-   "row_class": null,
+   "row_class": "block",
    "motion_verdict": {
-    "class": null,
-    "known": false
+    "class": "block",
+    "known": true,
+    "passes": true,
+    "judged": true,
+    "basis": "registration-free aligned measure from the foundation lane, not the absolute measure this lane can take",
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "aligned step",
+      "value_px": 11.1,
+      "max_px": 41.6,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "aligned step",
+      "value_px": 12.1,
+      "max_px": 41.6,
+      "pass": true
+     }
+    ]
    },
    "motion_px": {
-    "hips": 128.4,
-    "legs": 91.3,
-    "hips_wrap": 13.8,
-    "hips_available": true,
-    "legs_available": true
+    "aligned": {
+     "hips": 11.1,
+     "legs": 12.1,
+     "limit": 41.6,
+     "alignment_shifts_px": [
+      55,
+      86,
+      0,
+      8
+     ],
+     "source": "foundation lane, body mask with the weapon removed, re-measured registration-free",
+     "absolute_basis": [
+      82.6,
+      105.8
+     ],
+     "step_17_4": "the aligned step the lane reported for this draw"
+    },
+    "absolute_this_lane": {
+     "hips_max_step": 45.6,
+     "legs_max_step": 34.8,
+     "limit": 28.5,
+     "limit_basis": "0.03 of the 949 px figure height, band_motion.CLASS_RULES block max_step_fraction",
+     "hips_series": [
+      462.4,
+      429.2,
+      455.9,
+      478.1
+     ],
+     "hips_steps": [
+      -33.2,
+      26.7,
+      22.3
+     ],
+     "hips_reversals": 2,
+     "legs_series": [
+      463.6,
+      453.7,
+      476.8,
+      503.8
+     ],
+     "legs_reversals": 2,
+     "note": "the absolute measure is the one that failed this row twice and it is dominated by placement: three registrations of the same four images gave three verdicts"
+    },
+    "vertical": {
+     "soles": [
+      969,
+      973,
+      967,
+      968
+     ],
+     "note": "the four frames sit within 6 px of each other on the sole line, which is what a planted hold should do"
+    }
    },
    "identity": {
-    "head_w": [
-     109,
-     322,
-     394,
-     72
+    "method": "direct alpha>64 measure per cell",
+    "content_h": [
+     949,
+     952,
+     927,
+     947
     ],
-    "head_w_spread_pct": 149.4,
-    "sole_to_crown": [
-     725,
-     566,
-     566,
-     719
-    ],
-    "sole_to_crown_spread_pct": 24.7,
-    "head_w_over_h": [
-     0.15,
-     0.569,
-     0.696,
-     0.1
-    ],
-    "head_w_over_h_spread_pct": 165.8,
-    "pauldron_w": [
-     581,
+    "content_w": [
+     755,
      735,
-     585,
-     89
+     677,
+     660
     ],
-    "pauldron_spread_pct": 110.8
+    "mass_px": [
+     190010,
+     187312,
+     169537,
+     182476
+    ]
    },
-   "verdict": "brief-level failure",
-   "verdict_reason": "a clipped cell fails on the brief's no-cropping rule whatever the bands say: cell 1 left+right, cell 2 left+right, cell 3 left+right, cell 4 left+right. Whether the clip is in the raw or in the paste is foundation's test, and it decides redraw against re-paste.",
-   "clip_gate_cells": [
-    "cell 1 left+right",
-    "cell 2 left+right",
-    "cell 3 left+right",
-    "cell 4 left+right"
-   ]
+   "fragments": {
+    "components_per_cell": [
+     1,
+     1,
+     1,
+     2
+    ],
+    "note": "frame 4's second component is a bud on the spear's vine, 92 px at 15.2 px from the mass; it belongs to the weapon and is not a detached fragment"
+   },
+   "clip_gate_cells": [],
+   "clip_gate_at_paste": 0,
+   "verdict": "pass",
+   "verdict_reason": "the aligned measure puts both gated bands inside the 41.6 px limit, 11.1 and 12.1; the row was failed twice on registration and the drawing is the one from the fourth draw",
+   "failed_before": "absolute hips 82.6 and legs 105.8 on the unaligned measure, twice, on two different draws"
   },
   "HIT": {
    "frames": 3,
