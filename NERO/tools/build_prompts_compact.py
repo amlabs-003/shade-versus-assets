@@ -29,6 +29,7 @@ available, that is the route; this exists so a small-composer surface is usable 
     python3 NERO/tools/build_prompts_compact.py --check     # character stats + four-row proof
 """
 
+import math
 import os
 import re
 import sys
@@ -71,9 +72,10 @@ HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white 
 # no place for the rear hand put it at the waist on all eight doom_axe WALK frames: one gauntlet on the
 # haft and the other a closed fist at the hip, which no number in the sheet can see. The rear hand's
 # place comes from the table, in the same body units the carry clause uses.
-AXE_GRIP_TWO_HEAD = ("Grip: both hands closed on the haft, the upper hand in front of the shoulder at "
-                     "chest height, head up, never across the face, thumbs on the near side, ")
-AXE_GRIP_TWO_TAIL = "no open hand, haft never crossing a palm. "
+AXE_GRIP_TWO_HEAD = ("Grip: both hands closed on the haft, the lower hand in front of the chest and "
+                     "the upper hand ")
+AXE_GRIP_TWO_TAIL = (" px up the haft toward the head, head up, never across the face, thumbs on the near "
+                    "side, no open hand, haft never crossing a palm. ")
 AXE_GRIP_TWO = AXE_GRIP_TWO_HEAD + "hands a forearm apart, " + AXE_GRIP_TWO_TAIL
 AXE_GRIP_ONE = ("Grip: one hand closed on the haft under the head, in front of the shoulder at "
                 "chest height, head up, never across the face, "
@@ -103,11 +105,8 @@ def rear_hand_clause(lead, rear):
     """
     lx, ly = lead
     rx, ry = rear
-    down = ly - ry
-    fwd = rx - lx
-    vert = f"{abs(int(round(down)))} px {'below' if down >= 0 else 'above'} the lead"
-    horiz = f"{abs(int(round(fwd)))} px {'forward of' if fwd > 0 else 'behind'} it"
-    return f"the rear hand {vert} and {horiz} on the haft, toward the butt, "
+    sep = int(round(math.hypot(rx - lx, ry - ly)))
+    return f"{sep}"
 
 
 def grip_for(fam_id, hands, lead=None, rear=None):
