@@ -313,3 +313,65 @@ The sixth is different and it is not a rig limit. void_spear VICTORY holds the s
 plays as a stutter on the last two frames. Nothing in the gate or the sheet review would catch that, which
 is why it is worth naming: a duplicated frame is a drawing defect in a delivered row, and it was delivered
 on the sheet and the eye like everything else in this family.
+
+## Adjacent-frame step: every delivered row, worst stutter first
+
+Added 2026-12-08 after void_spear VICTORY was found holding the same pose on its last two frames. The
+measure is the one `audit_row.py` already used for duplicate poses, the XOR of two frames' alpha masks
+as a fraction of the frame, applied to neighbours only, so a number here and a number in the audit mean
+the same thing. `NERO/tools/frame_step.py` produces this table. It needs no weapon, no socket, no pose
+model and no image call, and it works on every family.
+
+`min` is the tightest step in the row and the pair that owns it, `max` the widest, and `min/median` is
+the tightest step against the row's own median step.
+
+| row | min % | pair | max % | pair | min/median |
+| --- | --- | --- | --- | --- | --- |
+| void_spear/VICTORY | 0.63 | f5-f6 | 8.46 | f3-f4 | 0.11 |
+| void_spear/IDLE | 2.81 | f5-f6 | 7.87 | f2-f3 | 0.56 |
+| soul_reaper/IDLE | 3.04 | f5-f6 | 5.48 | f2-f3 | 0.64 |
+| soul_reaper/WALK | 3.13 | f4-f5 | 8.10 | f7-f8 | 0.58 |
+| void_spear/WALK | 3.96 | f6-f7 | 6.44 | f5-f6 | 0.76 |
+| soul_reaper/VICTORY | 4.00 | f5-f6 | 11.01 | f1-f2 | 0.62 |
+| void_spear/GET_UP | 4.07 | f4-f5 | 10.03 | f2-f3 | 0.70 |
+| doom_axe/IDLE | 4.47 | f5-f6 | 7.45 | f1-f2 | 0.69 |
+| void_spear/ATTACK_1 | 4.72 | f3-f4 | 17.61 | f2-f3 | 0.28 |
+| void_spear/DEATH | 5.89 | f5-f6 | 14.67 | f1-f2 | 0.69 |
+| soul_reaper/GET_UP | 6.24 | f1-f2 | 12.98 | f4-f5 | 0.54 |
+| soul_reaper/SPECIAL_ATTACK | 6.33 | f2-f3 | 22.28 | f8-f9 | 0.39 |
+| soul_reaper/ATTACK_2 | 7.21 | f1-f2 | 18.84 | f5-f6 | 0.53 |
+| shadow_blade/IDLE | 7.90 | f3-f4 | 16.28 | f5-f6 | 0.79 |
+| soul_reaper/BLOCK | 8.20 | f3-f4 | 18.50 | f2-f3 | 0.58 |
+| void_spear/FALL | 9.01 | f1-f2 | 11.56 | f3-f4 | 0.82 |
+| soul_reaper/ATTACK_1 | 9.18 | f3-f4 | 21.66 | f2-f3 | 0.50 |
+| shadow_blade/WALK | 9.40 | f3-f4 | 20.05 | f6-f7 | 0.86 |
+| soul_reaper/JUMP | 10.09 | f3-f4 | 18.35 | f5-f6 | 0.66 |
+| void_spear/BLOCK | 10.35 | f2-f3 | 23.29 | f1-f2 | 0.72 |
+| soul_reaper/RUN | 10.80 | f6-f7 | 14.79 | f3-f4 | 0.81 |
+| soul_reaper/DEATH | 10.92 | f5-f6 | 15.79 | f2-f3 | 0.82 |
+| void_spear/JUMP | 12.82 | f2-f3 | 19.80 | f5-f6 | 0.72 |
+| void_spear/RUN | 13.71 | f7-f8 | 17.34 | f2-f3 | 0.95 |
+| soul_reaper/FALL | 14.45 | f3-f4 | 16.26 | f1-f2 | 0.92 |
+| soul_reaper/HIT | 15.92 | f2-f3 | 16.32 | f1-f2 | 0.99 |
+| void_spear/HIT | 15.94 | f2-f3 | 16.63 | f1-f2 | 0.98 |
+
+Where the line sits, from the data rather than from taste. The tightest delivered pair is void_spear
+VICTORY f5-f6 at 0.63 percent of the frame. The next tightest is 2.81 percent, on void_spear IDLE, and
+nothing in the pack falls between them. So the natural line is anywhere inside that gap, and the audit
+now uses 1.5 percent, which sits below the gap and clear of the quietest row that is not a stutter.
+
+The row-relative number agrees independently: VICTORY reads 0.11 of its own median step and every other
+row reads 0.28 or more, so the same single row is outside on both reads, which is the only reason to
+trust either of them.
+
+What the quiet and loud ends mean. The idle rows sit between 2.8 and 4.5 percent, which is a breathing
+band, and the polearm HIT rows sit near 16 percent, which is a pose change; so the measure separates a
+hold from a change without a pose model. At the loud end, void_spear BLOCK steps 23.29 percent between
+f1 and f2, soul_reaper SPECIAL_ATTACK 22.28 between f8 and f9, and soul_reaper ATTACK_1 21.66 between f2
+and f3. A lunge is supposed to step hard, so an attack row at the loud end is expected. A guard row
+stepping 23 percent on its first pair is the one that wants an eye, and it is named here rather than
+called a defect, because no measure in this repo knows what a guard should do.
+
+One limit worth writing down: a tight step is not a fault by itself. void_spear ATTACK_1 reads 4.72
+percent on f3-f4 against a row median four times that, which is a hold at the end of a thrust and is
+correct. The absolute number is what flags a repeat; the ratio is what shows a hold.

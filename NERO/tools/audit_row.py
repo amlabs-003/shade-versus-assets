@@ -26,6 +26,9 @@ CROWN = 68
 CHAR_H = CROWN - BASELINE  # negative: crown above the sole
 ALPHA_MIN = 24
 EDGE_MARGIN = 6
+# adjacent-frame step: the sweep in NERO/tools/frame_step.py puts the tightest delivered pair outside
+# this at 2.81 percent, with one row at 0.63, so 1.5 catches a repeated pose with margin and adds nothing
+DUP_MAX = 0.015
 AIRBORNE = ("JUMP", "FALL")
 
 
@@ -156,10 +159,15 @@ def main():
             mi, mj = rows[i], rows[j]
             if abs(mi["cx"] - mj["cx"]) < 6 and abs(mi["cy"] - mj["cy"]) < 6:
                 diff = float(np.logical_xor(masks[i], masks[j]).mean())
-                if diff < 0.01:
+                if diff < DUP_MAX:
                     dups.append((i + 1, j + 1, round(diff, 4)))
     for i, j, d in dups:
         fails.append(f"f{i} and f{j} are the same pose (silhouette differs by {d:.2%})")
+    if len(masks) > 1:
+        step = [float(np.logical_xor(masks[i], masks[i + 1]).mean()) for i in range(len(masks) - 1)]
+        k = int(np.argmax(step))
+        notes.append(f"widest adjacent step f{k + 1}-f{k + 2} at {step[k]:.2%}, "
+                     f"tightest f{int(np.argmin(step)) + 1}-f{int(np.argmin(step)) + 2} at {min(step):.2%}")
 
     # row motion and weapon-side extents, for judging against the profile
     if len(rows) >= 2:
