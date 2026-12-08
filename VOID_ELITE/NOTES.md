@@ -28,3 +28,115 @@ the prompt file after those draws; the fuller text was what was sent. Zero
 clauses lost on any accepted frame. Longest whole send: 720 characters.
 The send path now asserts sent-bubble length equals typed length and refuses to
 collect a frame that fails it (driver.py sent_bubble_len).
+
+## Run row attitude tolerance (main's ruling, 2026-12-08)
+
+For the run row only: blade direction (tip on the master's side, positive tip_dx)
+stays a hard gate. Attitude is a warn at 20 degrees and a fail at 35, measured as
+axis_delta against the master's 139.85. Reason: a run swings the arm, and the walk
+row's own accepted spread was 1.4 to 10 degrees, so a 20 degree hard fail on run
+was stricter than the pose can honour. A draw at 71.2 degrees with tip_dx -893 is
+a direction failure and stays refused whatever the band.
+
+## Run row draw log (2026-12-08, all numbers printed by the gate in the run that judged them)
+
+run/01: 11 refusals before the fallback. Taken: 01f, axis 5.91, tip_dx +527, five
+fragments recorded as a drift. Provenance by sha256 c1b4c63c... because the thread
+URL was overwritten by later draws.
+
+run/02: refused at axis 21.54 (tip_dx +756) and at 71.22 (tip_dx -893, direction
+failure). Accepted on the third draw: axis 19.83, tip_dx +707, hue 273.5 at 99.9
+percent, three fragments. Thread 403b428a-29a0-4756-94ae-883fd48aa030.
+
+run/03: refused at axis 71.09 (tip_dx -986) and at 85.51 (tip_dx -699, tip 16 px
+off the ground). Both refused frames carried the "tip behind him and low" sentence.
+
+Master reference measured with the same instrument: tip_dx_torso +230.5,
+tip_above_ground 144, blade angle 139.85. The master's tip is IN FRONT of the
+torso, so any prompt that says "behind" fights the direction gate. Ruling pending
+from main before the next run/03 draw.
+
+## Blade wording correction (main's ruling, 2026-12-08, after the run/03 refusals)
+
+"Trailed back" describes the grip, not the tip. The master's tip sits in FRONT:
+tip_dx_torso +230.5, tip_above_ground 144, blade angle 139.85. A prompt that says
+"the tip behind him" therefore fights the direction gate, and two run/03 draws
+went to the wrong side because of it (tip_dx -986 and -699, both refused).
+
+Corrected wording, now in run/02-08: "The sword hangs low with its tip in front of
+him, pointing forward past his leading foot, the blade angled down and never
+vertical."
+
+The direction gate keeps reading the master's tip as the reference for run frames,
+exactly as for walk. No run-specific direction tolerance: a blade pointing
+backwards is a real failure, not a band question.
+
+run/03 draw 3 with the corrected wording: direction fixed (tip_dx +571, axis
+13.22), but the pose came back as a crouch/kneel rather than a run pass, and the
+blade mask merged at the ground (thickness 15.57, elongation 35), so the blade
+gate could not measure it. Refused on the pose by eye.
+
+## Scale check across rows (2026-12-08)
+
+Body extent is consistent everywhere: idle 423-424, walk 423-424, run 421-445.
+What varies is the head. Crown width (median contiguous run over the top 14 rows):
+idle 35, 35; walk 29, 32; run 34, 31, 31, 31. That measure is noisy: two idle frames
+of the same character read 35 and 35, but two walk frames read 29 and 32, so the
+detector itself moves by about 10 percent and cannot carry a 5 percent tolerance.
+
+Head height (top of figure to the first width minimum) is worse: idle 12, 14;
+walk 19, 16; run 12, 25, 24, 19. The neck detector lands somewhere else when the
+head tilts, so it is not a unit.
+
+Visual check on work/sheets/scale_check.png (idle/01, walk/01, run/01-04 at one
+scale, one ground line): run/01 matches the references; run/02, 03 and 04 read
+bigger because their heads are about 1.4 to 1.5 times the reference while their
+body heights match. Those are also the frames where the head is turned toward
+camera. Conclusion: the head is the defect, not the scale, and a rescale would
+shrink run/02's body to about 300 px to fix a head.
+
+The pack's scale rule (normalise on body extent to 422) is sound. The vertical
+extent stays as a warning, not as a size unit, and neither head height nor helmet
+width replaces it: both move with the view.
+
+## Run row: enlarged head and torso, recorded as a known deviation (2026-12-08)
+
+The run frames carry a head about 1.4 to 1.5 times the idle/walk reference and a
+thicker torso, while the body extent matches (421-445 px on the same ground line).
+Two redraws with an explicit clause - "the helmet stays small, about one seventh of
+his standing height, in profile like the reference, and the torso stays as slim as
+the reference - do not enlarge the head or thicken the body" - came back with the
+same head and torso, so the prompt does not control this. Per main's instruction the
+frames are accepted on the gates and the proportion is recorded here rather than
+chased with more draws.
+
+Redraws attempted and not kept:
+- run/02: head-only clause, 833 chars, gate clean (axis 6.26, blade 5.41 px, tip 44
+  px clear) but five fragments against the spec's three and the same enlarged head.
+  The original run/02 (axis 19.83, three fragments) stays.
+- run/03: head+torso clause, 945 chars, gate clean (axis 8.04, blade 5.66 px, tip 18
+  px clear), four fragments, same enlarged head. The placed run/03 (axis 1.37) stays.
+Both redraw files are kept as work/raw/run/02e.png and 03e.png.
+
+## Run row, frames 05 to 08: draw log and two instrument notes (2026-12-08)
+
+run/05: first draw, gate clean (axis 12.36, blade 4.56 px thick, tip 182 px clear),
+three fragments. run/06: first draw, axis 13.41, blade 4.16 px thick, tip 52 px
+clear, five fragments. run/07: first draw, axis 0.75, blade 3.42 px thick, tip 40
+px clear, three fragments. run/08: first draw after a fresh tab, axis 10.33, blade
+2.81 px thick, tip 16 px clear, three fragments.
+
+Two instrument notes, so the numbers are read correctly:
+- The blade length the gate prints is the longest single accent component, not the
+  blade. Where the blade crosses a dark leg the component breaks: run/06 prints
+  134 px for a blade that runs continuous from haft to tip, and run/06 is the one
+  frame in the row whose ok_blade reads false. Blade existence and side stay an
+  eyeball call, as the caveat above says.
+- The tip clearance is measured on the raw, so 16 px on run/08 is about 6 px on
+  the 422 px frame: the blade hangs clear of the ground but barely.
+
+Send mechanics: run/08's first send on the long-lived tab was accepted by the
+composer and produced no bubble and no image across three polls. A new tab fixed
+it on the first try, the same way another lane lost a frame. From here a send that
+returns no bubble on a tab older than about an hour gets a fresh tab before any
+re-send.

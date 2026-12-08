@@ -1,0 +1,21 @@
+# VOID ELITE - pack status
+
+Chapter 5, THE VOID REALM, void purple. 160 px elite enemy, drawn 422 px on a
+1024x640 canvas, ground line 600.
+
+Rows placed: idle 6/6, walk 8/8, run 8/8 in the build at the time of writing.
+Everything else is unbuilt.
+
+## Known deviations (stated here so a reviewer reads them from us)
+
+- Run row proportion: the run frames carry a head about 1.4 to 1.5 times the
+  idle/walk reference and a thicker torso, while the body extent matches the rest
+  of the pack (421-445 px, same ground line). A prompt clause asking for the head
+  and torso to match the reference was tried on two frames and changed nothing, so
+  the row is accepted on its gates with this deviation recorded (see NOTES.md).
+- Fragment count drifts in the run row: run/01 has five armour fragments against
+  the brief's three, run/03 four, run/06 five. All are recorded in
+  work/accepted.json. An explicit "exactly three, no more than three" clause in
+  run/07 and run/08 held both frames at three.
+- run/01's provenance is a file hash, not a thread link: its thread URL was
+  overwritten in state.json by later draws. sha256 c1b4c63c...
