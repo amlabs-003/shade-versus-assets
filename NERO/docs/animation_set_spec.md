@@ -1,3 +1,25 @@
+## Assembly
+
+1. Load base_body, then base_head_face, then base_hair at the pivots in rig_manifest.part_pivots.
+2. Stack the armor components for the chosen set and tier in rig_manifest.layer_order; every
+   component is a full 1024x1024 transparent PNG sharing the same origin, so no offset maths is
+   needed at runtime.
+3. Parent the weapon layer to grip_near (and grip_far for two-handed and paired weapons) at
+   z 84 behind the body or z 88 in front. The weapon is never fused into the hand.
+4. Play the animation sheet for the weapon family, one frame at a time, 1024x1024 per frame.
+5. Draw the effect layer at the z its definition names, over the weapon, additive where declared.
+
+## Import settings
+
+- PNG, RGBA, straight (non-premultiplied) alpha, sRGB, no colour profile embedded.
+- Sprite import: never mipmap a sheet; the frames sit edge to edge and mipmapping bleeds one
+  frame into the next.
+- Sheet import: slice by fixed width (1024), not by transparency, because a wide weapon can
+  reach the edge of its own frame.
+- Pivot: feet centre at x=512, ground line y=968, so the sheet plays without per-frame offsets.
+- Texture compression: keep the alpha channel lossless for sheets; lossy alpha shows as grey
+  fringing against dark backgrounds.
+
 ## Animation sheets
 
 Delivered sheets live at anim/<family>/anim_<family>_<ANIMATION>_<frames>x1024_v01.png, one

@@ -45,6 +45,27 @@ def armor_path(fam, tier):
 def weapon_path(fam, tier):
     return f"weapons/{fam}/t{tier}/weapon_{fam}_t{tier}_sprite_v01.png"
 
+def effect_def(fam, fx):
+    """Definition of one weapon effect layer: what it is, where it anchors, and how it draws."""
+    path = os.path.join(N, fx_path(fam, fx))
+    name = fx[len(fam) + 1:] if fx.startswith(fam + "_") else fx
+    if "block" in name:
+        kind, z, blend, frames, anchor = "guard", 91, "normal", 4, "grip_near"
+    elif "burst" in name:
+        kind, z, blend, frames, anchor = "burst", 94, "additive", 10, "weapon_tip"
+    elif "impact" in name or "shockwave" in name:
+        kind, z, blend, frames, anchor = "impact", 93, "additive", 5, "weapon_tip"
+    elif "charge" in name:
+        kind, z, blend, frames, anchor = "charge", 90, "additive", 6, "weapon_mid"
+    else:
+        kind, z, blend, frames, anchor = "trail", 92, "additive", 8, "weapon_mid"
+    exists = os.path.exists(path)
+    return {"id": fx, "kind": kind, "path": fx_path(fam, fx), "anchor": anchor, "z": z,
+            "blend": blend, "frames": frames, "canvas": [1024, 1024],
+            "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+            "status": "delivered" if exists else "planned",
+            "measured": {"bytes": os.path.getsize(path)} if exists else None}
+
 def anim_path(fam, anim, frames):
     return f"anim/{fam}/anim_{fam}_{anim}_{frames}x1024_v01.png"
 
@@ -176,10 +197,13 @@ for f in D.WEAPONS:
 
 for f in D.WEAPONS:
     for fx in f["effects"]:
+        d = effect_def(f["id"], fx)
         add(id=f"fx_{fx}", category="effect", kind="layer", family=f["id"],
-            path=fx_path(f["id"], fx), expected_width=1024, expected_height=1024, frame_count=1,
-            status="planned", reason="effect layer not produced yet",
-            description=f"{f['name']} effect layer {fx}", measured=None)
+            path=d["path"], expected_width=1024, expected_height=1024, frame_count=d["frames"],
+            status=d["status"],
+            reason=None if d["status"] == "delivered" else "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+            description=f"{f['name']} {d['kind']} layer {fx}, anchored to {d['anchor']} at z {d['z']}, {d['blend']} blend, {d['frames']} frames",
+            measured=d["measured"])
 
 for form in D.FORMS:
     add(id=f"form_{form['id']}_assembled", category="form_preview", kind="preview", form=form["id"],
@@ -266,6 +290,14 @@ armor_manifest = {
         for f in D.ARMOR
     ],
     "sets": armor_sets,
+    "forms": [
+        {"id": f["id"], "name": f["name"], "progression": f["progression"], "energy": f["energy"],
+         "silhouette_delta": f["silhouette_delta"], "identity_checks": f["identity_checks"],
+         "reference_anchor": f["reference_anchor"],
+         "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",
+         "assembled_preview": f"previews/form_{f['id']}_assembled_front_v01.png"}
+        for f in D.FORMS
+    ],
     "component_contract": {
         "rule": "each component is its own transparent PNG on the full 1024x1024 frame, pivoted on the bone named in rig_manifest.part_pivots, drawn at the z in rig_manifest.layer_order",
         "overlap_rule": "every component overlaps its neighbour by at least 24 px at the joint so a joint rotation never opens a seam",
@@ -309,7 +341,7 @@ for f in D.WEAPONS:
         "construction": f["construction"],
         "reference": D.WEAPON_REFERENCE.get(f["id"], {}),
         "choreography": D.full_choreography(f),
-        "effects": [{"id": fx, "path": fx_path(f["id"], fx), "status": "planned"} for fx in f["effects"]],
+        "effects": [effect_def(f["id"], fx) for fx in f["effects"]],
         "tiers": tiers,
         "animation_sheets": [
             {"animation": a[0], "frames": a[1], "path": anim_path(f["id"], a[0], a[1]),
@@ -367,10 +399,27 @@ for form in D.FORMS:
                     "tier": 3, "status": status, "notes": reasons,
                 })
 
+anim_readiness = []
+for f in D.WEAPONS:
+    got = [a[0] for a in D.ANIMATIONS if sheet_measure(f["id"], a[0], a[1])]
+    missing = [a[0] for a in D.ANIMATIONS if not sheet_measure(f["id"], a[0], a[1])]
+    anim_readiness.append({
+        "weapon_family": f["id"],
+        "delivered": got,
+        "missing": missing,
+        "frames_delivered": sum(a[1] for a in D.ANIMATIONS if a[0] in got),
+        "frames_contracted": sum(a[1] for a in D.ANIMATIONS),
+        "playable": not missing,
+    })
+
 matrix = {
     "schema": "nero.compatibility_matrix/v1",
     "library": "NERO",
     "generated": D.DATE,
+    "animation_sets": {
+        "rule": "a weapon family is playable only when every contracted sheet exists; a partly delivered family assembles but its missing animations cannot be played",
+        "families": anim_readiness,
+    },
     "dimensions": {
         "forms": [f["id"] for f in D.FORMS],
         "armor_sets": [f"{f['id']}_t{t}" for f in D.ARMOR for t in (1, 2, 3)],
@@ -451,11 +500,12 @@ schemas = {
             "counts": {"type": "object", "required": ["assets_total", "delivered", "planned"]},
         }),
     "armor_manifest": schema("armor_manifest",
-        ["families", "sets", "component_contract"],
+        ["families", "sets", "component_contract", "forms"],
         {
             "families": {"type": "array", "minItems": 5, "maxItems": 5},
             "sets": {"type": "array", "minItems": 15, "maxItems": 15, "items": {"type": "object", "required": ["id", "family", "tier", "components", "covered_regions", "head_exposed"]}},
             "component_contract": {"type": "object", "required": ["rule", "overlap_rule", "grip_rule", "face_rule"]},
+            "forms": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "object", "required": ["id", "name", "progression", "energy", "silhouette_delta", "identity_checks"]}},
         }),
     "weapon_manifest": schema("weapon_manifest",
         ["families", "frame_budget", "sheet_rule"],
@@ -467,6 +517,7 @@ schemas = {
         ["dimensions", "status_legend", "rules", "combinations"],
         {
             "dimensions": {"type": "object", "required": ["forms", "armor_sets", "weapon_families"]},
+            "animation_sets": {"type": "object", "required": ["families"]},
             "combinations": {"type": "array", "items": {"type": "object", "required": ["form", "armor", "weapon", "status"], "properties": {"status": {"enum": STATUS}}}},
         }),
 }

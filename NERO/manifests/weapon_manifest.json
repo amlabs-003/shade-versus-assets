@@ -48,28 +48,83 @@
       "effects": [
         {
           "id": "shadow_blade_trail",
+          "kind": "trail",
           "path": "effects/shadow_blade/fx_shadow_blade_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "shadow_blade_charge",
+          "kind": "charge",
           "path": "effects/shadow_blade/fx_shadow_blade_charge_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 90,
+          "blend": "additive",
+          "frames": 6,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "shadow_blade_impact",
+          "kind": "impact",
           "path": "effects/shadow_blade/fx_shadow_blade_impact_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 93,
+          "blend": "additive",
+          "frames": 5,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "shadow_blade_block",
+          "kind": "guard",
           "path": "effects/shadow_blade/fx_shadow_blade_block_v01.png",
-          "status": "planned"
+          "anchor": "grip_near",
+          "z": 91,
+          "blend": "normal",
+          "frames": 4,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "shadow_blade_special_burst",
+          "kind": "burst",
           "path": "effects/shadow_blade/fx_shadow_blade_special_burst_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 94,
+          "blend": "additive",
+          "frames": 10,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         }
       ],
       "tiers": [
@@ -324,28 +379,83 @@
       "effects": [
         {
           "id": "twin_fangs_left_trail",
+          "kind": "trail",
           "path": "effects/twin_fangs/fx_twin_fangs_left_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "twin_fangs_right_trail",
+          "kind": "trail",
           "path": "effects/twin_fangs/fx_twin_fangs_right_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "twin_fangs_cross_slash",
+          "kind": "trail",
           "path": "effects/twin_fangs/fx_twin_fangs_cross_slash_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "twin_fangs_special_burst",
+          "kind": "burst",
           "path": "effects/twin_fangs/fx_twin_fangs_special_burst_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 94,
+          "blend": "additive",
+          "frames": 10,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "twin_fangs_block",
+          "kind": "guard",
           "path": "effects/twin_fangs/fx_twin_fangs_block_v01.png",
-          "status": "planned"
+          "anchor": "grip_near",
+          "z": 91,
+          "blend": "normal",
+          "frames": 4,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         }
       ],
       "tiers": [
@@ -590,33 +700,99 @@
       "effects": [
         {
           "id": "void_spear_thrust_trail",
+          "kind": "trail",
           "path": "effects/void_spear/fx_void_spear_thrust_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "void_spear_sweep_trail",
+          "kind": "trail",
           "path": "effects/void_spear/fx_void_spear_sweep_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "void_spear_charge",
+          "kind": "charge",
           "path": "effects/void_spear/fx_void_spear_charge_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 90,
+          "blend": "additive",
+          "frames": 6,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "void_spear_impact",
+          "kind": "impact",
           "path": "effects/void_spear/fx_void_spear_impact_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 93,
+          "blend": "additive",
+          "frames": 5,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "void_spear_special_burst",
+          "kind": "burst",
           "path": "effects/void_spear/fx_void_spear_special_burst_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 94,
+          "blend": "additive",
+          "frames": 10,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "void_spear_block",
+          "kind": "guard",
           "path": "effects/void_spear/fx_void_spear_block_v01.png",
-          "status": "planned"
+          "anchor": "grip_near",
+          "z": 91,
+          "blend": "normal",
+          "frames": 4,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         }
       ],
       "tiers": [
@@ -911,33 +1087,99 @@
       "effects": [
         {
           "id": "soul_reaper_trail",
+          "kind": "trail",
           "path": "effects/soul_reaper/fx_soul_reaper_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "soul_reaper_charge",
+          "kind": "charge",
           "path": "effects/soul_reaper/fx_soul_reaper_charge_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 90,
+          "blend": "additive",
+          "frames": 6,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "soul_reaper_arc",
+          "kind": "trail",
           "path": "effects/soul_reaper/fx_soul_reaper_arc_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "soul_reaper_impact",
+          "kind": "impact",
           "path": "effects/soul_reaper/fx_soul_reaper_impact_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 93,
+          "blend": "additive",
+          "frames": 5,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "soul_reaper_special_burst",
+          "kind": "burst",
           "path": "effects/soul_reaper/fx_soul_reaper_special_burst_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 94,
+          "blend": "additive",
+          "frames": 10,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "soul_reaper_block",
+          "kind": "guard",
           "path": "effects/soul_reaper/fx_soul_reaper_block_v01.png",
-          "status": "planned"
+          "anchor": "grip_near",
+          "z": 91,
+          "blend": "normal",
+          "frames": 4,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         }
       ],
       "tiers": [
@@ -1247,33 +1489,99 @@
       "effects": [
         {
           "id": "war_hammer_charge",
+          "kind": "charge",
           "path": "effects/war_hammer/fx_war_hammer_charge_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 90,
+          "blend": "additive",
+          "frames": 6,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_hammer_swing_trail",
+          "kind": "trail",
           "path": "effects/war_hammer/fx_war_hammer_swing_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_hammer_impact",
+          "kind": "impact",
           "path": "effects/war_hammer/fx_war_hammer_impact_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 93,
+          "blend": "additive",
+          "frames": 5,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_hammer_ground_shockwave",
+          "kind": "impact",
           "path": "effects/war_hammer/fx_war_hammer_ground_shockwave_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 93,
+          "blend": "additive",
+          "frames": 5,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_hammer_special_burst",
+          "kind": "burst",
           "path": "effects/war_hammer/fx_war_hammer_special_burst_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 94,
+          "blend": "additive",
+          "frames": 10,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_hammer_block",
+          "kind": "guard",
           "path": "effects/war_hammer/fx_war_hammer_block_v01.png",
-          "status": "planned"
+          "anchor": "grip_near",
+          "z": 91,
+          "blend": "normal",
+          "frames": 4,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         }
       ],
       "tiers": [
@@ -1518,33 +1826,99 @@
       "effects": [
         {
           "id": "doom_axe_trail",
+          "kind": "trail",
           "path": "effects/doom_axe/fx_doom_axe_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "doom_axe_charge",
+          "kind": "charge",
           "path": "effects/doom_axe/fx_doom_axe_charge_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 90,
+          "blend": "additive",
+          "frames": 6,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "doom_axe_impact",
+          "kind": "impact",
           "path": "effects/doom_axe/fx_doom_axe_impact_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 93,
+          "blend": "additive",
+          "frames": 5,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "doom_axe_cleave_arc",
+          "kind": "trail",
           "path": "effects/doom_axe/fx_doom_axe_cleave_arc_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "doom_axe_special_burst",
+          "kind": "burst",
           "path": "effects/doom_axe/fx_doom_axe_special_burst_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 94,
+          "blend": "additive",
+          "frames": 10,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "doom_axe_block",
+          "kind": "guard",
           "path": "effects/doom_axe/fx_doom_axe_block_v01.png",
-          "status": "planned"
+          "anchor": "grip_near",
+          "z": 91,
+          "blend": "normal",
+          "frames": 4,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         }
       ],
       "tiers": [
@@ -1788,33 +2162,99 @@
       "effects": [
         {
           "id": "war_claws_left_trail",
+          "kind": "trail",
           "path": "effects/war_claws/fx_war_claws_left_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_claws_right_trail",
+          "kind": "trail",
           "path": "effects/war_claws/fx_war_claws_right_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_claws_cross_slash",
+          "kind": "trail",
           "path": "effects/war_claws/fx_war_claws_cross_slash_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_claws_special_burst",
+          "kind": "burst",
           "path": "effects/war_claws/fx_war_claws_special_burst_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 94,
+          "blend": "additive",
+          "frames": 10,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_claws_impact",
+          "kind": "impact",
           "path": "effects/war_claws/fx_war_claws_impact_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 93,
+          "blend": "additive",
+          "frames": 5,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "war_claws_block",
+          "kind": "guard",
           "path": "effects/war_claws/fx_war_claws_block_v01.png",
-          "status": "planned"
+          "anchor": "grip_near",
+          "z": 91,
+          "blend": "normal",
+          "frames": 4,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         }
       ],
       "tiers": [
@@ -2061,33 +2501,99 @@
       "effects": [
         {
           "id": "twinblade_spin_trail",
+          "kind": "trail",
           "path": "effects/twinblade/fx_twinblade_spin_trail_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "twinblade_end_trails",
+          "kind": "trail",
           "path": "effects/twinblade/fx_twinblade_end_trails_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 92,
+          "blend": "additive",
+          "frames": 8,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "twinblade_charge",
+          "kind": "charge",
           "path": "effects/twinblade/fx_twinblade_charge_v01.png",
-          "status": "planned"
+          "anchor": "weapon_mid",
+          "z": 90,
+          "blend": "additive",
+          "frames": 6,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "twinblade_impact",
+          "kind": "impact",
           "path": "effects/twinblade/fx_twinblade_impact_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 93,
+          "blend": "additive",
+          "frames": 5,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "twinblade_special_burst",
+          "kind": "burst",
           "path": "effects/twinblade/fx_twinblade_special_burst_v01.png",
-          "status": "planned"
+          "anchor": "weapon_tip",
+          "z": 94,
+          "blend": "additive",
+          "frames": 10,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         },
         {
           "id": "twinblade_block",
+          "kind": "guard",
           "path": "effects/twinblade/fx_twinblade_block_v01.png",
-          "status": "planned"
+          "anchor": "grip_near",
+          "z": 91,
+          "blend": "normal",
+          "frames": 4,
+          "canvas": [
+            1024,
+            1024
+          ],
+          "align": "drawn over the weapon in the animation that triggers it; never replaces or hides the weapon geometry",
+          "status": "planned",
+          "measured": null
         }
       ],
       "tiers": [

@@ -23,6 +23,12 @@
         "weapon_families"
       ]
     },
+    "animation_sets": {
+      "type": "object",
+      "required": [
+        "families"
+      ]
+    },
     "combinations": {
       "type": "array",
       "items": {

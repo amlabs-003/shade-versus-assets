@@ -7,7 +7,8 @@
     "schema",
     "families",
     "sets",
-    "component_contract"
+    "component_contract",
+    "forms"
   ],
   "properties": {
     "schema": {
@@ -43,6 +44,22 @@
         "grip_rule",
         "face_rule"
       ]
+    },
+    "forms": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "progression",
+          "energy",
+          "silhouette_delta",
+          "identity_checks"
+        ]
+      }
     }
   },
   "additionalProperties": true

@@ -3268,6 +3268,85 @@
       "restrictions": []
     }
   ],
+  "forms": [
+    {
+      "id": "base",
+      "name": "Base Form",
+      "progression": "layered matte black plate, gold fracture lines, red near-side rim light, violet far-side rim light, ragged waist wrap and skirt, spiked pauldron on the right shoulder",
+      "energy": "none beyond rim light",
+      "silhouette_delta": "baseline silhouette",
+      "identity_checks": [
+        "spiky black hair with violet edge",
+        "face in shadow with no readable features",
+        "torn skirt silhouette",
+        "long straight blade with a red edge"
+      ],
+      "reference_anchor": "matches the approved reference most closely; establishes the canonical rig",
+      "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",
+      "assembled_preview": "previews/form_base_assembled_front_v01.png"
+    },
+    {
+      "id": "awakened",
+      "name": "Awakened",
+      "progression": "the gold fracture lines begin to carry a faint violet light, the pauldron gains one extra layered plate, the blade edge burns a little hotter",
+      "energy": "low, confined to the fracture lines",
+      "silhouette_delta": "plus one pauldron plate, no silhouette break",
+      "identity_checks": [
+        "same hair",
+        "same face shadow",
+        "same skirt silhouette"
+      ],
+      "reference_anchor": "same character, restrained awakening accents",
+      "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",
+      "assembled_preview": "previews/form_awakened_assembled_front_v01.png"
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended",
+      "progression": "articulated plate seams, gold inlay channels, a taller collar, segmented greaves, the skirt lengthened by one torn panel",
+      "energy": "medium, channeled through the inlay",
+      "silhouette_delta": "taller collar, longer skirt panel",
+      "identity_checks": [
+        "same hair",
+        "same face shadow",
+        "same red blade edge"
+      ],
+      "reference_anchor": "same character, refined advanced detail",
+      "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",
+      "assembled_preview": "previews/form_ascended_assembled_front_v01.png"
+    },
+    {
+      "id": "elite",
+      "name": "Elite",
+      "progression": "full plate coverage with polished facets, reinforced joints, a two-layer skirt, a heavier pauldron with a second spike",
+      "energy": "medium-high, fracture lines fully lit",
+      "silhouette_delta": "broader shoulders, two-layer skirt",
+      "identity_checks": [
+        "same hair",
+        "same face shadow",
+        "same blade profile"
+      ],
+      "reference_anchor": "same character, premium battle-ready finish",
+      "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",
+      "assembled_preview": "previews/form_elite_assembled_front_v01.png"
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse Form",
+      "progression": "black-violet gradient plate, an eclipse ring motif behind the shoulders, void light bleeding from every seam, the ragged skirt kept as the identity signature",
+      "energy": "high, dominant violet with red on the near side",
+      "silhouette_delta": "eclipse ring behind the shoulders, otherwise the Base silhouette is preserved",
+      "identity_checks": [
+        "same hair silhouette",
+        "same face shadow",
+        "torn skirt kept",
+        "red blade edge kept as the constant identity mark"
+      ],
+      "reference_anchor": "same character, most advanced state; cohesive eclipse and void language",
+      "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",
+      "assembled_preview": "previews/form_eclipse_assembled_front_v01.png"
+    }
+  ],
   "component_contract": {
     "rule": "each component is its own transparent PNG on the full 1024x1024 frame, pivoted on the bone named in rig_manifest.part_pivots, drawn at the z in rig_manifest.layer_order",
     "overlap_rule": "every component overlaps its neighbour by at least 24 px at the joint so a joint rotation never opens a seam",

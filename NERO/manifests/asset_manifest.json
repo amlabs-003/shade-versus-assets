@@ -2880,10 +2880,10 @@
       "path": "effects/shadow_blade/fx_shadow_blade_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Shadow Blade effect layer shadow_blade_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Shadow Blade trail layer shadow_blade_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -2894,10 +2894,10 @@
       "path": "effects/shadow_blade/fx_shadow_blade_charge_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 6,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Shadow Blade effect layer shadow_blade_charge",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Shadow Blade charge layer shadow_blade_charge, anchored to weapon_mid at z 90, additive blend, 6 frames",
       "measured": null
     },
     {
@@ -2908,10 +2908,10 @@
       "path": "effects/shadow_blade/fx_shadow_blade_impact_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 5,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Shadow Blade effect layer shadow_blade_impact",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Shadow Blade impact layer shadow_blade_impact, anchored to weapon_tip at z 93, additive blend, 5 frames",
       "measured": null
     },
     {
@@ -2922,10 +2922,10 @@
       "path": "effects/shadow_blade/fx_shadow_blade_block_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 4,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Shadow Blade effect layer shadow_blade_block",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Shadow Blade guard layer shadow_blade_block, anchored to grip_near at z 91, normal blend, 4 frames",
       "measured": null
     },
     {
@@ -2936,10 +2936,10 @@
       "path": "effects/shadow_blade/fx_shadow_blade_special_burst_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 10,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Shadow Blade effect layer shadow_blade_special_burst",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Shadow Blade burst layer shadow_blade_special_burst, anchored to weapon_tip at z 94, additive blend, 10 frames",
       "measured": null
     },
     {
@@ -2950,10 +2950,10 @@
       "path": "effects/twin_fangs/fx_twin_fangs_left_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twin Fangs effect layer twin_fangs_left_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twin Fangs trail layer twin_fangs_left_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -2964,10 +2964,10 @@
       "path": "effects/twin_fangs/fx_twin_fangs_right_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twin Fangs effect layer twin_fangs_right_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twin Fangs trail layer twin_fangs_right_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -2978,10 +2978,10 @@
       "path": "effects/twin_fangs/fx_twin_fangs_cross_slash_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twin Fangs effect layer twin_fangs_cross_slash",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twin Fangs trail layer twin_fangs_cross_slash, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -2992,10 +2992,10 @@
       "path": "effects/twin_fangs/fx_twin_fangs_special_burst_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 10,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twin Fangs effect layer twin_fangs_special_burst",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twin Fangs burst layer twin_fangs_special_burst, anchored to weapon_tip at z 94, additive blend, 10 frames",
       "measured": null
     },
     {
@@ -3006,10 +3006,10 @@
       "path": "effects/twin_fangs/fx_twin_fangs_block_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 4,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twin Fangs effect layer twin_fangs_block",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twin Fangs guard layer twin_fangs_block, anchored to grip_near at z 91, normal blend, 4 frames",
       "measured": null
     },
     {
@@ -3020,10 +3020,10 @@
       "path": "effects/void_spear/fx_void_spear_thrust_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Void Spear effect layer void_spear_thrust_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Void Spear trail layer void_spear_thrust_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3034,10 +3034,10 @@
       "path": "effects/void_spear/fx_void_spear_sweep_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Void Spear effect layer void_spear_sweep_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Void Spear trail layer void_spear_sweep_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3048,10 +3048,10 @@
       "path": "effects/void_spear/fx_void_spear_charge_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 6,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Void Spear effect layer void_spear_charge",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Void Spear charge layer void_spear_charge, anchored to weapon_mid at z 90, additive blend, 6 frames",
       "measured": null
     },
     {
@@ -3062,10 +3062,10 @@
       "path": "effects/void_spear/fx_void_spear_impact_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 5,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Void Spear effect layer void_spear_impact",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Void Spear impact layer void_spear_impact, anchored to weapon_tip at z 93, additive blend, 5 frames",
       "measured": null
     },
     {
@@ -3076,10 +3076,10 @@
       "path": "effects/void_spear/fx_void_spear_special_burst_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 10,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Void Spear effect layer void_spear_special_burst",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Void Spear burst layer void_spear_special_burst, anchored to weapon_tip at z 94, additive blend, 10 frames",
       "measured": null
     },
     {
@@ -3090,10 +3090,10 @@
       "path": "effects/void_spear/fx_void_spear_block_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 4,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Void Spear effect layer void_spear_block",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Void Spear guard layer void_spear_block, anchored to grip_near at z 91, normal blend, 4 frames",
       "measured": null
     },
     {
@@ -3104,10 +3104,10 @@
       "path": "effects/soul_reaper/fx_soul_reaper_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Soul Reaper effect layer soul_reaper_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Soul Reaper trail layer soul_reaper_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3118,10 +3118,10 @@
       "path": "effects/soul_reaper/fx_soul_reaper_charge_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 6,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Soul Reaper effect layer soul_reaper_charge",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Soul Reaper charge layer soul_reaper_charge, anchored to weapon_mid at z 90, additive blend, 6 frames",
       "measured": null
     },
     {
@@ -3132,10 +3132,10 @@
       "path": "effects/soul_reaper/fx_soul_reaper_arc_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Soul Reaper effect layer soul_reaper_arc",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Soul Reaper trail layer soul_reaper_arc, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3146,10 +3146,10 @@
       "path": "effects/soul_reaper/fx_soul_reaper_impact_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 5,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Soul Reaper effect layer soul_reaper_impact",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Soul Reaper impact layer soul_reaper_impact, anchored to weapon_tip at z 93, additive blend, 5 frames",
       "measured": null
     },
     {
@@ -3160,10 +3160,10 @@
       "path": "effects/soul_reaper/fx_soul_reaper_special_burst_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 10,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Soul Reaper effect layer soul_reaper_special_burst",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Soul Reaper burst layer soul_reaper_special_burst, anchored to weapon_tip at z 94, additive blend, 10 frames",
       "measured": null
     },
     {
@@ -3174,10 +3174,10 @@
       "path": "effects/soul_reaper/fx_soul_reaper_block_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 4,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Soul Reaper effect layer soul_reaper_block",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Soul Reaper guard layer soul_reaper_block, anchored to grip_near at z 91, normal blend, 4 frames",
       "measured": null
     },
     {
@@ -3188,10 +3188,10 @@
       "path": "effects/war_hammer/fx_war_hammer_charge_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 6,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Hammer effect layer war_hammer_charge",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Hammer charge layer war_hammer_charge, anchored to weapon_mid at z 90, additive blend, 6 frames",
       "measured": null
     },
     {
@@ -3202,10 +3202,10 @@
       "path": "effects/war_hammer/fx_war_hammer_swing_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Hammer effect layer war_hammer_swing_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Hammer trail layer war_hammer_swing_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3216,10 +3216,10 @@
       "path": "effects/war_hammer/fx_war_hammer_impact_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 5,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Hammer effect layer war_hammer_impact",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Hammer impact layer war_hammer_impact, anchored to weapon_tip at z 93, additive blend, 5 frames",
       "measured": null
     },
     {
@@ -3230,10 +3230,10 @@
       "path": "effects/war_hammer/fx_war_hammer_ground_shockwave_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 5,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Hammer effect layer war_hammer_ground_shockwave",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Hammer impact layer war_hammer_ground_shockwave, anchored to weapon_tip at z 93, additive blend, 5 frames",
       "measured": null
     },
     {
@@ -3244,10 +3244,10 @@
       "path": "effects/war_hammer/fx_war_hammer_special_burst_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 10,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Hammer effect layer war_hammer_special_burst",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Hammer burst layer war_hammer_special_burst, anchored to weapon_tip at z 94, additive blend, 10 frames",
       "measured": null
     },
     {
@@ -3258,10 +3258,10 @@
       "path": "effects/war_hammer/fx_war_hammer_block_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 4,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Hammer effect layer war_hammer_block",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Hammer guard layer war_hammer_block, anchored to grip_near at z 91, normal blend, 4 frames",
       "measured": null
     },
     {
@@ -3272,10 +3272,10 @@
       "path": "effects/doom_axe/fx_doom_axe_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Doom Axe effect layer doom_axe_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Doom Axe trail layer doom_axe_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3286,10 +3286,10 @@
       "path": "effects/doom_axe/fx_doom_axe_charge_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 6,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Doom Axe effect layer doom_axe_charge",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Doom Axe charge layer doom_axe_charge, anchored to weapon_mid at z 90, additive blend, 6 frames",
       "measured": null
     },
     {
@@ -3300,10 +3300,10 @@
       "path": "effects/doom_axe/fx_doom_axe_impact_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 5,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Doom Axe effect layer doom_axe_impact",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Doom Axe impact layer doom_axe_impact, anchored to weapon_tip at z 93, additive blend, 5 frames",
       "measured": null
     },
     {
@@ -3314,10 +3314,10 @@
       "path": "effects/doom_axe/fx_doom_axe_cleave_arc_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Doom Axe effect layer doom_axe_cleave_arc",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Doom Axe trail layer doom_axe_cleave_arc, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3328,10 +3328,10 @@
       "path": "effects/doom_axe/fx_doom_axe_special_burst_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 10,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Doom Axe effect layer doom_axe_special_burst",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Doom Axe burst layer doom_axe_special_burst, anchored to weapon_tip at z 94, additive blend, 10 frames",
       "measured": null
     },
     {
@@ -3342,10 +3342,10 @@
       "path": "effects/doom_axe/fx_doom_axe_block_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 4,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Doom Axe effect layer doom_axe_block",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Doom Axe guard layer doom_axe_block, anchored to grip_near at z 91, normal blend, 4 frames",
       "measured": null
     },
     {
@@ -3356,10 +3356,10 @@
       "path": "effects/war_claws/fx_war_claws_left_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Claws effect layer war_claws_left_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Claws trail layer war_claws_left_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3370,10 +3370,10 @@
       "path": "effects/war_claws/fx_war_claws_right_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Claws effect layer war_claws_right_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Claws trail layer war_claws_right_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3384,10 +3384,10 @@
       "path": "effects/war_claws/fx_war_claws_cross_slash_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Claws effect layer war_claws_cross_slash",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Claws trail layer war_claws_cross_slash, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3398,10 +3398,10 @@
       "path": "effects/war_claws/fx_war_claws_special_burst_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 10,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Claws effect layer war_claws_special_burst",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Claws burst layer war_claws_special_burst, anchored to weapon_tip at z 94, additive blend, 10 frames",
       "measured": null
     },
     {
@@ -3412,10 +3412,10 @@
       "path": "effects/war_claws/fx_war_claws_impact_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 5,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Claws effect layer war_claws_impact",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Claws impact layer war_claws_impact, anchored to weapon_tip at z 93, additive blend, 5 frames",
       "measured": null
     },
     {
@@ -3426,10 +3426,10 @@
       "path": "effects/war_claws/fx_war_claws_block_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 4,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "War Claws effect layer war_claws_block",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "War Claws guard layer war_claws_block, anchored to grip_near at z 91, normal blend, 4 frames",
       "measured": null
     },
     {
@@ -3440,10 +3440,10 @@
       "path": "effects/twinblade/fx_twinblade_spin_trail_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twinblade effect layer twinblade_spin_trail",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twinblade trail layer twinblade_spin_trail, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3454,10 +3454,10 @@
       "path": "effects/twinblade/fx_twinblade_end_trails_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 8,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twinblade effect layer twinblade_end_trails",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twinblade trail layer twinblade_end_trails, anchored to weapon_mid at z 92, additive blend, 8 frames",
       "measured": null
     },
     {
@@ -3468,10 +3468,10 @@
       "path": "effects/twinblade/fx_twinblade_charge_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 6,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twinblade effect layer twinblade_charge",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twinblade charge layer twinblade_charge, anchored to weapon_mid at z 90, additive blend, 6 frames",
       "measured": null
     },
     {
@@ -3482,10 +3482,10 @@
       "path": "effects/twinblade/fx_twinblade_impact_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 5,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twinblade effect layer twinblade_impact",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twinblade impact layer twinblade_impact, anchored to weapon_tip at z 93, additive blend, 5 frames",
       "measured": null
     },
     {
@@ -3496,10 +3496,10 @@
       "path": "effects/twinblade/fx_twinblade_special_burst_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 10,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twinblade effect layer twinblade_special_burst",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twinblade burst layer twinblade_special_burst, anchored to weapon_tip at z 94, additive blend, 10 frames",
       "measured": null
     },
     {
@@ -3510,10 +3510,10 @@
       "path": "effects/twinblade/fx_twinblade_block_v01.png",
       "expected_width": 1024,
       "expected_height": 1024,
-      "frame_count": 1,
+      "frame_count": 4,
       "status": "planned",
-      "reason": "effect layer not produced yet",
-      "description": "Twinblade effect layer twinblade_block",
+      "reason": "effect art not produced yet; anchor, z-order, blend and frame count are fixed here",
+      "description": "Twinblade guard layer twinblade_block, anchored to grip_near at z 91, normal blend, 4 frames",
       "measured": null
     },
     {
