@@ -1,0 +1,70 @@
+"""Does any cell's content reach the cell edge?
+
+The brief forbids cropping (NERO/docs/NERO_modular_asset_prompts.md, line 154: "No
+cropping, filler duplicates, or off-canvas weapon/effects"). A cell whose content box
+touches the cell edge has been cut off, whatever the figure height, travel or any other
+rule says, so this is a gate on the brief itself and not on a tolerance of ours.
+
+Measured on the content box, which is figure plus weapon, because it is the weapon that
+reaches the edge first on a long-blade family.
+
+Margin: EDGE_MARGIN px on every side. A cell is clipped when its content box comes within
+that margin of an edge. Two pixels is the anti-aliasing floor: a content box at exactly
+1023 on a 1024 cell means the last column carries ink.
+
+What it would miss: content that was cropped before the sheet was written and no longer
+reaches the edge because the cell was re-laid out, and an effect drawn outside the alpha
+box. It says nothing about whether the figure is the right size.
+"""
+from __future__ import annotations
+
+import glob
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import figure_box as fb
+from PIL import Image
+
+FRAME = 1024
+EDGE_MARGIN = 2
+
+
+def cells_clipping(path, margin=EDGE_MARGIN):
+    im = Image.open(path).convert("RGBA")
+    n = im.size[0] // FRAME
+    out = []
+    for i in range(n):
+        b = fb.boxes(im.crop((i * FRAME, 0, (i + 1) * FRAME, im.size[1])))["content"]
+        if not b:
+            out.append((i + 1, "empty"))
+            continue
+        x0, y0, x1, y1 = b
+        edges = []
+        if x0 <= margin:
+            edges.append("left")
+        if x1 >= FRAME - 1 - margin:
+            edges.append("right")
+        if y0 <= margin:
+            edges.append("top")
+        if y1 >= im.size[1] - 1 - margin:
+            edges.append("bottom")
+        if edges:
+            out.append((i + 1, "+".join(edges)))
+    return out
+
+
+def main(argv):
+    paths = argv[1:] or [p for p in sorted(glob.glob("NERO/anim/*/*.png")) if "/_pre_" not in p]
+    bad = 0
+    for p in paths:
+        c = cells_clipping(p)
+        if c:
+            bad += 1
+            print(f"{os.path.relpath(p)}: " + ", ".join(f"cell {i} {e}" for i, e in c))
+    print(f"rows {len(paths)} | rows with a clipped cell {bad}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

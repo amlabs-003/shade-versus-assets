@@ -189,7 +189,7 @@ from a sheet, or derived as a hold.
 
 Derived as the largest value at which the widest family's content still fits the cell with
 the margin. Measured on the delivered sheets, the widest content relative to the tallest
-figure in the same row is 1.282 (void_spear HIT, content 1024 wide against a figure 799
+figure in the same row is 1.282 (provisional: that content is clipped, see section 11) (void_spear HIT, content 1024 wide against a figure 799
 tall), so 984 / 1.282 gives a library figure height of about 768 px.
 
 That number is provisional for one reason worth stating: several void_spear rows measure a
@@ -212,3 +212,23 @@ The trigger is written down rather than hoped for: at one gigabyte, or when a fa
 accepted and its re-cut signed off, that family's raws move to a release asset, and the tree
 keeps the box files, the sheets and a pointer naming the release. Nothing moves while a
 family is still being re-cut.
+
+## 11. Every statistic, and the population it is taken over
+
+Three times in one night a statistic taken over a mixed population produced a number from
+the wrong population. This section exists so the next reader meets that problem here rather
+than in a verdict.
+
+| statistic | population | what excludes a frame |
+|---|---|---|
+| figure height | per cell, from the figure box | nothing; a crouched or downed frame is genuinely shorter |
+| content/height ratio | **rows**, not cells: the widest content in a row against the tallest figure in that row | the tallest figure is the upright one, so a downed frame cannot set the ratio |
+| library figure height | the worst row ratio across all families | as above, plus rows whose content is clipped are flagged, because a clip makes the content too wide |
+| adjacent step, wrap step, reversals | per band, per row, on the hips and legs bands | a band whose alpha mass departs from the row median by more than MASS_DEVIATION is unavailable for that frame |
+| identity ratios | per frame, inside the figure box, compared frame to frame | a frame whose landmark could have been mislocated is flagged and not read as drift |
+| clip | per cell, content box against the cell edge | nothing; a clip is a clip |
+| duplicate frames | every frame against every other in its row, then across the library | nothing |
+
+The rule this table encodes: a statistic is not usable until its population is named, and a
+frame that belongs to a different population than the one the statistic is about must be
+excluded by a stated rule rather than averaged in.
