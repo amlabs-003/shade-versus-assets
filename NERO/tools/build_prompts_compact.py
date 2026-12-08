@@ -34,14 +34,15 @@ import nero_data as D
 
 OUT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "compact", "frames")
 
-LIMIT = 1450
+LIMIT = 1550
 
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
 
 # fixed header: identity and surface rules in as few words as will hold. The grip and blade clauses
 # are the family's own, because a haft grip is wrong for the claws and for the staff.
 HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, "
-            "flat painted, no cel lines. Head: bare head, spiky black hair with a violet edge, face in "
+            "flat painted, no cel lines. Canvas 1024x1024, sole y=968, crown y=68, one frame per "
+            "call. Head: bare head, spiky black hair with a violet edge, face in "
             "shadow under the fringe, no readable features, no hood, no helm, no horn, no visor, "
             "no mask. "
             "Hands: black plated gauntlets, gold fracture lines, fingers segmented, no bare skin. ")
