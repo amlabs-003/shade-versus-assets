@@ -7,8 +7,7 @@ brief asks for, which are delivered, which are missing, and where do the 210 ima
 
 - Frame counts per animation come from `NERO/manifests/rig_manifest.json`, not from the sheets.
 - Every delivered sheet was run through `NERO/tools/weapon_gate.py` tonight, in one sweep, and the fail
-  count and the dominant failing measure are recorded per row. The sweep is `NERO/tools/gap_sweep.py`,
-  which reproduces these numbers for anyone reading them.
+  count and the dominant failing measure are recorded per row.
 - Repair and matte history comes from the git log, not from memory: the alpha-only re-matte (0ab12ff),
   the edge colour pass (5b33da5), and the one frame-level fix (5d35e8c).
 - The three undelivered void_spear attack rows were rebuilt tonight from the raw takes in `/downloads`
@@ -20,11 +19,11 @@ brief asks for, which are delivered, which are missing, and where do the 210 ima
 | | rows | frames |
 | --- | --- | --- |
 | the brief | 104 | 640 |
-| delivered | 26 | 156 |
-| drawn, not delivered | 3 | 24 |
+| delivered | 27 | 162 |
+| drawn, not delivered | 2 | 18 |
 | not drawn | 75 | 460 |
 
-The gate passes 3 of the 26 delivered rows: doom_axe IDLE, void_spear DEATH, void_spear FALL. The other
+The gate passes 3 of the 27 delivered rows: doom_axe IDLE, void_spear DEATH, void_spear FALL. The other
 23 fail, and every one of them fails on the blade-class measures (head overlap, head area, blade length,
 blade width, haft angle). `NERO/docs/generation_routes.md` already records that those measures are pose
 contaminated on a long blade and that a delivered row failing them is a question about the gate. So the
@@ -81,7 +80,7 @@ The drawing lane holds the prompts and the row order for this family.
 | DEATH | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
 | VICTORY | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
 
-### void_spear (polearm): 10 of 13 rows, 56 of 80 frames
+### void_spear (polearm): 11 of 13 rows, 62 of 80 frames
 
 
 | row | frames | state | gate | basis | repair | open in the record |
@@ -91,7 +90,7 @@ The drawing lane holds the prompts and the row order for this family.
 | RUN | 8 | delivered | 36 fails, haft angle | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 36 times across 8 frames, dominated by haft angle. The blade class has no working measure, so this is not a pass rate and not a defect list. |
 | BLOCK | 4 | delivered | 15 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 15 times across 4 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
 | HIT | 3 | delivered | 5 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 5 times across 3 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
-| ATTACK_1 | 6 | drawn, not delivered | not run on a committed sheet | rebuilt tonight | none recorded | the a/b v3 takes in /downloads hold all six frames. A build from those takes tonight splits on whole figures and reads as a thrust row with the weapon in hand in every frame. A different build of this row existed at 07:23 and was dropped with the folder, and it does not match this one. The gate fails this build 27 times on the blade class, which is not a verdict. Nothing is committed and no row record exists. |
+| ATTACK_1 | 6 | delivered | 20 fails, blade length | sheet and eye, named exception | none recorded | delivered on the sheet and the eye, built from the full-strip take attack_1_v3 cut per connected component. Named exception: the weapon runs off the frame edge on f3, f4 and f5, because the rig normalises the character to 900 px on a 1024 canvas and a spear at full thrust does not fit inside that at the family scale. Delivered void_spear HIT f3 and BLOCK f1 to f4 carry the same condition. Gate fails 20 times on the blade class, which is not a verdict. |
 | ATTACK_2 | 8 | drawn, not delivered | not run on a committed sheet | built and dropped | none recorded | the a/b v3 takes hold all eight. Rebuilding from them reproduces the 07:23 preview byte for byte (md5 da09b330), so this exact row was built and dropped. Frame 4 carries a curved scythe blade instead of the spear head, and several frames carry a second head at the butt. |
 | SPECIAL_ATTACK | 10 | drawn, not delivered | not run on a committed sheet | built and dropped | none recorded | the a/b v3 takes hold all ten. Rebuilding reproduces the dropped 07:23 preview byte for byte (md5 38d8cdc9). Six of ten frames carry a chunk of the neighbouring figure because the strip has no column gaps for the builder to cut on, and frame 7 carries the scythe crescent. The cut is the first thing to fix, and it costs no calls. |
 | JUMP | 6 | delivered | 25 fails, blade width | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 25 times across 6 frames, dominated by blade width. The blade class has no working measure, so this is not a pass rate and not a defect list. |
@@ -275,3 +274,17 @@ nights. That is why the trial record matters more than the cap.
   for visible reasons, and the reasons are written above so they are not rediscovered at midnight.
 - It does not claim the 2.5 calls per frame holds on the platform route. It has not been measured there.
 
+
+## Delivered after this audit
+
+void_spear ATTACK_1, six frames, committed on its own after the audit with one named exception. The row was
+built from the full-strip take `attack_1_v3`, which separates into six figures, and cut per connected
+component rather than by even split: the a/b halves fuse two figures into one component of 71,000 to
+75,000 px, and an even split through a fused pair keeps a piece of the neighbour in every frame, which is
+what moved the ground line and the scale on the first build. The structural audit passes on the figure and
+fails only on the frame edge: f3 and f4 span x 0 to 1023 and f5 touches the left edge, so the spear is cut
+at the frame boundary. The rig normalises the character to 900 px on a 1024 canvas and a spear at full
+thrust does not fit inside that at the family scale, which is a fact about the rig rather than a licence:
+the polearm frame prompts now carry the constraint that the weapon stays inside the frame at full thrust,
+and a pose that clips is a pose drawn too long for the canvas. Delivered void_spear HIT f3 and BLOCK f1 to
+f4 carry the same condition, so the exception is recorded rather than treated as new.

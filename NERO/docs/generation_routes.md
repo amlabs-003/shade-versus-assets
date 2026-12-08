@@ -646,3 +646,16 @@ rest pose the weapon sits at shoulder height, so that row holds the crescent and
 the torso: the widest-run reading moved 17 percent and the raw reading 28 percent across one idle row
 whose figure height moved 1.8 percent. A denominator that noisy cannot carry a 5 percent gate. The
 shoulder span is still printed for reference.
+
+## Polearm frames: the weapon stays inside the frame
+
+Measured on void_spear ATTACK_1, 2026-12-08. The rig normalises the character to 900 px of height on a
+1024 px canvas, so about 62 px of margin is left on each side of the figure at the family's shared scale.
+A spear held at full thrust is longer than that: on the delivered ATTACK_1 row f3 and f4 span the full
+1024 px and the tip is cut at both ends, and the same condition is already in the delivered HIT f3 and
+BLOCK f1 to f4 rows. Scaling the row down to fit is not the fix, because a row at a different scale from
+its family is a worse defect than a clipped tip and it shows the moment the frames run in sequence.
+
+So the constraint goes into the polearm frame prompts: the weapon entirely inside the frame at the pose
+asked for, with the reach angled into depth or shortened by the pose rather than run past the canvas edge.
+A thrust that clips is a pose that was drawn too long for the canvas.
