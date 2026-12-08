@@ -181,7 +181,7 @@
       "video": "video/victory.mp4"
     },
     "fall": {
-      "frames": 0,
+      "frames": 2,
       "fps": 12,
       "loop": false,
       "hold_last_frame": false,
@@ -254,8 +254,7 @@
   },
   "pack_complete": false,
   "status": {
-    "as_of": "2026-12-08 08:16 EET",
-    "frames_placed": 49,
+    "frames_placed": 51,
     "frames_expected": 80,
     "animations_complete": [
       "attack_1",
@@ -268,11 +267,11 @@
       "run",
       "hit",
       "block",
-      "special_attack"
+      "special_attack",
+      "fall"
     ],
     "animations_not_started": [
       "victory",
-      "fall",
       "get_up",
       "death"
     ],
@@ -362,11 +361,9 @@
       },
       "fall": {
         "expected_frames": 4,
-        "present_frames": 0,
+        "present_frames": 2,
         "complete": false,
         "missing_slots": [
-          "01",
-          "02",
           "03",
           "04"
         ]
@@ -400,12 +397,11 @@
     "missing_assets": {
       "base_layers": "0 of 14 PNG on 1024x1024 plus pivots.json plus assembled_preview.png",
       "effect_sprites": "0 of 8 PNG at 512x512 (definitions are in effects/effects.json)",
-      "sheets": "animations/<anim>.png not built",
-      "contact_sheets": "contact/<anim>_contact.jpg not built",
-      "videos": "video/<anim>.mp4 not built",
-      "readme": "README.txt written",
-      "zip": "release zip not built"
+      "sheets": "animations/<anim>.png",
+      "contact_sheets": "contact/<anim>_contact.jpg",
+      "videos": "video/<anim>.mp4",
+      "zip": "release zip"
     },
-    "note": "Frames only. Do not treat this pack as playable: no base layers, no effect sprites, no sheets, no videos."
+    "note": "Frames only. Do not treat this pack as playable while pack_complete is false."
   }
 }
