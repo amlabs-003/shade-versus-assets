@@ -195,6 +195,14 @@ counts["effects"] = n
 
 # ---------------------------------------------------------------- 5. frame prompts
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
+# Weapon glow colour per family. nero_data carries no colour field yet, so the mapping lives here,
+# beside the effect-colour rule below, until it moves into the data module.
+GLOW = {
+    "doom_axe": "red and ember orange",
+    "war_hammer": "red and ember orange",
+    "war_claws": "red and ember orange",
+    "twinblade": "red and ember orange",
+}
 PHASES = {
     "IDLE": ["settle", "breath in", "breath out", "small weight shift", "shoulder settle", "return to guard"],
     "WALK": ["contact", "down", "passing", "up", "contact opposite", "down", "passing", "up"],
@@ -235,6 +243,13 @@ THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generate
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
+
+Rendering: flat painted rendering, the figure reading almost as a single dark silhouette mass,
+minimal surface detail, no cel shading, no hard black outline, no specular highlights, soft painted
+edges, low contrast inside the body. Rim light: thin, one to two pixels, red on the near side and
+violet on the far side, a light grade rather than a bright wrap. The only bright element is the
+weapon's own glow, and that glow is {GLOW[fam_id]}; the glow is never the same colour as the rim
+light and never violet on a red family.
 
 Weapon: the {fam['name']}, {fam['construction']}. Grip: {fam['hands']}-handed, {fam['grip']}.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
