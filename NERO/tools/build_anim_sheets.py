@@ -244,9 +244,6 @@ def main():
         sub = Image.fromarray(c["seg"][c["y0"]:c["y1"] + 1, c["x0"]:c["x1"] + 1])
         w = max(1, int(round(sub.width * scale)))
         h = max(1, int(round(sub.height * scale)))
-        if h > FRAME:
-            r = FRAME / float(h)
-            w, h = max(1, int(round(w * r))), FRAME
         sub = sub.resize((w, h), Image.LANCZOS)
         bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if a.airborne else 0)
         left = FRAME // 2 - w // 2
