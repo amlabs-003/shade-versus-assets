@@ -317,5 +317,28 @@
    ]
   }
  ],
- "pose_geometry_note": "per frame, the haft angle from vertical and the weapon head in rig px, with the raw render's ink box. The box goes square as the thrust extends because the butt travels down-left while the tip travels up-right, which is why a per-frame box fit shrank the character on the extended frames. No frame in this row carries a vertical or near-vertical spear: the angles run 29.7 to 52.0 degrees from vertical."
+ "pose_geometry_note": "per frame, the haft angle from vertical and the weapon head in rig px, with the raw render's ink box. The box goes square as the thrust extends because the butt travels down-left while the tip travels up-right, which is why a per-frame box fit shrank the character on the extended frames. No frame in this row carries a vertical or near-vertical spear: the angles run 29.7 to 52.0 degrees from vertical.",
+ "figure_height_measurement": {
+  "method": "soft band, mine, not a tool: head top = the first row from the top where the silhouette inside plus or minus 100 px of the body centre forms a solid mass of at least 40 px, bottom = the lowest ink row. Alpha bounding box height is also recorded, which includes the weapon.",
+  "alpha_bbox_height_px": {
+   "f01": 1114,
+   "f02": 927,
+   "f03": 900,
+   "f04": 869,
+   "f05": 961,
+   "f06": 1035
+  },
+  "soft_band_height_px": {
+   "f01": 969,
+   "f02": 927,
+   "f03": 860,
+   "f04": 866,
+   "f05": 906,
+   "f06": 948
+  },
+  "spread": "860 to 969 px on the soft band, 12 per cent; 869 to 1114 px on the alpha box, 28 per cent",
+  "where_it_fails": "The band is centred on the ink centroid, and that centroid moves as the weapon extends, so the band slides off the body on the most extended frames. Worse, on frames where the spear passes over the head the band takes the spear for the head: the tip sits 145 px above the character's head on f01, 87 px on f06 and 40 px on f03, so on those three the soft-band number is an upper bound and not the figure height. It is a bound, not a measurement, and nothing should be scaled from it.",
+  "master": "NERO_reference_approved.jpg, 853x1280 on a flat grey. Ink runs y 22 to 1194 including the sword; excluding the sword (x >= 360) the body runs y 22 to 1151, height 1130 px. So the master's character is 1130 px in a 1280 px frame and my raws' characters are 860 to 969 px in a 1254 px frame, which is the disagreement that has to be settled before a family scale is recorded.",
+  "status": "superseded the moment a row-mass measurement exists. Foundation's rule is the right one: count alpha pixels per row, because a spear shaft is tens of px wide and a torso is hundreds, and the row profile separates them without a locator."
+ }
 }
