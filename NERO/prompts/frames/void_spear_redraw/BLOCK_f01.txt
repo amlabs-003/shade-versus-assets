@@ -1,0 +1,52 @@
+NERO gameplay frame, one pose only: Void Spear BLOCK, frame 1 of 4
+Limb spec 4065e3acfeef (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+spec is stale: rebuild it rather than drawing from it.
+This prompt belongs to the REDRAW of BLOCK: it replaces a delivered row that fails, and the delivered
+sheet is not a reference for this pose.
+
+A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
+pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
+full body from head to feet.
+
+Animation context for BLOCK: a planted hold: the guard is entered and then held while a blow lands on it. The feet do not move from where they land on the first frame and the weight shifts inside the guard instead of travelling; the spear stays gripped two-handed across the body as a bar, never swung and never thrust. The amplitude is what makes it a block rather than an idle: a visible settle inside the guard, not a static frame and not a lunge.
+
+WHAT THE MOTION MUST DO, from the animation class (block): hips and legs each move no more than 0.03 of figure height between adjacent frames, which is 27 px on a 900 px figure, and the hips reverse direction at most once. An idle allows 5 px; a block is allowed this much and no more.
+The row is judged on that requirement once it is drawn. The frame itself is drawn from the numbers
+below, which are the spec's, not a restatement of the requirement.
+
+POSE: brace.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=389 y=615, rear hand x=314 y=430, hands a forearm apart on the haft, haft +22.0 degrees from vertical; near arm: shoulder +44.0 raised forward, elbow 68.0 flexed; far arm: shoulder +44.0, elbow 68.0; hip 11.0 flexed, knee 17.0 flexed, head pitched -1.0; front foot 54 px ahead of the body centre line, back foot -54 px behind it, weight over the front foot; weapon head at x=415 px from the body centre line, y=680 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
+
+Weapon: the Void Spear, long-reach two-handed spear, straight tapered head with a central ridge, long dark shaft with two wrapped grip sections, spiked butt cap. Grip: two-handed, both hands on the shaft at spaced positions; the full length stays visible.
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
+far-side rim light.
+The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
+lies on the ground, is never left standing beside him, and there is only one weapon in the image.
+Reach is 900 px, mass medium, balance long, momentum at the tip; the pose must show that
+weight and leverage, not a generic sword swing.
+
+Character identity, fixed by the approved reference: spiky black hair with a violet edge,
+black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light
+on the far side, torn skirt, spiked pauldrons and shins, and a head held in shadow with no readable
+facial features. Never invent a face, a glow inside the chest, or a flame where the reference has
+none. The reference image is the authority for construction, not this description.
+Hands are black plated gauntlets with gold fracture lines, fingers segmented in plate, no bare skin
+anywhere: the figure is fully armoured and a bare hand breaks identity on every frame.
+The head is bare: no hood, no helm, no horn, no visor, no mask. The face stays in shadow under the
+fringe with no readable features. A helm, a horn or a lit face is identity drift, not a detail.
+
+Framing: figure height 900 px on the 1024 canvas, feet on the ground line at y=968,
+centred on x=512, the whole weapon inside the frame with margin.
+
+Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
+floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
+border. The subject is lit so its edges stay clean against white, ready for a straight alpha key:
+no green screen and no dark backdrop, because green turns the black plate black-on-black and a
+dark key eats the shadowed face and the torso.
+
+Canvas: 1024x1024, the subject fully inside it with generous margin, nothing touching the
+edge, one subject only, nothing from another pose or another variant anywhere in the image.
