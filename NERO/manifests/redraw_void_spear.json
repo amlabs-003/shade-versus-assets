@@ -93,6 +93,57 @@
     "frames": 6,
     "outcome": "pasted",
     "placement": "authored vertical arc, see raw_boxes_void_spear_JUMP.json"
+   },
+   "known_departures": [
+    {
+     "what": "vertical travel",
+     "this_row_px": 50,
+     "delivered_reference": {
+      "row": "soul_reaper JUMP",
+      "apex_lift_px": 268,
+      "apex_content_h_px": 692
+     },
+     "cause": "the crouch frame holds the spear diagonally and its content is 954 px tall at family scale, so with the 20 px margin the ground line cannot sit above 974 px and the apex frame at 904 px cannot sit below 924 px. Fifty px is the ceiling for these six drawings",
+     "brief": "NERO/docs/animation_set_spec.md line 47: JUMP, 6 frames, one-shot, crouch launch rise. band_motion.CLASS_RULES jump: travel is not gated",
+     "reading": "the brief asks for a launch and a rise and says nothing about height, so the row is not in breach; it is a hop where the delivered jump row is a leap, and closing the gap is six fresh draws with the crouch and airborne frames holding the weapon compact, not a paste change"
+    }
+   ]
+  },
+  "WALK": {
+   "class": "walk",
+   "frames": 8,
+   "brief": "grounded stride with contact, down, pass and up poses per step",
+   "context": "a grounded stride in eight frames, two steps of four poses: contact, down, pass, up. The feet alternate, the weight settles on each down pose, and the spear is carried so that it clears the legs and never crosses them. The row is a loop, so frame 8 has to lead back into frame 1.",
+   "phases": [
+    "contact",
+    "down",
+    "pass",
+    "up",
+    "contact",
+    "down",
+    "pass",
+    "up"
+   ],
+   "class_requirement": "the hips and legs each move at most 0.06 of the figure height between adjacent frames, and the row is a loop so the wrap step from frame 8 to frame 1 counts as a step",
+   "class_target_px": {
+    "hips_step_fraction_max": 0.06,
+    "legs_step_fraction_max": 0.06
+   },
+   "frame_notes": {
+    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the contact pose of step 1; the row loops, so the last frame must lead back into the first.",
+    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the down pose of step 1; the row loops, so the last frame must lead back into the first.",
+    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the pass pose of step 1; the row loops, so the last frame must lead back into the first.",
+    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the up pose of step 1; the row loops, so the last frame must lead back into the first.",
+    "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the contact pose of step 2; the row loops, so the last frame must lead back into the first.",
+    "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the down pose of step 2; the row loops, so the last frame must lead back into the first.",
+    "7": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the pass pose of step 2; the row loops, so the last frame must lead back into the first.",
+    "8": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the up pose of step 2; the row loops, so the last frame must lead back into the first."
+   },
+   "status": "drawn and pasted",
+   "drawn": {
+    "draws": 1,
+    "frames": 8,
+    "outcome": "pasted"
    }
   }
  },

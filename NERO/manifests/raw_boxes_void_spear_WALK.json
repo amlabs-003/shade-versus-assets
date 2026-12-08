@@ -1,0 +1,83 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/WALK",
+ "frames_count": 8,
+ "what": "pasted cell measurements for the eight frames of the walk",
+ "coordinate_system": "pasted cell pixels, 1024 per cell, origin top left",
+ "placement": "no airborne rule: a walk is grounded, so every frame's sole sits on the builder's baseline. Soles 968, 967, 967, 967, 967, 968, 967, 968, so the contact foot is on the line in every frame",
+ "frames": [
+  {
+   "frame": "01",
+   "sole_y": 968,
+   "crown_y": 35,
+   "content_w": 646,
+   "content_h": 934,
+   "mass_px": 170122,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "02",
+   "sole_y": 967,
+   "crown_y": 36,
+   "content_w": 753,
+   "content_h": 932,
+   "mass_px": 192182,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "03",
+   "sole_y": 967,
+   "crown_y": 33,
+   "content_w": 741,
+   "content_h": 935,
+   "mass_px": 190964,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "04",
+   "sole_y": 967,
+   "crown_y": 36,
+   "content_w": 796,
+   "content_h": 932,
+   "mass_px": 191787,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "05",
+   "sole_y": 967,
+   "crown_y": 36,
+   "content_w": 721,
+   "content_h": 932,
+   "mass_px": 187719,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "06",
+   "sole_y": 968,
+   "crown_y": 44,
+   "content_w": 718,
+   "content_h": 925,
+   "mass_px": 183395,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "07",
+   "sole_y": 967,
+   "crown_y": 29,
+   "content_w": 663,
+   "content_h": 939,
+   "mass_px": 180859,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "08",
+   "sole_y": 968,
+   "crown_y": 32,
+   "content_w": 619,
+   "content_h": 937,
+   "mass_px": 183738,
+   "components_ge_40px": 1
+  }
+ ],
+ "clip_gate_at_paste": 0
+}

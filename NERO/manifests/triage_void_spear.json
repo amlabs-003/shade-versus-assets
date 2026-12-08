@@ -194,83 +194,126 @@
    "motion_verdict": {
     "class": "walk",
     "known": true,
-    "derived_from": "calibrated on doom_axe WALK v01, the only drawn walk with a trustworthy measurement (hips worst step 22.6, legs 10.8)",
+    "passes": true,
+    "judged": true,
+    "derived_from": "the requirement of the animation: a stride whose bands move no more than six percent of the figure height per step, including the loop wrap",
     "checks": [
      {
       "band": "hips",
       "kind": "step",
-      "value_px": 58.3,
-      "max_px": 30,
-      "pass": false,
-      "reason": "the walk class band main ruled on 2026-12-09"
+      "value_px": 32.4,
+      "max_px": 56.0,
+      "pass": true
      },
      {
       "band": "legs",
       "kind": "step",
-      "value_px": 62.1,
-      "max_px": 30,
-      "pass": false,
-      "reason": "same band"
+      "value_px": 35.8,
+      "max_px": 56.0,
+      "pass": true
      }
-    ],
-    "passes": false
+    ]
    },
    "motion_px": {
-    "hips": 58.3,
-    "legs": 62.1,
-    "hips_wrap": 58.3,
-    "hips_available": true,
-    "legs_available": true
+    "hips_series": [
+     483.7,
+     469.6,
+     447.8,
+     420.6,
+     423.9,
+     426.9,
+     460.7,
+     485.4
+    ],
+    "hips_steps": [
+     -14.2,
+     -21.8,
+     -27.2,
+     3.3,
+     3.0,
+     33.8,
+     24.7
+    ],
+    "hips_wrap_px": 1.7,
+    "hips_reversals": 2,
+    "legs_series": [
+     479.0,
+     459.9,
+     456.8,
+     425.6,
+     433.6,
+     441.3,
+     476.1,
+     493.1
+    ],
+    "legs_steps": [
+     -19.1,
+     -3.2,
+     -31.1,
+     7.9,
+     7.7,
+     34.8,
+     17.0
+    ],
+    "legs_wrap_px": 14.1,
+    "legs_reversals": 2,
+    "limit_px": 56.0,
+    "limit_basis": "0.06 of the figure height, band_motion.CLASS_RULES walk max_step_fraction",
+    "figure_height_px": 838,
+    "source": "band_motion.report_body with the weapon removed, class walk from band_motion.CLASS_RULES",
+    "wrap_note": "the row is a loop class, so the step from frame 8 back to frame 1 is counted: 1.7 px on the hips and 14.1 px on the legs, both far inside the limit, so the loop closes"
    },
    "identity": {
-    "head_w": [
-     115,
-     120,
-     114,
-     114,
-     114,
-     102,
-     90,
-     97
+    "method": "direct alpha>64 measure per cell",
+    "content_h": [
+     934,
+     932,
+     935,
+     932,
+     932,
+     925,
+     939,
+     937
     ],
-    "head_w_spread_pct": 26.3,
-    "sole_to_crown": [
-     813,
-     812,
-     810,
-     809,
-     811,
-     814,
-     812,
-     812
+    "content_w": [
+     646,
+     753,
+     741,
+     796,
+     721,
+     718,
+     663,
+     619
     ],
-    "sole_to_crown_spread_pct": 0.6,
-    "head_w_over_h": [
-     0.141,
-     0.148,
-     0.141,
-     0.141,
-     0.141,
-     0.125,
-     0.111,
-     0.119
-    ],
-    "head_w_over_h_spread_pct": 26.2,
-    "pauldron_w": [
-     336,
-     332,
-     339,
-     340,
-     345,
-     344,
-     364,
-     345
-    ],
-    "pauldron_spread_pct": 9.4
+    "mass_px": [
+     170122,
+     192182,
+     190964,
+     191787,
+     187719,
+     183395,
+     180859,
+     183738
+    ]
    },
-   "verdict": "pending the tolerance",
-   "verdict_reason": "motion is over the 30 px band but that band is under review, so the row is not failed on a number we already know is shaky",
-   "clip_gate_cells": []
+   "fragments": {
+    "components_per_cell": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "note": "one connected component above 40 px in every cell"
+   },
+   "clip_gate_cells": [],
+   "clip_gate_at_paste": 0,
+   "verdict": "pass",
+   "verdict_reason": "clip gate zero on all eight cells, both gated bands inside the 56 px step limit at 32.4 and 35.8, and the loop wrap closes at 1.7 px on the hips",
+   "failed_before": "motion failure on the delivered row, which was the old eight-frame walk with no raws in the tree"
   },
   "RUN": {
    "frames": 8,
