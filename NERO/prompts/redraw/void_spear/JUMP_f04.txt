@@ -15,6 +15,7 @@ The row is judged on that requirement once it is drawn. The frame itself is draw
 below, which are the spec's, not a restatement of the requirement.
 
 POSE: apex.
+FRAME NOTE: No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Apex: both feet are off the ground line, no contact shadow.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=404 y=673, rear hand x=348 y=481, hands a forearm apart on the haft, haft +16.2 degrees from vertical; near arm: shoulder +63.6 raised forward, elbow 56.4 flexed; far arm: shoulder +63.6, elbow 56.4; hip 36.8 flexed, knee 52.2 flexed, head pitched +9.2; front foot 76 px ahead of the body centre line, back foot -76 px behind it, weight over the front foot; weapon head at x=424 px from the body centre line, y=740 px above the ground line, travelling +48 px horizontally and +59 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong

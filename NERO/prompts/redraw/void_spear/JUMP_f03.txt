@@ -15,6 +15,7 @@ The row is judged on that requirement once it is drawn. The frame itself is draw
 below, which are the spec's, not a restatement of the requirement.
 
 POSE: rise.
+FRAME NOTE: No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. He is in the air: both feet are off the ground line and there is no contact shadow.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=368 y=611, rear hand x=345 y=412, hands a forearm apart on the haft, haft +6.5 degrees from vertical; near arm: shoulder +45.2 raised forward, elbow 70.7 flexed; far arm: shoulder +45.2, elbow 70.7; hip 29.6 flexed, knee 42.5 flexed, head pitched +3.5; front foot 61 px ahead of the body centre line, back foot -61 px behind it, weight over the front foot; weapon head at x=376 px from the body centre line, y=681 px above the ground line, travelling +50 px horizontally and +61 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
