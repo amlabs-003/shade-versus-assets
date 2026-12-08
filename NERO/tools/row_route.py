@@ -108,6 +108,8 @@ def route(family, anim, sheet=None, lane_json=None, jobs_dir=None):
         if verdict == "repair" and jobs_dir:
             out["jobs"].append(write_job(family, anim, a.get("sheet"), g, i, row, jobs_dir))
 
+    out["measurement"] = g.get("measurement", "pose_contaminated")
+    out["measurement_note"] = g.get("measurement_note")
     out["samples_per_frame"] = n
     out["repair_share"] = (out["verdicts"]["repair"] / float(n)) if n else 0.0
     return out
@@ -201,6 +203,9 @@ def main():
         if len(results) > 1:
             print(f"\n{frames_tot} frames across {len(results)} rows: {tot['pass']} pass, "
                   f"{tot['repair']} repair, {tot['reroll']} reroll")
+            print("POSE CONTAMINATED, NOT A PASS RATE: the weapon window is a disc around the "
+                  "weapon's own tip, so pose change and weapon drift are not separable until it is "
+                  "anchored on the grip from the hand locator.")
             print("frames failing each class: "
                   + ", ".join(f"{c} {cls_tot[c]}" for c in CLASSES if cls_tot[c]))
     return 0

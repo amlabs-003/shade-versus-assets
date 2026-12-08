@@ -1,0 +1,345 @@
+{
+  "schema": "nero.stance/1",
+  "rule": "Stance and grip are a property of the weapon family, decided once here. The animation supplies motion shape only. A shared per-animation stance table is the bug this file exists to fix: it gave every family the same stance with a special case for the axes, which is how eighteen low carries and five shoulder rests came out of one wording change.",
+  "status_values": {
+    "own": "the family has its own recorded stance, and this file is what the prompts read",
+    "inherited": "the family still uses another family's recorded stance; it is written down as inherited rather than decided, so the debt is visible",
+    "shared": "the family still uses the per-animation stance; not moved yet"
+  },
+  "families": {
+    "doom_axe": {
+      "status": "own",
+      "reason": "the shoulder rest from the reference the user sent: one hand under the head at chest height in front of the shoulder, head laid back behind the shoulder above the shoulder line, butt forward and low. Attack rows open in the combat guard so the arc has somewhere to go.",
+      "animations": {
+        "IDLE": {
+          "values": {
+            "hands": 1,
+            "haft": [
+              -34.0,
+              -26.0
+            ],
+            "wx": [
+              -280.0,
+              -180.0
+            ],
+            "wy": [
+              745.0,
+              790.0
+            ],
+            "floor": 740,
+            "lead_offset": 130.0,
+            "lead_anchor": {
+              "x": [
+                44.0,
+                -6.0
+              ],
+              "y": [
+                668.0,
+                646.0
+              ]
+            }
+          }
+        },
+        "WALK": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              12.0,
+              26.0
+            ],
+            "wx": [
+              150.0,
+              320.0
+            ],
+            "wy": [
+              670.0,
+              770.0
+            ],
+            "floor": 660
+          }
+        },
+        "RUN": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              16.0,
+              30.0
+            ],
+            "wx": [
+              170.0,
+              360.0
+            ],
+            "wy": [
+              680.0,
+              790.0
+            ],
+            "floor": 660
+          }
+        },
+        "BLOCK": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              22.0,
+              34.0
+            ],
+            "wx": [
+              190.0,
+              280.0
+            ],
+            "wy": [
+              720.0,
+              810.0
+            ],
+            "floor": 680
+          }
+        },
+        "HIT": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -4.0,
+              22.0
+            ],
+            "wx": [
+              120.0,
+              300.0
+            ],
+            "wy": [
+              620.0,
+              750.0
+            ],
+            "floor": 600
+          }
+        },
+        "ATTACK_1": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -18.0,
+              40.0
+            ],
+            "wx": [
+              140.0,
+              660.0
+            ],
+            "wy": [
+              740.0,
+              910.0
+            ],
+            "floor": 740
+          },
+          "haft_keys": [
+            [
+              0.0,
+              32.0
+            ],
+            [
+              0.28,
+              -18.0
+            ],
+            [
+              0.6,
+              42.0
+            ],
+            [
+              1.0,
+              30.0
+            ]
+          ]
+        },
+        "ATTACK_2": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -22.0,
+              42.0
+            ],
+            "wx": [
+              120.0,
+              720.0
+            ],
+            "wy": [
+              740.0,
+              930.0
+            ],
+            "floor": 740
+          },
+          "haft_keys": [
+            [
+              0.0,
+              34.0
+            ],
+            [
+              0.3,
+              -22.0
+            ],
+            [
+              0.65,
+              44.0
+            ],
+            [
+              1.0,
+              32.0
+            ]
+          ]
+        },
+        "SPECIAL_ATTACK": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -26.0,
+              44.0
+            ],
+            "wx": [
+              100.0,
+              780.0
+            ],
+            "wy": [
+              760.0,
+              950.0
+            ],
+            "floor": 760
+          },
+          "haft_keys": [
+            [
+              0.0,
+              33.0
+            ],
+            [
+              0.35,
+              -26.0
+            ],
+            [
+              0.75,
+              44.0
+            ],
+            [
+              1.0,
+              34.0
+            ]
+          ]
+        },
+        "JUMP": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -8.0,
+              26.0
+            ],
+            "wx": [
+              140.0,
+              400.0
+            ],
+            "wy": [
+              620.0,
+              810.0
+            ],
+            "floor": 620
+          }
+        },
+        "FALL": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              0.0,
+              22.0
+            ],
+            "wx": [
+              160.0,
+              360.0
+            ],
+            "wy": [
+              600.0,
+              770.0
+            ],
+            "floor": 600
+          }
+        },
+        "GET_UP": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -10.0,
+              20.0
+            ],
+            "wx": [
+              120.0,
+              340.0
+            ],
+            "wy": [
+              500.0,
+              730.0
+            ],
+            "floor": 500
+          }
+        },
+        "DEATH": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -16.0,
+              12.0
+            ],
+            "wx": [
+              120.0,
+              320.0
+            ],
+            "wy": [
+              440.0,
+              640.0
+            ],
+            "floor": 440
+          }
+        },
+        "VICTORY": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              8.0,
+              34.0
+            ],
+            "wx": [
+              170.0,
+              500.0
+            ],
+            "wy": [
+              700.0,
+              890.0
+            ],
+            "floor": 700
+          }
+        }
+      }
+    },
+    "war_hammer": {
+      "status": "inherited",
+      "inherits": "doom_axe",
+      "reason": "a hammer is not an axe: a heavier head on a shorter haft wants a different rest and a different guard. It keeps the axe group's recorded stance for now so the refactor changes no prompt, and it is recorded as inherited so the debt cannot be mistaken for a decision."
+    },
+    "shadow_blade": {
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
+    },
+    "twin_fangs": {
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
+    },
+    "void_spear": {
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
+    },
+    "soul_reaper": {
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
+    },
+    "war_claws": {
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
+    },
+    "twinblade": {
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
+    }
+  }
+}

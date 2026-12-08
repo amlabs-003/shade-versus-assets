@@ -328,3 +328,48 @@ than the approved reference sheet, because the approved sheet carries a sword an
 it invites the sword back. The head zoom is cut to the head alone, so shoulder spikes and stray
 specks are not in it, and the build refuses when the head box reaches the shoulder, the torso or the
 character's own head.
+
+## Stance belongs to the family, motion to the animation
+
+Stance and grip are a property of the weapon family. The animation supplies motion shape only: which
+row swings, how far through the arc a frame sits, where the floor is. Two families never share a
+pose, and a weaponless pose frame is not a thing this pipeline builds toward.
+
+This is a fix, and it is worth recording what it fixed. `limb_spec.py` used to derive every family's
+stance from one per-animation table, with a special case for the two axe families. Every other family
+therefore held its weapon exactly the way the axe did, and a single change to that shared table moved
+all of them at once. That is how one wording change produced eighteen low carries and five shoulder
+rests in the same family: there was no per-family stance for the wording to disagree with. A shared
+per-animation stance table is the bug, not the baseline. Do not helpfully re-share it.
+
+The stance is recorded in `NERO/manifests/stance_manifest.json`, per family, and the prompts read it
+from there. Each family carries a status:
+
+- `own` means the family has its own recorded stance and this file is what the prompts read.
+- `inherited` means the family still uses another family's recorded stance. That is written down as
+  inherited rather than decided, so the debt stays visible instead of looking like a choice.
+- `shared` means the family still uses the per-animation stance and has not been moved yet.
+
+As of this writing `doom_axe` is `own`, with the shoulder rest from the reference the user sent: one
+hand under the head at chest height in front of the shoulder, head laid back behind the shoulder at
+or above the shoulder line, butt forward and low, and attack rows opening in the combat guard so the
+arc has somewhere to go. `war_hammer` is `inherited` from `doom_axe`, because a heavier head on a
+shorter haft wants its own rest and its own guard, and it keeps the axe group's numbers only so that
+the refactor changed no prompt. The other six families are `shared` and are next.
+
+The refactor itself was checked by rebuilding all 320 compact prompts: not one byte changed, which is
+the only proof that moving the numbers out of the code into the manifest did not move a pose.
+
+## The weapon gate's numbers are pose contaminated until it is grip anchored
+
+The gate's head window is a disc around the weapon's own tip. A pose that turns the weapon relative
+to the body puts a different share of the body and the haft inside that disc, so on a delivered row
+the gate reports the pose change as well as any drift. The symptom is unmistakable: the master
+always passes, every later frame fails by a similar amount, and the area ratio is stable inside a
+row. A drifting weapon does not drift by the same fraction five frames running.
+
+So a verdict from the gate today is not a pass rate, and a delivered row that fails it is a question
+about the gate first. Every output of `weapon_gate.py` and `row_route.py` carries the label
+`pose_contaminated` until the window is anchored on the grip, which is the same grip point the repair
+step needs. That anchor comes from one hand locator, shared with the compositor, not from a second
+guess in the gate.

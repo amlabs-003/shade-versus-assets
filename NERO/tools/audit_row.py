@@ -179,7 +179,7 @@ def main():
                      + ", ".join(f"f{w['frame']} x={w['top_x']} y={w['top_y']}" for w in weapon))
 
     prof = None
-    if fam in limb_spec.AXE_FAMILIES:
+    if limb_spec.has_stance(fam):
         p = limb_spec.profile(anim, fam)
         prof = dict(hands=p["hands"], haft=p["haft"], wy=p["wy"], floor=p["floor"],
                     edge=limb_spec.edge_faces(anim))

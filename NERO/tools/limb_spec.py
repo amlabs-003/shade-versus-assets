@@ -48,6 +48,8 @@ Gates, run by `--check` before a row is generated:
 """
 
 import math
+import json
+import os
 
 import nero_data as D
 
@@ -146,7 +148,47 @@ AXE_OVERRIDES = {
     "VICTORY": dict(hands=2, haft=(8.0, 34.0), wx=(170.0, 500.0), wy=(700.0, 890.0), floor=700),
 }
 
+# kept for callers that only want to know a family has a recorded stance; the stance itself is per
+# family in NERO/manifests/stance_manifest.json
 AXE_FAMILIES = {"doom_axe", "war_hammer"}
+
+_STANCE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "manifests",
+                            "stance_manifest.json")
+
+
+def _stance_manifest():
+    with open(_STANCE_PATH) as fh:
+        return json.load(fh)
+
+
+_STANCE = _stance_manifest()
+
+
+def stance(family, anim):
+    """The family's own recorded stance for this animation, or None when it has not been moved yet.
+
+    Stance and grip belong to the weapon family. The animation supplies motion shape only. This is
+    the fix for the shared per-animation stance table, which gave every family one stance and a
+    special case for the axes.
+    """
+    fam = (_STANCE.get("families") or {}).get(family)
+    if not fam or fam.get("status") == "shared":
+        return None
+    if fam.get("inherits"):
+        fam = (_STANCE["families"]).get(fam["inherits"]) or {}
+    entry = (fam.get("animations") or {}).get(anim)
+    if not entry:
+        return None
+    out = {"values": dict(entry.get("values") or {}), "status": fam.get("status")}
+    if entry.get("haft_keys"):
+        out["haft_keys"] = entry["haft_keys"]
+    return out
+
+
+def has_stance(family):
+    """True when the family has a recorded stance at all, its own or inherited."""
+    fam = (_STANCE.get("families") or {}).get(family)
+    return bool(fam) and fam.get("status") != "shared"
 
 # Attack rows open in the combat guard and wind back through the anticipation frame, so the arc has
 # somewhere to go. Keyed on the row position rather than the drive curve, because frame 1 has to be the
@@ -204,18 +246,21 @@ def floor_for(family):
 
 
 def profile(anim, family):
-    """The animation's arc profile, with the axe families' overrides applied in front of it."""
+    """The animation's motion, with the family's own recorded stance laid over it.
+
+    Motion shape comes from the animation: which row swings, how far through the arc a frame sits.
+    Stance comes from the family and nowhere else, so two families never inherit one pose.
+    """
     prof = dict(ARCS[anim])
     prof["haft"] = HAFT[anim]
     prof["floor"] = FLOOR[anim]
     prof["hands"] = 2
-    if family in AXE_FAMILIES:
-        for k, v in AXE_OVERRIDES[anim].items():
-            if k == "wx_unused":
-                continue
+    st = stance(family, anim)
+    if st:
+        for k, v in st["values"].items():
             prof[k] = v
-        if anim in AXE_HAFT_KEYS:
-            prof["haft_keys"] = AXE_HAFT_KEYS[anim]
+        if st.get("haft_keys"):
+            prof["haft_keys"] = st["haft_keys"]
     return prof
 
 
@@ -410,7 +455,7 @@ def limb_line(spec, i, frames, compact=False, family=None, anim=None):
     if spec["hands"] == 2:
         hands = (f"lead hand x={spec['lead_x']} y={spec['lead_y']}, rear hand x={spec['rear_x']} "
                  f"y={spec['rear_y']}, hands a forearm apart on the haft")
-    elif family in AXE_FAMILIES and anim == "IDLE":
+    elif anim == "IDLE" and (stance(family, "IDLE") or {}).get("values", {}).get("hands") == 1:
         hands = (f"lead hand x={spec['lead_x']} y={spec['lead_y']}, one hand only on the haft, the "
                  f"rear hand free and held as a relaxed closed fist at the side, fingers not splayed")
     else:

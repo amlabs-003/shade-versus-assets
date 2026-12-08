@@ -51,6 +51,10 @@ FRAME = 1024
 BASELINE = 968
 ALPHA_MIN = 24
 SHOULDER_Y = 740
+# the window is a disc around the weapon's own tip, so a pose that turns the weapon relative to the
+# body changes how much body and haft fall inside it. Until the window is anchored on the grip from
+# the hand locator, a verdict from this gate is not a pass rate and every output says so.
+GRIP_ANCHORED = False
 GATE_MANIFEST = os.path.join(N, "manifests/weapon_gate.json")
 
 
@@ -266,6 +270,12 @@ def run(family, anim, path=None):
                 fail("width", f"blade width {dwid:+.1%} of the master, outside "
                               f"{int(cls['width_tol'] * 100)} percent", dwid, cls["width_tol"])
     out["window_radius"] = None if row_radius is None else round(row_radius, 1)
+    out["measurement"] = "grip_anchored" if GRIP_ANCHORED else "pose_contaminated"
+    if not GRIP_ANCHORED:
+        out["measurement_note"] = (
+            "the head window is a disc around the weapon's own tip, so pose change and weapon drift "
+            "are not separable; these verdicts are not a pass rate and a delivered row that fails "
+            "here is a question about the gate first")
     out["master"] = dict(area=infos[0]["area"], head_width=round(infos[0]["width"], 1),
                          length=round(infos[0]["length"], 1), across=round(infos[0]["across"], 1),
                          shoulder_span=round(m_shoulder, 1),
@@ -286,7 +296,9 @@ def main():
         print(json.dumps(out, indent=2))
     else:
         print(f"weapon gate, {out.get('family')} {out.get('anim')}: {out.get('frames')} frames, "
-              f"class {out.get('class')}")
+              f"class {out.get('class')}, measurement {out.get('measurement')}")
+        if out.get("measurement_note"):
+            print(f"NOTE {out['measurement_note']}")
         if out.get("error"):
             print(out["error"])
             return 1
