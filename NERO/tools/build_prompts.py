@@ -52,9 +52,8 @@ facial features. Never invent a face, a glow inside the chest, or a flame where 
 none. The reference image is the authority for construction, not this description.
 Hands are black plated gauntlets with gold fracture lines, fingers segmented in plate, no bare skin
 anywhere: the figure is fully armoured and a bare hand breaks identity on every frame.
-The head is a deep hood pulled forward, the face entirely in shadow: no face visible, no eyes, no
-horns, no crest, no helm visor, and no visible helmet under the hood. A helm, a horn or a lit face is
-identity drift, not a detail."""
+The head is bare: no hood, no helm, no horn, no visor, no mask. The face stays in shadow under the
+fringe with no readable features. A helm, a horn or a lit face is identity drift, not a detail."""
 
 CANVAS = """Canvas: 1024x1024, the subject fully inside it with generous margin, nothing touching the
 edge, one subject only, nothing from another pose or another variant anywhere in the image."""

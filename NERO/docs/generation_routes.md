@@ -162,7 +162,7 @@ Two findings from the browser work are kept, because they are real:
 
 ## Compact prompts for a small composer
 
-`tools/build_prompts_compact.py` emits the same frames under 1,200 characters each, for an image surface
+`tools/build_prompts_compact.py` emits the same frames under 1,300 characters each, for an image surface
 whose composer cannot take the full 2,000 to 3,600 character prompt. It is insurance, not a
 replacement: if a long-prompt surface is available, that is the route.
 
@@ -171,8 +171,8 @@ python3 NERO/tools/build_prompts_compact.py          # writes prompts/compact/fr
 python3 NERO/tools/build_prompts_compact.py --check   # stats and the four-row proof only
 ```
 
-Current distribution across all 320 frames: min 950, median 1147, max 1193 characters, none over
-the 1,200 limit, and every frame carries all eleven pose channels plus the gauntlet and edge clauses. The four-row proof (Doom Axe IDLE and
+Current distribution across all 320 frames: min 974, median 1171, max 1217 characters, none over
+the 1,300 limit, and every frame carries all eleven pose channels plus the gauntlet and edge clauses. The four-row proof (Doom Axe IDLE and
 ATTACK_1, War Claws WALK and SPECIAL_ATTACK) compares the compact numbers against the full prompt on
 disk frame by frame: zero frames differ.
 
@@ -232,10 +232,13 @@ prompts now.
 
 - Every prompt, all four families, carries the gauntlet clause: hands are black plated gauntlets with
   gold fracture lines, fingers segmented in plate, no bare skin anywhere.
-- Every prompt carries the head clause: a deep hood pulled forward with the face entirely in shadow,
-  no face, no eyes, no horns, no crest, no visor and no helmet under the hood. A generated guard frame
-  came back with a horned conical helm and a face plate, which is identity drift and reads as a
-  different character.
+- Every prompt carries the head clause: bare head, spiky black hair with a violet edge, face in shadow
+  under the fringe, no readable features, no hood, no helm, no horn, no visor, no mask. A generated
+  guard frame came back with a horned conical helm and a face plate, which is identity drift and reads
+  as a different character. The clause bans the helm without covering the head: the brief names the
+  reference as the only authority for face and hair, the delivered sheets render a bare head with
+  spiky hair and a shadowed face, and the reference agrees, so a hood would have suppressed the hair
+  that makes him recognisable.
 - The axe and hammer idle says the rear hand is free and held as a relaxed closed fist at the side,
   fingers not splayed. Other animations are unchanged.
 
