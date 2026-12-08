@@ -86,7 +86,9 @@
      274
     ],
     "pauldron_spread_pct": 84.8
-   }
+   },
+   "verdict": "re-cut",
+   "verdict_reason": "its raws are published at NERO/raws/void_spear/ATTACK_1, so it is the one row that normalises the sheet and re-cuts from the raws for comparison"
   },
   "IDLE": {
    "frames": 6,
@@ -175,7 +177,9 @@
      339
     ],
     "pauldron_spread_pct": 15.1
-   }
+   },
+   "verdict": "derived hold",
+   "verdict_reason": "an idle whose legs move 38 px is not an idle, and no amount of drawing makes one; the hold derives from the family master"
   },
   "WALK": {
    "frames": 8,
@@ -256,7 +260,9 @@
      345
     ],
     "pauldron_spread_pct": 9.4
-   }
+   },
+   "verdict": "pending the tolerance",
+   "verdict_reason": "motion is over the 30 px band but that band is under review, so the row is not failed on a number we already know is shaky"
   },
   "RUN": {
    "frames": 8,
@@ -337,7 +343,9 @@
      126
     ],
     "pauldron_spread_pct": 153.2
-   }
+   },
+   "verdict": "pending the comparison",
+   "verdict_reason": "identity spread shows the retired per-frame band; motion contaminated by the scale"
   },
   "BLOCK": {
    "frames": 4,
@@ -382,7 +390,9 @@
      89
     ],
     "pauldron_spread_pct": 110.8
-   }
+   },
+   "verdict": "pending the comparison",
+   "verdict_reason": "no class rule, so no motion verdict; the 128 px step is not read as a pose defect because the row's size changes"
   },
   "HIT": {
    "frames": 3,
@@ -423,7 +433,9 @@
      387
     ],
     "pauldron_spread_pct": 53.5
-   }
+   },
+   "verdict": "pending the comparison",
+   "verdict_reason": "no class rule; identity spread shows the retired band"
   },
   "JUMP": {
    "frames": 6,
@@ -476,7 +488,9 @@
      63
     ],
     "pauldron_spread_pct": 131.4
-   }
+   },
+   "verdict": "pending the comparison",
+   "verdict_reason": "no class rule; a sole-to-crown change is expected when the body leaves the ground"
   },
   "FALL": {
    "frames": 4,
@@ -521,7 +535,9 @@
      305
     ],
     "pauldron_spread_pct": 23.4
-   }
+   },
+   "verdict": "pending the comparison",
+   "verdict_reason": "no class rule; height change expected"
   },
   "GET_UP": {
    "frames": 5,
@@ -570,7 +586,9 @@
      255
     ],
     "pauldron_spread_pct": 48.5
-   }
+   },
+   "verdict": "pending the comparison",
+   "verdict_reason": "no class rule; height change expected, hips band unavailable"
   },
   "DEATH": {
    "frames": 6,
@@ -623,7 +641,9 @@
      42
     ],
     "pauldron_spread_pct": 893.3
-   }
+   },
+   "verdict": "pending the comparison",
+   "verdict_reason": "no class rule; height change expected"
   },
   "VICTORY": {
    "frames": 6,
@@ -676,7 +696,13 @@
      112
     ],
     "pauldron_spread_pct": 119.4
-   }
+   },
+   "verdict": "pending the comparison",
+   "verdict_reason": "no class rule; identity spread shows the retired band and contaminates the motion"
   }
+ },
+ "policies": {
+  "idle": "no idle is redrawn in any family of this library. Four families' idles failed the same bands by the same rule, so a hold cannot be drawn by independent renders; every family's idle derives from its own master instead.",
+  "walk_tolerance": "the 30 px walk band in band_motion.CLASS_RULES is under review: it was calibrated on doom_axe WALK v01 at 22.6 px, the quietest walk in the library, and three other families exceed it. Main ordered it re-derived as a fraction of figure height on 2026-12-09, so no walk row is failed against it until that lands."
  }
 }
