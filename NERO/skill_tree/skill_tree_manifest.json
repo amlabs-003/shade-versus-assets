@@ -1,0 +1,1054 @@
+{
+ "schema": "shade_versus.skill_tree_manifest/v1",
+ "project": "SHADE VERSUS",
+ "character": "NERO",
+ "source_prompt": "PROMPT 11 (NERO/NERO_skill_tree_prompts.md), WhatsApp 2026-12-08 07:07 Africa/Cairo",
+ "global_contract": "PROMPT 00 (NERO/NERO_modular_asset_prompts.md)",
+ "generated": "2026-12-08",
+ "independent_of_weapon_system": true,
+ "rig": {
+  "rig_manifest": "NERO/manifests/rig_manifest.json",
+  "canvas": {
+   "width": 1024,
+   "height": 1024,
+   "alpha": "straight, genuine transparency"
+  },
+  "icon_canvas_px": 256,
+  "ability_frame_rule": "every ability frame is exactly 1024x1024, NERO in side view facing right, sole on the y=968 baseline, body centre on x=512",
+  "layer_order_for_abilities": {
+   "fx_aura_back": 80,
+   "character_ability_frames": 50,
+   "weapon_far": 84,
+   "weapon_near": 88,
+   "fx_ability_front": 92
+  },
+  "weapon_attachment": "weapons attach at the rig grip anchors; ability frames are authored with empty hands and no weapon in frame"
+ },
+ "totals": {
+  "branches": 3,
+  "skills": 15,
+  "ranks_per_skill": 3,
+  "icon_states": [
+   "locked",
+   "available",
+   "purchased",
+   "max_rank"
+  ],
+  "icon_assets": 60,
+  "branch_headers": 3,
+  "rank_previews": 15,
+  "tree_overview_previews": 1,
+  "dedicated_animation_skills": 2,
+  "passive_skills_without_activation_animation": 13
+ },
+ "upgrade_cost_policy": {
+  "currency_id": "PLACEHOLDER_CURRENCY",
+  "currency_name": "PLACEHOLDER_CURRENCY",
+  "amounts": [
+   1,
+   2,
+   3
+  ],
+  "placeholder": true,
+  "note": "No currency, price or economy is defined in the SHADE VERSUS library or in PROMPT 11. These amounts only satisfy the brief's requirement that cost rises at every rank. A designer must supply the currency and the real prices."
+ },
+ "stacking_rules": {
+  "rank_is_not_cumulative": "A purchased rank replaces the rank below it. Rank 3 of SHARPENED EDGE is +12% damage, never 4+8+12.",
+  "damage_bucket": "SHARPENED EDGE and CRUSHING BLOW both add into one additive damage bonus: damage = base * (1 + sharpened_edge + crushing_blow). They never multiply each other.",
+  "heavy_attack_only": "CRUSHING BLOW and ARMOR BREAKER apply only to heavy attacks. SHARPENED EDGE applies to every attack, heavy or not.",
+  "armor_breaker_is_penetration": "ARMOR BREAKER reduces the target's defense before mitigation; it is not a damage multiplier and cannot push effective defense below zero.",
+  "bloodlust_third_hit": "BLOODLUST multiplies once, on the third combo hit only: final = base * (1 + sharpened_edge + crushing_blow) * (1 + bloodlust). It never applies to the first two hits or to special attacks.",
+  "no_double_dip": "HONED STEEL is replaced by ARMOR BREAKER, so the generic damage bonus is never awarded twice. Any other skill that grants a damage bonus must be folded into the damage bucket above rather than multiplied.",
+  "defense_stack": "IRON GUARD applies only while blocking and multiplies with THICK HIDE's flat reduction: taken = incoming * (1 - thick_hide) * (1 - iron_guard_when_blocking).",
+  "second_wind_is_terminal": "SECOND WIND resolves before any death handling, sets HP to exactly 1, and then cannot trigger again for the rest of the fight."
+ },
+ "weapon_independence": {
+  "confirmed": true,
+  "statement": "Every skill in this tree belongs to NERO, not to a weapon. No ability animation is weapon-specific, no weapon attack animation is reused as an activation, and the core ability motion of SECOND WIND and AFTERIMAGE is identical with any weapon equipped or with none.",
+  "how": [
+   "The ability sheets are authored with empty hands and no weapon in frame.",
+   "A weapon is attached at runtime as a separate layer at the rig's grip anchors (z 84 weapon_far, z 88 weapon_near), never merged into the ability art.",
+   "Effects are separate transparent layers drawn at z 80 (aura, behind the body) and z 92 (front), never baked into character frames.",
+   "Assembled previews are delivered twice per ability: once with no weapon, once with a weapon as a separate layer."
+  ],
+  "checked": "Both previews of each ability use the identical character frames, so the motion is provably weapon-independent."
+ },
+ "passive_vs_triggered_policy": {
+  "triggered": [
+   "second_wind",
+   "afterimage"
+  ],
+  "passive": [
+   "sharpened_edge",
+   "relentless",
+   "crushing_blow",
+   "armor_breaker",
+   "bloodlust",
+   "iron_guard",
+   "thick_hide",
+   "steady_feet",
+   "efficient_stance",
+   "swift_step",
+   "shadow_roll",
+   "nimble",
+   "free_runner"
+  ],
+  "rule": "Only SECOND WIND and AFTERIMAGE receive dedicated full-body animation. The thirteen passive skills modify existing gameplay behaviour and must not be given invented activation animations; they get UI icons and effect layers only."
+ },
+ "ability_asset_root": "ability/",
+ "previews": {
+  "skill_tree_overview": "skill_tree/previews/skill_tree_overview_v01.png",
+  "second_wind_no_weapon": "ability/previews/second_wind_preview_no_weapon_v01.png",
+  "second_wind_with_weapon": "ability/previews/second_wind_preview_with_weapon_v01.png",
+  "afterimage_no_weapon": "ability/previews/afterimage_preview_no_weapon_v01.png",
+  "afterimage_with_weapon": "ability/previews/afterimage_preview_with_weapon_v01.png"
+ },
+ "branches": [
+  {
+   "branch_id": "attack",
+   "branch_name": "ATTACK",
+   "order": 1,
+   "visual_identity": "aggressive offensive visual identity",
+   "description": "Direct damage, heavy strikes and combo pressure.",
+   "accent_colour": "#c8283c",
+   "header_illustration_path": "skill_tree/headers/branch_header_attack_v01.png",
+   "skill_count": 5,
+   "skills": [
+    {
+     "skill_id": "sharpened_edge",
+     "skill_name": "SHARPENED EDGE",
+     "order_in_branch": 1,
+     "description": "All of NERO's damage is increased by the purchased rank's bonus.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "damage_bonus_pct",
+     "effect_units": "% total damage",
+     "effect_values_by_rank": [
+      4,
+      8,
+      12
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/sharpened_edge/icon_sharpened_edge_locked_v01.png",
+      "available": "skill_tree/icons/sharpened_edge/icon_sharpened_edge_available_v01.png",
+      "purchased": "skill_tree/icons/sharpened_edge/icon_sharpened_edge_purchased_v01.png",
+      "max_rank": "skill_tree/icons/sharpened_edge/icon_sharpened_edge_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_sharpened_edge_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Applies to the whole damage kit, so it multiplies every other attack bonus.",
+      "Value is the purchased rank only; it does not sum with lower ranks."
+     ],
+     "values_require_designer_approval": false,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 1: +4% / +8% / +12% damage.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "relentless",
+     "skill_name": "RELENTLESS",
+     "order_in_branch": 2,
+     "description": "The combo continuation window is extended by 15%.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "combo_window_bonus_pct",
+     "effect_units": "% combo continuation window",
+     "effect_values_by_rank": [
+      15,
+      15,
+      15
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/relentless/icon_relentless_locked_v01.png",
+      "available": "skill_tree/icons/relentless/icon_relentless_available_v01.png",
+      "purchased": "skill_tree/icons/relentless/icon_relentless_purchased_v01.png",
+      "max_rank": "skill_tree/icons/relentless/icon_relentless_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_relentless_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Timing benefit only. It never adds damage.",
+      "The prompt defines one value (15%) and forbids inventing rank values, so all three ranks carry 15%.",
+      "Rank differentiation for this skill is a designer decision, not an asset decision."
+     ],
+     "values_require_designer_approval": true,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 2: extends the combo continuation window by 15%, a combo-timing benefit, not a damage bonus.",
+     "weapon_independent": true,
+     "open_design_question": "The brief gives one value for this skill but three ranks. Rank differentiation needs a designer decision; until then every rank carries the brief's single value."
+    },
+    {
+     "skill_id": "crushing_blow",
+     "skill_name": "CRUSHING BLOW",
+     "order_in_branch": 3,
+     "description": "Heavy attacks deal additional damage per rank.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "heavy_attack_damage_bonus_pct",
+     "effect_units": "% heavy attack damage",
+     "effect_values_by_rank": [
+      8,
+      16,
+      24
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/crushing_blow/icon_crushing_blow_locked_v01.png",
+      "available": "skill_tree/icons/crushing_blow/icon_crushing_blow_available_v01.png",
+      "purchased": "skill_tree/icons/crushing_blow/icon_crushing_blow_purchased_v01.png",
+      "max_rank": "skill_tree/icons/crushing_blow/icon_crushing_blow_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_crushing_blow_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Heavy attacks only. Normal attacks are unaffected.",
+      "Adds into the same damage bucket as SHARPENED EDGE; see stacking rules."
+     ],
+     "values_require_designer_approval": false,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 3: heavy attacks deal +8% per rank, rank 1 +8%, rank 2 +16%, rank 3 +24%.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "armor_breaker",
+     "skill_name": "ARMOR BREAKER",
+     "order_in_branch": 4,
+     "description": "Heavy attacks ignore part of the target's defense.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "heavy_attack_defense_ignore_pct",
+     "effect_units": "% of enemy defense ignored",
+     "effect_values_by_rank": [
+      5,
+      10,
+      15
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/armor_breaker/icon_armor_breaker_locked_v01.png",
+      "available": "skill_tree/icons/armor_breaker/icon_armor_breaker_available_v01.png",
+      "purchased": "skill_tree/icons/armor_breaker/icon_armor_breaker_purchased_v01.png",
+      "max_rank": "skill_tree/icons/armor_breaker/icon_armor_breaker_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_armor_breaker_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "This skill replaces HONED STEEL so the generic damage bonus is not duplicated.",
+      "Applied to the target's defense value before mitigation, never as a damage multiplier."
+     ],
+     "values_require_designer_approval": false,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 4: heavy attacks ignore 5% of enemy defense per rank, 5% / 10% / 15%. Replaces HONED STEEL.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "bloodlust",
+     "skill_name": "BLOODLUST",
+     "order_in_branch": 5,
+     "description": "The third hit in a combo deals +20% damage.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "third_combo_hit_bonus_pct",
+     "effect_units": "% on the third combo hit only",
+     "effect_values_by_rank": [
+      20,
+      20,
+      20
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/bloodlust/icon_bloodlust_locked_v01.png",
+      "available": "skill_tree/icons/bloodlust/icon_bloodlust_available_v01.png",
+      "purchased": "skill_tree/icons/bloodlust/icon_bloodlust_purchased_v01.png",
+      "max_rank": "skill_tree/icons/bloodlust/icon_bloodlust_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_bloodlust_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Only the third hit of a standard combo. Never the first, second, or any special attack.",
+      "The prompt defines a single 20% value, so all three ranks carry 20%.",
+      "Rank differentiation for this skill is a designer decision."
+     ],
+     "values_require_designer_approval": true,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 1 skill 5: the third hit in a combo deals +20% damage, specifically the third combo hit, not every attack and not unrelated special attacks.",
+     "weapon_independent": true,
+     "open_design_question": "The brief gives one value for this skill but three ranks. Rank differentiation needs a designer decision; until then every rank carries the brief's single value."
+    }
+   ]
+  },
+  {
+   "branch_id": "defense",
+   "branch_name": "DEFENSE",
+   "order": 2,
+   "visual_identity": "protective defensive visual identity",
+   "description": "Survivability, guard strength and one comeback save.",
+   "accent_colour": "#3f7bd6",
+   "header_illustration_path": "skill_tree/headers/branch_header_defense_v01.png",
+   "skill_count": 5,
+   "skills": [
+    {
+     "skill_id": "iron_guard",
+     "skill_name": "IRON GUARD",
+     "order_in_branch": 1,
+     "description": "Blocking absorbs additional damage.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "block_absorb_bonus_pct",
+     "effect_units": "% additional damage absorbed while blocking",
+     "effect_values_by_rank": [
+      10,
+      20,
+      30
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/iron_guard/icon_iron_guard_locked_v01.png",
+      "available": "skill_tree/icons/iron_guard/icon_iron_guard_available_v01.png",
+      "purchased": "skill_tree/icons/iron_guard/icon_iron_guard_purchased_v01.png",
+      "max_rank": "skill_tree/icons/iron_guard/icon_iron_guard_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_iron_guard_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Blocking only. Does not change unblocked damage."
+     ],
+     "values_require_designer_approval": false,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 1: blocking absorbs an additional 10% damage per rank, +10% / +20% / +30%.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "thick_hide",
+     "skill_name": "THICK HIDE",
+     "order_in_branch": 2,
+     "description": "All incoming damage is reduced.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "incoming_damage_reduction_pct",
+     "effect_units": "% incoming damage reduced",
+     "effect_values_by_rank": [
+      4,
+      8,
+      12
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/thick_hide/icon_thick_hide_locked_v01.png",
+      "available": "skill_tree/icons/thick_hide/icon_thick_hide_available_v01.png",
+      "purchased": "skill_tree/icons/thick_hide/icon_thick_hide_purchased_v01.png",
+      "max_rank": "skill_tree/icons/thick_hide/icon_thick_hide_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_thick_hide_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Flat reduction on every incoming hit, blocked or not."
+     ],
+     "values_require_designer_approval": false,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 2: incoming damage is reduced by 4% per rank, 4% / 8% / 12%.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "steady_feet",
+     "skill_name": "STEADY FEET",
+     "order_in_branch": 3,
+     "description": "NERO recovers faster after being hit.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "hit_recovery_frames_removed",
+     "effect_units": "frames removed from the HIT recovery",
+     "effect_values_by_rank": [
+      null,
+      null,
+      null
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/steady_feet/icon_steady_feet_locked_v01.png",
+      "available": "skill_tree/icons/steady_feet/icon_steady_feet_available_v01.png",
+      "purchased": "skill_tree/icons/steady_feet/icon_steady_feet_purchased_v01.png",
+      "max_rank": "skill_tree/icons/steady_feet/icon_steady_feet_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_steady_feet_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Placeholder: the brief forbids inventing the value. The library's HIT sheet is 3 frames (see rig/animation contract), so the usable range is 0-2 frames removed per rank.",
+      "A designer must set the per-rank frame reduction."
+     ],
+     "values_require_designer_approval": true,
+     "placeholder_basis": "NERO HIT animation sheet is 3 frames in the weapon animation contract (PROMPT 00), so any reduction must stay inside those 3 frames.",
+     "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 3: improves hit-recovery duration progressively; tune exact frame/time reductions against the existing combat system, do not invent unsupported values.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "second_wind",
+     "skill_name": "SECOND WIND",
+     "order_in_branch": 4,
+     "description": "Once per fight, the first otherwise-lethal hit leaves NERO at 1 HP instead of defeating him, followed by a short protection window.",
+     "classification": "TRIGGERED",
+     "max_rank": 3,
+     "effect_key": "lethal_hit_survival",
+     "effect_units": "1 HP survival, one activation per fight, protection window in ms",
+     "effect_values_by_rank": [
+      {
+       "survives_at_hp": 1,
+       "activations_per_fight": 1,
+       "protection_window_ms": null
+      },
+      {
+       "survives_at_hp": 1,
+       "activations_per_fight": 1,
+       "protection_window_ms": null
+      },
+      {
+       "survives_at_hp": 1,
+       "activations_per_fight": 1,
+       "protection_window_ms": null
+      }
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": true,
+     "required_animation_paths": [
+      "ability/anim/anim_ability_SECOND_WIND_TRIGGER_4x1024_v01.png",
+      "ability/anim/anim_ability_SECOND_WIND_SURVIVE_6x1024_v01.png",
+      "ability/anim/anim_ability_SECOND_WIND_RECOVERY_5x1024_v01.png"
+     ],
+     "required_effect_paths": [
+      "ability/effects/fx_ability_second_wind_activation_v01.png",
+      "ability/effects/fx_ability_second_wind_aura_v01.png",
+      "ability/effects/fx_ability_second_wind_recovery_v01.png"
+     ],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/second_wind/icon_second_wind_locked_v01.png",
+      "available": "skill_tree/icons/second_wind/icon_second_wind_available_v01.png",
+      "purchased": "skill_tree/icons/second_wind/icon_second_wind_purchased_v01.png",
+      "max_rank": "skill_tree/icons/second_wind/icon_second_wind_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_second_wind_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Hard rule from the brief: exactly one activation per fight, and the survival state is exactly 1 HP.",
+      "Placeholder: the protection window length must be set by a designer. It should cover one enemy attack sequence and no more.",
+      "The recovery animation is a single play-through and must not loop; the protection window may outlast the animation, in which case the aura effect holds while the window is live."
+     ],
+     "values_require_designer_approval": true,
+     "placeholder_basis": "Brief says to tune the protection duration against the actual combat system and not to invent it.",
+     "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 4: once per fight the first otherwise-lethal hit leaves NERO at 1 HP; it activates only once per fight; after activation grant a short protection window tuned against the actual combat system; no repeated resurrection.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "efficient_stance",
+     "skill_name": "EFFICIENT STANCE",
+     "order_in_branch": 5,
+     "description": "Blocking consumes less stamina or guard resource.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "block_stamina_cost_reduction_pct",
+     "effect_units": "% reduction of the existing block resource cost",
+     "effect_values_by_rank": [
+      null,
+      null,
+      null
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/efficient_stance/icon_efficient_stance_locked_v01.png",
+      "available": "skill_tree/icons/efficient_stance/icon_efficient_stance_available_v01.png",
+      "purchased": "skill_tree/icons/efficient_stance/icon_efficient_stance_purchased_v01.png",
+      "max_rank": "skill_tree/icons/efficient_stance/icon_efficient_stance_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_efficient_stance_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Placeholder: the brief forbids inventing the percentage.",
+      "Uses the existing guard/stamina resource only; no new resource may be introduced for this skill."
+     ],
+     "values_require_designer_approval": true,
+     "placeholder_basis": "No stamina or guard economy is defined anywhere in the library, so the per-rank reduction needs designer sign-off.",
+     "source_in_prompt": "PROMPT 11 section 1, branch 2 skill 5: improve the reduction progressively with each rank, use the existing resource system, do not invent a new resource mechanic.",
+     "weapon_independent": true
+    }
+   ]
+  },
+  {
+   "branch_id": "agility",
+   "branch_name": "AGILITY",
+   "order": 3,
+   "visual_identity": "fast movement and evasion visual identity",
+   "description": "Movement, dodge distance and evasion windows.",
+   "accent_colour": "#8b4ff0",
+   "header_illustration_path": "skill_tree/headers/branch_header_agility_v01.png",
+   "skill_count": 5,
+   "skills": [
+    {
+     "skill_id": "swift_step",
+     "skill_name": "SWIFT STEP",
+     "order_in_branch": 1,
+     "description": "Movement speed increases.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "movement_speed_bonus_pct",
+     "effect_units": "% movement speed",
+     "effect_values_by_rank": [
+      5,
+      10,
+      15
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/swift_step/icon_swift_step_locked_v01.png",
+      "available": "skill_tree/icons/swift_step/icon_swift_step_available_v01.png",
+      "purchased": "skill_tree/icons/swift_step/icon_swift_step_purchased_v01.png",
+      "max_rank": "skill_tree/icons/swift_step/icon_swift_step_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_swift_step_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Movement speed only. Attack timing is unchanged."
+     ],
+     "values_require_designer_approval": false,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 1: movement speed increases by 5% per rank, +5% / +10% / +15%.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "shadow_roll",
+     "skill_name": "SHADOW ROLL",
+     "order_in_branch": 2,
+     "description": "Dodge and roll distance increases.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "dodge_distance_bonus_pct",
+     "effect_units": "% dodge/roll distance",
+     "effect_values_by_rank": [
+      8,
+      16,
+      24
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/shadow_roll/icon_shadow_roll_locked_v01.png",
+      "available": "skill_tree/icons/shadow_roll/icon_shadow_roll_available_v01.png",
+      "purchased": "skill_tree/icons/shadow_roll/icon_shadow_roll_purchased_v01.png",
+      "max_rank": "skill_tree/icons/shadow_roll/icon_shadow_roll_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_shadow_roll_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Distance only. Dodge duration and invulnerability are untouched by this skill."
+     ],
+     "values_require_designer_approval": false,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 2: dodge/roll distance increases by 8% per rank, +8% / +16% / +24%.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "nimble",
+     "skill_name": "NIMBLE",
+     "order_in_branch": 3,
+     "description": "NERO recovers faster after dodging.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "post_dodge_recovery_frames_removed",
+     "effect_units": "frames removed from the post-dodge recovery",
+     "effect_values_by_rank": [
+      null,
+      null,
+      null
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/nimble/icon_nimble_locked_v01.png",
+      "available": "skill_tree/icons/nimble/icon_nimble_available_v01.png",
+      "purchased": "skill_tree/icons/nimble/icon_nimble_purchased_v01.png",
+      "max_rank": "skill_tree/icons/nimble/icon_nimble_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_nimble_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Placeholder: the brief forbids inventing the value.",
+      "The library's dodge presentation is the 8-frame AFTERIMAGE_DODGE sheet, so the recovery must stay inside those 8 frames."
+     ],
+     "values_require_designer_approval": true,
+     "placeholder_basis": "AFTERIMAGE_DODGE is an 8-frame sheet at 1024x1024 in this pack; any frame reduction has to be measured against it.",
+     "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 3: improves post-dodge recovery progressively; tune exact frame/time reductions against the existing dodge animation.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "afterimage",
+     "skill_name": "AFTERIMAGE",
+     "order_in_branch": 4,
+     "description": "A brief invulnerability window at the beginning of a dodge.",
+     "classification": "TRIGGERED",
+     "max_rank": 3,
+     "effect_key": "dodge_start_invuln_frames",
+     "effect_units": "frames of invulnerability counted from frame 1 of the dodge",
+     "effect_values_by_rank": [
+      {
+       "invuln_frames": 2,
+       "invuln_ms_at_60fps": 33,
+       "starts_at_frame": 1
+      },
+      {
+       "invuln_frames": 3,
+       "invuln_ms_at_60fps": 50,
+       "starts_at_frame": 1
+      },
+      {
+       "invuln_frames": 4,
+       "invuln_ms_at_60fps": 67,
+       "starts_at_frame": 1
+      }
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": true,
+     "required_animation_paths": [
+      "ability/anim/anim_ability_AFTERIMAGE_DODGE_8x1024_v01.png"
+     ],
+     "required_effect_paths": [
+      "ability/effects/fx_ability_afterimage_trail_v01.png",
+      "ability/effects/fx_ability_afterimage_flash_v01.png"
+     ],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/afterimage/icon_afterimage_locked_v01.png",
+      "available": "skill_tree/icons/afterimage/icon_afterimage_available_v01.png",
+      "purchased": "skill_tree/icons/afterimage/icon_afterimage_purchased_v01.png",
+      "max_rank": "skill_tree/icons/afterimage/icon_afterimage_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_afterimage_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "The window is counted on the delivered AFTERIMAGE_DODGE sheet: 8 frames total. Rank 1 covers frames 1-2, rank 2 frames 1-3, rank 3 frames 1-4, always starting at frame 1 and never reaching the end of the dodge.",
+      "Frame values are derived from the delivered 8-frame sheet, not invented: 8 frames at 60 fps is 133 ms, so 2/3/4 frames is 33/50/67 ms.",
+      "Placeholder for approval: the runtime dodge duration and frame rate must confirm these frame counts before ship."
+     ],
+     "values_require_designer_approval": true,
+     "placeholder_basis": "Frame counts are derived from the delivered 8-frame sheet and must be confirmed against the runtime dodge length and frame rate.",
+     "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 4: grants a brief invulnerability window at the beginning of a dodge, improved progressively per rank, keep it short and balance-safe, determine the exact frame count from the actual dodge duration and game frame rate, do not invent an unsupported duration.",
+     "weapon_independent": true
+    },
+    {
+     "skill_id": "free_runner",
+     "skill_name": "FREE RUNNER",
+     "order_in_branch": 5,
+     "description": "NERO retains 90% of normal movement speed while moving during attacks.",
+     "classification": "PASSIVE",
+     "max_rank": 3,
+     "effect_key": "attack_move_speed_retained_pct",
+     "effect_units": "% of normal movement speed retained during eligible attack movement",
+     "effect_values_by_rank": [
+      90,
+      90,
+      90
+     ],
+     "upgrade_cost_by_rank": [
+      {
+       "rank": 1,
+       "amount": 1,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 2,
+       "amount": 2,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      },
+      {
+       "rank": 3,
+       "amount": 3,
+       "currency_id": "PLACEHOLDER_CURRENCY",
+       "placeholder": true
+      }
+     ],
+     "current_unlock_state": {
+      "state": "locked",
+      "purchased_rank": 0,
+      "note": "Default state in a fresh profile. Unlock state is runtime data owned by the game, not by this manifest; the manifest records the default so the UI has a starting value."
+     },
+     "requires_dedicated_character_animation": false,
+     "required_animation_paths": [],
+     "required_effect_paths": [],
+     "skill_icon_paths": {
+      "locked": "skill_tree/icons/free_runner/icon_free_runner_locked_v01.png",
+      "available": "skill_tree/icons/free_runner/icon_free_runner_available_v01.png",
+      "purchased": "skill_tree/icons/free_runner/icon_free_runner_purchased_v01.png",
+      "max_rank": "skill_tree/icons/free_runner/icon_free_runner_max_rank_v01.png"
+     },
+     "rank_preview_path": "skill_tree/previews/skill_free_runner_ranks_v01.png",
+     "gameplay_tuning_notes": [
+      "Only eligible movement/attack states. Root motion and special-attack restrictions win.",
+      "The prompt gives one value (90%), so all three ranks carry 90%; rank differentiation is a designer decision."
+     ],
+     "values_require_designer_approval": true,
+     "placeholder_basis": null,
+     "source_in_prompt": "PROMPT 11 section 1, branch 3 skill 5: retains 90% of normal movement speed while moving during attacks, applied to eligible movement/attack states, never overriding intentional root motion or special-attack restrictions unless the combat design supports it.",
+     "weapon_independent": true,
+     "open_design_question": "The brief gives one value for this skill but three ranks. Rank differentiation needs a designer decision; until then every rank carries the brief's single value."
+    }
+   ]
+  }
+ ]
+}
