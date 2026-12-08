@@ -90,5 +90,10 @@
   ],
   "fix": "the idle sentence now names both hands and the upper hand's place, and the edit gets a second reference crop of a two-handed grip; the first redraw with both changes in place drew two gauntlets in all six frames"
  },
- "open": "delivered as v03 on main's ruling that the brief governs the number of hands and the master is a pose reference that simplifies"
+ "open": "delivered as v03 on main's ruling that the brief governs the number of hands and the master is a pose reference that simplifies",
+ "route_scope": {
+  "route": "platform image route, tools image edit, smart, 1:1, every frame of the row on that one route",
+  "why": "forced: the row's prompts are 1828 to 1840 characters after the reach clause was carried, over the meta.ai composer's 1812, so the whole row is drawn on the platform route rather than split across two renderers",
+  "rule": "route is a property of the row, never of a frame: a row is never split across renderers, because that gives one row two edge treatments and two material responses"
+ }
 }

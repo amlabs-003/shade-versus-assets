@@ -1,0 +1,611 @@
+{
+ "family": "doom_axe",
+ "what": "raw figure bounding boxes, one entry per drawn frame, for the family-scale rule foundation owns",
+ "coordinate_system": "raw render pixels, origin top left, x right, y down; every raw is 1254x1254 RGB on white",
+ "figure_rule": "figure = every pixel whose minimum RGB channel is under 235, minus the contact shadow",
+ "shadow_rule": "contact shadow = light grey pixels (min channel 150..234, max-min channel 14 or less) at or below 45 px above the lowest dark pixel (min channel under 150); the shadow is the soft smear the renderer paints for a white background, it carries no meaning on a transparent sprite",
+ "measured_by": "task agent, 2026-12-09, from the raw renders the delivered strips were built from",
+ "rows": [
+  {
+   "row": "WALK_v01",
+   "animation": "WALK",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "doom_axe/WALK/doom_axe_WALK_pool4_f01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      285,
+      28,
+      993,
+      1205
+     ],
+     "bbox_including_shadow": [
+      285,
+      28,
+      993,
+      1205
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 825,
+     "shadow_bbox": [
+      396,
+      1160,
+      978,
+      1205
+     ]
+    },
+    {
+     "frame": "f02",
+     "raw": "doom_axe/WALK/doom_axe_WALK_pool4_f02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      292,
+      17,
+      983,
+      1188
+     ],
+     "bbox_including_shadow": [
+      292,
+      17,
+      983,
+      1189
+     ],
+     "bottom_moved_px": 1,
+     "shadow_present": true,
+     "shadow_px": 225,
+     "shadow_bbox": [
+      365,
+      1143,
+      983,
+      1189
+     ]
+    },
+    {
+     "frame": "f03",
+     "raw": "doom_axe/WALK/doom_axe_WALK_pool4_f03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      312,
+      16,
+      939,
+      1188
+     ],
+     "bbox_including_shadow": [
+      312,
+      16,
+      940,
+      1189
+     ],
+     "bottom_moved_px": 1,
+     "shadow_present": true,
+     "shadow_px": 1293,
+     "shadow_bbox": [
+      385,
+      1143,
+      940,
+      1189
+     ]
+    },
+    {
+     "frame": "f04",
+     "raw": "doom_axe/WALK/doom_axe_WALK_pool4_f04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      256,
+      30,
+      999,
+      1217
+     ],
+     "bbox_including_shadow": [
+      256,
+      30,
+      999,
+      1217
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 161,
+     "shadow_bbox": [
+      419,
+      1172,
+      968,
+      1217
+     ]
+    },
+    {
+     "frame": "f05",
+     "raw": "doom_axe/WALK/doom_axe_WALK_pool4_f05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      306,
+      40,
+      930,
+      1196
+     ],
+     "bbox_including_shadow": [
+      306,
+      40,
+      930,
+      1196
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 205,
+     "shadow_bbox": [
+      376,
+      1151,
+      930,
+      1196
+     ]
+    },
+    {
+     "frame": "f06",
+     "raw": "doom_axe/WALK/doom_axe_WALK_pool5_f06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      334,
+      25,
+      979,
+      1210
+     ],
+     "bbox_including_shadow": [
+      334,
+      25,
+      979,
+      1210
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 201,
+     "shadow_bbox": [
+      398,
+      1165,
+      975,
+      1210
+     ]
+    },
+    {
+     "frame": "f07",
+     "raw": "doom_axe/WALK/doom_axe_WALK_pool5_f07.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      265,
+      17,
+      970,
+      1203
+     ],
+     "bbox_including_shadow": [
+      265,
+      17,
+      970,
+      1204
+     ],
+     "bottom_moved_px": 1,
+     "shadow_present": true,
+     "shadow_px": 617,
+     "shadow_bbox": [
+      385,
+      1158,
+      909,
+      1204
+     ]
+    },
+    {
+     "frame": "f08",
+     "raw": "doom_axe/WALK/doom_axe_WALK_pool4_f08.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      264,
+      19,
+      991,
+      1204
+     ],
+     "bbox_including_shadow": [
+      264,
+      19,
+      991,
+      1205
+     ],
+     "bottom_moved_px": 1,
+     "shadow_present": true,
+     "shadow_px": 195,
+     "shadow_bbox": [
+      383,
+      1159,
+      941,
+      1205
+     ]
+    }
+   ]
+  },
+  {
+   "row": "IDLE_v02",
+   "animation": "IDLE",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "doom_axe/IDLE/doom_axe_IDLE_pool1_f01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      348,
+      22,
+      905,
+      1214
+     ],
+     "bbox_including_shadow": [
+      348,
+      22,
+      905,
+      1214
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 93,
+     "shadow_bbox": [
+      476,
+      1171,
+      651,
+      1214
+     ]
+    },
+    {
+     "frame": "f02",
+     "raw": "doom_axe/IDLE/doom_axe_IDLE_pool1_f02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      334,
+      18,
+      920,
+      1215
+     ],
+     "bbox_including_shadow": [
+      334,
+      18,
+      920,
+      1215
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 104,
+     "shadow_bbox": [
+      481,
+      1170,
+      648,
+      1215
+     ]
+    },
+    {
+     "frame": "f03",
+     "raw": "doom_axe/IDLE/doom_axe_IDLE_pool1_f03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      346,
+      16,
+      947,
+      1213
+     ],
+     "bbox_including_shadow": [
+      346,
+      16,
+      947,
+      1213
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 99,
+     "shadow_bbox": [
+      487,
+      1169,
+      652,
+      1213
+     ]
+    },
+    {
+     "frame": "f04",
+     "raw": "doom_axe/IDLE/doom_axe_IDLE_pool1_f04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      335,
+      11,
+      926,
+      1222
+     ],
+     "bbox_including_shadow": [
+      335,
+      11,
+      926,
+      1222
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 115,
+     "shadow_bbox": [
+      467,
+      1177,
+      640,
+      1222
+     ]
+    },
+    {
+     "frame": "f05",
+     "raw": "doom_axe/IDLE/doom_axe_IDLE_pool1_f05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      326,
+      35,
+      981,
+      1213
+     ],
+     "bbox_including_shadow": [
+      326,
+      35,
+      981,
+      1214
+     ],
+     "bottom_moved_px": 1,
+     "shadow_present": true,
+     "shadow_px": 103,
+     "shadow_bbox": [
+      497,
+      1168,
+      670,
+      1214
+     ]
+    },
+    {
+     "frame": "f06",
+     "raw": "doom_axe/IDLE/doom_axe_IDLE_pool1_f06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      329,
+      19,
+      924,
+      1188
+     ],
+     "bbox_including_shadow": [
+      329,
+      19,
+      924,
+      1188
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 112,
+     "shadow_bbox": [
+      498,
+      1143,
+      657,
+      1188
+     ]
+    }
+   ]
+  },
+  {
+   "row": "IDLE_v03",
+   "animation": "IDLE",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "doom_axe_IDLE_v03_f01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      339,
+      26,
+      954,
+      1211
+     ],
+     "bbox_including_shadow": [
+      339,
+      26,
+      954,
+      1211
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 109,
+     "shadow_bbox": [
+      489,
+      1167,
+      661,
+      1211
+     ]
+    },
+    {
+     "frame": "f02",
+     "raw": "doom_axe_IDLE_v03_f02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      335,
+      23,
+      973,
+      1210
+     ],
+     "bbox_including_shadow": [
+      335,
+      23,
+      973,
+      1211
+     ],
+     "bottom_moved_px": 1,
+     "shadow_present": true,
+     "shadow_px": 91,
+     "shadow_bbox": [
+      497,
+      1165,
+      669,
+      1211
+     ]
+    },
+    {
+     "frame": "f03",
+     "raw": "doom_axe_IDLE_v03_f03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      303,
+      14,
+      937,
+      1219
+     ],
+     "bbox_including_shadow": [
+      303,
+      14,
+      937,
+      1219
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 116,
+     "shadow_bbox": [
+      470,
+      1174,
+      646,
+      1219
+     ]
+    },
+    {
+     "frame": "f04",
+     "raw": "doom_axe_IDLE_v03_f04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      340,
+      16,
+      938,
+      1207
+     ],
+     "bbox_including_shadow": [
+      340,
+      16,
+      938,
+      1207
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 112,
+     "shadow_bbox": [
+      483,
+      1162,
+      649,
+      1207
+     ]
+    },
+    {
+     "frame": "f05",
+     "raw": "doom_axe_IDLE_v03_f05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      333,
+      15,
+      933,
+      1216
+     ],
+     "bbox_including_shadow": [
+      333,
+      15,
+      933,
+      1216
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 105,
+     "shadow_bbox": [
+      487,
+      1171,
+      655,
+      1216
+     ]
+    },
+    {
+     "frame": "f06",
+     "raw": "doom_axe_IDLE_v03_f06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      354,
+      27,
+      953,
+      1192
+     ],
+     "bbox_including_shadow": [
+      354,
+      27,
+      953,
+      1192
+     ],
+     "bottom_moved_px": 0,
+     "shadow_present": true,
+     "shadow_px": 110,
+     "shadow_bbox": [
+      490,
+      1147,
+      662,
+      1192
+     ]
+    }
+   ]
+  }
+ ]
+}

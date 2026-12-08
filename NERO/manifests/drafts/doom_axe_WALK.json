@@ -110,5 +110,10 @@
   "v03, v04 one hand on the haft (old hand geometry)",
   "v05 lead hand right, rear hand a fist at the waist (200 px rear offset past the butt spike)",
   "v06 one 58 px jump, f06 and f07 re-rolled into v07"
- ]
+ ],
+ "route_scope": {
+  "route": "platform image route, tools image edit, smart, 1:1, every frame of the row on that one route",
+  "why": "the row was drawn on the platform route; its prompts are 1791 characters, inside the meta.ai composer's 1812, so length did not force it",
+  "rule": "route is a property of the row, never of a frame: a row is never split across renderers, because that gives one row two edge treatments and two material responses"
+ }
 }
