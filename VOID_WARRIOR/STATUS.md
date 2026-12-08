@@ -160,3 +160,19 @@ measure over-reads on 05 and 06 (1089, 1098) because the sword lies along the gr
 and merges into one component; it is a warning on this row, not a gate.
 HEAD-WIDTH MEASURE DOES NOT WORK ON A LYING FRAME: the top-22-percent band crosses the body sideways
 and reads thickness (933 px against the row's 204-217), not head size. Do not use it for prone poses.
+
+## Effects (06:23)
+Six sprites in effects/, each 512x512 RGBA on transparency, centred with a 6 percent margin:
+void_sword_slash, purple_energy_burst, void_impact, void_block_effect, void_death_effect,
+void_corruption_particles. Review sheet: review/effects_sheet.png.
+
+Provenance: every effect was matched to its thread by the PROMPT BODY, not by the sidebar title - each thread
+was opened and its body checked for a phrase unique to that effect's prompt before the image was taken. The
+sidebar auto-titles these threads generically ("Sword slash sprite on white"), so a title match would not have
+been evidence.
+
+Palette gate (tools/fxbuild.py): every sprite measured for pixels whose hue falls outside the pack's violet
+family (a foreign hue: green, cyan, blue, red, orange, yellow) at alpha above 200. Worst frame 1.8 percent
+(void_block_effect edge highlight), the other five at or under 0.7 percent. The corruption-particles draw came
+back on a green plate with teal cores; the plate was keyed, green bleed clamped to the blue level and the teal
+cores pulled to violet at the same luminance, which brought it from 30 percent off-palette to 0.66.
