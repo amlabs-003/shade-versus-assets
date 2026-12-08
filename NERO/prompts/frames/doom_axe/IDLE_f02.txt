@@ -1,21 +1,21 @@
 NERO gameplay frame, one pose only: Doom Axe IDLE, frame 2 of 6
-Limb spec 71b592d008df (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 305647380c03 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for IDLE: shoulder rest: the head rests behind the shoulder at or above the shoulder line, the gripping hand is in front of the shoulder at chest height, the haft runs from the head behind the shoulder forward and down to a butt in front of the hip, one haft, one head, one butt, off hand free and off the weapon
+Animation context for IDLE: shoulder rest: the head rests behind the shoulder at or above the shoulder line, both hands on the haft, the lead hand in front of the shoulder at chest height and the rear hand further down the haft toward the butt, the haft runs from the head behind the shoulder forward and down to a butt in front of the hip, one haft, one head, one butt
 
 POSE: breath in.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=28 y=661, one hand only on the haft, the rear hand free and held as a relaxed closed fist at the side, fingers not splayed, haft -31.5 degrees from vertical; near arm: shoulder +15.0 raised forward, elbow 94.1 flexed; far arm: shoulder +15.0, elbow 94.1; hip 10.1 flexed, knee 13.7 flexed, head pitched +6.1; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=-40 px from the body centre line, y=772 px above the ground line, travelling -11 px horizontally and -4 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=28 y=661, rear hand x=132 y=490, hands a forearm apart on the haft, haft -31.5 degrees from vertical; near arm: shoulder +15.0 raised forward, elbow 94.1 flexed; far arm: shoulder +15.0, elbow 94.1; hip 10.1 flexed, knee 13.7 flexed, head pitched +6.1; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=-40 px from the body centre line, y=772 px above the ground line, travelling -11 px horizontally and -4 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Doom Axe, one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon. Grip: one hand closed on the haft under the head, haft behind the fingers and in front of the palm, every finger curled over the front, thumb on the near side, the other hand free.
+Weapon: the Doom Axe, one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon. Grip: two-handed, both hands on the haft for leverage.
 The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

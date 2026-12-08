@@ -9,11 +9,11 @@
   "families": {
     "doom_axe": {
       "status": "own",
-      "reason": "the shoulder rest from the reference the user sent: one hand under the head at chest height in front of the shoulder, head laid back behind the shoulder above the shoulder line, butt forward and low. Attack rows open in the combat guard so the arc has somewhere to go.",
+      "reason": "the shoulder rest from the reference the user sent: both hands on the haft, the lead hand under the head at chest height in front of the shoulder and the rear hand further down the haft toward the butt, head laid back behind the shoulder above the shoulder line, butt forward and low. Attack rows open in the combat guard so the arc has somewhere to go. The idle is two-handed: PROMPT 08 of the brief calls the axe family two-handed, both hands gripping the handle for leverage, and a one-hand idle made a two-handed weapon read as one-handed on a still frame. The rear hand sits further down the haft toward the butt.",
       "animations": {
         "IDLE": {
           "values": {
-            "hands": 1,
+            "hands": 2,
             "haft": [
               -34.0,
               -26.0

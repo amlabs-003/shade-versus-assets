@@ -23,10 +23,10 @@ PROMPTS = os.path.join(N, "prompts")
 # animation context and grip wording come from that profile. A mood line such as "axe head low and
 # outside the leg" fights the shoulder rest, and "two-handed" fights a one-hand idle frame.
 GUARD_CTX = {
-    "IDLE": "shoulder rest: the head rests behind the shoulder at or above the shoulder line, the "
-            "gripping hand is in front of the shoulder at chest height, the haft runs from the head "
-            "behind the shoulder forward and down to a butt in front of the hip, one haft, one head, "
-            "one butt, off hand free and off the weapon",
+    "IDLE": "shoulder rest: the head rests behind the shoulder at or above the shoulder line, both "
+            "hands on the haft, the lead hand in front of the shoulder at chest height and the rear "
+            "hand further down the haft toward the butt, the haft runs from the head behind the "
+            "shoulder forward and down to a butt in front of the hip, one haft, one head, one butt",
     "WALK": "two hands on the haft, guard carried lower than the attack rows, head up and forward",
     "RUN": "two hands on the haft, guard carried lower than the attack rows, head up and forward, "
            "edge clear of the body",

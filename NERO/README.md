@@ -176,14 +176,12 @@ the reference does not show any.
   numbers the spec emits instead of the module bytes, so a gate change cannot move a stamp. Not
   done yet because it redefines what every existing stamp means, which is a decision to take
   deliberately rather than inside another change.
-- doom_axe IDLE is delivered with one hand on the haft and the rear hand free, which is what its
-  own frame prompt asks for, while PROMPT 08 of the brief calls the axe family two-handed: both
-  hands grip the handle for leverage. The prompt departs from the brief and the delivered row
-  follows the prompt, so the defect is in the numbers handed to the drawing, not in the drawing.
-  One delivered row is affected, doom_axe/IDLE over 6 frames; `hands: 1` appears in that one
-  stance entry and no other family resolves a one-hand stance, so nothing inherits it. Not
-  changed yet, because correcting it re-stamps that row's 12 prompts and the row then has to be
-  redrawn to prove the new numbers, which is a redraw of a delivered row and not an edit.
+- doom_axe IDLE was delivered with one hand on the haft and the rear hand free, which is what its
+  prompt asked for at the time, while PROMPT 08 of the brief calls the axe family two-handed: both
+  hands grip the handle for leverage. The stance now records two hands and the prompts are
+  rebuilt, so the six delivered frames are superseded and wait in the draw queue behind the rows
+  already ahead of them. Read the old strip as superseded, not as correct. It was the only
+  one-hand stance in the manifest, so no other family is affected.
 
 ## Regenerating
 
