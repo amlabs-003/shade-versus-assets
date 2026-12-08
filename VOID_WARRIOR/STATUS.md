@@ -1,10 +1,10 @@
 # VOID WARRIOR - chapter 5, THE VOID REALM, VOID PURPLE
 
-WORK IN PROGRESS. 57 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
+WORK IN PROGRESS. 61 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
 sole on every frame, print scale 0.379. Faces right, one dark corrupted sword, no text, no background.
 
 ## Row lengths (stated, not implied)
-idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6 | attack_2 8 | special_attack 10
+idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6 | attack_2 8 | special_attack 10 | fall 4
 
 ## Rules
 
@@ -39,7 +39,7 @@ The seven rows above attack_2 are the pre-fix draws, which is why they run 75-95
 same mechanical rescale LAST, after the remaining rows and the effects (main 05:10); if the rescale ever
 needs a regeneration rather than a scale, it stops and reports instead.
 
-## Rows complete and gated (57 frames)
+## Rows complete and gated (61 frames)
 - idle 6/6 - blade angle, band +/-10 of the 47.2 deg master: 47.4, 47.5, 49.6, 39.6, 42.3, 54.7
 - walk 8/8 - tip height above the ground line, band 0..169 px; reads as a walk cycle on the strip
 - run 8/8 - tip trailing behind the figure centre, >= 40 px (direction hard, attitude warn only);
@@ -62,6 +62,15 @@ needs a regeneration rather than a scale, it stops and reports instead.
   sparks, no lightning off the blade: the sword only". The wave beat is a low hold, not a drawn wave; the wave
   belongs to the effects layer. Weak frames, named: 04 reads small for its pose, 06's left arm is flung wide,
   09 carries the blade forward rather than back.
+- fall 4/4 - knocked backwards off the feet, airborne, landing on the back, settled on the back. The stored
+  prompts were a FORWARD landing, so all four were rewritten first. Frame 04 is the pack's first horizontal
+  pose and it broke two assumptions: ingest normalises crown-to-sole, which is meaningless when the body lies
+  down (it scaled the lying figure to 986 px wide and clipped the sword tip), so 04 was keyed, scaled on HEAD
+  height and placed on the ground line by hand. The elongated-component test also fires on horizontal poses
+  because the figure and the weapon lie on one line; per main's ruling the test is suspended ONLY when the
+  body's long axis is within 20 degrees of horizontal, and in exchange the 3x weapon crop is mandatory on
+  those frames and the frame cannot be accepted without it (review/fall_04_weapon3x.png, one blade, one
+  crossguard, tip intact). Clipping stays a hard fail either way.
 - hit 2/3 - weapon gate hold, band +/-45 anchored on frame 01: 38.8 and 7.1 deg. Both frames keep the
   body facing right; the head turn in frame 02 is a known defect, recorded below
 
@@ -109,7 +118,7 @@ occlusion rather than a short sword. That is exactly the case the one-sided rule
 - scale: every frame re-scaled on HEAD HEIGHT (74 px on the pack's 338 px body, from the master's own
   head-to-body ratio) rather than on the alpha box, which the cape and a raised blade both distort - inside
   attack_2 the heads ranged 73-93 px before this pass
-- pack-wide md5 uniqueness: 57 frames, 57 unique images
+- pack-wide md5 uniqueness: 61 frames, 61 unique images
 
 ## Provenance
 PROVENANCE.md holds the thread index built from the Meta AI sidebar sweep: thread id, every prompt
