@@ -6,7 +6,7 @@ clean zoom of the same master's weapon head in the lower half. One attachment, o
 ambiguity, and the identity half is the master rather than the approved reference sheet, because the
 approved sheet carries a sword and beside an axe head it invites the sword back.
 
-The head crop is found per row from the frame itself, never from a fixed box. If the box reaches the
+The weapon-head crop is found per row from the frame itself, never from a fixed box. If the box reaches the
 shoulder, the pauldron or the torso, the build refuses: a reference that shows shoulder spikes beside
 the head invites spikes on the head.
 
@@ -33,7 +33,7 @@ QUALITY = 88
 def _figure_only(img):
     """Keep the largest connected component of the drawing and whiten the rest.
 
-    A speck or a sliver of the pauldron beside the head crop reads as part of the weapon in the
+    A speck or a sliver of the pauldron beside the weapon-head crop reads as part of the weapon in the
     reference, and a reference that shows a spike invites a spike. The frame's own purity is checked
     before this, so this only tidies the crop.
     """
@@ -111,7 +111,7 @@ def main():
     ap.add_argument("--master", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--allow-body", action="store_true",
-                    help="build even if the head box reaches the body; for inspection only")
+                    help="build even if the weapon-head box reaches the body; for inspection only")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     res = build(args.master, args.out, allow_body=args.allow_body)
@@ -120,7 +120,7 @@ def main():
     else:
         if res["ok"]:
             print(f"template {res['out']} {res['size'][0]}x{res['size'][1]} "
-                  f"{res['bytes']} bytes, head box {res['head_box']} via {res['method']}")
+                  f"{res['bytes']} bytes, weapon-head box {res['head_box']} via {res['method']}")
         else:
             print("REFUSED to build the template:")
             for r in res["reasons"]:

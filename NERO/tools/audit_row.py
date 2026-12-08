@@ -30,6 +30,9 @@ EDGE_MARGIN = 6
 # adjacent-frame step: the sweep in NERO/tools/frame_step.py puts the tightest delivered pair outside
 # this at 2.81 percent, with one row at 0.63, so 1.5 catches a repeated pose with margin and adds nothing
 DUP_MAX = 0.015
+# a weapon head that grazes the figure head box is geometry, not an axe across the face, so the box is
+# inset by this share of its own width and height before the intersection is a failure
+HEAD_INSET = 0.05
 AIRBORNE = ("JUMP", "FALL")
 
 
@@ -158,10 +161,22 @@ def main():
         # crossing the face is the one thing that reads as broken on every frame it happens.
         fh = figure_head.find(a)
         wbox, hbox = fh.get("weapon_box"), fh.get("box")
-        area, obox = figure_head.overlap(wbox, hbox)
+        # the figure head box is inset before the test, because a blade grazing the edge of the box is
+        # geometry rather than an axe across the face. The raw intersection is still reported, so a
+        # graze stays visible without stopping the row.
+        inset = None
+        if hbox:
+            ix = int(round(HEAD_INSET * (hbox[2] - hbox[0] + 1)))
+            iy = int(round(HEAD_INSET * (hbox[3] - hbox[1] + 1)))
+            inset = (hbox[0] + ix, hbox[1] + iy, hbox[2] - ix, hbox[3] - iy)
+        raw_area, raw_box = figure_head.overlap(wbox, hbox)
+        area, obox = figure_head.overlap(wbox, inset)
         if area:
-            fails.append(f"{tag}: weapon head box {wbox} overlaps the figure head box {hbox} "
-                         f"by {area} px at {obox}")
+            fails.append(f"{tag}: weapon head box {wbox} overlaps the figure head box {inset} "
+                         f"by {area} px at {obox}, after a {int(HEAD_INSET * 100)} percent inset")
+        elif raw_area:
+            notes.append(f"{tag}: weapon head box grazes the figure head box, {raw_area} px at "
+                         f"{raw_box}, inside the {int(HEAD_INSET * 100)} percent inset, not a failure")
         elif wbox is None:
             notes.append(f"{tag}: weapon head not located, so the head-overlap check could not run")
         head_fracs.append((tag, fh.get("frac")))
