@@ -375,3 +375,20 @@ called a defect, because no measure in this repo knows what a guard should do.
 One limit worth writing down: a tight step is not a fault by itself. void_spear ATTACK_1 reads 4.72
 percent on f3-f4 against a row median four times that, which is a hold at the end of a thrust and is
 correct. The absolute number is what flags a repeat; the ratio is what shows a hold.
+
+### void_spear BLOCK f1 to f2, looked at on the sheet, 2026-12-08
+
+The loudest first step in the pack, 23.29 percent, is not a defect. The four frames read as raise into
+guard and hold: the shaft comes up angled in f1, then sits horizontal in f2 to f4. Pose, weapon, scale,
+ground line and both hands are consistent across all four, and the character is the same figure in the
+same stance. The step is large because the shaft is the longest object in the frame and a rotation of it
+moves a great many pixels; the steps that follow, 10.35 and 14.32, are the same row still settling.
+
+That is the limit worth carrying with this measure: the step is not comparable across families, because
+weapon length scales it. Twenty percent on a polearm can be a shaft rotating fifteen degrees, while twenty
+percent on a dagger is the whole figure moving. Read a row against its own family and its own median, and
+read the absolute number as the repeat detector it is.
+
+One observation from the same look, recorded and not sent back: the choreography asks for the head angled
+to deflect, and only f1 shows it angled. f2 to f4 hold the shaft flat. If the row is ever revisited, the
+weaker part is the hold, not the entry.
