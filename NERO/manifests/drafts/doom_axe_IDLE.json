@@ -156,5 +156,90 @@
    ]
   },
   "preview": "a 12 fps animated preview and an f03/f04 silhouette overlay were built and inspected; the overlay shows the axe, pauldron, skirt and both boots all displaced between the two frames"
- }
+ },
+ "motion": {
+  "measure": "alpha-weighted centroid x of five horizontal bands of the figure, per frame, on the delivered strip in 1024-frame coordinates",
+  "bands": {
+   "head 60-160": {
+    "series_px": [
+     464.8,
+     445.6,
+     457.6,
+     457.7,
+     473.9,
+     453.1
+    ],
+    "loop_closure_px": 11.7,
+    "worst_adjacent_delta_px": 20.8,
+    "reversals": 2
+   },
+   "shoulder 160-260": {
+    "series_px": [
+     437.8,
+     433.8,
+     437.3,
+     448.6,
+     443.5,
+     447.0
+    ],
+    "loop_closure_px": 9.2,
+    "worst_adjacent_delta_px": 11.3,
+    "reversals": 3
+   },
+   "torso 260-420": {
+    "series_px": [
+     525.1,
+     527.0,
+     535.4,
+     534.1,
+     532.0,
+     528.8
+    ],
+    "loop_closure_px": 3.7,
+    "worst_adjacent_delta_px": 8.4,
+    "reversals": 1
+   },
+   "hips 420-560": {
+    "series_px": [
+     505.9,
+     510.3,
+     522.3,
+     512.6,
+     518.7,
+     505.4
+    ],
+    "loop_closure_px": 0.5,
+    "worst_adjacent_delta_px": 13.3,
+    "reversals": 3
+   },
+   "legs 560-900": {
+    "series_px": [
+     469.8,
+     478.3,
+     489.0,
+     473.6,
+     486.2,
+     474.9
+    ],
+    "loop_closure_px": 5.1,
+    "worst_adjacent_delta_px": 15.4,
+    "reversals": 3
+   }
+  },
+  "primary": "hips 420-560: the hips carry the figure's mass and barely move within a pose, so on them a loop that does not close or a step that alternates is the row's motion and not the weapon's",
+  "primary_numbers": {
+   "loop_closure_px": 0.5,
+   "worst_adjacent_delta_px": 13.3,
+   "reversals": 3
+  },
+  "tolerance": {
+   "loop_closure_px": null,
+   "adjacent_delta_px": null,
+   "marginal_above_px": 5,
+   "calibration": "not calibrated, deliberately: no idle row in this library is clean (worst adjacent 20, 13 and 27 across v01 to v03, and all three jitter), so a class number taken from them would be a number invented from a defective population. Idle rows are gated on the animated preview until the first master-derived idle exists, and the class number is set from that row"
+  },
+  "status": "fails the preview and is not accepted: the hips close to 0.5 px, but they change direction three times in five steps and the legs band moves up to 15.4 px between adjacent frames, also with three direction changes, and a leg does not move in an idle. The row is the six-independent-renders defect, not a bad frame",
+  "why_not_the_weapon_head": "the weapon-head locator only works where the head is a large saturated glow; on the dark-blade families it locks onto armour rim light and reads jumps of hundreds of px between adjacent frames (shadow_blade WALK 262 then 672 then 203, soul_reaper ATTACK_2 762 then 264), so it cannot gate the library. It stays available as a diagnostic where the head is a glow, and the per-frame series is in head_motion below"
+ },
+ "redraw_held": "redraw held on main's ruling of 2026-12-09, and the reason is mine: six more pool calls draw six more independent renders of the same still pose, which is the mechanism that produced this jitter. It would buy a different jitter, not less of it. The row waits for the derived idle that foundation now owns, and a later reader should not assume that six calls would have fixed it"
 }
