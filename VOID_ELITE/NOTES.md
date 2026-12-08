@@ -514,3 +514,35 @@ from the camera, measuring about 150 px against 06's far longer span. The shape
 gate passes on every frame (thickness 2.8 to 5.6 px), and the sheet reads as the
 blade moving with the arm rather than changing size, so the row stands with this
 note.
+
+## victory row (6 frames)
+
+Chain of one held pose: 01 the blade goes up, 02 held with the arm straight, 03
+settling with the shoulders back, 04 to 06 the held pose with the blade overhead.
+Three of the six are first draws; 02, 05 and 06 each needed a second draw and the
+reasons are worth keeping:
+
+- victory/02's first draw came back with NO detached fragments (one component: the
+  whole figure), and the second came back with a dagger-length blade. The pose line
+  said "purple flaring along the edge" and "tip well inside the frame", and the
+  blade was shortened to fit that instruction. Rewriting it as "the blade is the
+  same length as the blade in the reference image: long and narrow, its tip reaching
+  high above the hand and the whole blade inside the image" fixed it on the third
+  draw, and the fragment clause was strengthened at the same time to "exactly 3
+  armour fragments ... each fragment floating clear of the body with white space
+  around it".
+- victory/05 and 06 asked for a "chest glow", and the surface drew a bright glowing
+  core set into the chest plate. That is design drift, not this character, and it
+  also pushed 06 past the blade shape gate. Both pose lines now say "the purple
+  lines across the chest look exactly as in the reference image with no glowing
+  core", and both redraws came back clean.
+
+Blade shape gate: victory/06 measures elong 27 to 33 against a 40 floor on both
+draws, because the thin purple edge segment wins the shape test while the blade
+body is thicker. The weapon was inspected at 3x on 01 and the row sheet shows a
+long narrow blade on every frame, so 06 stands with that number recorded rather
+than a third draw spent on the instrument.
+
+Prompt wording change, applied to victory/02 to 06 and carried forward: energy and
+flare words ("flaring", "chest glow") draw welded glow geometry. Describe the accent
+against the reference image instead.

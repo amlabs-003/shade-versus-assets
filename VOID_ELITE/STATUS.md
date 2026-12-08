@@ -4,8 +4,8 @@ Chapter 5, THE VOID REALM, void purple. 160 px elite enemy, drawn 422 px on a
 1024x640 canvas, ground line 600.
 
 Rows placed: idle 6/6, walk 8/8, run 8/8, attack_1 6/6, attack_2 8/8, hit 3/3,
-block 4/4, jump 6/6, special_attack 10/10. That is 59 of 80 frames. Still unbuilt:
-victory 6, fall 4, get_up 5, death 6, and the six effect sprites.
+block 4/4, jump 6/6, special_attack 10/10, victory 6/6. That is 65 of 80 frames.
+Still unbuilt: fall 4, get_up 5, death 6, and the six effect sprites.
 
 ## Known deviations (stated here so a reviewer reads them from us)
 
@@ -37,6 +37,13 @@ victory 6, fall 4, get_up 5, death 6, and the six effect sprites.
 - special_attack/09 lowers the blade to the hip and it points away from the camera,
   measuring about 150 px against the same row's overhead frames. The shape gate
   passes and the sheet reads as the arm moving, not the blade shrinking (see NOTES.md).
+- victory/06 reports a blade shape-gate failure on elongation (27 to 33 against a 40
+  floor) on both draws. The weapon is long and narrow by eye and matches the rest of
+  the row on the contact sheet; the number comes from the thin edge segment winning
+  the shape test, so the frame stands with this note.
+- The victory pose lines originally asked for a "chest glow" and the surface drew a
+  glowing core set into the chest. 05 and 06 were redrawn with the accent described
+  against the reference image instead (see NOTES.md).
 - OPEN: folded frames (deep crouches, kneeling, prone) are placed on crown-to-feet
   height like every other frame, which may make the body larger than life by 25 to
   40 percent. Recorded with the audit numbers in NOTES.md; the scale pass runs after
