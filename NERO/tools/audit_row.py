@@ -20,6 +20,7 @@ import nero_data as D
 import limb_spec
 import head_box
 import figure_head
+import weapon_pos
 
 FRAME = 1024
 BASELINE = 968
@@ -33,12 +34,28 @@ DUP_MAX = 0.015
 # a weapon head that grazes the figure head box is geometry, not an axe across the face, so the box is
 # inset by this share of its own width and height before the intersection is a failure
 HEAD_INSET = 0.05
+# how far the rendered weapon head may sit from the derived horizontal, px on the 1024 canvas. The
+# derived value is a pose the lane is asked for, not a pixel it can hit, so this is generous on
+# purpose: it catches a frame that puts the head on the wrong side of the body or at the wrong end of
+# the swing, and leaves a frame that reads correctly alone.
+WEAPON_X_TOL = 90
+WEAPON_X_DIR = os.path.join(N, "prompts", "compact", "frames")
 AIRBORNE = ("JUMP", "FALL")
 
 
 def expected_frames():
     rig = json.load(open(os.path.join(N, "manifests/rig_manifest.json")))
     return {a["animation"]: a["frames"] for a in rig["animation_frame_counts"]}
+
+
+def derived_weapon_x(family, anim, i):
+    """The weapon head's x for frame i, read out of the compact prompt the lane draws from."""
+    path = os.path.join(WEAPON_X_DIR, family, f"{anim}_f{i + 1:02d}.txt")
+    try:
+        m = re.search(r"weapon head x=(-?\d+)", open(path).read())
+    except FileNotFoundError:
+        return None
+    return int(m.group(1)) if m else None
 
 
 def find_sheet(family, anim):
@@ -120,6 +137,7 @@ def main():
     fam, anim = args.family, args.anim
     fails, notes, rows, masks = [], [], [], []
     head_fracs = []
+    weapon_x = []
     want = expected_frames().get(anim)
     path = args.sheet or find_sheet(fam, anim)
 
@@ -180,8 +198,38 @@ def main():
         elif wbox is None:
             notes.append(f"{tag}: weapon head not located, so the head-overlap check could not run")
         head_fracs.append((tag, fh.get("frac")))
+        wx_c, wx_box, wx_area = weapon_pos.centre_x(a)
+        weapon_x.append((tag, None if wx_c is None else wx_c - weapon_pos.BODY_X, wx_area))
         if not (0.06 <= f["cover"] <= 0.60):
             notes.append(f"{tag}: silhouette covers {f['cover']:.1%} of the frame, unusual")
+
+    # the weapon's horizontal against the spec, then against itself: the derived value is a pose, and
+    # a row whose head swings forward and back must actually swing forward and back. Two locators were
+    # tried before this one and both measured the back spikes or a hair spike, which would have failed
+    # frames that were right; weapon_pos measures the largest saturated-red mass instead.
+    if weapon_x and any(v[1] is not None for v in weapon_x):
+        derived = [derived_weapon_x(fam, anim, i) for i in range(len(weapon_x))]
+        notes.append("weapon head, derived x against rendered offset: " + ", ".join(
+            f"{t} {('-' if d is None else d)} / {('n/a' if o is None else round(o))}"
+            for (t, o, _), d in zip(weapon_x, derived)))
+        for (t, o, area), d in zip(weapon_x, derived):
+            if o is None or d is None:
+                notes.append(f"{t}: weapon head not located on the render, position check could not run")
+            elif abs(o - d) > WEAPON_X_TOL:
+                side = "opposite side of the body from" if o * d < 0 else "over"
+                fails.append(f"{t}: weapon head rendered at {round(o):+d} px from the body centre, "
+                             f"{side} the derived {d:+d} px, off by {round(o - d):+d} beyond {WEAPON_X_TOL}")
+        known = [(i, v[1]) for i, v in enumerate(weapon_x) if v[1] is not None]
+        if len(known) >= 3:
+            peak = max(known, key=lambda kv: derived[kv[0]] if derived[kv[0]] is not None else -1)[0]
+            for a_i, b_i in zip([i for i, _ in known], [i for i, _ in known][1:]):
+                if a_i < peak < b_i:
+                    continue
+                if (a_i < peak and weapon_x[b_i][1] < weapon_x[a_i][1] - 1) or \
+                   (a_i >= peak and weapon_x[b_i][1] < weapon_x[a_i][1] - 1):
+                    fails.append(f"f{a_i + 1} to f{b_i + 1}: weapon head moves back "
+                                 f"{round(weapon_x[b_i][1] - weapon_x[a_i][1]):+d} px where the cycle "
+                                 f"should be moving {'forward' if a_i < peak else 'back'}")
 
     if head_fracs:
         base = next((fr for _, fr in head_fracs if fr), None)
