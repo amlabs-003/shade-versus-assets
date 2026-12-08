@@ -346,41 +346,72 @@ def blade_mask(a, name=None, min_px=150, min_len=60.0):
         sel = (t >= edges[k]) & (t < edges[k + 1] + 1e-6)
         if sel.any():
             width[k] = float(s[sel].max() - s[sel].min())
-    inner = width[: max(1, nb // 3)]
-    shaft = float(np.median(inner))
+    # the haft is the thinnest cross-section on the weapon, not the median of its inner third: that
+    # third holds the crossguard on a sword, so the median is already blade-wide and the guard test
+    # never fires. The tenth percentile of the profile is the haft.
+    shaft = float(np.percentile(width[width > 0], 10)) if (width > 0).any() else 1.0
     guard_k = None
     # scan outward from the body end: the guard is the innermost place the weapon stops being a
     # shaft. Scanning inward from the tip finds the blade's own taper instead, which leaves a sliver.
     for k in range(max(1, nb // 6), nb):
-        if width[k] > 1.6 * max(1.0, shaft):
+        if width[k] > 2.0 * max(1.0, shaft):
             guard_k = k
             break
+    if guard_k is None:
+        raise Refuse(name, box, "no_guard",
+                     "no cross-section rises above twice the haft width (haft %.1f px)" % shaft)
     t_guard = float(edges[guard_k]) if guard_k is not None else lo
     blade = W & (((np.arange(N)[None, :] - c[0]) * u[0] + (np.arange(N)[:, None] - c[1]) * u[1]) >= t_guard)
     blade = ndi.binary_fill_holes(blade)
     npx = int(blade.sum())
     if npx < min_px:
         raise Refuse(name, box, "no_blade", "blade side of the guard holds %d px" % npx)
+    # The arm joins the weapon near the guard, so the mask is traced outward from the guard and only
+    # the cross-section that stays continuous with the one before it is kept. That test is local to the
+    # guard by construction: a global width cut would pass a wide blade on one frame and fail a narrow
+    # one on another, and it cannot tell an arm from a blade at all.
+    yy, xx = np.mgrid[0:N, 0:N]
+    tt = (xx - c[0]) * u[0] + (yy - c[1]) * u[1]
+    ss = (xx - c[0]) * (-u[1]) + (yy - c[1]) * u[0]
+    t_top = float(tt[W].max())
+    edges_ = np.arange(t_top, t_guard - 1e-6, -4.0)[::-1]
+    if len(edges_) < 2:
+        edges_ = np.array([t_guard, t_top])
+    kept = np.zeros_like(blade)
+    prev = None
+    prev_w = None
+    traced = 0
+    # trace inward from the tip: at the tip only the blade exists, so the first run is the blade, and
+    # the trace stops at the guard, where the cross-section jumps as the hand and the arm join it.
+    for k in range(len(edges_) - 1, 0, -1):
+        sel = W & (tt >= edges_[k - 1]) & (tt < edges_[k])
+        if not sel.any():
+            continue
+        sv = np.sort(ss[sel])
+        gaps = np.where(np.diff(sv) > 4.0)[0]
+        runs = np.split(sv, gaps + 1)
+        if prev is None:
+            run = max(runs, key=lambda r: r[-1] - r[0])
+        else:
+            cand = [r for r in runs if r[0] <= prev[1] + 4.0 and r[-1] >= prev[0] - 4.0]
+            if not cand:
+                break
+            run = max(cand, key=lambda r: r[-1] - r[0])
+        w_ = float(run[-1] - run[0])
+        if prev_w is not None and w_ > 1.8 * max(2.0, prev_w):
+            break
+        prev, prev_w = (float(run[0]), float(run[-1])), w_
+        kept |= sel & (ss >= run[0] - 0.5) & (ss <= run[-1] + 0.5)
+        traced += 1
+    if traced >= 2:
+        blade = ndi.binary_fill_holes(kept)
+        npx = int(blade.sum())
+        if npx < min_px:
+            raise Refuse(name, box, "no_blade", "blade band holds %d px" % npx)
     bys, bxs = np.where(blade)
     bpts = np.stack([bxs, bys], axis=1).astype(float)
     bt = (bpts - c) @ u
     bs = (bpts - c) @ np.array([-u[1], u[0]])
-    # drop what is off the blade's own band: a thin arm segment can join the weapon's component at
-    # the guard, and a span across that is a blade three times too wide. A blade is a band, so the
-    # band is what is kept, by median absolute deviation about the axis.
-    s0 = float(np.median(bs))
-    mad = float(np.median(np.abs(bs - s0)))
-    if mad > 0:
-        keep = np.abs(bs - s0) <= 4.0 * 1.4826 * mad
-        blade = np.zeros_like(blade)
-        blade[bys[keep], bxs[keep]] = True
-        bys, bxs = bys[keep], bxs[keep]
-        bpts = np.stack([bxs, bys], axis=1).astype(float)
-        bt = (bpts - c) @ u
-        bs = (bpts - c) @ np.array([-u[1], u[0]])
-    # width from the middle of the blade, not from the whole span: a thin arm segment can be part of
-    # the weapon's component near the guard, and a span across the whole mask turns that into a blade
-    # three times too wide. The middle half is the blade, so the middle half is what is measured.
     t1, t2 = float(np.percentile(bt, 1)), float(np.percentile(bt, 99))
     mid = (bt > t1 + 0.25 * (t2 - t1)) & (bt < t1 + 0.75 * (t2 - t1))
     wmid = float(np.percentile(bs[mid], 99) - np.percentile(bs[mid], 1)) if mid.any() else 0.0
