@@ -1,0 +1,158 @@
+{
+ "family": "twin_fangs",
+ "what": "raw content boxes (figure plus weapon, every pixel of the drawn render), one entry per drawn frame, for the family-scale rule foundation owns",
+ "coordinate_system": "raw render pixels, origin top left, x right, y down; every raw is 1254x1254",
+ "measured_by": "task agent, 2026-12-09, from the raw renders kept in NERO/weapons/<family>/raw/",
+ "note": "the content box is for fitting the cell. It is dominated by the weapon's angle, so it is NOT a measure of character size; the figure's own extent (head band top to legs band bottom) is a separate number.",
+ "rows": [
+  {
+   "animation": "RUN",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/weapons/twin_fangs/raw/twin_fangs_RUN_01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      149,
+      107,
+      1088,
+      1146
+     ],
+     "w": 940,
+     "h": 1040,
+     "route": "source_alpha",
+     "raw_sha256": "886ad7053567bfd66a8776f7205b16ab39d634245607e4be727198e4bc233ce1"
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/weapons/twin_fangs/raw/twin_fangs_RUN_02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      127,
+      172,
+      1061,
+      1114
+     ],
+     "w": 935,
+     "h": 943,
+     "route": "source_alpha",
+     "raw_sha256": "ee0f0b6d11f4c2cf9ec5a4521b674b4256ded0a79b96451ca589256ef69d5701"
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/weapons/twin_fangs/raw/twin_fangs_RUN_03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      145,
+      121,
+      1109,
+      1126
+     ],
+     "w": 965,
+     "h": 1006,
+     "route": "source_alpha",
+     "raw_sha256": "e52901a825a396f6934d1cdddc4936cff2334933839a7e057bbed6f88b5eb2e6"
+    },
+    {
+     "frame": "f04",
+     "raw": "NERO/weapons/twin_fangs/raw/twin_fangs_RUN_04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      162,
+      222,
+      1160,
+      1115
+     ],
+     "w": 999,
+     "h": 894,
+     "route": "white_composited",
+     "raw_sha256": "e1ab104af6cc238f5e2859d5bafecf96776efc4a2fa1ef085a76849da4f274d9"
+    },
+    {
+     "frame": "f05",
+     "raw": "NERO/weapons/twin_fangs/raw/twin_fangs_RUN_05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      135,
+      165,
+      1079,
+      1119
+     ],
+     "w": 945,
+     "h": 955,
+     "route": "source_alpha",
+     "raw_sha256": "614b42a9c3701485f0839c15024ae053d37459da4205e2867a968cacd0ef4553"
+    },
+    {
+     "frame": "f06",
+     "raw": "NERO/weapons/twin_fangs/raw/twin_fangs_RUN_06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      66,
+      141,
+      1151,
+      1151
+     ],
+     "w": 1086,
+     "h": 1011,
+     "route": "source_alpha",
+     "raw_sha256": "e1c72942df189c72a7273ed0dbf0578db9d2d765977a259526cd8c9eb83f626e"
+    },
+    {
+     "frame": "f07",
+     "raw": "NERO/weapons/twin_fangs/raw/twin_fangs_RUN_07.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      110,
+      51,
+      1124,
+      1170
+     ],
+     "w": 1015,
+     "h": 1120,
+     "route": "source_alpha",
+     "raw_sha256": "fd1435834b423026e6870fec33fb549d3f82d654466f5bb82b53b49d92f9729f"
+    },
+    {
+     "frame": "f08",
+     "raw": "NERO/weapons/twin_fangs/raw/twin_fangs_RUN_08.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      92,
+      158,
+      1206,
+      1142
+     ],
+     "w": 1115,
+     "h": 985,
+     "route": "source_alpha",
+     "raw_sha256": "a241f7a7ce4bdc413cf3c54a737641d813a1766b58c8ce18e3e932f68f72a680"
+    }
+   ]
+  }
+ ]
+}

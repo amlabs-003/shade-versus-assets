@@ -1,0 +1,818 @@
+{
+ "family": "shadow_blade",
+ "what": "raw content boxes (figure plus weapon, every pixel of the drawn render), one entry per drawn frame, for the family-scale rule foundation owns",
+ "coordinate_system": "raw render pixels, origin top left, x right, y down; every raw is 1254x1254",
+ "measured_by": "task agent, 2026-12-09, from the raw renders kept in NERO/weapons/<family>/raw/",
+ "note": "the content box is for fitting the cell. It is dominated by the weapon's angle, so it is NOT a measure of character size; the figure's own extent (head band top to legs band bottom) is a separate number.",
+ "rows": [
+  {
+   "animation": "IDLE",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_IDLE_01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      196,
+      94,
+      1181,
+      1189
+     ],
+     "w": 986,
+     "h": 1096,
+     "route": "white_composited",
+     "raw_sha256": "fc1a43f4dfe81b397059cde0246764413f171f690272438045514ad4d4aec63c"
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_IDLE_02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      206,
+      60,
+      1204,
+      1200
+     ],
+     "w": 999,
+     "h": 1141,
+     "route": "white_composited",
+     "raw_sha256": "8e577fd0b0354431e9b03510235efa5eb9c0c7805bb4a766ecd4afc8f5421469"
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_IDLE_03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      232,
+      42,
+      1164,
+      1202
+     ],
+     "w": 933,
+     "h": 1161,
+     "route": "white_composited",
+     "raw_sha256": "7bfc529205e1059663f605e3da1025d34e9fa9d226d1226536a450e4de6754e5"
+    },
+    {
+     "frame": "f04",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_IDLE_04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      185,
+      73,
+      1175,
+      1188
+     ],
+     "w": 991,
+     "h": 1116,
+     "route": "white_composited",
+     "raw_sha256": "1bbe3e40d225547645be561b59f844134274e2794d0f6a097196b92539c09e38"
+    },
+    {
+     "frame": "f05",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_IDLE_05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      242,
+      68,
+      1160,
+      1193
+     ],
+     "w": 919,
+     "h": 1126,
+     "route": "white_composited",
+     "raw_sha256": "1a2d64938825f0c34b140a5af4416a19a79dc9927890fd3cf78ec1c58a432b26"
+    },
+    {
+     "frame": "f06",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_IDLE_06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      157,
+      68,
+      1182,
+      1192
+     ],
+     "w": 1026,
+     "h": 1125,
+     "route": "white_composited",
+     "raw_sha256": "f7a46f84018c8b49d451978a81ab3d789649c38b3986d81fc563b8564ad034f4"
+    }
+   ]
+  },
+  {
+   "animation": "WALK",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_WALK_01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      235,
+      41,
+      1165,
+      1184
+     ],
+     "w": 931,
+     "h": 1144,
+     "route": "white_composited",
+     "raw_sha256": "02ec9f0a5a4b7482dd286d2619f32ec6bd5faf65b9ff72ab28624799ed6bba76"
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_WALK_02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      210,
+      52,
+      1128,
+      1187
+     ],
+     "w": 919,
+     "h": 1136,
+     "route": "white_composited",
+     "raw_sha256": "b520daf19ab044e27aa7b0142f4bb37ced24c9e1a6aa889a32b05724097fee75"
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_WALK_03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      183,
+      26,
+      1224,
+      1180
+     ],
+     "w": 1042,
+     "h": 1155,
+     "route": "white_composited",
+     "raw_sha256": "8c268abe4cb7db298cc7756218cffe6865ee69861c78a1f699df6f0c129b76c1"
+    },
+    {
+     "frame": "f04",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_WALK_04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      254,
+      29,
+      1191,
+      1205
+     ],
+     "w": 938,
+     "h": 1177,
+     "route": "white_composited",
+     "raw_sha256": "87ad511e31f44a0de0b9c866129658dd00a3ad88446058f3a0af94e97c7e4f08"
+    },
+    {
+     "frame": "f05",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_WALK_05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      183,
+      54,
+      1205,
+      1192
+     ],
+     "w": 1023,
+     "h": 1139,
+     "route": "white_composited",
+     "raw_sha256": "7e7f98c04a62f3eba964ea145469b5784f228d52e5701690a0117ff686ec94ec"
+    },
+    {
+     "frame": "f06",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_WALK_06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      135,
+      98,
+      1171,
+      1174
+     ],
+     "w": 1037,
+     "h": 1077,
+     "route": "white_composited",
+     "raw_sha256": "5b3b01b54606b89434c89b479bdcaf705c0dd139001420cc57d82d39087102ec"
+    },
+    {
+     "frame": "f07",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_WALK_07.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      210,
+      56,
+      1193,
+      1192
+     ],
+     "w": 984,
+     "h": 1137,
+     "route": "white_composited",
+     "raw_sha256": "865e9b24715553a507e56614289e8678ffa3eee63fb7140af15bdd47df56d07f"
+    },
+    {
+     "frame": "f08",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_WALK_08.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      112,
+      85,
+      1214,
+      1177
+     ],
+     "w": 1103,
+     "h": 1093,
+     "route": "white_composited",
+     "raw_sha256": "d4d228a9b0475478d0227d5611c5746071179f048130621d4d156be70d9ff7d2"
+    }
+   ]
+  },
+  {
+   "animation": "RUN",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_RUN_01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      31,
+      181,
+      1172,
+      1097
+     ],
+     "w": 1142,
+     "h": 917,
+     "route": "source_alpha",
+     "raw_sha256": "97b711029490547c0d476daf8f90c75319abd1b37a6e66c64dcf3a5d9278193f"
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_RUN_02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      45,
+      172,
+      1190,
+      1119
+     ],
+     "w": 1146,
+     "h": 948,
+     "route": "source_alpha",
+     "raw_sha256": "aa63ce2ed69558504a9e428761e54b77e86f5584d5f559f9c5fbe614314553d6"
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_RUN_03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      34,
+      179,
+      1191,
+      1105
+     ],
+     "w": 1158,
+     "h": 927,
+     "route": "source_alpha",
+     "raw_sha256": "f1927cdc3a9e60d350494ffba651281c09662ac33cadefcd9aeb79a203a53a78"
+    },
+    {
+     "frame": "f04",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_RUN_04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      31,
+      176,
+      1179,
+      1126
+     ],
+     "w": 1149,
+     "h": 951,
+     "route": "source_alpha",
+     "raw_sha256": "e3aee50b9b3a0191dc9ce9dbbfe7db525ad0bd0b7ed114d0e68d54c5d4f75d5b"
+    },
+    {
+     "frame": "f05",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_RUN_05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      43,
+      188,
+      1172,
+      1142
+     ],
+     "w": 1130,
+     "h": 955,
+     "route": "white_composited",
+     "raw_sha256": "a06c32eb9eedc9e571d1d1f6d2788f44b042d7629cc19c7c661a6f5477400012"
+    },
+    {
+     "frame": "f06",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_RUN_06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      30,
+      127,
+      1210,
+      1127
+     ],
+     "w": 1181,
+     "h": 1001,
+     "route": "source_alpha",
+     "raw_sha256": "2aafea98b2d5d51a79411a4aa01aec304670e9b3df2773952fb980b995243478"
+    },
+    {
+     "frame": "f07",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_RUN_07.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      24,
+      154,
+      1179,
+      1111
+     ],
+     "w": 1156,
+     "h": 958,
+     "route": "source_alpha",
+     "raw_sha256": "3a1f8fb661352ab5a7552c0e9d3f69020d7d334cde7b3f9edc9cbcb5f83fd0ea"
+    },
+    {
+     "frame": "f08",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_RUN_08.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      77,
+      181,
+      1145,
+      1134
+     ],
+     "w": 1069,
+     "h": 954,
+     "route": "source_alpha",
+     "raw_sha256": "75875d0acfc7e775fe97b3aeab835acbceaeb471c6a9759ddfa4b7b86a30bfeb"
+    }
+   ]
+  },
+  {
+   "animation": "ATTACK_1",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_1_01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      200,
+      59,
+      1055,
+      1198
+     ],
+     "w": 856,
+     "h": 1140,
+     "route": "source_alpha",
+     "raw_sha256": "c8eb68f5dbf2fba53a830ba1e97009c8f5182d628712bda23c9dc5955838a468"
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_1_02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      53,
+      99,
+      1228,
+      1157
+     ],
+     "w": 1176,
+     "h": 1059,
+     "route": "source_alpha",
+     "raw_sha256": "5db24544ca9726bab26714ffe31b7b95cf9bd7402b07ee4d49e85192a085ee3b"
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_1_03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      60,
+      86,
+      1234,
+      1181
+     ],
+     "w": 1175,
+     "h": 1096,
+     "route": "source_alpha",
+     "raw_sha256": "2b4e67e93710479a336ae3e8e33d4ba15d3a203a1ff1a56a01aede46cf694ca1"
+    },
+    {
+     "frame": "f04",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_1_04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      60,
+      140,
+      1236,
+      1145
+     ],
+     "w": 1177,
+     "h": 1006,
+     "route": "source_alpha",
+     "raw_sha256": "371a80898205b8a8f3d73cfcbedc2e31a0d5b6ac121bb526d9d0c5d2ba3c2a0e"
+    },
+    {
+     "frame": "f05",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_1_05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      49,
+      96,
+      1235,
+      1159
+     ],
+     "w": 1187,
+     "h": 1064,
+     "route": "source_alpha",
+     "raw_sha256": "fc308794b5b1fff44dc2e12788b2efdf26d5114ac0de3cd2c921c09f36755bce"
+    },
+    {
+     "frame": "f06",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_1_06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      221,
+      41,
+      1117,
+      1196
+     ],
+     "w": 897,
+     "h": 1156,
+     "route": "source_alpha",
+     "raw_sha256": "e5c4d7c619f190228a14f8d6e2fc3c5fa0f8bca905875d3f6c5de909e0bd3a53"
+    }
+   ]
+  },
+  {
+   "animation": "ATTACK_2",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_2_01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      84,
+      49,
+      1230,
+      1183
+     ],
+     "w": 1147,
+     "h": 1135,
+     "route": "source_alpha",
+     "raw_sha256": "6f164445e6926714c1f012a186827a20c0f56d0915ed762fb633c2cc1c156c28"
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_2_02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      63,
+      40,
+      1228,
+      1167
+     ],
+     "w": 1166,
+     "h": 1128,
+     "route": "source_alpha",
+     "raw_sha256": "857d86045d77757c746662cfd1dded31b71ccf19021c277da1c2ce6e8d635dae"
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_2_03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      34,
+      143,
+      1226,
+      1158
+     ],
+     "w": 1193,
+     "h": 1016,
+     "route": "source_alpha",
+     "raw_sha256": "a4bf8a1f587970c8ed44a09e5fd9c4bccb88160e387a5309592c180132f555cf"
+    },
+    {
+     "frame": "f04",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_2_04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      35,
+      31,
+      1224,
+      1193
+     ],
+     "w": 1190,
+     "h": 1163,
+     "route": "source_alpha",
+     "raw_sha256": "2953889846260ffbd4224e7d1e4756fff78f99dd4c056a36bd06c96f728c4cb4"
+    },
+    {
+     "frame": "f05",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_2_05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      60,
+      57,
+      1227,
+      1184
+     ],
+     "w": 1168,
+     "h": 1128,
+     "route": "source_alpha",
+     "raw_sha256": "46444cc446491105c7658b6b32ec4d875fe16ed45d21ec6bd146e8d356504fed"
+    },
+    {
+     "frame": "f06",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_2_06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      36,
+      84,
+      1236,
+      1157
+     ],
+     "w": 1201,
+     "h": 1074,
+     "route": "source_alpha",
+     "raw_sha256": "f2f148b18c205eca51ea13e26b534dd748a7fc5d96fe8e16ae1ffcb54b8d4a59"
+    },
+    {
+     "frame": "f07",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_2_07.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      35,
+      105,
+      1230,
+      1151
+     ],
+     "w": 1196,
+     "h": 1047,
+     "route": "source_alpha",
+     "raw_sha256": "bc39cb29f8d3970609780499a633e36c1ce10f5c4e355c2240a7779cffa13b9e"
+    },
+    {
+     "frame": "f08",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_ATTACK_2_08.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      69,
+      83,
+      1227,
+      1154
+     ],
+     "w": 1159,
+     "h": 1072,
+     "route": "source_alpha",
+     "raw_sha256": "da6f829d3fc6fc9683d51c6c984d6e908aaeb4b781aa0aeb8d95be344c749b66"
+    }
+   ]
+  },
+  {
+   "animation": "BLOCK",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_BLOCK_01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      163,
+      19,
+      1052,
+      1195
+     ],
+     "w": 890,
+     "h": 1177,
+     "route": "source_alpha",
+     "raw_sha256": "25c2d7b6b293423e545ec564abc0d285a2b6e23136ca4eb1ec27930a94b792e0"
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_BLOCK_02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      140,
+      54,
+      1183,
+      1189
+     ],
+     "w": 1044,
+     "h": 1136,
+     "route": "source_alpha",
+     "raw_sha256": "367bac3c2d595358e5170cd358cd425d328a74abc447161cab5d222cbc2c13de"
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_BLOCK_03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      169,
+      15,
+      1132,
+      1204
+     ],
+     "w": 964,
+     "h": 1190,
+     "route": "source_alpha",
+     "raw_sha256": "7ec0c7a16efb633cf07db74ad8ad190620bef404d6b64b99cd8ba98bec9a083b"
+    },
+    {
+     "frame": "f04",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_BLOCK_04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      189,
+      31,
+      1137,
+      1192
+     ],
+     "w": 949,
+     "h": 1162,
+     "route": "source_alpha",
+     "raw_sha256": "7dee012e741c6727fcdb4de51216a60c43a6f9beb08d37a816355d71a38ac75e"
+    }
+   ]
+  },
+  {
+   "animation": "HIT",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_HIT_01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      220,
+      121,
+      1180,
+      1183
+     ],
+     "w": 961,
+     "h": 1063,
+     "route": "white_composited",
+     "raw_sha256": "167efaa35dedd5e501dfca1420451abdb23bd8ee42a251660e1906373f21d646"
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_HIT_02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      208,
+      43,
+      1070,
+      1195
+     ],
+     "w": 863,
+     "h": 1153,
+     "route": "source_alpha",
+     "raw_sha256": "32eade63081f35bdcf3e3458abdabff42faf9a2eb8cda9e3488a323829e64e41"
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_HIT_03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      211,
+      47,
+      1213,
+      1186
+     ],
+     "w": 1003,
+     "h": 1140,
+     "route": "source_alpha",
+     "raw_sha256": "32ddeeb728c48f27a0ec17779f4fd87c8483083d594e16695884234727145261"
+    }
+   ]
+  }
+ ]
+}
