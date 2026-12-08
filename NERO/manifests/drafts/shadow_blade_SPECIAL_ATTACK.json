@@ -9,18 +9,17 @@
   "drawn_reach_px": 355.7,
   "reason": "the lunging cut at the end of the charge extends forward; drawn to the frame edge, factor recorded",
   "flattened_frames": [
-   1,
    2,
    3
   ],
   "held_frames": [],
   "head_x": [
-   425,
+   385,
    472
   ],
   "head_y": [
    306,
-   844
+   918
   ]
  }
 }

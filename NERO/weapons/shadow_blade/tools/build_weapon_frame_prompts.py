@@ -213,23 +213,36 @@ def family_row(family, joints, anim=None):
     forward = canvas_limited(family, anim)
     flattened, held_frames = [], []
     if forward:
-        # One angle for the row's flattened frames, not a switch at a frame boundary. Flattening only
-        # the frames that overflow leaves the next frame at its pose-derived angle, and a 20 degree
-        # jump on a gather reads as a snap rather than a move. So the angle that fits is held until
-        # the pose's own angle comes back within HOLD_TOL of it, and every frame the hold covers is
-        # named in the row draft.
+        # The angle is solved at the length the blade is actually drawn at, not at full reach.
+        # Clamping at full reach forced the blade almost flat (16 degrees on VICTORY f1) to fit a tip
+        # that is only ever drawn at 0.57 of that length, which cost the lift; and picking the first
+        # fitting angle rather than the one with the most headroom let the old sweep flip past
+        # vertical, pointing the blade back over the shoulder. So: solve the row factor and the angles
+        # together, cap each frame's angle at the top margin at the drawn length, and never allow an
+        # angle past vertical.
+        pose = [math.radians(52.0 - 0.6 * sp["sh"]) for sp in joints]
         HOLD_TOL = math.radians(5.0)
-        angles, held = [], None
-        for i, ((hx, hy), sp) in enumerate(zip(hands, joints), start=1):
-            th = math.radians(52.0 - 0.6 * sp["sh"])
-            if hy + reach * math.sin(th) > Y_TOP - PAD:
-                th = min(th, math.asin(max(-1.0, min(1.0, (Y_TOP - PAD - hy) / reach))))
-                held = th
+        s = 1.0
+        angles = pose
+        for _ in range(5):
+            angles = []
+            for (hx, hy), th in zip(hands, pose):
+                room = (Y_TOP - PAD - hy) / max(1e-6, s * reach)
+                cap = math.asin(max(-1.0, min(1.0, room)))
+                angles.append(min(th, cap))
+            raw_r = [(hx + reach * math.cos(t), hy + reach * math.sin(t))
+                     for (hx, hy), t in zip(hands, angles)]
+            s = row_factor(raw_r, hands)
+        # hold a flattened angle until the pose returns within HOLD_TOL of it, so a gather does not
+        # snap from one angle to the pose's own in a single frame
+        held = None
+        for i, (th, pth) in enumerate(zip(angles, pose), start=1):
+            if th < pth - 1e-9:
                 flattened.append(i)
-            elif held is not None and th > held + HOLD_TOL:
-                th = held
+                held = th
+            elif held is not None and pth > held + HOLD_TOL:
+                angles[i - 1] = held
                 held_frames.append(i)
-            angles.append(th)
         raw_r = [(hx + reach * math.cos(t), hy + reach * math.sin(t))
                  for (hx, hy), t in zip(hands, angles)]
         s = row_factor(raw_r, hands)

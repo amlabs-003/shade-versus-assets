@@ -11,16 +11,14 @@
   "flattened_frames": [
    1
   ],
-  "held_frames": [
-   2
-  ],
+  "held_frames": [],
   "head_x": [
-   428,
+   398,
    472
   ],
   "head_y": [
    529,
-   845
+   918
   ]
  }
 }
