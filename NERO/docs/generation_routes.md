@@ -444,6 +444,43 @@ audit passes with the sole on y=968 and the same silhouette extremes as the opaq
 ground the pale rim on the first frame went from 405 boundary pixels to 18, 4.78 to 0.20 percent of the
 boundary, and the crescent's hollow reads as ground in all six frames.
 
+## The blade class is not measured yet
+
+The long_blade class has no working measure, and this section exists so the next person does not
+mistake the numbers it prints for a verdict. Its mask came from the gate's own head box, which was
+built for a compact head, so on a shipped row it read 0.05 overlap on shadow_blade IDLE and 0.20 on
+void_spear. Those were artefacts of the box, not drift.
+
+What has been tried and what each showed, on the delivered rows:
+
+A blade locator in `hand_locator.py`, in the same file and with the same refusal behaviour as the head
+path: the weapon is the long thin mass outside the body core, the guard is the innermost place the
+weapon stops being a shaft, the blade is what lies beyond it. Tracing the mask inward from the tip and
+keeping the cross-section continuous takes the arm out and leaves the blade (60 px wide over 363 px on
+shadow_blade IDLE f1, against 150 to 180 px wide before). It is not stable across a row: 2 of 6 frames
+refuse on shadow_blade and on soul_reaper, and void_spear alternates between a 7,184 px blade and a
+15,966 px one on adjacent frames. The cause is upstream: the weapon itself swings between 10,561 and
+21,170 px across shadow_blade IDLE, because how much of the arm merges with it depends on the pose.
+
+A rigid fit of the master's blade into each frame, rotation and translation only, scale fixed at 1,
+coarse rotation sweep with an FFT translation search and a fine pass. It is the right shape of measure
+and the target is what fails it: coverage came back 0.891 to 0.000 on shadow_blade, 0.866 to 0.386 on
+void_spear, 0.696 to 0.810 on soul_reaper, and those swings are the segmentation of the arm, not the
+blade.
+
+Grip to tip, which needs nothing that moves with the pose. On shadow_blade IDLE it reads 431.9, 468.1,
+402.3, 423.5, 399.0, a 16.3 percent spread with the tip landing on the sword tip on every frame that
+answers. On doom_axe, a row whose head is provably identical, it reads 148.9 to 174.4 and then 88.1,
+because the axe rests over the shoulder and the tip rule points the wrong way. And it cannot run at all
+where the grip is refused: 6 of 6 void_spear IDLE frames and 6 of 6 soul_reaper IDLE frames, because
+the fist test in `hand_locator` looks for an isolated 13 to 30 px bump on a haft with a clear body span,
+which a spear carrying a wide head does not present.
+
+Next, in order: take the tip as the farthest weapon-component point from the grip with no half-plane,
+fix the fist test so a haft carrying a long blade still yields a grip, then report grip to tip per frame
+with the spread and the worst frame for all four families, with the sheet alongside, before anything is
+wired into the gate.
+
 ## One mask, one number
 
 On a compact head, every head measure the gate reports comes from the compositor's own head mask
