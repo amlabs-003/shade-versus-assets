@@ -41,9 +41,12 @@ import nero_data as D
 OUT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "compact", "frames")
 FULL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "frames")
 
-# 1550 carries the grip-and-carry clause on top of the blade and pommel wording.
-# The composers in use take far more than this (meta.ai accepted 1812 characters on 2026-12-08).
-LIMIT = 1550
+# 1900 carries the grip-and-carry clause and the weapon-match clause on top of the blade and pommel
+# wording. Measured after both clauses: the longest compact file is 1832 characters (doom_axe IDLE
+# f01, whose idle words are a sentence). The composers take far more than this: meta.ai accepted 1812
+# characters on 2026-12-08, and the 1581-character doom_axe WALK f01 grip prompt was accepted there
+# the same evening, so the 20 characters between 1812 and 1832 are the only untested part.
+LIMIT = 1900
 
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
 
@@ -57,12 +60,13 @@ HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white 
             "Hands: black plated gauntlets, gold fracture lines, fingers segmented, no bare skin. ")
 
 AXE_GRIP_TWO = ("Grip: both hands closed on the haft, the upper hand in front of the shoulder at "
-                "chest height, weapon across the shoulder, head up and behind, haft in front of "
-                "the palms, thumbs on the near side, hands a forearm apart, no open hand, haft "
-                "never crossing a palm. ")
+                "chest height, weapon carried across the body, head up, never across the face, haft "
+                "in front of the palms, thumbs on the near side, hands a forearm apart, no open "
+                "hand, haft never crossing a palm. ")
 AXE_GRIP_ONE = ("Grip: one hand closed on the haft under the head, in front of the shoulder at "
-                "chest height, weapon across the shoulder, head up and behind, haft in front of "
-                "the palm, thumb on the near side, the other hand empty and off the weapon. ")
+                "chest height, weapon carried across the body, head up, never across the face, "
+                "haft in front of the palm, thumb on the near side, the other hand empty and off "
+                "the weapon. ")
 CLAW_GRIP = ("Grip: both hands open and forward at chest height, each claw assembly strapped to its "
              "own hand and forearm, three blades past the fingers, nothing gripped in a fist. ")
 STAFF_GRIP = ("Grip: both hands closed around the central grip, the staff carried across the body at "
@@ -152,6 +156,25 @@ SHORT_WEAPON = {
     "war_claws": "paired wrist-mounted claws",
     "twinblade": "double-bladed staff, two-handed at the centre",
 }
+# The weapon drifts across a row unless every frame says the same thing about it in words. The
+# reference image carries the shape; this sentence tells the lane to use it rather than invent a
+# second head, a longer haft or a sword. Same lesson as the grip clause, same place.
+WEAPON_MATCH = {
+    "doom_axe": ("The weapon must match the attached reference exactly: one single axe head, the "
+                 "same long upper horn curving up and forward, the same deep crescent notch under "
+                 "it, the same blade mass and the same haft length. One head only, no second head, "
+                 "no extra blade, no sword."),
+    "war_hammer": ("The weapon must match the attached reference exactly: one single block head, "
+                   "the same face size and bevel, the same haft length and the same butt. One head "
+                   "only, no second head, no extra weapon."),
+    "war_claws": ("The weapon must match the attached reference exactly: three blades past the "
+                  "fingers on each hand, the same plate shape and the same straps on both "
+                  "forearms. Three blades per hand only, no extra blade, no fist, no separate "
+                  "weapon."),
+    "twinblade": ("The weapon must match the attached reference exactly: one shaft with a blade at "
+                  "each end, the same blade shape at both ends and the same shaft length. Two "
+                  "blades only, one at each end, no third blade, no separate weapon."),
+}
 ANGLE_LABEL = {"war_claws": "hand angle"}
 HEAD_LABEL = {"war_claws": "claw tip"}
 
@@ -223,7 +246,7 @@ def compact_prompt(fam_id, anim, frames, i, v):
         f"hip {v['hip']:.1f} knee {v['knee']:.1f} head {v['head']:+.1f}; "
         f"front foot {v['ff']}px back foot {v['fb']}px weight {v['weight']}; "
         f"{HEAD_LABEL.get(fam_id, 'weapon head')} x={v['wx']} y={v['wy']}, {travel}.\n"
-        f"Weapon: {SHORT_WEAPON[fam_id]}; glow {GLOW[fam_id]}."
+        f"Weapon: {SHORT_WEAPON[fam_id]}; glow {GLOW[fam_id]}. {WEAPON_MATCH[fam_id]}"
     )
 
 
