@@ -573,3 +573,31 @@ body plus exactly three fragments.
 fall/01 and fall/02 report the blade as unmeasured and fall/02 fails the shape gate
 on elongation; both blades are long, narrow and clearly in the hand on the sheet,
 so the frames stand with the numbers recorded.
+
+## get_up row (5 frames)
+
+01 flat on the floor with the back hand pushing, 02 pushing up onto one knee, 03 on
+one knee with the blade planted, 04 rising with the legs straightening, 05 standing
+ready. Every frame is a first draw and every frame carries four components.
+
+- get_up/02 was listed in the lying set and came out CLIPPED: a kneeling figure's
+  head-to-knee length is much longer than its height, so measuring it on length
+  scaled it past the top of the canvas (body 556, bbox top -132). It is removed from
+  that set and measured on height like the standing frames; the rebuild reports
+  body 423, no clipping.
+- The contact sheet shows the folded frames reading LARGER than the standing frame
+  that follows them: on one scale and one ground line, 02 and 03 carry visibly
+  bigger heads and torsos than 04 and 05. That is the open folded-frame scale doubt
+  with a picture attached, and it stays queued for the pose-invariant pass.
+
+## Provenance: capture the thread at send time
+
+From this row on, the thread is not found by matching text after the fact. fastdraw
+records the /prompt/ href that appears in the page after the send goes through, and
+writes it to /tmp/ve/<anim><frame>_thread.txt. The prompt body is then confirmed
+against three slices (head, middle, tail) as a second check, and the frame is filed
+with that URL. This removes the near-duplicate failure mode where two prompts
+differing by one clause match each other's threads: get_up/05 and special_attack/10
+are the same pose line, and the send-time capture still bound the right thread.
+The composer readback (typed text must equal the prompt exactly) remains the guard
+before the send.

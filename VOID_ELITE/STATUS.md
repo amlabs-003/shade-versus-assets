@@ -4,8 +4,8 @@ Chapter 5, THE VOID REALM, void purple. 160 px elite enemy, drawn 422 px on a
 1024x640 canvas, ground line 600.
 
 Rows placed: idle 6/6, walk 8/8, run 8/8, attack_1 6/6, attack_2 8/8, hit 3/3,
-block 4/4, jump 6/6, special_attack 10/10, victory 6/6, fall 4/4. That is 69 of 80
-frames. Still unbuilt: get_up 5, death 6, and the six effect sprites.
+block 4/4, jump 6/6, special_attack 10/10, victory 6/6, fall 4/4, get_up 5/5. That is
+74 of 80 frames. Still unbuilt: death 6 and the six effect sprites.
 
 ## Known deviations (stated here so a reviewer reads them from us)
 
@@ -50,6 +50,10 @@ frames. Still unbuilt: get_up 5, death 6, and the six effect sprites.
 - The fall, get_up and death prompts were still on the short template with a weak
   fragment clause and no blade-length clause. All fifteen were rebuilt to the
   standard body (see NOTES.md).
+- get_up/02 was placed on body LENGTH and came out clipped past the top of the
+  canvas; it is measured on height now. The get_up contact sheet also shows the
+  folded frames (02, 03) reading larger than the standing frame (05) on one scale
+  and one ground line, which is the open scale doubt with a picture attached.
 - OPEN: folded frames (deep crouches, kneeling, prone) are placed on crown-to-feet
   height like every other frame, which may make the body larger than life by 25 to
   40 percent. Recorded with the audit numbers in NOTES.md; the scale pass runs after
