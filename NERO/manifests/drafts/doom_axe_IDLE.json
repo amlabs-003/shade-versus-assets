@@ -95,5 +95,26 @@
   "route": "platform image route, tools image edit, smart, 1:1, every frame of the row on that one route",
   "why": "forced: the row's prompts are 1828 to 1840 characters after the reach clause was carried, over the meta.ai composer's 1812, so the whole row is drawn on the platform route rather than split across two renderers",
   "rule": "route is a property of the row, never of a frame: a row is never split across renderers, because that gives one row two edge treatments and two material responses"
+ },
+ "head_motion": {
+  "measure": "weapon-head x per frame, measured on the delivered strip in its 1024-frame coordinates with body centre at 512",
+  "measured_on": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+  "series_px": [
+   356,
+   344,
+   341,
+   368,
+   358,
+   344
+  ],
+  "loop_closure_px": 12,
+  "worst_adjacent_delta_px": 27,
+  "tolerance": {
+   "loop_closure_px": 30,
+   "adjacent_delta_px": 60,
+   "marginal_above_px": 15
+  },
+  "status": "marginal on the adjacent-delta channel: 27 px is above the 15 px marginal mark, while loop closure at 12 px is inside it. Main's marginal ruling named WALK; this row's numbers are recorded here under the same rule and flagged, not accepted on its behalf",
+  "why_this_test": "the retired travel test compared the render against the same table it was derived from, so a row could only pass by agreeing with the spec it was testing; this test asks whether the row closes its loop and whether the head lurches, and both questions can be answered wrong by a real defect"
  }
 }
