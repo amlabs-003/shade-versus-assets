@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: War Claws JUMP, frame 3 of 6
-Limb spec ec6467cf0628 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 121c31128f88 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
