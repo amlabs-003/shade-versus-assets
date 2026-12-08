@@ -67,10 +67,14 @@ HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white 
             "no mask. "
             "Hands: black plated gauntlets, gold fracture lines, fingers segmented, no bare skin. ")
 
-AXE_GRIP_TWO = ("Grip: both hands closed on the haft, the upper hand in front of the shoulder at "
-                "chest height, head up, never across the face, haft "
-                "in front of the palms, thumbs on the near side, hands a forearm apart, no open "
-                "hand, haft never crossing a palm. ")
+# The two-handed grip names a place for each hand. "hands a forearm apart" names none, and a lane with
+# no place for the rear hand put it at the waist on all eight doom_axe WALK frames: one gauntlet on the
+# haft and the other a closed fist at the hip, which no number in the sheet can see. The rear hand's
+# place comes from the table, in the same body units the carry clause uses.
+AXE_GRIP_TWO_HEAD = ("Grip: both hands closed on the haft, the upper hand in front of the shoulder at "
+                     "chest height, head up, never across the face, thumbs on the near side, ")
+AXE_GRIP_TWO_TAIL = "no open hand, haft never crossing a palm. "
+AXE_GRIP_TWO = AXE_GRIP_TWO_HEAD + "hands a forearm apart, " + AXE_GRIP_TWO_TAIL
 AXE_GRIP_ONE = ("Grip: one hand closed on the haft under the head, in front of the shoulder at "
                 "chest height, head up, never across the face, "
                 "haft in front of the palm, thumb on the near side, the other hand empty and off "
@@ -91,11 +95,28 @@ IDENTITY = ("Identity: black plate, gold cracks, red near rim, violet far rim, s
             "pauldron, shins, torn skirt.")
 
 
-def grip_for(fam_id, hands):
+def rear_hand_clause(lead, rear):
+    """The rear hand's place, from the table, in the words the carry clause uses.
+
+    y is height above the ground line and x runs from the body centre, so a larger y is a higher hand
+    and a larger x is a hand further forward, because the figure faces right.
+    """
+    lx, ly = lead
+    rx, ry = rear
+    down = ly - ry
+    fwd = rx - lx
+    vert = f"{abs(int(round(down)))} px {'below' if down >= 0 else 'above'} the lead"
+    horiz = f"{abs(int(round(fwd)))} px {'forward' if fwd > 0 else 'behind'} it"
+    return f"the rear hand {vert} and {horiz} on the haft, toward the butt, "
+
+
+def grip_for(fam_id, hands, lead=None, rear=None):
     if fam_id == "war_claws":
         return CLAW_GRIP
     if fam_id == "twinblade":
         return STAFF_GRIP
+    if hands == 2 and lead and rear:
+        return AXE_GRIP_TWO_HEAD + rear_hand_clause(lead, rear) + AXE_GRIP_TWO_TAIL
     return AXE_GRIP_TWO if hands == 2 else AXE_GRIP_ONE
 
 
@@ -187,6 +208,18 @@ ANGLE_LABEL = {"war_claws": "hand angle"}
 HEAD_LABEL = {"war_claws": "claw tip"}
 
 
+def hand_widths(px):
+    """A distance in body units, for a sentence that has to read as a place."""
+    hw = abs(px) / HAND_PX
+    if hw < 0.12:
+        return "less than a tenth of a hand-width"
+    if abs(hw - 1.0) < 0.05:
+        return "one hand-width"
+    if abs(hw - 0.5) < 0.03:
+        return "half a hand-width"
+    return f"{hw:.1f} hand-widths"
+
+
 def carry_for(fam_id, anim, i, wx_row):
     """The row's horizontal in body units, for this frame.
 
@@ -194,6 +227,14 @@ def carry_for(fam_id, anim, i, wx_row):
     carry, and a row whose head sits behind the chest must never be told it sits in front of it. The
     approved wording for the shoulder carry is one hand-width behind the chest line, above the shoulder,
     rocking by no more than a quarter of a hand-width, never in front of the chest.
+
+    Two things in that sentence have to come from the table rather than from a fixed phrase. The rock is
+    the row's own travel in body units: a fixed quarter hand-width is 40 px, and doom_axe WALK asks for
+    82, so the sentence capped the motion at half of what the numbers asked and the render came back at
+    32 px, near-static. And the phase words follow the direction of travel by frame index: comparing
+    abs(wx) cannot tell the two directions apart on a behind-axis row, because every frame before the
+    peak is further from the axis than the peak itself, which is how f02 to f04 were told they were on
+    the way back while the table had them going forward.
     """
     if fam_id not in CARRY_FAMILIES or anim == "IDLE" or len(wx_row) < 2 \
             or any(w is None for w in wx_row):
@@ -210,17 +251,18 @@ def carry_for(fam_id, anim, i, wx_row):
         where = "the row's start"
     elif i == len(wx_row) - 1:
         where = "back to the row's start"
-    elif abs(wx_row[i]) < abs(wx_row[peak]):
-        where = "on the way out"
+    elif i < peak:
+        where = "on the way forward" if behind else "on the way out"
     else:
         where = "on the way back"
     noun = "axe head" if fam_id == "doom_axe" else "hammer head"
+    rock = hand_widths(max(wx_row) - min(wx_row))
     if behind:
         return (f"Carry: the {noun} rides up on the shoulder, its centre {width} behind the chest line "
-                f"and above the shoulder, {where}; it rocks by no more than a quarter of a hand-width "
-                f"across the cycle, never in front of the chest. ")
-    return (f"Carry: the {noun}'s centre {width} in front of the chest, {where}; the row peaks at "
-            f"{abs(wx_row[peak]) / HAND_PX:.1f} at f{peak + 1:02d}, never behind the shoulder. ")
+                f"and above the shoulder, {where}; it rocks by about {rock}, never in front of the chest. ")
+    return (f"Carry: the {noun}'s centre {width} in front of the chest, {where}; it rocks by about "
+            f"{rock}, peaking at {abs(wx_row[peak]) / HAND_PX:.1f} at f{peak + 1:02d}, "
+            f"never behind the shoulder. ")
 
 
 def _full_path(fam_id, anim, i):
@@ -266,7 +308,8 @@ def compact_prompt(fam_id, anim, frames, i, v, wx_row=None):
     so the full prompt states them once and the compact file repeats them from here.
     """
     two_hands = v["rear"] is not None
-    head = HEAD_PRE + grip_for(fam_id, 2 if two_hands else 1) + blade_for(fam_id, anim) + IDENTITY
+    head = (HEAD_PRE + grip_for(fam_id, 2 if two_hands else 1, v["lead"], v["rear"])
+            + blade_for(fam_id, anim) + IDENTITY)
     if v["travel"] is None:
         travel = "first frame, sets the row head"
     else:

@@ -47,9 +47,15 @@ WEAPON_X_TOL = 90
 WEAPON_X_WOBBLE_FRAC = 0.10
 WEAPON_X_WOBBLE_FLOOR = 4
 # a hold row carries its weapon within a band rather than swinging it, so a monotonic test is meaningless
-# on it: the whole travel can be smaller than the deadband. Under half a hand-width of derived travel the
-# checks become a band and a jump, and wrong side stays a hard failure in both kinds of row.
-HOLD_TRAVEL = 80
+# on it: the whole travel can be smaller than the deadband. A hold is a row that comes back to where it
+# started, not a row whose travel falls under a size cut-off: doom_axe WALK travels 82 px and ends 3 px
+# from where it began, and an 80 px threshold called that a swing. What separates the two kinds is how
+# much of its travel a row spends getting somewhere. A hold ends where it began, so its end-to-end
+# difference is a small share of its travel; a swing ends at the far end of its arc, so its share is most
+# of it. The threshold is a quarter of the travel, which sits between the two by construction: a row that
+# returns inside a quarter of the distance it covered is a hold, one that ends beyond three quarters is a
+# swing, and a row in between is named in the notes so the judgement is visible rather than made silently.
+HOLD_RETURN = 0.25
 HOLD_BAND = 60
 HOLD_JUMP = 40
 WEAPON_X_DIR = os.path.join(N, "prompts", "compact", "frames")
@@ -65,6 +71,16 @@ def _travel(derived):
     """The row's derived travel: the range the spec asks the weapon head to cover."""
     vals = [d for d in derived if d is not None]
     return (max(vals) - min(vals)) if len(vals) >= 2 else 0
+
+
+def _hold(derived):
+    """(is_hold, return ratio): a hold ends near where it started, a swing ends at the far end."""
+    vals = [d for d in derived if d is not None]
+    travel = _travel(derived)
+    if len(vals) < 2 or travel <= 0:
+        return True, 0.0
+    ret = abs(vals[-1] - vals[0]) / travel
+    return ret <= HOLD_RETURN, ret
 
 
 def derived_weapon_x(family, anim, i):
@@ -245,6 +261,7 @@ def main():
         notes.append("weapon head, derived x against rendered offset: " + ", ".join(
             f"{t} {('-' if d is None else d)} / {('n/a' if o is None else round(o))}"
             for (t, o, _), d in zip(weapon_x, derived)))
+        hold, return_ratio = _hold(derived)
         for (t, o, area), d in zip(weapon_x, derived):
             if o is None or d is None:
                 notes.append(f"{t}: weapon head not located on the render, position check could not run")
@@ -253,17 +270,20 @@ def main():
                 # so the side is its own hard failure and does not wait on the magnitude tolerance
                 fails.append(f"{t}: weapon head on the wrong side of the body, rendered {round(o):+d} px "
                              f"against a derived {d:+d} px")
-            elif abs(o - d) > (HOLD_BAND if _travel(derived) < HOLD_TRAVEL else WEAPON_X_TOL):
-                tol = HOLD_BAND if _travel(derived) < HOLD_TRAVEL else WEAPON_X_TOL
+            elif abs(o - d) > (HOLD_BAND if hold else WEAPON_X_TOL):
+                tol = HOLD_BAND if hold else WEAPON_X_TOL
                 fails.append(f"{t}: weapon head rendered at {round(o):+d} px from the body centre, over "
                              f"the derived {d:+d} px by {round(o - d):+d} beyond {tol}")
         # the cycle rises to its peak and falls back from it, so the direction flips at the peak frame
         # rather than pointing one way for the whole row
         known = [(i, v[1]) for i, v in enumerate(weapon_x) if v[1] is not None]
         peaks = [(i, d) for i, d in enumerate(derived) if d is not None and i in {k for k, _ in known}]
-        if len(known) >= 3 and peaks and _travel(derived) < HOLD_TRAVEL:
-            notes.append(f"weapon row is a hold: derived travel {_travel(derived)} px, so the band is "
-                         f"{HOLD_BAND} px and the jump limit {HOLD_JUMP} px, not a monotonic walk")
+        if len(known) >= 3 and peaks and hold:
+            ends = abs(peaks[-1][1] - peaks[0][1])
+            notes.append(f"weapon row is a hold: it ends {ends} px from where it started on "
+                         f"{_travel(derived)} px of travel, a return ratio of {return_ratio:.2f} against "
+                         f"the {HOLD_RETURN} threshold, so the band is {HOLD_BAND} px and the jump limit "
+                         f"{HOLD_JUMP} px, not a monotonic walk")
             idx = [i for i, _ in known]
             for a_i, b_i in zip(idx, idx[1:]):
                 jump = abs(weapon_x[b_i][1] - weapon_x[a_i][1])
@@ -271,6 +291,10 @@ def main():
                     fails.append(f"f{a_i + 1} to f{b_i + 1}: weapon head jumps {round(jump):+d} px "
                                  f"between adjacent frames, beyond {HOLD_JUMP} on a hold row")
         elif len(known) >= 3 and peaks:
+            if HOLD_RETURN < return_ratio < 1.0 - HOLD_RETURN:
+                notes.append(f"row sits between a hold and a swing: it ends {return_ratio:.2f} of its "
+                             f"travel from where it started, so the monotonic test below is a judgement "
+                             f"call on this row")
             peak = max(peaks, key=lambda kv: kv[1])[0]
             travel = max(d for _, d in peaks) - min(d for _, d in peaks)
             wobble = max(WEAPON_X_WOBBLE_FLOOR, WEAPON_X_WOBBLE_FRAC * travel)
