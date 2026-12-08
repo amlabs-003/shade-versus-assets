@@ -783,21 +783,21 @@ was re-drawn. The clause that goes with the landmark rule:
 This is a frame-edge rule for every row, not just walk frames. An idle frame with a lowered hammer or
 a resting blade will hit it first.
 
-## Muse output is 900x1200, which is under the pack's 1024 bar (2026-12-08 22:28)
+## Muse output is 1376x1824, and 900x1200 is only the in-thread render (2026-12-08 22:29)
 
-Measured on the doom_axe WALK frames in the thread: every generated frame comes back 900x1200. In the
-thread it renders as a 288x288 thumbnail; the full-size viewer shows a 1280x1440 CSS render of an
-880x1168 image, which is upscaled display rather than more pixels. A page screenshot is viewport-bound
-(1280x720 here) and captures that upscaled render.
+Correction to what I first wrote here, twenty minutes after writing it. The eight doom_axe WALK frames
+drawn tonight are 1376x1824 on disk (f08 came back 1600x1600, so the aspect is not fixed either), and
+they were normalised from there. What is 900x1200 is the image the thread renders and hands to a canvas.
 
-So the short side of anything Muse produces is 900. No capture route changes that: canvas, screenshot or
-browser download all stop at the pixels the browser holds. Muse is usable for a handful of frames on a
-good night, not for a library whose assets are 1024 on the short side.
+That distinction is the whole capture problem:
 
-Two capture facts from the same night, both expensive and both worth not relearning:
+  - the page holds a 900x1200 render. Canvas capture reads that, so it can never return the frame.
+  - the original is the file behind the Download button, which is where the .webp frames at 1376x1824
+    on disk came from. A browser download gives the original bytes, no canvas, no taint, no race.
+  - the blob window is about a second and sometimes absent; once the CDN swap lands the canvas is
+    tainted and a CORS-anonymous reload of the CDN url errors, so canvas is closed for CDN images.
 
-  - a fresh generation is held as a `blob:` and swapped to the CDN within about a second, and sometimes
-    never appears as a blob at all. Canvas capture is a race that is not always winnable.
-  - once it is CDN-served the canvas is tainted, and a CORS-anonymous reload of the CDN url errors, so
-    canvas is closed for CDN images. The site's Download button writes to the cloud browser's own disk,
-    which no tool here can read, and `screenshot --save` returned no path.
+So Muse is not closed by resolution: 1376x1824 clears the pack's 1024 bar. It is closed, for tonight
+only, by my failure to land the Download button into a readable path in the time left. The next run's
+first job is that, not a re-draw: click Download, wait longer than ten seconds, find the file, check its
+dimensions and hash it.
