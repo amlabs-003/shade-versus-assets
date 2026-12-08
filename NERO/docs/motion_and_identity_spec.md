@@ -138,11 +138,11 @@ one that decides whether a row can be re-cut.
 
 | family | animations present | rows | frames | raws in the tree |
 |---|---|---|---|---|
-| doom_axe | idle (3 versions), walk | 4 | 26 | 0 |
-| shadow_blade | idle, walk | 2 | 14 | 0 |
+| doom_axe | idle (3 versions), walk | 4 | 26 | 20, NERO/anim/doom_axe/raws |
+| shadow_blade | idle, walk | 2 | 14 | 43, NERO/weapons/shadow_blade/raw |
 | soul_reaper | all 13 | 13 | 80 | 79, under VOID_WARRIOR/raw/ |
-| twin_fangs | run | 1 | 8 | 0 |
-| void_spear | all 13, attack_1 twice | 14 | 86 | 0 |
+| twin_fangs | run | 1 | 8 | 8, NERO/weapons/twin_fangs/raw |
+| void_spear | all 13, attack_1 twice | 14 | 86 | 24, NERO/raws/void_spear |
 | **total** | | **34** | **214** | **79** |
 
 Two facts worth reading off it. The library is 214 frames, not the 640 that five
@@ -232,3 +232,25 @@ than in a verdict.
 The rule this table encodes: a statistic is not usable until its population is named, and a
 frame that belongs to a different population than the one the statistic is about must be
 excluded by a stated rule rather than averaged in.
+
+## 12. Every clipped cell is a paste defect, not a drawing defect
+
+Measured on every raw in the tree: 174 raw frames across five families, not one of them
+reaches its own edge. Every clipped cell in the delivered sheets, 22 cells across 9 rows,
+is therefore a clip introduced by the paste and repaired by pasting again. No generation
+is needed for any clip in the library.
+
+That distinction is the one to check before costing work: test the raw as well as the
+sheet, and label each clipped cell raw clip or paste clip. A raw clip means the frame was
+drawn past the cell and only a redraw or a wider cell fixes it; a paste clip costs a paste.
+
+## 13. Every inventory states its own completeness
+
+An inventory must say how many it found and whether the search was cut short. A listing
+that stopped at a limit is a partial list and must be labelled partial in the artefact, not
+remembered as partial in a message. If a count cannot be asserted, the artefact says the
+count is unknown rather than printing a number that looks like one.
+
+Three times in one night a statistic or a listing taken over a partial set was read as a
+complete one: the maximum ratio over cells instead of rows, a frame count against the wrong
+target, and a truncated file listing read as an absence of raws that were there.
