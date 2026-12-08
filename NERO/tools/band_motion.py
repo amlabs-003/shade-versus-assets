@@ -264,6 +264,92 @@ def stats(series):
     }
 
 
+def _frames(path, frames):
+    im = Image.open(path).convert('RGBA')
+    a = np.asarray(im)
+    w = a.shape[1] // frames
+    return a, w
+
+
+def _largest(m):
+    from scipy import ndimage as ndi
+    lab, n = ndi.label(m)
+    if not n:
+        return m
+    sizes = ndi.sum(m, lab, index=range(1, n + 1))
+    return lab == (1 + int(np.argmax(sizes)))
+
+
+def body_box_series(path, frames, family=None, grow=6):
+    """The body box: the figure with the weapon taken out.
+
+    The frame's alpha box is not the body. A planted weapon is the tallest thing in the frame and
+    holds the top of the box still while the body moves underneath it, which is what made
+    void_spear GET_UP read as no motion. The weapon is found with the one finder the library
+    already has (hand_locator.weapon_component, the same one the weapon gate uses), grown a few
+    px so the hand and the haft corridor go with it, and what is left is the body.
+    """
+    from scipy import ndimage as ndi
+    try:
+        import hand_locator as HL
+    except Exception:
+        HL = None
+    a, w = _frames(path, frames)
+    out, how = [], []
+    for i in range(frames):
+        fr = a[:, i * w:(i + 1) * w, :]
+        fig = fr[:, :, 3] >= ALPHA_MIN
+        body = fig
+        note = 'no weapon found, the body box is the figure box'
+        if HL is not None:
+            try:
+                geo = HL.weapon_component(fr, name=family)
+                W = ndi.binary_dilation(geo['W'], iterations=grow)
+                cand = fig & ~W
+                if cand.sum() > 0.05 * fig.sum():
+                    body = _largest(cand)
+                    note = 'weapon removed'
+                else:
+                    note = 'weapon removal left too little, the body box is the figure box'
+            except Exception as e:
+                note = 'weapon finder refused (%s), the body box is the figure box' % type(e).__name__
+        ys, xs = np.where(body)
+        if not len(ys):
+            out.append(None)
+        else:
+            out.append((float((xs.min() + xs.max()) / 2.0), float((ys.min() + ys.max()) / 2.0),
+                        int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)))
+        how.append(note)
+    return out, how
+
+
+def body_stats(path, frames, family=None):
+    """Direction, reversal count and travel of the body box, plus the frame box for reference."""
+    ser, how = body_box_series(path, frames, family)
+    good = [b for b in ser if b]
+    fb = [b for b in box_series(path, frames) if b]
+    if len(good) < 2:
+        return {'available': False, 'how': how}
+    cy = [round(b[1], 1) for b in good]
+    hs = [b[3] for b in good]
+    steps = [round(b - a, 1) for a, b in zip(cy, cy[1:])]
+    wrap = round(cy[0] - cy[-1], 1)
+    signs = [(1 if v > 0.5 else -1 if v < -0.5 else 0) for v in steps + [wrap]]
+    reversals = sum(1 for a, b in zip(signs, signs[1:]) if a and b and a != b)
+    return {
+        'available': True,
+        'centre_y_px': cy,
+        'height_px': hs,
+        'height_change_px': hs[-1] - hs[0],
+        'steps_px': steps,
+        'net_px': round(cy[-1] - cy[0], 1),
+        'reversals': reversals,
+        'frame_box_net_px': round(fb[-1][1] - fb[0][1], 1) if len(fb) > 1 else None,
+        'frame_box_top_px': [int(b[1] - b[3] / 2.0) for b in fb],
+        'how': sorted(set(how)),
+    }
+
+
 def box_series(path, frames):
     """(cx, cy, width, height) of the figure box per frame."""
     im = Image.open(path).convert('RGBA')
@@ -322,7 +408,7 @@ def report(path, frames):
     return out
 
 
-def verdict(row_class, res, path=None, frames=None):
+def verdict(row_class, res, path=None, frames=None, family=None):
     """Pass or fail a row against its class rules, with the reason for each rule."""
     rules = CLASS_RULES.get(row_class)
     if rules is None:
@@ -371,12 +457,15 @@ def verdict(row_class, res, path=None, frames=None):
                                   "max_px": limit, "pass": bool(ok), "reason": rule["reason"]})
         out["passes"] = out["passes"] and bool(ok)
     if rules.get("box"):
-        st = box_stats(path, frames)
+        st = body_stats(path, frames, family)
         rule = rules["box"]
         ok = st.get("available") and st["reversals"] <= rule["max_reversals"]
-        out["checks"].append({"band": "figure box", "kind": "box_reversals",
+        out["checks"].append({"band": "body box", "kind": "box_reversals",
                               "value": st.get("reversals"), "max": rule["max_reversals"],
                               "net_py": st.get("net_px"), "steps_px": st.get("steps_px"),
+                              "height_change_px": st.get("height_change_px"),
+                              "frame_box_net_px": st.get("frame_box_net_px"),
+                              "how": st.get("how"),
                               "pass": bool(ok), "reason": rule["reason"]})
         out["passes"] = out["passes"] and bool(ok)
         out["band_centroids"] = rules.get("band_centroids")

@@ -122,8 +122,8 @@ judged gated band is unjudged.
 
 Applying that rule dropped the judged set sharply: 5 pass, 8 pass with a named gap, 12 fail, 6
 unjudged, against 17 pass and 14 fail when contaminated bands were still judged. That count was
-superseded the same night by the whole-body rule below, which is the rule that governs: 12 pass, 4
-pass with a named gap, 11 fail, 4 unjudged. That is the rule
+superseded the same night by the whole-body rule below, which is the rule that governs: 13 pass, 4
+pass with a named gap, 11 fail, 3 unjudged. That is the rule
 working as written, and it also shows the 20 percent deviation threshold is too blunt at the row
 level: it was calibrated on two rows that barely move, and in a death or a jump the bands
 legitimately change mass by more than 20 percent as the figure compresses. Whether the threshold
@@ -146,24 +146,41 @@ The reversal allowances come from what each animation has to do, not from the ro
 down and settles, 1 reversal; fall is one direction down, 1; get_up is one direction up, 1; jump
 is up then down, 2, which leaves one for the take-off and one for the landing settle.
 
-### The figure box is not the body
+### The frame box is not the body, so the body box is built
 
-The box is the alpha box of the whole frame, weapon included, and the weapon is often the tallest
-thing in it. On void_spear GET_UP the spear is planted and never leaves the ground: the top of the
-box moves 22 px across five frames while the body visibly rises from kneeling to standing, and the
-box reports 11 px of net travel with no reversals. The measure has no signal on that row, so it is
-recorded **unjudged**, not as a pass. The old verdict was a pass with the hips band unjudged, which
-was not evidence either.
+The frame's alpha box includes the weapon, and the weapon is often the tallest thing in it. On
+void_spear GET_UP the spear is planted and never leaves the ground: the frame box moves 11 px of
+net travel with no reversals across five frames, while the body rises from kneeling to standing.
+Judged on the frame box that row would pass for having done nothing, and before the body box it was
+recorded unjudged because the pass was not evidence.
 
-Two rows are clipped by the canvas. soul_reaper JUMP and void_spear JUMP leave the top of the
-frame, so the box centre and its net travel understate the motion, and only the reversal count is
-read from them.
+So a whole-body row is judged on the **body box**: the figure with the weapon taken out, using the
+one weapon finder the library already has (`hand_locator.weapon_component`, the same one the
+weapon gate uses), grown 6 px so the hand and the haft corridor go with it, and the largest
+remaining component taken as the body. That is the grip anchor the weapon gate names as its own
+open item, so one fix serves both gates rather than two. The frame box is recorded beside it, so a
+reader can see which measure moved and which was held still.
 
-A body box needs the grip anchor the weapon gate already names as its own open item, so one fix
-serves both. Until it lands, a box verdict is evidence only where the weapon moves with the body.
-On soul_reaper DEATH the top of the box falls 369 px while the feet stay on the ground at row 966
-to 968, which is the body moving and nothing else, and the old legs-band failure there (two
-reversals while the body fell) was the instrument complaining about a legitimate collapse.
+The worked example is soul_reaper DEATH, where the fix is about the weapon and not about movement.
+The body falls 546 px of height and 275 px of centre while the feet stay on the ground at row 966
+to 968, so the motion is the body's; the frame box reads 185 px because the scythe comes down with
+it. The same row's old failure, a legs band reversing twice while the body fell, was the instrument
+complaining about a legitimate collapse.
+
+### Clipping names its edge and its amount
+
+A clipped frame is recorded with the edge, the frames it happens in, the frame box top row in each,
+and the body box's clearance from that edge, so a reader can tell a clipped frame from a frame that
+happens to be tall. Only one row in the library clips: void_spear JUMP leaves the top of the frame
+in frame 3, and the body box still has 21.5 px of clearance there, so what leaves the frame is the
+spear tip and the body reading is unaffected.
+
+### An unreliable box cannot carry a verdict alone
+
+Where the box is unreliable for any reason, the row is not a pass on the box measure. It is
+unjudged on that measure, or judged on reversals with the gap named in the row. void_spear GET_UP
+is the case that wrote this rule: it was unjudged on the frame box, and it is a pass on the body box
+because the body rises 155 px with one reversal.
 
 ## The weak link in the walk class
 
