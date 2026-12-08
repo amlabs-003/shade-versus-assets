@@ -316,6 +316,169 @@ def grip_exempt(family):
     return NO_GRIP_EXEMPT.get(family)
 
 
+# The sword lane's hilt case. A family whose weapon is held on a hilt has no haft segment between two
+# hands, so "inside the weapon extent" is the wrong measure and an empty result is not a pass: the
+# hand is tested against the hilt, and the blade head against the blade axis beyond the guard.
+HILT_GAUNTLET_PX = 15.0        # one gauntlet's width, the tolerance for a hand on a hilt
+HILT_FAMILIES = {
+    "shadow_blade": "one-handed sword: one hand on the wrapped grip, blade beyond the crossguard",
+    "twin_fangs": "matched dagger pair: one hand on each grip, two independent blades",
+}
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+_MANIFEST_CACHE = {}
+
+
+def family_manifest(family):
+    """The per-family weapon manifest, or {} when there is none."""
+    if family in _MANIFEST_CACHE:
+        return _MANIFEST_CACHE[family]
+    path = os.path.join(_ROOT, "NERO", "weapons", family, f"{family}_manifest.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            out = json.load(fh)
+    except (OSError, ValueError):
+        out = {}
+    _MANIFEST_CACHE[family] = out
+    return out
+
+
+def weapon_form(family):
+    """(form, where the form came from): 'hilt' or 'haft', and whether the manifest said so."""
+    form = (family_manifest(family) or {}).get("weapon_form")
+    if form:
+        return form, "the family manifest"
+    if family in HILT_FAMILIES:
+        return "hilt", "the gate's own table, because the family manifest does not declare weapon_form"
+    return "haft", "no weapon_form declared; measured against the haft extent"
+
+
+def hilt_geometry(family):
+    """The hilt record a family must declare for its containment to be measurable: sprite pixels.
+
+    {anchor_px, tip_px, guard_px, blade_width_px} for a single blade, or {"near": {...}, "far": {...}}
+    for a pair. Sprite pixels, because the gate must not invent a point on art it cannot see.
+    """
+    h = (family_manifest(family) or {}).get("hilt")
+    if not isinstance(h, dict):
+        return None
+    def rec(d):
+        try:
+            a = (float(d["anchor_px"][0]), float(d["anchor_px"][1]))
+            t = (float(d["tip_px"][0]), float(d["tip_px"][1]))
+            return dict(anchor=a, tip=t, guard=float(d["guard_px"]),
+                        width=float(d["blade_width_px"]))
+        except (KeyError, TypeError, ValueError, IndexError):
+            return None
+    if "anchor_px" in h:
+        one = rec(h)
+        return one
+    out = {k: rec(v) for k, v in h.items() if isinstance(v, dict)}
+    return out or None
+
+
+def row_drawn_reach(family, anim):
+    """The drawn reach this row's own carry record declares, in canvas px, or None."""
+    path = os.path.join(_ROOT, "NERO", "manifests", "drafts", f"{family}_{anim}.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            carry = (json.load(fh) or {}).get("carry") or {}
+        v = carry.get("drawn_reach_px")
+        return float(v) if v is not None else None
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def _blade_axis(rec):
+    ax, ay = rec["anchor"]
+    tx, ty = rec["tip"]
+    L = math.hypot(tx - ax, ty - ay)
+    if L <= 0:
+        return None
+    return (tx - ax) / L, (ty - ay) / L, L
+
+
+def _one_hilt(tag, name, hand, rec, drawn, wx, wy):
+    """One hand against one hilt, at the row's drawn scale and angle."""
+    out = []
+    if not isinstance(rec, dict) or "anchor" not in rec:
+        return [f"{tag}: {name} cannot be tested, the hilt record for this grip is unreadable"]
+    axis = _blade_axis(rec)
+    if axis is None:
+        return [f"{tag}: {name} cannot be tested, the hilt record has a zero-length blade"]
+    ux, uy, Ls = axis
+    k = drawn / Ls
+    # where the grip anchor lands when the sprite is drawn at this row's scale with its tip at the
+    # row's own blade head, along the row's own hand-to-head direction
+    dx, dy = wx - hand[0], wy - hand[1]
+    Lr = math.hypot(dx, dy)
+    if Lr <= 0:
+        return [f"{tag}: {name} and the blade head are the same point"]
+    ex, ey = dx / Lr, dy / Lr
+    px, py = wx - drawn * ex, wy - drawn * ey
+    off = math.hypot(hand[0] - px, hand[1] - py)
+    if off > HILT_GAUNTLET_PX:
+        out.append(f"{tag}: {name} sits {off:.0f} px off the hilt when the blade is drawn at this "
+                   f"row's {drawn:.0f} px reach, more than the {HILT_GAUNTLET_PX:.0f} px one-gauntlet "
+                   f"width; the hand is not on the grip")
+    if drawn < rec["guard"] * k:
+        out.append(f"{tag}: the blade head sits {drawn:.0f} px from the hand, inside the "
+                   f"{rec['guard'] * k:.0f} px crossguard, so the hand would be on the blade")
+    if drawn > Ls * k:
+        out.append(f"{tag}: the blade head sits {drawn:.0f} px from the hand, past the "
+                   f"{Ls * k:.0f} px blade")
+    ang_s = math.degrees(math.atan2(uy, ux))
+    ang_r = math.degrees(math.atan2(ey, ex))
+    diff = abs((ang_s - ang_r + 180.0) % 360.0 - 180.0)
+    if diff > 5.0:
+        out.append(f"{tag}: the blade axis is {diff:.0f} deg off the line the hand and head make, so "
+                   f"the hand is not holding this blade by its grip")
+    return out
+
+
+def hilt_containment(tag, s, family, anim):
+    """The hilt case: the hand on the hilt, the head on the blade axis beyond the guard.
+
+    None means the family's hilt geometry or the row's drawn reach is not recorded, and the caller
+    reports that by name rather than finding nothing to check.
+    """
+    geo = hilt_geometry(family)
+    if geo is None:
+        return [f"{tag}: hilt geometry unknown for {family}: the family manifest declares no hilt "
+                f"record (anchor_px, tip_px, guard_px, blade_width_px), so the hand cannot be tested "
+                f"against the hilt"]
+    drawn = row_drawn_reach(family, anim)
+    if drawn is None:
+        return [f"{tag}: no drawn reach recorded for {family} {anim} in NERO/manifests/drafts, so the "
+                f"hand cannot be placed against the hilt at this row's scale"]
+    lead = (s["lead_x"], s["lead_y"])
+    rear = (s["rear_x"], s["rear_y"]) if s.get("rear_x") is not None else None
+    if "near" in geo or "far" in geo:
+        out = []
+        if "near" in geo:
+            out += _one_hilt(tag, "lead hand", lead, geo["near"], drawn, s["wx"], s["wy"])
+        if rear and "far" in geo:
+            out += _one_hilt(tag, "rear hand", rear, geo["far"], drawn, s["wx"], s["wy"])
+        # neither hand inside the other blade's extent
+        for name, hand, other in (("lead hand", lead, geo.get("far")),
+                                  ("rear hand", rear, geo.get("near"))):
+            if not hand or not other:
+                continue
+            axis = _blade_axis(other)
+            if axis is None:
+                continue
+            ux, uy, Ls = axis
+            k = drawn / Ls
+            ax, ay = other["anchor"]
+            vx, vy = hand[0] - ax, hand[1] - ay
+            along = vx * ux + vy * uy
+            perp = abs(-vx * uy + vy * ux)
+            if 0.0 <= along <= Ls * k and perp < other["width"] * k / 2.0:
+                out.append(f"{tag}: {name} sits {perp:.0f} px inside the other blade's extent, which "
+                           f"for a paired family means one hand is on the wrong weapon")
+        return out
+    return _one_hilt(tag, "lead hand", lead, geo, drawn, s["wx"], s["wy"])
+
+
 def containment_failures(tag, s, family, anim):
     """Every derived hand must sit inside the rendered haft, inset by a gauntlet at each end.
 
@@ -326,6 +489,9 @@ def containment_failures(tag, s, family, anim):
     """
     if grip_exempt(family):
         return []
+    form, _why = weapon_form(family)
+    if form == "hilt":
+        return hilt_containment(tag, s, family, anim)
     ext = haft_extent(family, anim)
     if ext is None:
         return None
@@ -348,6 +514,33 @@ def containment_failures(tag, s, family, anim):
         elif t > ext - GAUNTLET_PX:
             out.append(f"{tag}: {name} sits {t:.0f} px along a {ext:.0f} px {seg}, inside the "
                        f"{GAUNTLET_PX:.0f} px gauntlet inset at the {seg}'s outer end")
+    return out
+
+
+def containment_report(families=None):
+    """One line per family: how containment was measured, or why it could not be."""
+    out = []
+    for fam in (families or sorted(set((_STANCE.get("families") or {})) | set(HILT_FAMILIES))):
+        if grip_exempt(fam):
+            out.append(f"{fam}: exempt by name - {grip_exempt(fam)}")
+            continue
+        form, why = weapon_form(fam)
+        if form == "hilt":
+            geo = hilt_geometry(fam)
+            if geo is None:
+                out.append(f"{fam}: NOT MEASURED - hilt family, and the family manifest declares no "
+                           f"hilt record (anchor_px, tip_px, guard_px, blade_width_px); form from {why}")
+            else:
+                out.append(f"{fam}: measured on the hilt, {len(geo)} grip anchor(s), one gauntlet "
+                           f"{HILT_GAUNTLET_PX:.0f} px; form from {why}")
+            continue
+        ext = haft_extent(fam)
+        if ext is None:
+            out.append(f"{fam}: NOT MEASURED - no haft_px or hilt_px recorded, so hand containment "
+                       f"cannot be evaluated")
+        else:
+            out.append(f"{fam}: measured on the haft, {ext:.0f} px long, one gauntlet "
+                       f"{GAUNTLET_PX:.0f} px inset at each end")
     return out
 
 
@@ -985,8 +1178,8 @@ if __name__ == "__main__":
 
     print(f"rows checked: {rows}")
     print(f"gate failures: {len(failures)}")
-    for line in containment_unrecorded():
-        print("  cannot evaluate containment: " + line)
+    for line in containment_report():
+        print("  containment: " + line)
     for f in failures[:12]:
         print("  " + f)
     spans.sort(key=lambda s: s["travel"])

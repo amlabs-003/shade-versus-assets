@@ -300,4 +300,9 @@ if __name__ == "__main__":
     print(f"derived mismatches: {len(derived_bad)}")
     for row in derived_bad[:40]:
         print("  ", row[0], row[1], row[2], "file", row[3], "derived", row[4])
+    # Containment is not a number in a prompt, so the stamp check cannot see it: one line per family,
+    # naming how the hands were measured against the weapon or why they could not be. A family that is
+    # neither measured nor exempted by name is a hole in the gate, not a pass.
+    for line in L.containment_report():
+        print("containment: " + line)
     sys.exit(1 if (bad or compact_bad or derived_bad) else 0)
