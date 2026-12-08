@@ -60,6 +60,43 @@ rather than failed: the gate cannot see it.
 There is no loop-closure quantity. The wrap step, frame N back to frame 1, is an adjacent step
 and is measured against the same adjacent tolerance as every other step.
 
+## Precision
+
+The band centroid is deterministic and exact under translation. Repeating a measurement returns
+identical values, and shifting a frame by 1, 2, 5, 10, 20 or 50 px moves the reported centroid by
+exactly that amount, residual under 0.001 px.
+
+It is not insensitive to the choices around it. Moving `ALPHA_MIN` between 8 and 64 moves the hips
+centroid by up to 0.4 px and the figure height by up to 2 px, and the figure height is the
+denominator of every fractional tolerance. So a verdict that rests on less than about half a pixel
+is a margin, not a verdict: shadow_blade WALK fails its legs rule by 0.3 px, which is inside that
+band, and it is recorded as a margin case rather than a failure.
+
+## Provisional verdicts
+
+Every verdict is provisional on the family-scale re-cut, and the table is
+`manifests/motion_verdicts_2026-12-09.json` with that stated in its own header. Tolerances are
+fractions of figure height, and figure height is about to move: the library height came out at
+about 768 px against rows now measuring 851 to 901, and the library height is itself provisional
+because the widest content is clipped. Re-run the table after the first family is re-cut and diff
+the verdicts.
+
+## Unavailable bands, and partial judgement
+
+A gated band that is unavailable makes the row unjudged on that band. For ground and air rows
+(death, get_up, jump, fall, hit) the row is still judged on the bands that are available, and the
+gap is named, because the legs band is the one a carried weapon cannot enter and it is enough to
+judge direction and reversal count. A row with no usable gated band is listed as unjudged and
+counted in no total.
+
+## Library finding: a hold in this library is not a hold
+
+Both block rows fail their class by roughly four times the amplitude a planted hold allows
+(soul_reaper 99.6 px against 26.9, void_spear 128.4 against 26.3 on a 876 px figure). That is a
+finding about the library rather than about two rows: the holds were drawn as small moves. Main
+also reported on 2026-12-09 that void_spear BLOCK clips on all four cells, so that row is failed
+twice over and for two different reasons.
+
 ## The lesson this gate exists to carry
 
 A gate calibrated only on accepted rows will pass whatever the accepted rows happened to be.

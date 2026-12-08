@@ -1,0 +1,1725 @@
+{
+ "what": "every drawn row judged against its animation class, latest version of each row",
+ "measured_by": "task agent, 2026-12-09, NERO/tools/band_motion.py",
+ "PROVISIONAL": "every verdict here is provisional on the family-scale re-cut and must be re-run after the first family is re-cut and the verdicts diffed. The tolerances are fractions of figure height and figure height is about to move: the library height came out at about 768 px against rows now measuring 851 to 901, and that library height is itself provisional because the widest content is clipped. A row that passes today on 6 percent of 900 px can fail after the re-cut on 6 percent of a smaller figure",
+ "precision": "the band centroid is deterministic and exact under translation: repeating a measurement returns identical values, and shifting a frame by 1, 2, 5, 10, 20 and 50 px moves the reported centroid by that amount with a residual under 0.001 px. Its sensitivity to the alpha threshold (ALPHA_MIN between 8 and 64) is up to 0.4 px on the hips band and 2 px on figure height, which is the same order as the smallest margin any row carries. A verdict resting on less than half a pixel is therefore a margin, not a verdict. A row whose whole failure is under half a pixel is reported as MARGIN, not FAIL: shadow_blade WALK is the only one",
+ "counts": {
+  "FAIL": 13,
+  "PASS": 17,
+  "MARGIN": 1
+ },
+ "rows": [
+  {
+   "family": "doom_axe",
+   "animation": "IDLE",
+   "version": "v03",
+   "row_class": "idle",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+   "figure_height_px": 900,
+   "bands": {
+    "head": {
+     "worst_step_px": 20.8,
+     "reversals": 3,
+     "wrap_step_px": 11.8,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 11.2,
+     "reversals": 4,
+     "wrap_step_px": 8.8,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 8.3,
+     "reversals": 1,
+     "wrap_step_px": 3.8,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 13.4,
+     "reversals": 3,
+     "wrap_step_px": 0.0,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 15.8,
+     "reversals": 3,
+     "wrap_step_px": 3.2,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "legs 15.8 vs 5",
+    "hips 13.4 vs 5",
+    "head 3 vs 1",
+    "shoulder 4 vs 1"
+   ]
+  },
+  {
+   "family": "doom_axe",
+   "animation": "WALK",
+   "version": "v01",
+   "row_class": "walk",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
+   "figure_height_px": 900,
+   "bands": {
+    "head": {
+     "worst_step_px": 21.7,
+     "reversals": 1,
+     "wrap_step_px": 21.7,
+     "unavailable_frames": [
+      2,
+      3,
+      5,
+      6
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 18.1,
+     "reversals": 3,
+     "wrap_step_px": 18.1,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 18.0,
+     "reversals": 3,
+     "wrap_step_px": 6.7,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 22.6,
+     "reversals": 3,
+     "wrap_step_px": 3.5,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 10.8,
+     "reversals": 3,
+     "wrap_step_px": 0.2,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "shadow_blade",
+   "animation": "IDLE",
+   "version": "v01",
+   "row_class": "idle",
+   "strip": "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png",
+   "figure_height_px": 901,
+   "bands": {
+    "head": {
+     "worst_step_px": 96.4,
+     "reversals": 4,
+     "wrap_step_px": 40.8,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 65.4,
+     "reversals": 3,
+     "wrap_step_px": 20.5,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 28.4,
+     "reversals": 4,
+     "wrap_step_px": 4.8,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 33.3,
+     "reversals": 3,
+     "wrap_step_px": 21.5,
+     "unavailable_frames": [
+      6
+     ]
+    },
+    "legs": {
+     "worst_step_px": 27.5,
+     "reversals": 3,
+     "wrap_step_px": 20.8,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "legs 27.5 vs 5",
+    "hips 33.3 vs 5",
+    "head 4 vs 1",
+    "shoulder 3 vs 1"
+   ]
+  },
+  {
+   "family": "shadow_blade",
+   "animation": "WALK",
+   "version": "v01",
+   "row_class": "walk",
+   "strip": "NERO/anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png",
+   "figure_height_px": 901,
+   "bands": {
+    "head": {
+     "worst_step_px": 162.3,
+     "reversals": 5,
+     "wrap_step_px": 94.8,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 42.2,
+     "reversals": 3,
+     "wrap_step_px": 7.0,
+     "unavailable_frames": [
+      6,
+      8
+     ]
+    },
+    "torso": {
+     "worst_step_px": 39.7,
+     "reversals": 2,
+     "wrap_step_px": 14.6,
+     "unavailable_frames": [
+      6,
+      7,
+      8
+     ]
+    },
+    "hips": {
+     "worst_step_px": 42.2,
+     "reversals": 3,
+     "wrap_step_px": 9.5,
+     "unavailable_frames": [
+      6,
+      8
+     ]
+    },
+    "legs": {
+     "worst_step_px": 54.4,
+     "reversals": 6,
+     "wrap_step_px": 10.8,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "MARGIN",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "legs 54.4 vs 54.1"
+   ],
+   "margin_note": "fails by 0.3 px, inside the measure's own sensitivity (0.4 px on the hips centroid, 2 px on figure height); recorded as a margin case and re-judged after the re-cut, not as a failure"
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "ATTACK_1",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_1_6x1024_v01.png",
+   "figure_height_px": 851,
+   "bands": {
+    "head": {
+     "worst_step_px": 262.4,
+     "reversals": 1,
+     "wrap_step_px": 262.4,
+     "unavailable_frames": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 41.6,
+     "reversals": 1,
+     "wrap_step_px": 41.6,
+     "unavailable_frames": [
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    "torso": {
+     "worst_step_px": 88.6,
+     "reversals": 1,
+     "wrap_step_px": 35.5,
+     "unavailable_frames": [
+      4,
+      5
+     ]
+    },
+    "hips": {
+     "worst_step_px": 188.5,
+     "reversals": 1,
+     "wrap_step_px": 134.6,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 125.2,
+     "reversals": 1,
+     "wrap_step_px": 125.2,
+     "unavailable_frames": [
+      3,
+      4
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "ATTACK_2",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_2_8x1024_v01.png",
+   "figure_height_px": 728,
+   "bands": {
+    "head": {
+     "worst_step_px": 145.2,
+     "reversals": 1,
+     "wrap_step_px": 145.2,
+     "unavailable_frames": [
+      3,
+      5,
+      6,
+      7
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 294.8,
+     "reversals": 4,
+     "wrap_step_px": 141.3,
+     "unavailable_frames": [
+      3,
+      5
+     ]
+    },
+    "torso": {
+     "worst_step_px": 47.4,
+     "reversals": 2,
+     "wrap_step_px": 36.7,
+     "unavailable_frames": [
+      3,
+      5,
+      6,
+      8
+     ]
+    },
+    "hips": {
+     "worst_step_px": 73.0,
+     "reversals": 1,
+     "wrap_step_px": 4.0,
+     "unavailable_frames": [
+      1,
+      4,
+      6
+     ]
+    },
+    "legs": {
+     "worst_step_px": 165.8,
+     "reversals": 5,
+     "wrap_step_px": 122.3,
+     "unavailable_frames": [
+      1,
+      7
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "BLOCK",
+   "version": "v01",
+   "row_class": "block",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_v01.png",
+   "figure_height_px": 898,
+   "bands": {
+    "head": {
+     "worst_step_px": 45.6,
+     "reversals": 1,
+     "wrap_step_px": 35.1,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 338.5,
+     "reversals": 3,
+     "wrap_step_px": 297.1,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 185.4,
+     "reversals": 1,
+     "wrap_step_px": 185.4,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 99.6,
+     "reversals": 1,
+     "wrap_step_px": 99.6,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "legs": {
+     "worst_step_px": 97.1,
+     "reversals": 3,
+     "wrap_step_px": 28.1,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "hips 99.6 vs 26.9",
+    "legs 97.1 vs 26.9"
+   ]
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "DEATH",
+   "version": "v01",
+   "row_class": "death",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_DEATH_6x1024_v01.png",
+   "figure_height_px": 797,
+   "bands": {
+    "head": {
+     "worst_step_px": 55.2,
+     "reversals": 1,
+     "wrap_step_px": 55.2,
+     "unavailable_frames": [
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 51.3,
+     "reversals": 3,
+     "wrap_step_px": 26.0,
+     "unavailable_frames": [
+      5,
+      6
+     ]
+    },
+    "torso": {
+     "worst_step_px": null,
+     "reversals": null,
+     "wrap_step_px": null,
+     "unavailable_frames": [
+      1,
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    "hips": {
+     "worst_step_px": 76.4,
+     "reversals": 1,
+     "wrap_step_px": 32.2,
+     "unavailable_frames": [
+      4,
+      5,
+      6
+     ]
+    },
+    "legs": {
+     "worst_step_px": 129.9,
+     "reversals": 2,
+     "wrap_step_px": 53.7,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "legs 2 vs 1"
+   ]
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "FALL",
+   "version": "v01",
+   "row_class": "fall",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_FALL_4x1024_v01.png",
+   "figure_height_px": 807,
+   "bands": {
+    "head": {
+     "worst_step_px": 10.3,
+     "reversals": 2,
+     "wrap_step_px": 2.0,
+     "unavailable_frames": [
+      4
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 7.0,
+     "reversals": 1,
+     "wrap_step_px": 7.0,
+     "unavailable_frames": [
+      1,
+      4
+     ]
+    },
+    "torso": {
+     "worst_step_px": 46.2,
+     "reversals": 1,
+     "wrap_step_px": 46.2,
+     "unavailable_frames": [
+      1,
+      4
+     ]
+    },
+    "hips": {
+     "worst_step_px": 21.5,
+     "reversals": 1,
+     "wrap_step_px": 17.5,
+     "unavailable_frames": [
+      4
+     ]
+    },
+    "legs": {
+     "worst_step_px": 82.1,
+     "reversals": 1,
+     "wrap_step_px": 82.1,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "GET_UP",
+   "version": "v01",
+   "row_class": "get_up",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_GET_UP_5x1024_v01.png",
+   "figure_height_px": 804,
+   "bands": {
+    "head": {
+     "worst_step_px": 27.5,
+     "reversals": 1,
+     "wrap_step_px": 27.5,
+     "unavailable_frames": [
+      5
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 52.1,
+     "reversals": 3,
+     "wrap_step_px": 38.2,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": null,
+     "reversals": null,
+     "wrap_step_px": null,
+     "unavailable_frames": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    "hips": {
+     "worst_step_px": 12.8,
+     "reversals": 1,
+     "wrap_step_px": 12.8,
+     "unavailable_frames": [
+      1,
+      2
+     ]
+    },
+    "legs": {
+     "worst_step_px": 39.1,
+     "reversals": 1,
+     "wrap_step_px": 8.7,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "HIT",
+   "version": "v01",
+   "row_class": "hit",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_HIT_3x1024_v01.png",
+   "figure_height_px": 862,
+   "bands": {
+    "head": {
+     "worst_step_px": 20.0,
+     "reversals": 1,
+     "wrap_step_px": 20.0,
+     "unavailable_frames": [
+      3
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 20.4,
+     "reversals": 1,
+     "wrap_step_px": 20.4,
+     "unavailable_frames": [
+      3
+     ]
+    },
+    "torso": {
+     "worst_step_px": null,
+     "reversals": null,
+     "wrap_step_px": null,
+     "unavailable_frames": [
+      1,
+      2
+     ]
+    },
+    "hips": {
+     "worst_step_px": 54.8,
+     "reversals": 1,
+     "wrap_step_px": 54.8,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 29.8,
+     "reversals": 1,
+     "wrap_step_px": 26.1,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "IDLE",
+   "version": "v01",
+   "row_class": "idle",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v01.png",
+   "figure_height_px": 865,
+   "bands": {
+    "head": {
+     "worst_step_px": 19.2,
+     "reversals": 4,
+     "wrap_step_px": 3.2,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 16.8,
+     "reversals": 3,
+     "wrap_step_px": 0.8,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 20.6,
+     "reversals": 2,
+     "wrap_step_px": 7.2,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 15.0,
+     "reversals": 1,
+     "wrap_step_px": 5.6,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 14.4,
+     "reversals": 1,
+     "wrap_step_px": 11.1,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "legs 14.4 vs 5",
+    "hips 15.0 vs 5",
+    "head 4 vs 1",
+    "shoulder 3 vs 1"
+   ]
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "JUMP",
+   "version": "v01",
+   "row_class": "jump",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_JUMP_6x1024_v01.png",
+   "figure_height_px": 786,
+   "bands": {
+    "head": {
+     "worst_step_px": 108.5,
+     "reversals": 1,
+     "wrap_step_px": 55.7,
+     "unavailable_frames": [
+      1,
+      3,
+      6
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 84.7,
+     "reversals": 3,
+     "wrap_step_px": 43.9,
+     "unavailable_frames": [
+      6
+     ]
+    },
+    "torso": {
+     "worst_step_px": 100.6,
+     "reversals": 1,
+     "wrap_step_px": 56.5,
+     "unavailable_frames": [
+      3,
+      4
+     ]
+    },
+    "hips": {
+     "worst_step_px": 106.2,
+     "reversals": 2,
+     "wrap_step_px": 27.3,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 68.2,
+     "reversals": 1,
+     "wrap_step_px": 68.2,
+     "unavailable_frames": [
+      1,
+      5,
+      6
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "RUN",
+   "version": "v01",
+   "row_class": "run",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_RUN_8x1024_v01.png",
+   "figure_height_px": 894,
+   "bands": {
+    "head": {
+     "worst_step_px": 43.1,
+     "reversals": 2,
+     "wrap_step_px": 43.1,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 45.8,
+     "reversals": 2,
+     "wrap_step_px": 45.8,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 48.8,
+     "reversals": 4,
+     "wrap_step_px": 24.6,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 58.3,
+     "reversals": 4,
+     "wrap_step_px": 19.0,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 69.6,
+     "reversals": 6,
+     "wrap_step_px": 30.7,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "SPECIAL_ATTACK",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png",
+   "figure_height_px": 882,
+   "bands": {
+    "head": {
+     "worst_step_px": 137.7,
+     "reversals": 1,
+     "wrap_step_px": 137.7,
+     "unavailable_frames": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 237.8,
+     "reversals": 1,
+     "wrap_step_px": 28.6,
+     "unavailable_frames": [
+      1,
+      3,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    "torso": {
+     "worst_step_px": 35.5,
+     "reversals": 1,
+     "wrap_step_px": 35.5,
+     "unavailable_frames": [
+      2,
+      3,
+      4,
+      8,
+      9,
+      10
+     ]
+    },
+    "hips": {
+     "worst_step_px": 131.8,
+     "reversals": 3,
+     "wrap_step_px": 131.8,
+     "unavailable_frames": [
+      1,
+      2,
+      9
+     ]
+    },
+    "legs": {
+     "worst_step_px": 96.8,
+     "reversals": 6,
+     "wrap_step_px": 23.1,
+     "unavailable_frames": [
+      9,
+      10
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "VICTORY",
+   "version": "v01",
+   "row_class": "victory",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_VICTORY_6x1024_v01.png",
+   "figure_height_px": 811,
+   "bands": {
+    "head": {
+     "worst_step_px": 69.4,
+     "reversals": 1,
+     "wrap_step_px": 69.4,
+     "unavailable_frames": [
+      1,
+      3
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 4.0,
+     "reversals": 1,
+     "wrap_step_px": 4.0,
+     "unavailable_frames": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "torso": {
+     "worst_step_px": null,
+     "reversals": null,
+     "wrap_step_px": null,
+     "unavailable_frames": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    "hips": {
+     "worst_step_px": 105.2,
+     "reversals": 1,
+     "wrap_step_px": 105.2,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 54.6,
+     "reversals": 1,
+     "wrap_step_px": 54.6,
+     "unavailable_frames": [
+      1
+     ]
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "hips 105.2 vs 64.9"
+   ]
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "WALK",
+   "version": "v01",
+   "row_class": "walk",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_WALK_8x1024_v01.png",
+   "figure_height_px": 893,
+   "bands": {
+    "head": {
+     "worst_step_px": 43.2,
+     "reversals": 3,
+     "wrap_step_px": 32.6,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 25.1,
+     "reversals": 4,
+     "wrap_step_px": 20.7,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 26.3,
+     "reversals": 5,
+     "wrap_step_px": 14.7,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 19.2,
+     "reversals": 3,
+     "wrap_step_px": 3.8,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 19.1,
+     "reversals": 1,
+     "wrap_step_px": 14.2,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "twin_fangs",
+   "animation": "RUN",
+   "version": "v01",
+   "row_class": "run",
+   "strip": "NERO/anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png",
+   "figure_height_px": 901,
+   "bands": {
+    "head": {
+     "worst_step_px": 110.8,
+     "reversals": 3,
+     "wrap_step_px": 37.0,
+     "unavailable_frames": [
+      1,
+      3,
+      7
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 83.4,
+     "reversals": 1,
+     "wrap_step_px": 42.0,
+     "unavailable_frames": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "torso": {
+     "worst_step_px": 53.2,
+     "reversals": 4,
+     "wrap_step_px": 48.8,
+     "unavailable_frames": [
+      4
+     ]
+    },
+    "hips": {
+     "worst_step_px": 35.2,
+     "reversals": 3,
+     "wrap_step_px": 35.2,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "legs": {
+     "worst_step_px": 112.0,
+     "reversals": 4,
+     "wrap_step_px": 98.1,
+     "unavailable_frames": [
+      4
+     ]
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "legs 112.0 vs 90.1"
+   ]
+  },
+  {
+   "family": "void_spear",
+   "animation": "ATTACK_1",
+   "version": "v02",
+   "row_class": "attack",
+   "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v02.png",
+   "figure_height_px": 900,
+   "bands": {
+    "head": {
+     "worst_step_px": null,
+     "reversals": null,
+     "wrap_step_px": null,
+     "unavailable_frames": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": null,
+     "reversals": null,
+     "wrap_step_px": null,
+     "unavailable_frames": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    "torso": {
+     "worst_step_px": 157.5,
+     "reversals": 1,
+     "wrap_step_px": 157.5,
+     "unavailable_frames": [
+      1,
+      2,
+      4,
+      6
+     ]
+    },
+    "hips": {
+     "worst_step_px": 85.4,
+     "reversals": 4,
+     "wrap_step_px": 77.7,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 60.2,
+     "reversals": 2,
+     "wrap_step_px": 11.9,
+     "unavailable_frames": [
+      6
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "void_spear",
+   "animation": "ATTACK_2",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_2_8x1024_v01.png",
+   "figure_height_px": 898,
+   "bands": {
+    "head": {
+     "worst_step_px": 329.9,
+     "reversals": 1,
+     "wrap_step_px": 329.9,
+     "unavailable_frames": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      8
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 219.6,
+     "reversals": 3,
+     "wrap_step_px": 189.6,
+     "unavailable_frames": [
+      1,
+      2,
+      8
+     ]
+    },
+    "torso": {
+     "worst_step_px": 80.3,
+     "reversals": 5,
+     "wrap_step_px": 11.6,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 51.5,
+     "reversals": 1,
+     "wrap_step_px": 51.5,
+     "unavailable_frames": [
+      7,
+      8
+     ]
+    },
+    "legs": {
+     "worst_step_px": 62.3,
+     "reversals": 5,
+     "wrap_step_px": 32.6,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "void_spear",
+   "animation": "BLOCK",
+   "version": "v01",
+   "row_class": "block",
+   "strip": "NERO/anim/void_spear/anim_void_spear_BLOCK_4x1024_v01.png",
+   "figure_height_px": 876,
+   "bands": {
+    "head": {
+     "worst_step_px": 52.7,
+     "reversals": 1,
+     "wrap_step_px": 52.7,
+     "unavailable_frames": [
+      1,
+      2
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 124.5,
+     "reversals": 1,
+     "wrap_step_px": 60.2,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "torso": {
+     "worst_step_px": 45.6,
+     "reversals": 1,
+     "wrap_step_px": 45.6,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "hips": {
+     "worst_step_px": 128.4,
+     "reversals": 1,
+     "wrap_step_px": 13.8,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 91.3,
+     "reversals": 1,
+     "wrap_step_px": 33.1,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "hips 128.4 vs 26.3",
+    "legs 91.3 vs 26.3"
+   ]
+  },
+  {
+   "family": "void_spear",
+   "animation": "DEATH",
+   "version": "v01",
+   "row_class": "death",
+   "strip": "NERO/anim/void_spear/anim_void_spear_DEATH_6x1024_v01.png",
+   "figure_height_px": 812,
+   "bands": {
+    "head": {
+     "worst_step_px": 121.6,
+     "reversals": 2,
+     "wrap_step_px": 121.6,
+     "unavailable_frames": [
+      1,
+      2
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 48.3,
+     "reversals": 1,
+     "wrap_step_px": 14.5,
+     "unavailable_frames": [
+      1,
+      6
+     ]
+    },
+    "torso": {
+     "worst_step_px": 117.8,
+     "reversals": 2,
+     "wrap_step_px": 117.8,
+     "unavailable_frames": [
+      1,
+      2
+     ]
+    },
+    "hips": {
+     "worst_step_px": 54.5,
+     "reversals": 1,
+     "wrap_step_px": 54.5,
+     "unavailable_frames": [
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    "legs": {
+     "worst_step_px": 62.5,
+     "reversals": 1,
+     "wrap_step_px": 62.5,
+     "unavailable_frames": [
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "void_spear",
+   "animation": "FALL",
+   "version": "v01",
+   "row_class": "fall",
+   "strip": "NERO/anim/void_spear/anim_void_spear_FALL_4x1024_v01.png",
+   "figure_height_px": 875,
+   "bands": {
+    "head": {
+     "worst_step_px": 10.1,
+     "reversals": 1,
+     "wrap_step_px": 10.1,
+     "unavailable_frames": [
+      2,
+      4
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 30.9,
+     "reversals": 1,
+     "wrap_step_px": 30.9,
+     "unavailable_frames": [
+      2,
+      4
+     ]
+    },
+    "torso": {
+     "worst_step_px": 58.2,
+     "reversals": 1,
+     "wrap_step_px": 58.2,
+     "unavailable_frames": [
+      3,
+      4
+     ]
+    },
+    "hips": {
+     "worst_step_px": 90.6,
+     "reversals": 1,
+     "wrap_step_px": 90.6,
+     "unavailable_frames": [
+      4
+     ]
+    },
+    "legs": {
+     "worst_step_px": 17.5,
+     "reversals": 1,
+     "wrap_step_px": 17.5,
+     "unavailable_frames": [
+      3,
+      4
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "void_spear",
+   "animation": "GET_UP",
+   "version": "v01",
+   "row_class": "get_up",
+   "strip": "NERO/anim/void_spear/anim_void_spear_GET_UP_5x1024_v01.png",
+   "figure_height_px": 897,
+   "bands": {
+    "head": {
+     "worst_step_px": 32.3,
+     "reversals": 2,
+     "wrap_step_px": 32.3,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 31.3,
+     "reversals": 2,
+     "wrap_step_px": 31.3,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 22.6,
+     "reversals": 2,
+     "wrap_step_px": 18.5,
+     "unavailable_frames": [
+      4,
+      5
+     ]
+    },
+    "hips": {
+     "worst_step_px": null,
+     "reversals": null,
+     "wrap_step_px": null,
+     "unavailable_frames": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    "legs": {
+     "worst_step_px": 27.0,
+     "reversals": 1,
+     "wrap_step_px": 19.2,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [
+    "hips"
+   ],
+   "failed_rules": []
+  },
+  {
+   "family": "void_spear",
+   "animation": "HIT",
+   "version": "v01",
+   "row_class": "hit",
+   "strip": "NERO/anim/void_spear/anim_void_spear_HIT_3x1024_v01.png",
+   "figure_height_px": 900,
+   "bands": {
+    "head": {
+     "worst_step_px": 101.0,
+     "reversals": 2,
+     "wrap_step_px": 68.3,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 116.4,
+     "reversals": 2,
+     "wrap_step_px": 98.0,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 171.3,
+     "reversals": 1,
+     "wrap_step_px": 171.3,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "hips": {
+     "worst_step_px": 93.6,
+     "reversals": 2,
+     "wrap_step_px": 81.7,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 138.0,
+     "reversals": 1,
+     "wrap_step_px": 138.0,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "hips 2 vs 1"
+   ]
+  },
+  {
+   "family": "void_spear",
+   "animation": "IDLE",
+   "version": "v01",
+   "row_class": "idle",
+   "strip": "NERO/anim/void_spear/anim_void_spear_IDLE_6x1024_v01.png",
+   "figure_height_px": 897,
+   "bands": {
+    "head": {
+     "worst_step_px": 17.7,
+     "reversals": 3,
+     "wrap_step_px": 17.5,
+     "unavailable_frames": [
+      1,
+      2
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 10.2,
+     "reversals": 1,
+     "wrap_step_px": 9.8,
+     "unavailable_frames": [
+      1,
+      2,
+      4
+     ]
+    },
+    "torso": {
+     "worst_step_px": 28.0,
+     "reversals": 1,
+     "wrap_step_px": 28.0,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 45.3,
+     "reversals": 3,
+     "wrap_step_px": 45.3,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 38.1,
+     "reversals": 1,
+     "wrap_step_px": 38.1,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "legs 38.1 vs 5",
+    "hips 45.3 vs 5",
+    "head 3 vs 1"
+   ]
+  },
+  {
+   "family": "void_spear",
+   "animation": "JUMP",
+   "version": "v01",
+   "row_class": "jump",
+   "strip": "NERO/anim/void_spear/anim_void_spear_JUMP_6x1024_v01.png",
+   "figure_height_px": 677,
+   "bands": {
+    "head": {
+     "worst_step_px": 398.7,
+     "reversals": 2,
+     "wrap_step_px": 31.3,
+     "unavailable_frames": [
+      2,
+      5
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 262.2,
+     "reversals": 2,
+     "wrap_step_px": 22.3,
+     "unavailable_frames": [
+      2,
+      5
+     ]
+    },
+    "torso": {
+     "worst_step_px": 167.5,
+     "reversals": 1,
+     "wrap_step_px": 167.5,
+     "unavailable_frames": [
+      4,
+      6
+     ]
+    },
+    "hips": {
+     "worst_step_px": 177.1,
+     "reversals": 1,
+     "wrap_step_px": 177.1,
+     "unavailable_frames": [
+      4,
+      5,
+      6
+     ]
+    },
+    "legs": {
+     "worst_step_px": 64.3,
+     "reversals": 1,
+     "wrap_step_px": 56.0,
+     "unavailable_frames": [
+      5,
+      6
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "void_spear",
+   "animation": "RUN",
+   "version": "v01",
+   "row_class": "run",
+   "strip": "NERO/anim/void_spear/anim_void_spear_RUN_8x1024_v01.png",
+   "figure_height_px": 898,
+   "bands": {
+    "head": {
+     "worst_step_px": 176.7,
+     "reversals": 3,
+     "wrap_step_px": 176.7,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 145.2,
+     "reversals": 1,
+     "wrap_step_px": 145.2,
+     "unavailable_frames": [
+      1,
+      5
+     ]
+    },
+    "torso": {
+     "worst_step_px": 86.9,
+     "reversals": 3,
+     "wrap_step_px": 86.9,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "hips": {
+     "worst_step_px": 197.1,
+     "reversals": 5,
+     "wrap_step_px": 197.1,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 92.2,
+     "reversals": 3,
+     "wrap_step_px": 92.2,
+     "unavailable_frames": [
+      4
+     ]
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "hips 197.1 vs 89.8",
+    "legs 92.2 vs 89.8"
+   ]
+  },
+  {
+   "family": "void_spear",
+   "animation": "SPECIAL_ATTACK",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/void_spear/anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png",
+   "figure_height_px": 841,
+   "bands": {
+    "head": {
+     "worst_step_px": 273.7,
+     "reversals": 1,
+     "wrap_step_px": 273.7,
+     "unavailable_frames": [
+      1,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 21.7,
+     "reversals": 1,
+     "wrap_step_px": 16.9,
+     "unavailable_frames": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      10
+     ]
+    },
+    "torso": {
+     "worst_step_px": 79.4,
+     "reversals": 5,
+     "wrap_step_px": 72.0,
+     "unavailable_frames": [
+      8
+     ]
+    },
+    "hips": {
+     "worst_step_px": 73.5,
+     "reversals": 7,
+     "wrap_step_px": 73.5,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 89.0,
+     "reversals": 5,
+     "wrap_step_px": 89.0,
+     "unavailable_frames": [
+      4
+     ]
+    }
+   },
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": []
+  },
+  {
+   "family": "void_spear",
+   "animation": "VICTORY",
+   "version": "v01",
+   "row_class": "victory",
+   "strip": "NERO/anim/void_spear/anim_void_spear_VICTORY_6x1024_v01.png",
+   "figure_height_px": 895,
+   "bands": {
+    "head": {
+     "worst_step_px": 12.7,
+     "reversals": 1,
+     "wrap_step_px": 12.7,
+     "unavailable_frames": [
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 189.3,
+     "reversals": 1,
+     "wrap_step_px": 189.3,
+     "unavailable_frames": [
+      5,
+      6
+     ]
+    },
+    "torso": {
+     "worst_step_px": 33.2,
+     "reversals": 0,
+     "wrap_step_px": 33.0,
+     "unavailable_frames": [
+      1,
+      2,
+      4
+     ]
+    },
+    "hips": {
+     "worst_step_px": 65.9,
+     "reversals": 2,
+     "wrap_step_px": 4.2,
+     "unavailable_frames": [
+      2
+     ]
+    },
+    "legs": {
+     "worst_step_px": 56.1,
+     "reversals": 1,
+     "wrap_step_px": 24.3,
+     "unavailable_frames": [
+      1,
+      2
+     ]
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "hips 2 vs 1"
+   ]
+  },
+  {
+   "family": "void_spear",
+   "animation": "WALK",
+   "version": "v01",
+   "row_class": "walk",
+   "strip": "NERO/anim/void_spear/anim_void_spear_WALK_8x1024_v01.png",
+   "figure_height_px": 874,
+   "bands": {
+    "head": {
+     "worst_step_px": 6.9,
+     "reversals": 1,
+     "wrap_step_px": 6.9,
+     "unavailable_frames": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 34.6,
+     "reversals": 1,
+     "wrap_step_px": 34.6,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 26.9,
+     "reversals": 4,
+     "wrap_step_px": 26.9,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 58.3,
+     "reversals": 1,
+     "wrap_step_px": 58.3,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 62.1,
+     "reversals": 3,
+     "wrap_step_px": 62.1,
+     "unavailable_frames": []
+    }
+   },
+   "verdict": "FAIL",
+   "unjudged_bands": [],
+   "failed_rules": [
+    "hips 58.3 vs 52.4",
+    "legs 62.1 vs 52.4"
+   ]
+  }
+ ]
+}

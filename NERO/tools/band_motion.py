@@ -105,6 +105,7 @@ CLASS_RULES = {
             "legs": {"max_reversals": 1, "reason": "same: the legs fold once and stay"},
         },
         "counted": {},
+        "partial_ok": True,
         "derived_from": "the requirement of the animation: death moves down and ends still. Travel size is not gated, because a fall is supposed to be large",
     },
     "get_up": {
@@ -113,6 +114,7 @@ CLASS_RULES = {
             "legs": {"max_reversals": 1, "reason": "same"},
         },
         "counted": {},
+        "partial_ok": True,
         "derived_from": "the requirement of the animation: one direction upward",
     },
     "jump": {
@@ -121,6 +123,7 @@ CLASS_RULES = {
             "legs": {"max_reversals": 2, "reason": "same: the legs extend once and fold once"},
         },
         "counted": {},
+        "partial_ok": True,
         "derived_from": "the requirement of the animation: up then down, one arc",
     },
     "fall": {
@@ -129,6 +132,7 @@ CLASS_RULES = {
             "legs": {"max_reversals": 1, "reason": "same"},
         },
         "counted": {},
+        "partial_ok": True,
         "derived_from": "the requirement of the animation: one direction down, feet off the ground",
     },
     "hit": {
@@ -137,6 +141,7 @@ CLASS_RULES = {
             "legs": {"max_reversals": 1, "reason": "same"},
         },
         "counted": {},
+        "partial_ok": True,
         "derived_from": "the requirement of the animation: one displacement and a return",
     },
     "block": {
@@ -300,7 +305,12 @@ def verdict(row_class, res):
             out["checks"].append({"band": band, "kind": "unjudged", "pass": False,
                                   "unavailable": True,
                                   "reason": "the band is unavailable on this row (empty, or its mass left the row median by more than 20 percent), so the rule cannot be judged rather than being failed"})
-            out["unjudged"] = True
+            if rules.get("partial_ok"):
+                # ground and air rows: the legs band is the one a carried weapon cannot enter, so
+                # the row is judged on the bands that are available and the gap is named
+                out.setdefault("unjudged_bands", []).append(band)
+            else:
+                out["unjudged"] = True
             continue
         if "max_reversals" in rule:
             val = st.get("reversals")
