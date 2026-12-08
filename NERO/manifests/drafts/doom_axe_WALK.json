@@ -50,6 +50,39 @@
     "f02_first": "axe butt hung below the feet, so the frame could not sit on the baseline: sole at 1023 against a baseline of 968"
   },
   "basis": "measured",
-  "open": "weapon_gate and the matte on the strip; strip still outside the repo at /downloads/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
-  "frames_note": "f02 re-drawn with the landmark and frame-edge clauses"
+  "open": "the row needs re-drawing whole on the pool with the landmark wording, and the peak travel runs about half again as far as the spec at the start of the row",
+  "frames_note": "f02 re-drawn with the landmark and frame-edge clauses",
+  "status": "in progress: 2 of 8 frames captured with the landmark carry wording",
+  "prompt_change": {
+    "commit": "be144bd",
+    "what": "the carry is stated as a landmark in body units per frame, not as a pixel coordinate and not as \"carried across the body\"",
+    "example_f01": "Carry: the axe head's centre 0.9 hand-widths in front of the chest, the row's start; the row peaks at 2.0 at f05, never behind the shoulder.",
+    "unit": "one hand-width = 160 px at the master scale, measured off the gauntlet"
+  },
+  "frames_captured": [
+    {
+      "frame": "f01",
+      "file": "f01_raw.webp",
+      "bytes": 230124,
+      "dims": "1376x1824",
+      "format": "WEBP",
+      "sha256": "fdd89963bc7d5be6b1eaf71868112b130d4f18dcd55a19002c79aa10dde90799",
+      "derived_x": 150,
+      "normalised_x": 257,
+      "check": "right side, 107 px over the 90 tolerance"
+    },
+    {
+      "frame": "f02",
+      "file": "f02_raw.webp",
+      "bytes": 254204,
+      "dims": "1376x1824",
+      "format": "WEBP",
+      "sha256": "a024252f4a050f0d34348f032f7d897d04f2d715a1ba54a123615bcac59c86fa",
+      "derived_x": 179,
+      "normalised_x": 238,
+      "check": "right side, inside tolerance"
+    }
+  ],
+  "gap": "f03 to f08 not captured: drawn but only the 900x1200 render ever reached the DOM",
+  "capture_route": "read the img src out of the DOM, curl it from the workspace; HTTP 200 image/webp 1376x1824; full size appears on the first send after a fresh page load and not on later sends in the same session"
 }
