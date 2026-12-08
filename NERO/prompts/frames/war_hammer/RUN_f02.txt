@@ -5,7 +5,13 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for RUN: head carried back, torso pitched
-This frame is the flight moment of the sequence.
+
+POSE: flight.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +30.4 raised forward, elbow 57.4 flexed, wrist 401 px above the ground line; far arm: shoulder +30.4, elbow 57.4, wrist 401 px above the ground line; hip 22.3 flexed, knee 27.4 flexed, head pitched +2.0; front foot 61 px ahead of the body centre line, back foot -61 px behind it, weight over the front foot; weapon head at x=370 px from the body centre line, y=206 px above the ground line, travelling +38 px horizontally and +34 px vertically from the previous frame.
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
 
 Weapon: the War Hammer, heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections. Grip: two-handed, both hands on the haft with leverage-appropriate spacing.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

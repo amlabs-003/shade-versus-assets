@@ -47,22 +47,36 @@ families is eight chances to drift.
 
 ## Frame prompts must name joints, not moods
 
-Mood text ("the breath in moment", "a small weight shift") returns near-identical frames. The fix is
-to write each frame as explicit limb and angle instructions, with the identity block byte-identical
-across the row:
+Mood text ("the breath in moment", "a small weight shift") returns near-identical frames: the
+browser test returned four frames of one pose at 0.86 to 0.96 silhouette overlap from exactly that
+wording.
 
-- shoulder height and rotation
-- elbow angles, left and right
-- wrist and haft grip height
-- hip and knee flexion, front and rear leg
-- foot placement
-- head pitch
-- how far the weapon head travels between frames, in px
+The convention is the weapons lane's LIMB SPEC block, adopted from `b2efdfc` so both lanes write the
+same thing. Every frame prompt carries one LIMB SPEC line, and the pose comes from those numbers
+rather than from a mood word:
 
-`prompts/frames/doom_axe/limb_idle_f01..f06.txt` is the worked example, six frames of one idle loop
-with extremes far enough apart that the model has something to act on. This pattern is the standard
-for every row from here, not only Doom Axe idle. The older `frames/<family>/<ANIMATION>_f<NN>.txt`
-files carry a mood sentence; upgrade a row to the limb pattern as it is generated.
+- near arm: shoulder raise in degrees from neutral, elbow flexion, wrist height above the ground line
+- far arm: the same three numbers, on the same phase for a two-handed grip, a quarter phase behind
+  for a dual-wield family
+- hip and knee flexion, head pitch
+- front foot px ahead of the body centre line, back foot px behind it, and which foot carries the
+  weight
+- weapon head x from the centre line and y above the ground line, plus its travel in px from the
+  previous frame
+
+Angles are degrees from the neutral joint, lengths are px, the ground line is y=968 and the centre
+line is x=512.
+
+The numbers are not typed per frame. `tools/limb_spec.py` holds an arc profile per animation (a start
+and an extreme value per joint) and a drive curve that says how far through the arc a frame sits: a
+loop swings out and back, a swing dips into an anticipation frame and then snaps, a rise climbs. All
+320 frame prompts under `prompts/frames/` are generated from it, so every frame of every row carries
+different numbers.
+
+`python3 NERO/tools/limb_spec.py` prints the row check: for all 52 rows it reports the weapon head
+travel and the shoulder span, and lists any row whose numbers barely move. A row below 140 px of
+weapon travel or 12 degrees of shoulder swing is too still to animate and must be fixed in the arc
+profile, not in the prompt text.
 
 Both `README.md` and `prompts/README.md` are written by `build_docs.py` and `build_prompts.py`, so
 this note is deliberately a separate file: a generator run will not overwrite it.

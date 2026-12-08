@@ -21,3 +21,9 @@ Two rules are baked into every file because both cost a day to rediscover:
 2. One pose per generation for any wide-motion row. Rows that crowd produce overlapping neighbours and
    the split drags a second pair of legs into a frame, so wide-motion animation is written as single
    poses for `build_anim_sheets.py` to compose.
+3. Every frame carries a LIMB SPEC line of numbers: shoulder raise, elbow flexion, wrist height above
+   the ground line, hip and knee flexion, head pitch, front and back foot positions either side of the
+   centre line, which foot carries the weight, and the weapon head position plus its travel in px from
+   the previous frame. The numbers come from an arc profile per animation in `tools/limb_spec.py`, so
+   every frame of every row carries different values. Mood-only frame text returns near-identical
+   frames, which is a row that passes every static check and does not animate.

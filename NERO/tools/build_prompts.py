@@ -8,6 +8,7 @@ effect layers, and one prompt per frame for the families with no art yet.
 Run from the repo root:  python3 NERO/tools/build_prompts.py
 Writes under NERO/prompts/<group>/... and prints a count per group.
 """
+import limb_spec
 import os, sys, json, textwrap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -218,6 +219,8 @@ for fam_id in FAMILIES:
         phases = PHASES.get(anim, [f"pose {i + 1}" for i in range(frames)])
         for i in range(frames):
             phase = phases[i] if i < len(phases) else f"pose {i + 1}"
+            spec = limb_spec.frame_spec(anim, frames, fam_id, i)
+            limb = limb_spec.limb_line(spec, i, frames)
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -225,7 +228,13 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for {anim}: {choreo.get(anim, '')}
-This frame is the {phase} moment of the sequence.
+
+POSE: {phase}.
+{limb}
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
 
 Weapon: the {fam['name']}, {fam['construction']}. Grip: {fam['hands']}-handed, {fam['grip']}.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
@@ -268,6 +277,12 @@ Two rules are baked into every file because both cost a day to rediscover:
 2. One pose per generation for any wide-motion row. Rows that crowd produce overlapping neighbours and
    the split drags a second pair of legs into a frame, so wide-motion animation is written as single
    poses for `build_anim_sheets.py` to compose.
+3. Every frame carries a LIMB SPEC line of numbers: shoulder raise, elbow flexion, wrist height above
+   the ground line, hip and knee flexion, head pitch, front and back foot positions either side of the
+   centre line, which foot carries the weight, and the weapon head position plus its travel in px from
+   the previous frame. The numbers come from an arc profile per animation in `tools/limb_spec.py`, so
+   every frame of every row carries different values. Mood-only frame text returns near-identical
+   frames, which is a row that passes every static check and does not animate.
 """
 write("README.md", index)
 print(json.dumps(counts, indent=1))

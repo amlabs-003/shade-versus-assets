@@ -5,7 +5,13 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for DEATH: stagger back, the Doom Axe swinging loose, then collapse with it falling across the body
-This frame is the one knee moment of the sequence.
+
+POSE: one knee.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +11.2 raised forward, elbow 93.6 flexed, wrist 350 px above the ground line; far arm: shoulder +11.2, elbow 93.6, wrist 350 px above the ground line; hip 30.0 flexed, knee 43.8 flexed, head pitched -2.2; front foot 58 px ahead of the body centre line, back foot -58 px behind it, weight over the front foot; weapon head at x=280 px from the body centre line, y=137 px above the ground line, travelling -12 px horizontally and -26 px vertically from the previous frame.
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
 
 Weapon: the Doom Axe, heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt. Grip: two-handed, both hands on the haft for leverage.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

@@ -5,7 +5,13 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for ATTACK_2: heavy horizontal swing with a full hip turn
-This frame is the carry moment of the sequence.
+
+POSE: carry.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +105.1 raised forward, elbow 40.4 flexed, wrist 607 px above the ground line; far arm: shoulder +105.1, elbow 40.4, wrist 607 px above the ground line; hip 36.0 flexed, knee 47.8 flexed, head pitched +19.8; front foot 117 px ahead of the body centre line, back foot -108 px behind it, weight over the front foot; weapon head at x=787 px from the body centre line, y=480 px above the ground line, travelling +99 px horizontally and +48 px vertically from the previous frame.
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
 
 Weapon: the War Hammer, heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections. Grip: two-handed, both hands on the haft with leverage-appropriate spacing.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

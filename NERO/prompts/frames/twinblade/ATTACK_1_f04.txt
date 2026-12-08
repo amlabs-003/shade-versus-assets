@@ -5,7 +5,13 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for ATTACK_1: controlled rotation with one leading end
-This frame is the contact moment of the sequence.
+
+POSE: contact.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +89.5 raised forward, elbow 43.9 flexed, wrist 568 px above the ground line; far arm: shoulder +89.5, elbow 43.9, wrist 568 px above the ground line; hip 27.6 flexed, knee 38.6 flexed, head pitched +14.7; front foot 92 px ahead of the body centre line, back foot -85 px behind it, weight over the front foot; weapon head at x=674 px from the body centre line, y=424 px above the ground line, travelling +153 px horizontally and +53 px vertically from the previous frame.
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
 
 Weapon: the Twinblade, one connected double-ended weapon, two identical straight blades joined by a central wrapped grip. Grip: two-handed, both hands on the central grip, both ends connected and visible.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

@@ -5,7 +5,13 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for FALL: airborne with both claws pulled back and open, ready to rake on landing
-This frame is the spread moment of the sequence.
+
+POSE: spread.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +55.0 raised forward, elbow 83.5 flexed, wrist 506 px above the ground line; far arm: shoulder +60.1, elbow 89.7, wrist 521 px above the ground line; hip 27.2 flexed, knee 43.8 flexed, head pitched +9.5; front foot 75 px ahead of the body centre line, back foot -82 px behind it, weight over the back foot; weapon head at x=439 px from the body centre line, y=342 px above the ground line, travelling +87 px horizontally and +70 px vertically from the previous frame.
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
 
 Weapon: the War Claws, matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers. Grip: two-handed, no handle: each assembly mounts to its hand and forearm, both hands move independently.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

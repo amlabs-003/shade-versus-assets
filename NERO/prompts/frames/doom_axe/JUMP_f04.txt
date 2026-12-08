@@ -5,7 +5,13 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for JUMP: crouch with the Doom Axe pulled in close, then launch keeping the far end clear of the ground
-This frame is the apex moment of the sequence.
+
+POSE: apex.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +63.6 raised forward, elbow 56.4 flexed, wrist 522 px above the ground line; far arm: shoulder +63.6, elbow 56.4, wrist 522 px above the ground line; hip 36.8 flexed, knee 52.2 flexed, head pitched +9.2; front foot 76 px ahead of the body centre line, back foot -76 px behind it, weight over the front foot; weapon head at x=436 px from the body centre line, y=389 px above the ground line, travelling +49 px horizontally and +39 px vertically from the previous frame.
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
 
 Weapon: the Doom Axe, heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt. Grip: two-handed, both hands on the haft for leverage.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

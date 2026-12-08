@@ -5,7 +5,13 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for ATTACK_1: rapid rake with one hand then the other
-This frame is the load moment of the sequence.
+
+POSE: load.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +45.3 raised forward, elbow 87.0 flexed, wrist 453 px above the ground line; far arm: shoulder +73.4, elbow 59.6, wrist 526 px above the ground line; hip 11.2 flexed, knee 18.2 flexed, head pitched +2.2; front foot 49 px ahead of the body centre line, back foot -48 px behind it, weight over the front foot; weapon head at x=371 px from the body centre line, y=319 px above the ground line, travelling -58 px horizontally and -20 px vertically from the previous frame.
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
 
 Weapon: the War Claws, matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers. Grip: two-handed, no handle: each assembly mounts to its hand and forearm, both hands move independently.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

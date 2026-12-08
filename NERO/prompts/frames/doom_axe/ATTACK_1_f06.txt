@@ -5,7 +5,13 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for ATTACK_1: powerful diagonal chop
-This frame is the recover moment of the sequence.
+
+POSE: recover.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +112.0 raised forward, elbow 22.0 flexed, wrist 626 px above the ground line; far arm: shoulder +112.0, elbow 22.0, wrist 626 px above the ground line; hip 36.0 flexed, knee 49.0 flexed, head pitched +21.0; front foot 114 px ahead of the body centre line, back foot -104 px behind it, weight over the front foot; weapon head at x=828 px from the body centre line, y=478 px above the ground line, travelling +47 px horizontally and +17 px vertically from the previous frame.
+THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
+match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
+even if it looks good. Every frame in this row carries different numbers, so a row generated from
+these prompts animates instead of repeating one pose.
 
 Weapon: the Doom Axe, heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt. Grip: two-handed, both hands on the haft for leverage.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
