@@ -782,3 +782,22 @@ was re-drawn. The clause that goes with the landmark rule:
 
 This is a frame-edge rule for every row, not just walk frames. An idle frame with a lowered hammer or
 a resting blade will hit it first.
+
+## Muse output is 900x1200, which is under the pack's 1024 bar (2026-12-08 22:28)
+
+Measured on the doom_axe WALK frames in the thread: every generated frame comes back 900x1200. In the
+thread it renders as a 288x288 thumbnail; the full-size viewer shows a 1280x1440 CSS render of an
+880x1168 image, which is upscaled display rather than more pixels. A page screenshot is viewport-bound
+(1280x720 here) and captures that upscaled render.
+
+So the short side of anything Muse produces is 900. No capture route changes that: canvas, screenshot or
+browser download all stop at the pixels the browser holds. Muse is usable for a handful of frames on a
+good night, not for a library whose assets are 1024 on the short side.
+
+Two capture facts from the same night, both expensive and both worth not relearning:
+
+  - a fresh generation is held as a `blob:` and swapped to the CDN within about a second, and sometimes
+    never appears as a blob at all. Canvas capture is a race that is not always winnable.
+  - once it is CDN-served the canvas is tainted, and a CORS-anonymous reload of the CDN url errors, so
+    canvas is closed for CDN images. The site's Download button writes to the cloud browser's own disk,
+    which no tool here can read, and `screenshot --save` returned no path.
