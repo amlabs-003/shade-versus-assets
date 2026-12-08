@@ -1,4 +1,4 @@
 NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, flat painted, no cel lines. Grip: both hands closed around the haft, haft behind the fingers and in front of the palm, every finger curled over the front, both thumbs on the near side, axe head below both hands with clear space between the lower hand and the head, never a hand open or beside the weapon, never the haft crossing a palm. Blade: edge faces the direction the figure faces, right of frame, spine toward the body. Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, shins, torn skirt, shadowed face.
-war_hammer ATTACK_2 f2/8: second arc, hips rotated.
+war_hammer ATTACK_2 f2/8: horizontal swing, hips rotated.
 Limb: lead hand 197,692 rear hand 172,494, haft +7.3deg; shoulders +35.5/+35.5 elbows 91.2/91.2; hip 11.2 knee 18.4 head -1.6; front foot 46px back foot -44px weight front; weapon head x=206 y=761, travel -48 x -15 y.
 Weapon: two-handed war hammer, block head; glow red and ember orange.

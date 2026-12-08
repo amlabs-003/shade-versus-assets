@@ -19,6 +19,25 @@ import nero_data as D
 
 PROMPTS = os.path.join(N, "prompts")
 
+# The two-handed families carry a pose profile per animation (limb_spec.AXE_OVERRIDES), so their
+# animation context and grip wording come from that profile. A mood line such as "axe head low and
+# outside the leg" fights the shoulder rest, and "two-handed" fights a one-hand idle frame.
+GUARD_CTX = {
+    "IDLE": "shoulder rest: one hand closed on the haft under the head, head laid back behind the "
+            "shoulder, butt of the haft forward and low, off hand free",
+    "WALK": "two hands on the haft, guard carried lower than the attack rows, head up and forward",
+    "RUN": "two hands on the haft, guard carried lower than the attack rows, head up and forward, "
+           "edge clear of the body",
+    "ATTACK_1": "two-handed guard: lead hand under the head, rear hand a third of the way up the haft, "
+                "hands about a forearm apart, head above shoulder height, edge forward",
+    "ATTACK_2": "two-handed guard: lead hand under the head, rear hand a third of the way up the haft, "
+                "hands about a forearm apart, head above shoulder height, edge forward",
+    "SPECIAL_ATTACK": "two-handed guard: lead hand under the head, rear hand a third of the way up the "
+                      "haft, hands about a forearm apart, head above shoulder height, edge forward",
+}
+GUARD_GRIP_ONE = ("one hand closed on the haft under the head, haft behind the fingers and in front of "
+                  "the palm, every finger curled over the front, thumb on the near side, the other hand free")
+
 # ---------------------------------------------------------------- shared blocks
 STUDIO = """Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
@@ -229,13 +248,21 @@ for fam_id in FAMILIES:
             phase = phases[i] if i < len(phases) else f"pose {i + 1}"
             spec = limb_spec.frame_spec(anim, frames, fam_id, i)
             limb = limb_spec.limb_line(spec, i, frames)
+            profiled = fam_id in limb_spec.AXE_FAMILIES
+            ctx = GUARD_CTX.get(anim, choreo.get(anim, '')) if profiled else choreo.get(anim, '')
+            if profiled and spec["hands"] == 1:
+                grip = GUARD_GRIP_ONE
+            elif fam["grip"].startswith("no handle"):
+                grip = fam["grip"]
+            else:
+                grip = f"{fam['hands']}-handed, {fam['grip']}"
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for {anim}: {choreo.get(anim, '')}
+Animation context for {anim}: {ctx}
 
 POSE: {phase}.
 {limb}
@@ -244,7 +271,7 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the {fam['name']}, {fam['construction']}. Grip: {fam['hands']}-handed, {fam['grip']}.
+Weapon: the {fam['name']}, {fam['construction']}. Grip: {grip}.
 The weapon's own glow is {GLOW[fam_id]}; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
@@ -279,7 +306,7 @@ prompts cannot drift from the contracts they serve.
   from `weapon_manifest.json`, drawn to composite over the weapon without hiding it.
 - `frames/<family>/<ANIMATION>_f<NN>.txt` - one prompt per frame, 80 per family, for the four families
   with no art yet: Doom Axe, War Hammer, War Claws, Twinblade. 320 files.
-- `compact/frames/<family>/<ANIMATION>_f<NN>.txt` - the same 320 frames under 900 characters each, for
+- `compact/frames/<family>/<ANIMATION>_f<NN>.txt` - the same 320 frames under 1,000 characters each, for
   an image surface whose composer cannot take the full prompt. Written by
   `tools/build_prompts_compact.py`; the pose numbers are identical to the full prompts frame for frame.
 

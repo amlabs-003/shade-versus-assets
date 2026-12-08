@@ -38,36 +38,49 @@ LIMIT = 1000
 
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
 
-# fixed header: identity and surface rules in as few words as will hold
-HEADER = ("NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, "
-          "flat painted, no cel lines. "
-          "Grip: both hands closed around the haft, haft behind the fingers and in front of the palm, "
-          "every finger curled over the front, both thumbs on the near side, axe head below both hands "
-          "with clear space between the lower hand and the head, never a hand open or beside the "
-          "weapon, never the haft crossing a palm. "
-          "Blade: edge faces the direction the figure faces, right of frame, spine toward the "
-          "body. "
-          "Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, "
-          "shins, torn skirt, shadowed face.")
+# fixed header: identity and surface rules in as few words as will hold. The grip and blade clauses
+# are the family's own, because a haft grip is wrong for the claws and for the staff.
+HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, "
+            "flat painted, no cel lines. ")
 
-GRIP_TWO = ("Grip: both hands closed around the haft, haft behind the fingers and in front of the palm, "
-            "every finger curled over the front, both thumbs on the near side, axe head below both hands "
-            "with clear space between the lower hand and the head, never a hand open or beside the "
-            "weapon, never the haft crossing a palm. ")
+AXE_GRIP_TWO = ("Grip: both hands closed around the haft, haft behind the fingers and in front of the "
+                "palm, every finger curled over the front, both thumbs on the near side, axe head below "
+                "both hands with clear space between the lower hand and the head, never a hand open or "
+                "beside the weapon, never the haft crossing a palm. ")
+AXE_GRIP_ONE = ("Grip: one hand closed around the haft under the head, haft behind the fingers and in "
+                "front of the palm, every finger curled over the front, thumb on the near side, never a "
+                "hand open or beside the weapon, never the haft crossing a palm. ")
+CLAW_GRIP = ("Grip: both hands open, each claw assembly strapped to its own hand and forearm, three "
+             "blades past the fingers, nothing gripped in a fist. ")
+STAFF_GRIP = ("Grip: both hands closed around the central grip, one end forward and one behind, neither "
+              "hand off the weapon, the haft never crossing a palm. ")
 
-# the idle rest is one hand on the haft, so its grip clause says so
-GRIP_ONE = ("Grip: one hand closed around the haft under the head, haft behind the fingers and in front "
-            "of the palm, every finger curled over the front, thumb on the near side, never a hand open "
-            "or beside the weapon, never the haft crossing a palm. ")
+BLADE_EDGE = ("Blade: edge faces the direction the figure faces, right of frame, spine toward the body. ")
+BLADE_CLAW = ("Blade: the blades point the way the hand faces, never through the palm. ")
+IDENTITY = ("Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, "
+            "shins, torn skirt, shadowed face.")
+
+
+def grip_for(fam_id, hands):
+    if fam_id == "war_claws":
+        return CLAW_GRIP
+    if fam_id == "twinblade":
+        return STAFF_GRIP
+    return AXE_GRIP_TWO if hands == 2 else AXE_GRIP_ONE
+
+
+def blade_for(fam_id):
+    return BLADE_CLAW if fam_id == "war_claws" else BLADE_EDGE
+
 
 # two to four words of intent per animation, so the numbers land in the right shape
 INTENT = {
-    "IDLE": "shoulder rest, butt forward and low",
+    "IDLE": "settled stance",
     "WALK": "grounded stride",
     "RUN": "committed sprint, torso pitched forward",
     "BLOCK": "guard held, absorbing",
     "HIT": "impact and recoil",
-    "ATTACK_1": "diagonal chop",
+    "ATTACK_1": "first strike",
     "ATTACK_2": "second arc, hips rotated",
     "SPECIAL_ATTACK": "charged strike, full body",
     "JUMP": "crouch, launch, rise",
@@ -76,6 +89,26 @@ INTENT = {
     "DEATH": "stagger and collapse",
     "VICTORY": "weapon displayed",
 }
+
+# the axe and hammer idle on the shoulder, the claws and the staff do not, so their intent differs
+INTENT_FAM = {
+    "doom_axe": {"IDLE": "shoulder rest, butt forward and low",
+                 "WALK": "guard lower, head up", "RUN": "guard lower, head forward",
+                 "ATTACK_1": "diagonal chop", "SPECIAL_ATTACK": "charged cleave, full body"},
+    "war_hammer": {"IDLE": "shoulder rest, butt forward and low",
+                   "WALK": "guard lower, head up", "RUN": "guard lower, head forward",
+                   "ATTACK_1": "overhead slam", "ATTACK_2": "horizontal swing, hips rotated",
+                   "SPECIAL_ATTACK": "charged slam, full body"},
+    "war_claws": {"IDLE": "guarded, both claws visible", "ATTACK_1": "rapid rake",
+                  "ATTACK_2": "crossing slash", "SPECIAL_ATTACK": "alternating claw flurry"},
+    "twinblade": {"IDLE": "ready, one end forward and low", "ATTACK_1": "controlled rotation",
+                  "ATTACK_2": "alternating ends", "SPECIAL_ATTACK": "spin sequence, accelerating"},
+}
+
+
+def intent_for(fam_id, anim):
+    return INTENT_FAM.get(fam_id, {}).get(anim, INTENT.get(anim, ""))
+
 
 # family colour for the weapon glow, and a short weapon phrase
 GLOW = {
@@ -90,11 +123,13 @@ SHORT_WEAPON = {
     "war_claws": "paired wrist-mounted claws",
     "twinblade": "double-bladed staff, two-handed at the centre",
 }
+ANGLE_LABEL = {"war_claws": "hand angle"}
+HEAD_LABEL = {"war_claws": "claw tip"}
 
 
 def compact_prompt(fam_id, anim, frames, i):
     spec = limb_spec.frame_spec(anim, frames, fam_id, i)
-    head = HEADER if spec["hands"] == 2 else HEADER.replace(GRIP_TWO, GRIP_ONE)
+    head = HEAD_PRE + grip_for(fam_id, spec["hands"]) + blade_for(fam_id) + IDENTITY
     if spec["travel"] is None:
         travel = "first frame, sets the row head"
     else:
@@ -108,12 +143,12 @@ def compact_prompt(fam_id, anim, frames, i):
 
     return (
         f"{head}\n"
-        f"{fam_id} {anim} f{i + 1}/{frames}: {INTENT.get(anim, '')}.\n"
-        f"Limb: {hands}, haft {spec['haft']:+.1f}deg; shoulders "
+        f"{fam_id} {anim} f{i + 1}/{frames}: {intent_for(fam_id, anim)}.\n"
+        f"Limb: {hands}, {ANGLE_LABEL.get(fam_id, 'haft')} {spec['haft']:+.1f}deg; shoulders "
         f"+{spec['sh']:.1f}/+{spec['fsh']:.1f} elbows {spec['el']:.1f}/{spec['fel']:.1f}; "
         f"hip {spec['hip']:.1f} knee {spec['knee']:.1f} head {spec['head']:+.1f}; "
         f"front foot {spec['ff']}px back foot {spec['fb']}px weight {spec['weight']}; "
-        f"weapon head x={spec['wx']} y={spec['wy']}, {travel}.\n"
+        f"{HEAD_LABEL.get(fam_id, 'weapon head')} x={spec['wx']} y={spec['wy']}, {travel}.\n"
         f"Weapon: {SHORT_WEAPON[fam_id]}; glow {GLOW[fam_id]}."
     )
 
@@ -154,12 +189,12 @@ def _parse_compact(line):
     el = re.search(r"elbows ([\d.]+)/([\d.]+)", line)
     body = re.search(r"hip ([\d.]+) knee ([\d.]+) head ([+-][\d.]+)", line)
     feet = re.search(r"front foot (-?\d+)px back foot (-?\d+)px weight (\w+)", line)
-    head = re.search(r"weapon head x=(-?\d+) y=(-?\d+)", line)
+    head = re.search(r"(?:weapon head|claw tip) x=(-?\d+) y=(-?\d+)", line)
     travel = re.search(r"travel ([+-]\d+) x ([+-]\d+) y", line)
     return dict(
         lead=(int(hands.group(1)), int(hands.group(2))) if hands else None,
         rear=(int(rear.group(1)), int(rear.group(2))) if rear else None,
-        haft=float(re.search(r"haft ([+-]?[\d.]+)deg", line).group(1)),
+        haft=float(re.search(r"(?:haft|hand angle) ([+-]?[\d.]+)deg", line).group(1)),
         sh=float(sh.group(1)), el=float(el.group(1)),
         fsh=float(sh.group(2)), fel=float(el.group(2)),
         hip=float(body.group(1)), knee=float(body.group(2)), head=float(body.group(3)),
@@ -179,8 +214,10 @@ def check():
             lengths.append(len(p))
             if len(p) > LIMIT:
                 problems.append(f"{fam} {anim} f{i + 1}: {len(p)} chars")
-            for channel in ("lead hand ", "haft ", "shoulders ", "elbows ", "hip ", "knee ", "head ",
-                            "front foot ", "back foot ", "weight ", "weapon head x=", "Grip:", "Blade:"):
+            channels = ("lead hand ", f"{ANGLE_LABEL.get(fam, 'haft')} ", "shoulders ", "elbows ",
+                        "hip ", "knee ", "head ", "front foot ", "back foot ", "weight ",
+                        f"{HEAD_LABEL.get(fam, 'weapon head')} x=", "Grip:", "Blade:")
+            for channel in channels:
                 if channel not in p:
                     problems.append(f"{fam} {anim} f{i + 1}: missing {channel.strip()}")
     lengths.sort()

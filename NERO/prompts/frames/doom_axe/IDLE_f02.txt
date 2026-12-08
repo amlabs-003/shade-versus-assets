@@ -4,7 +4,7 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for IDLE: strong balanced stance, axe head low and outside the leg
+Animation context for IDLE: shoulder rest: one hand closed on the haft under the head, head laid back behind the shoulder, butt of the haft forward and low, off hand free
 
 POSE: breath in.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=-150 y=673, one hand only on the haft, the rear hand free, haft -31.5 degrees from vertical; near arm: shoulder +15.0 raised forward, elbow 94.1 flexed; far arm: shoulder +15.0, elbow 94.1; hip 10.1 flexed, knee 13.7 flexed, head pitched +6.1; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=-187 px from the body centre line, y=733 px above the ground line, travelling +21 px horizontally and +21 px vertically from the previous frame.
@@ -13,7 +13,7 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Doom Axe, heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt. Grip: two-handed, both hands on the haft for leverage.
+Weapon: the Doom Axe, heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt. Grip: one hand closed on the haft under the head, haft behind the fingers and in front of the palm, every finger curled over the front, thumb on the near side, the other hand free.
 The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

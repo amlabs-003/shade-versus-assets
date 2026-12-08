@@ -1,4 +1,4 @@
 NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, flat painted, no cel lines. Grip: both hands closed around the haft, haft behind the fingers and in front of the palm, every finger curled over the front, both thumbs on the near side, axe head below both hands with clear space between the lower hand and the head, never a hand open or beside the weapon, never the haft crossing a palm. Blade: edge faces the direction the figure faces, right of frame, spine toward the body. Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, shins, torn skirt, shadowed face.
-doom_axe WALK f8/8: grounded stride.
+doom_axe WALK f8/8: guard lower, head up.
 Limb: lead hand 141,606 rear hand 98,411, haft +12.5deg; shoulders +13.7/+13.7 elbows 69.2/69.2; hip 9.7 knee 14.1 head +1.4; front foot 22px back foot -22px weight front; weapon head x=156 y=674, travel -50 x -29 y.
 Weapon: two-handed battle axe, crescent head, butt spike; glow red and ember orange.

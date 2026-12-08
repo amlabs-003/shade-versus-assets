@@ -4,7 +4,7 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for ATTACK_2: horizontal cleave with a distinct arc and body movement
+Animation context for ATTACK_2: two-handed guard: lead hand under the head, rear hand a third of the way up the haft, hands about a forearm apart, head above shoulder height, edge forward
 
 POSE: peak.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=455 y=796, rear hand x=357 y=621, hands a forearm apart on the haft, haft +29.2 degrees from vertical; near arm: shoulder +81.9 raised forward, elbow 57.3 flexed; far arm: shoulder +81.9, elbow 57.3; hip 27.7 flexed, knee 38.0 flexed, head pitched +12.7; front foot 93 px ahead of the body centre line, back foot -87 px behind it, weight over the front foot; weapon head at x=489 px from the body centre line, y=857 px above the ground line, travelling +136 px horizontally and +43 px vertically from the previous frame.

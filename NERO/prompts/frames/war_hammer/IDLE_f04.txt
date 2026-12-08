@@ -4,7 +4,7 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for IDLE: grounded heavy stance, head resting low, both hands set
+Animation context for IDLE: shoulder rest: one hand closed on the haft under the head, head laid back behind the shoulder, butt of the haft forward and low, off hand free
 
 POSE: small weight shift.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=-104 y=696, one hand only on the haft, the rear hand free, haft -26.3 degrees from vertical; near arm: shoulder +25.4 raised forward, elbow 111.0 flexed; far arm: shoulder +25.4, elbow 111.0; hip 16.6 flexed, knee 23.4 flexed, head pitched +12.6; front foot 59 px ahead of the body centre line, back foot -59 px behind it, weight over the front foot; weapon head at x=-135 px from the body centre line, y=759 px above the ground line, travelling +7 px horizontally and +7 px vertically from the previous frame.
@@ -13,7 +13,7 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the War Hammer, heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections. Grip: two-handed, both hands on the haft with leverage-appropriate spacing.
+Weapon: the War Hammer, heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections. Grip: one hand closed on the haft under the head, haft behind the fingers and in front of the palm, every finger curled over the front, thumb on the near side, the other hand free.
 The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

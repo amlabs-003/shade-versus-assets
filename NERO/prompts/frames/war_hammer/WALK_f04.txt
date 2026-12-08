@@ -4,7 +4,7 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for WALK: heavy deliberate steps, head carried low
+Animation context for WALK: two hands on the haft, guard carried lower than the attack rows, head up and forward
 
 POSE: up.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=255 y=681, rear hand x=171 y=499, hands a forearm apart on the haft, haft +24.7 degrees from vertical; near arm: shoulder +30.3 raised forward, elbow 98.9 flexed; far arm: shoulder +30.3, elbow 98.9; hip 26.3 flexed, knee 41.2 flexed, head pitched +10.1; front foot 114 px ahead of the body centre line, back foot -114 px behind it, weight over the front foot; weapon head at x=284 px from the body centre line, y=745 px above the ground line, travelling +55 px horizontally and +33 px vertically from the previous frame.

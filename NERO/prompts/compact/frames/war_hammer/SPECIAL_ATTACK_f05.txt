@@ -1,4 +1,4 @@
 NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, flat painted, no cel lines. Grip: both hands closed around the haft, haft behind the fingers and in front of the palm, every finger curled over the front, both thumbs on the near side, axe head below both hands with clear space between the lower hand and the head, never a hand open or beside the weapon, never the haft crossing a palm. Blade: edge faces the direction the figure faces, right of frame, spine toward the body. Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, shins, torn skirt, shadowed face.
-war_hammer SPECIAL_ATTACK f5/10: charged strike, full body.
+war_hammer SPECIAL_ATTACK f5/10: charged slam, full body.
 Limb: lead hand 336,756 rear hand 369,559, haft -9.5deg; shoulders +51.3/+51.3 elbows 75.2/75.2; hip 18.7 knee 27.9 head +2.8; front foot 68px back foot -64px weight front; weapon head x=324 y=825, travel +231 x +65 y.
 Weapon: two-handed war hammer, block head; glow red and ember orange.
