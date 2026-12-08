@@ -1976,7 +1976,41 @@
    "animation": "WALK",
    "ruling": "PASS",
    "by": "main, 2026-12-09",
-   "reason": "fails the legs rule by 0.5 px on a clean band, which is 6.06 percent of figure height against a 6 percent allowance; the allowance is gait kinematics at 3 percent doubled by judgement, so the row is not redrawn over one hundredth of a percentage point"
+   "reason": "fails the legs rule by 0.5 px on a clean band, which is 6.06 percent of figure height against a 6 percent allowance; the allowance is gait kinematics at 3 percent doubled by judgement, so the row is not redrawn over one hundredth of a percentage point",
+   "reversed": "main, 2026-12-09, same night",
+   "reversal_reason": "the overrule rested on the only failure the frame box could show, legs by 0.5 px on a clean band, which is inside the instrument sensitivity. On the body-placed bands the hips band is judged rather than unavailable and the row fails by 37 px, 91.0 against 54.0, with legs at 54.4 against 54.0. A ruling made on a margin does not survive the margin disappearing",
+   "ruling_now": "FAIL",
+   "sequence": [
+    {
+     "step": 1,
+     "measure": "frame box",
+     "numbers": "legs 54.5 against 54.0, 6.06 percent against 6 percent",
+     "verdict": "FAIL",
+     "note": "inside the instrument sensitivity"
+    },
+    {
+     "step": 2,
+     "measure": "frame box, main overrule",
+     "numbers": "legs 54.5 against 54.0",
+     "verdict": "PASS",
+     "note": "a redraw spent on one hundredth of a percentage point would be spent on the doubled judgement"
+    },
+    {
+     "step": 3,
+     "measure": "body box",
+     "numbers": "hips 91.0 against 54.0, legs 54.4 against 54.0",
+     "verdict": "FAIL",
+     "note": "the hips band is judged on the body box; the margin the overrule rested on is gone"
+    },
+    {
+     "step": 4,
+     "measure": "main reversal",
+     "numbers": "hips 91.0 against 54.0",
+     "verdict": "FAIL",
+     "note": "the doubling is still the weakest number in the class rules and no longer decides this row: it fails on any reading of it"
+    }
+   ],
+   "doubling_note": "the walk allowance is 3 percent measured gait kinematics doubled by judgement. The doubling stays recorded as the weak link in the class rules, and it decides nothing here: 91.0 against 54.0 fails on any reading of the second 3 percent"
   }
  ],
  "verdict_changes_after_contamination_rule": [

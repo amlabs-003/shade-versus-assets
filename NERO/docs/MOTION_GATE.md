@@ -265,12 +265,25 @@ comparable, and comparing them produces a confident defect on a frame that is fi
 ## The weak link in the walk class
 
 The walk allowance is 6 percent of figure height: 3 percent from gait kinematics, doubled by
-judgement for skirt and plate. The first 3 percent is a measurement; the second is not. It should
-be revisited when a walk is genuinely redrawn, rather than hardened by being quoted.
+judgement for skirt and plate. The first 3 percent is a measurement; the second is not. It is still
+the weakest number in the class rules and should be revisited when a walk is genuinely redrawn,
+rather than hardened by being quoted.
 
-shadow_blade WALK fails the legs rule by 0.5 px on a clean band, which is 6.06 percent against the
-6 percent allowance. Main ruled on 2026-12-09 that the row passes, because a redraw spent on one
-hundredth of a percentage point would be spent on the doubled judgement rather than on the row.
+It no longer decides anything for shadow_blade WALK. The sequence is kept because it shows evidence
+changing rather than a decision wobbling:
+
+- On the frame box the row failed the legs rule by 0.5 px, 54.5 against 54.0, which is 6.06 percent
+  against the 6 percent allowance. That is inside the instrument's sensitivity, and main ruled on
+  2026-12-09 that the row passes, on the ground that a redraw spent on one hundredth of a percentage
+  point would be spent on the doubled judgement rather than on the row.
+- Bands then moved to the body box, where the hips band is judged instead of unavailable. The row
+  fails hips by 37 px, 91.0 against 54.0, with legs at 54.4 against 54.0. Main reversed the ruling
+  the same night: a ruling made on a margin does not survive the margin disappearing, and the
+  body-placed hips band is the measurement the row should be judged on.
+- The doubling is untouched by either reading: 91.0 against 54.0 fails on any interpretation of the
+  second 3 percent, so the weak link is still the weakest number here without deciding this row.
+
+So the row is a fail, recorded as reversed with both numbers and both reasons.
 
 ## The lesson this gate exists to carry
 
