@@ -329,9 +329,49 @@
    "adjacent_step_px": null,
    "calibration": "not calibrated, deliberately: no idle row in this library is clean, so idle rows are gated on the animated preview until the first master-derived idle exists"
   },
-  "status": "not accepted. It passes the numeric gate (hips wrap 0.0 and worst step 13.4, legs wrap 3.2 and worst step 15.8) and that is exactly why the numeric gate cannot be the whole test for an idle: the numbers do not separate this row from a clean one. It fails on the preview and on the class rule that a leg does not move in an idle",
+  "status": "fails the idle class gate on all four rules: legs worst step 15.8 against 5, hips 13.4 against 5, head three direction changes against one, shoulder four against one. The rules are derived from what an idle must do, not calibrated from shipped rows, so the row is not an idle yet whatever the preview looks like",
   "head_band": "unlike WALK, this row's head band is clean: its alpha mass sits within 4.5 to 10.5 percent of the median across all six frames, so nothing else is in the band and the 20.8 px step there is the head itself moving, which is the jitter",
-  "redraw_held": "redraw held on main's ruling of 2026-12-09, reason mine: six more pool calls draw six more independent renders of the same still pose, which is the mechanism that produced this jitter, so it would buy a different jitter and not less of it"
+  "redraw_held": "redraw held on main's ruling of 2026-12-09, reason mine: six more pool calls draw six more independent renders of the same still pose, which is the mechanism that produced this jitter, so it would buy a different jitter and not less of it",
+  "row_class": "idle",
+  "class_gate": {
+   "passes": false,
+   "derived_from": "the requirement of the animation, not from any shipped row. An idle whose legs move is not an idle with a tolerance problem",
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 15.8,
+     "max_px": 5,
+     "pass": false,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 13.4,
+     "max_px": 5,
+     "pass": false,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "reversals",
+     "value": 3,
+     "max": 1,
+     "pass": false,
+     "reason": "a breath goes out and comes back, which is one direction change"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 4,
+     "max": 1,
+     "pass": false,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    }
+   ]
+  },
+  "gate_lesson": "this row passed the earlier version of the gate, whose numbers all came from shipped rows. A gate calibrated only on accepted rows passes whatever the accepted rows happened to be, so every class needs at least one tolerance derived from what the animation must do"
  },
  "redraw_held": "redraw held on main's ruling of 2026-12-09, and the reason is mine: six more pool calls draw six more independent renders of the same still pose, which is the mechanism that produced this jitter. It would buy a different jitter, not less of it. The row waits for the derived idle that foundation now owns, and a later reader should not assume that six calls would have fixed it"
 }
