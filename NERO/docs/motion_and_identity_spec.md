@@ -98,6 +98,14 @@ catches, and a drift confined to a part no ratio covers, such as a hand.
 
 ## 5. Derived holds
 
+This is the method for every family, not a repair for one. All four families whose idle rows
+were measured fail the idle class rule, in the legs and hips, which are the bands a breath must
+not touch: doom_axe IDLE v01 legs 40.7 and hips 27.4 against 5, shadow_blade 27.5 and 33.3,
+void_spear 38.1 and 45.3. Four independent families failing the same rule in the same bands is
+evidence about the method of drawing a hold, not about four rows. Nothing draws an idle from now
+on. Each family's idle derives from its own master, which keeps the idle weapon-specific because
+the master carries that family's weapon.
+
 IDLE, and the held portion of BLOCK and VICTORY, may be derived from the approved
 master rather than drawn. Six independent renders of a still pose always jitter,
 because each render is an independent guess at the same thing: our idle rows change
@@ -143,8 +151,10 @@ two rows or fewer. And exactly one family has raws in the repo, so exactly one f
 is re-cuttable today; the other four are pasted frames whose raws live in their lanes'
 own workspaces.
 
-soul_reaper DEATH has six delivered frames against five raws. The sixth frame has no raw
-behind it. That is recorded here as an open defect, not a frame count to match.
+soul_reaper DEATH has six delivered frames against five raws. The brief requires six (line 68),
+so the delivered count is right and the raw set is short by one: this is a missing raw, not a
+padded frame, and the sixth frame gets drawn rather than removed. The duplicate check found no
+identical pair in that row, which is consistent with it not having been padded.
 
 ## 7. Raws are published in the same run that draws them
 
@@ -152,3 +162,19 @@ A lane publishes its raws in the same commit that draws them, never at the end o
 lane. One lane's sandbox restarted four times in a night and a row's raws were lost,
 which makes that row un-recuttable and freezes it at whatever rule pasted it. The raws
 are the asset; the sheet is a function of them and the pipeline.
+
+## 8. The walk band of 30 px does not survive its own calibration
+
+The 30 px walk band was calibrated on doom_axe WALK v01, the only drawn walk with a trustworthy
+measurement. Three other families' walks exceed it. Measured against each row's own mean figure
+height:
+
+  doom_axe     figure 845-875, mean 860 | hips 22.6 = 2.6% | legs 10.8 = 1.3%
+  shadow_blade figure 874-883, mean 878 | hips 42.2 = 4.8% | legs 54.4 = 6.2%
+  void_spear   figure 799-813, mean 806 | hips 58.3 = 7.2% | legs 62.1 = 7.7%
+
+As a fraction of figure height the three walks run 2.6 to 7.2 percent on the hips, so there is no
+single band all three support. Either the quietest walk we have set the number, in which case the
+band is a property of one row rather than of the class, or two rows are wrong. Both readings are
+open and neither is settled here. Until the lane re-derives the band as a fraction of figure
+height, WALK's status is ungraded for shadow_blade and void_spear and passed for doom_axe.
