@@ -411,49 +411,85 @@
   },
   "HIT": {
    "frames": 3,
-   "row_class": null,
+   "row_class": "hit",
    "motion_verdict": {
-    "class": null,
-    "known": false
+    "class": "hit",
+    "known": true,
+    "passes": true,
+    "judged": true,
+    "derived_from": "the requirement of the animation: one displacement and a return",
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "max": 1,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "reversals",
+      "value": 1,
+      "max": 1,
+      "pass": true
+     }
+    ]
    },
    "motion_px": {
-    "hips": 93.6,
-    "legs": 138.0,
-    "hips_wrap": 81.7,
+    "hips": 125.4,
+    "legs": 12.7,
+    "hips_wrap": 54.8,
+    "hips_steps": [
+     -125.4,
+     70.6
+    ],
+    "legs_steps": [
+     -12.7,
+     -3.5
+    ],
+    "hips_reversals": 1,
+    "legs_reversals": 1,
     "hips_available": true,
-    "legs_available": true
+    "legs_available": true,
+    "source": "band_motion.report on anim_void_spear_HIT_3x1024_v01.png, class hit from band_motion.CLASS_RULES",
+    "travel_note": "125 px of travel is not a defect on a hit: CLASS_RULES gates a hit on reversals only, and the brief says travel size is not gated, the return is what makes it a hit",
+    "band_note": "head and shoulder bands reported unavailable on frames 1 and 2; neither is gated for the hit class"
    },
    "identity": {
-    "head_w": [
-     237,
-     223,
-     256
-    ],
-    "head_w_spread_pct": 13.9,
+    "method": "direct alpha>64 measure on the pasted cells: crown is the topmost ink row inside the left 60% of the content box, sole the lowest ink row, foot the ink run on the sole line",
     "sole_to_crown": [
-     617,
-     592,
-     498
+     731,
+     766,
+     767
     ],
-    "sole_to_crown_spread_pct": 20.1,
-    "head_w_over_h": [
-     0.384,
-     0.377,
-     0.514
+    "sole_to_crown_spread_pct": 4.7,
+    "foot_len": [
+     59,
+     66,
+     62
     ],
-    "head_w_over_h_spread_pct": 35.7,
-    "pauldron_w": [
-     535,
-     328,
-     387
+    "foot_spread_pct": 11.3,
+    "mass_px": [
+     155256,
+     195219,
+     169495
     ],
-    "pauldron_spread_pct": 53.5
+    "instrument_note": "figure_head.find mis-locks on this row: it returned head_w 97/138/88 and fig_h 702/625/790 (spreads 51.5% and 23.5%) with frame 2's head box at y303 against a true crown at y202, so its old HIT numbers (head_w spread 13.9%, sole_to_crown 20.1%) are not trustworthy either",
+    "scale_note": "frame 1 is 4.7% shorter than frames 2 and 3 by body height and 11.3% by sole-line foot length, inside the 11.8% body-height range the delivered ATTACK_1 row already carries (fit_void_spear.json body_h 850 to 950)"
    },
-   "verdict": "brief-level failure",
-   "verdict_reason": "a clipped cell fails on the brief's no-cropping rule whatever the bands say: cell 3 left+right. Whether the clip is in the raw or in the paste is foundation's test, and it decides redraw against re-paste.",
-   "clip_gate_cells": [
-    "cell 3 left+right"
-   ]
+   "fragments": {
+    "components_per_cell": [
+     1,
+     1,
+     1
+    ],
+    "min_gap_px": null,
+    "note": "no detached component above 40 px in any cell, so nothing to judge against the 10 px line"
+   },
+   "clip_gate_cells": [],
+   "clip_gate_at_paste": 0,
+   "verdict": "pass",
+   "verdict_reason": "nine pasted cells across three rows, clip gate zero on this one, one connected component per cell, and the hit class's only gate (one hips reversal, one legs reversal) passes at 125.4 then 70.6 px of travel"
   },
   "JUMP": {
    "frames": 6,

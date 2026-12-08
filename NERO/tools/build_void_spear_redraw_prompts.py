@@ -72,6 +72,8 @@ def main():
         frames = row["frames"]
         phases = row["phases"]
         for i in range(frames):
+            note = (row.get("frame_notes") or {}).get(str(i + 1))
+            note = f"FRAME NOTE: {note}\n" if note else ""
             s = limb_spec.frame_spec(anim, frames, FAMILY, i)
             limb = limb_spec.limb_line(s, i, frames, family=FAMILY, anim=anim)
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
@@ -91,7 +93,7 @@ The row is judged on that requirement once it is drawn. The frame itself is draw
 below, which are the spec's, not a restatement of the requirement.
 
 POSE: {phases[i]}.
-{limb}
+{note}{limb}
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

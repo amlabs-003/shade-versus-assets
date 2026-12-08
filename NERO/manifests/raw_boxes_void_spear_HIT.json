@@ -1,0 +1,65 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/HIT",
+ "frames_count": 3,
+ "what": "raw figure bounding boxes, one entry per drawn frame, for the family-scale rule foundation owns",
+ "coordinate_system": "raw render pixels, origin top left, x right, y down; every raw is RGBA on transparent, not white-background RGB",
+ "figure_rule": "figure = every pixel whose alpha is above 8. The weapon is part of the figure where it is gripped, so box_h includes the spear tip above the crown; body_h_left60 is the body-only height, crown and sole taken inside the left 60% of the content box, which excludes the spear column",
+ "frames": [
+  {
+   "frame": "01",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "box": [
+    242,
+    14,
+    931,
+    1185
+   ],
+   "box_h": 1172,
+   "box_w": 690,
+   "body_h_left60": 915,
+   "crown_y": 271,
+   "sole_y": 1185
+  },
+  {
+   "frame": "02",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "box": [
+    295,
+    25,
+    1103,
+    1195
+   ],
+   "box_h": 1171,
+   "box_w": 809,
+   "body_h_left60": 959,
+   "crown_y": 236,
+   "sole_y": 1194
+  },
+  {
+   "frame": "03",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "box": [
+    292,
+    5,
+    943,
+    1194
+   ],
+   "box_h": 1190,
+   "box_w": 652,
+   "body_h_left60": 960,
+   "crown_y": 235,
+   "sole_y": 1194
+  }
+ ],
+ "scale_note": "the builder applies one family scale (0.8) to every frame, so the pasted body height is body_h_left60 times 0.8: 731, 766 and 767 px on this row"
+}
