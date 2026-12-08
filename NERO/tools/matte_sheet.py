@@ -35,7 +35,7 @@ ENCLOSED_MIN = 120   # px; the guard against punching a white highlight inside t
 BRIGHT_RING = 200    # mean luminance of the ring around a pocket; brighter than this is glow, not a hole
 
 
-def pockets(near, lab, border_labels, sizes):
+def pockets(near, lab, border_labels, sizes=None, lum=None, min_px=40):
     """Enclosed near-white regions, and the ones that are holes in the weapon rather than highlights.
 
     Border connectivity alone leaves the crescent's hollow opaque, which reads as a white pocket over
@@ -43,25 +43,38 @@ def pockets(near, lab, border_labels, sizes):
     figure around it is dark: a highlight sits inside a bright glow, a hole is enclosed by the blade,
     the haft or the plate. The ring test is what lets a small pocket through without loosening the
     size guard on the glow.
+
+    Vectorised: the ring of every region at once, by greyscale dilation of the label image. The
+    per-region version dilated the whole canvas once per region, which took minutes on a six frame
+    sheet.
     """
-    enclosed = near & ~np.isin(lab, list(border_labels)) if border_labels else near.copy()
     punched = np.zeros_like(near)
     kept = []
+    if not near.any():
+        return punched, kept
+    enclosed = near if not border_labels else near & ~np.isin(lab, list(border_labels))
     if not enclosed.any():
         return punched, kept
     elab, en = ndimage.label(enclosed, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]]))
-    rgb = None
-    for i in range(1, en + 1):
-        reg = elab == i
-        n = int(reg.sum())
-        if n == 0:
+    sizes = ndimage.sum(enclosed, elab, index=range(1, en + 1))
+    if lum is None:
+        lum = np.ones_like(elab, dtype=float)
+    dil = ndimage.grey_dilation(elab, size=(5, 5))
+    idx = list(range(1, en + 1))
+    dsum = ndimage.sum(lum, dil, index=idx)
+    dcnt = ndimage.sum(np.ones_like(lum), dil, index=idx)
+    rsum = ndimage.sum(lum, elab, index=idx)
+    rcnt = ndimage.sum(np.ones_like(lum), elab, index=idx)
+    for k, i in enumerate(idx):
+        n = int(sizes[k])
+        if n < min_px:
             continue
-        ring = ndimage.binary_dilation(reg, np.ones((5, 5), bool)) & ~reg
-        lum = ring.mean()
-        if n >= ENCLOSED_MIN or lum < BRIGHT_RING:
-            punched |= reg
+        ring_n = max(1.0, dcnt[k] - rcnt[k])
+        ring_lum = float((dsum[k] - rsum[k]) / ring_n)
+        if n >= ENCLOSED_MIN or ring_lum < BRIGHT_RING:
+            punched |= elab == i
         else:
-            kept.append(dict(px=n, ring_lum=round(float(lum), 1)))
+            kept.append(dict(px=n, ring_lum=round(ring_lum, 1)))
     return punched, kept
 
 
@@ -87,6 +100,47 @@ def _boundary_alpha(rgb, fig):
     return np.round(alpha * 255.0).astype(np.uint8), C
 
 
+def rematte(rgba, report=None):
+    """Re-solve alpha on a row that is already matted, and change nothing else.
+
+    The delivered rows were matted with a binary white threshold, so their boundary pixels keep the
+    grey blend of the figure with the ground and read as a pale rim over anything dark. The blend is
+    still in the stored RGB, so the alpha that pixel should have can be solved from it without the
+    source frames and without touching a single colour value: RGB is passed through untouched.
+
+    The enclosed white pockets are punched at the same time, since they are alpha too: they are still
+    opaque white in the delivered files.
+    """
+    rgb = rgba[..., :3].astype(float)
+    al = rgba[..., 3].astype(float)
+    fig = al > 0
+    mx, mn = rgb.max(axis=2), rgb.min(axis=2)
+    near = (mx >= GROUND_MAX) & ((mx - mn) <= GROUND_SAT)
+    st = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]])
+    lab, n = ndimage.label(near, structure=st)
+    border = set(lab[0, :].tolist()) | set(lab[-1, :].tolist()) | \
+             set(lab[:, 0].tolist()) | set(lab[:, -1].tolist())
+    border.discard(0)
+    lum = (rgb * [0.299, 0.587, 0.114]).sum(axis=2)
+    punched, kept = pockets(near, lab, border, lum=lum)
+    solid = fig & ~ndimage.binary_dilation(~fig, np.ones((5, 5), bool))
+    if solid.any():
+        idx = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True)
+        C = rgb[idx[0], idx[1]]
+        solve = np.clip(((255.0 - rgb) / np.clip(255.0 - C, 1.0, None)).mean(axis=2), 0.0, 1.0)
+        new = np.where(solid, 1.0, solve)
+    else:
+        new = np.ones_like(al)
+    new = np.where(fig, np.minimum(new, al / 255.0), 0.0)
+    new = np.where(punched & fig, 0.0, new)
+    alpha = np.round(new * 255.0).astype(np.uint8)
+    out = np.dstack([rgba[..., :3], alpha])
+    if report is not None:
+        report.update(pocket_px=int((punched & fig).sum()), pockets_kept=kept,
+                      alpha_lowered=int(((alpha < rgba[..., 3]) & (alpha > 0)).sum()))
+    return out
+
+
 def matte(rgb, report=None):
     """RGBA from an opaque frame: ground becomes transparent, edge alpha taken from luminance."""
     h, w = rgb.shape[:2]
@@ -100,7 +154,8 @@ def matte(rgb, report=None):
     border_labels.discard(0)
     ground = np.isin(lab, list(border_labels)) if border_labels else np.zeros_like(near)
     sizes = ndimage.sum(near, lab, index=range(1, n + 1)) if n else []
-    punched, kept = pockets(near, lab, border_labels, sizes)
+    lum = (rgb.astype(float) * [0.299, 0.587, 0.114]).sum(axis=2)
+    punched, kept = pockets(near, lab, border_labels, sizes, lum=lum)
     ground = ground | punched
     fig = ~ground
     alpha, C = _boundary_alpha(rgb.astype(float), fig)
@@ -119,9 +174,26 @@ def matte(rgb, report=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="inputs", nargs="+", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", required=False)
     ap.add_argument("--single", action="store_true", help="the input is already one sheet")
+    ap.add_argument("--from-rgba", action="store_true",
+                    help="the input is already matted: re-solve alpha in place, in place meaning the "
+                         "same file, and change no colour")
     args = ap.parse_args()
+    if args.from_rgba:
+        if args.out:
+            raise SystemExit("--from-rgba rewrites each input in place; drop --out")
+        for src in args.inputs:
+            im = Image.open(src).convert("RGBA")
+            rep = {}
+            out = Image.fromarray(rematte(np.array(im), rep), "RGBA")
+            out.save(src)
+            a = np.array(out)[:, :, 3]
+            print(f"{src}: alpha lowered on {rep['alpha_lowered']} px, pockets punched "
+                  f"{rep['pocket_px']} px (kept {len(rep['pockets_kept'])}), "
+                  f"transparent {float((a == 0).mean()):.1%}, feathered "
+                  f"{float(((a > 0) & (a < 255)).mean()):.2%}")
+        return 0
     if args.single:
         im = Image.open(args.inputs[0]).convert("RGB")
         rgb = np.array(im)
