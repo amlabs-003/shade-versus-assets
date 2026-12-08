@@ -21,6 +21,18 @@ prompt file fails master_check with the frame itself untouched and the mismatch 
 be built from numbers nobody checked. The lint is worth nothing if it is a separate thing a lane runs
 when it remembers; on 2026-12-08 that is exactly how two copies of one prompt sat two commits apart.
 
+## One record per delivered row
+
+`NERO/manifests/rows.jsonl` is the delivered pack: one record per delivered row, one shape, one writer.
+A lane that has drawn a row keeps its own record in `NERO/manifests/drafts/<family>_<anim>.json` with
+whatever detail it needs, and that draft stays as the audit trail when the row is delivered and its
+numbers are normalised into the pack. A record in rows.jsonl therefore always means the same thing,
+which it does not if two lanes append to it in two shapes, and it does not if a record for a row that
+has not been measured sits beside records for rows that have.
+
+A row is delivered only when its strip is committed under `NERO/anim/` in this repo. A strip in a
+lane's own downloads is not a row anyone else can audit.
+
 Generate-and-hope is not a route. It produced the pose-contaminated rows and the three head
 silhouettes in the first place, and the order above exists so that a late shift cannot revert to it
 without contradicting this document.
