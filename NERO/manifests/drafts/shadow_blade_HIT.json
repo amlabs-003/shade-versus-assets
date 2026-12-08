@@ -9,6 +9,7 @@
   "drawn_reach_px": 620.0,
   "reason": "the guard is pushed inward by the impact, so the blade stays beside and behind the recoiling body instead of extending",
   "flattened_frames": [],
+  "held_frames": [],
   "head_x": [
    456,
    459

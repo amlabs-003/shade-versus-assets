@@ -211,12 +211,27 @@ def family_row(family, joints, anim=None):
     hands = [hand_at(sp["sh"], sp["el"]) for sp in joints]
     hands_l = None if single else [hand_at(sp["fsh"], sp["fel"]) for sp in joints]
     forward = canvas_limited(family, anim)
+    flattened, held_frames = [], []
     if forward:
-        raw_r = [head_raw(h[0], h[1], sp["sh"], reach, sweep=False) for h, sp in zip(hands, joints)]
-        # name the frames whose blade was flattened to the top margin, so the row draft says which
-        # frames were aimed rather than carried as the pose derives them
-        flattened = [i + 1 for i, ((hx, hy), sp) in enumerate(zip(hands, joints))
-                     if hy + reach * math.sin(math.radians(52.0 - 0.6 * sp["sh"])) > Y_TOP - PAD]
+        # One angle for the row's flattened frames, not a switch at a frame boundary. Flattening only
+        # the frames that overflow leaves the next frame at its pose-derived angle, and a 20 degree
+        # jump on a gather reads as a snap rather than a move. So the angle that fits is held until
+        # the pose's own angle comes back within HOLD_TOL of it, and every frame the hold covers is
+        # named in the row draft.
+        HOLD_TOL = math.radians(5.0)
+        angles, held = [], None
+        for i, ((hx, hy), sp) in enumerate(zip(hands, joints), start=1):
+            th = math.radians(52.0 - 0.6 * sp["sh"])
+            if hy + reach * math.sin(th) > Y_TOP - PAD:
+                th = min(th, math.asin(max(-1.0, min(1.0, (Y_TOP - PAD - hy) / reach))))
+                held = th
+                flattened.append(i)
+            elif held is not None and th > held + HOLD_TOL:
+                th = held
+                held_frames.append(i)
+            angles.append(th)
+        raw_r = [(hx + reach * math.cos(t), hy + reach * math.sin(t))
+                 for (hx, hy), t in zip(hands, angles)]
         s = row_factor(raw_r, hands)
         if hands_l:
             raw_l = [head_raw(h[0], h[1], sp["fsh"], reach, 0.9, -22.0, sweep=False)
@@ -230,7 +245,8 @@ def family_row(family, joints, anim=None):
         _ROW_CARRY[(family, anim)] = {"class": "canvas-limited" if forward else "true reach",
                                       "factor": round(s, 4),
                                       "drawn_reach_px": round(reach * s, 1),
-                                      "flattened_frames": flattened if forward else []}
+                                      "flattened_frames": flattened if forward else [],
+                                      "held_frames": held_frames if forward else []}
     if single:
         return [{"hand_r": (int(round(hx)), int(round(hy))), "head_r": (bx, by)}
                 for (hx, hy), (bx, by) in zip(hands, fitted_r)]
@@ -298,6 +314,7 @@ def write_carry_draft(family, anim, frames, geom, reach):
         "drawn_reach_px": c["drawn_reach_px"],
         "reason": ROW_CARRY_REASON.get((family, anim), "" if family != "twin_fangs" else DAGGER_REASON),
         "flattened_frames": c.get("flattened_frames", []),
+        "held_frames": c.get("held_frames", []),
         "head_x": [min(g["head_r"][0] for g in geom), max(g["head_r"][0] for g in geom)],
         "head_y": [min(g["head_r"][1] for g in geom), max(g["head_r"][1] for g in geom)],
     }

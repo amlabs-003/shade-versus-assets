@@ -9,6 +9,7 @@
   "drawn_reach_px": 620.0,
   "reason": "trails the driving arm in the run; the blade follows the body instead of leading it",
   "flattened_frames": [],
+  "held_frames": [],
   "head_x": [
    453,
    460
