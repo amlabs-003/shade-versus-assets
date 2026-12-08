@@ -158,88 +158,124 @@
   "preview": "a 12 fps animated preview and an f03/f04 silhouette overlay were built and inspected; the overlay shows the axe, pauldron, skirt and both boots all displaced between the two frames"
  },
  "motion": {
-  "measure": "alpha-weighted centroid x of five horizontal bands of the figure, per frame, on the delivered strip in 1024-frame coordinates",
+  "module": "NERO/tools/band_motion.py: bands are fractions of the figure box (head 0-0.10, shoulder 0.10-0.21, torso 0.21-0.39, hips 0.39-0.55, legs 0.55-1.00), centroid is the alpha-weighted mean column, a band under 500 alpha-weight is unavailable rather than a centroid",
   "bands": {
-   "head 60-160": {
+   "head": {
     "series_px": [
-     464.8,
-     445.6,
-     457.6,
-     457.7,
-     473.9,
-     453.1
+     465.4,
+     446.1,
+     458.4,
+     458.2,
+     474.3,
+     453.6
     ],
-    "loop_closure_px": 11.7,
-    "worst_adjacent_delta_px": 20.8,
-    "reversals": 2
-   },
-   "shoulder 160-260": {
-    "series_px": [
-     437.8,
-     433.8,
-     437.3,
-     448.6,
-     443.5,
-     447.0
+    "steps_px": [
+     -19.3,
+     12.2,
+     -0.1,
+     16.1,
+     -20.8
     ],
-    "loop_closure_px": 9.2,
-    "worst_adjacent_delta_px": 11.3,
+    "wrap_step_px": 11.8,
+    "worst_step_px": 20.8,
     "reversals": 3
    },
-   "torso 260-420": {
+   "shoulder": {
     "series_px": [
-     525.1,
-     527.0,
-     535.4,
-     534.1,
-     532.0,
-     528.8
+     436.8,
+     432.7,
+     436.4,
+     447.5,
+     443.0,
+     445.5
     ],
-    "loop_closure_px": 3.7,
-    "worst_adjacent_delta_px": 8.4,
+    "steps_px": [
+     -4.1,
+     3.7,
+     11.2,
+     -4.6,
+     2.6
+    ],
+    "wrap_step_px": 8.8,
+    "worst_step_px": 11.2,
+    "reversals": 4
+   },
+   "torso": {
+    "series_px": [
+     524.7,
+     526.6,
+     534.9,
+     533.7,
+     531.3,
+     528.6
+    ],
+    "steps_px": [
+     1.9,
+     8.3,
+     -1.2,
+     -2.4,
+     -2.7
+    ],
+    "wrap_step_px": 3.8,
+    "worst_step_px": 8.3,
     "reversals": 1
    },
-   "hips 420-560": {
+   "hips": {
     "series_px": [
-     505.9,
-     510.3,
-     522.3,
-     512.6,
-     518.7,
-     505.4
+     505.0,
+     509.7,
+     521.8,
+     512.1,
+     518.3,
+     504.9
     ],
-    "loop_closure_px": 0.5,
-    "worst_adjacent_delta_px": 13.3,
+    "steps_px": [
+     4.7,
+     12.2,
+     -9.8,
+     6.2,
+     -13.4
+    ],
+    "wrap_step_px": 0.0,
+    "worst_step_px": 13.4,
     "reversals": 3
    },
-   "legs 560-900": {
+   "legs": {
     "series_px": [
-     469.8,
-     478.3,
-     489.0,
-     473.6,
-     486.2,
-     474.9
+     470.9,
+     476.6,
+     489.5,
+     473.7,
+     486.4,
+     474.1
     ],
-    "loop_closure_px": 5.1,
-    "worst_adjacent_delta_px": 15.4,
+    "steps_px": [
+     5.7,
+     12.9,
+     -15.8,
+     12.7,
+     -12.2
+    ],
+    "wrap_step_px": 3.2,
+    "worst_step_px": 15.8,
     "reversals": 3
    }
   },
-  "primary": "hips 420-560: the hips carry the figure's mass and barely move within a pose, so on them a loop that does not close or a step that alternates is the row's motion and not the weapon's",
+  "primary": "hips: the hips carry the figure's mass and barely move within a pose, so on them a step that alternates or a wrap that does not come back is the row's motion and not the weapon's",
   "primary_numbers": {
-   "loop_closure_px": 0.5,
-   "worst_adjacent_delta_px": 13.3,
+   "wrap_step_px": 0.0,
+   "worst_step_px": 13.4,
    "reversals": 3
   },
   "tolerance": {
-   "loop_closure_px": null,
-   "adjacent_delta_px": null,
+   "wrap_step_px": null,
+   "adjacent_step_px": null,
    "marginal_above_px": 5,
-   "calibration": "not calibrated, deliberately: no idle row in this library is clean (worst adjacent 20, 13 and 27 across v01 to v03, and all three jitter), so a class number taken from them would be a number invented from a defective population. Idle rows are gated on the animated preview until the first master-derived idle exists, and the class number is set from that row"
+   "calibration": "not calibrated, deliberately: no idle row in this library is clean, so a class number taken from them would be invented from a defective population. Idle rows are gated on the animated preview until the first master-derived idle exists"
   },
-  "status": "fails the preview and is not accepted: the hips close to 0.5 px, but they change direction three times in five steps and the legs band moves up to 15.4 px between adjacent frames, also with three direction changes, and a leg does not move in an idle. The row is the six-independent-renders defect, not a bad frame",
-  "why_not_the_weapon_head": "the weapon-head locator only works where the head is a large saturated glow; on the dark-blade families it locks onto armour rim light and reads jumps of hundreds of px between adjacent frames (shadow_blade WALK 262 then 672 then 203, soul_reaper ATTACK_2 762 then 264), so it cannot gate the library. It stays available as a diagnostic where the head is a glow, and the per-frame series is in head_motion below"
+  "status": "not accepted: the hips wrap to 0.0 px but change direction three times in five steps with a worst step of 13.4 px, and the legs band moves 15.8 px between adjacent frames with three reversals, and a leg does not move in an idle. The row is the six-independent-renders defect, not a bad frame",
+  "loop_closure": "there is no separate loop-closure quantity: the wrap step, frame N to frame 1, is an adjacent step and is measured against the adjacent tolerance like every other step",
+  "earlier_measure": "the numbers in this block replace an earlier pass taken on fixed 1024-frame rows (60-160, 160-260, 260-420, 420-560, 560-900) and, before that, on the weapon head. Do not compare numbers across those passes: the head series ran 27 px absolute and 35 px relative to the body box on WALK, the hips series runs 3.5 px on the same frames"
  },
  "redraw_held": "redraw held on main's ruling of 2026-12-09, and the reason is mine: six more pool calls draw six more independent renders of the same still pose, which is the mechanism that produced this jitter. It would buy a different jitter, not less of it. The row waits for the derived idle that foundation now owns, and a later reader should not assume that six calls would have fixed it"
 }
