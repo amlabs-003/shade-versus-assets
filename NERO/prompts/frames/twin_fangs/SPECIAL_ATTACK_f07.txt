@@ -22,12 +22,12 @@ him, and there are exactly two weapons in the image, never one sword drawn twice
 the two blades move independently: they are at different heights and different angles in this frame,
 and a frame where both hands match is the wrong frame.
 Reach is 300 px from the grip to the tip, mass very light, balance
-tip-forward, fast recovery; the pose must show that weight and that working distance, not a generic swing. A
-weapon at full reach stays inside the frame: the blade head is held within 472 px of the body
-centre line and between 30 and 928 px above the ground line, so the furthest point on the
-canvas leaves at least 40 px of margin and nothing touches an edge. Where the head would pass that
-line the blade angles rather than the weapon shortening, which is the same rule a polearm obeys at
-full extension.
+tip-forward, fast recovery; the pose must show that weight and that working distance, not a generic swing.
+The blade is carried behind or beside him and drawn at that full reach: its head stays within
+472 px of the body centre line and between 30 and 928 px above the ground line, so
+the furthest point on the canvas leaves at least 40 px of margin and nothing touches an edge. Reach
+is never shortened to fit: the carry is the one that fits, and the blade angles rather than the
+weapon shortening.
 
 Character identity, fixed by the approved reference: spiky black hair with a violet edge,
 black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light

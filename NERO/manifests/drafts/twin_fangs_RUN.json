@@ -1,0 +1,20 @@
+{
+ "row": "twin_fangs/RUN",
+ "date": "2026-12-09",
+ "frames": 8,
+ "carry": {
+  "class": "true reach",
+  "factor": 1.0,
+  "reach_px": 300,
+  "drawn_reach_px": 300.0,
+  "reason": "a 300 px dagger pair fits at full reach in every row, so no factor is applied and both blades are drawn at their true length",
+  "head_x": [
+   327,
+   389
+  ],
+  "head_y": [
+   742,
+   879
+  ]
+ }
+}

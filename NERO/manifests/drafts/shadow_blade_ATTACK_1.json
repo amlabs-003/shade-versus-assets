@@ -1,0 +1,20 @@
+{
+ "row": "shadow_blade/ATTACK_1",
+ "date": "2026-12-09",
+ "frames": 6,
+ "carry": {
+  "class": "canvas-limited",
+  "factor": 0.5735,
+  "reach_px": 620,
+  "drawn_reach_px": 355.6,
+  "reason": "a diagonal cut from the high near side extends forward; the blade is drawn reaching the frame edge and the factor records what the canvas allows",
+  "head_x": [
+   421,
+   472
+  ],
+  "head_y": [
+   394,
+   821
+  ]
+ }
+}

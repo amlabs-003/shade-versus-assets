@@ -1,0 +1,20 @@
+{
+ "row": "shadow_blade/GET_UP",
+ "date": "2026-12-09",
+ "frames": 5,
+ "carry": {
+  "class": "true reach",
+  "factor": 1.0,
+  "reach_px": 620,
+  "drawn_reach_px": 620.0,
+  "reason": "he plants the blade and pushes, ending in guard with the tip down, beside him, at full reach",
+  "head_x": [
+   454,
+   460
+  ],
+  "head_y": [
+   75,
+   249
+  ]
+ }
+}

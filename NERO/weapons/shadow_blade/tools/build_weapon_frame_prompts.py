@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Frame prompts for the two weapons-lane families, in the house shape at the house path."""
-import math, os, sys
+import json, math, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 TOOLS = os.path.join(REPO, "tools")
@@ -8,6 +8,46 @@ sys.path.insert(0, TOOLS)
 import limb_spec, nero_data as D, check_prompt_numbers as C
 X_LIMIT, Y_TOP, Y_BOTTOM = 472, 928, 30
 PAD = 10.0   # keep the blade inside the margin rather than on it
+
+# The carry is decided per row, not per family. A row either draws the blade at true reach with a
+# carry that fits (it trails behind him or sits beside him), or it is canvas-limited by construction
+# and records the shortening factor that let it fit. Never silently: every row records its class, its
+# factor and the reason in NERO/manifests/drafts/<family>_<ANIM>.json, so the call is auditable later
+# instead of looking implicit in the numbers.
+TRAILING_ROWS = ("IDLE", "WALK", "RUN", "BLOCK", "HIT", "JUMP", "FALL", "GET_UP", "DEATH")
+FORWARD_ROWS = ("ATTACK_1", "ATTACK_2", "SPECIAL_ATTACK", "VICTORY")
+
+ROW_CARRY_REASON = {
+    ("shadow_blade", "IDLE"): "rests low and behind the hip, tip down, as the approved master carries it; that carry fits at full reach",
+    ("shadow_blade", "WALK"): "carried back along the trailing side while he walks, behind him, so full reach fits",
+    ("shadow_blade", "RUN"): "trails the driving arm in the run; the blade follows the body instead of leading it",
+    ("shadow_blade", "BLOCK"): "held across the body with the tip low and to the side of the guard, beside him, at full reach",
+    ("shadow_blade", "HIT"): "the guard is pushed inward by the impact, so the blade stays beside and behind the recoiling body instead of extending",
+    ("shadow_blade", "ATTACK_1"): "a diagonal cut from the high near side extends forward; the blade is drawn reaching the frame edge and the factor records what the canvas allows",
+    ("shadow_blade", "ATTACK_2"): "a committed horizontal arc extends forward across the frame; drawn to the frame edge, factor recorded",
+    ("shadow_blade", "SPECIAL_ATTACK"): "the lunging cut at the end of the charge extends forward; drawn to the frame edge, factor recorded",
+    ("shadow_blade", "JUMP"): "a blade in the air trails the body rather than extending; full reach, tip down and behind",
+    ("shadow_blade", "FALL"): "a blade in the air trails the body rather than extending; full reach, tip down and behind",
+    ("shadow_blade", "GET_UP"): "he plants the blade and pushes, ending in guard with the tip down, beside him, at full reach",
+    ("shadow_blade", "DEATH"): "the weapon stays in his hand as he collapses and lies beside him, at full reach, never left standing",
+    ("shadow_blade", "VICTORY"): "the blade is presented forward and across the body as it lifts; drawn to the frame edge, factor recorded",
+}
+DAGGER_REASON = ("a 300 px dagger pair fits at full reach in every row, so no factor is applied "
+                 "and both blades are drawn at their true length")
+
+_ROW_CARRY = {}
+DRAFTS = os.path.join(REPO, "manifests", "drafts")
+
+
+def canvas_limited(family, anim):
+    """Whether this row is canvas-limited, which is a fact about the row and the weapon together.
+
+    The blade extends forward and its own carry direction cannot fit on a 1024 canvas, so the row is
+    drawn to the frame edge and its factor is recorded. The 300 px dagger pair fits at true reach in
+    every row, so no twin_fangs row is canvas-limited: shortening a dagger would erase the only
+    number that tells it apart from a sword.
+    """
+    return family == "shadow_blade" and anim in FORWARD_ROWS
 
 STUDIO = """Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
@@ -59,7 +99,7 @@ def hand_at(sh, el):
     return x, max(420.0, min(780.0, y))
 
 
-def head_raw(hand_x, hand_y, sh, reach, scale=1.0, bias_deg=0.0):
+def head_raw(hand_x, hand_y, sh, reach, scale=1.0, bias_deg=0.0, sweep=True):
     """Blade head from the gripping hand at the weapon's own carry angle, at its true reach.
 
     The angle starts from the shoulder and is then the one closest to it that keeps the tip inside
@@ -67,6 +107,10 @@ def head_raw(hand_x, hand_y, sh, reach, scale=1.0, bias_deg=0.0):
     each blade until it clears the margin makes a 620 px sword and a 300 px dagger come out with the
     same head position, and reach is the number that tells them apart. A long blade carried at the
     side therefore rides flatter, or trails behind the figure, and a short one still rides high.
+
+    sweep=False keeps the row's own carry direction and lets the row factor shorten the drawn
+    distance instead. That is only for rows that extend forward, where the direction is the row's
+    meaning and rotating the blade to fit would draw a different attack.
     """
     th0 = math.radians(52.0 - 0.6 * sh + bias_deg)
     r = reach * scale
@@ -78,7 +122,7 @@ def head_raw(hand_x, hand_y, sh, reach, scale=1.0, bias_deg=0.0):
         x, y = head(t)
         return abs(x) <= X_LIMIT - PAD and Y_BOTTOM + PAD <= y <= Y_TOP - PAD
 
-    if fits(th0):
+    if fits(th0) or not sweep:
         return head(th0)
     for step in range(1, 181):
         for t in (th0 - math.radians(step), th0 + math.radians(step)):
@@ -137,20 +181,43 @@ def family_factor(family):
     return s
 
 
-def family_row(family, joints):
+def row_carry(family, anim):
+    """The carry class and factor the last build used for one row, for the draft."""
+    return _ROW_CARRY.get((family, anim))
+
+
+def family_row(family, joints, anim=None):
     """The derived numbers for one row, from that row's joints alone.
 
     joints is one dict per frame carrying the shoulder and elbow values. Everything the prompt
     states about the gripping hand and the blade head comes out of here, so the writer and the value
     check call the same code and cannot disagree. The row is derived as a row: the fit is row-wide.
+
+    The carry class comes from the row, not the family. A trailing or beside row is drawn at true
+    reach and its carry is the one that fits, with no factor. A forward row keeps its own direction,
+    is drawn reaching the frame edge, and its factor is recorded rather than applied in silence.
     """
     fam = next(w for w in D.WEAPONS if w["id"] == family)
     reach = fam["reach_px"]
     single = fam["hands"] == "one"
-    s = family_factor(family)
     hands = [hand_at(sp["sh"], sp["el"]) for sp in joints]
-    raw_r = [head_raw(h[0], h[1], sp["sh"], reach) for h, sp in zip(hands, joints)]
+    hands_l = None if single else [hand_at(sp["fsh"], sp["fel"]) for sp in joints]
+    forward = canvas_limited(family, anim)
+    if forward:
+        raw_r = [head_raw(h[0], h[1], sp["sh"], reach, sweep=False) for h, sp in zip(hands, joints)]
+        s = row_factor(raw_r, hands)
+        if hands_l:
+            raw_l = [head_raw(h[0], h[1], sp["fsh"], reach, 0.9, -22.0, sweep=False)
+                     for h, sp in zip(hands_l, joints)]
+            s = min(s, row_factor(raw_l, hands_l))
+    else:
+        s = family_factor(family)
+        raw_r = [head_raw(h[0], h[1], sp["sh"], reach) for h, sp in zip(hands, joints)]
     fitted_r = scale_row(raw_r, hands, s)
+    if anim is not None:
+        _ROW_CARRY[(family, anim)] = {"class": "canvas-limited" if forward else "true reach",
+                                      "factor": round(s, 4),
+                                      "drawn_reach_px": round(reach * s, 1)}
     if single:
         return [{"hand_r": (int(round(hx)), int(round(hy))), "head_r": (bx, by)}
                 for (hx, hy), (bx, by) in zip(hands, fitted_r)]
@@ -167,6 +234,65 @@ def family_row(family, joints):
     return out
 
 
+def carry_rule(fam, reach, anim):
+    """The reach paragraph for one row: trailing rows carry at true reach, forward rows stop at the edge."""
+    head = (f"Reach is {reach} px from the grip to the tip, mass {fam['mass']}, balance\n"
+            f"{fam['balance']}; the pose must show that weight and that working distance, not a "
+            "generic swing.")
+    if canvas_limited(fam["id"], anim):
+        c = _ROW_CARRY.get((fam["id"], anim), {})
+        return (head + f"""
+This row is canvas-limited by construction: it extends the blade forward, and {reach} px of blade
+cannot cross a 1024 px canvas from the gripping hand without leaving it. Draw the tip reaching the
+frame edge and stopping just inside the margin, at the working distance the head numbers below give
+(about {c.get('factor', 1.0):.2f} of true reach; the row's draft records that factor and why). The
+weapon is not shorter in this row: it is aimed at the near edge of the frame, so its drawn length is
+what the frame allows, and nothing touches an edge.""")
+    return (head + f"""
+The blade is carried behind or beside him and drawn at that full reach: its head stays within
+{X_LIMIT} px of the body centre line and between {Y_BOTTOM} and {Y_TOP} px above the ground line, so
+the furthest point on the canvas leaves at least 40 px of margin and nothing touches an edge. Reach
+is never shortened to fit: the carry is the one that fits, and the blade angles rather than the
+weapon shortening.""")
+
+
+def write_carry_draft(family, anim, frames, geom, reach):
+    """Record a row's carry class, factor and reason in that row's draft.
+
+    The classification is a decision about how the row is drawn, so it is written next to the row
+    rather than only living inside the prompt text: a later reader can audit the call instead of
+    inferring it from the numbers. Anything already in the draft is kept, because the draft is also
+    where the drawing lane keeps frames, sources and gate results for the same row.
+    """
+    c = _ROW_CARRY.get((family, anim))
+    if not c:
+        return None
+    os.makedirs(DRAFTS, exist_ok=True)
+    path = os.path.join(DRAFTS, f"{family}_{anim}.json")
+    rec = {}
+    if os.path.exists(path):
+        try:
+            rec = json.load(open(path))
+        except ValueError:
+            rec = {}
+    rec.setdefault("row", f"{family}/{anim}")
+    rec["date"] = time.strftime("%Y-%m-%d")
+    rec["frames"] = frames
+    rec["carry"] = {
+        "class": c["class"],
+        "factor": c["factor"],
+        "reach_px": reach,
+        "drawn_reach_px": c["drawn_reach_px"],
+        "reason": ROW_CARRY_REASON.get((family, anim), "" if family != "twin_fangs" else DAGGER_REASON),
+        "head_x": [min(g["head_r"][0] for g in geom), max(g["head_r"][0] for g in geom)],
+        "head_y": [min(g["head_r"][1] for g in geom), max(g["head_r"][1] for g in geom)],
+    }
+    with open(path, "w") as fh:
+        json.dump(rec, fh, indent=1)
+        fh.write("\n")
+    return path
+
+
 def build(family):
     fam = next(w for w in D.WEAPONS if w["id"] == family)
     reach = fam["reach_px"]
@@ -177,17 +303,18 @@ def build(family):
     grip = (f"The weapon is the {fam['name']}, {fam['construction']}. Grip: {fam['grip']}"
             + ("; there is no haft, the sword is carried by the one hand and wrist."
                if single else "; there is no haft, so each blade is carried by its own hand and wrist."))
-    rule = (f"""Reach is {reach} px from the grip to the tip, mass {fam['mass']}, balance
-{fam['balance']}; the pose must show that weight and that working distance, not a generic swing. A
-weapon at full reach stays inside the frame: the blade head is held within {X_LIMIT} px of the body
-centre line and between {Y_BOTTOM} and {Y_TOP} px above the ground line, so the furthest point on the
-canvas leaves at least 40 px of margin and nothing touches an edge. Where the head would pass that
-line the blade angles rather than the weapon shortening, which is the same rule a polearm obeys at
-full extension.""")
+    rule = None
     n = 0
     for anim, frames, *_ in D.ANIMATIONS:
         specs = [limb_spec.frame_spec(anim, frames, family, i) for i in range(frames)]
-        geom = family_row(family, specs)
+        geom = family_row(family, specs, anim)
+        rule = carry_rule(fam, reach, anim)
+        write_carry_draft(family, anim, frames, geom, reach)
+        if canvas_limited(family, anim):
+            framing_txt = ("the blade tip reaching the frame edge without crossing it, nothing "
+                           "touching an edge")
+        else:
+            framing_txt = "the whole weapon inside the frame with margin at every point of the arc"
         prev = None
         for i, spec in enumerate(specs):
             hx, hy = geom[i]["hand_r"]
@@ -247,7 +374,7 @@ Weapon: {grip}
 {IDENTITY}
 
 Framing: figure height 900 px on the 1024 canvas, feet on the ground line at y=968, centred on
-x=512, the whole weapon inside the frame with margin at every point of the arc.
+x=512, {framing_txt}.
 
 {STUDIO}
 
@@ -266,14 +393,18 @@ def main():
 
     import re
     bad_clause = []; bad_head = []; dup = []; same_blades = []
-    req = ["LIMB SPEC", "Canvas: 1024x1024", "full reach stays inside the frame", "feet on the ground line at y=968"]
+    # the reach clause is now per class, so each row must carry its own: a forward row says the tip
+    # reaches the frame edge, a trailing row says reach is never shortened to fit
+    req = ["LIMB SPEC", "Canvas: 1024x1024", "feet on the ground line at y=968", "Reach is"]
     for family in ("shadow_blade", "twin_fangs"):
         for anim, frames, *_ in D.ANIMATIONS:
             lines = []
             for i in range(frames):
                 p = os.path.join(REPO, f"prompts/frames/{family}/{anim}_f{i + 1:02d}.txt")
                 t = open(p).read()
-                for r in req:
+                cls = (["reaching the frame edge"] if canvas_limited(family, anim)
+                       else ["is never shortened to fit"])
+                for r in req + cls:
                     if r not in t: bad_clause.append((family, anim, i + 1, r))
                 lim = [l for l in t.splitlines() if l.startswith("LIMB SPEC")][0]
                 lines.append(lim)
@@ -296,7 +427,7 @@ def main():
     for family in ("shadow_blade", "twin_fangs"):
         for anim, frames, *_ in D.ANIMATIONS:
             specs = [limb_spec.frame_spec(anim, frames, family, i) for i in range(frames)]
-            pts = [g["head_r"] for g in family_row(family, specs)]
+            pts = [g["head_r"] for g in family_row(family, specs, anim)]
             travel.append((family, anim, sum(abs(b[0] - a[0]) + abs(b[1] - a[1])
                                              for a, b in zip(pts, pts[1:]))))
     dead = [r for r in travel if r[2] < 12]

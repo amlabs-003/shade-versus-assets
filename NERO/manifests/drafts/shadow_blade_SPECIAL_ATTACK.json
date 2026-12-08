@@ -1,0 +1,20 @@
+{
+ "row": "shadow_blade/SPECIAL_ATTACK",
+ "date": "2026-12-09",
+ "frames": 10,
+ "carry": {
+  "class": "canvas-limited",
+  "factor": 0.4423,
+  "reach_px": 620,
+  "drawn_reach_px": 274.2,
+  "reason": "the lunging cut at the end of the charge extends forward; drawn to the frame edge, factor recorded",
+  "head_x": [
+   290,
+   391
+  ],
+  "head_y": [
+   339,
+   928
+  ]
+ }
+}

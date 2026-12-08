@@ -1,0 +1,20 @@
+{
+ "row": "shadow_blade/ATTACK_2",
+ "date": "2026-12-09",
+ "frames": 8,
+ "carry": {
+  "class": "canvas-limited",
+  "factor": 0.5734,
+  "reach_px": 620,
+  "drawn_reach_px": 355.5,
+  "reason": "a committed horizontal arc extends forward across the frame; drawn to the frame edge, factor recorded",
+  "head_x": [
+   396,
+   472
+  ],
+  "head_y": [
+   340,
+   888
+  ]
+ }
+}

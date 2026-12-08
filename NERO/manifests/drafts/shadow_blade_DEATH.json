@@ -1,0 +1,20 @@
+{
+ "row": "shadow_blade/DEATH",
+ "date": "2026-12-09",
+ "frames": 6,
+ "carry": {
+  "class": "true reach",
+  "factor": 1.0,
+  "reach_px": 620,
+  "drawn_reach_px": 620.0,
+  "reason": "the weapon stays in his hand as he collapses and lies beside him, at full reach, never left standing",
+  "head_x": [
+   460,
+   460
+  ],
+  "head_y": [
+   215,
+   287
+  ]
+ }
+}

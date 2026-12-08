@@ -34,7 +34,10 @@
    "animation": "IDLE",
    "frames": 6,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png",
-   "status": "delivered",
+   "status": "stale",
+   "needs_redraw": true,
+   "stale_marked": "2026-12-09",
+   "stale_reason": "drawn at the old raised guard with the tip at y=928; the current carry is tip-down at true reach with the head at 457,254 on frame 1, so these 6 frames no longer match the prompts and are stale, not replaced in place",
    "validation": {
     "sheet_width": 6144,
     "sheet_height": 1024,
@@ -138,7 +141,10 @@
    "animation": "WALK",
    "frames": 8,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png",
-   "status": "delivered",
+   "status": "stale",
+   "needs_redraw": true,
+   "stale_marked": "2026-12-09",
+   "stale_reason": "drawn at the old raised guard; the current carry is tip-down at true reach with the head at 460,238 on frame 1, so these 8 frames no longer match the prompts and are stale, not replaced in place",
    "validation": {
     "sheet_width": 8192,
     "sheet_height": 1024,

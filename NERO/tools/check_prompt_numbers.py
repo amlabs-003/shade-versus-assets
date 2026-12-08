@@ -243,7 +243,7 @@ def check_derived():
                 stated.append(entry)
             if not complete:
                 continue
-            geom = G.family_row(fam, joints)
+            geom = G.family_row(fam, joints, anim)
             for idx, (want, got) in enumerate(zip(stated, geom), start=1):
                 fn = f"{anim}_f{idx:02d}.txt"
                 checked += 1

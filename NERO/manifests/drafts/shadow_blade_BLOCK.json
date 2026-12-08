@@ -1,0 +1,20 @@
+{
+ "row": "shadow_blade/BLOCK",
+ "date": "2026-12-09",
+ "frames": 4,
+ "carry": {
+  "class": "true reach",
+  "factor": 1.0,
+  "reach_px": 620,
+  "drawn_reach_px": 620.0,
+  "reason": "held across the body with the tip low and to the side of the guard, beside him, at full reach",
+  "head_x": [
+   453,
+   459
+  ],
+  "head_y": [
+   127,
+   160
+  ]
+ }
+}
