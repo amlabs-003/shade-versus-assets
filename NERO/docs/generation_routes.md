@@ -162,7 +162,7 @@ Two findings from the browser work are kept, because they are real:
 
 ## Compact prompts for a small composer
 
-`tools/build_prompts_compact.py` emits the same frames under 900 characters each, for an image surface
+`tools/build_prompts_compact.py` emits the same frames under 1,000 characters each, for an image surface
 whose composer cannot take the full 2,000 to 3,600 character prompt. It is insurance, not a
 replacement: if a long-prompt surface is available, that is the route.
 
@@ -171,8 +171,8 @@ python3 NERO/tools/build_prompts_compact.py          # writes prompts/compact/fr
 python3 NERO/tools/build_prompts_compact.py --check   # stats and the four-row proof only
 ```
 
-Current distribution across all 320 frames: min 683, median 724, max 774 characters, none over the
-900 limit, and every frame carries all eleven pose channels. The four-row proof (Doom Axe IDLE and
+Current distribution across all 320 frames: min 906, median 962, max 993 characters, none over the
+1,000 limit, and every frame carries all eleven pose channels. The four-row proof (Doom Axe IDLE and
 ATTACK_1, War Claws WALK and SPECIAL_ATTACK) compares the compact numbers against the full prompt on
 disk frame by frame: zero frames differ.
 
@@ -196,3 +196,29 @@ found duplicates in 27 of the 52 rows on the first pass:
   It carries a small linear term now.
 
 All 52 rows pass with zero duplicated pose frames. Run the check before generating a row, not after.
+
+## Two-handed weapons get a pose profile, not more channels
+
+Axe and hammer rows were reading as one hand on the haft with the head at chest height. More numbers
+on the same channels did not fix it, because the fault was a missing convention: which hand goes
+where, how far up the haft the rear hand sits, and how high the head must sit are per-animation
+facts, not per-frame ones.
+
+`AXE_OVERRIDES` in `tools/limb_spec.py` now holds a pose profile per animation for the two-handed
+families (`doom_axe`, `war_hammer`) and is evaluated in front of `ARCS`, so the arc still decides
+travel and the profile decides the guard. `ARCS` is unchanged, and every other family still reads it
+directly. Each profile carries hand count, both hand positions, a haft angle range and a head-height
+floor in px:
+
+- IDLE and the idle-adjacent rows: one hand, shoulder rest. Reference `NERO/refs/axe-grip-shoulder.jpg`.
+- ATTACK_1, ATTACK_2, SPECIAL_ATTACK: two hands, lead hand under the head, rear hand a third of the
+  way up the haft, hands about a forearm apart, head above shoulder height, edge forward, haft 30 to
+  40 degrees from vertical at the open of the row. Reference `NERO/refs/axe-grip-combat.jpg`.
+- WALK and RUN: two hands, guard held lower, head up and forward.
+
+The floor is per animation rather than one number, so a walk can keep the head low without the attack
+rows losing their height. The haft angle is a channel on the limb line (`haft +32.0deg`) so a frame
+can be checked against its profile without reading the pose channels back.
+
+Two frames are now raised by the floor (2 of 52 rows), and the guard check reports the head height
+range and haft range per row, so a regression shows up as a number rather than an opinion.

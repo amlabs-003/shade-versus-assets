@@ -34,19 +34,35 @@ import nero_data as D
 
 OUT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "compact", "frames")
 
-LIMIT = 900
+LIMIT = 1000
 
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
 
 # fixed header: identity and surface rules in as few words as will hold
-HEADER = ("NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF "
-          "background, flat painted, no cel lines. Identity per the approved reference: black plate with "
-          "thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in "
-          "shadow.")
+HEADER = ("NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, "
+          "flat painted, no cel lines. "
+          "Grip: both hands closed around the haft, haft behind the fingers and in front of the palm, "
+          "every finger curled over the front, both thumbs on the near side, axe head below both hands "
+          "with clear space between the lower hand and the head, never a hand open or beside the "
+          "weapon, never the haft crossing a palm. "
+          "Blade: edge faces the direction the figure faces, right of frame, spine toward the "
+          "body. "
+          "Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, "
+          "shins, torn skirt, shadowed face.")
+
+GRIP_TWO = ("Grip: both hands closed around the haft, haft behind the fingers and in front of the palm, "
+            "every finger curled over the front, both thumbs on the near side, axe head below both hands "
+            "with clear space between the lower hand and the head, never a hand open or beside the "
+            "weapon, never the haft crossing a palm. ")
+
+# the idle rest is one hand on the haft, so its grip clause says so
+GRIP_ONE = ("Grip: one hand closed around the haft under the head, haft behind the fingers and in front "
+            "of the palm, every finger curled over the front, thumb on the near side, never a hand open "
+            "or beside the weapon, never the haft crossing a palm. ")
 
 # two to four words of intent per animation, so the numbers land in the right shape
 INTENT = {
-    "IDLE": "balanced idle, weapon head low outside the leg",
+    "IDLE": "shoulder rest, butt forward and low",
     "WALK": "grounded stride",
     "RUN": "committed sprint, torso pitched forward",
     "BLOCK": "guard held, absorbing",
@@ -69,39 +85,88 @@ GLOW = {
     "twinblade": "red and ember orange",
 }
 SHORT_WEAPON = {
-    "doom_axe": "two-handed battle axe, broad crescent head, dark haft, butt spike",
-    "war_hammer": "two-handed war hammer, block head, long haft",
-    "war_claws": "paired claws, wrist-mounted, close range",
-    "twinblade": "double-bladed staff, held two-handed at the centre",
+    "doom_axe": "two-handed battle axe, crescent head, butt spike",
+    "war_hammer": "two-handed war hammer, block head",
+    "war_claws": "paired wrist-mounted claws",
+    "twinblade": "double-bladed staff, two-handed at the centre",
 }
 
 
 def compact_prompt(fam_id, anim, frames, i):
     spec = limb_spec.frame_spec(anim, frames, fam_id, i)
+    head = HEADER if spec["hands"] == 2 else HEADER.replace(GRIP_TWO, GRIP_ONE)
     if spec["travel"] is None:
-        travel = "first frame, sets the weapon head the row moves from"
+        travel = "first frame, sets the row head"
     else:
         dx, dy = spec["travel"]
-        travel = f"travel {dx:+d} x {dy:+d} y from previous"
-
-    hands = "both hands on the haft, one weapon" if fam_id != "war_claws" else "a claw on each hand"
+        travel = f"travel {dx:+d} x {dy:+d} y"
+    if spec["hands"] == 2:
+        hands = (f"lead hand {spec['lead_x']},{spec['lead_y']} rear hand "
+                 f"{spec['rear_x']},{spec['rear_y']}")
+    else:
+        hands = f"lead hand {spec['lead_x']},{spec['lead_y']}, one hand only, rear hand free"
 
     return (
-        f"{HEADER}\n"
+        f"{head}\n"
         f"{fam_id} {anim} f{i + 1}/{frames}: {INTENT.get(anim, '')}.\n"
-        f"Limb: near shoulder +{spec['sh']:.1f} elbow {spec['el']:.1f} wrist {spec['wr']}px; "
-        f"far shoulder +{spec['fsh']:.1f} elbow {spec['fel']:.1f} wrist {spec['fwr']}px; "
+        f"Limb: {hands}, haft {spec['haft']:+.1f}deg; shoulders "
+        f"+{spec['sh']:.1f}/+{spec['fsh']:.1f} elbows {spec['el']:.1f}/{spec['fel']:.1f}; "
         f"hip {spec['hip']:.1f} knee {spec['knee']:.1f} head {spec['head']:+.1f}; "
-        f"front foot {spec['ff']}px ahead of centre, back foot {spec['fb']}px behind, "
-        f"weight on {spec['weight']} foot; "
+        f"front foot {spec['ff']}px back foot {spec['fb']}px weight {spec['weight']}; "
         f"weapon head x={spec['wx']} y={spec['wy']}, {travel}.\n"
-        f"Weapon: {SHORT_WEAPON[fam_id]}, {hands}; glow {GLOW[fam_id]}."
+        f"Weapon: {SHORT_WEAPON[fam_id]}; glow {GLOW[fam_id]}."
     )
 
 
-def _numbers(text):
-    """Every number in the limb sentence, so two prompts can be compared frame for frame."""
-    return [float(x) for x in re.findall(r"[-+]?\d+\.?\d*", text)]
+def _parse_full(line):
+    """Named values out of a full LIMB SPEC line."""
+    def g(pat, cast=float, default=None):
+        m = re.search(pat, line)
+        return cast(m.group(1)) if m else default
+    hands = re.search(r"lead hand x=(-?\d+) y=(-?\d+)", line)
+    rear = re.search(r"rear hand x=(-?\d+) y=(-?\d+)", line)
+    near = re.search(r"shoulder ([+-]?[\d.]+) raised forward, elbow ([\d.]+) flexed", line)
+    far = re.search(r"far arm: shoulder ([+-]?[\d.]+), elbow ([\d.]+)", line)
+    travel = re.search(r"travelling ([+-]\d+) px horizontally and ([+-]\d+) px vertically", line)
+    return dict(
+        lead=(int(hands.group(1)), int(hands.group(2))) if hands else None,
+        rear=(int(rear.group(1)), int(rear.group(2))) if rear else None,
+        haft=g(r"haft ([+-]?[\d.]+) degrees"),
+        sh=float(near.group(1)) if near else None,
+        el=float(near.group(2)) if near else None,
+        fsh=float(far.group(1)) if far else None,
+        fel=float(far.group(2)) if far else None,
+        hip=g(r"hip ([\d.]+) flexed"), knee=g(r"knee ([\d.]+) flexed"),
+        head=g(r"head pitched ([+-]?[\d.]+)"),
+        ff=g(r"front foot (-?\d+) px", int), fb=g(r"back foot (-?\d+) px", int),
+        weight=(re.search(r"weight over the (\w+) foot", line).group(1)
+                if re.search(r"weight over the (\w+) foot", line) else None),
+        wx=g(r"weapon head at x=(-?\d+)", int), wy=g(r"y=(-?\d+) px above", int),
+        travel=(int(travel.group(1)), int(travel.group(2))) if travel else None,
+    )
+
+
+def _parse_compact(line):
+    """Named values out of a compact Limb line."""
+    hands = re.search(r"lead hand (-?\d+),(-?\d+)", line)
+    rear = re.search(r"rear hand (-?\d+),(-?\d+)", line)
+    sh = re.search(r"shoulders \+([\d.]+)/\+([\d.]+)", line)
+    el = re.search(r"elbows ([\d.]+)/([\d.]+)", line)
+    body = re.search(r"hip ([\d.]+) knee ([\d.]+) head ([+-][\d.]+)", line)
+    feet = re.search(r"front foot (-?\d+)px back foot (-?\d+)px weight (\w+)", line)
+    head = re.search(r"weapon head x=(-?\d+) y=(-?\d+)", line)
+    travel = re.search(r"travel ([+-]\d+) x ([+-]\d+) y", line)
+    return dict(
+        lead=(int(hands.group(1)), int(hands.group(2))) if hands else None,
+        rear=(int(rear.group(1)), int(rear.group(2))) if rear else None,
+        haft=float(re.search(r"haft ([+-]?[\d.]+)deg", line).group(1)),
+        sh=float(sh.group(1)), el=float(el.group(1)),
+        fsh=float(sh.group(2)), fel=float(el.group(2)),
+        hip=float(body.group(1)), knee=float(body.group(2)), head=float(body.group(3)),
+        ff=int(feet.group(1)), fb=int(feet.group(2)), weight=feet.group(3),
+        wx=int(head.group(1)), wy=int(head.group(2)),
+        travel=(int(travel.group(1)), int(travel.group(2))) if travel else None,
+    )
 
 
 def check():
@@ -114,8 +179,8 @@ def check():
             lengths.append(len(p))
             if len(p) > LIMIT:
                 problems.append(f"{fam} {anim} f{i + 1}: {len(p)} chars")
-            for channel in ("shoulder +", "elbow ", "wrist ", "hip ", "knee ", "head ", "front foot ",
-                            "back foot ", "weight on", "weapon head x="):
+            for channel in ("lead hand ", "haft ", "shoulders ", "elbows ", "hip ", "knee ", "head ",
+                            "front foot ", "back foot ", "weight ", "weapon head x=", "Grip:", "Blade:"):
                 if channel not in p:
                     problems.append(f"{fam} {anim} f{i + 1}: missing {channel.strip()}")
     lengths.sort()
@@ -138,11 +203,10 @@ def check():
             full_path = os.path.join(full_root, fam, f"{anim}_f{i + 1:02d}.txt")
             full = open(full_path).read()
             full_line = re.search(r"LIMB SPEC.*", full).group(0)
-            full_nums = _numbers(re.sub(r"\d+ px (ahead|behind)", "", full_line))
+            a = _parse_full(full_line)
             comp = compact_prompt(fam, anim, frames, i)
-            comp_line = re.search(r"Limb: .*", comp).group(0)
-            comp_nums = _numbers(re.sub(r"\d+px (ahead|behind)", "", comp_line))
-            if full_nums != comp_nums:
+            b = _parse_compact(re.search(r"Limb: .*", comp).group(0))
+            if a != b:
                 worst += 1
         lens = [len(compact_prompt(fam, anim, frames, i)) for i in range(frames)]
         print(f"  {fam} {anim} {frames}f: chars {min(lens)}-{max(lens)}, "

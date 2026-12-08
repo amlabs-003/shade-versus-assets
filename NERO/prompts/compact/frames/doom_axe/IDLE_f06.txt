@@ -1,4 +1,4 @@
-NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
-doom_axe IDLE f6/6: balanced idle, weapon head low outside the leg.
-Limb: near shoulder +10.6 elbow 86.9 wrist 417px; far shoulder +10.6 elbow 86.9 wrist 417px; hip 7.4 knee 9.5 head +3.4; front foot 39px ahead of centre, back foot -39px behind, weight on front foot; weapon head x=258 y=118, travel -41 x -41 y from previous.
-Weapon: two-handed battle axe, broad crescent head, dark haft, butt spike, both hands on the haft, one weapon; glow red and ember orange.
+NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, flat painted, no cel lines. Grip: one hand closed around the haft under the head, haft behind the fingers and in front of the palm, every finger curled over the front, thumb on the near side, never a hand open or beside the weapon, never the haft crossing a palm. Blade: edge faces the direction the figure faces, right of frame, spine toward the body. Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, shins, torn skirt, shadowed face.
+doom_axe IDLE f6/6: shoulder rest, butt forward and low.
+Limb: lead hand -167,656, one hand only, rear hand free, haft -33.7deg; shoulders +10.6/+10.6 elbows 86.9/86.9; hip 7.4 knee 9.5 head +3.4; front foot 39px back foot -39px weight front; weapon head x=-206 y=714, travel -31 x -31 y.
+Weapon: two-handed battle axe, crescent head, butt spike; glow red and ember orange.

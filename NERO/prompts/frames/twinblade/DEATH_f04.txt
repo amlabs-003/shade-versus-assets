@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for DEATH: stagger back, the Twinblade swinging loose, then collapse with it falling across the body
 
 POSE: one knee.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +11.2 raised forward, elbow 93.6 flexed, wrist 350 px above the ground line; far arm: shoulder +11.2, elbow 93.6, wrist 350 px above the ground line; hip 30.0 flexed, knee 43.8 flexed, head pitched -2.2; front foot 58 px ahead of the body centre line, back foot -58 px behind it, weight over the front foot; weapon head at x=326 px from the body centre line, y=160 px above the ground line, travelling -15 px horizontally and -30 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=326 y=432, rear hand x=327 y=232, hands a forearm apart on the haft, haft -0.4 degrees from vertical; near arm: shoulder +11.2 raised forward, elbow 93.6 flexed; far arm: shoulder +11.2, elbow 93.6; hip 30.0 flexed, knee 43.8 flexed, head pitched -2.2; front foot 58 px ahead of the body centre line, back foot -58 px behind it, weight over the front foot; weapon head at x=326 px from the body centre line, y=502 px above the ground line, travelling -15 px horizontally and -30 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

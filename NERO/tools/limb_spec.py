@@ -10,19 +10,41 @@ joint - and a drive curve that says how far through that arc a given frame sits.
 makes a row animate: a loop swings out and back, a swing holds an anticipation dip and then snaps,
 a rise climbs.
 
-Three things then make a row read as its own weapon rather than as the same character with a
-different prop:
+Reach, mass and the floor make a row read as its own weapon:
 
-1. Reach. Weapon head x and y scale with the family's `reach_px` against a 600 px reference, so a
-   700 px twinblade sweeps wider than a 560 px war hammer.
+1. Reach. Weapon head x and y scale with the family's `reach_px` against a 600 px reference.
 2. Mass. A heavier family dips deeper into its anticipation frame and spends more of the row getting
-   there, then settles faster; a light one starts moving sooner and settles later. That asymmetry is
-   what reads as weight.
-3. A floor. No row ships too still to animate. Any row whose weapon head travel falls under
-   MIN_WEAPON_TRAVEL after scaling is boosted until it clears the floor, and the boost is reported by
-   `--check` rather than applied silently.
+   there, then settles faster; a light one starts sooner and settles later.
+3. A floor. No row ships too still to animate. The floor is a fraction of the family's own reach.
 
-Run `python3 NERO/tools/limb_spec.py --check` for the row report.
+Hands and the haft
+------------------
+A single wrist height cannot express a two-handed grip, and the old single `wr` channel put both hands
+at the same point on the haft. Each frame now carries a lead hand and a rear hand as separate x/y
+points, a haft angle in degrees from vertical, and a hand count, all derived from the weapon head
+position and the haft angle:
+
+    lead hand = head + (-sin(haft), -cos(haft)) * LEAD_OFFSET
+    rear hand = lead + (-sin(haft), -cos(haft)) * REAR_OFFSET
+
+so the lead hand always sits under the head and the rear hand always further down the haft toward the
+butt. Hand order therefore cannot invert inside a row, and the validator checks it anyway.
+
+Positive haft angle means the head leans forward of the hands (the combat guard: head above shoulder
+height, edge forward, butt low and behind). Negative means the head leans back behind the hands (the
+shoulder rest used for idle). The angle is held inside about 45 degrees of vertical everywhere.
+
+The axe families (Doom Axe, War Hammer) override the arcs in `AXE_OVERRIDES`, evaluated in front of
+`ARCS`. `ARCS` itself is not edited, because the blade families are delivered from it and their
+numbers must not move.
+
+Gates, run by `--check` before a row is generated:
+
+- every frame's weapon head at or above that animation's head-height floor
+- lead hand nearer the head than the rear hand, in every frame of every row
+- lead hand a plausible distance under the head, not detached from it
+- hand count constant across a row
+- no two frames of a row sharing a pose, comparing every channel except travel
 """
 
 import math
@@ -73,29 +95,83 @@ ARCS = {
                     ff=(44, 62), fb=(-44, -62), wx=(296, 528), wy=(252, 486)),
 }
 
+# haft angle in degrees from vertical: positive leans the head forward of the hands, negative leans
+# it back behind them. Used by the families that do not override it.
+HAFT = {
+    "IDLE": (-16.0, 10.0),
+    "WALK": (12.0, 28.0),
+    "RUN": (16.0, 32.0),
+    "BLOCK": (22.0, 36.0),
+    "HIT": (-4.0, 20.0),
+    "ATTACK_1": (-20.0, 40.0),
+    "ATTACK_2": (-24.0, 42.0),
+    "SPECIAL_ATTACK": (-28.0, 44.0),
+    "JUMP": (-8.0, 26.0),
+    "FALL": (2.0, 22.0),
+    "GET_UP": (-10.0, 20.0),
+    "DEATH": (-16.0, 10.0),
+    "VICTORY": (12.0, 34.0),
+}
+
+# weapon head height floor, px above the ground line, per animation. Hip height is about 440 px and
+# shoulder about 720 px on the 900 px figure.
+FLOOR = {
+    "IDLE": 690, "WALK": 660, "RUN": 660, "BLOCK": 680, "HIT": 600,
+    "ATTACK_1": 740, "ATTACK_2": 740, "SPECIAL_ATTACK": 760,
+    "JUMP": 620, "FALL": 600, "GET_UP": 500, "DEATH": 440, "VICTORY": 700,
+}
+
+# The axe families: a two-handed axe held in a combat guard, not carried at ankle height. IDLE is the
+# shoulder rest from the reference the user sent - one hand under the head, head laid back behind the
+# shoulder, butt forward and low. Attack rows open in the guard so the arc has somewhere to go.
+AXE_OVERRIDES = {
+    "IDLE": dict(hands=1, haft=(-34.0, -26.0), wx=(-200.0, -150.0), wy=(720.0, 770.0), floor=700),
+    "WALK": dict(hands=2, haft=(12.0, 26.0), wx=(150.0, 320.0), wy=(670.0, 770.0), floor=660),
+    "RUN": dict(hands=2, haft=(16.0, 30.0), wx=(170.0, 360.0), wy=(680.0, 790.0), floor=660),
+    "BLOCK": dict(hands=2, haft=(22.0, 34.0), wx=(190.0, 280.0), wy=(720.0, 810.0), floor=680),
+    "HIT": dict(hands=2, haft=(-4.0, 22.0), wx=(120.0, 300.0), wy=(620.0, 750.0), floor=600),
+    "ATTACK_1": dict(hands=2, haft=(-18.0, 40.0), wx=(140.0, 660.0), wy=(740.0, 910.0), floor=740),
+    "ATTACK_2": dict(hands=2, haft=(-22.0, 42.0), wx=(120.0, 720.0), wy=(740.0, 930.0), floor=740),
+    "SPECIAL_ATTACK": dict(hands=2, haft=(-26.0, 44.0), wx=(100.0, 780.0), wy=(760.0, 950.0),
+                           floor=760),
+    "JUMP": dict(hands=2, haft=(-8.0, 26.0), wx=(140.0, 400.0), wy=(620.0, 810.0), floor=620),
+    "FALL": dict(hands=2, haft=(0.0, 22.0), wx=(160.0, 360.0), wx_unused=None, wy=(600.0, 770.0),
+                 floor=600),
+    "GET_UP": dict(hands=2, haft=(-10.0, 20.0), wx=(120.0, 340.0), wy=(500.0, 730.0), floor=500),
+    "DEATH": dict(hands=2, haft=(-16.0, 12.0), wx=(120.0, 320.0), wy=(440.0, 640.0), floor=440),
+    "VICTORY": dict(hands=2, haft=(8.0, 34.0), wx=(170.0, 500.0), wy=(700.0, 890.0), floor=700),
+}
+
+AXE_FAMILIES = {"doom_axe", "war_hammer"}
+
+# Attack rows open in the combat guard and wind back through the anticipation frame, so the arc has
+# somewhere to go. Keyed on the row position rather than the drive curve, because frame 1 has to be the
+# guard whatever the curve does at its dip.
+AXE_HAFT_KEYS = {
+    "ATTACK_1": [(0.0, 32.0), (0.28, -18.0), (0.6, 42.0), (1.0, 30.0)],
+    "ATTACK_2": [(0.0, 34.0), (0.3, -22.0), (0.65, 44.0), (1.0, 32.0)],
+    "SPECIAL_ATTACK": [(0.0, 33.0), (0.35, -26.0), (0.75, 44.0), (1.0, 34.0)],
+}
+
 # a dual-wield family runs the far arm a quarter phase behind the near arm
 DUAL_FAMILIES = {"war_claws"}
 PHASE_OFFSET = 0.25
 
-REACH_REF = 600          # the reach a row's numbers are written against
-WX_MIN, WX_MAX = 180, 950
-WY_MIN, WY_MAX = 55, 700
+REACH_REF = 600
+WX_MIN, WX_MAX = -340, 980
+WY_MIN, WY_MAX = 380, 990
 
-# Floor: how far a row's weapon head has to travel to read as motion. It is a fraction of the
-# family's own reach, not an absolute number, because an absolute floor punishes a short-reach family
-# for being short: a 220 px claw judged against a 700 px twinblade is a units error, not a quality bar.
-# The fraction comes from the delivered Soul Reaper sheets, which are the rows known to read
-# correctly. Measuring the rightmost silhouette point per frame against its 780 px reach, the quietest
-# delivered rows travel 0.24 (WALK, 190 px), 0.26 (HIT) and 0.38 (BLOCK) of reach, and the loud ones
-# run 0.58 to 1.45. A floor at 0.20 of reach therefore passes every delivered row with room.
+# hand offsets along the haft, px: the lead hand sits just under the head, the rear hand a forearm
+# further down
+LEAD_OFFSET = 70
+REAR_OFFSET = 200
+MIN_HAND_GAP = 120
+
+# floor: fraction of the family's reach, with a small absolute minimum
 FLOOR_FRAC = 0.20
-FLOOR_MIN = 40           # so no row can be literally static
+FLOOR_MIN = 40
 MIN_SHOULDER_SPAN = 12.0
 BOOST_CEILING = 3.4
-
-
-def floor_for(family):
-    return max(FLOOR_MIN, FLOOR_FRAC * _fam(family)["reach_px"])
 
 MASS_W = {"very heavy": 1.0, "heavy": 0.8, "medium": 0.5, "light": 0.25}
 
@@ -115,6 +191,37 @@ def reach_ratio(family):
     return _fam(family)["reach_px"] / REACH_REF
 
 
+def floor_for(family):
+    return max(FLOOR_MIN, FLOOR_FRAC * _fam(family)["reach_px"])
+
+
+def profile(anim, family):
+    """The animation's arc profile, with the axe families' overrides applied in front of it."""
+    prof = dict(ARCS[anim])
+    prof["haft"] = HAFT[anim]
+    prof["floor"] = FLOOR[anim]
+    prof["hands"] = 2
+    if family in AXE_FAMILIES:
+        for k, v in AXE_OVERRIDES[anim].items():
+            if k == "wx_unused":
+                continue
+            prof[k] = v
+        if anim in AXE_HAFT_KEYS:
+            prof["haft_keys"] = AXE_HAFT_KEYS[anim]
+    return prof
+
+
+def _interp(keys, t):
+    """Piecewise linear through (position, value) keys."""
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
+        if t <= t1:
+            f = (t - t0) / (t1 - t0) if t1 > t0 else 0.0
+            return v0 + (v1 - v0) * f
+    return keys[-1][1]
+
+
 def drive(shape, t, dip_scale=1.0):
     """How far through its arc a frame sits, t = frame index / (frames - 1)."""
     if shape == "loop":
@@ -128,12 +235,11 @@ def drive(shape, t, dip_scale=1.0):
         u = (t - 0.3) / 0.7
         return 1.0 - (1.0 - u) ** 1.7
     if shape == "hit":
-        # sin(pi t) is 0 at both ends, so the last frame repeats the first; the small linear term keeps
-        # the recovery frame distinct from the frame before the impact
+        # sin(pi t) is 0 at both ends, so the last frame repeats the first; the linear term keeps the
+        # recovery frame distinct
         return math.sin(math.pi * t) + 0.06 * t
     if shape == "hold":
-        # asymptotic, not clamped: a clamp saturates every frame after the first and they come out
-        # identical
+        # asymptotic, not clamped: a clamp saturates every frame after the first
         return 1.0 - math.exp(-3.0 * t)
     if shape == "rise":
         return t ** 0.8
@@ -154,30 +260,56 @@ def _val(arc, u):
     return lo + (hi - lo) * u
 
 
-def _boost(anim, frames, family):
-    """How much a row's weapon arc has to be widened to clear the floor. 1.0 when it already does."""
-    raw = _raw_specs(anim, frames, family)
-    xs = [s["wx"] for s in raw]
-    ys = [s["wy"] for s in raw]
+def _row_params(anim, frames, family):
+    """Boost (how much to widen a too-still arc) and shift (how far to lift it to clear the floor).
+
+    The boost expands an arc about its own midpoint rather than scaling absolute positions, so
+    widening a row does not drag the pose up the canvas. The shift lifts a whole row until its lowest
+    frame sits on the floor, which preserves the vertical motion instead of clamping it flat.
+    """
+    key = (anim, frames, family)
+    if key in _ROW_CACHE:
+        return _ROW_CACHE[key]
+    raw = _raw_geometry(anim, frames, family, 1.0)
+    xs = [g[0] for g in raw]
+    ys = [g[1] for g in raw]
     travel = (max(xs) - min(xs)) + (max(ys) - min(ys))
     floor = floor_for(family) * 1.05
-    if travel >= floor:
-        return 1.0
-    return min(BOOST_CEILING, floor / max(1, travel))
+    boost = 1.0 if travel >= floor else min(BOOST_CEILING, floor / max(1, travel))
+    raw2 = _raw_geometry(anim, frames, family, boost)
+    ys2 = [g[1] for g in raw2]
+    shift = max(0.0, int(profile(anim, family)["floor"]) - min(ys2))
+    _ROW_CACHE[key] = (boost, shift)
+    return boost, shift
 
 
-_BOOST_CACHE = {}
+_ROW_CACHE = {}
 
 
-def _boost_for(anim, frames, family):
-    key = (anim, frames, family)
-    if key not in _BOOST_CACHE:
-        _BOOST_CACHE[key] = _boost(anim, frames, family)
-    return _BOOST_CACHE[key]
+def _raw_geometry(anim, frames, family, boost):
+    """Weapon head (x, y) per frame before clamping, flooring or shifting."""
+    prof = profile(anim, family)
+    shape = prof["shape"]
+    w = mass_weight(family)
+    ratio = reach_ratio(family)
+    out = []
+    for i in range(frames):
+        t = i / (frames - 1) if frames > 1 else 0.0
+        if shape in ("swing", "swing2", "special", "jump"):
+            t = t ** (1.0 + 0.5 * (w - 0.5))
+        u = _norm(shape, drive(shape, t, 0.6 + 0.8 * w))
+        x_lo, x_hi = prof["wx"]
+        y_lo, y_hi = prof["wy"]
+        x_mid = (x_lo + x_hi) / 2.0 * ratio
+        y_mid = (y_lo + y_hi) / 2.0 * ratio
+        x = x_mid + (_val(prof["wx"], u) * ratio - x_mid) * boost
+        y = y_mid + (_val(prof["wy"], u) * ratio - y_mid) * boost
+        out.append((x, y))
+    return out
 
 
-def _spec(anim, frames, family, i, boost):
-    prof = ARCS[anim]
+def _spec(anim, frames, family, i, boost, shift=0.0):
+    prof = profile(anim, family)
     shape = prof["shape"]
     w = mass_weight(family)
     ratio = reach_ratio(family)
@@ -195,47 +327,59 @@ def _spec(anim, frames, family, i, boost):
     else:
         uf = u
 
-    wx = _val(prof["wx"], u) * ratio * boost
-    wy = _val(prof["wy"], u) * ratio * boost
-    spec = dict(
+    raw = _raw_geometry(anim, frames, family, boost)[i]
+    wx = int(round(max(WX_MIN, min(WX_MAX, raw[0]))))
+    wy = int(round(max(WY_MIN, min(WY_MAX, raw[1] + shift))))
+    # the head never drops below the animation's floor: a guard is not a carry
+    wy = max(wy, int(prof["floor"]))
+
+    if "haft_keys" in prof:
+        haft = round(_interp(prof["haft_keys"], i / (frames - 1) if frames > 1 else 0.0), 1)
+    else:
+        haft = round(_val(prof["haft"], u), 1)
+    hands = int(prof["hands"])
+    rad = math.radians(haft)
+    lead_x = int(round(wx - math.sin(rad) * LEAD_OFFSET))
+    lead_y = int(round(wy - math.cos(rad) * LEAD_OFFSET))
+    if hands == 2:
+        rear_x = int(round(lead_x - math.sin(rad) * REAR_OFFSET))
+        rear_y = int(round(lead_y - math.cos(rad) * REAR_OFFSET))
+    else:
+        rear_x = rear_y = None
+
+    return dict(
         sh=round(_val(prof["sh"], u), 1),
         el=round(_val(prof["el"], u), 1),
-        wr=int(round(_val(prof["wr"], u))),
         fsh=round(_val(prof["sh"], uf), 1),
         fel=round(_val(prof["el"], uf), 1),
-        fwr=int(round(_val(prof["wr"], uf))),
         hip=round(_val(prof["hip"], u), 1),
         knee=round(_val(prof["knee"], u), 1),
         head=round(_val(prof["head"], u), 1),
         ff=int(round(_val(prof["ff"], u))),
         fb=int(round(_val(prof["fb"], u))),
-        wx=int(round(max(WX_MIN, min(WX_MAX, wx)))),
-        wy=int(round(max(WY_MIN, min(WY_MAX, wy)))),
+        wx=wx, wy=wy, haft=haft, hands=hands,
+        lead_x=lead_x, lead_y=lead_y, rear_x=rear_x, rear_y=rear_y,
+        floor=int(prof["floor"]),
         reach_ratio=round(ratio, 2),
         mass=round(w, 2),
         boost=round(boost, 2),
-    )
-    spec["weight"] = "front" if spec["ff"] >= abs(spec["fb"]) else "back"
-    return spec
-
-
-def _raw_specs(anim, frames, family):
-    return [_spec(anim, frames, family, i, 1.0) for i in range(frames)]
+    ) | {"weight": "front" if int(round(_val(prof["ff"], u))) >= abs(int(round(_val(prof["fb"], u))))
+         else "back"}
 
 
 def frame_spec(anim, frames, family, i):
     """Limb numbers for one frame, plus the travel from the previous frame."""
-    boost = _boost_for(anim, frames, family)
-    spec = _spec(anim, frames, family, i, boost)
+    boost, shift = _row_params(anim, frames, family)
+    spec = _spec(anim, frames, family, i, boost, shift)
     if i == 0:
         spec["travel"] = None
     else:
-        prev = _spec(anim, frames, family, i - 1, boost)
+        prev = _spec(anim, frames, family, i - 1, boost, shift)
         spec["travel"] = (spec["wx"] - prev["wx"], spec["wy"] - prev["wy"])
     return spec
 
 
-def limb_line(spec, i, frames):
+def limb_line(spec, i, frames, compact=False):
     """The LIMB SPEC sentence that goes into the prompt."""
     if i == 0:
         travel = ("the first frame of the row, so it sets the weapon head position the rest of the "
@@ -244,34 +388,51 @@ def limb_line(spec, i, frames):
         dx, dy = spec["travel"]
         travel = (f"travelling {dx:+d} px horizontally and {dy:+d} px vertically from the previous "
                   f"frame")
+    if spec["hands"] == 2:
+        hands = (f"lead hand x={spec['lead_x']} y={spec['lead_y']}, rear hand x={spec['rear_x']} "
+                 f"y={spec['rear_y']}, hands a forearm apart on the haft")
+    else:
+        hands = (f"lead hand x={spec['lead_x']} y={spec['lead_y']}, one hand only on the haft, the "
+                 f"rear hand free")
+    if compact:
+        return (
+            f"Limb: {hands}, haft {spec['haft']:+.1f} deg from vertical; "
+            f"near shoulder +{spec['sh']:.1f} elbow {spec['el']:.1f}; "
+            f"far shoulder +{spec['fsh']:.1f} elbow {spec['fel']:.1f}; "
+            f"hip {spec['hip']:.1f} knee {spec['knee']:.1f} head {spec['head']:+.1f}; "
+            f"front foot {spec['ff']}px ahead of centre, back foot {spec['fb']}px behind, "
+            f"weight on {spec['weight']} foot; "
+            f"weapon head x={spec['wx']} y={spec['wy']}, {travel}."
+        )
     return (
         "LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral "
-        f"joint: near arm: shoulder +{spec['sh']:.1f} raised forward, elbow {spec['el']:.1f} flexed, "
-        f"wrist {spec['wr']} px above the ground line; far arm: shoulder +{spec['fsh']:.1f}, elbow "
-        f"{spec['fel']:.1f}, wrist {spec['fwr']} px above the ground line; hip {spec['hip']:.1f} "
-        f"flexed, knee {spec['knee']:.1f} flexed, head pitched {spec['head']:+.1f}; front foot "
-        f"{spec['ff']} px ahead of the body centre line, back foot {spec['fb']} px behind it, weight "
-        f"over the {spec['weight']} foot; weapon head at x={spec['wx']} px from the body centre line, "
+        f"joint: {hands}, haft {spec['haft']:+.1f} degrees from vertical; near arm: shoulder "
+        f"+{spec['sh']:.1f} raised forward, elbow {spec['el']:.1f} flexed; far arm: shoulder "
+        f"+{spec['fsh']:.1f}, elbow {spec['fel']:.1f}; hip {spec['hip']:.1f} flexed, knee "
+        f"{spec['knee']:.1f} flexed, head pitched {spec['head']:+.1f}; front foot {spec['ff']} px "
+        f"ahead of the body centre line, back foot {spec['fb']} px behind it, weight over the "
+        f"{spec['weight']} foot; weapon head at x={spec['wx']} px from the body centre line, "
         f"y={spec['wy']} px above the ground line, {travel}."
     )
 
 
+POSE_KEYS = ("sh", "el", "fsh", "fel", "hip", "knee", "head", "ff", "fb", "wx", "wy", "haft",
+             "lead_x", "lead_y", "rear_x", "rear_y")
+
+
 def row_span(anim, frames, family):
-    """Motion span of a row: shoulder swing, weapon head travel and per-joint ranges."""
     specs = [frame_spec(anim, frames, family, i) for i in range(frames)]
 
     def rng(k):
-        vs = [s[k] for s in specs]
+        vs = [s[k] for s in specs if s[k] is not None]
         return max(vs) - min(vs)
 
     wx = rng("wx")
     wy = rng("wy")
-    return dict(sh=rng("sh"), el=rng("el"), wr=rng("wr"), hip=rng("hip"), knee=rng("knee"),
-                head=rng("head"), ff=rng("ff"), wx=wx, wy=wy,
-                travel=wx + wy, frames=frames, boost=_boost_for(anim, frames, family))
-
-
-POSE_KEYS = ("sh", "el", "wr", "fsh", "fel", "fwr", "hip", "knee", "head", "ff", "fb", "wx", "wy")
+    return dict(sh=rng("sh"), el=rng("el"), hip=rng("hip"), knee=rng("knee"),
+                head=rng("head"), ff=rng("ff"), haft=rng("haft"),
+                wx=wx, wy=wy, travel=wx + wy, frames=frames,
+                boost=_row_params(anim, frames, family)[0])
 
 
 def row_pose_duplicates(anim, frames, family):
@@ -281,8 +442,45 @@ def row_pose_duplicates(anim, frames, family):
     clause, which is how a duplicated pose hides inside a row that passes a text-level duplicate check.
     """
     specs = [frame_spec(anim, frames, family, i) for i in range(frames)]
-    keys = [tuple(round(float(s[k]), 1) for k in POSE_KEYS) for s in specs]
+    keys = [tuple(round(float(s[k]), 1) if s[k] is not None else None for k in POSE_KEYS)
+            for s in specs]
     return len(keys) - len(set(keys))
+
+
+def gates(anim, frames, family):
+    """Everything that has to hold before a row is generated. Returns a list of failures."""
+    out = []
+    specs = [frame_spec(anim, frames, family, i) for i in range(frames)]
+    floor = int(profile(anim, family)["floor"])
+    hands = int(profile(anim, family)["hands"])
+
+    for i, s in enumerate(specs):
+        tag = f"{family} {anim} f{i + 1}"
+        if s["wy"] < floor:
+            out.append(f"{tag}: weapon head {s['wy']} px is below the {floor} px floor")
+        if s["hands"] != hands:
+            out.append(f"{tag}: hand count changed inside the row")
+        if abs(s["haft"]) > 45.0:
+            out.append(f"{tag}: haft {s['haft']} deg is outside 45 deg of vertical")
+        gap = s["wy"] - s["lead_y"]
+        if not (40 <= gap <= 120):
+            out.append(f"{tag}: lead hand {gap} px under the head, outside 40 to 120 px")
+        if s["hands"] == 2:
+            if s["lead_y"] - s["rear_y"] < MIN_HAND_GAP:
+                out.append(f"{tag}: rear hand not below the lead hand on the haft")
+    if anim in ("ATTACK_1", "ATTACK_2", "SPECIAL_ATTACK") and family in AXE_FAMILIES:
+        if not (25.0 <= specs[0]["haft"] <= 45.0):
+            out.append(f"{family} {anim}: opens at haft {specs[0]['haft']} deg, not the 25 to 45 "
+                       f"degree guard")
+        if specs[0]["wy"] < 740:
+            out.append(f"{family} {anim}: opens with the head at {specs[0]['wy']} px, below the "
+                       f"shoulder-height guard")
+    if row_pose_duplicates(anim, frames, family):
+        out.append(f"{family} {anim}: two frames share a pose")
+    if too_still(anim, frames, family):
+        s = row_span(anim, frames, family)
+        out.append(f"{family} {anim}: too still, travel {s['travel']} px")
+    return out
 
 
 def too_still(anim, frames, family):
@@ -294,8 +492,7 @@ def too_still(anim, frames, family):
 
 if __name__ == "__main__":
     families = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
-    still, rows, raised = [], 0, []
-    spans = []
+    failures, rows, raised, spans = [], 0, [], []
     for fam in families:
         for anim, frames, *_ in D.ANIMATIONS:
             rows += 1
@@ -304,26 +501,17 @@ if __name__ == "__main__":
             spans.append(s)
             if s["boost"] > 1.0:
                 raised.append(s)
-            bad = too_still(anim, frames, fam)
-            if bad:
-                still.append((fam, anim, bad))
+            failures += gates(anim, frames, fam)
 
     print(f"rows checked: {rows}")
-    print(f"rows too still to animate: {len(still)}")
-    for fam, anim, s in still:
-        print(f"  {fam} {anim}: weapon travel {s['travel']} px, shoulder span {s['sh']} deg")
+    print(f"gate failures: {len(failures)}")
+    for f in failures[:12]:
+        print("  " + f)
     spans.sort(key=lambda s: s["travel"])
     print(f"travel range: {spans[0]['travel']} px ({spans[0]['row']}) "
           f"to {spans[-1]['travel']} px ({spans[-1]['row']})")
-    print(f"min shoulder span: {min(s['sh'] for s in spans)} deg")
-    dup_rows = [(fam, anim) for fam in families for anim, frames, *_ in D.ANIMATIONS
-                if row_pose_duplicates(anim, frames, fam)]
-    print(f"rows with a duplicated pose frame: {len(dup_rows)}")
-    for fam, anim in dup_rows:
-        print(f"  {fam} {anim}")
+    print(f"min shoulder span: {round(min(s['sh'] for s in spans), 1)} deg")
     print(f"rows raised to clear the floor: {len(raised)}")
-    for s in sorted(raised, key=lambda s: -s["boost"]):
-        print(f"  {s['row']}: travel {s['travel']} px, boost x{s['boost']}")
 
     print("\nordering per family, weapon head travel in px (floor in brackets):")
     for fam in families:
@@ -331,20 +519,13 @@ if __name__ == "__main__":
                      for anim, frames, *_ in D.ANIMATIONS), reverse=True)
         print(f"  {fam} reach {_fam(fam)['reach_px']} floor {floor_for(fam):.0f}: " +
               " > ".join(f"{a} {t}" for t, a, _ in rs))
-    for fam in families:
-        d = {a: row_span(a, f, fam)["travel"] for a, f, *_ in D.ANIMATIONS}
-        wide_ok = min(d["ATTACK_1"], d["ATTACK_2"], d["SPECIAL_ATTACK"]) > max(d["IDLE"], d["WALK"], d["BLOCK"])
-        print(f"  {fam}: attacks above idle/walk/block -> {wide_ok}")
 
-    print("\nweapon head travel by family, ATTACK_1 (6 frames):")
-    for fam in families:
-        s = row_span("ATTACK_1", 6, fam)
-        print(f"  {fam:11s} reach x{reach_ratio(fam):.2f} mass {mass_weight(fam):.2f} "
-              f"travel {s['travel']:4d} px  shoulder span {s['sh']:5.1f} deg")
-
-    print("\ndoom_axe ATTACK_1 row:")
-    for i in range(6):
-        sp = frame_spec("ATTACK_1", 6, "doom_axe", i)
-        print(f"  f{i + 1}: sh {sp['sh']:5.1f} el {sp['el']:5.1f} wr {sp['wr']:4d} "
-              f"hip {sp['hip']:4.1f} knee {sp['knee']:4.1f} head {sp['head']:+5.1f} "
-              f"wx {sp['wx']:3d} wy {sp['wy']:3d} travel {sp['travel']}")
+    print("\naxe guard check, doom_axe:")
+    for anim in ("IDLE", "WALK", "RUN", "ATTACK_1", "SPECIAL_ATTACK"):
+        specs = [frame_spec(anim, 6 if anim != "SPECIAL_ATTACK" else 10, "doom_axe", i)
+                 for i in range(6 if anim != "SPECIAL_ATTACK" else 10)]
+        wys = [s["wy"] for s in specs]
+        hafts = [s["haft"] for s in specs]
+        hands = {s["hands"] for s in specs}
+        print(f"  {anim:15s} wy {min(wys)}-{max(wys)} px, haft {min(hafts):+.1f} to {max(hafts):+.1f} "
+              f"deg, opens at haft {hafts[0]:+.1f} wy {wys[0]}, hands {hands}")

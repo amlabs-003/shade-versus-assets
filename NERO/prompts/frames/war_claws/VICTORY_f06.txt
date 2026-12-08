@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for VICTORY: both claws shown with natural hands
 
 POSE: final hold.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +91.1 raised forward, elbow 42.8 flexed, wrist 591 px above the ground line; far arm: shoulder +53.0, elbow 69.0, wrist 509 px above the ground line; hip 18.0 flexed, knee 24.8 flexed, head pitched +16.0; front foot 61 px ahead of the body centre line, back foot -61 px behind it, weight over the front foot; weapon head at x=187 px from the body centre line, y=171 px above the ground line, travelling +5 px horizontally and +4 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=150 y=720, rear hand x=43 y=551, hands a forearm apart on the haft, haft +32.2 degrees from vertical; near arm: shoulder +91.1 raised forward, elbow 42.8 flexed; far arm: shoulder +53.0, elbow 69.0; hip 18.0 flexed, knee 24.8 flexed, head pitched +16.0; front foot 61 px ahead of the body centre line, back foot -61 px behind it, weight over the front foot; weapon head at x=187 px from the body centre line, y=779 px above the ground line, travelling +5 px horizontally and +5 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for RUN: weapon angled back, both ends clear of the ground
 
 POSE: drive opposite.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +49.1 raised forward, elbow 84.8 flexed, wrist 487 px above the ground line; far arm: shoulder +49.1, elbow 84.8, wrist 487 px above the ground line; hip 37.6 flexed, knee 54.8 flexed, head pitched +10.8; front foot 133 px ahead of the body centre line, back foot -133 px behind it, weight over the front foot; weapon head at x=561 px from the body centre line, y=355 px above the ground line, travelling -59 px horizontally and -53 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=528 y=753, rear hand x=435 y=576, hands a forearm apart on the haft, haft +27.8 degrees from vertical; near arm: shoulder +49.1 raised forward, elbow 84.8 flexed; far arm: shoulder +49.1, elbow 84.8; hip 37.6 flexed, knee 54.8 flexed, head pitched +10.8; front foot 133 px ahead of the body centre line, back foot -133 px behind it, weight over the front foot; weapon head at x=561 px from the body centre line, y=815 px above the ground line, travelling -59 px horizontally and -52 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

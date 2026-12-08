@@ -1,4 +1,4 @@
-NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
-twinblade IDLE f3/6: balanced idle, weapon head low outside the leg.
-Limb: near shoulder +23.7 elbow 108.2 wrist 464px; far shoulder +23.7 elbow 108.2 wrist 464px; hip 15.6 knee 21.8 head +11.6; front foot 57px ahead of centre, back foot -57px behind, weight on front foot; weapon head x=387 y=224, travel +57 x +57 y from previous.
-Weapon: double-bladed staff, held two-handed at the centre, both hands on the haft, one weapon; glow red and ember orange.
+NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, flat painted, no cel lines. Grip: both hands closed around the haft, haft behind the fingers and in front of the palm, every finger curled over the front, both thumbs on the near side, axe head below both hands with clear space between the lower hand and the head, never a hand open or beside the weapon, never the haft crossing a palm. Blade: edge faces the direction the figure faces, right of frame, spine toward the body. Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, shins, torn skirt, shadowed face.
+twinblade IDLE f3/6: shoulder rest, butt forward and low.
+Limb: lead hand 379,710 rear hand 357,511, haft +6.2deg; shoulders +23.7/+23.7 elbows 108.2/108.2; hip 15.6 knee 21.8 head +11.6; front foot 57px back foot -57px weight front; weapon head x=387 y=780, travel +57 x +57 y.
+Weapon: double-bladed staff, two-handed at the centre; glow red and ember orange.

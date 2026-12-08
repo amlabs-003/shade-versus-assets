@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for JUMP: crouch with both claws tucked to the chest, then launch with the arms driving up
 
 POSE: launch.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +26.1 raised forward, elbow 85.6 flexed, wrist 433 px above the ground line; far arm: shoulder +54.5, elbow 63.4, wrist 501 px above the ground line; hip 22.2 flexed, knee 32.3 flexed, head pitched -2.5; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=180 px from the body centre line, y=119 px above the ground line, travelling +0 px horizontally and -7 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=128 y=550, rear hand x=141 y=350, hands a forearm apart on the haft, haft -3.7 degrees from vertical; near arm: shoulder +26.1 raised forward, elbow 85.6 flexed; far arm: shoulder +54.5, elbow 63.4; hip 22.2 flexed, knee 32.3 flexed, head pitched -2.5; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=123 px from the body centre line, y=620 px above the ground line, travelling -8 px horizontally and -6 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

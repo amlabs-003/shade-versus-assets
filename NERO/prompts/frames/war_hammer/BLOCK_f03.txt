@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for BLOCK: defensive brace using the head and haft
 
 POSE: absorb.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +61.3 raised forward, elbow 93.9 flexed, wrist 516 px above the ground line; far arm: shoulder +61.3, elbow 93.9, wrist 516 px above the ground line; hip 22.2 flexed, knee 34.3 flexed, head pitched +7.6; front foot 70 px ahead of the body centre line, back foot -70 px behind it, weight over the front foot; weapon head at x=435 px from the body centre line, y=464 px above the ground line, travelling +13 px horizontally and +19 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=212 y=694, rear hand x=105 y=525, hands a forearm apart on the haft, haft +32.4 degrees from vertical; near arm: shoulder +61.3 raised forward, elbow 93.9 flexed; far arm: shoulder +61.3, elbow 93.9; hip 22.2 flexed, knee 34.3 flexed, head pitched +7.6; front foot 70 px ahead of the body centre line, back foot -70 px behind it, weight over the front foot; weapon head at x=250 px from the body centre line, y=753 px above the ground line, travelling +20 px horizontally and +20 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

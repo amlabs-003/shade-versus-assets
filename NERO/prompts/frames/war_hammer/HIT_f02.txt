@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for HIT: deep stagger, hammer swinging wide
 
 POSE: recoil.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +62.0 raised forward, elbow 104.0 flexed, wrist 506 px above the ground line; far arm: shoulder +62.0, elbow 104.0, wrist 506 px above the ground line; hip 28.0 flexed, knee 41.0 flexed, head pitched +19.0; front foot 78 px ahead of the body centre line, back foot -88 px behind it, weight over the back foot; weapon head at x=407 px from the body centre line, y=315 px above the ground line, travelling +114 px horizontally and +98 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=254 y=656, rear hand x=179 y=471, hands a forearm apart on the haft, haft +22.0 degrees from vertical; near arm: shoulder +62.0 raised forward, elbow 104.0 flexed; far arm: shoulder +62.0, elbow 104.0; hip 28.0 flexed, knee 41.0 flexed, head pitched +19.0; front foot 78 px ahead of the body centre line, back foot -88 px behind it, weight over the back foot; weapon head at x=280 px from the body centre line, y=721 px above the ground line, travelling +168 px horizontally and +121 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
