@@ -28,6 +28,34 @@ FRAME = 1024
 BASELINE = 968
 CHAR_H = 900
 ALPHA_MIN = 24
+# The margin is headroom for the effects layer and it is also what keeps a frame off the
+# cell edge. The old width fit was (FRAME - 2) over the widest frame, which lands the
+# content at x=1..1023: inside a 2 px test while filling the cell completely, so every
+# frame that hit the width cap was clipped on both edges by construction.
+MARGIN = 20
+
+
+def fits_cell(w, left):
+    """A frame fits when its content stays inside the margin on both sides."""
+    return left >= MARGIN and left + w <= FRAME - MARGIN
+
+
+def _selftest():
+    """The widest content the fit will ever see, asserted inside the margin.
+
+    This is the check that would have caught the (FRAME - 2) fit on the day it was
+    written: a frame one pixel narrower than the cell passes a test written against the
+    frame, and fails a test written against the margin.
+    """
+    cases = ((FRAME - 2 * MARGIN, MARGIN, True), (FRAME - 2, 1, False),
+             (FRAME, 0, False), (1000, 12, True), (FRAME - 2 * MARGIN + 1, MARGIN, False))
+    for w, left, want in cases:
+        got = fits_cell(w, left)
+        if got is not want:
+            raise AssertionError(f"fits_cell({w}, {left}) = {got}, expected {want}")
+
+
+_selftest()
 
 
 def family_block(family):
@@ -220,10 +248,10 @@ def main():
         bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if a.airborne else 0)
         left = FRAME // 2 - w // 2
         top = max(0, min(FRAME - h, bottom - h + 1))
-        if w > FRAME or left < 0 or left + w > FRAME:
+        if not fits_cell(w, left):
             # never clamp: a clamped edge is a frame sitting in its neighbour's cell
             raise SystemExit(
-                f"refusing to write {a.family} {a.anim}: frame {i + 1} is {w} px wide at scale "
+                f"refusing to write {a.family} {a.anim}: frame {i + 1} is {w} px wide at left {left} "
                 f"{scale:.3f} and does not fit one {FRAME} px cell (left {left})")
         sheet.paste(sub, (FRAME * i + left, top), sub)
         blobs = components(np.array(sub)[:, :, 3] > ALPHA_MIN, 40)
