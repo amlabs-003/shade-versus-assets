@@ -89,3 +89,15 @@ prompt length AND whose closing words match that prompt's tail. Titles are not e
 - block_03p -> 50034867-b461-4a6c-968c-2a334d6ce919  image_20261208_033008.webp
 - walk_03h -> 30de3eb8-2c98-4c2f-bf43-b6cc101091ec  image_20261208_033302.webp
 - walk_06p -> aeff46ee-571b-4045-895c-ce0392f27760  image_20261208_033103.webp
+
+## jump row, six frames - thread and gallery image per frame
+Each thread was opened directly from its own recorded send URL, and the page was confirmed to carry this
+pack's prompt text ("jump frame N, one corrupted sword") before the image was taken. Gallery timestamps
+are all later than that frame's send time.
+- jump 01  https://www.meta.ai/prompt/84b6016f-0a89-449e-95dc-5354adae1c7b  image_20261208_042113  sent 04:20
+- jump 02  https://www.meta.ai/prompt/ce6cf99a-7b6e-4ecb-8cb2-a25d1349010a  image_20261208_042210  sent 04:21
+- jump 03  https://www.meta.ai/prompt/4f0824b9-666a-4547-9dc4-65bd6fd9bbaa  image_20261208_042236  sent 04:21
+- jump 04  https://www.meta.ai/prompt/c3fbb1ea-a45b-4730-959e-c4e948b9eaa4  image_20261208_042304  sent 04:21
+- jump 05  https://www.meta.ai/prompt/6981cfe5-f3b6-41b0-9d41-fb7e41999e72  image_20261208_044701  sent 04:46
+- jump 06  https://www.meta.ai/prompt/b6fb3a21-a565-486e-aca0-2b2fca41d4d5  image_20261208_044806  sent 04:46
+Typed prompt length equalled the sent length on all six (1680 / 1682 / 1656 / 1631 / 1654 / 1680).

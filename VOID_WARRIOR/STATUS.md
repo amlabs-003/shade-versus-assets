@@ -1,18 +1,21 @@
 # VOID WARRIOR - chapter 5, THE VOID REALM, VOID PURPLE
 
-WORK IN PROGRESS. 33 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
+WORK IN PROGRESS. 39 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
 sole on every frame, print scale 0.379. Faces right, one dark corrupted sword, no text, no background.
 
 ## Row lengths (stated, not implied)
-idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2
+idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6
 
-## Rows complete and gated (33 frames)
+## Rows complete and gated (39 frames)
 - idle 6/6 - blade angle, band +/-10 of the 47.2 deg master: 47.4, 47.5, 49.6, 39.6, 42.3, 54.7
 - walk 8/8 - tip height above the ground line, band 0..169 px; reads as a walk cycle on the strip
 - run 8/8 - tip trailing behind the figure centre, >= 40 px (direction hard, attitude warn only);
   reads as one charge on the strip
 - block 4/4 - blade angle, band 20 anchored on frame 02: -33.2, -27.5, -24.9, -25.9; one held guard
 - attack_1 5/6 - frames 01-05 pass the swing gate
+- jump 6/6 - blade angle, band +/-12 of the 47.2 deg master: 39.6, 43.2, 44.1, 43.7, 56.3, 38.3;
+  airborne frames lifted off the ground line by the declared offsets 0/-35/-95/-140/-85/0 px, so the feet
+  sit at 599/566/508/463/516/599. Reads as crouch, launch, rise, apex, descend, land on the strip
 - hit 2/3 - weapon gate hold, band +/-45 anchored on frame 01: 38.8 and 7.1 deg. Both frames keep the
   body facing right; the head turn in frame 02 is a known defect, recorded below
 
@@ -57,7 +60,7 @@ occlusion rather than a short sword. That is exactly the case the one-sided rule
 - crown-to-sole 337-339 px; raster aspect 1.50:1 landscape; plain white background at source
 - weapon gate per row, declared in packs/VOID_WARRIOR.weapon.json (mode, reference, band, carry source)
 - blade constancy, master-anchored, one-sided 25 percent band, per row (tools/rowgate.py)
-- pack-wide md5 uniqueness: 33 frames, 33 unique images
+- pack-wide md5 uniqueness: 39 frames, 39 unique images
 
 ## Provenance
 PROVENANCE.md holds the thread index built from the Meta AI sidebar sweep: thread id, every prompt
@@ -68,5 +71,5 @@ provenance UNVERIFIED - their threads were not reached within the sweep cap, whi
 walk, not a defect in the frames.
 
 ## Not yet built
-attack_2 8, special_attack 10, jump 6, fall 4, get_up 5, death 6, victory 6, the 6 effects,
+attack_2 8, special_attack 10, fall 4, get_up 5, death 6, victory 6, the 6 effects,
 green sheet, videos, contacts, manifest, package. No zip yet.
