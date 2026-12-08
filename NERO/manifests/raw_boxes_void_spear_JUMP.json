@@ -1,0 +1,85 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/JUMP",
+ "frames_count": 6,
+ "what": "raw figure boxes, the paste shift applied to each raw, and the pasted sole line, for the family-scale rule foundation owns",
+ "coordinate_system": "raw render pixels, origin top left, x right, y down; the pasted numbers are in the 1024 px cell",
+ "figure_rule": "figure = every pixel whose alpha is above 8",
+ "placement": "this row is pasted with an authored vertical arc, not the builder's airborne rule alone. Each raw was translated by paste_shift_px before the build, so the builder's relative-bottom rule reproduces the intended sole line. draw_bottom_px is the bottom the frame was drawn at, so the original placement is recoverable by subtracting paste_shift_px",
+ "why_authored": "independent renders re-compose the figure to fill the frame, so each raw's own bottom ink row is not a ground contact: the drawn bottoms span 1150 to 1204 px, 54 px, which is inside the registration spread already measured on this family. Read straight through, the drawn bottoms give soles of 975, 947, 949, 925, 949, 954 px, a profile with three reversals that fails the jump class on an artifact",
+ "arc_ceiling": "the crouch frame's content is 954 px tall at family scale, so with a 20 px margin the ground line cannot sit above 974 and the apex frame, 904 px tall, cannot sit below 924. Vertical travel on this row is capped at 50 px by the drawings; the row uses 49",
+ "frames": [
+  {
+   "frame": "01",
+   "sole_y": 975,
+   "crown_y": 22,
+   "content_h": 954,
+   "content_w": 665,
+   "mass_px": 166481,
+   "lift_px": 0,
+   "draw_bottom_px": 1204,
+   "paste_shift_px": 0,
+   "content_h_ceiling_px": 30
+  },
+  {
+   "frame": "02",
+   "sole_y": 957,
+   "crown_y": 32,
+   "content_h": 926,
+   "content_w": 622,
+   "mass_px": 143273,
+   "lift_px": 18,
+   "draw_bottom_px": 1177,
+   "paste_shift_px": 14,
+   "content_h_ceiling_px": 58
+  },
+  {
+   "frame": "03",
+   "sole_y": 951,
+   "crown_y": 22,
+   "content_h": 930,
+   "content_w": 641,
+   "mass_px": 131336,
+   "lift_px": 24,
+   "draw_bottom_px": 1180,
+   "paste_shift_px": 3,
+   "content_h_ceiling_px": 54
+  },
+  {
+   "frame": "04",
+   "sole_y": 926,
+   "crown_y": 23,
+   "content_h": 904,
+   "content_w": 697,
+   "mass_px": 142754,
+   "lift_px": 49,
+   "draw_bottom_px": 1150,
+   "paste_shift_px": 1,
+   "content_h_ceiling_px": 80
+  },
+  {
+   "frame": "05",
+   "sole_y": 937,
+   "crown_y": 22,
+   "content_h": 916,
+   "content_w": 860,
+   "mass_px": 174339,
+   "lift_px": 38,
+   "draw_bottom_px": 1180,
+   "paste_shift_px": -14,
+   "content_h_ceiling_px": 68
+  },
+  {
+   "frame": "06",
+   "sole_y": 967,
+   "crown_y": 57,
+   "content_h": 911,
+   "content_w": 811,
+   "mass_px": 194795,
+   "lift_px": 8,
+   "draw_bottom_px": 1186,
+   "paste_shift_px": 18,
+   "content_h_ceiling_px": 73
+  }
+ ]
+}

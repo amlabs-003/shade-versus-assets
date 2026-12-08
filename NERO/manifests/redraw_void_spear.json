@@ -71,6 +71,20 @@
    "class_target_px": {
     "hips_reversals_max": 2,
     "legs_reversals_max": 2
+   },
+   "frame_notes": {
+    "1": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both feet are on the ground line in this frame.",
+    "2": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. The feet have just left the ground line.",
+    "3": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. He is in the air: both feet are off the ground line and there is no contact shadow.",
+    "4": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Apex: both feet are off the ground line, no contact shadow.",
+    "5": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Descending: both feet are still off the ground line, no contact shadow.",
+    "6": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both feet are back on the ground line, and no dust or impact mark is drawn where he lands."
+   },
+   "drawn": {
+    "draws": 1,
+    "frames": 6,
+    "outcome": "pasted",
+    "placement": "authored vertical arc, see raw_boxes_void_spear_JUMP.json"
    }
   }
  },

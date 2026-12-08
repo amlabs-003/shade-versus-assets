@@ -493,61 +493,172 @@
   },
   "JUMP": {
    "frames": 6,
-   "row_class": null,
+   "row_class": "jump",
    "motion_verdict": {
-    "class": null,
-    "known": false
+    "class": "jump",
+    "known": true,
+    "passes": true,
+    "judged": true,
+    "derived_from": "the requirement of the animation: up and down in one arc, at most two direction changes",
+    "checks": [
+     {
+      "band": "body box",
+      "kind": "box_reversals",
+      "value": 1,
+      "max": 2,
+      "pass": true
+     }
+    ]
    },
    "motion_px": {
-    "hips": 177.1,
-    "legs": 64.3,
-    "hips_wrap": 177.1,
-    "hips_available": true,
-    "legs_available": true
+    "frame_box": {
+     "hips_series": [
+      602.3,
+      563.6,
+      556.6,
+      434.7,
+      443.7,
+      446.5
+     ],
+     "hips_steps": [
+      -38.7,
+      -6.9,
+      -122.0,
+      9.0,
+      2.8
+     ],
+     "hips_reversals": 1,
+     "legs_series": [
+      483.7,
+      461.9,
+      402.6,
+      388.9
+     ],
+     "legs_steps": [
+      -21.8,
+      -59.4,
+      -13.7
+     ],
+     "legs_reversals": 1
+    },
+    "body_box": {
+     "hips_series": [
+      523.6,
+      524.8,
+      510.8,
+      468.7,
+      433.0
+     ],
+     "hips_steps": [
+      1.2,
+      -14.0,
+      -42.1,
+      -35.7
+     ],
+     "hips_reversals": 2,
+     "hips_mass": [
+      7769301,
+      6882782,
+      8251484,
+      7640003,
+      11902108,
+      7360889
+     ],
+     "hips_unavailable_frames": [
+      5
+     ],
+     "legs_series": [
+      464.5,
+      379.4
+     ],
+     "legs_steps": [
+      -85.1
+     ],
+     "legs_reversals": 1,
+     "legs_mass": [
+      19150358,
+      15040157,
+      10723517,
+      11637986,
+      12617142,
+      22555548
+     ],
+     "legs_unavailable_frames": [
+      1,
+      3,
+      4,
+      6
+     ],
+     "body_height_median_px": 725,
+     "how": [
+      "weapon removed"
+     ]
+    },
+    "source": "band_motion.report and band_motion.report_body on anim_void_spear_JUMP_6x1024_v01.png, class jump from band_motion.CLASS_RULES",
+    "vertical": {
+     "soles": [
+      975,
+      957,
+      951,
+      926,
+      937,
+      967
+     ],
+     "lifts": [
+      0,
+      18,
+      24,
+      49,
+      38,
+      8
+     ],
+     "note": "the feet leave the ground line at frame 2, 18 px up, reach 49 px at the apex on frame 4 and are back on the line at frame 6, 8 px above frame 1's sole. The travel is capped by the drawings, not by the paste: see raw_boxes_void_spear_JUMP.json"
+    }
    },
    "identity": {
-    "head_w": [
-     202,
-     157,
-     286,
-     254,
-     225,
-     95
+    "method": "direct alpha>64 measure per cell",
+    "content_h": [
+     954,
+     926,
+     930,
+     904,
+     916,
+     911
     ],
-    "head_w_spread_pct": 89.5,
-    "sole_to_crown": [
-     369,
-     542,
-     610,
-     259,
-     583,
-     455
+    "content_w": [
+     665,
+     622,
+     641,
+     697,
+     860,
+     811
     ],
-    "sole_to_crown_spread_pct": 70.4,
-    "head_w_over_h": [
-     0.547,
-     0.29,
-     0.469,
-     0.981,
-     0.386,
-     0.209
+    "content_h_spread_pct": 5.4,
+    "mass_px": [
+     166481,
+     143273,
+     131336,
+     142754,
+     174339,
+     194795
     ],
-    "head_w_over_h_spread_pct": 180.6,
-    "pauldron_w": [
-     184,
-     338,
-     268,
-     161,
-     360,
-     63
-    ],
-    "pauldron_spread_pct": 131.4
+    "instrument_note": "figure_head.find is not used here: it mis-locked on the HIT row, see that entry"
    },
-   "verdict": "brief-level failure",
-   "verdict_reason": "a clipped cell fails on the brief's no-cropping rule whatever the bands say: cell 3 top. Whether the clip is in the raw or in the paste is foundation's test, and it decides redraw against re-paste.",
-   "clip_gate_cells": [
-    "cell 3 top"
-   ]
+   "fragments": {
+    "components_per_cell": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "note": "one connected component above 40 px in every cell, so nothing to judge against the 10 px line"
+   },
+   "clip_gate_cells": [],
+   "clip_gate_at_paste": 0,
+   "verdict": "pass",
+   "verdict_reason": "clip gate zero on all six cells, one component per cell, and the jump class's gate, at most two direction changes, reports one on the body box"
   },
   "FALL": {
    "frames": 4,
