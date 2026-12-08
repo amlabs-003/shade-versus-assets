@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: War Hammer RUN, frame 1 of 8
-Limb spec 27512659950c (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 31bf1ffbc406 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second

@@ -241,25 +241,47 @@ REACH_REF = 600
 # body centre line the tip lands on 1492 px of a 1024 canvas, and the only thing a renderer can do
 # with that instruction is cut the weapon off at the edge. The limits below are the canvas minus a
 # 40 px margin on every side, and every row is fitted inside them rather than clamped per frame.
-def fingerprint():
-    """A hash of everything that decides a pose number, so a prompt can say which spec built it.
+def _family_stance(family):
+    """The stance this module actually resolves for one family, animation by animation.
 
-    Two inputs, both live: this module, and NERO/manifests/stance_manifest.json, which the module
-    reads at import and which carries the per-family stance that overrides the shared arcs. Hashing
-    the module alone was a stamp that could say "current" over numbers from a stale stance: the
-    stance manifest changed, every prompt kept the same stamp, and the one cheap check that would
-    have caught it agreed with itself. So a stance edit is now a library-wide re-stamp, not a
-    sixteen-file change.
+    Resolved rather than read, so a family that inherits another's entry is hashed on the values it
+    will really use: war_hammer's WALK is doom_axe's WALK, so doom_axe's entry moving has to move
+    war_hammer's stamp too, and nothing else should.
+    """
+    anims = set()
+    for fam in (_STANCE.get("families") or {}).values():
+        anims.update((fam.get("animations") or {}).keys())
+    return {anim: stance(family, anim) for anim in sorted(anims)}
+
+
+def fingerprint(family=None):
+    """A hash of the inputs that decide this family's pose numbers, so a prompt can say what built it.
+
+    Two inputs, both live: this module, and the stance that NERO/manifests/stance_manifest.json
+    resolves for the family. Hashing the module alone was a stamp that could say "current" over
+    numbers from a stale stance. Hashing the whole manifest was the opposite fault: a stance entry for
+    one family re-stamped every prompt in the library, and every one of those re-stamps is a file
+    another lane has to rebuild before it can draw. So the manifest is hashed per family, resolved
+    through inheritance: war_hammer's WALK is doom_axe's WALK, so moving doom_axe's WALK moves
+    war_hammer's stamp too, and moving an unrelated family moves nothing.
+
+    family=None hashes the whole manifest, which is the library-wide stamp: right for "is the library
+    as a whole current", wrong for deciding whether one family's prompts are stale. A builder must
+    pass the family it is building.
 
     A generated file that carries the hash of the spec that produced it can be checked against the
     spec at any commit without re-running the builder: same hash, same numbers. Files without the
     hash, or with a different one, are stale.
     """
-    parts = []
-    for path in (os.path.abspath(__file__), os.path.abspath(_STANCE_PATH)):
-        with open(path, "rb") as fh:
-            data = fh.read()
-        parts.append(b"blob %d\0" % len(data) + data)
+    with open(os.path.abspath(__file__), "rb") as fh:
+        data = fh.read()
+    parts = [b"blob %d\0" % len(data) + data]
+    if family is None:
+        with open(_STANCE_PATH, "rb") as fh:
+            parts.append(fh.read())
+    else:
+        block = json.dumps(_family_stance(family), sort_keys=True, separators=(",", ":"))
+        parts.append(block.encode())
     return hashlib.sha1(b"".join(parts)).hexdigest()[:12]
 
 
