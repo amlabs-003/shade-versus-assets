@@ -1,0 +1,64 @@
+{
+  "pack": "SHADE VERSUS / VOID ELITE - Chapter 5 - THE VOID REALM, base layers",
+  "canvas": 1024,
+  "ground_line_y": 988,
+  "notes": "All layers are cut from ONE master drawing and share the same 1024x1024 canvas, origin (0,0) top-left, scale and alignment. Pivots are pixels on that canvas. Draw order is bottom to top. Joints overlap by design so a limb swings without a gap.",
+  "draw_order": [
+    "head",
+    "body",
+    "legs"
+  ],
+  "parts": {
+    "head": {
+      "file": "head.png",
+      "pivot": [
+        512,
+        250
+      ],
+      "bbox": [
+        429,
+        86,
+        588,
+        235
+      ],
+      "size": [
+        159,
+        149
+      ]
+    },
+    "body": {
+      "file": "body.png",
+      "pivot": [
+        512,
+        620
+      ],
+      "bbox": [
+        404,
+        183,
+        600,
+        626
+      ],
+      "size": [
+        196,
+        443
+      ]
+    },
+    "legs": {
+      "file": "legs.png",
+      "pivot": [
+        512,
+        620
+      ],
+      "bbox": [
+        329,
+        574,
+        753,
+        991
+      ],
+      "size": [
+        424,
+        417
+      ]
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "character": "Void Elite",
+  "pack": "SHADE VERSUS - Void Elite, elite enemy, complete character package",
+  "chapter": "Chapter 5 - THE VOID REALM",
+  "class": "elite enemy",
+  "in_game_size_px": 160,
+  "description": "Drawn-frame animation set (no rig, no rotated parts): every frame is its own drawing generated image-to-image from the approved master. All 13 animations.",
+  "frame_size": [
+    1024,
+    640
+  ],
+  "ground_line_y": 600,
+  "facing": "right",
+  "method": "every frame drawn image-to-image from the approved master with the pose stated per frame, then matted to real alpha and normalised on the dense body extent to one drawn height on one ground line",
+  "scale_note": "Each frame is normalised individually so the drawn figure is 422 px tall, measured on the body, so a blade tip above the head or a raised weapon does not change the scale. 160 px in game = 422 px drawn; scale a sheet by 0.379 and place the feet on the game's ground line.",
+  "ground_note": "On a grounded frame the lowest solid pixel sits on y=600. Airborne frames are lifted clear of it; lying frames rest their lowest pixel on it and are wider than tall.",
+  "order": [
+    "walk",
+    "idle",
+    "run",
+    "attack_1",
+    "attack_2",
+    "hit",
+    "block",
+    "jump",
+    "special_attack",
+    "victory",
+    "fall",
+    "get_up",
+    "death"
+  ],
+  "animations": {
+    "walk": {
+      "frames": 8,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 10,
+      "loop": true,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [],
+      "sheet": "animations/walk.png",
+      "frames_dir": "animations/frames/walk/",
+      "contact_sheet": "contact/walk_contact.jpg",
+      "video": "video/walk.mp4"
+    },
+    "idle": {
+      "frames": 6,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 8,
+      "loop": true,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [],
+      "sheet": "animations/idle.png",
+      "frames_dir": "animations/frames/idle/",
+      "contact_sheet": "contact/idle_contact.jpg",
+      "video": "video/idle.mp4"
+    },
+    "run": {
+      "frames": 8,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 12,
+      "loop": true,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [
+        3,
+        4,
+        7
+      ],
+      "sheet": "animations/run.png",
+      "frames_dir": "animations/frames/run/",
+      "contact_sheet": "contact/run_contact.jpg",
+      "video": "video/run.mp4"
+    },
+    "attack_1": {
+      "frames": 6,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 12,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [],
+      "sheet": "animations/attack_1.png",
+      "frames_dir": "animations/frames/attack_1/",
+      "contact_sheet": "contact/attack_1_contact.jpg",
+      "video": "video/attack_1.mp4"
+    },
+    "attack_2": {
+      "frames": 8,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 12,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [],
+      "sheet": "animations/attack_2.png",
+      "frames_dir": "animations/frames/attack_2/",
+      "contact_sheet": "contact/attack_2_contact.jpg",
+      "video": "video/attack_2.mp4"
+    },
+    "hit": {
+      "frames": 3,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 12,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [],
+      "sheet": "animations/hit.png",
+      "frames_dir": "animations/frames/hit/",
+      "contact_sheet": "contact/hit_contact.jpg",
+      "video": "video/hit.mp4"
+    },
+    "block": {
+      "frames": 4,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 8,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [],
+      "sheet": "animations/block.png",
+      "frames_dir": "animations/frames/block/",
+      "contact_sheet": "contact/block_contact.jpg",
+      "video": "video/block.mp4"
+    },
+    "jump": {
+      "frames": 6,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 10,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "sheet": "animations/jump.png",
+      "frames_dir": "animations/frames/jump/",
+      "contact_sheet": "contact/jump_contact.jpg",
+      "video": "video/jump.mp4"
+    },
+    "special_attack": {
+      "frames": 10,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 12,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [
+        3,
+        4
+      ],
+      "sheet": "animations/special_attack.png",
+      "frames_dir": "animations/frames/special_attack/",
+      "contact_sheet": "contact/special_attack_contact.jpg",
+      "video": "video/special_attack.mp4"
+    },
+    "victory": {
+      "frames": 6,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 8,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [],
+      "sheet": "animations/victory.png",
+      "frames_dir": "animations/frames/victory/",
+      "contact_sheet": "contact/victory_contact.jpg",
+      "video": "video/victory.mp4"
+    },
+    "fall": {
+      "frames": 4,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 10,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [
+        1,
+        2,
+        3
+      ],
+      "sheet": "animations/fall.png",
+      "frames_dir": "animations/frames/fall/",
+      "contact_sheet": "contact/fall_contact.jpg",
+      "video": "video/fall.mp4"
+    },
+    "get_up": {
+      "frames": 5,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 10,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [],
+      "sheet": "animations/get_up.png",
+      "frames_dir": "animations/frames/get_up/",
+      "contact_sheet": "contact/get_up_contact.jpg",
+      "video": "video/get_up.mp4"
+    },
+    "death": {
+      "frames": 6,
+      "frame_size": [
+        1024,
+        640
+      ],
+      "fps": 10,
+      "loop": false,
+      "hold_last_frame": false,
+      "ground_line_y": 600,
+      "airborne_frames": [],
+      "sheet": "animations/death.png",
+      "frames_dir": "animations/frames/death/",
+      "contact_sheet": "contact/death_contact.jpg",
+      "video": "video/death.mp4"
+    }
+  },
+  "effects": {
+    "void_dash_afterimage": {
+      "file": "effects/void_dash_afterimage.png",
+      "frames": 6,
+      "frame_size": [
+        512,
+        512
+      ],
+      "fps": 12,
+      "frames_dir": "effects/frames/void_dash_afterimage/"
+    },
+    "purple_blade_trail": {
+      "file": "effects/purple_blade_trail.png",
+      "frames": 6,
+      "frame_size": [
+        512,
+        512
+      ],
+      "fps": 12,
+      "frames_dir": "effects/frames/purple_blade_trail/"
+    },
+    "void_execution_slash": {
+      "file": "effects/void_execution_slash.png",
+      "frames": 6,
+      "frame_size": [
+        512,
+        512
+      ],
+      "fps": 12,
+      "frames_dir": "effects/frames/void_execution_slash/"
+    },
+    "purple_impact_burst": {
+      "file": "effects/purple_impact_burst.png",
+      "frames": 6,
+      "frame_size": [
+        512,
+        512
+      ],
+      "fps": 12,
+      "frames_dir": "effects/frames/purple_impact_burst/"
+    },
+    "void_block_effect": {
+      "file": "effects/void_block_effect.png",
+      "frames": 6,
+      "frame_size": [
+        512,
+        512
+      ],
+      "fps": 12,
+      "frames_dir": "effects/frames/void_block_effect/"
+    },
+    "void_death_effect": {
+      "file": "effects/void_death_effect.png",
+      "frames": 6,
+      "frame_size": [
+        512,
+        512
+      ],
+      "fps": 12,
+      "frames_dir": "effects/frames/void_death_effect/"
+    }
+  },
+  "total_frames": 80
+}
