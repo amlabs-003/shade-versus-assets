@@ -68,6 +68,37 @@ Do not assume it was applied.
 - The face stays a shadowed identity layer. The approved reference has no readable features and
   none are invented.
 
+## Row procedure
+
+- **The contact sheet is for motion; full size is for material, edges and artifacts.** A gold blade
+  and a speckled boot both survive at one-eighth scale, and neither survives at 100 percent on a
+  dark canvas.
+- **Judge material by number, not by eye.** Blade material passes when the share of lit pixels in
+  the gold band stays under 2.1 percent, three times the t1 sprite's share. The sprite is the
+  reference because it is the weapon the frames are supposed to be drawing.
+  `NERO/tools/blade_material.py` is the gate. It prints the red-edge share and hue beside the
+  verdict because those two do not separate a gold blade from a correct one, and the next person
+  should see that rather than trust a threshold.
+- **A prompt that asks the model to key is a prompt asking it to punch holes.** He is nearly as
+  dark as the plate, so a luminance threshold takes his own highlight planes along with the
+  background. The render comes back unkeyed and the matte decides.
+- **Run the committed matte, never a lane copy.** `NERO/tools/proc_row.py` prints the matte path it
+  resolved and stops if that is not the file beside it. A lane copy of a keyer ran for hours
+  unnoticed and cost a delivered sheet 2,068 px of interior.
+- **Record the route per frame, `source_alpha` or `white_composited`, and keep the raw render
+  beside the processed frame.** Without the raw a delivered sheet can only be counted, never
+  attributed, and a source-alpha frame reported as a keying fault is a silent defect.
+- **Measure the artifact, not the log.** A "redraw" that is byte-identical to the frame it replaces
+  reads exactly like a redraw in a session log; the gold share caught it in one line.
+- **Fit the blade at the length it is drawn, and never past vertical.** Capping at full reach
+  forced the blade almost flat; taking the first angle that cleared the margin let it flip back
+  over the shoulder on raised frames.
+- **A number you cannot stand behind is worse than a missing one.** A wrong anchor in a manifest
+  turns a gate into noise everyone learns to ignore, so a record stays unwritten until its
+  measurement survives a look at the marked image.
+- **Read a minted token from the page's accessibility tree, not its visible text.** The value sits
+  in a code element the text read drops, and a token whose value is lost is a token to delete.
+
 ## What remains
 
 - 13 of 13 rows still to generate (IDLE, WALK, RUN, BLOCK, HIT, ATTACK_1, ATTACK_2, SPECIAL_ATTACK, JUMP, FALL, GET_UP, DEATH, VICTORY), blocked by the platform image cap of 210 images per day.
