@@ -19,6 +19,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import head_box
+import master_check
 
 W, H = 900, 1200
 MARGIN = 40
@@ -29,12 +30,49 @@ PAD = 6
 QUALITY = 88
 
 
+def _figure_only(img):
+    """Keep the largest connected component of the drawing and whiten the rest.
+
+    A speck or a sliver of the pauldron beside the head crop reads as part of the weapon in the
+    reference, and a reference that shows a spike invites a spike. The frame's own purity is checked
+    before this, so this only tidies the crop.
+    """
+    rgb = np.array(img)
+    mask = master_check._mask(rgb)
+    if not mask.any():
+        return img
+    lab, n = master_check._label(mask)
+    if n <= 1:
+        return img
+    sizes = master_check.ndimage.sum(mask, lab, index=range(1, n + 1))
+    keep = int(np.argmax(sizes)) + 1
+    out = rgb.copy()
+    out[(lab != 0) & (lab != keep)] = 255
+    return Image.fromarray(out)
+
+
 def build(master_path, out_path, allow_body=False):
     im = Image.open(master_path).convert("RGBA")
     if im.size != (1024, 1024):
         return dict(ok=False, reasons=[f"master is {im.size[0]}x{im.size[1]}, expected 1024x1024"])
     flat = Image.new("RGB", im.size, (255, 255, 255))
     flat.paste(im, mask=im.split()[3])
+    # the master must be clean before anything is built from it: a speck on the master is copied
+    # into the sheet and comes back in every frame of the row
+    purity = master_check.check_frame(np.array(flat))
+    purity.pop("fig_mask", None)
+    purity.pop("lab", None)
+    if not purity["ok"]:
+        return dict(ok=False, reasons=["master frame is not clean: " + r for r in purity["reasons"]],
+                    purity=purity)
+    # the specks the purity check named are whitened here, in the sheet itself, so the row's frames
+    # cannot inherit them from their own reference
+    if purity.get("stray"):
+        lab, _ = master_check._label(master_check._mask(np.array(flat)))
+        cleaned, killed = master_check.clean(np.array(flat), lab)
+        if killed:
+            flat = Image.fromarray(cleaned)
+            purity.setdefault("cleaned_px", killed)
     a = np.array(im)
     found = head_box.find(a)
     if found["box"] is None:
@@ -53,7 +91,7 @@ def build(master_path, out_path, allow_body=False):
     x0, y0, x1, y1 = found["box"]
     x0, y0 = max(0, x0 - PAD), max(0, y0 - PAD)
     x1, y1 = min(flat.width, x1 + PAD), min(flat.height, y1 + PAD)
-    crop = flat.crop((x0, y0, x1, y1))
+    crop = _figure_only(flat.crop((x0, y0, x1, y1)))
     crop = crop.resize((crop.width * 3, crop.height * 3), Image.LANCZOS)
     hh = int(crop.height * HEAD_W / crop.width)
     crop = crop.resize((HEAD_W, hh), Image.LANCZOS)
@@ -64,7 +102,7 @@ def build(master_path, out_path, allow_body=False):
     canvas.paste(crop, ((W - crop.width) // 2, y))
     canvas.save(out_path, quality=QUALITY)
     return dict(ok=True, out=out_path, size=canvas.size, head_box=[int(v) for v in found["box"]],
-                method=found["method"], reasons=found["reasons"],
+                method=found["method"], reasons=found["reasons"], purity_notes=purity["notes"],
                 bytes=os.path.getsize(out_path))
 
 

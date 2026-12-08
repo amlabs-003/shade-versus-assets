@@ -5,11 +5,21 @@ Every frame is generated fresh, so the weapon is redrawn each time and can chang
 inside a row. Frame 01 is the master. Its weapon head is masked once, and every other frame is
 aligned to it on the haft axis before being compared.
 
-Three measures, all against the master:
-  - silhouette overlap of the masked head, IoU 0.85 or better
-  - masked head area within 10 percent of the master
-  - head width over shoulder span within 5 percent of the master, because a head drawn too big for
-    the body can still overlap itself well inside its own crop
+The measures are the class's, not one number's. The class is recorded per family in
+NERO/manifests/weapon_gate.json and the gate refuses to run for a family with no class:
+
+  compact_head  (axe, hammer, claws, paired short blades) the silhouette is what a viewer reads:
+                - silhouette overlap of the masked head, IoU 0.85 or better
+                - masked head area within 10 percent of the master
+                - head width over shoulder span within 5 percent, because a head drawn too big for
+                  the body can still overlap itself well inside its own crop
+                - the head's drawn axis within 8 degrees of the master's
+  long_blade    (spear, straight blade, scythe, twinblade) the form is mostly edge, so overlap is
+                unstable against a couple of degrees of haft angle:
+                - the blade axis within 3 degrees of the master's
+                - blade length within 4 percent of the master's
+                - blade width within 5 percent of the master's
+                - overlap 0.70 as a floor, and area within 15 percent
 
 Alignment is a rotation and a translation, not a scale, so a head that changed size cannot be
 aligned into a pass.
@@ -33,10 +43,25 @@ import head_box
 FRAME = 1024
 BASELINE = 968
 ALPHA_MIN = 24
-IOU_MIN = 0.85
-AREA_TOL = 0.10
-WIDTH_TOL = 0.05
 SHOULDER_Y = 740
+GATE_MANIFEST = os.path.join(N, "manifests/weapon_gate.json")
+
+
+def gate_class(family):
+    """The recorded shape class for a family, or a refusal. One number cannot serve every shape."""
+    try:
+        man = json.load(open(GATE_MANIFEST))
+    except (OSError, ValueError) as e:
+        return None, [f"cannot read {GATE_MANIFEST}: {e}"]
+    entry = (man.get("families") or {}).get(family)
+    if not entry:
+        return None, [f"no shape class recorded for {family} in NERO/manifests/weapon_gate.json; "
+                      f"record one before gating its rows"]
+    cls = (man.get("classes") or {}).get(entry.get("class"))
+    if not cls:
+        return None, [f"{family} names class {entry.get('class')!r}, which is not defined in "
+                      f"NERO/manifests/weapon_gate.json"]
+    return dict(name=entry["class"], **cls), []
 
 
 def find_sheet(family, anim):
@@ -63,13 +88,20 @@ def frame_count(anim):
 GRID = 400
 
 
-def _head(a):
-    """Head mask and box for one frame, found from the pixels rather than from the limb numbers."""
-    found = head_box.find(a)
+def _head(a, prefer="compact", anim=None):
+    """Head mask and box for one frame, found from the pixels rather than from the limb numbers.
+
+    prefer says what shape the family's head is: a compact head is found outboard of the shoulder,
+    a long blade is the whole weapon lobe, because a spear or a scythe held at the side is not
+    necessarily above the shoulder line at all.
+    """
+    found = head_box.find(a, prefer=prefer, anim=anim)
     if found["box"] is None:
         return None, found
     x0, y0, x1, y1 = found["box"]
-    mask = (a[:, :, 3] >= ALPHA_MIN)
+    # the ground-aware mask: generated frames come back opaque on white, so alpha alone would make
+    # the whole box one solid rectangle and every frame would overlap itself perfectly
+    mask = head_box._mask(a)
     out = np.zeros_like(mask)
     out[y0:y1 + 1, x0:x1 + 1] = mask[y0:y1 + 1, x0:x1 + 1]
     ys, xs = np.where(out)
@@ -84,8 +116,14 @@ def _head(a):
     axis = v[:, int(np.argmax(w))]
     if axis[0] * (cx - head_box.BODY_X) + axis[1] * (cy - head_box.SHOULDER_Y) < 0:
         axis = -axis
+    # extent along the drawn axis and across it: for a long blade these are the length and the
+    # width, and unlike a bounding box they do not change when the blade tilts
+    along = dx * axis[0] + dy * axis[1]
+    across = dx * -axis[1] + dy * axis[0]
     info = dict(box=found["box"], area=int(len(xs)), centroid=np.array([cx, cy]),
                 axis=axis, angle=float(np.arctan2(axis[1], axis[0])),
+                length=float(along.max() - along.min()),
+                across=float(across.max() - across.min()),
                 width=float(xs.max() - xs.min()), height=float(ys.max() - ys.min()))
     return out, info
 
@@ -118,33 +156,38 @@ def shoulder_span(a):
 
 
 def run(family, anim, path=None):
+    cls, why = gate_class(family)
+    if cls is None:
+        return dict(family=family, anim=anim, fails=why, notes=[], per_frame=[])
     path = path or find_sheet(family, anim)
     if not path or not os.path.exists(path):
-        return dict(error=f"no sheet for {family} {anim}", fails=["no sheet to audit"])
+        return dict(error=f"no sheet for {family} {anim}", fails=["no sheet to audit"], **{"class": cls["name"]})
     frames, (w, h) = slices(path)
     want = frame_count(anim)
-    out = dict(family=family, anim=anim, sheet=path, frames=len(frames), expected=want,
-               fails=[], notes=[], per_frame=[])
+    out = dict(family=family, anim=anim, **{"class": cls["name"]}, sheet=path,
+               frames=len(frames), expected=want, fails=[], notes=[], per_frame=[],
+               thresholds={k: v for k, v in cls.items() if k != "description"})
     if want and len(frames) != want:
         out["fails"].append(f"sheet holds {len(frames)} frames, manifest says {want}")
     if h != FRAME:
         out["fails"].append(f"sheet height {h}, every frame must be {FRAME}x{FRAME}")
 
-    specs = [limb_spec.frame_spec(anim, len(frames), family, i) for i in range(len(frames))]
+    prefer = "compact" if cls["name"] == "compact_head" else "blade"
     heads, infos = [], []
     for i, a in enumerate(frames):
-        m, info = _head(a)
+        m, info = _head(a, prefer=prefer, anim=anim)
         heads.append(m)
         infos.append(info)
         if m is None:
             tried = info.get("box") if isinstance(info, dict) else None
-            why = "; ".join(info.get("reasons", [])) if isinstance(info, dict) else ""
+            why_ = "; ".join(info.get("reasons", [])) if isinstance(info, dict) else ""
             out["fails"].append(f"f{i + 1}: no weapon head found, so the frame cannot be compared "
-                                f"(box tried {tried}; {why or 'no reason given'})")
+                                f"(box tried {tried}; {why_ or 'no reason given'})")
     if heads[0] is None:
         out["notes"].append("master frame has no readable head, gate cannot run")
         return out
 
+    compact = cls["name"] == "compact_head"
     m_shoulder = shoulder_span(frames[0])
     m_ratio = (infos[0]["width"] / m_shoulder) if m_shoulder else 0.0
     master = _place(heads[0], infos[0], None, 0.0)
@@ -157,24 +200,47 @@ def run(family, anim, path=None):
         union = np.logical_or(cand, master).sum()
         iou = float(inter) / float(union) if union else 0.0
         area = infos[i]["area"] / float(infos[0]["area"])
+        dlen = infos[i]["length"] / infos[0]["length"] - 1.0
+        dwid = infos[i]["across"] / infos[0]["across"] - 1.0
+        adeg = abs(np.degrees(angle))
         sh = shoulder_span(frames[i])
         ratio = (infos[i]["width"] / sh) if sh else 0.0
         wdel = (ratio / m_ratio - 1.0) if m_ratio else 0.0
         row = dict(frame=i + 1, iou=round(iou, 3), area_ratio=round(area, 3),
-                   head_width=round(infos[i]["width"], 1), shoulder_span=round(sh, 1),
-                   width_over_shoulder=round(ratio, 4), width_delta=round(wdel, 4),
+                   axis_deg=round(adeg, 2), length=round(infos[i]["length"], 1),
+                   length_delta=round(dlen, 4), across=round(infos[i]["across"], 1),
+                   width_delta=round(dwid, 4), head_width=round(infos[i]["width"], 1),
+                   shoulder_span=round(sh, 1), width_over_shoulder=round(ratio, 4),
                    box=[int(v) for v in infos[i]["box"]])
         out["per_frame"].append(row)
-        if iou < IOU_MIN:
-            out["fails"].append(f"f{i + 1}: head overlap {iou:.3f} against the master, under {IOU_MIN}")
-        if abs(area - 1.0) > AREA_TOL:
+        if iou < cls["iou_min"]:
+            out["fails"].append(f"f{i + 1}: head overlap {iou:.3f} against the master, "
+                                f"under {cls['iou_min']}")
+        if abs(area - 1.0) > cls["area_tol"]:
             out["fails"].append(f"f{i + 1}: head area {area:.2f} of the master, outside "
-                                f"{int(AREA_TOL * 100)} percent")
-        if abs(wdel) > WIDTH_TOL:
-            out["fails"].append(f"f{i + 1}: head width over shoulder span {ratio:.3f} against the "
-                                f"master's {m_ratio:.3f}, outside {int(WIDTH_TOL * 100)} percent")
+                                f"{int(cls['area_tol'] * 100)} percent")
+        if adeg > cls["axis_tol_deg"]:
+            out["fails"].append(f"f{i + 1}: head axis {adeg:.1f} degrees off the master, over "
+                                f"{cls['axis_tol_deg']}")
+        if compact:
+            if abs(wdel) > cls["width_over_shoulder_tol"]:
+                out["fails"].append(f"f{i + 1}: head width over shoulder span {ratio:.3f} against "
+                                    f"the master's {m_ratio:.3f}, outside "
+                                    f"{int(cls['width_over_shoulder_tol'] * 100)} percent")
+            if abs(dlen) > cls["length_tol"]:
+                out["fails"].append(f"f{i + 1}: head length {dlen:+.1%} of the master, outside "
+                                    f"{int(cls['length_tol'] * 100)} percent")
+        else:
+            if abs(dlen) > cls["length_tol"]:
+                out["fails"].append(f"f{i + 1}: blade length {dlen:+.1%} of the master, outside "
+                                    f"{int(cls['length_tol'] * 100)} percent")
+            if abs(dwid) > cls["width_tol"]:
+                out["fails"].append(f"f{i + 1}: blade width {dwid:+.1%} of the master, outside "
+                                    f"{int(cls['width_tol'] * 100)} percent")
     out["master"] = dict(area=infos[0]["area"], head_width=round(infos[0]["width"], 1),
-                         shoulder_span=round(m_shoulder, 1), width_over_shoulder=round(m_ratio, 4),
+                         length=round(infos[0]["length"], 1), across=round(infos[0]["across"], 1),
+                         shoulder_span=round(m_shoulder, 1),
+                         width_over_shoulder=round(m_ratio, 4),
                          box=[int(v) for v in infos[0]["box"]])
     return out
 
@@ -190,7 +256,8 @@ def main():
     if args.json:
         print(json.dumps(out, indent=2))
     else:
-        print(f"weapon gate, {out.get('family')} {out.get('anim')}: {out.get('frames')} frames")
+        print(f"weapon gate, {out.get('family')} {out.get('anim')}: {out.get('frames')} frames, "
+              f"class {out.get('class')}")
         if out.get("error"):
             print(out["error"])
             return 1
@@ -200,11 +267,14 @@ def main():
             for f in out.get("fails", []):
                 print(f"FAIL {f}")
             return 1
+        print(f"thresholds: {json.dumps(out['thresholds'], sort_keys=True)}")
         print(f"master: head area {out['master']['area']} px, width {out['master']['head_width']} px, "
+              f"length {out['master']['length']} px, across {out['master']['across']} px, "
               f"width/shoulder {out['master']['width_over_shoulder']}")
         for r in out["per_frame"]:
             print(f"  f{r['frame']}: IoU {r['iou']:.3f}  area {r['area_ratio']:.2f}  "
-                  f"width/shoulder {r['width_over_shoulder']:.3f} ({r['width_delta']:+.1%})")
+                  f"axis {r['axis_deg']:.1f} deg  length {r['length_delta']:+.1%}  "
+                  f"across {r['width_delta']:+.1%}  width/shoulder {r['width_over_shoulder']:.3f}")
         for f in out["fails"]:
             print(f"FAIL {f}")
         if not out["fails"]:

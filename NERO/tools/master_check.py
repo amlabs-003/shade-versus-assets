@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Check that a frame is clean enough to be a row's master frame, before any template is built.
+
+The checks are the ones that stop a defect from being baked into a reference sheet:
+
+  ground     the ground is white: every corner and the whole border ring within a small tolerance of
+             white, so a grey or cream background cannot pass as a sheet
+  specks     nothing outside the figure's largest connected component above a noise floor. A stray
+             speck on the master is copied into the sheet and comes back as a stray mark in every
+             frame of the row, so it is caught here. A speck up to CLEAN_MAX px is whitened in the
+             clean copy and named in the note, which is the fix; anything larger is refused, because
+             a blob that size is not a speck but a second object the lane has to explain
+  one        exactly one figure: one component carries the drawing, and no second component is big
+             enough to be a second figure
+  text       no text-like component: a small, dark, wide component, the shape of a glyph run or a
+             watermark. This is a shape test, not a reading, so a pass means "nothing that looks like
+             text", not "this sheet is provably text-free"
+
+usage: master_check.py --frame <frame.png> [--frame <frame2.png>] [--json] [--write-clean <out.png>]
+
+--write-clean writes a copy with the stray specks whitened, which is the fix for a specks failure.
+The figure itself is never altered.
+"""
+import argparse, json, os, sys
+import numpy as np
+from PIL import Image
+
+try:
+    from scipy import ndimage
+except ImportError:  # pragma: no cover
+    ndimage = None
+
+WHITE = 245          # a ground pixel is white at or above this on every channel
+GROUND_SHARE = 0.995 # share of the border ring that must be white
+SPECK_FLOOR = 4      # px; anything bigger than this outside the figure is a speck
+CLEAN_MAX = 40       # px; a speck up to this size is whitened and noted, above it the lane must fix
+FIGURE_SHARE = 0.005 # px share of the canvas that makes a component a figure
+TEXT_MAX_H = 40      # px
+TEXT_MIN_ASPECT = 3.0
+
+
+def _mask(rgb):
+    """True where the frame is drawing rather than ground."""
+    mx = rgb.max(axis=2)
+    mn = rgb.min(axis=2)
+    return (mx < WHITE) | ((mx - mn) > 26)
+
+
+def _label(mask):
+    if ndimage is None:
+        raise SystemExit("master_check needs scipy (scipy.ndimage.label) in this environment")
+    return ndimage.label(mask, structure=np.ones((3, 3), dtype=int))
+
+
+def check_frame(rgb):
+    h, w = rgb.shape[:2]
+    reasons, notes = [], []
+
+    # ground
+    corners = [rgb[0, 0], rgb[0, -1], rgb[-1, 0], rgb[-1, -1]]
+    ring = np.concatenate([rgb[0, :, :].reshape(-1, 3), rgb[-1, :, :].reshape(-1, 3),
+                           rgb[:, 0, :].reshape(-1, 3), rgb[:, -1, :].reshape(-1, 3)])
+    ring_white = float((ring.min(axis=1) >= WHITE).mean())
+    for name, c in zip(("top left", "top right", "bottom left", "bottom right"), corners):
+        if int(c.min()) < WHITE:
+            reasons.append(f"{name} corner is rgb{tuple(int(v) for v in c)}, not white")
+    if ring_white < GROUND_SHARE:
+        reasons.append(f"only {ring_white:.1%} of the border ring is white, "
+                       f"under the {GROUND_SHARE:.1%} required, so the ground is not a clean white")
+
+    # components
+    mask = _mask(rgb)
+    lab, n = _label(mask)
+    if n == 0:
+        return dict(ok=False, reasons=["frame is empty: no drawing at all"], notes=[],
+                    components=0, figure_px=0)
+    sizes = ndimage.sum(mask, lab, index=range(1, n + 1))
+    order = np.argsort(sizes)[::-1]
+    fig_i = int(order[0]) + 1
+    fig_px = int(sizes[order[0]])
+    fig_share = fig_px / float(w * h)
+    if fig_share < FIGURE_SHARE:
+        reasons.append(f"largest component is {fig_px} px, {fig_share:.2%} of the canvas, "
+                       f"under the {FIGURE_SHARE:.1%} that makes it a figure")
+    fig_mask = lab == fig_i
+
+    # specks: anything else above the floor
+    stray = []
+    for i in order[1:]:
+        area = int(sizes[i])
+        if area <= SPECK_FLOOR:
+            continue
+        ys, xs = np.where(lab == i + 1)
+        stray.append(dict(area=area, box=[int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]))
+    stray.sort(key=lambda s: -s["area"])
+    if stray:
+        worst = stray[0]
+        small = [s for s in stray if s["area"] <= CLEAN_MAX]
+        big = [s for s in stray if s["area"] > CLEAN_MAX]
+        if small:
+            s_worst = small[0]
+            notes.append(f"{len(small)} speck(s) outside the figure, largest {s_worst['area']} px at "
+                         f"box {s_worst['box']}, whitened in the clean copy; a speck on the master "
+                         f"is copied into the sheet and returns in every frame of the row")
+        if big:
+            reasons.append(f"{len(big)} component(s) outside the figure over {CLEAN_MAX} px, largest "
+                           f"{big[0]['area']} px at box {big[0]['box']}. That is not a speck; the "
+                           f"lane has to fix the frame at the source, not crop around it")
+
+    # one figure
+    big = [i for i in order[1:] if int(sizes[i]) >= FIGURE_SHARE * w * h]
+    if big:
+        reasons.append(f"{len(big) + 1} components are each over {FIGURE_SHARE:.1%} of the canvas, "
+                       f"so the frame holds more than one figure")
+
+    # text-like
+    textish = []
+    for i in order:
+        area = int(sizes[i])
+        if area < 20 or area > 20000:
+            continue
+        ys, xs = np.where(lab == i + 1)
+        bw, bh = int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)
+        if bh <= TEXT_MAX_H and bw / float(bh) >= TEXT_MIN_ASPECT and area / float(bw * bh) < 0.6:
+            textish.append(dict(area=area, box=[int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]))
+    if textish:
+        t = textish[0]
+        notes.append(f"{len(textish)} component(s) shaped like a glyph run or a watermark, "
+                     f"largest {t['area']} px at box {t['box']}; check the frame by eye for text")
+
+    notes.append(f"{n} component(s), figure {fig_px} px, {fig_share:.1%} of the canvas")
+    return dict(ok=not reasons, reasons=reasons, notes=notes, components=int(n),
+                figure_px=fig_px, figure_share=round(fig_share, 4), stray=stray[:10],
+                textish=textish[:10], border_white=round(ring_white, 4), fig_mask=fig_mask, lab=lab)
+
+
+def clean(rgb, lab, fig_i=1):
+    out = rgb.copy()
+    sizes = ndimage.sum(_mask(rgb), lab, index=range(1, lab.max() + 1))
+    fig_i = int(np.argmax(sizes)) + 1
+    kill = (lab != 0) & (lab != fig_i)
+    # only kill small components; a real second figure should fail, not be erased
+    for i in range(1, lab.max() + 1):
+        if i == fig_i:
+            continue
+        if int(sizes[i - 1]) <= CLEAN_MAX:
+            kill |= lab == i
+    out[kill] = 255
+    return out, int(kill.sum())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--frame", action="append", required=True)
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--write-clean")
+    args = ap.parse_args()
+    results = []
+    for path in args.frame:
+        im = Image.open(path).convert("RGBA")
+        flat = Image.new("RGB", im.size, (255, 255, 255))
+        flat.paste(im, mask=im.split()[3])
+        rgb = np.array(flat)
+        res = check_frame(rgb)
+        res.pop("fig_mask", None)
+        lab = res.pop("lab", None)
+        res["frame"] = path
+        res["size"] = list(im.size)
+        if args.write_clean and lab is not None and res.get("stray"):
+            cleaned, killed = clean(rgb, lab)
+            Image.fromarray(cleaned).save(args.write_clean)
+            res["cleaned"] = args.write_clean
+            res["cleaned_px"] = killed
+        results.append(res)
+    ok = all(r["ok"] for r in results)
+    if args.json:
+        print(json.dumps(results if len(results) > 1 else results[0], indent=2, default=str))
+    else:
+        for r in results:
+            print(f"{'PASS' if r['ok'] else 'FAIL'} {os.path.basename(r['frame'])} "
+                  f"{r['size'][0]}x{r['size'][1]}")
+            for reason in r["reasons"]:
+                print(f"  fail: {reason}")
+            for note in r["notes"]:
+                print(f"  note: {note}")
+    return 0 if ok else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

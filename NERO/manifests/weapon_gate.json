@@ -1,0 +1,32 @@
+{
+  "schema": "nero.weapon_gate/1",
+  "note": "One threshold cannot serve a compact crescent head and a long thin blade. A compact head is read by its silhouette, so its measure is overlap. A long blade is mostly edge, its silhouette overlap moves with a couple of degrees of haft angle, so its measures are the blade axis, its length and its width. The class is a property of the family, recorded here once, so a later row cannot quietly loosen it: the gate refuses to run for a family with no class recorded.",
+  "classes": {
+    "compact_head": {
+      "description": "compact head on a haft or on the hand: crescent axe, hammer block, claws, paired short blades. The silhouette is what a viewer reads, so overlap is the measure.",
+      "iou_min": 0.85,
+      "area_tol": 0.10,
+      "width_over_shoulder_tol": 0.05,
+      "length_tol": 0.08,
+      "axis_tol_deg": 8.0
+    },
+    "long_blade": {
+      "description": "long blade or spear: the form is mostly edge, so overlap is unstable against a couple of degrees of haft angle. The measures are the blade axis, its length and its width, and the overlap is a floor rather than the verdict.",
+      "iou_min": 0.70,
+      "area_tol": 0.15,
+      "length_tol": 0.04,
+      "width_tol": 0.05,
+      "axis_tol_deg": 3.0
+    }
+  },
+  "families": {
+    "doom_axe": {"class": "compact_head", "reason": "single crescent head on a long haft"},
+    "war_hammer": {"class": "compact_head", "reason": "block head on a haft"},
+    "war_claws": {"class": "compact_head", "reason": "claw cluster on the hand, no long blade"},
+    "twin_fangs": {"class": "compact_head", "reason": "paired short blades, both read by silhouette"},
+    "void_spear": {"class": "long_blade", "reason": "long shaft with a narrow spear head"},
+    "shadow_blade": {"class": "long_blade", "reason": "long straight blade with a red edge"},
+    "soul_reaper": {"class": "long_blade", "reason": "long curved scythe blade"},
+    "twinblade": {"class": "long_blade", "reason": "double-ended long blade"}
+  }
+}
