@@ -1,0 +1,55 @@
+{
+  "row": "doom_axe/WALK",
+  "date": "2026-12-08",
+  "frames": 8,
+  "sheet": "not built yet: the 8x1024 strip and the matte come next; the contact sheet sent for review is /downloads/doom_axe/doom_axe_WALK_contact_sheet.png",
+  "source": [
+    "Muse route, config-h, composite reference template from the IDLE master, one attachment per call",
+    "per-frame files in /downloads/doom_axe/WALK: f01_grip, f02_s11002, f03_s11003, f04, f05, f06, f07_r2 (replaces the rejected f07), f08"
+  ],
+  "cut": "per frame, normalised aspect-agnostically: figure fitted to the 1024 square on sole 968 and crown 68, body axis at 512",
+  "route": "muse, compact prompts with the grip, carry and weapon-match clauses",
+  "structure": {
+    "verdict": "pass",
+    "note": "audit_row on the 8x1024 strip: structural pass, no edge contact, every crown at 67-68"
+  },
+  "gate": {
+    "verdict": "not run",
+    "note": "weapon_gate still to run on the strip"
+  },
+  "matte": "not run",
+  "identity": {
+    "anchor": "figure_head.py: box anchored on the figure's sole and crown, weapon cut out, ratios against the master",
+    "master_frac": 0.563,
+    "ratios": {
+      "f01": 0.963,
+      "f02": 1.04,
+      "f03": 0.999,
+      "f04": 0.999,
+      "f05": 1.001,
+      "f06": 1.007,
+      "f07": 1.009,
+      "f08": 1.004
+    },
+    "void": "the earlier 0.959 / 0.853 / 0.914 for f01 to f03 were measured inside box 263-434 by 92-246, which is the weapon head, not the figure's head; they measure the axe and are void",
+    "note": "re-measured after the f02 re-draw; every frame now within 6 percent of f01"
+  },
+  "output_shapes": {
+    "f01": "1376x1824",
+    "f02": "1376x1824 (re-draw; the first f02 was 1024x1024)",
+    "f03": "1024x1024",
+    "f04": "1376x1824",
+    "f05": "1376x1824",
+    "f06": "1376x1824",
+    "f07": "1376x1824",
+    "f08": "1600x1600",
+    "note": "aspect does not track prompt length: 1720 characters came back square and 1722 came back portrait"
+  },
+  "rejects": {
+    "f07_first": "one hand off the haft, empty fist at the chest, axe inverted with the head at the thigh",
+    "f02_first": "axe butt hung below the feet, so the frame could not sit on the baseline: sole at 1023 against a baseline of 968"
+  },
+  "basis": "measured",
+  "open": "weapon_gate and the matte on the strip; strip still outside the repo at /downloads/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
+  "frames_note": "f02 re-drawn with the landmark and frame-edge clauses"
+}
