@@ -140,3 +140,46 @@ composer and produced no bubble and no image across three polls. A new tab fixed
 it on the first try, the same way another lane lost a frame. From here a send that
 returns no bubble on a tab older than about an hour gets a fresh tab before any
 re-send.
+
+## Attack rows: gate rule and a second send failure mode (2026-12-08)
+
+Per main, the blade-mass gate is hard on attack_1 and attack_2: elongation and
+thickness are judged as they normally are, and the run row's warn tolerance is
+not carried over. Blade attitude against the master's diagonal is recorded but
+not gated on these rows, because the swing itself moves the blade off that
+diagonal: attack_1/01 reads 46.79 deg off with the blade drawn back, which is
+the pose the spec asks for, not a defect.
+
+Send failure mode, second kind: on attack_1/01 the composer accepted the prompt,
+the send went through, a thread was created and an image was generated in it,
+and the bubble poll still read "no bubble, no image" across three polls on two
+different tabs. The image was sitting in the thread in the History sidebar.
+Rule: when a poll comes back empty, open the newest matching sidebar thread and
+look for the image before re-sending. Two sends of the same prompt leave two
+threads; only one is accepted and the other is abandoned.
+
+## The History sidebar is shared with other lanes (2026-12-08)
+
+meta.ai's History sidebar lists threads from every lane working on this account, not
+just mine. A fallback that grabs the newest thread can therefore take another lane's
+image: on attack_1/04 the newest entry was a CHAOS REAPER thread and its image was one
+click away from being filed as my frame. Rule: never grab by position. Open the
+candidate thread, confirm the page carries my own prompt text (for example "frame 4
+of 6"), and only then take its image. Thread titles are not reliable either: the same
+prompt came back titled "VOID ELITE attack 1 frame 1", "Void Elite attack frame 2",
+"VOID ELITE attack 1 prompt" and "Void Elite attack frame".
+
+## Attack_1 row complete: six frames, six first draws (2026-12-08)
+
+01 wind-up, 02 blade forward, 03 full extension, 04 follow-through, 05 recover,
+06 ready after the thrust. Every frame came back on its first draw with three
+fragments, right profile, purple hue at 99.6-100 percent in band, no strays.
+Blade mass passes on the gate for 01 (len 292, elong 68) and 06 (len 697, elong
+52); on 02 to 05 the gate's longest accent component is a vertical body accent,
+not the blade, so the numbers there describe the suit, and blade mass on those
+four was judged by eye on the picture-plane blade. That is an instrument limit,
+not a pass: the blade on all six frames is long, level or angled as the pose
+needs, and clear of the body.
+
+Canvas sizes vary between draws on this row (1920x1280, 2000x1184); normalisation
+on body extent handles it.

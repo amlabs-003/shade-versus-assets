@@ -3,7 +3,7 @@
 Chapter 5, THE VOID REALM, void purple. 160 px elite enemy, drawn 422 px on a
 1024x640 canvas, ground line 600.
 
-Rows placed: idle 6/6, walk 8/8, run 8/8 in the build at the time of writing.
+Rows placed: idle 6/6, walk 8/8, run 8/8, attack_1 6/6 in the build at the time of writing.
 Everything else is unbuilt.
 
 ## Known deviations (stated here so a reviewer reads them from us)
