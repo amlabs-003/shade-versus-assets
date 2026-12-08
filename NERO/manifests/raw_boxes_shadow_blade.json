@@ -819,15 +819,15 @@
       1254
      ],
      "bbox": [
-      29,
-      152,
-      1236,
-      1160
+      17,
+      231,
+      1237,
+      1073
      ],
      "w": 1220,
      "h": 842,
-     "route": "source_alpha",
-     "raw_sha256": "45aa40d19206cca2463266bd1c4342e03532cc44dcd3aa6a871d15b7d210cc9a",
+     "route": "alpha_key",
+     "raw_sha256": "5245f6bc14756812e32331ad51017cdb90b4c8d9f982601f4ab22c7d04af6bdd",
      "figure_extent": {
       "head_top": 152,
       "feet_bottom": 1160,
@@ -835,13 +835,7 @@
       "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
       "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
       "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
-     },
-     "box": [
-      17,
-      231,
-      1237,
-      1073
-     ]
+     }
     },
     {
      "frame": "f07",
@@ -878,14 +872,14 @@
      ],
      "bbox": [
       28,
-      99,
-      1237,
-      1110
+      110,
+      1240,
+      1159
      ],
      "w": 1212,
      "h": 1049,
-     "route": "source_alpha",
-     "raw_sha256": "c1c9fde09895646409df97692540a05f7e157b2baa8680bc5256872237c7a775",
+     "route": "alpha_key",
+     "raw_sha256": "7a039d486092e964c3e7e24c5b8b7e06b11be2a17d310412983c8b16cb79233c",
      "figure_extent": {
       "head_top": 99,
       "feet_bottom": 1110,
@@ -893,13 +887,7 @@
       "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
       "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
       "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
-     },
-     "box": [
-      28,
-      110,
-      1240,
-      1159
-     ]
+     }
     },
     {
      "frame": "f09",
@@ -1091,5 +1079,6 @@
     }
    ]
   }
- ]
+ ],
+ "box_convention": "alpha > 8 (i.e. alpha >= 9 of 255) on the render after frameops.key_auto; bbox = [min_x, min_y, max_x, max_y] of the qualifying pixels, both edges inclusive, in raw pixels; a pixel at alpha 8 or below never counts. w and h are max-min on that box, so a one-pixel subject reads 0."
 }
