@@ -4,17 +4,20 @@
  "frames": 6,
  "carry": {
   "class": "canvas-limited",
-  "factor": 0.4238,
+  "factor": 0.5741,
   "reach_px": 620,
-  "drawn_reach_px": 262.8,
+  "drawn_reach_px": 355.9,
   "reason": "the blade is presented forward and across the body as it lifts; drawn to the frame edge, factor recorded",
+  "flattened_frames": [
+   1
+  ],
   "head_x": [
-   276,
-   379
+   425,
+   472
   ],
   "head_y": [
-   533,
-   928
+   529,
+   845
   ]
  }
 }

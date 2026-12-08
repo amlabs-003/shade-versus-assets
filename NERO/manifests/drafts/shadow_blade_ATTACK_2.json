@@ -8,13 +8,17 @@
   "reach_px": 620,
   "drawn_reach_px": 355.5,
   "reason": "a committed horizontal arc extends forward across the frame; drawn to the frame edge, factor recorded",
+  "flattened_frames": [
+   1,
+   2
+  ],
   "head_x": [
-   396,
+   424,
    472
   ],
   "head_y": [
    340,
-   888
+   825
   ]
  }
 }

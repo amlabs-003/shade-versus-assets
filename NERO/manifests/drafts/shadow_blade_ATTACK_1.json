@@ -8,13 +8,16 @@
   "reach_px": 620,
   "drawn_reach_px": 355.6,
   "reason": "a diagonal cut from the high near side extends forward; the blade is drawn reaching the frame edge and the factor records what the canvas allows",
+  "flattened_frames": [
+   2
+  ],
   "head_x": [
-   421,
+   425,
    472
   ],
   "head_y": [
    394,
-   821
+   813
   ]
  }
 }

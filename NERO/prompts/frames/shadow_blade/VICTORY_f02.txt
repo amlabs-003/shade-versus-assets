@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for VICTORY: confident low guard, blade presented across the body
 
 POSE: chest lift.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +47.1 raised forward, elbow 73.2 flexed, gripping hand at x=99 y=660; left arm: shoulder +47.1, elbow 73.2, empty hand balancing away from the blade; haft +20.7 degrees from vertical; hip 11.7 flexed, knee 16.9 flexed, head pitched +9.7; front foot 51 px ahead of the body centre line, back foot -51 px behind it, weight over the front foot; sword head at x=339 px from the body centre line, y=766 px above the ground line, the gripping hand at x=99 y=660, the head travelling +63 px horizontally and -162 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +47.1 raised forward, elbow 73.2 flexed, gripping hand at x=99 y=660; left arm: shoulder +47.1, elbow 73.2, empty hand balancing away from the blade; haft +20.7 degrees from vertical; hip 11.7 flexed, knee 16.9 flexed, head pitched +9.7; front foot 51 px ahead of the body centre line, back foot -51 px behind it, weight over the front foot; sword head at x=425 px from the body centre line, y=804 px above the ground line, the gripping hand at x=99 y=660, the head travelling -3 px horizontally and -41 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
@@ -24,7 +24,7 @@ neutral, slightly forward; the pose must show that weight and that working dista
 This row is canvas-limited by construction: it extends the blade forward, and 620 px of blade
 cannot cross a 1024 px canvas from the gripping hand without leaving it. Draw the tip reaching the
 frame edge and stopping just inside the margin, at the working distance the head numbers below give
-(about 0.42 of true reach; the row's draft records that factor and why). The
+(about 0.57 of true reach; the row's draft records that factor and why). The
 weapon is not shorter in this row: it is aimed at the near edge of the frame, so its drawn length is
 what the frame allows, and nothing touches an edge.
 

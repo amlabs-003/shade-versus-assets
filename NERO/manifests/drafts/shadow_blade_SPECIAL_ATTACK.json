@@ -4,17 +4,22 @@
  "frames": 10,
  "carry": {
   "class": "canvas-limited",
-  "factor": 0.4423,
+  "factor": 0.5737,
   "reach_px": 620,
-  "drawn_reach_px": 274.2,
+  "drawn_reach_px": 355.7,
   "reason": "the lunging cut at the end of the charge extends forward; drawn to the frame edge, factor recorded",
+  "flattened_frames": [
+   1,
+   2,
+   3
+  ],
   "head_x": [
-   290,
-   391
+   425,
+   472
   ],
   "head_y": [
-   339,
-   928
+   306,
+   844
   ]
  }
 }

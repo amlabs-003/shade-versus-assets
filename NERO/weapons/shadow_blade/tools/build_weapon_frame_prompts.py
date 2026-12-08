@@ -122,7 +122,15 @@ def head_raw(hand_x, hand_y, sh, reach, scale=1.0, bias_deg=0.0, sweep=True):
         x, y = head(t)
         return abs(x) <= X_LIMIT - PAD and Y_BOTTOM + PAD <= y <= Y_TOP - PAD
 
-    if fits(th0) or not sweep:
+    if not sweep:
+        # A forward row keeps its own direction, but not past the top margin. Where the derived
+        # angle would push the tip over it, the blade flattens to that margin and the row factor
+        # then comes from the side margin. The alternative, letting one steep frame shorten the
+        # whole row, drew the same sword at 42% of its length in a victory pose.
+        if head(th0)[1] > Y_TOP - PAD:
+            th0 = min(th0, math.asin(max(-1.0, min(1.0, (Y_TOP - PAD - hand_y) / r))))
+        return head(th0)
+    if fits(th0):
         return head(th0)
     for step in range(1, 181):
         for t in (th0 - math.radians(step), th0 + math.radians(step)):
@@ -205,6 +213,10 @@ def family_row(family, joints, anim=None):
     forward = canvas_limited(family, anim)
     if forward:
         raw_r = [head_raw(h[0], h[1], sp["sh"], reach, sweep=False) for h, sp in zip(hands, joints)]
+        # name the frames whose blade was flattened to the top margin, so the row draft says which
+        # frames were aimed rather than carried as the pose derives them
+        flattened = [i + 1 for i, ((hx, hy), sp) in enumerate(zip(hands, joints))
+                     if hy + reach * math.sin(math.radians(52.0 - 0.6 * sp["sh"])) > Y_TOP - PAD]
         s = row_factor(raw_r, hands)
         if hands_l:
             raw_l = [head_raw(h[0], h[1], sp["fsh"], reach, 0.9, -22.0, sweep=False)
@@ -217,7 +229,8 @@ def family_row(family, joints, anim=None):
     if anim is not None:
         _ROW_CARRY[(family, anim)] = {"class": "canvas-limited" if forward else "true reach",
                                       "factor": round(s, 4),
-                                      "drawn_reach_px": round(reach * s, 1)}
+                                      "drawn_reach_px": round(reach * s, 1),
+                                      "flattened_frames": flattened if forward else []}
     if single:
         return [{"hand_r": (int(round(hx)), int(round(hy))), "head_r": (bx, by)}
                 for (hx, hy), (bx, by) in zip(hands, fitted_r)]
@@ -284,6 +297,7 @@ def write_carry_draft(family, anim, frames, geom, reach):
         "reach_px": reach,
         "drawn_reach_px": c["drawn_reach_px"],
         "reason": ROW_CARRY_REASON.get((family, anim), "" if family != "twin_fangs" else DAGGER_REASON),
+        "flattened_frames": c.get("flattened_frames", []),
         "head_x": [min(g["head_r"][0] for g in geom), max(g["head_r"][0] for g in geom)],
         "head_y": [min(g["head_r"][1] for g in geom), max(g["head_r"][1] for g in geom)],
     }

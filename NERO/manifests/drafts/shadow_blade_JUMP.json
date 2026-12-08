@@ -8,6 +8,7 @@
   "reach_px": 620,
   "drawn_reach_px": 620.0,
   "reason": "a blade in the air trails the body rather than extending; full reach, tip down and behind",
+  "flattened_frames": [],
   "head_x": [
    454,
    458

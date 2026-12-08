@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for SPECIAL_ATTACK: shadow charge, drawn-back blade, then a lunging cut with a visible blade path and a finishing impact
 
 POSE: second strike.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +92.4 raised forward, elbow 44.2 flexed, gripping hand at x=117 y=543; left arm: shoulder +92.4, elbow 44.2, empty hand balancing away from the blade; haft +23.1 degrees from vertical; hip 33.5 flexed, knee 45.9 flexed, head pitched +16.0; front foot 114 px ahead of the body centre line, back foot -107 px behind it, weight over the front foot; sword head at x=391 px from the body centre line, y=527 px above the ground line, the gripping hand at x=117 y=543, the head travelling +8 px horizontally and -93 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +92.4 raised forward, elbow 44.2 flexed, gripping hand at x=117 y=543; left arm: shoulder +92.4, elbow 44.2, empty hand balancing away from the blade; haft +23.1 degrees from vertical; hip 33.5 flexed, knee 45.9 flexed, head pitched +16.0; front foot 114 px ahead of the body centre line, back foot -107 px behind it, weight over the front foot; sword head at x=472 px from the body centre line, y=522 px above the ground line, the gripping hand at x=117 y=543, the head travelling +9 px horizontally and -108 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
@@ -24,7 +24,7 @@ neutral, slightly forward; the pose must show that weight and that working dista
 This row is canvas-limited by construction: it extends the blade forward, and 620 px of blade
 cannot cross a 1024 px canvas from the gripping hand without leaving it. Draw the tip reaching the
 frame edge and stopping just inside the margin, at the working distance the head numbers below give
-(about 0.44 of true reach; the row's draft records that factor and why). The
+(about 0.57 of true reach; the row's draft records that factor and why). The
 weapon is not shorter in this row: it is aimed at the near edge of the frame, so its drawn length is
 what the frame allows, and nothing touches an edge.
 

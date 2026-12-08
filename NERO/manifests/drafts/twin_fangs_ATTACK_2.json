@@ -8,6 +8,7 @@
   "reach_px": 300,
   "drawn_reach_px": 300.0,
   "reason": "a 300 px dagger pair fits at full reach in every row, so no factor is applied and both blades are drawn at their true length",
+  "flattened_frames": [],
   "head_x": [
    327,
    416
