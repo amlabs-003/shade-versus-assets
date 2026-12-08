@@ -20,9 +20,9 @@ says so, because a free hand that wanders onto the blade is the most common way 
 stops reading as a sword fight.
 - The reach rule: 620 px from grip to tip, and a weapon at full reach stays inside the frame
   with at least 40 px of margin. It binds a short blade at a thrust the same way it binds a polearm.
-- The identity block, the framing line and the pure white studio background, which keys on a
-  luminance ramp of 205 to 242. Green turns the black plate black-on-black and a dark key eats the
-  shadowed face.
+- The identity block, the framing line and the pure white studio background, which comes back unkeyed and is
+  matted downstream. Green turns the black plate black-on-black, and a prompt that asks the model to
+  key punches holes in his own highlights.
 
 ## Where the numbers come from
 

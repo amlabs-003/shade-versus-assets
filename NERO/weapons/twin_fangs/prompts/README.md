@@ -20,9 +20,9 @@ neither laid down, and the two hands at different heights and angles. A frame wh
 is the wrong frame, and the numbers make that checkable rather than a matter of taste.
 - The reach rule: 300 px from grip to tip, and a weapon at full reach stays inside the frame
   with at least 40 px of margin. It binds a short blade at a thrust the same way it binds a polearm.
-- The identity block, the framing line and the pure white studio background, which keys on a
-  luminance ramp of 205 to 242. Green turns the black plate black-on-black and a dark key eats the
-  shadowed face.
+- The identity block, the framing line and the pure white studio background, which comes back unkeyed and is
+  matted downstream. Green turns the black plate black-on-black, and a prompt that asks the model to
+  key punches holes in his own highlights.
 
 ## Where the numbers come from
 

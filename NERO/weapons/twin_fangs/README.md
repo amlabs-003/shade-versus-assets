@@ -57,8 +57,8 @@ Do not assume it was applied.
 
 - **Generate on pure white, not green.** Green plate came back as black on animation prompts, and
   a dark background key eats his interior: the face and torso vanish because the character is
-  almost as dark as the plate. White plus a luminance ramp (205 to 242) keys cleanly and leaves the
-  steel of the blade alone.
+  almost as dark as the plate. The render comes back unkeyed, white and all: a prompt that asks the
+  model to key punches holes in his own highlights, and the matte is applied downstream.
 - **Check the fringe at 100 percent on a dark canvas**, not on the plate colour. A halo is
   invisible on a light preview and obvious on his dark canvas.
 - **Pose text has to name the limbs.** "Same stance, blade higher" produced near-identical frames.
