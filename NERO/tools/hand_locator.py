@@ -262,6 +262,138 @@ def head_mask_for(frame, master, name=None, master_name=None,
                 master_box=[int(v) for v in minfo["box"]])
 
 
+def body_core(fig, radius=22):
+    """The character's own mass, as the largest blob that survives an erosion of `radius`.
+
+    The weapon is the long thin thing attached to it, so taking the body out first is how the weapon
+    is found without a pose assumption: no rod fit, no angle window, nothing that only holds for a
+    crescent over a shoulder.
+    """
+    er = ndi.binary_erosion(fig, ndi.generate_binary_structure(2, 1), iterations=radius)
+    if not er.any():
+        er = ndi.binary_erosion(fig, ndi.generate_binary_structure(2, 1), iterations=max(4, radius // 3))
+    lab, n = ndi.label(er)
+    if not n:
+        return np.zeros_like(fig)
+    sizes = ndi.sum(er, lab, index=range(1, n + 1))
+    core = lab == (int(np.argmax(sizes)) + 1)
+    return ndi.binary_dilation(core, ndi.generate_binary_structure(2, 1), iterations=radius)
+
+
+def blade_mask(a, name=None, min_px=150, min_len=60.0):
+    """The blade: the weapon mass on the far side of the guard, anchored at the guard.
+
+    A blade has a real principal axis, unlike a crescent, so this path aligns on that axis. The guard
+    is where the weapon stops being a shaft: the outermost point where the cross-section rises above
+    1.6 times the shaft's own width. A sword's crossguard and a spear's blade base both trigger it, so
+    the same rule covers both without a per-family special case. When nothing triggers it the whole
+    weapon is the blade, and when there is no weapon to find it refuses by name with the box it tried,
+    exactly as the head path does.
+    """
+    fig = figure_mask(a)
+    D = ndi.distance_transform_edt(fig)
+    core = body_core(fig)
+    rest = fig & ~core
+    lab, n = ndi.label(rest)
+    if not n:
+        raise Refuse(name, [0, 0, N, N], "no_weapon", "nothing outside the body core")
+    sizes = ndi.sum(rest, lab, index=range(1, n + 1))
+    ys_c, xs_c = np.where(core)
+    ctr = np.array([xs_c.mean(), ys_c.mean()]) if len(xs_c) else np.array([N / 2.0, N / 2.0])
+    best = None
+    for i in range(1, n + 1):
+        if sizes[i - 1] < 300:
+            continue
+        m = lab == i
+        ys, xs = np.where(m)
+        pts_ = np.stack([xs, ys], axis=1).astype(float)
+        c_ = pts_.mean(axis=0)
+        w_, v_ = np.linalg.eigh(np.cov((pts_ - c_).T))
+        u_ = v_[:, int(np.argmax(w_))]
+        L_ = float(np.percentile((pts_ - c_) @ u_, 99) - np.percentile((pts_ - c_) @ u_, 1))
+        if L_ < 200:
+            continue
+        # length over thickness: a weapon is long and thin, a leg is long and thick, and the boot
+        # fragment a body subtraction leaves behind is short. Ranking on length alone put a leg
+        # first on shadow_blade IDLE, which is what the first version of this did.
+        thick = float(max(1.0, D[m].max()))
+        score = L_ * (L_ / thick)
+        if best is None or score > best[0]:
+            best = (score, m, dict(length=round(L_, 1), thickness=round(thick, 1)))
+    if best is None:
+        raise Refuse(name, [0, 0, N, N], "no_weapon", "no component outside the body core is big enough")
+    W = best[1]
+    ys, xs = np.where(W)
+    box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+    pts = np.stack([xs, ys], axis=1).astype(float)
+    # principal axis, oriented from the body outward so t grows towards the tip
+    c = pts.mean(axis=0)
+    cov = np.cov((pts - c).T)
+    w_, v_ = np.linalg.eigh(cov)
+    u = v_[:, int(np.argmax(w_))]
+    if (c - ctr) @ u < 0:
+        u = -u
+    t = (pts - c) @ u
+    s = (pts - c) @ np.array([-u[1], u[0]])
+    # width profile along the axis, in 4 px bins
+    lo, hi = float(np.percentile(t, 1)), float(np.percentile(t, 99))
+    if hi - lo < min_len:
+        raise Refuse(name, box, "blade_too_short", "weapon spans %.0f px along its axis" % (hi - lo))
+    nb = max(4, int((hi - lo) // 4))
+    edges = np.linspace(lo, hi, nb + 1)
+    width = np.zeros(nb)
+    for k in range(nb):
+        sel = (t >= edges[k]) & (t < edges[k + 1] + 1e-6)
+        if sel.any():
+            width[k] = float(s[sel].max() - s[sel].min())
+    inner = width[: max(1, nb // 3)]
+    shaft = float(np.median(inner))
+    guard_k = None
+    # scan outward from the body end: the guard is the innermost place the weapon stops being a
+    # shaft. Scanning inward from the tip finds the blade's own taper instead, which leaves a sliver.
+    for k in range(max(1, nb // 6), nb):
+        if width[k] > 1.6 * max(1.0, shaft):
+            guard_k = k
+            break
+    t_guard = float(edges[guard_k]) if guard_k is not None else lo
+    blade = W & (((np.arange(N)[None, :] - c[0]) * u[0] + (np.arange(N)[:, None] - c[1]) * u[1]) >= t_guard)
+    blade = ndi.binary_fill_holes(blade)
+    npx = int(blade.sum())
+    if npx < min_px:
+        raise Refuse(name, box, "no_blade", "blade side of the guard holds %d px" % npx)
+    bys, bxs = np.where(blade)
+    bpts = np.stack([bxs, bys], axis=1).astype(float)
+    bt = (bpts - c) @ u
+    bs = (bpts - c) @ np.array([-u[1], u[0]])
+    # drop what is off the blade's own band: a thin arm segment can join the weapon's component at
+    # the guard, and a span across that is a blade three times too wide. A blade is a band, so the
+    # band is what is kept, by median absolute deviation about the axis.
+    s0 = float(np.median(bs))
+    mad = float(np.median(np.abs(bs - s0)))
+    if mad > 0:
+        keep = np.abs(bs - s0) <= 4.0 * 1.4826 * mad
+        blade = np.zeros_like(blade)
+        blade[bys[keep], bxs[keep]] = True
+        bys, bxs = bys[keep], bxs[keep]
+        bpts = np.stack([bxs, bys], axis=1).astype(float)
+        bt = (bpts - c) @ u
+        bs = (bpts - c) @ np.array([-u[1], u[0]])
+    # width from the middle of the blade, not from the whole span: a thin arm segment can be part of
+    # the weapon's component near the guard, and a span across the whole mask turns that into a blade
+    # three times too wide. The middle half is the blade, so the middle half is what is measured.
+    t1, t2 = float(np.percentile(bt, 1)), float(np.percentile(bt, 99))
+    mid = (bt > t1 + 0.25 * (t2 - t1)) & (bt < t1 + 0.75 * (t2 - t1))
+    wmid = float(np.percentile(bs[mid], 99) - np.percentile(bs[mid], 1)) if mid.any() else 0.0
+    info = dict(name=name, box=box, guard=[round(float(v), 1) for v in (c + t_guard * u)],
+                axis=[round(float(u[0]), 4), round(float(u[1]), 4)],
+                axis_deg=round(float(np.degrees(np.arctan2(u[1], u[0]))), 2),
+                length=float(np.percentile(bt, 99) - np.percentile(bt, 1)),
+                width=wmid,
+                blade_px=npx, weapon_px=int(W.sum()), shaft_width=round(shaft, 1),
+                guard_found=guard_k is not None, weapon=best[2])
+    return blade, info
+
+
 def ground_pockets(a):
     """White ground not reachable from the frame border, i.e. the enclosed hollows.
 
