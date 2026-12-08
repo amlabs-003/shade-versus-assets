@@ -1,0 +1,46 @@
+{
+ "row": "void_spear/ATTACK_1",
+ "date": "2026-12-09",
+ "frames": 6,
+ "supersedes": "void_spear/ATTACK_1 delivered 2026-12-08 at b147ccf, six frames. The row passed the structural audit on the figure and failed only at the frame edge: at full reach the tip falls at canvas 1039 and its f03 and f04 ink reaches the 1023 edge. It is redrawn here at the reduced reach the stance entry records so the family is internally consistent with ATTACK_2 and SPECIAL_ATTACK.",
+ "status": "redraw queued: the row is being drawn again at the solved row factor, and the delivered sheet stays in place until the replacement is committed",
+ "reach": {
+  "reach_px": 900,
+  "reference_px": 600,
+  "family_factor": 1.5,
+  "row_factor": 0.8665,
+  "effective_factor": 1.2997,
+  "floor": 180.0,
+  "reason": "same solved factor as ATTACK_2: the row wx range is scaled by 0.8665 so its furthest tip lands at canvas x 978, six px inside the 40 px margin, while the strike keeps its height and its declared haft angle. The delivered version was drawn at the full family factor and clipped.",
+  "tip_check": {
+   "worst_frame": "f06",
+   "head_x_after": 399,
+   "tip_canvas_x": 978,
+   "margin_line": 984
+  }
+ },
+ "choreography": [
+  "f01 anticipation: the shaft drawn back on the family guard diagonal, weight settling on the rear foot, the head held high behind the lead shoulder; lead hand 159/704, rear hand 47/538, haft +34.0 degrees, head 198/762",
+  "f02 load: the shaft cocks further back, both hands close on the haft, the hips coil, the butt travelling back behind him; lead hand 134/709, rear hand 35/535, haft +29.7 degrees, head 169/770",
+  "f03 accelerate: the drive begins, the head snaps forward at chest height, the front foot takes the weight; lead hand 202/694, rear hand 82/534, haft +37.0 degrees, head 244/750",
+  "f04 contact: full extension at chest height, the shaft flattening toward horizontal, the butt back behind him; lead hand 266/687, rear hand 108/564, haft +52.0 degrees, head 321/730",
+  "f05 follow through: the thrust carries past contact, arms still out, the head at its furthest forward; lead hand 321/672, rear hand 166/546, haft +51.0 degrees, head 375/716",
+  "f06 recover: the head comes back toward the body, both hands still on the shaft, the weight resettling for the next guard; lead hand 345/665, rear hand 192/536, haft +50.0 degrees, head 399/710"
+ ],
+ "prompts": {
+  "dir": "NERO/prompts/frames/void_spear",
+  "stamps_seen": [
+   "73dab218b031"
+  ],
+  "builder": "NERO/tools/build_void_spear_prompts.py",
+  "note": "rebuilt at the new stamp after the stance entry changed; never hand-edit the numbers"
+ },
+ "source": "one image per frame, single pose per image, via gen.sh with three pinned references (the approved NERO reference, the void spear master, the delivered IDLE on white). The first delivery used a wide row and the a/b takes fused two figures, so this redraw stays single-pose.",
+ "sheet": "not built",
+ "gate": "not run",
+ "matte": "not run",
+ "open": [
+  "the delivered sheet is still the one on disk until the redraw is committed; the rows.jsonl record for this row needs its supersedes line from the foundation lane when the replacement lands",
+  "the redraw is the whole reason path B costs 24 frames instead of 18"
+ ]
+}
