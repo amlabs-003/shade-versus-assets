@@ -13,8 +13,18 @@ WHAT IS FINISHED AND IN THIS FOLDER
   frames present against frames expected for every row.
 - README.txt - this file.
 
+BASE LAYERS (base/, 1024x1024, ground line y = 988)
+Fourteen layers cut from an accepted idle frame scaled to body 591, each a full 1024x1024 canvas
+holding only its own region, so they stack back into the same figure:
+  crown, head_helmet, chest, pelvis, shoulder_plate_front, shoulder_plate_back,
+  arm_front_upper, arm_front_lower, arm_back, leg_front, leg_back, blade, hilt_grip
+  and void_crack_glow, the purple seam glow pulled out by colour for additive blending.
+They were cut from a frame rather than from the master art on purpose: in the master the crown
+is exploded into floating shards, so a crown or head layer cut from it is a bag of pieces.
+pivots.json gives the joint pivots in that canvas space, and assembled_preview.png is the
+fourteen layers stacked back together.
+
 STILL BEING CUT (added before the release zip, this file is updated as each lands)
-- base/ - 14 region-cut base layers on 1024x1024 with pivots.json and assembled_preview.png
 - the animation sheets, the contact sheets and the mp4 previews
 - the release zip
 

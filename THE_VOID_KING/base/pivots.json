@@ -1,0 +1,79 @@
+{
+  "canvas": [
+    1024,
+    1024
+  ],
+  "ground_line_y": 988,
+  "body_height_px": 591,
+  "note": "pivots are in 1024x1024 base-canvas space, origin top-left, y down; layers are cut from accepted idle frame 01 scaled to body 591 with the feet on the ground line",
+  "joints": {
+    "crown_base": [
+      505,
+      530
+    ],
+    "head": [
+      515,
+      600
+    ],
+    "neck": [
+      508,
+      606
+    ],
+    "shoulder_front": [
+      520,
+      628
+    ],
+    "elbow_front": [
+      548,
+      722
+    ],
+    "hand_front": [
+      558,
+      772
+    ],
+    "shoulder_back": [
+      470,
+      640
+    ],
+    "elbow_back": [
+      490,
+      722
+    ],
+    "hip_front": [
+      506,
+      782
+    ],
+    "knee_front": [
+      498,
+      872
+    ],
+    "foot_front": [
+      498,
+      984
+    ],
+    "hip_back": [
+      478,
+      782
+    ],
+    "knee_back": [
+      474,
+      872
+    ],
+    "foot_back": [
+      464,
+      984
+    ],
+    "blade_grip": [
+      546,
+      762
+    ],
+    "blade_tip": [
+      700,
+      936
+    ],
+    "ground": [
+      512,
+      988
+    ]
+  }
+}
