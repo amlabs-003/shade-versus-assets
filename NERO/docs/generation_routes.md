@@ -492,11 +492,13 @@ grip to tip number.
 So the blade check for now is the sheet and the eye, per row, which is how the drift was caught in the
 first place, and no number goes into a row record until there is one that means something.
 
-### Grip to tip, measured 2026-12-08
+### The haft anchor, measured 2026-12-08
 
-The measure: the grip from the geometric test below, the tip as the farthest weapon-component pixel
-from the grip with no half-plane, and the number is that distance in pixels, reported per frame with
-which end of the weapon it landed on. A row whose frames disagree about the end has no number.
+The anchor finder and what it answers on, before any measure is built on it. The anchor comes from the
+geometric test below; the tip is the farthest weapon-component pixel from it with no half-plane; the
+number is that distance in pixels, reported per frame with which end of the weapon it landed on. A row
+whose frames disagree about the end has no number. On the delivered rows the anchor is the pommel
+fitting, not the hand, and the measure is named pommel to weapon tip for that reason.
 
 Counts over the six IDLE frames of each delivered row, with the spread as a percentage of the mean:
 
@@ -510,39 +512,59 @@ the grip in different places, so the pair says nothing about the weapon. On shad
 component is not the sword, so both grips land on the figure rather than on the weapon and the number
 is not about the weapon at all.
 
-### Wired, 2026-12-08: pommel to weapon tip
+### Pommel to weapon tip: measured, then taken out of the verdict, 2026-12-08
 
-The measure is in the gate for doom_axe and soul_reaper as `pommel_to_tip`, threshold 10 percent of the
-mean, set from the two rows that answer rather than from taste. The record names it pommel to weapon
-tip and never a grip, because the anchor is the widest bump on the haft and on these rows that is the
-pommel fitting, about 85 px outboard of the hand. Pommel and hand are both fixed points on the same
-rigid weapon, so it is a rigidity measure either way.
+The measure is the farthest weapon pixel from the haft anchor with no half-plane, one distance in
+pixels per frame, with which end of the weapon the tip landed on. The anchor is the widest bump on the
+haft, which on these rows is the pommel fitting about 85 px outboard of the hand, so the record names it
+pommel to weapon tip and never a grip: pommel and hand are both fixed points on the same rigid weapon,
+so it is a rigidity measure either way. The threshold is 10 percent of the mean, set from the two rows
+that answer rather than from taste.
 
-void_spear and shadow_blade are recorded in the manifest as not measured, one reason each: the frames
-disagree about which end of the weapon the tip is on, and the weapon finder takes in the wrong mass so
-the anchor lands on the figure. A row that says not measured is honest; a row with a number that means
-nothing is not.
+It answers on two of the four families: doom_axe IDLE 4.36 percent and soul_reaper IDLE 7.89 percent,
+both with the tip on the same end of the weapon on every frame that answers. void_spear and
+shadow_blade are recorded in the manifest as not measured, one reason each: the frames disagree about
+which end of the weapon the tip is on, and the weapon finder takes in the wrong mass so the anchor lands
+on the figure.
 
-Run over every delivered row in the two measured families on 2026-12-08: doom_axe IDLE 4.36 percent
-pass, soul_reaper IDLE 7.89 percent pass, and three soul_reaper rows fail: BLOCK 37.26 percent (worst
-f1, 454.5 px against a mean of 596.2), VICTORY 91.82 percent (worst f4, 800.7 px against 533.6) and
-WALK 77.71 percent (worst f4, 317.6 px against 541.2). The other eight soul_reaper rows have no
-number: six answer on too few frames and two have the tip on different ends across the row.
+Run over all fourteen delivered rows in the two measured families: the two IDLE rows pass, three
+soul_reaper rows come back over the threshold (BLOCK 37.26 percent, worst f1 at 454.5 px against a mean
+of 596.2; VICTORY 91.82 percent, worst f4 at 800.7 px against 533.6; WALK 77.71 percent, worst f4 at
+317.6 px against 541.2), and the other eight have no number, six on too few answering frames and two
+with the tip on different ends.
 
-The three failures read as the measure rather than the rows. On VICTORY f4 the weapon component has
-taken in the forearm and the anchor has landed on the butt of the shaft, and the other frames of that
-row put the anchor elsewhere, so the spread is a property of the finder. That is the same arm merge
-that has defeated every version of the blade measure, and the fix for it is the arm-continuation test,
-which is the next piece of work and is not tonight's.
+It was wired into the gate verdict for a few minutes and taken back out, because those three rows were
+checked on the sheet by eye and passed: a number that fails them because the anchor slid onto the butt
+of the shaft is a false failure, and that is as bad as a false pass. The measure now lives behind
+`weapon_gate.py --rigidity`, the manifest records it as experimental and not in the gate path with that
+reason, and the blade class is back on the sheet and the eye.
 
-Two things are wrong with the grip test itself, both visible on doom_axe:
+Why the anchor moves: the fist and the pommel are the same shape of bump on a haft, so the widest-bump
+rule takes the pommel on a near-neutral pose and the butt of the shaft on a pose where the arm merges
+into the weapon component. Nearest-the-body was tried as a tiebreak and is worse: on doom_axe it moves
+the anchor up to where the haft leaves the shoulder and the spread across the row goes from 4.4 to 24.5
+percent.
 
-The fist and the pommel are the same shape of bump on a haft, so the widest-bump rule settles on the
-pommel, about 85 px outboard of the hand. The number stays tight, 4.4 percent across the row, but the
-anchor is the pommel fitting and a row record would have to say so rather than call it the grip.
+### The arm-continuation test: tried, not solved, 2026-12-08
 
-Nearest-the-body was tried as the tiebreak and is worse: it moves the grip up to where the haft leaves
-the shoulder, and the spread across the row goes from 4.4 to 24.5 percent.
+A hand continues into a forearm and a pommel continues into nothing, so if that could be told apart the
+anchor would be stable and the measure would come back. It cannot be told apart this way. The test
+counted the figure lying beside each candidate station, on the body side of the haft and within 80 px of
+it, and the counts do not separate a hand from the rest of the haft. On doom_axe IDLE f1 they run from
+4,704 px of figure beside the haft down to 135 px along its length, and the pommel, the one station that
+should have nothing beside it, reads 9. The haft lies across the torso, so the torso is beside every
+station on it and its mass swamps the forearm. On soul_reaper VICTORY f4 even the butt of the shaft
+reads 2,533 to 3,844 px, because the skirt is beside it.
+
+What the counts do say is the opposite of what was wanted: no figure beside it picks the pommel
+reliably, and figure beside it picks the shoulder. Telling a hand from a pommel needs the forearm as its
+own segment, which hand_locator's compact-head path computes and the blade path does not. That is a
+bigger piece of work than one attempt, and until it exists the anchor is the pommel, which is stable on
+a near-neutral pose and not on the rest.
+
+So the blade class stays on the sheet and the eye, which is honest about what it checks. The tools stay
+in `hand_locator.py` as `arm_side_mass` and `anchor_candidates`, so the next person can start from the
+numbers rather than from the idea.
 
 The geometric grip test itself: a station along the weapon where the figure's silhouette is a bump on
 the shaft and no more, with the body core on one side only, the bump no wider than a hand on that

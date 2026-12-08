@@ -628,3 +628,63 @@ def anchor_to_tip(a, name=None):
     return dict(name=name, grip=g["point"], tip=tip, dist=float(d[i]), tip_end=end,
                 width=g["width"], shaft=g["shaft"], core_side=g["core_side"],
                 candidates=g["candidates"], stations=g["stations"])
+
+
+def arm_side_mass(geo, stations, k, along=40.0, reach=80.0, gap=8.0):
+    """Figure mass on the body side of a station, beyond the shaft.
+
+    A hand continues into a forearm and a pommel continues into nothing, so this is what separates
+    the two when both are the same shape of bump on a haft. It reports how many figure pixels lie
+    within `along` of the station and between `gap` and `reach` off the shaft on the body side, and
+    how far out they reach.
+    """
+    fig, c, u = geo["fig"], geo["c"], geo["u"]
+    n = np.array([-u[1], u[0]])
+    st = stations[k]
+    if st["core_side"] not in (-1, 1):
+        return 0, 0.0
+    ys, xs = np.where(fig)
+    tt = (xs - c[0]) * u[0] + (ys - c[1]) * u[1]
+    ss = (xs - c[0]) * n[0] + (ys - c[1]) * n[1]
+    lo, hi = st["run"]
+    near = np.abs(tt - st["t"]) <= along
+    if st["core_side"] == -1:
+        m = near & (ss < lo - gap) & (ss > lo - reach)
+    else:
+        m = near & (ss > hi + gap) & (ss < hi + reach)
+    if not m.any():
+        return 0, 0.0
+    out = float(np.abs(ss[m] - (lo if st["core_side"] == -1 else hi)).max())
+    return int(m.sum()), out
+
+
+def anchor_candidates(a, name=None, reach=3.0, bare=1.35, span=50.0, min_hand=2.0):
+    """Every station that could be the haft anchor, with the arm mass beside it, for inspection."""
+    geo = weapon_component(a, name=name)
+    st, t0, t1 = weapon_stations(geo)
+    w = np.array([d["width"] for d in st])
+    tt = np.array([d["t"] for d in st])
+    side = np.array([d["core_side"] for d in st])
+    shaft = float(np.percentile(w, 10))
+    rows = []
+    for k in range(1, len(st) - 1):
+        if side[k] not in (-1, 1):
+            continue
+        if not (w[k] >= w[k - 1] and w[k] >= w[k + 1]):
+            continue
+        if w[k] < shaft + min_hand or w[k] > reach * shaft:
+            continue
+        ok = True
+        for out in (tt > tt[k], tt < tt[k]):
+            near = w[out & (np.abs(tt - tt[k]) <= span)]
+            if near.size == 0 or float(near.min()) > bare * shaft:
+                ok = False
+                break
+        if not ok:
+            continue
+        mass, ext = arm_side_mass(geo, st, k)
+        p_ = geo["c"] + st[k]["t"] * geo["u"] + 0.5 * (st[k]["run"][0] + st[k]["run"][1]) * np.array([-geo["u"][1], geo["u"][0]])
+        rows.append(dict(t=round(float(st[k]["t"]), 1), width=round(float(w[k]), 1),
+                         side=int(side[k]), arm_mass=mass, arm_extent=round(ext, 1),
+                         point=[round(float(p_[0]), 0), round(float(p_[1]), 0)]))
+    return rows, shaft
