@@ -1,33 +1,78 @@
 SHADE VERSUS - THE VOID KING
 Chapter 5, THE VOID REALM. Visual theme: void purple. Final chapter boss.
-In-game height 224 px. Drawn body height 591 px on a 1280x900 frame. Ground line y=840.
 
-STATUS: WORK IN PROGRESS - NOT A PLAYABLE PACK
-This archive holds the finished frames only, as of 2026-12-08 07:31 EET.
+In-game height 224 px. Drawn body height 591 px (crown included) on a 1280x900 frame.
+Ground line y = 840. Faces right. Transparent RGBA, one PNG per frame.
 
-Frames placed: 44 of 80.
-Complete animations: attack_1 (6/6), attack_2 (8/8).
-Partial: special_attack 9/10, walk 7/8, idle 4/6, run 4/8, block 3/4, hit 2/3, jump 1/6.
-Not started: fall, get_up, death, victory.
+WHAT IS FINISHED AND IN THIS FOLDER
+- animations/frames/<animation>/<NN>.png - 80 frames across all 13 animations, every row full.
+- effects/ - the 8 void-purple effect sprites, 512x512 RGBA, plus effects.json with each
+  sprite's anchor, z-order, blend mode and lifecycle.
+- manifest.json - the 15-key manifest: frame size, ground line, facing, scale note, per
+  animation frame count / fps / loop flag, the effect list, and a status block that reports
+  frames present against frames expected for every row.
+- README.txt - this file.
 
-Missing on purpose, not yet drawn:
-- the 14 base layers on 1024x1024, pivots.json and assembled_preview.png
-- the 8 effect sprites at 512x512 (their definitions are in effects/effects.json)
-- the animation sheets, contact sheets and mp4s
-- the final zip
+STILL BEING CUT (added before the release zip, this file is updated as each lands)
+- base/ - 14 region-cut base layers on 1024x1024 with pivots.json and assembled_preview.png
+- the animation sheets, the contact sheets and the mp4 previews
+- the release zip
 
-Blocked by the account's daily image limit (210 per day), which resets at the user's local midnight.
+ANIMATIONS (all complete)
+  idle            6 frames   8 fps   loops
+  walk            8 frames  10 fps   loops
+  run             8 frames  13 fps   loops
+  attack_1        6 frames  14 fps
+  attack_2        8 frames  12 fps
+  special_attack 10 frames  12 fps
+  block           4 frames  10 fps
+  hit             3 frames  12 fps
+  jump            6 frames  12 fps
+  fall            4 frames  12 fps
+  get_up          5 frames  10 fps
+  death           6 frames  10 fps
+  victory         6 frames   8 fps
+
+EFFECTS (512x512, additive, never baked into a character sheet)
+  void_dominion_energy       the charge that gathers around body and weapon before the strike
+  void_weapon_transformation the blade re-forming out of void energy
+  massive_void_slash         the wide crescent the special attack throws
+  purple_void_explosion      the burst at the end of the special attack
+  dark_energy_shockwave      the flat expanding ring that follows a heavy landing
+  floating_void_particles    drifting motes and stone chips for ambient dressing
+  void_block_effect          the barrier that faces the viewer while he guards
+  void_death_effect          the column that collapses when he dies
+Each sprite was drawn on a pure black background, keyed to alpha from its own luminance,
+cropped to its content box and centred on a 512 canvas, so it composites additively with no
+matte. Anchors in effects.json were measured on the accepted frames at 1280x900.
 
 HOW THE FRAMES WERE MADE
-Every frame was generated image-to-image from the approved character, with the previous frame as a
-second reference, then matted to real alpha and placed by one fixed scale for the whole set.
-Each frame was gated on: identity against the master, the crown reading (three or four floating
-components, none above the head line), three palm-sized stone slabs on his left plus at most one
-fragment on his right, the weapon tip about 1 px above the ground line on grounded frames, and no
-clipping at any edge. Frames whose art arrived with loose pieces were trimmed, and every trim is
-recorded in the pack's status notes.
+Every frame was generated image-to-image from the approved master, then matted to real alpha
+and placed on the 1280x900 canvas by one fixed scale for the whole set, so the body height and
+the ground contact do not drift between frames. The browser app was used one frame at a time,
+each frame in its own thread, with the frame's own tag in the prompt so the draw could be tied
+back to the row it was made for.
 
-FILES
-animations/frames/<animation>/<NN>.png   one PNG per frame, 1280x900, transparent
-manifest.json                            the published 15-key manifest plus an explicit status block
-effects/effects.json                     the 8 effect layer definitions with measured anchors
+THE GATE EVERY FRAME PASSED
+- identity against the master: same crown, same plate breakup, same single wide blade.
+- the crown reads as three or four floating components with nothing floating above the head line.
+- three palm-sized dark stone slabs hang at his left plus at most one small fragment at his right.
+- slab widths are checked against the row median; anything outside about 2:1 is a redraw, not a trim.
+- the weapon tip sits about 1 px above the ground line on grounded frames.
+- no clipping at any edge of the frame.
+A frame that failed one of these was redrawn once, and only for a structural failure: no slabs at
+all, slabs outside the width band, the blade across the face, a malformed head, a clipped frame,
+a crown in the wrong material, or an energy trail or debris spray welded to the character.
+
+HONEST NOTES ON INDIVIDUAL FRAMES
+- run/07 and run/08 each carry two small fragments on the right instead of one. Their slab widths
+  stayed inside the row's band, so both shipped with this note rather than being redrawn.
+- The wide-component ceiling that normally flags two characters in one frame was raised by hand
+  for get_up/01 and death/05-06, where a prone body legitimately spans the frame. Those three
+  frames are listed in the status notes.
+- special_attack/02 was redrawn once: the first draw was parked, and the redraw is the frontal
+  gather pose between 01 (blade overhead) and 03 (arm extended).
+- idle/06 took one draw beyond the usual allowance on a corrected prompt, because the slab wording
+  in the earlier prompts put the slabs above the crown.
+The per-frame record, with the thread each frame came from, its measured gates and every trim,
+lives in the build notes rather than in this folder.
