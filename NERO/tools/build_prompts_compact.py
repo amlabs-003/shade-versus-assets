@@ -190,31 +190,37 @@ HEAD_LABEL = {"war_claws": "claw tip"}
 def carry_for(fam_id, anim, i, wx_row):
     """The row's horizontal in body units, for this frame.
 
-    The cycle rises to a peak and returns to where it started, so the words name the peak frame and
-    this frame's place against it rather than a direction for the whole row. A row whose head starts
-    at 150 px and ends at 156 px returns to its start, not to behind the shoulder, so no frame is told
-    to end up behind anything.
+    The sign decides the sentence, not just the number: a carry behind the axis is the master's shoulder
+    carry, and a row whose head sits behind the chest must never be told it sits in front of it. The
+    approved wording for the shoulder carry is one hand-width behind the chest line, above the shoulder,
+    rocking by no more than a quarter of a hand-width, never in front of the chest.
     """
     if fam_id not in CARRY_FAMILIES or anim == "IDLE" or len(wx_row) < 2 \
             or any(w is None for w in wx_row):
         return ""     # the idle pose is a rest, and its head sits behind the shoulder by its own words
-    peak = max(range(len(wx_row)), key=lambda k: wx_row[k])
-    hw = wx_row[i] / HAND_PX
-    peak_hw = wx_row[peak] / HAND_PX
+    behind = sum(wx_row) < 0
+    # on a shoulder carry the frame that matters is the one that rocks furthest forward, which is the
+    # smallest distance behind the axis; on a forward carry it is the furthest out
+    peak = (min if behind else max)(range(len(wx_row)), key=lambda k: abs(wx_row[k]))
+    hw = abs(wx_row[i]) / HAND_PX
+    width = "one hand-width" if abs(hw - 1.0) < 0.05 else f"{hw:.1f} hand-widths"
     if i == peak:
         where = "the row's peak"
     elif i == 0:
         where = "the row's start"
     elif i == len(wx_row) - 1:
         where = "back to the row's start"
-    elif i < peak:
+    elif abs(wx_row[i]) < abs(wx_row[peak]):
         where = "on the way out"
     else:
         where = "on the way back"
     noun = "axe head" if fam_id == "doom_axe" else "hammer head"
-    width = "one hand-width" if abs(hw - 1.0) < 0.05 else f"{hw:.1f} hand-widths"
-    return (f"Carry: the {noun}'s centre {width} in front of the chest, {where}; "
-            f"the row peaks at {peak_hw:.1f} at f{peak + 1:02d}, never behind the shoulder. ")
+    if behind:
+        return (f"Carry: the {noun} rides up on the shoulder, its centre {width} behind the chest line "
+                f"and above the shoulder, {where}; it rocks by no more than a quarter of a hand-width "
+                f"across the cycle, never in front of the chest. ")
+    return (f"Carry: the {noun}'s centre {width} in front of the chest, {where}; the row peaks at "
+            f"{abs(wx_row[peak]) / HAND_PX:.1f} at f{peak + 1:02d}, never behind the shoulder. ")
 
 
 def _full_path(fam_id, anim, i):
