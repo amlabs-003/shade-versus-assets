@@ -109,7 +109,8 @@ def main():
     ap.add_argument("--family", required=True)
     ap.add_argument("--anim", required=True)
     ap.add_argument("--frames", type=int, required=True)
-    ap.add_argument("--raw", action="append", required=True,
+    ap.add_argument("--frames-dir", help="directory of single-pose PNGs, sorted, composed into one sheet")
+    ap.add_argument("--raw", action="append", default=[],
                     help="PATH:FRAMES, repeatable; several rows are concatenated in order")
     ap.add_argument("--airborne", action="store_true")
     ap.add_argument("--tier", default="t1")
@@ -117,23 +118,34 @@ def main():
     a = ap.parse_args()
 
     rows = []
-    for spec in a.raw:
+    for spec in (a.raw or []):
         p, _, cnt = spec.rpartition(":")
         rows.append((p, int(cnt)))
-    if sum(c for _, c in rows) != a.frames:
-        raise SystemExit(f"raw frame counts {[c for _, c in rows]} do not sum to {a.frames}")
-
-    segs, methods, how = [], [], []
-    for p, cnt in rows:
-        rgba, h = load_rgba(p)
-        how.append(h)
-        s, m = split_row(rgba[:, :, 3], cnt)
-        methods.append(m)
-        for (x0, x1) in s:
-            segs.append((rgba, x0, x1, len(methods) - 1))
-    method = "+".join(methods)
-    how = "/".join(sorted(set(how)))
-
+    if a.frames_dir:
+        import glob
+        files = sorted(glob.glob(os.path.join(a.frames_dir, "*.png")))
+        if len(files) != a.frames:
+            raise SystemExit(f"{len(files)} frames in {a.frames_dir}, expected {a.frames}")
+        segs, hows = [], []
+        for f in files:
+            rgba, h = load_rgba(f)
+            hows.append(h)
+            segs.append((rgba, 0, rgba.shape[1], 0))
+        method = "frames dir"
+        how = "/".join(sorted(set(hows)))
+    else:
+        if sum(c for _, c in rows) != a.frames:
+            raise SystemExit(f"raw frame counts {[c for _, c in rows]} do not sum to {a.frames}")
+        segs, methods, hows = [], [], []
+        for p, cnt in rows:
+            rgba, h = load_rgba(p)
+            hows.append(h)
+            sp, m = split_row(rgba[:, :, 3], cnt)
+            methods.append(m)
+            for (x0, x1) in sp:
+                segs.append((rgba, x0, x1, len(methods) - 1))
+        method = "+".join(methods)
+        how = "/".join(sorted(set(hows)))
     cells = []
     for (rgba, x0, x1, ridx) in segs:
         seg = rgba[:, x0:x1].copy()
