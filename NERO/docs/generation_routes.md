@@ -210,10 +210,11 @@ travel and the profile decides the guard. `ARCS` is unchanged, and every other f
 directly. Each profile carries hand count, both hand positions, a haft angle range and a head-height
 floor in px:
 
-- IDLE and the idle-adjacent rows: one hand, shoulder rest. Reference `NERO/refs/axe-grip-shoulder.jpg`.
+- IDLE and the idle-adjacent rows: one hand, shoulder rest. Reference `NERO/refs/axe-grip-shoulder.jpg` in `amlabs-003/shade-versus-prompts`.
 - ATTACK_1, ATTACK_2, SPECIAL_ATTACK: two hands, lead hand under the head, rear hand a third of the
   way up the haft, hands about a forearm apart, head above shoulder height, edge forward, haft 30 to
-  40 degrees from vertical at the open of the row. Reference `NERO/refs/axe-grip-combat.jpg`.
+  40 degrees from vertical at the open of the row. Reference `NERO/refs/axe-grip-combat.jpg` in
+  `amlabs-003/shade-versus-prompts`.
 - WALK and RUN: two hands, guard held lower, head up and forward.
 
 The floor is per animation rather than one number, so a walk can keep the head low without the attack
