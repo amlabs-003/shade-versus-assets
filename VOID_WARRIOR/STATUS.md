@@ -1,18 +1,20 @@
 # VOID WARRIOR - chapter 5, THE VOID REALM, VOID PURPLE
 
-WORK IN PROGRESS. 31 of 80 frames. Canvas 1024x640, ground line 600, body height 338 px crown to
+WORK IN PROGRESS. 33 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
 sole on every frame, print scale 0.379. Faces right, one dark corrupted sword, no text, no background.
 
 ## Row lengths (stated, not implied)
-idle 6 | walk 8 | run 8 | block 4 | attack_1 5
+idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2
 
-## Rows complete and gated (31 frames)
+## Rows complete and gated (33 frames)
 - idle 6/6 - blade angle, band +/-10 of the 47.2 deg master: 47.4, 47.5, 49.6, 39.6, 42.3, 54.7
 - walk 8/8 - tip height above the ground line, band 0..169 px; reads as a walk cycle on the strip
 - run 8/8 - tip trailing behind the figure centre, >= 40 px (direction hard, attitude warn only);
   reads as one charge on the strip
 - block 4/4 - blade angle, band 20 anchored on frame 02: -33.2, -27.5, -24.9, -25.9; one held guard
 - attack_1 5/6 - frames 01-05 pass the swing gate
+- hit 2/3 - weapon gate hold, band +/-45 anchored on frame 01: 38.8 and 7.1 deg. Both frames keep the
+  body facing right; the head turn in frame 02 is a known defect, recorded below
 
 ## attack_1 is FIVE frames, not six
 The follow-through (frame 06) could not be drawn: three separate wordings each returned a blade that
@@ -22,10 +24,40 @@ and it was rejected on sight: the vacated area filled black and read as a second
 blade crossed the torso, and the guard seam did not blend. A frame that looks pasted is a defect in
 every replay of the animation, so the row ships as five frames and this line is the record of why.
 
+## hit is TWO frames, not three
+The row note is "Recoil: head and shoulders driven back, blade thrown wide, one foot sliding." It was
+drawn four times, and every draw passed the weapon gate:
+- round 1 (hit_01h/02h/03h): gate 38.8, 27.1, -10.3 - frame 03 fell 49 deg off the band, frame 02 came
+  back from behind the figure.
+- round 2 (hit_02i/03i): gate passes 38.8, 33.9, 37.7; both frames read three-quarter with a longer blade.
+- round 3 (hit_02j/03j): gate passes 38.8, 32.0, 34.9; frame 03 turned its back to the camera.
+- round 4 (hit_02k, drawn from a two-panel attachment carrying frame 01 beside the master): gate passes
+  38.8, 7.1; the body profile is right-facing and clean, the helmet is still turned away.
+Measured on the visor (centroid as a fraction of the head box; this pack faces right, so past 0.5 is the
+front half): master 0.70, frame 01 0.85, and every second-frame candidate lands in the back half -
+02h 0.40, 02i 0.46, 02k 0.42. A recoil pulls the helmet round on four separate wordings, so the row ships
+as the two frames whose bodies hold the pack's right-facing convention: 01 and 02k. The turned head in
+frame 02 is a defect, not a pose reading, and this line is the record of it.
+
+## Blade length is anchored on the MASTER, and the rule is ONE-SIDED (ruling 04:15, tightened 04:16)
+The rule: no frame may read more than 25 percent LONGER than the master's blade, converted to frame scale -
+4615 px at 1920x1280 is 1313 px at 1024x640. A frame reading shorter than that is a warning, not a failure,
+because occlusion can only shorten a visible mask and never lengthen it. A frame's own foreshortening must
+not become the standard: the master is the only image in the pack whose blade length is a fact rather than
+a pose. tools/rowgate.py applies this anchor to every row, hard on the rows where the blade stays in the
+picture plane (hit, block, attack_1) and as a warning where it swings through depth (walk, run, and the
+rest).
+On this row the two anchors disagree, and both readings are kept:
+- frame-01 anchor (superseded, reading only): 01 0 percent, 02 +229 percent
+- master anchor, one-sided: 01 -73 percent (warning, the blade passes behind the leg), 02 -12 percent
+So the row passes: neither frame reads longer than the master's blade, and frame 01's small mask is
+occlusion rather than a short sword. That is exactly the case the one-sided rule was written for.
+
 ## Gates every accepted frame passed
 - crown-to-sole 337-339 px; raster aspect 1.50:1 landscape; plain white background at source
 - weapon gate per row, declared in packs/VOID_WARRIOR.weapon.json (mode, reference, band, carry source)
-- pack-wide md5 uniqueness: 31 frames, 31 unique images
+- blade constancy, master-anchored, one-sided 25 percent band, per row (tools/rowgate.py)
+- pack-wide md5 uniqueness: 33 frames, 33 unique images
 
 ## Provenance
 PROVENANCE.md holds the thread index built from the Meta AI sidebar sweep: thread id, every prompt
@@ -36,5 +68,5 @@ provenance UNVERIFIED - their threads were not reached within the sweep cap, whi
 walk, not a defect in the frames.
 
 ## Not yet built
-hit 3, attack_2 8, special_attack 10, jump 6, fall 4, get_up 5, death 6, victory 6, the 6 effects,
+attack_2 8, special_attack 10, jump 6, fall 4, get_up 5, death 6, victory 6, the 6 effects,
 green sheet, videos, contacts, manifest, package. No zip yet.
