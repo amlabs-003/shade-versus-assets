@@ -3041,5 +3041,6 @@
     "unjudged_bands": []
    }
   }
- ]
+ ],
+ "superseded_by": "motion_verdicts_bodyshare_2026-12-09.json: bands placed on the body box, weapon share kept, mass guard referenced to the body mass"
 }

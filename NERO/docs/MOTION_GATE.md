@@ -122,8 +122,10 @@ judged gated band is unjudged.
 
 Applying that rule dropped the judged set sharply: 5 pass, 8 pass with a named gap, 12 fail, 6
 unjudged, against 17 pass and 14 fail when contaminated bands were still judged. That count was
-superseded the same night by the whole-body rule below, which is the rule that governs: 12 pass, 4
-pass with a named gap, 11 fail, 4 unjudged. That is the rule
+superseded the same night by the whole-body rule and then by the body-placed bands below, which are
+the rules that govern: 16 pass, 1 pass with a named gap, 10 fail, 4 unjudged across the library, of
+which the 23 upright rows are 8 pass, 1 gap, 10 fail, 4 unjudged and the 8 whole-body rows pass on
+the body box. That is the rule
 working as written, and it also shows the 20 percent deviation threshold is too blunt at the row
 level: it was calibrated on two rows that barely move, and in a death or a jump the bands
 legitimately change mass by more than 20 percent as the figure compresses. Whether the threshold
@@ -213,6 +215,52 @@ unjudged, against 10 pass and 13 fail before it. Eight rows moved and none of th
 into a pass or a pass into a failure: six passes lost their judgement to a band that was mostly
 weapon, and two failures (twin_fangs RUN and void_spear VICTORY) lost their judgement the same way.
 The rows that still fail fail on bands that are the body.
+
+## Bands belong on the body, and the guard belongs on the body's own mass
+
+A band placed by fractions of the frame box is not a body part on a row whose weapon is the tallest
+thing in the frame: on the tall-weapon rows the head band was the scythe or the spear head. Bands
+are placed on the body box, found with the library's weapon finder and the largest remaining
+component.
+
+Placement alone does not empty the band. The weapon share of the head band on the body box runs from
+0.00 to 0.76 across the rows: 0.00 on shadow_blade, 0.40 and 0.49 on doom_axe, 0.32 to 0.67 on
+void_spear, up to 0.76 on soul_reaper BLOCK. The haft crosses the head, so a body-placed head band is
+still up to two thirds weapon. Placement cut the share from 1.00 and did not remove it, which is why
+the weapon share stays a guard of its own rather than a substitute for placement.
+
+The mass guard is referenced to the frame's own body mass: a band's mass as a share of the body's
+mass on that frame, against the row median of that share. A band on a body box holds a roughly
+constant share of the body whatever the pose is doing, so a figure that compresses between frames no
+longer reads as contaminated. On the frame box the same guard marked nine passing rows unavailable
+for that reason alone, which was the denominator talking rather than the row.
+
+What it changed, on the 23 upright rows: 8 pass, 1 pass with a named gap, 10 fail, 4 unjudged,
+against 4 pass, 4 pass with a gap, 11 fail, 4 unjudged on the frame-placed measure. Three rows that
+carried a gap came back as full passes because the weapon left the band (soul_reaper ATTACK_1,
+void_spear ATTACK_1, void_spear SPECIAL_ATTACK). One failure came back as a pass (void_spear HIT,
+whose hips reversal count was two on the frame box and one on the body box). One failure withdrew to
+unjudged (soul_reaper BLOCK), and one unjudged row came back as a failure (twin_fangs RUN, legs
+103.1 against 77.2). None of the four unjudged rows came back as a pass.
+
+The nine failures that hold, hold by a distance rather than a margin: doom_axe IDLE legs 15.8 against
+5.0, shadow_blade IDLE hips 34.8 against 5.0, soul_reaper IDLE hips 14.7 against 5.0, void_spear
+IDLE hips 46.3 against 5.0, void_spear BLOCK hips 97.8 against 25.2, void_spear RUN hips 198.0
+against 89.7, void_spear WALK hips 71.2 against 48.7, soul_reaper VICTORY legs 97.3 against 46.7,
+twin_fangs RUN legs 103.1 against 77.2.
+
+One row needs its owner's eye again: shadow_blade WALK. The frame-placed measure failed it on legs by
+0.5 px, inside the instrument's sensitivity, and that was overruled as a margin case. On the
+body-placed measure the hips band is judged rather than unavailable, and it fails by 37 px, 91.0
+against 54.0, with legs at 54.4 against 54.0. The margin ruling was made on the only failure the
+frame box could show; the body box shows a larger one underneath it.
+
+## The canvas is a spec parameter
+
+Every number here assumes a 1024 frame. The platform route returns its own size, 1254 by 1254 on the
+template test, so a frame has to be fitted to the canvas before anything measures it, and every
+number states its canvas the way it states ALPHA_MIN. Two numbers taken at different scales are not
+comparable, and comparing them produces a confident defect on a frame that is fine.
 
 ## The weak link in the walk class
 

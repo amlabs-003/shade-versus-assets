@@ -53,6 +53,11 @@ from PIL import Image
 # and figure height is the denominator of every fractional tolerance in this library.
 # Every number taken with this measure states the threshold it was taken at.
 ALPHA_MIN = 64
+# SPEC PARAMETER, not a lane choice: the canvas every number is taken at. The platform route returns
+# its own size (1254 by 1254 on the template test), so a frame has to be fitted to this canvas before
+# it is measured, and every number states the canvas it was taken at the same way it states
+# ALPHA_MIN. Two numbers taken at different scales are not comparable.
+CANVAS = 1024
 MIN_WEIGHT = 500.0
 BAND_FRACTIONS = (
     ("head", 0.00, 0.10),
@@ -464,14 +469,15 @@ def report_body(path, frames, family=None):
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
+        st["canvas"] = canvas_of(path, frames)
         st["box"] = "body"
         out[name] = st
     out["_body"] = {"height_median_px": hmed, "boxes": boxes, "how": notes}
     return out
 
 
-def band_weapon_share(frame, family=None):
-    """{band: share of the band's alpha mass that belongs to the weapon}, on the frame box."""
+def band_weapon_share(frame, family=None, box=None):
+    """{band: share of the band's alpha mass that belongs to the weapon}, on the given box."""
     try:
         import hand_locator as HL
         W = HL.weapon_component(frame, name=family)['W']
@@ -479,7 +485,8 @@ def band_weapon_share(frame, family=None):
         return None
     alpha = frame[:, :, 3].astype(float)
     alpha[frame[:, :, 3] < ALPHA_MIN] = 0.0
-    box = figure_box(frame[:, :, 3])
+    if box is None:
+        box = figure_box(frame[:, :, 3])
     if box is None:
         return None
     out = {}
@@ -511,9 +518,83 @@ def report_share(path, frames, family=None):
         st["unavailable_frames"] = sorted(set(st["unavailable_frames"]) | set(wf))
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
+        st["canvas"] = canvas_of(path, frames)
         st["box"] = "frame"
         out[name] = st
     return out
+
+
+def contaminated_body(masses, body_mass):
+    """{frame: set of bands} whose share of the body's own mass is off the row median.
+
+    The reference is the body's mass distribution on the frame, not the band's mass across poses. A
+    band placed on the body box holds a roughly constant share of the body whatever the figure is
+    doing, so a figure that compresses between frames no longer looks contaminated, while a band that
+    something entered or left still does.
+    """
+    bad = {}
+    shares = {}
+    for name, _, _ in BAND_FRACTIONS:
+        r = []
+        for m, b in zip(masses, body_mass):
+            r.append((m[name] / b) if b else None)
+        shares[name] = r
+        vals = [v for v in r if v]
+        if not vals:
+            continue
+        med = sorted(vals)[len(vals) // 2]
+        if med <= 0:
+            continue
+        for i, v in enumerate(r):
+            if v is None or abs(v - med) / med > MASS_DEVIATION:
+                bad.setdefault(i, set()).add(name)
+    return bad, shares
+
+
+def report_body_share(path, frames, family=None):
+    """The full instrument: bands on the body box, weapon share per band, mass guard on body mass."""
+    a, w = _frames(path, frames)
+    series, masses, shares, body_mass, boxes, notes = [], [], [], [], [], []
+    for i in range(frames):
+        fr = a[:, i * w:(i + 1) * w, :]
+        box, note = frame_body_box(fr, family)
+        boxes.append(box); notes.append(note)
+        ser, mass = frame_series(fr, box)
+        series.append(ser); masses.append(mass)
+        shares.append(band_weapon_share(fr, family, box) if box else None)
+        alpha = fr[:, :, 3].astype(float)
+        alpha[fr[:, :, 3] < ALPHA_MIN] = 0.0
+        body_mass.append(float(alpha[box[1]:box[3] + 1, box[0]:box[2] + 1].sum()) if box else 0.0)
+    bad, mshare = contaminated_body(masses, body_mass)
+    hs = [b[3] - b[1] + 1 for b in boxes if b]
+    hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
+    out = {}
+    for name, _, _ in BAND_FRACTIONS:
+        st = stats([f[name] for f in series])
+        st["mass_px"] = [int(m[name]) for m in masses]
+        st["mass_share_of_body"] = [round(v, 4) if v else None for v in mshare[name]]
+        mass_frames = sorted(i + 1 for i, b in bad.items() if name in b)
+        wf = sorted(i + 1 for i, sh in enumerate(shares)
+                    if sh and sh.get(name) is not None and sh[name] >= WEAPON_SHARE_MAX)
+        st["weapon_share"] = [sh.get(name) if sh else None for sh in shares]
+        st["weapon_frames"] = wf
+        st["mass_frames"] = mass_frames
+        st["unavailable_frames"] = sorted(set(wf) | set(mass_frames))
+        st["figure_height_px"] = hmed
+        st["alpha_min"] = ALPHA_MIN
+        st["canvas"] = canvas_of(path, frames)
+        st["box"] = "body"
+        out[name] = st
+    out["_body"] = {"height_median_px": hmed, "boxes": boxes, "how": sorted(set(notes))}
+    return out
+
+
+def canvas_of(path, frames):
+    """(width, height) of one frame, and whether it is the canvas the measure assumes."""
+    im = Image.open(path)
+    w = im.width // (frames or 1)
+    return {"frame_px": [int(w), int(im.height)], "expected_px": [CANVAS, CANVAS],
+            "ok": bool(w == CANVAS and im.height == CANVAS)}
 
 
 def report(path, frames):
@@ -527,6 +608,7 @@ def report(path, frames):
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
+        st["canvas"] = canvas_of(path, frames)
         out[name] = st
     return out
 

@@ -104,7 +104,7 @@
   "stats": "alpha 0..255, transparent 83.6 percent, feathered 1.23 percent, pockets punched 34403 px, none kept",
   "key_test": "enclosed clear px in the processed frame 4188 against 4786 enclosed white px in the raw (f03), 4322 against 4880 (f01), so the key adds no interior holes; 269 px per frame inside the eroded silhouette fall in the 205-242 luminance band and sit 1-2 px along plate joins, not on flat planes"
  },
- "open": "delivered at v01 on the butt-anchored hand geometry; the row's rock is short of the table (32 px against 82) and the carry sentence's wording experiment is still owed",
+ "open": "delivered at v01 on the butt-anchored hand geometry. Not open on travel: the 82 px is retired by main on 2026-12-09, the brief never mentions travel and the number was ours. The carry sentence wording experiment was dropped the same night. Motion is closed on this row pending the family-scale re-cut, which re-measures it rather than reopening it",
  "rejects": [
   "v02 forward carry, 3 reversals and 2 magnitude failures, never committed",
   "v03, v04 one hand on the haft (old hand geometry)",
@@ -416,5 +416,12 @@
    ]
   },
   "do_not_remeasure": "do not measure this row again until the family-scale re-cut lands: the strip is a paste under a scale band that has since changed, so a number taken now describes an assembly that will not ship"
+ },
+ "travel_ruling": {
+  "ruling": "the 82 px of head travel the prompt table derives is retired, retired by main on 2026-12-09",
+  "why": "the brief never mentions travel; the number was ours, invented in an early prompt table, and it is not a requirement of the animation",
+  "consequence": "the row is not open on travel. It is judged on motion by the walk class rule on the hips and legs bands and by loop closure, and it is done on motion when those pass and the four weapon gates pass",
+  "measured_now": "hips worst adjacent step 22.4 px and legs 10.8 px against 54.0 px each, which is 6 percent of a 900 px figure; the wrap step is inside the same adjacent tolerance because this gate has no separate loop-closure quantity. Provisional on the family-scale re-cut, like every row",
+  "gates": "wrong side 0, one head every frame, hold band deltas 1 to 52 px inside the 60 px band, largest adjacent jump 16 px against 40"
  }
 }
