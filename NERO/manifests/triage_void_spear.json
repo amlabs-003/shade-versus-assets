@@ -772,6 +772,35 @@
    ]
   },
   "reading": "A row clipped on every cell was drawn past the cell and pasted anyway, which is a different defect from a frame that merely measures badly. Whether each clip is in the raw or was introduced by the paste is foundation's test on the raws, and until that answer lands no work is planned on the strength of these cells.",
-  "on_the_drawn_rows": "ATTACK_1 v01 and v02, ATTACK_2 and SPECIAL_ATTACK are clipped too, and all three of my built rows put the widest frame at x=1 to 1023 because the old width fit left no margin. The re-paste under the family scale has to clear 2 px on every side, which the current rule does not."
+  "on_the_drawn_rows": "ATTACK_1 v01 and v02, ATTACK_2 and SPECIAL_ATTACK are clipped too, and all three of my built rows put the widest frame at x=1 to 1023 because the old width fit left no margin. The re-paste under the family scale has to clear 2 px on every side, which the current rule does not.",
+  "attribution": {
+   "evidence": "every raw held in the repo is clean: 174 frames across five families, none reaching its own edge, per foundation's run on 2026-12-09",
+   "rows_with_raws": {
+    "ATTACK_1": "raws published at NERO/raws/void_spear/ATTACK_1, so its clipped cells 3, 4 and 5 are a paste defect and are fixed by pasting again with no generation spent",
+    "ATTACK_2": "raws published, cells 3, 4, 5 and 7 are a paste defect",
+    "SPECIAL_ATTACK": "raws published, cells 4, 5, 6, 7, 8 and 9 are a paste defect"
+   },
+   "rows_without_raws": {
+    "BLOCK": "clipped on all four cells and no raws, so the clip is unattributable and cannot be repaired by re-pasting; redraw is the only route",
+    "HIT": "cell 3 clipped and no raws; unattributable, redraw is the only route",
+    "JUMP": "cell 3 clipped at the top and no raws; unattributable, redraw is the only route"
+   },
+   "rows_with_no_clip": {
+    "IDLE": "no clipped cell",
+    "WALK": "no clipped cell",
+    "RUN": "no clipped cell",
+    "FALL": "no clipped cell",
+    "GET_UP": "no clipped cell",
+    "DEATH": "no clipped cell",
+    "VICTORY": "no clipped cell"
+   },
+   "why_normalising_is_not_a_route": "re-scaling an existing sheet could pull a clipped cell clear of the 2 px margin by shrinking its content, but the pixels the crop removed are already gone, so the row would pass the gate while keeping the defect. That is not a repair and it is not counted as a route out for BLOCK, HIT or JUMP.",
+   "redraw_list": [
+    "BLOCK",
+    "HIT",
+    "JUMP"
+   ],
+   "redraw_list_note": "three rows, four plus one plus one cells. Nothing is ordered: this is the size of the list, not a plan."
+  }
  }
 }
