@@ -8,6 +8,12 @@
  },
  "families": {
   "doom_axe": {
+  "family_scale": 0.7479,
+  "target_figure_height": 872.0,
+  "family_figure_height": 1166,
+  "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+  "scale_provisional": true,
+  "scale_derivation": "family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded: not the alpha box, not a mean, and not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height, which rises for a crouched frame for that reason alone. family_figure_height is the standing body height measured with figure_box, a row-mass measure: the character's extent is the run of rows whose alpha count exceeds a quarter of the body's median row count, so a weapon above the crown is excluded. The gap is real and varies: content above the body top reaches 279 px on soul_reaper, 211 shadow_blade, 161 twin_fangs, 105 void_spear, 72 doom_axe. The master is an identity reference, not a source of scale. target 872 is set by the bodies: the worst upright content ratio among the four families whose widest frame is a body is 1.128 (twin_fangs), 984/1.128 = 872. The fit is absolute: content extent in raw pixels times family scale against 984, never ratio times library height. soul_reaper's scythe at full extension would force 625; the breaking-frame curve is near linear (26 at 872, 21 at 800, 11 at 700), and nine soul_reaper frames (attack_1 3, attack_2 6) clear at no height tested, so those are composed to fit rather than shrinking every character. Provisional until the first family is re-cut and measured.",
    "status": "own",
    "reason": "the shoulder rest from the reference the user sent: both hands on the haft, the lead hand under the head at chest height in front of the shoulder and the rear hand further down the haft toward the butt, head laid back behind the shoulder above the shoulder line, butt forward and low. Attack rows open in the combat guard so the arc has somewhere to go. The idle is two-handed: PROMPT 08 of the brief calls the axe family two-handed, both hands gripping the handle for leverage, and a one-hand idle made a two-handed weapon read as one-handed on a still frame. The rear hand sits further down the haft toward the butt.",
    "animations": {
@@ -387,14 +393,32 @@
    }
   },
   "shadow_blade": {
+  "family_scale": 0.7583,
+  "target_figure_height": 872.0,
+  "family_figure_height": 1150,
+  "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+  "scale_provisional": true,
+  "scale_derivation": "family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded: not the alpha box, not a mean, and not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height, which rises for a crouched frame for that reason alone. family_figure_height is the standing body height measured with figure_box, a row-mass measure: the character's extent is the run of rows whose alpha count exceeds a quarter of the body's median row count, so a weapon above the crown is excluded. The gap is real and varies: content above the body top reaches 279 px on soul_reaper, 211 shadow_blade, 161 twin_fangs, 105 void_spear, 72 doom_axe. The master is an identity reference, not a source of scale. target 872 is set by the bodies: the worst upright content ratio among the four families whose widest frame is a body is 1.128 (twin_fangs), 984/1.128 = 872. The fit is absolute: content extent in raw pixels times family scale against 984, never ratio times library height. soul_reaper's scythe at full extension would force 625; the breaking-frame curve is near linear (26 at 872, 21 at 800, 11 at 700), and nine soul_reaper frames (attack_1 3, attack_2 6) clear at no height tested, so those are composed to fit rather than shrinking every character. Provisional until the first family is re-cut and measured.",
    "status": "shared",
    "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
   },
   "twin_fangs": {
+  "family_scale": 0.8781,
+  "target_figure_height": 872.0,
+  "family_figure_height": 993,
+  "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+  "scale_provisional": true,
+  "scale_derivation": "family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded: not the alpha box, not a mean, and not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height, which rises for a crouched frame for that reason alone. family_figure_height is the standing body height measured with figure_box, a row-mass measure: the character's extent is the run of rows whose alpha count exceeds a quarter of the body's median row count, so a weapon above the crown is excluded. The gap is real and varies: content above the body top reaches 279 px on soul_reaper, 211 shadow_blade, 161 twin_fangs, 105 void_spear, 72 doom_axe. The master is an identity reference, not a source of scale. target 872 is set by the bodies: the worst upright content ratio among the four families whose widest frame is a body is 1.128 (twin_fangs), 984/1.128 = 872. The fit is absolute: content extent in raw pixels times family scale against 984, never ratio times library height. soul_reaper's scythe at full extension would force 625; the breaking-frame curve is near linear (26 at 872, 21 at 800, 11 at 700), and nine soul_reaper frames (attack_1 3, attack_2 6) clear at no height tested, so those are composed to fit rather than shrinking every character. Provisional until the first family is re-cut and measured.",
    "status": "shared",
    "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
   },
   "void_spear": {
+  "family_scale": 0.7814,
+  "target_figure_height": 872.0,
+  "family_figure_height": 1116,
+  "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+  "scale_provisional": true,
+  "scale_derivation": "family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded: not the alpha box, not a mean, and not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height, which rises for a crouched frame for that reason alone. family_figure_height is the standing body height measured with figure_box, a row-mass measure: the character's extent is the run of rows whose alpha count exceeds a quarter of the body's median row count, so a weapon above the crown is excluded. The gap is real and varies: content above the body top reaches 279 px on soul_reaper, 211 shadow_blade, 161 twin_fangs, 105 void_spear, 72 doom_axe. The master is an identity reference, not a source of scale. target 872 is set by the bodies: the worst upright content ratio among the four families whose widest frame is a body is 1.128 (twin_fangs), 984/1.128 = 872. The fit is absolute: content extent in raw pixels times family scale against 984, never ratio times library height. soul_reaper's scythe at full extension would force 625; the breaking-frame curve is near linear (26 at 872, 21 at 800, 11 at 700), and nine soul_reaper frames (attack_1 3, attack_2 6) clear at no height tested, so those are composed to fit rather than shrinking every character. Provisional until the first family is re-cut and measured.",
    "status": "own",
    "haft_px": 946.0,
    "haft_px_derivation": "measured, not assumed: on the delivered IDLE sheet frame 1 the weapon's ink runs from the butt at x -279, y 10 to the tip at x 278, y 877, 1030 px end to end in rig pixels. The stance head for that frame sits at x 252, y 793, so the head to butt run is hypot(252 + 279, 793 - 10) = 946 px and the head to tip run is the remaining 84 px. The rod is measured off the committed sheet so the number can be re-checked from the same file; the split at the head comes from the stance entry's own head position for that frame.",
@@ -578,6 +602,12 @@
    }
   },
   "soul_reaper": {
+  "family_scale": 0.7421,
+  "target_figure_height": 872.0,
+  "family_figure_height": 1175,
+  "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+  "scale_provisional": true,
+  "scale_derivation": "family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded: not the alpha box, not a mean, and not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height, which rises for a crouched frame for that reason alone. family_figure_height is the standing body height measured with figure_box, a row-mass measure: the character's extent is the run of rows whose alpha count exceeds a quarter of the body's median row count, so a weapon above the crown is excluded. The gap is real and varies: content above the body top reaches 279 px on soul_reaper, 211 shadow_blade, 161 twin_fangs, 105 void_spear, 72 doom_axe. The master is an identity reference, not a source of scale. target 872 is set by the bodies: the worst upright content ratio among the four families whose widest frame is a body is 1.128 (twin_fangs), 984/1.128 = 872. The fit is absolute: content extent in raw pixels times family scale against 984, never ratio times library height. soul_reaper's scythe at full extension would force 625; the breaking-frame curve is near linear (26 at 872, 21 at 800, 11 at 700), and nine soul_reaper frames (attack_1 3, attack_2 6) clear at no height tested, so those are composed to fit rather than shrinking every character. Provisional until the first family is re-cut and measured.",
    "status": "shared",
    "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
   },
