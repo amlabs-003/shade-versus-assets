@@ -330,6 +330,7 @@ def verdict(row_class, res):
         out["checks"].append({"band": band, "kind": "reversals", "value": val,
                               "max": rule["max_reversals"], "pass": bool(ok), "reason": rule["reason"]})
         out["passes"] = out["passes"] and bool(ok)
+    out["judged"] = not out.get("unjudged", False)
     return out
 
 
