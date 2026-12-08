@@ -659,3 +659,32 @@ its family is a worse defect than a clipped tip and it shows the moment the fram
 So the constraint goes into the polearm frame prompts: the weapon entirely inside the frame at the pose
 asked for, with the reach angled into depth or shortened by the pose rather than run past the canvas edge.
 A thrust that clips is a pose that was drawn too long for the canvas.
+
+## The polearm socket: four rules tried, none good enough, 2026-12-08
+
+Why it matters. `axe_repair.py` pins the master's head on `hand_locator`'s socket and rotates it by that
+frame's haft angle. The grip path refuses 6 of 6 void_spear IDLE frames and 6 of 6 soul_reaper IDLE
+frames, as the fist test above records, so a polearm row has no socket and no haft angle and the head
+replacement cannot run at all. Four rules were tried in one evening, all on the six IDLE frames of the
+two polearm rows, with the socket defined the same way in every one: the width jump from the thin haft
+run into the head mass, along the weapon's own axis from `weapon_component` and `weapon_stations`.
+
+| rule | head end chosen by | void_spear IDLE | soul_reaper IDLE |
+| --- | --- | --- | --- |
+| A | the half of the axis holding the widest station | answers 6 of 6, five agree at about (680, 220) and 128 degrees, f1 flips to the other end | not run |
+| B | the end where a thin run leads into a wide mass, socket required outboard of the body core | splits three and three, sockets 181 degrees apart | answers 6 of 6, socket spread 70 by 62 px, angle spread 24 degrees |
+| C | the end nearer `hand_locator`'s blade mask | one end on all six frames, but the socket wanders 244 by 293 px | 2 of 6 refuse, no_blade |
+| D | the master's marked axis coordinates deciding between the two width-jump candidates | chosen candidates sit 75 to 135 px from the mark and the sockets scatter from (355, 594) to (713, 205) | needs its own mark, not run |
+
+The mark for D: void_spear IDLE frame 1, socket at (632, 308), the collar where the thin shaft ends and
+the head begins. The overlay with the crosshair and the coordinate on it is saved at
+`/downloads/vs_socket_mark_void_spear.png` so the next person can see what was marked rather than take a
+number on trust. The mark and the transfer arithmetic both held: frame 1 reproduces the point exactly and
+the other five place it consistently. What fails is choosing between two candidates on one axis
+coordinate, because the weapon's extent along the axis moves with the pose and takes the placement with it.
+
+Decision: none of the four is implemented. Rule A is the best of them at five of six frames, and a socket
+that is wrong on one frame in six puts a head in the wrong place, which is worse than no repair at all. So
+the compositor repair stays a doom_axe-class tool, the class it was measured on and the class it works on,
+and a polearm row with a wrong head is a re-draw rather than a repair. The next person starts from this
+table, not from the idea.
