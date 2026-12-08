@@ -57,8 +57,22 @@ rather than failed: the gate cannot see it.
 
 ## Wrap step
 
-There is no loop-closure quantity. The wrap step, frame N back to frame 1, is an adjacent step
-and is measured against the same adjacent tolerance as every other step.
+There is no loop-closure quantity. For a row that loops, the wrap step, frame N back to frame 1, is
+an adjacent step and is measured against the same adjacent tolerance as every other step.
+
+Whether a row loops is a fact about the brief, not a choice: the animation table in
+docs/animation_set_spec.md gives each row a type, and four of the thirteen are `loop` — IDLE, WALK,
+RUN and FALL. BLOCK is a `hold` and the remaining eight are `one-shot`. A hold or a one-shot never
+plays frame N back to frame 1, so the wrap is not a motion it has and must not be judged on it: a
+death that ends does not have to return to its first frame, and a hold that is entered and held does
+not either. The wrap is measured only for the four loop rows.
+
+`band_motion` currently folds the wrap into the step series for every row, because it is given a
+strip and a frame count and nothing that says whether the row loops. On BLOCK's first draw that cost
+62.0 px of reported worst step, all of it wrap, against 48.1 px on the worst adjacent step; the
+verdict was the same either way, but a hold that passed its adjacent steps would have failed on a
+motion it never plays. The fix belongs in the tool, which needs the row's type, and it is named here
+rather than applied because the file is the foundation lane's.
 
 ## The alpha threshold is a spec parameter
 
@@ -291,3 +305,16 @@ A gate calibrated only on accepted rows will pass whatever the accepted rows hap
 IDLE v03 passed the first version of this gate, whose numbers all came from shipped rows, while
 jittering in every band including the legs. So every class needs at least one tolerance derived
 from what the animation must do, not from what we have shipped.
+
+## A detached fragment is judged by its distance, not its existence
+
+A drawn frame can carry small components that do not touch the main mass. That is not by itself a
+defect: the void_spear's vine ornament throws petals that detach by a pixel or two, and the accepted
+ATTACK_2 sheet carries fragments of 401, 124, 15 and 5 px in four of its eight cells. A rule of "one
+blob per cell" would have failed rows this library has already accepted.
+
+The measure is the gap: the distance from the fragment's nearest pixel to the nearest pixel of the
+main mass. Every fragment on an accepted row measures 3 to 6 px, and the 77 px petal on void_spear
+BLOCK frame 4 measures 4 px. A weapon or a limb that has actually come away sits tens of pixels from
+the body, so a fragment within 10 px of the main mass is ornament and a fragment beyond it is a
+defect to be named per cell.
