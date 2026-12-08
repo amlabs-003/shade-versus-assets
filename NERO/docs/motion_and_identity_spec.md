@@ -1,0 +1,123 @@
+# Motion and identity measures: what each one is for, and what it would miss
+
+Every gate in this pipeline was built after a defect was found, and three of them
+were built on numbers we invented. So each measure below states its purpose and
+its blind spot. A measure that cannot be trusted to catch something is still
+worth having as a record, but it must not be read as a check.
+
+## 1. The wrap step replaces loop closure
+
+Loop closure, meaning the distance from the last frame back to the first, is not
+a valid test for a cyclic row. A walk cycle's last frame is not supposed to equal
+its first; it is supposed to be one step away from it. Measuring a distance
+between two frames that are deliberately different measures nothing.
+
+The test is the wrap step: frame N to frame 1, measured exactly like every other
+adjacent step, against the same adjacent tolerance. There is no separate closure
+number. A row is then a list of steps, one of which happens to be the wrap, and a
+hitch at the wrap is the most visible kind because that is the loop point.
+
+Measured this way, doom_axe WALK v01 has a wrap step of 35 px against a 30 px
+tolerance. It fails by 5 px, and the record says exactly that: the worst step in
+the row is the one at the loop point. It is not an accepted marginal and it is not
+a re-cut against a moving tolerance.
+
+The fix is assembly, and it goes last. The row is a cycle, so the last frame's job
+is to be one step from the first; if the row was drawn as eight poses where the
+eighth repeats the first's work, dropping it makes the cycle close by construction.
+Re-cut that way, then re-measure the wrap. If it still will not come under 30, the
+row is redrawn after the rest of the library: a 5 px hitch on one row does not hold
+640 frames.
+
+Would miss: a row that is internally smooth but whose poses do not read as the
+animation. The wrap step says nothing about whether the gait is a walk.
+
+## 2. One motion series, from bands the drawing lane publishes
+
+The weapon-head locator only works where the head is a large saturated glow. On the
+dark-blade families it locks onto armour rim light and the series jump by hundreds
+of pixels between adjacent frames: shadow_blade WALK reads 262 then 672 then 203,
+soul_reaper ATTACK_2 reads 762 then 264. A gate that cannot run on half the library
+is not a gate, so the weapon-head series is a diagnostic where the head is a glow
+and a gate nowhere.
+
+The primary series is the alpha-weighted centroid of horizontal bands per frame:
+head, shoulder, hips, legs. It needs no per-family locator, it is pose-robust, and
+it works the same on a dark blade and a glow. The hips band feeds the wrap step, the
+adjacent step and the reversal count. All four bands are reported so a reader can see
+which part of the figure moved.
+
+The lane publishes the band boundaries, the centroid formula and the rule for a frame
+where a band comes out empty. This repository imports them. It does not define head,
+shoulder, hips and legs from height fractions, because two implementations of one
+series disagree in the third decimal and then in the tenth, and then nobody knows
+which number is the row.
+
+Centroids are measured relative to the frame's figure box centre, not in absolute
+frame coordinates, because the figure box centre is what the paste aligns on. A
+relative number and an absolute number about the same row differ by several pixels,
+and comparing them is how a delivered row gets a verdict it did not earn.
+
+Would miss: motion along the view axis, and any motion that moves a band's mass
+without moving its centroid, such as a limb swinging symmetrically about its centre.
+
+## 3. Reversal count, because one worst-delta number hides a twitch
+
+A single worst adjacent delta cannot tell a breath from a twitch. IDLE v03 has a
+clean loop and a worst adjacent delta of 27, and its series reads 356, 344, 341, 368,
+358, 344: deltas of -12, -3, +27, -10, -14, which is three direction changes in six
+frames. That is not a breath going out and back. On an idle it reads as a twitch; a
+walk moving 16 px between frames is nothing, an idle moving 27 is visible.
+
+So the adjacent tolerance is set per animation class, calibrated by the calmest
+delivered row of that class with that row named, and every row reports a reversal
+count alongside its worst delta.
+
+Would miss: a reversal that is large but slow, spread over several frames.
+
+## 4. Identity, measured on rigid ratios
+
+A drifted identity is the defect that invalidates a whole row rather than a frame, so
+it is measured on rigid ratios rather than on a face:
+
+- head width against pauldron width
+- gauntlet length against boot length
+- head width against the distance from head centre to sole
+
+These are pose-invariant if the landmarks are chosen well, and they are what drift
+breaks. Each frame reports the ratio set, the spread within its row and the spread
+across its family. A spread wider than the family's own accepted rows means a frame
+drifted. Every frame also carries a mislocation flag, naming the landmark the
+extraction could have got wrong, so a bad head band is not read as drift.
+
+The head box falls out of the head band, so the box that sets the family scale and
+the box this measure reads are one object, measured once.
+
+Would miss: a drift that scales the whole figure uniformly, which the family scale
+catches, and a drift confined to a part no ratio covers, such as a hand.
+
+## 5. Derived holds
+
+IDLE, and the held portion of BLOCK and VICTORY, may be derived from the approved
+master rather than drawn. Six independent renders of a still pose always jitter,
+because each render is an independent guess at the same thing: our idle rows change
+more of the frame per step than our walk rows do, shadow_blade IDLE 21 to 28 percent
+against soul_reaper WALK 12 to 18.
+
+The transform: scale amplitude 0.3 to 0.6 percent about the sole baseline, vertical
+travel 2 to 4 px, one cosine phase across the row so there is exactly one direction
+change, first and last frame identical by construction. A derived hold is built at
+the family scale and the common baseline directly, so a hold row is structurally
+incapable of failing the pivots check rather than checked for it.
+
+Each derived row records provenance `derived`, the source sheet and frame with its
+sha256, the transform parameters and their per-frame values, `drawn: false`, and the
+master's sha256 so a master revision shows every derived row stale. It also carries
+this sentence: a derived hold carries no new pose information, so it is evidence
+about the master and not about the character.
+
+Nothing with a force in it is derived: not ATTACK_1, ATTACK_2, SPECIAL_ATTACK, WALK,
+RUN, JUMP, FALL, DEATH, GET_UP or HIT.
+
+Would miss: a wrong master. A derived row cannot reveal that the approved pose is
+wrong, only that it was reproduced.
