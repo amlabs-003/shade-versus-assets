@@ -1,0 +1,3324 @@
+{
+ "what": "the same table with the bands on the body box instead of the frame box, both tables kept so the change is visible",
+ "why": "the frame box includes the weapon, and on a row whose weapon is the tallest thing in the frame the top bands are the weapon. The head band of soul_reaper IDLE is 100 percent weapon pixels and was marked clean, because a guard on mass cannot see contamination by something that moves like the body",
+ "frame_table": "NERO/manifests/motion_verdicts_2026-12-09.json",
+ "ref_height_px": 900.0,
+ "tolerance_note": "body_box_carried keeps the class tolerances in px, body_box_scaled multiplies them by body height over 900. A row that flips between those two flipped because the tolerance got tighter; a row that flips from frame to carried flipped because the measurement got truer",
+ "flips": [
+  {
+   "row": "soul_reaper ATTACK_1 v01",
+   "from": "PASS",
+   "to": "PASS WITH GAP",
+   "frame_failed": [],
+   "frame_unjudged_bands": [],
+   "body_failed": [],
+   "body_unjudged_bands": [
+    "legs"
+   ],
+   "head_band_weapon_share_frame1": 1.0,
+   "figure_height_px": 851,
+   "body_height_px": 721,
+   "scale": 0.8011
+  },
+  {
+   "row": "soul_reaper ATTACK_2 v01",
+   "from": "PASS",
+   "to": "PASS WITH GAP",
+   "frame_failed": [],
+   "frame_unjudged_bands": [],
+   "body_failed": [],
+   "body_unjudged_bands": [
+    "hips"
+   ],
+   "head_band_weapon_share_frame1": 0.03,
+   "figure_height_px": 728,
+   "body_height_px": 596,
+   "scale": 0.6622
+  },
+  {
+   "row": "soul_reaper BLOCK v01",
+   "from": "FAIL",
+   "to": "PASS WITH GAP",
+   "frame_failed": [
+    "hips 99.1",
+    "legs 97.1"
+   ],
+   "frame_unjudged_bands": [],
+   "body_failed": [],
+   "body_unjudged_bands": [
+    "hips",
+    "legs"
+   ],
+   "head_band_weapon_share_frame1": 1.0,
+   "figure_height_px": 898,
+   "body_height_px": 694,
+   "scale": 0.7711
+  },
+  {
+   "row": "soul_reaper RUN v01",
+   "from": "PASS",
+   "to": "PASS WITH GAP",
+   "frame_failed": [],
+   "frame_unjudged_bands": [],
+   "body_failed": [],
+   "body_unjudged_bands": [
+    "hips"
+   ],
+   "head_band_weapon_share_frame1": 0.0,
+   "figure_height_px": 894,
+   "body_height_px": 894,
+   "scale": 0.9933
+  },
+  {
+   "row": "soul_reaper SPECIAL_ATTACK v01",
+   "from": "PASS",
+   "to": "PASS WITH GAP",
+   "frame_failed": [],
+   "frame_unjudged_bands": [],
+   "body_failed": [],
+   "body_unjudged_bands": [
+    "hips",
+    "legs"
+   ],
+   "head_band_weapon_share_frame1": 1.0,
+   "figure_height_px": 881,
+   "body_height_px": 616,
+   "scale": 0.6844
+  },
+  {
+   "row": "twin_fangs RUN v01",
+   "from": "FAIL",
+   "to": "PASS WITH GAP",
+   "frame_failed": [
+    "legs 112.0"
+   ],
+   "frame_unjudged_bands": [],
+   "body_failed": [],
+   "body_unjudged_bands": [
+    "legs"
+   ],
+   "head_band_weapon_share_frame1": 1.0,
+   "figure_height_px": 900,
+   "body_height_px": 900,
+   "scale": 1.0
+  },
+  {
+   "row": "void_spear ATTACK_1 v02",
+   "from": "PASS",
+   "to": "PASS WITH GAP",
+   "frame_failed": [],
+   "frame_unjudged_bands": [],
+   "body_failed": [],
+   "body_unjudged_bands": [
+    "hips",
+    "legs"
+   ],
+   "head_band_weapon_share_frame1": 1.0,
+   "figure_height_px": 900,
+   "body_height_px": 762,
+   "scale": 0.8467
+  },
+  {
+   "row": "void_spear ATTACK_2 v01",
+   "from": "PASS",
+   "to": "PASS WITH GAP",
+   "frame_failed": [],
+   "frame_unjudged_bands": [],
+   "body_failed": [],
+   "body_unjudged_bands": [
+    "hips"
+   ],
+   "head_band_weapon_share_frame1": 1.0,
+   "figure_height_px": 897,
+   "body_height_px": 790,
+   "scale": 0.8778
+  },
+  {
+   "row": "void_spear HIT v01",
+   "from": "FAIL",
+   "to": "PASS WITH GAP",
+   "frame_failed": [
+    "hips 2"
+   ],
+   "frame_unjudged_bands": [],
+   "body_failed": [],
+   "body_unjudged_bands": [
+    "legs"
+   ],
+   "head_band_weapon_share_frame1": 1.0,
+   "figure_height_px": 899,
+   "body_height_px": 594,
+   "scale": 0.66
+  }
+ ],
+ "counts": {
+  "frame_box": {
+   "FAIL": 13,
+   "PASS": 18
+  },
+  "body_box_carried": {
+   "FAIL": 10,
+   "PASS": 12,
+   "PASS WITH GAP": 9
+  },
+  "body_box_scaled": {
+   "FAIL": 10,
+   "PASS": 12,
+   "PASS WITH GAP": 9
+  }
+ },
+ "rows": [
+  {
+   "family": "doom_axe",
+   "animation": "IDLE",
+   "version": "v03",
+   "row_class": "idle",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+   "figure_height_px": 900,
+   "body_height_px": 900,
+   "weapon_handling": [
+    "weapon finder refused (Refuse), the body box is the figure box",
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 15.8",
+     "hips 13.4",
+     "head 3",
+     "shoulder 4"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 15.8,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 13.4,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 3,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 4,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 15.8",
+     "hips 13.4",
+     "head 2",
+     "shoulder 4"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 15.8,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 13.4,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 4,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 15.8",
+     "hips 13.4",
+     "head 2",
+     "shoulder 4"
+    ],
+    "scale": 1.0,
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 15.8,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 13.4,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 4,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 21.3,
+     "reversals": 2,
+     "unavailable_frames": [
+      2
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 11.2,
+     "reversals": 4,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 6.6,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 13.4,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 15.8,
+     "reversals": 3,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.37
+  },
+  {
+   "family": "doom_axe",
+   "animation": "WALK",
+   "version": "v01",
+   "row_class": "walk",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
+   "figure_height_px": 900,
+   "body_height_px": 867,
+   "weapon_handling": [
+    "weapon finder refused (Refuse), the body box is the figure box",
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 22.4,
+      "limit": 54.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 10.8,
+      "limit": 54.0,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 15.5,
+      "limit": 52.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 10.0,
+      "limit": 52.0,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS",
+    "failed": [],
+    "scale": 0.9633,
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 15.5,
+      "limit": 52.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 10.0,
+      "limit": 52.0,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 15.1,
+     "reversals": 1,
+     "unavailable_frames": [
+      5,
+      6,
+      8
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 27.3,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 21.7,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 15.5,
+     "reversals": 2,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 10.0,
+     "reversals": 3,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.46
+  },
+  {
+   "family": "shadow_blade",
+   "animation": "IDLE",
+   "version": "v01",
+   "row_class": "idle",
+   "strip": "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png",
+   "figure_height_px": 901,
+   "body_height_px": 890,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 27.6",
+     "hips 33.3",
+     "head 4",
+     "shoulder 3"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 27.6,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 33.3,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 4,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 3,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 26.6",
+     "head 4",
+     "shoulder 3"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 26.6,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 4,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 3,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 26.6",
+     "head 4",
+     "shoulder 3"
+    ],
+    "scale": 0.9889,
+    "measured": "FAIL",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 26.6,
+      "limit": 4.9,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 4,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 3,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 96.4,
+     "reversals": 4,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 66.8,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 27.6,
+     "reversals": 4,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 34.8,
+     "reversals": 3,
+     "unavailable_frames": [
+      6
+     ]
+    },
+    "legs": {
+     "worst_step_px": 26.6,
+     "reversals": 4,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.0
+  },
+  {
+   "family": "shadow_blade",
+   "animation": "WALK",
+   "version": "v01",
+   "row_class": "walk",
+   "strip": "NERO/anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png",
+   "figure_height_px": 900,
+   "body_height_px": 900,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 54.5"
+    ],
+    "measured": "FAIL",
+    "override": "main, 2026-12-09: fails the legs rule by 0.5 px on a clean band, which is 6.06 percent of figure height against a 6 percent allowance; the allowance is gait kinematics at 3 percent doubled by judgement, so the row is not redrawn over one hundredth of a percentage point",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 42.2,
+      "limit": 54.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 54.5,
+      "limit": 54.0,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 54.4"
+    ],
+    "measured": "FAIL",
+    "override": "main, 2026-12-09: fails the legs rule by 0.5 px on a clean band, which is 6.06 percent of figure height against a 6 percent allowance; the allowance is gait kinematics at 3 percent doubled by judgement, so the row is not redrawn over one hundredth of a percentage point",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 54.4,
+      "limit": 54.0,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 54.4"
+    ],
+    "scale": 1.0,
+    "measured": "FAIL",
+    "override": "main, 2026-12-09: fails the legs rule by 0.5 px on a clean band, which is 6.06 percent of figure height against a 6 percent allowance; the allowance is gait kinematics at 3 percent doubled by judgement, so the row is not redrawn over one hundredth of a percentage point",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 54.4,
+      "limit": 54.0,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 162.0,
+     "reversals": 5,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 42.8,
+     "reversals": 3,
+     "unavailable_frames": [
+      6,
+      8
+     ]
+    },
+    "torso": {
+     "worst_step_px": 39.6,
+     "reversals": 2,
+     "unavailable_frames": [
+      6,
+      7,
+      8
+     ]
+    },
+    "hips": {
+     "worst_step_px": 42.2,
+     "reversals": 3,
+     "unavailable_frames": [
+      6,
+      8
+     ]
+    },
+    "legs": {
+     "worst_step_px": 54.4,
+     "reversals": 6,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.0
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "ATTACK_1",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_1_6x1024_v01.png",
+   "figure_height_px": 851,
+   "body_height_px": 721,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 188.5,
+      "limit": 212.8,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 125.1,
+      "limit": 212.8,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 178.2,
+      "limit": 180.2,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "scale": 0.8011,
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 178.2,
+      "limit": 180.2,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 179.6,
+     "reversals": 2,
+     "unavailable_frames": [
+      3,
+      4,
+      5
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 93.7,
+     "reversals": 3,
+     "unavailable_frames": [
+      1,
+      5
+     ]
+    },
+    "torso": {
+     "worst_step_px": 44.6,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      3,
+      4
+     ]
+    },
+    "hips": {
+     "worst_step_px": 178.2,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 118.4,
+     "reversals": 1,
+     "unavailable_frames": [
+      3
+     ]
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "ATTACK_2",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_2_8x1024_v01.png",
+   "figure_height_px": 728,
+   "body_height_px": 596,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 72.4,
+      "limit": 182.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 165.7,
+      "limit": 182.0,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 147.5,
+      "limit": 149.0,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "scale": 0.6622,
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 147.5,
+      "limit": 149.0,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 128.5,
+     "reversals": 2,
+     "unavailable_frames": [
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 163.7,
+     "reversals": 4,
+     "unavailable_frames": [
+      5,
+      6,
+      7
+     ]
+    },
+    "torso": {
+     "worst_step_px": 108.9,
+     "reversals": 2,
+     "unavailable_frames": [
+      4,
+      7,
+      8
+     ]
+    },
+    "hips": {
+     "worst_step_px": 115.3,
+     "reversals": 3,
+     "unavailable_frames": [
+      1,
+      4
+     ]
+    },
+    "legs": {
+     "worst_step_px": 147.5,
+     "reversals": 5,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.03
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "BLOCK",
+   "version": "v01",
+   "row_class": "block",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_v01.png",
+   "figure_height_px": 898,
+   "body_height_px": 694,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 99.1",
+     "legs 97.1"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 99.1,
+      "limit": 26.9,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 97.1,
+      "limit": 26.9,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips",
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "scale": 0.7711,
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips",
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 256.2,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 101.2,
+     "reversals": 1,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "torso": {
+     "worst_step_px": 102.4,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      3
+     ]
+    },
+    "hips": {
+     "worst_step_px": 97.1,
+     "reversals": 1,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "legs": {
+     "worst_step_px": 73.9,
+     "reversals": 1,
+     "unavailable_frames": [
+      1
+     ]
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "DEATH",
+   "version": "v01",
+   "row_class": "death",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_DEATH_6x1024_v01.png",
+   "verdict": "PASS",
+   "judged_on": "body box"
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "FALL",
+   "version": "v01",
+   "row_class": "fall",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_FALL_4x1024_v01.png",
+   "verdict": "PASS",
+   "judged_on": "body box"
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "GET_UP",
+   "version": "v01",
+   "row_class": "get_up",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_GET_UP_5x1024_v01.png",
+   "verdict": "PASS",
+   "judged_on": "body box"
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "HIT",
+   "version": "v01",
+   "row_class": "hit",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_HIT_3x1024_v01.png",
+   "figure_height_px": 861,
+   "body_height_px": 604,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS",
+    "failed": [],
+    "scale": 0.6711,
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 223.0,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 56.9,
+     "reversals": 1,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "torso": {
+     "worst_step_px": 78.4,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 39.9,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 31.1,
+     "reversals": 1,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "IDLE",
+   "version": "v01",
+   "row_class": "idle",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v01.png",
+   "figure_height_px": 863,
+   "body_height_px": 694,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 14.4",
+     "hips 15.1",
+     "head 2",
+     "shoulder 3"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 14.4,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 15.1,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 3,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 14.5",
+     "hips 14.7",
+     "head 2",
+     "shoulder 2"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 14.5,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 14.7,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 14.5",
+     "hips 14.7",
+     "head 2",
+     "shoulder 2"
+    ],
+    "scale": 0.7711,
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 14.5,
+      "limit": 3.9,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 14.7,
+      "limit": 3.9,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 36.4,
+     "reversals": 2,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 20.5,
+     "reversals": 2,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 13.7,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 14.7,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 14.5,
+     "reversals": 1,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "JUMP",
+   "version": "v01",
+   "row_class": "jump",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_JUMP_6x1024_v01.png",
+   "verdict": "PASS",
+   "judged_on": "body box"
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "RUN",
+   "version": "v01",
+   "row_class": "run",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_RUN_8x1024_v01.png",
+   "figure_height_px": 894,
+   "body_height_px": 894,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 58.0,
+      "limit": 89.4,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 69.6,
+      "limit": 89.4,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 71.8,
+      "limit": 89.4,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "scale": 0.9933,
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 71.8,
+      "limit": 89.4,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 43.1,
+     "reversals": 2,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 45.8,
+     "reversals": 4,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 63.0,
+     "reversals": 4,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 58.0,
+     "reversals": 4,
+     "unavailable_frames": [
+      5
+     ]
+    },
+    "legs": {
+     "worst_step_px": 71.8,
+     "reversals": 6,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.0
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "SPECIAL_ATTACK",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png",
+   "figure_height_px": 881,
+   "body_height_px": 616,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 132.0,
+      "limit": 220.2,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 97.1,
+      "limit": 220.2,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips",
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "scale": 0.6844,
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips",
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 343.4,
+     "reversals": 3,
+     "unavailable_frames": [
+      2,
+      3,
+      5,
+      7,
+      10
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 139.4,
+     "reversals": 5,
+     "unavailable_frames": [
+      5,
+      9
+     ]
+    },
+    "torso": {
+     "worst_step_px": 39.9,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      2,
+      3,
+      6,
+      8,
+      9,
+      10
+     ]
+    },
+    "hips": {
+     "worst_step_px": 88.9,
+     "reversals": 4,
+     "unavailable_frames": [
+      3,
+      6,
+      9
+     ]
+    },
+    "legs": {
+     "worst_step_px": 63.4,
+     "reversals": 3,
+     "unavailable_frames": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "VICTORY",
+   "version": "v01",
+   "row_class": "victory",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_VICTORY_6x1024_v01.png",
+   "figure_height_px": 811,
+   "body_height_px": 584,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 105.2"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 105.2,
+      "limit": 64.9,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 54.6,
+      "limit": 64.9,
+      "pass": true
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 97.3"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 97.3,
+      "limit": 46.7,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 97.3"
+    ],
+    "scale": 0.6489,
+    "measured": "FAIL",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 97.3,
+      "limit": 46.7,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 69.1,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      2,
+      4
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 78.7,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      3,
+      4
+     ]
+    },
+    "torso": {
+     "worst_step_px": 166.2,
+     "reversals": 1,
+     "unavailable_frames": [
+      3,
+      6
+     ]
+    },
+    "hips": {
+     "worst_step_px": 54.0,
+     "reversals": 1,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "legs": {
+     "worst_step_px": 97.3,
+     "reversals": 1,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.04
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "WALK",
+   "version": "v01",
+   "row_class": "walk",
+   "strip": "NERO/anim/soul_reaper/anim_soul_reaper_WALK_8x1024_v01.png",
+   "figure_height_px": 892,
+   "body_height_px": 768,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 19.2,
+      "limit": 53.5,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 19.1,
+      "limit": 53.5,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 23.4,
+      "limit": 46.1,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 19.0,
+      "limit": 46.1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS",
+    "failed": [],
+    "scale": 0.8533,
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 23.4,
+      "limit": 46.1,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 19.0,
+      "limit": 46.1,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 15.5,
+     "reversals": 4,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 39.5,
+     "reversals": 5,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 19.1,
+     "reversals": 4,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 23.4,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 19.0,
+     "reversals": 3,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "twin_fangs",
+   "animation": "RUN",
+   "version": "v01",
+   "row_class": "run",
+   "strip": "NERO/anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png",
+   "figure_height_px": 900,
+   "body_height_px": 900,
+   "weapon_handling": [
+    "weapon finder refused (Refuse), the body box is the figure box",
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 112.0"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 36.5,
+      "limit": 90.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 112.0,
+      "limit": 90.0,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 49.6,
+      "limit": 90.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "scale": 1.0,
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 49.6,
+      "limit": 90.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 35.8,
+     "reversals": 2,
+     "unavailable_frames": [
+      1,
+      3,
+      4,
+      7
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 41.4,
+     "reversals": 1,
+     "unavailable_frames": [
+      4,
+      6,
+      8
+     ]
+    },
+    "torso": {
+     "worst_step_px": 90.6,
+     "reversals": 3,
+     "unavailable_frames": [
+      1,
+      4
+     ]
+    },
+    "hips": {
+     "worst_step_px": 49.6,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 101.6,
+     "reversals": 2,
+     "unavailable_frames": [
+      1,
+      4,
+      7
+     ]
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "void_spear",
+   "animation": "ATTACK_1",
+   "version": "v02",
+   "row_class": "attack",
+   "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v02.png",
+   "figure_height_px": 900,
+   "body_height_px": 762,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 85.5,
+      "limit": 225.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 60.2,
+      "limit": 225.0,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips",
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "scale": 0.8467,
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips",
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 9.3,
+     "reversals": 1,
+     "unavailable_frames": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 94.6,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    "torso": {
+     "worst_step_px": null,
+     "reversals": null,
+     "unavailable_frames": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    "hips": {
+     "worst_step_px": 49.5,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      6
+     ]
+    },
+    "legs": {
+     "worst_step_px": 72.2,
+     "reversals": 3,
+     "unavailable_frames": [
+      1,
+      6
+     ]
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "void_spear",
+   "animation": "ATTACK_2",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_2_8x1024_v01.png",
+   "figure_height_px": 897,
+   "body_height_px": 790,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 51.1,
+      "limit": 224.2,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 62.3,
+      "limit": 224.2,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 65.3,
+      "limit": 197.5,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "scale": 0.8778,
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 65.3,
+      "limit": 197.5,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 48.0,
+     "reversals": 2,
+     "unavailable_frames": [
+      2,
+      3,
+      7
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 124.3,
+     "reversals": 3,
+     "unavailable_frames": [
+      1,
+      2
+     ]
+    },
+    "torso": {
+     "worst_step_px": 53.7,
+     "reversals": 2,
+     "unavailable_frames": [
+      7
+     ]
+    },
+    "hips": {
+     "worst_step_px": 51.6,
+     "reversals": 1,
+     "unavailable_frames": [
+      2,
+      7,
+      8
+     ]
+    },
+    "legs": {
+     "worst_step_px": 65.3,
+     "reversals": 5,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "void_spear",
+   "animation": "BLOCK",
+   "version": "v01",
+   "row_class": "block",
+   "strip": "NERO/anim/void_spear/anim_void_spear_BLOCK_4x1024_v01.png",
+   "figure_height_px": 876,
+   "body_height_px": 840,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 128.7",
+     "legs 91.3"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 128.7,
+      "limit": 26.3,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 91.3,
+      "limit": 26.3,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 97.8",
+     "legs 92.7"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 97.8,
+      "limit": 25.2,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 92.7,
+      "limit": 25.2,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 97.8",
+     "legs 92.7"
+    ],
+    "scale": 0.9333,
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 97.8,
+      "limit": 25.2,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 92.7,
+      "limit": 25.2,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 52.7,
+     "reversals": 2,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": null,
+     "reversals": null,
+     "unavailable_frames": [
+      2,
+      3,
+      4
+     ]
+    },
+    "torso": {
+     "worst_step_px": 126.7,
+     "reversals": 1,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "hips": {
+     "worst_step_px": 97.8,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 92.7,
+     "reversals": 1,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.66
+  },
+  {
+   "family": "void_spear",
+   "animation": "DEATH",
+   "version": "v01",
+   "row_class": "death",
+   "strip": "NERO/anim/void_spear/anim_void_spear_DEATH_6x1024_v01.png",
+   "verdict": "PASS",
+   "judged_on": "body box"
+  },
+  {
+   "family": "void_spear",
+   "animation": "FALL",
+   "version": "v01",
+   "row_class": "fall",
+   "strip": "NERO/anim/void_spear/anim_void_spear_FALL_4x1024_v01.png",
+   "verdict": "PASS",
+   "judged_on": "body box"
+  },
+  {
+   "family": "void_spear",
+   "animation": "GET_UP",
+   "version": "v01",
+   "row_class": "get_up",
+   "strip": "NERO/anim/void_spear/anim_void_spear_GET_UP_5x1024_v01.png",
+   "verdict": "PASS",
+   "judged_on": "body box"
+  },
+  {
+   "family": "void_spear",
+   "animation": "HIT",
+   "version": "v01",
+   "row_class": "hit",
+   "strip": "NERO/anim/void_spear/anim_void_spear_HIT_3x1024_v01.png",
+   "figure_height_px": 899,
+   "body_height_px": 594,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 2"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS WITH GAP",
+    "failed": [],
+    "scale": 0.66,
+    "measured": "PASS WITH GAP",
+    "unjudged_bands": [
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": null,
+     "reversals": null,
+     "unavailable_frames": [
+      1,
+      3
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 91.1,
+     "reversals": 2,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 83.5,
+     "reversals": 1,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "hips": {
+     "worst_step_px": 134.6,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 147.8,
+     "reversals": 1,
+     "unavailable_frames": [
+      2
+     ]
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "void_spear",
+   "animation": "IDLE",
+   "version": "v01",
+   "row_class": "idle",
+   "strip": "NERO/anim/void_spear/anim_void_spear_IDLE_6x1024_v01.png",
+   "figure_height_px": 896,
+   "body_height_px": 794,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 38.1",
+     "hips 45.3",
+     "head 3",
+     "shoulder 2"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 38.1,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 45.3,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 3,
+      "limit": 1,
+      "pass": false
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 35.4",
+     "hips 46.3",
+     "shoulder 3"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 35.4,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 46.3,
+      "limit": 5.0,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 3,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 35.4",
+     "hips 46.3",
+     "shoulder 3"
+    ],
+    "scale": 0.8822,
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 35.4,
+      "limit": 4.4,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 46.3,
+      "limit": 4.4,
+      "pass": false
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 3,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 54.8,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 49.4,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 46.8,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 46.3,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 35.4,
+     "reversals": 1,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.86
+  },
+  {
+   "family": "void_spear",
+   "animation": "JUMP",
+   "version": "v01",
+   "row_class": "jump",
+   "strip": "NERO/anim/void_spear/anim_void_spear_JUMP_6x1024_v01.png",
+   "verdict": "PASS",
+   "judged_on": "body box"
+  },
+  {
+   "family": "void_spear",
+   "animation": "RUN",
+   "version": "v01",
+   "row_class": "run",
+   "strip": "NERO/anim/void_spear/anim_void_spear_RUN_8x1024_v01.png",
+   "figure_height_px": 897,
+   "body_height_px": 897,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 198.0",
+     "legs 92.2"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 198.0,
+      "limit": 89.7,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 92.2,
+      "limit": 89.7,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 198.0"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 198.0,
+      "limit": 89.7,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 198.0"
+    ],
+    "scale": 0.9967,
+    "measured": "FAIL",
+    "unjudged_bands": [
+     "legs"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 198.0,
+      "limit": 89.7,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 176.8,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 145.2,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      5
+     ]
+    },
+    "torso": {
+     "worst_step_px": 87.3,
+     "reversals": 3,
+     "unavailable_frames": [
+      1
+     ]
+    },
+    "hips": {
+     "worst_step_px": 198.0,
+     "reversals": 5,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 92.2,
+     "reversals": 3,
+     "unavailable_frames": [
+      4
+     ]
+    }
+   },
+   "head_band_weapon_share_frame1": 0.0
+  },
+  {
+   "family": "void_spear",
+   "animation": "SPECIAL_ATTACK",
+   "version": "v01",
+   "row_class": "attack",
+   "strip": "NERO/anim/void_spear/anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png",
+   "figure_height_px": 840,
+   "body_height_px": 771,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 73.7,
+      "limit": 210.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 89.0,
+      "limit": 210.0,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "PASS",
+    "failed": [],
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 89.8,
+      "limit": 192.8,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 89.0,
+      "limit": 192.8,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "PASS",
+    "failed": [],
+    "scale": 0.8567,
+    "measured": "PASS",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 89.8,
+      "limit": 192.8,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 89.0,
+      "limit": 192.8,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 57.2,
+     "reversals": 5,
+     "unavailable_frames": [
+      4,
+      8
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 81.4,
+     "reversals": 4,
+     "unavailable_frames": [
+      6,
+      10
+     ]
+    },
+    "torso": {
+     "worst_step_px": 61.1,
+     "reversals": 5,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 89.8,
+     "reversals": 7,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 89.0,
+     "reversals": 5,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 1.0
+  },
+  {
+   "family": "void_spear",
+   "animation": "VICTORY",
+   "version": "v01",
+   "row_class": "victory",
+   "strip": "NERO/anim/void_spear/anim_void_spear_VICTORY_6x1024_v01.png",
+   "figure_height_px": 894,
+   "body_height_px": 581,
+   "weapon_handling": [
+    "weapon finder refused (Refuse), the body box is the figure box",
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 2"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 65.9,
+      "limit": 71.5,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 56.1,
+      "limit": 71.5,
+      "pass": true
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 2,
+      "limit": 1,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 50.4"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 50.4,
+      "limit": 46.5,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "legs 50.4"
+    ],
+    "scale": 0.6456,
+    "measured": "FAIL",
+    "unjudged_bands": [
+     "hips"
+    ],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "unjudged",
+      "value": null,
+      "limit": null,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 50.4,
+      "limit": 46.5,
+      "pass": false
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 1,
+      "limit": 1,
+      "pass": true
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 23.4,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      4
+     ]
+    },
+    "shoulder": {
+     "worst_step_px": 4.0,
+     "reversals": 1,
+     "unavailable_frames": [
+      3,
+      4
+     ]
+    },
+    "torso": {
+     "worst_step_px": 40.8,
+     "reversals": 1,
+     "unavailable_frames": [
+      1,
+      4
+     ]
+    },
+    "hips": {
+     "worst_step_px": 23.6,
+     "reversals": 1,
+     "unavailable_frames": [
+      2,
+      3
+     ]
+    },
+    "legs": {
+     "worst_step_px": 50.4,
+     "reversals": 2,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": null
+  },
+  {
+   "family": "void_spear",
+   "animation": "WALK",
+   "version": "v01",
+   "row_class": "walk",
+   "strip": "NERO/anim/void_spear/anim_void_spear_WALK_8x1024_v01.png",
+   "figure_height_px": 874,
+   "body_height_px": 812,
+   "weapon_handling": [
+    "weapon removed"
+   ],
+   "frame_box": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 58.3",
+     "legs 62.1"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 58.3,
+      "limit": 52.4,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 62.1,
+      "limit": 52.4,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_carried": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 71.2",
+     "legs 63.0"
+    ],
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 71.2,
+      "limit": 48.7,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 63.0,
+      "limit": 48.7,
+      "pass": false
+     }
+    ]
+   },
+   "body_box_scaled": {
+    "verdict": "FAIL",
+    "failed": [
+     "hips 71.2",
+     "legs 63.0"
+    ],
+    "scale": 0.9022,
+    "measured": "FAIL",
+    "unjudged_bands": [],
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value": 71.2,
+      "limit": 48.7,
+      "pass": false
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value": 63.0,
+      "limit": 48.7,
+      "pass": false
+     }
+    ]
+   },
+   "band_detail": {
+    "head": {
+     "worst_step_px": 35.7,
+     "reversals": 0,
+     "unavailable_frames": []
+    },
+    "shoulder": {
+     "worst_step_px": 62.6,
+     "reversals": 3,
+     "unavailable_frames": []
+    },
+    "torso": {
+     "worst_step_px": 67.8,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "hips": {
+     "worst_step_px": 71.2,
+     "reversals": 1,
+     "unavailable_frames": []
+    },
+    "legs": {
+     "worst_step_px": 63.0,
+     "reversals": 3,
+     "unavailable_frames": []
+    }
+   },
+   "head_band_weapon_share_frame1": 0.32
+  }
+ ],
+ "STATUS": "SUPERSEDED, kept for the record: bands on the body box break the mass guard, see motion_verdicts_weaponshare_2026-12-09.json"
+}

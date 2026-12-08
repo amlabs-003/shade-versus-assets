@@ -2131,5 +2131,6 @@
    "from": "UNJUDGED",
    "to": "PASS"
   }
- ]
+ ],
+ "governing_table": "motion_verdicts_weaponshare_2026-12-09.json: this table judges bands on the frame box without the weapon share, so its head and shoulder verdicts on the tall-weapon families are measurements of the weapon"
 }

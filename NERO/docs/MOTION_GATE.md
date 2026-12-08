@@ -122,8 +122,8 @@ judged gated band is unjudged.
 
 Applying that rule dropped the judged set sharply: 5 pass, 8 pass with a named gap, 12 fail, 6
 unjudged, against 17 pass and 14 fail when contaminated bands were still judged. That count was
-superseded the same night by the whole-body rule below, which is the rule that governs: 13 pass, 4
-pass with a named gap, 11 fail, 3 unjudged. That is the rule
+superseded the same night by the whole-body rule below, which is the rule that governs: 12 pass, 4
+pass with a named gap, 11 fail, 4 unjudged. That is the rule
 working as written, and it also shows the 20 percent deviation threshold is too blunt at the row
 level: it was calibrated on two rows that barely move, and in a death or a jump the bands
 legitimately change mass by more than 20 percent as the figure compresses. Whether the threshold
@@ -181,6 +181,38 @@ Where the box is unreliable for any reason, the row is not a pass on the box mea
 unjudged on that measure, or judged on reversals with the gap named in the row. void_spear GET_UP
 is the case that wrote this rule: it was unjudged on the frame box, and it is a pass on the body box
 because the body rises 155 px with one reversal.
+
+## A clean mass status does not mean the band is the body
+
+The mass guard compares a band's mass to the row median. It therefore catches something that enters
+or leaves a band, and it cannot catch something that moves with the body: a carried weapon held
+steady keeps a steady mass and reads clean while the band is entirely weapon.
+
+Measured on the delivered rows, the share of the head band's pixels that belong to the weapon on
+frame 1: soul_reaper IDLE 1.00, BLOCK 1.00, HIT 1.00, ATTACK_1 1.00, SPECIAL_ATTACK 1.00, WALK
+1.00; void_spear HIT 1.00, IDLE 0.86, ATTACK_1 1.00, ATTACK_2 1.00, SPECIAL_ATTACK 1.00; doom_axe
+WALK 0.46, IDLE 0.37; shadow_blade WALK 0.00. soul_reaper IDLE and void_spear IDLE were a hundred
+percent weapon in the head band in every frame and carried a clean mass status, which is a gate
+certifying a measurement it did not make.
+
+So every band reports its weapon share per frame, and a band whose alpha mass is more than half
+weapon is unjudged on that frame. The half is a statement about what the band is for, not a
+calibration: a band that is mostly weapon is not a body part, and no tolerance makes it one. A
+counted band that is unjudged is not judged on its reversals either, and a row whose every gated
+band is unjudged is unjudged rather than a pass with a gap, because a gap means something was
+judged and something was not.
+
+Bands on the body box were tried first and rejected. The body box changes height with the pose, so
+the bands slide over the figure, and the mass guard then fires on legitimate compression: nine
+passing rows became passes with a gap for a reason about the denominator and not about the row. The
+frame box keeps the denominator steady, which is what the mass guard was calibrated against, and the
+weapon share asks the separate question the guard cannot answer.
+
+What the weapon share changed, on the 23 upright rows: 4 pass, 4 pass with a named gap, 11 fail, 4
+unjudged, against 10 pass and 13 fail before it. Eight rows moved and none of them turned a failure
+into a pass or a pass into a failure: six passes lost their judgement to a band that was mostly
+weapon, and two failures (twin_fangs RUN and void_spear VICTORY) lost their judgement the same way.
+The rows that still fail fail on bands that are the body.
 
 ## The weak link in the walk class
 

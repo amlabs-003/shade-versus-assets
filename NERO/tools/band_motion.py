@@ -64,6 +64,11 @@ BAND_FRACTIONS = (
 PRIMARY = "hips"
 GATED_BANDS = ("hips", "legs")
 MASS_DEVIATION = 0.20
+# A band more than this share weapon is not a body part, whatever its centroid does. The mass guard
+# cannot catch this case on its own: it compares a band's mass to the row median, so a weapon that
+# moves with the body keeps a steady mass and reads clean while the band is entirely weapon. A
+# hundred percent weapon with a clean mass status is a gate certifying a measurement it did not make.
+WEAPON_SHARE_MAX = 0.50
 
 # Per-class rules. Each entry says whether its numbers come from what the animation must do or
 # from what we have shipped, because those two age differently: a requirement holds until the
@@ -196,10 +201,17 @@ def centroid_x(alpha):
     return float((w.sum(axis=0) * np.arange(alpha.shape[1])).sum() / total)
 
 
-def frame_series(frame):
-    """({band: centroid x or None}, {band: alpha mass}) for one frame (H x W x 4 array)."""
+def frame_series(frame, box="default"):
+    """({band: centroid x or None}, {band: alpha mass}) for one frame (H x W x 4 array).
+
+    Pass a box to put the bands on something other than the frame's alpha box, which is what the
+    body box is for: on a row whose weapon is the tallest thing in the frame the top bands of the
+    frame box are the weapon, and a head band that is a hundred percent scythe still reports a
+    steady centroid and a clean mass status.
+    """
     alpha = frame[:, :, 3]
-    box = figure_box(alpha)
+    if box == "default":
+        box = figure_box(alpha)
     out, mass = {}, {}
     for name, lo, hi in BAND_FRACTIONS:
         if box is None:
@@ -393,6 +405,117 @@ def figure_heights(path, frames):
     return out
 
 
+def frame_body_box(frame, family=None, grow=6):
+    """(x0, y0, x1, y1) of the body in one frame, with the weapon taken out, and how it was found."""
+    from scipy import ndimage as ndi
+    try:
+        import hand_locator as HL
+    except Exception:
+        HL = None
+    fig = frame[:, :, 3] >= ALPHA_MIN
+    body = fig
+    note = 'no weapon found, the body box is the figure box'
+    if HL is not None:
+        try:
+            geo = HL.weapon_component(frame, name=family)
+            W = ndi.binary_dilation(geo['W'], iterations=grow)
+            cand = fig & ~W
+            if cand.sum() > 0.05 * fig.sum():
+                body = _largest(cand)
+                note = 'weapon removed'
+            else:
+                note = 'weapon removal left too little, the body box is the figure box'
+        except Exception as e:
+            note = 'weapon finder refused (%s), the body box is the figure box' % type(e).__name__
+    ys, xs = np.where(body)
+    if not len(ys):
+        return None, note
+    return (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())), note
+
+
+def strip_series_body(path, frames, family=None):
+    """strip_series with the bands on the body box, plus the body box per frame."""
+    a, w = _frames(path, frames)
+    pairs, boxes, notes = [], [], []
+    for i in range(frames):
+        fr = a[:, i * w:(i + 1) * w, :]
+        box, note = frame_body_box(fr, family)
+        boxes.append(box)
+        notes.append(note)
+        pairs.append(frame_series(fr, box))
+    series = [p[0] for p in pairs]
+    masses = [p[1] for p in pairs]
+    bad = contaminated(masses)
+    for i, bands in bad.items():
+        for name in bands:
+            series[i][name] = None
+    return series, masses, bad, boxes, sorted(set(notes))
+
+
+def report_body(path, frames, family=None):
+    """report() with the bands on the body box and the tolerance denominator the body height."""
+    ser, masses, bad, boxes, notes = strip_series_body(path, frames, family)
+    hs = [b[3] - b[1] + 1 for b in boxes if b]
+    hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
+    out = {}
+    for name, _, _ in BAND_FRACTIONS:
+        st = stats([f[name] for f in ser])
+        st["mass_px"] = [int(m[name]) for m in masses]
+        st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
+        st["figure_height_px"] = hmed
+        st["alpha_min"] = ALPHA_MIN
+        st["box"] = "body"
+        out[name] = st
+    out["_body"] = {"height_median_px": hmed, "boxes": boxes, "how": notes}
+    return out
+
+
+def band_weapon_share(frame, family=None):
+    """{band: share of the band's alpha mass that belongs to the weapon}, on the frame box."""
+    try:
+        import hand_locator as HL
+        W = HL.weapon_component(frame, name=family)['W']
+    except Exception:
+        return None
+    alpha = frame[:, :, 3].astype(float)
+    alpha[frame[:, :, 3] < ALPHA_MIN] = 0.0
+    box = figure_box(frame[:, :, 3])
+    if box is None:
+        return None
+    out = {}
+    for name, lo, hi in BAND_FRACTIONS:
+        r0, r1 = band_rows(box, (lo, hi))
+        band = alpha[r0:max(r0 + 1, r1), :]
+        wm = W[r0:max(r0 + 1, r1), :]
+        tot = float(band.sum())
+        out[name] = round(float((band * wm).sum()) / tot, 3) if tot > 0 else None
+    return out
+
+
+def report_share(path, frames, family=None):
+    """report() with each band's weapon share, and bands that are mostly weapon made unjudged."""
+    ser, masses, bad = strip_series(path, frames)
+    a, w = _frames(path, frames)
+    shares = [band_weapon_share(a[:, i * w:(i + 1) * w, :], family) for i in range(frames)]
+    hs = [h for h in figure_heights(path, frames) if h]
+    hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
+    out = {}
+    for name, _, _ in BAND_FRACTIONS:
+        st = stats([f[name] for f in ser])
+        st["mass_px"] = [int(m[name]) for m in masses]
+        st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
+        wf = sorted(i + 1 for i, sh in enumerate(shares)
+                    if sh and sh.get(name) is not None and sh[name] >= WEAPON_SHARE_MAX)
+        st["weapon_share"] = [sh.get(name) if sh else None for sh in shares]
+        st["weapon_frames"] = wf
+        st["unavailable_frames"] = sorted(set(st["unavailable_frames"]) | set(wf))
+        st["figure_height_px"] = hmed
+        st["alpha_min"] = ALPHA_MIN
+        st["box"] = "frame"
+        out[name] = st
+    return out
+
+
 def report(path, frames):
     ser, masses, bad = strip_series(path, frames)
     hs = [h for h in figure_heights(path, frames) if h]
@@ -408,7 +531,7 @@ def report(path, frames):
     return out
 
 
-def verdict(row_class, res, path=None, frames=None, family=None):
+def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
     """Pass or fail a row against its class rules, with the reason for each rule."""
     rules = CLASS_RULES.get(row_class)
     if rules is None:
@@ -451,10 +574,11 @@ def verdict(row_class, res, path=None, frames=None, family=None):
                                   "fraction": rule["max_step_fraction"], "figure_height_px": h,
                                   "pass": bool(ok), "reason": rule["reason"]})
         else:
-            limit = rule["max_step_px"]
+            limit = round(rule["max_step_px"] * (scale or 1.0), 1)
             ok = st.get("available") and val is not None and val <= limit
             out["checks"].append({"band": band, "kind": "step", "value_px": val,
-                                  "max_px": limit, "pass": bool(ok), "reason": rule["reason"]})
+                                  "max_px": limit, "scale": scale, "pass": bool(ok),
+                                  "reason": rule["reason"]})
         out["passes"] = out["passes"] and bool(ok)
     if rules.get("box"):
         st = body_stats(path, frames, family)
@@ -471,11 +595,24 @@ def verdict(row_class, res, path=None, frames=None, family=None):
         out["band_centroids"] = rules.get("band_centroids")
     for band, rule in rules.get("counted", {}).items():
         st = res.get(band, {})
+        if st.get("unavailable_frames") or not st.get("available"):
+            # a counted band is a band too: if its mass left the row median or most of it is weapon,
+            # its reversal count is partly that thing's, and judging it would trust a measurement the
+            # gate has already said it cannot make
+            out["checks"].append({"band": band, "kind": "unjudged", "pass": False, "unavailable": True,
+                                  "reason": "the band is unjudged on this row, so its reversal count is not judged either"})
+            out.setdefault("unjudged_bands", []).append(band)
+            continue
         val = st.get("reversals")
         ok = st.get("available") and val is not None and val <= rule["max_reversals"]
         out["checks"].append({"band": band, "kind": "reversals", "value": val,
                               "max": rule["max_reversals"], "pass": bool(ok), "reason": rule["reason"]})
         out["passes"] = out["passes"] and bool(ok)
+    gated = set(rules.get("gated", {}))
+    if gated and gated <= set(out.get("unjudged_bands", [])):
+        # nothing was judged: a row whose every gated band is unjudged is unjudged, not a pass with a
+        # gap, because a gap means something was judged and something was not
+        out["unjudged"] = True
     out["judged"] = not out.get("unjudged", False)
     return out
 
