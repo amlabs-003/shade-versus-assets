@@ -41,5 +41,37 @@
   "victory": [
    "/downloads/raw_anim_soul_reaper_victory.png:6"
   ]
+ },
+ "void_spear": {
+  "idle": [
+   "/downloads/raw_anim_void_spear_idle_v2.png:6"
+  ],
+  "walk": [
+   "/downloads/raw_anim_void_spear_walk_v2.png:8"
+  ],
+  "run": [
+   "/downloads/raw_anim_void_spear_run_v2.png:8"
+  ],
+  "block": [
+   "/downloads/raw_anim_void_spear_block_v2.png:4"
+  ],
+  "hit": [
+   "/downloads/raw_anim_void_spear_hit_v3.png:3"
+  ],
+  "jump": [
+   "/downloads/raw_anim_void_spear_jump_v2.png:6"
+  ],
+  "fall": [
+   "/downloads/raw_anim_void_spear_fall_v2.png:4"
+  ],
+  "get_up": [
+   "/downloads/raw_anim_void_spear_get_up_v2.png:5"
+  ],
+  "death": [
+   "/downloads/raw_anim_void_spear_death_v2.png:6"
+  ],
+  "victory": [
+   "/downloads/raw_anim_void_spear_victory_v2.png:6"
+  ]
  }
 }

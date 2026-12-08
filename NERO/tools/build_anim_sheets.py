@@ -163,8 +163,15 @@ def main():
 
     sheet = Image.new("RGBA", (FRAME * a.frames, FRAME), (0, 0, 0, 0))
     report = []
+    import statistics
+    row_med = {r: statistics.median([c["y1"] - c["y0"] + 1 for c in cells if c["row"] == r])
+               for r in row_max}
     for i, c in enumerate(cells):
-        scale = CHAR_H / float(row_max[c["row"]])
+        h_cell = float(c["y1"] - c["y0"] + 1)
+        base = CHAR_H / row_med[c["row"]]
+        # correct each frame's own scale drift, but only within a small band so a
+        # crouch or an extended lunge keeps its real proportion
+        scale = min(max(CHAR_H / h_cell, base * 0.88), base * 1.12)
         sub = Image.fromarray(c["seg"][c["y0"]:c["y1"] + 1, c["x0"]:c["x1"] + 1])
         w = max(1, int(round(sub.width * scale)))
         h = max(1, int(round(sub.height * scale)))
