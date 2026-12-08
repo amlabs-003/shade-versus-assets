@@ -23,6 +23,13 @@
       "mass": "light",
       "balance": "neutral, slightly forward",
       "construction": "fast one-handed sword, clean dark silhouette, straight slightly tapered blade, short crossguard, wrapped grip, plain pommel",
+      "reference": {
+        "files": [
+          "reference/weapons/w_shadow_blade.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "drawn at three stages; the tier-progression model for every family"
+      },
       "choreography": {
         "IDLE": "balanced ready stance, blade at a readable diagonal guard angle",
         "WALK": "controlled walk with the blade carried low and clear of the legs",
@@ -270,6 +277,12 @@
       "mass": "very light",
       "balance": "tip-forward, fast recovery",
       "construction": "matched pair of compact daggers, curved single-edged blades, short wrapped grips, small round pommels",
+      "reference": {
+        "files": [
+          "reference/weapons/w_twin_fangs.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "choreography": {
         "IDLE": "agile guarded pose with both blades visible, weight on the balls of the feet",
         "WALK": "short quick steps, blades held at chest height",
@@ -517,6 +530,12 @@
       "mass": "medium",
       "balance": "long, momentum at the tip",
       "construction": "long-reach two-handed spear, straight tapered head with a central ridge, long dark shaft with two wrapped grip sections, spiked butt cap",
+      "reference": {
+        "files": [
+          "reference/weapons/w_void_spear.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "choreography": {
         "IDLE": "balanced spear-ready stance, shaft low across the body, both hands set",
         "WALK": "shaft carried level, butt clear of the ground",
@@ -769,6 +788,12 @@
       "mass": "heavy at the head",
       "balance": "top-heavy, circular momentum",
       "construction": "long-handled scythe with a clearly readable curved blade, straight dark shaft, two wrapped grip sections",
+      "reference": {
+        "files": [
+          "reference/weapons/w_soul_reaper.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "choreography": {
         "IDLE": "controlled grounded stance, scythe held across the body, blade away from the legs",
         "WALK": "shaft carried at the side, blade trailing",
@@ -1021,6 +1046,12 @@
       "mass": "very heavy",
       "balance": "head-heavy, needs counterweight",
       "construction": "heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections",
+      "reference": {
+        "files": [
+          "reference/weapons/w_war_hammer.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "choreography": {
         "IDLE": "grounded heavy stance, head resting low, both hands set",
         "WALK": "heavy deliberate steps, head carried low",
@@ -1273,6 +1304,12 @@
       "mass": "heavy",
       "balance": "edge-forward, wide arc",
       "construction": "heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt",
+      "reference": {
+        "files": [
+          "reference/weapons/w_doom_axe.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "choreography": {
         "IDLE": "strong balanced stance, axe head low and outside the leg",
         "WALK": "axe carried at the side, edge back",
@@ -1524,6 +1561,12 @@
       "mass": "light",
       "balance": "close-range, wrist-led",
       "construction": "matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers",
+      "reference": {
+        "files": [
+          "reference/weapons/w_war_claws.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "choreography": {
         "IDLE": "close-range guarded pose with both claws visible, hands open",
         "WALK": "short steps, claws held low and open",
@@ -1776,6 +1819,14 @@
       "mass": "medium",
       "balance": "balanced at the centre, rotational",
       "construction": "one connected double-ended weapon, two identical straight blades joined by a central wrapped grip",
+      "reference": {
+        "files": [
+          "reference/weapons/w_twinblade_chained_blades.jpg",
+          "reference/weapons/w_twinblade_ring_blade.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "two references: the chained blade pair for the weapon, the ring blade for chain and ring construction"
+      },
       "choreography": {
         "IDLE": "balanced two-handed ready stance, one end forward and low",
         "WALK": "weapon carried level across the body",

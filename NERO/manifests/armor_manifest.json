@@ -147,7 +147,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -328,7 +328,15 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_08_shadow_hunter.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "cold blue-silver etched plate under tattered black cloth, hood up, black smoke; no flame and no glow core. Tiers escalate by how much plate replaces cloth and how dense the etching gets"
+      },
       "restrictions": []
     },
     {
@@ -348,7 +356,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -529,7 +537,15 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_08_shadow_hunter.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "cold blue-silver etched plate under tattered black cloth, hood up, black smoke; no flame and no glow core. Tiers escalate by how much plate replaces cloth and how dense the etching gets"
+      },
       "restrictions": []
     },
     {
@@ -549,7 +565,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -731,7 +747,15 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_08_shadow_hunter.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "cold blue-silver etched plate under tattered black cloth, hood up, black smoke; no flame and no glow core. Tiers escalate by how much plate replaces cloth and how dense the etching gets"
+      },
       "restrictions": []
     },
     {
@@ -751,7 +775,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -932,7 +956,14 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_01_green_skulls.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "restrictions": []
     },
     {
@@ -952,7 +983,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -1133,7 +1164,14 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_01_green_skulls.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "restrictions": []
     },
     {
@@ -1153,7 +1191,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -1334,7 +1372,14 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_01_green_skulls.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "restrictions": []
     },
     {
@@ -1354,7 +1399,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -1535,7 +1580,15 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_02_grey_gems.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "the second variant on this sheet, the molten half, belongs to the Infernal look"
+      },
       "restrictions": []
     },
     {
@@ -1548,14 +1601,14 @@
       "gold_fracture": "one thin gold thread on a seam",
       "energy": "restrained violet bleed",
       "showcase_path": "armor/night_stalker/t2/armor_night_stalker_t2_showcase_front_v01.png",
-      "showcase_status": "planned",
+      "showcase_status": "delivered",
       "components": [
         {
           "slot": "helmet",
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -1736,7 +1789,15 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_02_grey_gems.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "the second variant on this sheet, the molten half, belongs to the Infernal look"
+      },
       "restrictions": []
     },
     {
@@ -1756,7 +1817,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -1938,7 +1999,15 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_02_grey_gems.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "the second variant on this sheet, the molten half, belongs to the Infernal look"
+      },
       "restrictions": []
     },
     {
@@ -1958,7 +2027,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -2139,7 +2208,17 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_05_red_flame_full.jpg",
+          "reference/armor/armor_ref_03_red_gold_flame.jpg",
+          "reference/armor/armor_ref_04_molten_cracks.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "tier 1, tier 2 and tier 3 in that order, assigned by flame intensity and detail"
+      },
       "restrictions": []
     },
     {
@@ -2159,7 +2238,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -2340,7 +2419,17 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_05_red_flame_full.jpg",
+          "reference/armor/armor_ref_03_red_gold_flame.jpg",
+          "reference/armor/armor_ref_04_molten_cracks.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "tier 1, tier 2 and tier 3 in that order, assigned by flame intensity and detail"
+      },
       "restrictions": []
     },
     {
@@ -2360,7 +2449,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -2541,7 +2630,17 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_05_red_flame_full.jpg",
+          "reference/armor/armor_ref_03_red_gold_flame.jpg",
+          "reference/armor/armor_ref_04_molten_cracks.jpg"
+        ],
+        "provenance": "referenced",
+        "note": "tier 1, tier 2 and tier 3 in that order, assigned by flame intensity and detail"
+      },
       "restrictions": []
     },
     {
@@ -2561,7 +2660,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -2742,7 +2841,14 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_06_blue_wave.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "restrictions": []
     },
     {
@@ -2762,7 +2868,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -2943,7 +3049,14 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_06_blue_wave.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "restrictions": []
     },
     {
@@ -2963,7 +3076,7 @@
           "present": false,
           "path": null,
           "status": "planned",
-          "note": "absent by design on every set so the face stays visible; optional layer only"
+          "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
           "slot": "collar",
@@ -3144,7 +3257,14 @@
         "torso",
         "waist"
       ],
-      "face_visible": true,
+      "head_exposed": true,
+      "face_features_readable": false,
+      "reference": {
+        "files": [
+          "reference/armor/armor_ref_06_blue_wave.jpg"
+        ],
+        "provenance": "referenced"
+      },
       "restrictions": []
     }
   ],
@@ -3152,7 +3272,7 @@
     "rule": "each component is its own transparent PNG on the full 1024x1024 frame, pivoted on the bone named in rig_manifest.part_pivots, drawn at the z in rig_manifest.layer_order",
     "overlap_rule": "every component overlaps its neighbour by at least 24 px at the joint so a joint rotation never opens a seam",
     "grip_rule": "no armor component may enter the 40 px radius around grip_near or grip_far, or the 60 px box in front of the palm; the hand and grip stay clear",
-    "face_rule": "head_face and hair are never covered by any armor set; helmet is optional and absent on all 15 sets"
+    "face_rule": "head_face and hair are never covered by any armor set, so the head stays bare and the face stays in shadow; helmet is optional and absent on all 15 sets"
   },
   "counts": {
     "families": 5,

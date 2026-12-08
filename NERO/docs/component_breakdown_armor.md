@@ -11,7 +11,7 @@ layers fitted to one rig, not a redrawn character.
 - No component enters the 40 px radius around `grip_near` / `grip_far`, or the 60 px box in
   front of the palm, so the grip stays clear for every weapon family.
 - `head_face` and `hair` are never covered. `helmet` exists as an optional layer and is absent
-  on all fifteen sets, so the face is visible in every set.
+  on all fifteen sets, so the head stays bare and the face stays in shadow in every set.
 
 ## Component slots
 

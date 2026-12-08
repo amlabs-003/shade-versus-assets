@@ -67,8 +67,8 @@
       "rule": "long cloth (night_stalker tier 3 scarf) moves to the far side for wide-arc weapons so the blade does not pass through it"
     },
     {
-      "id": "face_always_visible",
-      "rule": "no combination may cover head_face or hair; helmet stays absent"
+      "id": "head_always_exposed",
+      "rule": "no combination may cover head_face or hair; helmet stays absent; the face is rendered as shadow, never as features"
     },
     {
       "id": "energy_ceiling",

@@ -27,6 +27,7 @@ without a measurement in the same run.
 | `armor_iron_reaper_t2` | 1024x1024 | pass | pass | pass |
 | `armor_iron_reaper_t3` | 1024x1024 | pass | pass | pass |
 | `armor_night_stalker_t1` | 1024x1024 | pass | pass | pass |
+| `armor_night_stalker_t2` | 1024x1024 | pass | pass | pass |
 | `armor_night_stalker_t3` | 1024x1024 | pass | pass | pass |
 | `armor_infernal_t1` | 1024x1024 | pass | pass | pass |
 | `armor_infernal_t2` | 1024x1024 | pass | pass | pass |
@@ -59,7 +60,7 @@ without a measurement in the same run.
 | `weapon_twinblade_t2` | 1024x1024 | pass | pass | pass |
 | `weapon_twinblade_t3` | 1024x1024 | pass | pass | pass |
 
-Delivered assets audited: 41. Passing size, alpha and framing: 41.
+Delivered assets audited: 42. Passing size, alpha and framing: 42.
 
 `alpha ok` means the PNG has both fully transparent and fully opaque pixels and all four
 corner pixels are transparent, which is what a real keyed cutout looks like. It does not prove
@@ -67,7 +68,7 @@ that the art itself is correct; that is a visual judgement recorded separately.
 
 ## Overview sheets
 
-- `previews/armor_overview_5x3.png`: 14 cells at 1536x2560
+- `previews/armor_overview_5x3.png`: 15 cells at 1536x2560
 - `previews/weapons_overview_8x3.png`: 24 cells at 1536x4096
 
 ## What this report does not cover

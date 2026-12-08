@@ -13,6 +13,8 @@ naming scheme, and no full character is redrawn per combination.
 ```
 NERO/
   README.md                     this file
+  reference/                    the approved reference library, with the family mapping
+    README.md                   which reference image anchors which family, and what is authored
   manifests/                    the five manifests (generated, do not hand-edit)
     asset_manifest.json         every asset, its path, size, frame count and status
     rig_manifest.json           bones, pivots, attachment points, origin, baseline, scale
@@ -34,8 +36,8 @@ NERO/
 
 - Manifests: all five written and schema-validated.
 - Assets contracted in `asset_manifest.json`: 197.
-- Delivered and measured: 41.
-- Planned: 156 (animation sheets, effect layers, armor component PNGs, form previews).
+- Delivered and measured: 42.
+- Planned: 155 (animation sheets, effect layers, armor component PNGs, form previews).
 
 Delivered means the file exists at the declared path and its width, height, colour mode,
 alpha coverage and SHA-256 are measured and stored in the manifest. Planned means the path and

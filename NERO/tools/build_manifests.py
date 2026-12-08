@@ -207,7 +207,7 @@ for fam in D.ARMOR:
         for slot in D.ARMOR_COMPONENTS:
             if slot in ("helmet",):
                 present = False
-                note = "absent by design on every set so the face stays visible; optional layer only"
+                note = "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
             elif slot == "cape":
                 present = tier in D.ARMOR_PRESENCE[fam["id"]]["cape"]
                 note = "short torn cloak, secondary motion layer" if present else "no cape in this family"
@@ -239,7 +239,9 @@ for fam in D.ARMOR:
             "components": comps,
             "components_present": sum(1 for c in comps if c["present"]),
             "covered_regions": covered,
-            "face_visible": True,
+            "head_exposed": True,
+            "face_features_readable": False,
+            "reference": D.ARMOR_REFERENCE.get(fam["id"], {}),
             "restrictions": [],
         })
 
@@ -257,7 +259,7 @@ armor_manifest = {
         "rule": "each component is its own transparent PNG on the full 1024x1024 frame, pivoted on the bone named in rig_manifest.part_pivots, drawn at the z in rig_manifest.layer_order",
         "overlap_rule": "every component overlaps its neighbour by at least 24 px at the joint so a joint rotation never opens a seam",
         "grip_rule": "no armor component may enter the 40 px radius around grip_near or grip_far, or the 60 px box in front of the palm; the hand and grip stay clear",
-        "face_rule": "head_face and hair are never covered by any armor set; helmet is optional and absent on all 15 sets",
+        "face_rule": "head_face and hair are never covered by any armor set, so the head stays bare and the face stays in shadow; helmet is optional and absent on all 15 sets",
     },
     "counts": {"families": 5, "tiers_per_family": 3, "sets": len(armor_sets),
                "component_slots_per_set": len(D.ARMOR_COMPONENTS)},
@@ -294,6 +296,7 @@ for f in D.WEAPONS:
         "mass": f["mass"],
         "balance": f["balance"],
         "construction": f["construction"],
+        "reference": D.WEAPON_REFERENCE.get(f["id"], {}),
         "choreography": D.full_choreography(f),
         "effects": [{"id": fx, "path": fx_path(f["id"], fx), "status": "planned"} for fx in f["effects"]],
         "tiers": tiers,
@@ -372,7 +375,7 @@ matrix = {
         {"id": "claw_replace", "rule": "War Claws replace glove_near and glove_far entirely; every armor set keeps only its forearm guards"},
         {"id": "ember_recolour", "rule": "Infernal ember channels are recoloured to void violet on the Eclipse form so the two energy languages do not fight"},
         {"id": "scarf_clearance", "rule": "long cloth (night_stalker tier 3 scarf) moves to the far side for wide-arc weapons so the blade does not pass through it"},
-        {"id": "face_always_visible", "rule": "no combination may cover head_face or hair; helmet stays absent"},
+        {"id": "head_always_exposed", "rule": "no combination may cover head_face or hair; helmet stays absent; the face is rendered as shadow, never as features"},
         {"id": "energy_ceiling", "rule": "a form's energy level is the ceiling: armor accents above it are damped, never boosted"},
     ],
     "counts": {
@@ -438,7 +441,7 @@ schemas = {
         ["families", "sets", "component_contract"],
         {
             "families": {"type": "array", "minItems": 5, "maxItems": 5},
-            "sets": {"type": "array", "minItems": 15, "maxItems": 15, "items": {"type": "object", "required": ["id", "family", "tier", "components", "covered_regions", "face_visible"]}},
+            "sets": {"type": "array", "minItems": 15, "maxItems": 15, "items": {"type": "object", "required": ["id", "family", "tier", "components", "covered_regions", "head_exposed"]}},
             "component_contract": {"type": "object", "required": ["rule", "overlap_rule", "grip_rule", "face_rule"]},
         }),
     "weapon_manifest": schema("weapon_manifest",

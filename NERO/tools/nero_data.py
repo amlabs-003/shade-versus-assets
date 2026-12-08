@@ -498,3 +498,34 @@ def full_choreography(fam):
         ch["GET_UP"] = f"push up from one knee, the {name} held clear of the ground"
         ch["DEATH"] = f"stagger, the {name} dropping from the grip, then collapse onto the side"
     return ch
+
+# ---------------------------------------------------------------- reference library
+# Every generated look is anchored to an approved reference image. Provenance is
+# recorded per family so nobody has to guess which looks came from the user's
+# reference library and which were authored from the written brief.
+ARMOR_REFERENCE = {
+    "iron_reaper": {"files": ["reference/armor/armor_ref_01_green_skulls.jpg"], "provenance": "referenced"},
+    "night_stalker": {"files": ["reference/armor/armor_ref_02_grey_gems.jpg"], "provenance": "referenced",
+                      "note": "the second variant on this sheet, the molten half, belongs to the Infernal look"},
+    "infernal": {"files": ["reference/armor/armor_ref_05_red_flame_full.jpg",
+                           "reference/armor/armor_ref_03_red_gold_flame.jpg",
+                           "reference/armor/armor_ref_04_molten_cracks.jpg"], "provenance": "referenced",
+                 "note": "tier 1, tier 2 and tier 3 in that order, assigned by flame intensity and detail"},
+    "void_sovereign": {"files": ["reference/armor/armor_ref_06_blue_wave.jpg"], "provenance": "referenced"},
+    "shadow_hunter": {"files": ["reference/armor/armor_ref_08_shadow_hunter.jpg"], "provenance": "referenced",
+                      "note": "cold blue-silver etched plate under tattered black cloth, hood up, black smoke; no flame and no glow core. Tiers escalate by how much plate replaces cloth and how dense the etching gets"},
+}
+
+WEAPON_REFERENCE = {
+    "shadow_blade": {"files": ["reference/weapons/w_shadow_blade.jpg"], "provenance": "referenced",
+                     "note": "drawn at three stages; the tier-progression model for every family"},
+    "twin_fangs": {"files": ["reference/weapons/w_twin_fangs.jpg"], "provenance": "referenced"},
+    "void_spear": {"files": ["reference/weapons/w_void_spear.jpg"], "provenance": "referenced"},
+    "soul_reaper": {"files": ["reference/weapons/w_soul_reaper.jpg"], "provenance": "referenced"},
+    "war_hammer": {"files": ["reference/weapons/w_war_hammer.jpg"], "provenance": "referenced"},
+    "doom_axe": {"files": ["reference/weapons/w_doom_axe.jpg"], "provenance": "referenced"},
+    "war_claws": {"files": ["reference/weapons/w_war_claws.jpg"], "provenance": "referenced"},
+    "twinblade": {"files": ["reference/weapons/w_twinblade_chained_blades.jpg",
+                            "reference/weapons/w_twinblade_ring_blade.jpg"], "provenance": "referenced",
+                  "note": "two references: the chained blade pair for the weapon, the ring blade for chain and ring construction"},
+}
