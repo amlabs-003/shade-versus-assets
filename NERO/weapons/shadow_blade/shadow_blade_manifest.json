@@ -395,5 +395,46 @@
   "one animation set per family, reused across the three tiers as the brief requires",
   "rows are generated per frame from the approved reference plus the family master, then keyed, scaled to 900 px and grounded on y=968"
  ],
- "generated": "2026-12-08"
+ "generated": "2026-12-08",
+ "tiers_detail": {
+  "t1": {
+   "construction": "simple forged one-handed sword, straight slightly tapered blade, short crossguard, wrapped grip, plain pommel",
+   "material": "matte dark steel",
+   "fitting": "plain iron",
+   "edge": "single thin red edge line"
+  },
+  "t2": {
+   "construction": "same construction, fuller groove down the blade, longer crossguard with a ward spike",
+   "material": "dark steel with gold fracture lines",
+   "fitting": "darkened iron with gold inlay",
+   "edge": "red edge glow"
+  },
+  "t3": {
+   "construction": "same construction, layered black steel, gold-etched fuller, severe ornate guard",
+   "material": "layered black steel",
+   "fitting": "ornate blackened gold",
+   "edge": "bright red glowing edge"
+  }
+ },
+ "gate_record": {
+  "standing": "silhouette 900 px, feet on y=968 +/-2, coverage 0.12-0.40, inside canvas, alpha, 1024x1024",
+  "head_shape": "built but NOT in force: the probe breaks when a blade crosses the top band, so no row has been accepted on it",
+  "per_row": {
+   "IDLE": "standing",
+   "WALK": "standing",
+   "RUN": null,
+   "BLOCK": null,
+   "HIT": null,
+   "ATTACK_1": null,
+   "ATTACK_2": null,
+   "SPECIAL_ATTACK": null,
+   "JUMP": null,
+   "FALL": null,
+   "GET_UP": null,
+   "DEATH": null,
+   "VICTORY": null
+  }
+ },
+ "effects_file": "weapons/shadow_blade/shadow_blade_effects.json",
+ "showcase_file": "weapons/shadow_blade/shadow_blade_showcase.json"
 }
