@@ -247,6 +247,16 @@ def main():
         sub = sub.resize((w, h), Image.LANCZOS)
         bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if a.airborne else 0)
         left = FRAME // 2 - w // 2
+        if bottom - h + 1 < MARGIN:
+            # A frame this tall cannot sit above the baseline inside the margin. The old code clamped
+            # top to MARGIN and let the content hang below the ground line, which reads as a
+            # placement departure nobody chose. Frames of 960 to 985 px content did exactly that on
+            # the void_spear rows. Refuse rather than adjust silently.
+            raise SystemExit(
+                f"refusing to write {a.family} {a.anim}: frame {i + 1} is {h} px tall at scale "
+                f"{scale:.3f}, and above the {BASELINE} px baseline inside a {MARGIN} px margin there "
+                f"is room for {bottom - MARGIN + 1} px, so its content would hang "
+                f"{MARGIN - (bottom - h + 1)} px below the ground line")
         top = max(MARGIN, min(FRAME - MARGIN - h, bottom - h + 1))
         if not fits_cell(w, left):
             # never clamp: a clamped edge is a frame sitting in its neighbour's cell

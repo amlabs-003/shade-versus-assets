@@ -1078,6 +1078,45 @@ def limits_markdown():
     return "\n".join(out)
 
 
+
+def animation_of(path):
+    """The animation name from a strip's filename, or None."""
+    import os
+    import re
+    m = re.search(r"anim_[a-z_]+_([A-Z_0-9]+)_\d+x1024", os.path.basename(path))
+    return m.group(1) if m else None
+
+
+def judge(path, frames, family=None, animation=None):
+    """The report and the verdict from one series, with the measure named on both.
+
+    The only supported way to judge a row. verdict() judges whatever report it is handed, so a caller
+    who publishes one report's numbers and passes another to verdict gets two series for one row; this
+    cannot, because the verdict is computed from the report it returns.
+    """
+    anim = animation or animation_of(path)
+    if anim is None:
+        raise ValueError("cannot tell the animation from %s; pass animation=" % path)
+    rc = row_class(anim)
+    res = report_aligned(path, frames, family=family, loop=loops(anim))
+    v = verdict(rc, res, path=path, frames=frames, family=family)
+    v["measure"] = sorted({st.get("measure") for k, st in res.items()
+                           if not k.startswith("_") and st.get("measure")})
+    v["series_from"] = "report_aligned"
+    v["foot_slide_px"] = res["_align"]["foot_slide_px"]
+    v["foot_slide_limit_px"] = res["_align"]["foot_slide_limit_px"]
+    v["foot_len_px"] = res["_align"]["foot_len_px"]
+    v["foot_len_from"] = res["_align"]["foot_len_from"]
+    if rc in HOLD_CLASSES and v["foot_slide_px"] is not None and v["foot_slide_limit_px"] is not None:
+        ok = v["foot_slide_px"] <= v["foot_slide_limit_px"]
+        v["checks"].append({"band": "ground contact", "kind": "foot_slide",
+                            "value_px": v["foot_slide_px"], "max_px": v["foot_slide_limit_px"],
+                            "foot_len_px": v["foot_len_px"], "foot_len_from": v["foot_len_from"],
+                            "pass": bool(ok),
+                            "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"})
+        v["passes"] = v["passes"] and bool(ok)
+    return {"report": res, "verdict": v}
+
 def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
     """Pass or fail a row against its class rules, with the reason for each rule."""
     rules = CLASS_RULES.get(row_class)
