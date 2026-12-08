@@ -216,6 +216,14 @@ Every pasted row is judged on these, in this order:
    along the swing, and 200 px is the number to change if a family's reach makes it wrong. A
    frame carrying a fragment is redrawn, not argued about.
 
+   OPEN, NOT YET ENFORCED: the rule above is stated and is not an automated check. The tip's
+   position per frame comes from the limb spec in its own coordinate space, and mapping that
+   onto the builder's placement in the pasted cell is not pinned down yet. Until it is, a row
+   is judged on this rule by hand, and the whole-cell count printed per cell is context only.
+   Do not read this section as a gate that runs. When the check is built it is first tested on
+   shadow_blade SPECIAL_ATTACK f08 as it was drawn at 358d265f, which carries a real spray: a
+   gate that cannot fail a frame known to carry a fragment is not a gate.
+
    What this cannot see: it catches fragments thrown off the weapon and it will not catch one
    thrown off a fist or a boot. No row has produced that yet; if one does, the clause gets
    widened then rather than now.
