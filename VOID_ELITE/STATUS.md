@@ -3,8 +3,8 @@
 Chapter 5, THE VOID REALM, void purple. 160 px elite enemy, drawn 422 px on a
 1024x640 canvas, ground line 600.
 
-Rows placed: idle 6/6, walk 8/8, run 8/8, attack_1 6/6, attack_2 8/8, hit 3/3 in the build at the time of writing.
-Everything else is unbuilt.
+Rows placed: idle 6/6, walk 8/8, run 8/8, attack_1 6/6, attack_2 8/8, hit 3/3,
+block 4/4 in the build at the time of writing. Everything else is unbuilt.
 
 ## Known deviations (stated here so a reviewer reads them from us)
 
@@ -19,3 +19,10 @@ Everything else is unbuilt.
   run/07 and run/08 held both frames at three.
 - run/01's provenance is a file hash, not a thread link: its thread URL was
   overwritten in state.json by later draws. sha256 c1b4c63c...
+- block/04 holds the blade at about 45 degrees across the body instead of vertical
+  like block/02 and block/03. The guard still reads as held, so the frame stands
+  with this note rather than a second draw (see NOTES.md).
+- The legal component count for this character is FOUR: the body, with the blade in
+  its hand, plus exactly three armour fragments. That number comes from the brief
+  text and is not a measurement of what the drawings did. It is now gated hard on
+  every block frame (block/03's first draw was refused at five).

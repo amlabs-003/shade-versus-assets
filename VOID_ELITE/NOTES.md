@@ -266,3 +266,68 @@ a spread that describes the pose and the armour collar rather than the character
 failed calibration on known-good frames, so it is not used and not tuned. Scale
 stays on the body extent, with the composer chip readback and the by-eye contact
 sheet as the controls.
+
+## block row complete: four frames, five draws (2026-12-08)
+
+01 guard, 02 guard held with the flare, 03 guard lower, 04 guard with the tip up.
+Contact sheet built at one scale and one ground line (work/sheets/block_strip4.png)
+and read as one character: same helmet, armour pattern, build, accent density and
+the same wide braced stance on 02-04. 01 sits lower than the rest, in a deep lunge
+with the back leg long; it was drawn first, before the stance sentence existed, and
+is kept because the guard reads as the same hold.
+
+Draw log. 01: first draw, blade vertical in front of the chest, component split by
+the hands so the printed blade length is short (167.8, elong 31.0) and the blade is
+judged by eye. 02: three draws; the first two stood upright with the feet together
+instead of holding 01's braced stance, so the stance was spelled out in the prompt
+(front foot forward and planted flat, back foot flat, both knees bent, weight low)
+and the third draw has it. 03: two draws, both with the braced stance. The first
+came back with five components, the body plus four fragments, one over the brief;
+the second, drawn with "exactly three fragments, no more than three" in the prompt,
+counts four. 04: first draw, blade passing the shape gate (len 362.6, thick 4.32,
+elong 83.9) and four components.
+
+Deviation recorded: on 04 the blade is held at about 45 degrees across the body
+rather than vertical like 02 and 03, and the axis measure reads 44.85 degrees off
+the master (a warn on this row, not a hard gate). The guard still reads as held,
+both hands on the grip and the tip above the head, so the frame stands with the note
+rather than a second draw.
+
+## The component count was reading the canvas, not the character (fixed 2026-12-08)
+
+components_count() tested alpha > 40 on every frame. Every raw this lane downloads
+is RGB on an opaque white ground, so alpha is 255 everywhere and the function
+returned ONE component - the whole canvas - on every frame it was ever asked about.
+That is the same class of failure as the blade measure that reported the suit: an
+instrument that passes silently because it is measuring the wrong thing. It now uses
+the alpha channel only when the file carries real transparency and a non-white mask
+otherwise, and returns the component sizes so the number can be argued with.
+
+Calibration on frames already judged by eye, which is the only reason to trust it:
+block/01 four components (accepted), block/02c four (accepted), block/03 first draw
+five (rejected), block/03b four (accepted), block/04 four (accepted). The legal
+number is four for this brief - the body, with the blade in its hand, plus exactly
+three fragments - and it is fixed by the brief text, not by what the drawings
+happen to do.
+
+## Wording that produces debris and welded geometry (main's rulings, 2026-12-08)
+
+Two failures that look like gate problems are prompt problems.
+
+Energy effects weld. Asking for an energy effect inside a character frame comes back
+as geometry fused to the blade - a crescent, a ring, an arc - which then fails the
+elongated-component test twice and reads as a two-bladed weapon. Energy, particles,
+rings, waves and trails belong to the effects layer: the character frame draws the
+body and the weapon only, and the effect sprite carries the wave. The effect prompts
+in this pack keep their energy wording because that is the layer it belongs to.
+
+Debris words multiply pieces. "Armour shards streaming", "fragments streaming" and
+"energy flaring" each added loose pieces even with an explicit "exactly three
+pieces and no other loose shards" in the same sentence. A count clause does not
+cancel a debris phrase; removing the debris phrase does. No remaining prompt in this
+pack carries streaming or flaring language on a character row.
+
+Describe the accent by comparison, not by abstraction. "Keep the cracks thin and
+contained" collapsed the accent to nothing on one draw and asking for glow inflated
+it by 96 percent on another. The wording that holds is comparative: the purple
+cracks look exactly as they do in the reference image.
