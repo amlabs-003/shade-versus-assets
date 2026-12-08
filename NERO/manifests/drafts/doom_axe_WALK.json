@@ -115,5 +115,28 @@
   "route": "platform image route, tools image edit, smart, 1:1, every frame of the row on that one route",
   "why": "the row was drawn on the platform route; its prompts are 1791 characters, inside the meta.ai composer's 1812, so length did not force it",
   "rule": "route is a property of the row, never of a frame: a row is never split across renderers, because that gives one row two edge treatments and two material responses"
+ },
+ "head_motion": {
+  "measure": "weapon-head x per frame, measured on the delivered strip in its 1024-frame coordinates with body centre at 512",
+  "measured_on": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
+  "series_px": [
+   347,
+   354,
+   350,
+   352,
+   364,
+   380,
+   374,
+   374
+  ],
+  "loop_closure_px": 27,
+  "worst_adjacent_delta_px": 16,
+  "tolerance": {
+   "loop_closure_px": 30,
+   "adjacent_delta_px": 60,
+   "marginal_above_px": 15
+  },
+  "status": "marginal, accepted as marginal by main on 2026-12-09: 27 px is inside the 30 px tolerance and above the 15 px marginal mark, so it is recorded as marginal rather than reported as a pass",
+  "why_this_test": "the retired travel test compared the render against the same table it was derived from, so a row could only pass by agreeing with the spec it was testing; this test asks whether the row closes its loop and whether the head lurches, and both questions can be answered wrong by a real defect"
  }
 }
