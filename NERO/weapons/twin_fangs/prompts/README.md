@@ -48,3 +48,20 @@ tools image edit --model-mode smart --image-size 1K --aspect-ratio 1:1 \
 Then key the white plate on a luminance ramp of 205 to 242, scale the silhouette to 900 px, put the
 feet on y=968 and the body centre line on x=512, and assemble the row as one horizontal sheet,
 frames exactly 1024x1024, `frames x 1024` wide. Record the per-frame numbers.
+
+## The LIMB SPEC block
+
+Every prompt carries a `LIMB SPEC` line with the numbers for that one frame: shoulder raise, elbow
+flexion, wrist height above the ground line, hip and knee flexion, head pitch, the front and back
+foot positions either side of the body centre line, which foot carries the weight, and the weapon
+head's position with its travel in px from the previous frame. Angles are degrees from the neutral
+joint, side view facing right, ground line y=968, body centre line x=512.
+
+This exists because mood words ("blade higher", "same stance") produce near-identical frames, and a
+row of near-identical frames passes every static gate and is still a dead animation. Judge a
+generated frame against the numbers, not against whether it looks like a good picture. Twin Fangs
+runs its two hands off separate phases, so the blades are at different shoulder and wrist values in
+the same frame; a frame where both hands match is wrong.
+
+The numbers come from `limbspec.py` in the lane's workspace, which derives them from an arc profile
+per animation. If a row has to be rebuilt, rebuild the numbers first, not the pictures.
