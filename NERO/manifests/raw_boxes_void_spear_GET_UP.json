@@ -1,0 +1,57 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/GET_UP",
+ "frames_count": 5,
+ "what": "pasted cell measurements for the five frames of the get-up",
+ "coordinate_system": "pasted cell pixels, 1024 per cell, origin top left",
+ "placement": "grounded build, no airborne rule. Soles 972, 967, 968, 985, 980; frames 4 and 5 sit 17 and 12 px below the 968 baseline for the same content-height clamp reason as FALL",
+ "frames": [
+  {
+   "frame": "01",
+   "sole_y": 972,
+   "crown_y": 21,
+   "content_w": 741,
+   "content_h": 952,
+   "mass_px": 179230,
+   "components_ge_40px": 2
+  },
+  {
+   "frame": "02",
+   "sole_y": 967,
+   "crown_y": 29,
+   "content_w": 631,
+   "content_h": 939,
+   "mass_px": 166507,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "03",
+   "sole_y": 968,
+   "crown_y": 31,
+   "content_w": 712,
+   "content_h": 938,
+   "mass_px": 178717,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "04",
+   "sole_y": 985,
+   "crown_y": 21,
+   "content_w": 649,
+   "content_h": 965,
+   "mass_px": 191129,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "05",
+   "sole_y": 980,
+   "crown_y": 21,
+   "content_w": 567,
+   "content_h": 960,
+   "mass_px": 176140,
+   "components_ge_40px": 1
+  }
+ ],
+ "clip_gate_at_paste": 0,
+ "limits": "NERO/docs/CLASS_LIMITS.md, get_up: figure box reversals 1, band centroids not applicable"
+}

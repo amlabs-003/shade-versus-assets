@@ -238,7 +238,13 @@
     "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the rise pose of the row.",
     "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the settle pose of the row."
    },
-   "status": "prompts built, not drawn"
+   "status": "drawn and pasted, unjudged",
+   "drawn": {
+    "draws": 1,
+    "frames": 5,
+    "outcome": "pasted",
+    "gate": "not judged, instrument changed mid-row"
+   }
   },
   "DEATH": {
    "frames": 6,

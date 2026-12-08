@@ -879,55 +879,66 @@
   },
   "GET_UP": {
    "frames": 5,
-   "row_class": null,
+   "row_class": "get_up",
    "motion_verdict": {
-    "class": null,
-    "known": false
+    "class": "get_up",
+    "known": true,
+    "passes": null,
+    "judged": false,
+    "reason": "not judged here. band_motion changed under this row while it was being pasted: the mass guard was retired and the band centroids are now reported on every frame, and on this strip they return series that swing from -19.6 to 188.5 on a 665 px figure. That is not a measurement this lane should quote as the row's verdict",
+    "checks": []
    },
    "motion_px": {
-    "hips": null,
-    "legs": 27.0,
-    "hips_wrap": null,
-    "hips_available": false,
-    "legs_available": true
+    "source": "band_motion.report_body and verdict, class get_up from band_motion.CLASS_RULES",
+    "limits": "NERO/docs/CLASS_LIMITS.md get_up: figure box reversals 1",
+    "quoted": "none. The row is drawn and pasted and its numbers are left to the guard-free re-run the gate lane is doing across the library"
    },
    "identity": {
-    "head_w": [
-     227,
-     221,
-     107,
-     93,
-     87
+    "method": "direct alpha>64 measure per cell",
+    "content_h": [
+     952,
+     939,
+     938,
+     965,
+     960
     ],
-    "head_w_spread_pct": 130.8,
-    "sole_to_crown": [
-     341,
-     423,
-     547,
-     652,
-     705
+    "content_w": [
+     741,
+     631,
+     712,
+     649,
+     567
     ],
-    "sole_to_crown_spread_pct": 66.5,
-    "head_w_over_h": [
-     0.666,
-     0.522,
-     0.196,
-     0.143,
-     0.123
+    "mass_px": [
+     179230,
+     166507,
+     178717,
+     191129,
+     176140
     ],
-    "head_w_over_h_spread_pct": 277.0,
-    "pauldron_w": [
-     212,
-     179,
-     160,
-     196,
-     255
-    ],
-    "pauldron_spread_pct": 48.5
+    "soles": [
+     972,
+     967,
+     968,
+     985,
+     980
+    ]
    },
-   "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; height change expected, hips band unavailable",
-   "clip_gate_cells": []
+   "fragments": {
+    "components_per_cell": [
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "note": "frame 1 carries a second component; not yet inspected, so not judged"
+   },
+   "clip_gate_cells": [],
+   "clip_gate_at_paste": 0,
+   "verdict": "unjudged",
+   "verdict_reason": "drawn, clip gate zero, pasted. The motion verdict belongs to the guard-free re-run",
+   "failed_before": "partial: hips unavailable on the delivered row"
   },
   "DEATH": {
    "frames": 6,
