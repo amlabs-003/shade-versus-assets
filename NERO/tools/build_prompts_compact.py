@@ -48,6 +48,14 @@ FULL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prom
 # the Grip clause already states. The longest compact file is now 1811 characters.
 LIMIT = 1812
 
+# The carry is stated in body units because a pixel coordinate is a number the lane ignores: the weapon
+# head's x in the prompt failed to hold the row's horizontal twice on 2026-12-08 while a landmark fixed
+# the same kind of error for height first try. One hand-width is 160 px at the master's scale, measured
+# off the gauntlet on m_f01: the row's first frame puts the head 150 px out, which the parent reads as
+# one hand-width, and the peak at 318 px as about two.
+HAND_PX = 160
+CARRY_FAMILIES = ("doom_axe", "war_hammer")
+
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
 
 # fixed header: identity and surface rules in as few words as will hold. The grip and blade clauses
@@ -60,11 +68,11 @@ HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white 
             "Hands: black plated gauntlets, gold fracture lines, fingers segmented, no bare skin. ")
 
 AXE_GRIP_TWO = ("Grip: both hands closed on the haft, the upper hand in front of the shoulder at "
-                "chest height, weapon carried across the body, head up, never across the face, haft "
+                "chest height, head up, never across the face, haft "
                 "in front of the palms, thumbs on the near side, hands a forearm apart, no open "
                 "hand, haft never crossing a palm. ")
 AXE_GRIP_ONE = ("Grip: one hand closed on the haft under the head, in front of the shoulder at "
-                "chest height, weapon carried across the body, head up, never across the face, "
+                "chest height, head up, never across the face, "
                 "haft in front of the palm, thumb on the near side, the other hand empty and off "
                 "the weapon. ")
 CLAW_GRIP = ("Grip: both hands open and forward at chest height, each claw assembly strapped to its "
@@ -179,6 +187,36 @@ ANGLE_LABEL = {"war_claws": "hand angle"}
 HEAD_LABEL = {"war_claws": "claw tip"}
 
 
+def carry_for(fam_id, anim, i, wx_row):
+    """The row's horizontal in body units, for this frame.
+
+    The cycle rises to a peak and returns to where it started, so the words name the peak frame and
+    this frame's place against it rather than a direction for the whole row. A row whose head starts
+    at 150 px and ends at 156 px returns to its start, not to behind the shoulder, so no frame is told
+    to end up behind anything.
+    """
+    if fam_id not in CARRY_FAMILIES or anim == "IDLE" or len(wx_row) < 2 \
+            or any(w is None for w in wx_row):
+        return ""     # the idle pose is a rest, and its head sits behind the shoulder by its own words
+    peak = max(range(len(wx_row)), key=lambda k: wx_row[k])
+    hw = wx_row[i] / HAND_PX
+    peak_hw = wx_row[peak] / HAND_PX
+    if i == peak:
+        where = "the row's peak"
+    elif i == 0:
+        where = "the row's start"
+    elif i == len(wx_row) - 1:
+        where = "back to the row's start"
+    elif i < peak:
+        where = "on the way out"
+    else:
+        where = "on the way back"
+    noun = "axe head" if fam_id == "doom_axe" else "hammer head"
+    width = "one hand-width" if abs(hw - 1.0) < 0.05 else f"{hw:.1f} hand-widths"
+    return (f"Carry: the {noun}'s centre {width} in front of the chest, {where}; "
+            f"the row peaks at {peak_hw:.1f} at f{peak + 1:02d}, never behind the shoulder. ")
+
+
 def _full_path(fam_id, anim, i):
     return os.path.join(FULL_ROOT, fam_id, f"{anim}_f{i + 1:02d}.txt")
 
@@ -214,7 +252,7 @@ def read_full_values(fam_id, anim, i):
     raise SystemExit(f"no LIMB SPEC line in {rel}")
 
 
-def compact_prompt(fam_id, anim, frames, i, v):
+def compact_prompt(fam_id, anim, frames, i, v, wx_row=None):
     """Render one compact prompt from `v`, the parsed LIMB SPEC line of the full prompt.
 
     Prose that is not a pose number still comes from the family and animation data: the fixed header,
@@ -239,7 +277,8 @@ def compact_prompt(fam_id, anim, frames, i, v):
 
     return (
         f"{head}\n"
-        f"{fam_id} {anim} f{i + 1}/{frames}: {intent_for(fam_id, anim)}.\n"
+        f"{fam_id} {anim} f{i + 1}/{frames}: {intent_for(fam_id, anim)}. "
+        f"{carry_for(fam_id, anim, i, wx_row or [])}\n"
         f"Limb (y is height above the ground line, x from the body centre): {hands}, "
         f"{ANGLE_LABEL.get(fam_id, 'haft')} {v['haft']:+.1f}deg; shoulders "
         f"+{v['sh']:.1f}/+{v['fsh']:.1f} elbows {v['el']:.1f}/{v['fel']:.1f}; "
@@ -308,8 +347,9 @@ def check():
     problems = []
     stale = []
     for fam, anim, frames in rows:
+        wx_row = [read_full_values(fam, anim, k)["wx"] for k in range(frames)]
         for i in range(frames):
-            p = compact_prompt(fam, anim, frames, i, read_full_values(fam, anim, i))
+            p = compact_prompt(fam, anim, frames, i, read_full_values(fam, anim, i), wx_row)
             lengths.append(len(p))
             if len(p) > LIMIT:
                 problems.append(f"{fam} {anim} f{i + 1}: {len(p)} chars")
@@ -362,7 +402,8 @@ def build():
             d = os.path.join(OUT_ROOT, fam)
             os.makedirs(d, exist_ok=True)
             for i in range(frames):
-                text = compact_prompt(fam, anim, frames, i, read_full_values(fam, anim, i))
+                wx_row = [read_full_values(fam, anim, k)["wx"] for k in range(frames)]
+                text = compact_prompt(fam, anim, frames, i, read_full_values(fam, anim, i), wx_row)
                 with open(os.path.join(d, f"{anim}_f{i + 1:02d}.txt"), "w") as fh:
                     fh.write(text + "\n")
                 n += 1
