@@ -730,3 +730,26 @@ replaces. What works, in this order: wait for the composer, let the page settle 
 read the composer length back, and only then click Send. If the composer reads empty after the click
 and the URL is still the root, re-fill and send again; that costs nothing and is not an attempt, and
 it must not be logged as one.
+
+### The carry clause needs a height landmark, not just "head up"
+
+"Head up" is not enough on a frame where the swing is coming back down. On doom_axe WALK f07 the
+numbers put the weapon head at y=703, shoulder height, and the render put it at the thigh with the
+butt up behind: the lane took the horizontal and ignored the vertical. The sentence that fixed it
+first time, on f07 and f08 both:
+
+> Head at or above the shoulder line, never at the hip; blade edge away from the face; both gauntlets
+> closed on the haft, no empty fist.
+
+Use it on any frame where the weapon is returning toward the shoulder, and keep the grip clause beside
+it, because the same frame also produced an empty fist at the chest with one hand off the haft.
+
+### The output aspect is not a function of the prompt, 2026-12-08
+
+Three shapes came back from the same route and the same template in one evening: 1376x1824 portrait
+(f01 grip, 1581 characters; f04, 1574; f05, 1591; f06, 1587; f07 re-roll, 1722), 1632x1344 landscape
+on an earlier composite test, and 1600x1600 square on f08 at 1720 characters. The two longest prompts
+in the row, 1720 and 1722, produced a square and a portrait, so the aspect does not track prompt
+length and cannot be predicted from it. Normalisation is therefore aspect-agnostic: find the figure,
+anchor on its sole and crown, fit the figure to the 1024 square with the sole at y=968 and the body
+axis at x=512, and record the observed shape per frame rather than assuming one for the row.
