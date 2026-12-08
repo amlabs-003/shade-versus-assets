@@ -462,3 +462,55 @@ Deviation recorded: jump/06's blade reads shorter and points down-forward from a
 hand, so the silhouette at that moment is a dagger rather than the long narrow blade
 the rest of the pack shows. The spec line asks for the hand at the hip in the ready
 stance and the drawing holds that; it is noted rather than redrawn.
+
+## Open doubt: folded frames may be placed larger than standing ones (2026-12-08)
+
+Recorded, not fixed. Main's ruling is to finish the pack first and run the scale pass
+after it, because a complete pack with a recorded scale doubt beats an incomplete one
+with perfect scale.
+
+The concern: every frame is scaled so its crown-to-feet equals 422. A folded body -
+a deep crouch, a kneeling or prone frame - is shorter than a standing one, so
+matching that height makes the BODY larger than life, and an animation would show the
+character growing as it crouched.
+
+A first hood-width pass over the 56 frames placed at the time, measured as the widest
+contiguous run in the 80 px below each frame's crown: idle 64-66 px, walk 65-92, run
+78-105, attack_1 76-110, attack_2 56-176, block 88-106, jump 89-110, special_attack
+71-120. The folded rows sit 35 to 60 percent above idle, which is the direction the
+warning describes, but the measure is not trustworthy yet: the band catches shoulders
+and arms on a compressed pose (attack_2/05 at 176 is a shoulder, not a hood).
+
+Plan for the pass, after the pack is complete: build a real hood-width instrument
+(the helmet's widest contiguous run within the first 60 px of the body component),
+validate it on idle and walk - the rows already accepted, reading 64-66 and 65-92 -
+and only then re-place the folded frames against each row's standing frame. Keep
+before and after hood numbers here so the change is auditable.
+
+## special_attack row (10 frames)
+
+Wind-up, coil, launch, dash flight, rising slash, full extension, strike, recoil,
+settle, ready. Every frame's first draw was used; no frame needed a redraw. Each
+frame carries the body plus exactly three fragments, four components, and reads
+270 to 275 degrees of hue at 99.7 to 100 percent in band.
+
+Two instrument changes were needed for this row and only this row:
+
+- special_attack/04 is a horizontal dash, so its body is measured on length, not
+  height. It is listed in C.LYING and scaled on the long axis.
+- 04's dense width includes the blade held out front, which made the height-style
+  dense measure draw the figure about 30 percent small. C.SCALE_FIX carries
+  {("special_attack", 4): 1.42} and run.py passes that factor as body_h at ingest.
+
+Provenance note for 09 and 10: the History sidebar titles were generic ("Drawing
+a void warrior") and the sidebar is shared with other lanes drawing void warrior
+poses. Both frames were filed by reading the thread page and matching the exact
+prompt body, including the fragment sentence and the no-text clause, not by title
+or by recency.
+
+Blade length across the row is not uniform in the drawing: 06 carries the blade
+overhead at full stretch, while 09 lowers it to the hip and the blade points away
+from the camera, measuring about 150 px against 06's far longer span. The shape
+gate passes on every frame (thickness 2.8 to 5.6 px), and the sheet reads as the
+blade moving with the arm rather than changing size, so the row stands with this
+note.
