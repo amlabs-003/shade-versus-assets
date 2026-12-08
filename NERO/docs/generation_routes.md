@@ -395,15 +395,50 @@ Generated frames come back opaque on white; every delivered row in `NERO/anim` i
 new row that is opaque is a defect someone finds in three months. `NERO/tools/matte_sheet.py` does the
 matte, and it has two rules that both protect the drawing rather than just clearing the background.
 
-A near-white region becomes transparent when it is connected to the border, or when it is enclosed and
-at least 120 px, which is a hole in the weapon rather than a highlight. Border connectivity alone was
-not enough, and the first attempt proved it: the crescent's own hollow is enclosed by the blade, the
-haft and the pauldron, so it stayed opaque white and showed as a white pocket the moment the row was
-composited over a dark ground. Looking at a matte on white is how this goes wrong; composite it over
-something dark before calling it done.
+A near-white region becomes transparent when it is connected to the border, or when it is a pocket: an
+enclosed white region that is either at least 120 px or enclosed by dark figure rather than by bright
+glow. Border connectivity alone was not enough, and the first attempt proved it: the crescent's own
+hollow is enclosed by the blade, the haft and the pauldron, so it stayed opaque white and showed as a
+white pocket the moment the row was composited over a dark ground. The master carries 5,759 px of
+enclosed white in 42 regions, and the size rule alone left the small ones behind, so the ring test
+carries them: a highlight sits inside a glow, a hole is enclosed by the weapon. On the doom_axe row the
+ring test kept 0 regions and punched the whole set, 5,759 px on the first frame.
 
-The figure edge keeps a one pixel feather rather than a hard cut, so the row composites without a
-white halo. After matting the doom_axe reference row, 84.9 percent of the sheet is transparent, the
-structural audit still passes with the sole on y=968 and the same silhouette extremes as the opaque
-frames, and 230 opaque near-white pixels remain inside the figure, all in regions of 107 px or less,
-which are the highlights the rule exists to keep.
+The figure edge takes its alpha from luminance rather than a binary cut. The boundary between the
+ground and the figure is grey, around 159, 139, 143 on the blade edge, not white, so a threshold matte
+keeps that grey opaque and the row carries a pale rim: invisible on white, obvious on anything dark.
+Each boundary pixel is read as the figure's own colour blended with white, P = a*C + (1-a)*255, with C
+taken from the nearest solidly interior pixel and a solved per channel, and the pixel keeps C rather
+than the blend. A rule that keeps a pixel at full alpha when it is brighter than its neighbour does not
+work here, because a blend towards white is always brighter than the colour behind it: that version
+feathered 581 px on the first frame and left the rim in place, this one feathers 12,351.
+
+Measured on the doom_axe reference row, 84.9 percent of the sheet is transparent and the structural
+audit passes with the sole on y=968 and the same silhouette extremes as the opaque frames. Over a dark
+ground the pale rim on the first frame went from 405 boundary pixels to 18, 4.78 to 0.20 percent of the
+boundary, and the crescent's hollow reads as ground in all six frames.
+
+## One mask, one number
+
+On a compact head, every head measure the gate reports comes from the compositor's own head mask
+(`NERO/tools/hand_locator.py`), which is the mask the repair cuts and pastes: overlap, area, length,
+extent across the haft, and the width the body normalisation uses. The gate's own box is clipped at the
+shoulder spikes and drops about 40 percent of the head, which is exactly the part the repair replaces,
+so measuring overlap through one mask and area through another is how a repaired frame read 1.10 on
+area while the compositor read 0.999 on the same pixels. Blade rows stay on the box, because the
+locator's mask is defined for a compact head at the socket and would clip a long blade.
+
+Two of those measures needed their definition fixed when they met a real row. Both causes are recorded
+here so nobody re-derives them.
+
+The extents are the 1 and 99 percentile span, not max minus min. Two fits of the same head differ by
+about a thousand boundary pixels of sliver, which leaves area, length and overlap agreeing to one
+percent while moving max minus min by tens of pixels: that read as a 25 percent change in head width on
+frames whose area agreed to one percent. At 0.5 and 99.5 the spread was still 1.8 percent on a frame
+whose 1 to 99 spread was 0.6 percent, so the cut is 1 and 99.
+
+The head width is normalised by the figure's height, not by a scan line at the shoulder. On a compact
+rest pose the weapon sits at shoulder height, so that row holds the crescent and the pauldron as well as
+the torso: the widest-run reading moved 17 percent and the raw reading 28 percent across one idle row
+whose figure height moved 1.8 percent. A denominator that noisy cannot carry a 5 percent gate. The
+shoulder span is still printed for reference.

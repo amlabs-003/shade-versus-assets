@@ -46,6 +46,10 @@ sys.path.insert(0, HERE)
 import nero_data as D
 import limb_spec
 import head_box
+try:
+    import hand_locator as HL
+except Exception:  # pragma: no cover
+    HL = None
 
 FRAME = 1024
 BASELINE = 968
@@ -188,13 +192,97 @@ def _place(mask, info, ref, angle, dx=0, dy=0):
     return out
 
 
+def _warp(mask, socket, master_socket, dtheta):
+    """The compositor's normalisation: rotate by -dtheta about the socket, put it on the master's."""
+    th = np.radians(-dtheta)
+    R = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
+    ys, xs = np.where(mask)
+    pts = np.stack([xs, ys], axis=1).astype(float) - np.array(socket)
+    pts = pts @ R.T + np.array(master_socket)
+    out = np.zeros(mask.shape, dtype=bool)
+    xi = np.round(pts[:, 0]).astype(int)
+    yi = np.round(pts[:, 1]).astype(int)
+    ok = (xi >= 0) & (xi < mask.shape[1]) & (yi >= 0) & (yi < mask.shape[0])
+    out[yi[ok], xi[ok]] = True
+    return out
+
+
+def head_geometry(mask, haft_deg, lo=1.0, hi=99.0):
+    """Area and extent of a head mask, measured along its own haft.
+
+    The extents are the 1 and 99 percentile span, not max minus min. A mask is a pixel set: two fits
+    of the same head differ by about a thousand boundary pixels of sliver, which leaves the area, the
+    length and the overlap agreeing to one percent while moving max minus min by tens of pixels (25
+    percent on one frame). At 0.5 and 99.5 the spread was still 1.8 percent on a frame whose 1 to 99
+    spread was 0.6 percent, so the cut is 1 and 99: both settings agree, and the wider one keeps the
+    tail out.
+    """
+    ys, xs = np.where(mask)
+    if not len(xs):
+        return None
+    th = np.radians(haft_deg or 0.0)
+    u = np.array([np.cos(th), np.sin(th)])
+    v = np.array([-np.sin(th), np.cos(th)])
+    pts = np.stack([xs, ys], axis=1).astype(float)
+    along = pts @ u
+    across = pts @ v
+    return dict(area=int(len(xs)),
+                length=float(np.percentile(along, hi) - np.percentile(along, lo)),
+                across=float(np.percentile(across, hi) - np.percentile(across, lo)),
+                width=float(along.max() - along.min()), height=float(across.max() - across.min()))
+
+
+def head_overlap(frame, master, master_mask=None, master_info=None):
+    """Overlap measured through the compositor's own head mask, which is the mask the repair cuts and
+    pastes. The gate's own box clips the head at the shoulder spikes and drops the part of the blade
+    the repair replaces, so a number taken through the box disagrees with the compositor about a row
+    that is in fact the same repair. One mask, one number.
+    """
+    if HL is None:
+        return None, "hand_locator not importable", None
+    try:
+        if master_mask is None:
+            master_mask, master_info = HL.head_mask(master, "master")
+        r = HL.head_mask_for(frame, master, name="frame", master_name="master")
+    except Exception as e:  # a refusal names the frame and the box
+        return None, f"{type(e).__name__}: {e}", None
+    Q = _warp(r["mask"], r["socket"], r["master_socket"], r["dtheta_deg"])
+    inter = np.logical_and(Q, master_mask).sum()
+    union = np.logical_or(Q, master_mask).sum()
+    return (float(inter) / float(union) if union else 0.0), dict(
+        dtheta_deg=round(r["dtheta_deg"], 2), head_px=r["head_px"],
+        master_head_px=r["master_head_px"], socket=[round(v, 1) for v in r["socket"]],
+        master_socket=[round(v, 1) for v in r["master_socket"]],
+        geom=head_geometry(Q, (master_info or {}).get("haft_deg"))), Q
+
+
 def shoulder_span(a):
-    """Width of the figure at the shoulder line, used to normalise the head width to the body."""
+    """Width of the figure at the shoulder line.
+
+    Kept for the record and no longer used as a gate denominator. On a compact rest pose the weapon
+    sits at shoulder height, so the row at that line holds the crescent and the pauldron as well as
+    the torso: the widest-run reading moved 17 percent and the raw reading 28 percent across one
+    idle row whose figure height moved 1.8 percent. A denominator that noisy cannot carry a 5
+    percent gate.
+    """
     mask = a[:, :, 3] >= ALPHA_MIN
     y = int(BASELINE - SHOULDER_Y)
     band = mask[max(0, y - 6):y + 7]
     xs = np.where(band.any(axis=0))[0]
     return float(xs.max() - xs.min()) if len(xs) else 0.0
+
+
+def figure_span(a):
+    """Height of the figure: the body scale the head width is normalised by.
+
+    It is the only body measure that stayed still across the row (1.8 percent spread), and it is a
+    measurement of the character rather than of whatever happens to be at one scan line.
+    """
+    mask = a[:, :, 3] >= ALPHA_MIN
+    ys, xs = np.where(mask)
+    if not len(ys):
+        return 0.0
+    return float(ys.max() - ys.min())
 
 
 def run(family, anim, path=None):
@@ -259,8 +347,26 @@ def run(family, anim, path=None):
         return out
 
     compact = cls["name"] == "compact_head"
-    m_shoulder = shoulder_span(frames[0])
-    m_ratio = (infos[0]["width"] / m_shoulder) if m_shoulder else 0.0
+    # one mask, one number: on a compact head every head measure (overlap, area, length, extent,
+    # width) is taken through the compositor's own head mask, which is the mask the repair cuts and
+    # pastes. Measuring overlap through one mask and area through another is how a repaired frame
+    # came to read 1.10 on area while the compositor read 0.999 on the same pixels.
+    master_mask = master_info = None
+    master_geom = None
+    if HL is not None and compact:
+        try:
+            master_mask, master_info = HL.head_mask(frames[0], "master", prefer=prefer, anim=anim)
+            master_geom = head_geometry(master_mask, master_info.get("haft_deg"))
+        except Exception as e:
+            out["notes"].append(f"hand_locator refused the master ({type(e).__name__}: {e}); "
+                                f"the head measures fall back to the gate's own box")
+    elif HL is not None:
+        out["notes"].append("blade class: the head measures stay on the gate's own box, because "
+                            "hand_locator's head mask is defined for a compact head at the socket "
+                            "and would clip a long blade")
+    m_shoulder = figure_span(frames[0])
+    m_head_width = master_geom["across"] if master_geom else infos[0]["width"]
+    m_ratio = (m_head_width / m_shoulder) if m_shoulder else 0.0
     master = _place(heads[0], infos[0], None, 0.0)
     for i in range(1, len(frames)):
         if heads[i] is None:
@@ -274,12 +380,26 @@ def run(family, anim, path=None):
         else:
             angle = infos[i]["angle"] - infos[0]["angle"]
         iou, adx, ady = _best_place(heads[i], infos[i], master, angle)
+        hl_iou, hl_info, hl_mask = (None, None, None)
+        if master_mask is not None:
+            hl_iou, hl_info, hl_mask = head_overlap(frames[i], frames[0], master_mask, master_info)
+        if hl_iou is not None:
+            iou = hl_iou
+        geom = hl_info.get("geom") if hl_info else None
         area = infos[i]["area"] / float(infos[0]["area"])
         dlen = infos[i]["length"] / infos[0]["length"] - 1.0
         dwid = infos[i]["across"] / infos[0]["across"] - 1.0
+        head_width = infos[i]["width"]
+        measures_through = "gate_box"
+        if geom and master_geom:
+            area = geom["area"] / float(master_geom["area"])
+            dlen = geom["length"] / master_geom["length"] - 1.0
+            dwid = geom["across"] / master_geom["across"] - 1.0
+            head_width = geom["across"]
+            measures_through = "hand_locator"
         adeg = abs(np.degrees(angle))
-        sh = shoulder_span(frames[i])
-        ratio = (infos[i]["width"] / sh) if sh else 0.0
+        sh = figure_span(frames[i])
+        ratio = (head_width / sh) if sh else 0.0
         wdel = (ratio / m_ratio - 1.0) if m_ratio else 0.0
         ht = None if not (h0 and hi and h0["thickness"]) else hi["thickness"] / h0["thickness"]
         hv = None if not (h0 and hi and h0.get("vs_forearm") is not None
@@ -291,10 +411,14 @@ def run(family, anim, path=None):
                    haft_vs_forearm=None if not hi or hi.get("vs_forearm") is None else round(hi["vs_forearm"], 1),
                    haft_vs_forearm_delta=None if hv is None else round(hv, 2),
                    align_offset=[int(adx), int(ady)],
+                   overlap_through="hand_locator" if hl_iou is not None else "gate_box",
+                   hl=hl_info,
                    axis_deg=round(adeg, 2), length=round(infos[i]["length"], 1),
                    length_delta=round(dlen, 4), across=round(infos[i]["across"], 1),
-                   width_delta=round(dwid, 4), head_width=round(infos[i]["width"], 1),
-                   shoulder_span=round(sh, 1), width_over_shoulder=round(ratio, 4),
+                   width_delta=round(dwid, 4), head_width=round(head_width, 1),
+                   measures_through=measures_through,
+                   figure_span=round(sh, 1), width_over_figure=round(ratio, 4),
+                   shoulder_span_for_reference=round(shoulder_span(frames[i]), 1),
                    box=[int(v) for v in infos[i]["box"]])
         out["per_frame"].append(row)
         def fail(measure, text, value, limit):
@@ -303,8 +427,9 @@ def run(family, anim, path=None):
                 dict(measure=measure, text=text, value=round(float(value), 4), limit=limit))
 
         if iou < cls["iou_min"]:
-            fail("overlap", f"head overlap {iou:.3f} against the master, under {cls['iou_min']}",
-                 iou, cls["iou_min"])
+            fail("overlap", f"head overlap {iou:.3f} against the master through "
+                            f"{'the compositor mask' if hl_iou is not None else 'the gate box'}, "
+                            f"under {cls['iou_min']}", iou, cls["iou_min"])
         if abs(area - 1.0) > cls["area_tol"]:
             fail("area", f"head area {area:.2f} of the master, outside "
                          f"{int(cls['area_tol'] * 100)} percent", area, cls["area_tol"])
@@ -317,11 +442,11 @@ def run(family, anim, path=None):
                                f"own forearm, over {cls.get('haft_vs_forearm_tol_deg', 6.0)}",
                  hv, cls.get("haft_vs_forearm_tol_deg", 6.0))
         if compact:
-            if abs(wdel) > cls["width_over_shoulder_tol"]:
-                fail("width_over_shoulder",
-                     f"head width over shoulder span {ratio:.3f} against the master's "
-                     f"{m_ratio:.3f}, outside {int(cls['width_over_shoulder_tol'] * 100)} percent",
-                     wdel, cls["width_over_shoulder_tol"])
+            wtol = cls.get("width_over_figure_tol", cls.get("width_over_shoulder_tol", 0.05))
+            if abs(wdel) > wtol:
+                fail("width_over_figure",
+                     f"head width over figure height {ratio:.3f} against the master's "
+                     f"{m_ratio:.3f}, outside {int(wtol * 100)} percent", wdel, wtol)
             if abs(dlen) > cls["length_tol"]:
                 fail("length", f"head length {dlen:+.1%} of the master, outside "
                                f"{int(cls['length_tol'] * 100)} percent", dlen, cls["length_tol"])

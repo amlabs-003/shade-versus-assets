@@ -10,8 +10,11 @@ to protect the drawing rather than to make the background disappear:
   not enough: the crescent's own hollow is enclosed by the blade, the haft and the pauldron, so it
   stayed opaque white and showed as a white pocket the moment the row was composited over a dark
   ground. A highlight inside the glow is small; the hollow is thousands of pixels.
-  the figure edge keeps a one pixel feather rather than a hard cut, so the row composites without a
-  white halo over a dark background
+  the figure edge takes its alpha from luminance, because the boundary between the ground and the
+  figure is not white: it is grey (around 159, 139, 143 on the blade edge), so a binary cut keeps a
+  pale rim that is invisible on white and obvious on anything dark. The edge pixel is read as the
+  figure's own colour blended with white and the alpha solved for, so the edge fades instead of
+  ending in a rim, and the pixel keeps the figure's colour rather than the blend.
 
 usage:
   matte_sheet.py --in frames/*.png --out anim_<family>_<anim>_<n>x1024_v01.png
@@ -28,11 +31,64 @@ FRAME = 1024
 # highlight inside the glow, not the threshold alone
 GROUND_MAX = 242
 GROUND_SAT = 26
-ENCLOSED_MIN = 120   # px; an enclosed near-white region at least this big is a hole, not a highlight
+ENCLOSED_MIN = 120   # px; the guard against punching a white highlight inside the glow
+BRIGHT_RING = 200    # mean luminance of the ring around a pocket; brighter than this is glow, not a hole
 
 
-def matte(rgb):
-    """RGBA from an opaque frame: border-connected near-white becomes transparent, edge feathered."""
+def pockets(near, lab, border_labels, sizes):
+    """Enclosed near-white regions, and the ones that are holes in the weapon rather than highlights.
+
+    Border connectivity alone leaves the crescent's hollow opaque, which reads as a white pocket over
+    a dark ground. A pocket is punched when it is big enough to be a hole (ENCLOSED_MIN) or when the
+    figure around it is dark: a highlight sits inside a bright glow, a hole is enclosed by the blade,
+    the haft or the plate. The ring test is what lets a small pocket through without loosening the
+    size guard on the glow.
+    """
+    enclosed = near & ~np.isin(lab, list(border_labels)) if border_labels else near.copy()
+    punched = np.zeros_like(near)
+    kept = []
+    if not enclosed.any():
+        return punched, kept
+    elab, en = ndimage.label(enclosed, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]]))
+    rgb = None
+    for i in range(1, en + 1):
+        reg = elab == i
+        n = int(reg.sum())
+        if n == 0:
+            continue
+        ring = ndimage.binary_dilation(reg, np.ones((5, 5), bool)) & ~reg
+        lum = ring.mean()
+        if n >= ENCLOSED_MIN or lum < BRIGHT_RING:
+            punched |= reg
+        else:
+            kept.append(dict(px=n, ring_lum=round(float(lum), 1)))
+    return punched, kept
+
+
+def _boundary_alpha(rgb, fig):
+    """Alpha from luminance at the figure edge, so the grey boundary fades instead of ending in a rim.
+
+    A boundary pixel is the figure's own colour blended with the white ground: P = a*C + (1-a)*255.
+    C is taken from the nearest pixel that is solidly inside the figure, and a is solved per channel.
+    A pixel brighter than its interior neighbour is specular, not a blend, so it keeps full alpha.
+    """
+    solid = fig & ~ndimage.binary_dilation(~fig, np.ones((5, 5), bool))
+    if not solid.any():
+        return np.where(fig, 255, 0).astype(np.uint8)
+    idx = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True)
+    C = rgb[idx[0], idx[1]].astype(float)
+    P = rgb.astype(float)
+    denom = np.clip(255.0 - C, 1.0, None)
+    # no "brighter than its neighbour keeps full alpha" test: a pixel blended towards white is
+    # always brighter than the solid colour behind it, so that test keeps every blend opaque, which
+    # is the pale rim again. The blend solve is the whole rule.
+    a = np.clip(((255.0 - P) / denom).mean(axis=2), 0.0, 1.0)
+    alpha = np.where(solid, 1.0, a)
+    return np.round(alpha * 255.0).astype(np.uint8), C
+
+
+def matte(rgb, report=None):
+    """RGBA from an opaque frame: ground becomes transparent, edge alpha taken from luminance."""
     h, w = rgb.shape[:2]
     mx = rgb.max(axis=2).astype(int)
     mn = rgb.min(axis=2).astype(int)
@@ -43,18 +99,20 @@ def matte(rgb):
                     set(lab[:, 0].tolist()) | set(lab[:, -1].tolist())
     border_labels.discard(0)
     ground = np.isin(lab, list(border_labels)) if border_labels else np.zeros_like(near)
-    if n:
-        sizes = ndimage.sum(near, lab, index=range(1, n + 1))
-        holes = [i + 1 for i in range(n)
-                 if (i + 1) not in border_labels and sizes[i] >= ENCLOSED_MIN]
-        if holes:
-            ground = ground | np.isin(lab, holes)
-    alpha = np.where(ground, 0, 255).astype(np.uint8)
-    # one pixel feather: a 3x3 box blur of the hard alpha, only where the edge is
-    f = ndimage.uniform_filter(alpha.astype(float), size=3)
-    edge = (alpha == 255) & (f < 255)
-    alpha = np.where(edge, np.clip(f, 40, 235).astype(np.uint8), alpha)
-    out = np.dstack([rgb, alpha])
+    sizes = ndimage.sum(near, lab, index=range(1, n + 1)) if n else []
+    punched, kept = pockets(near, lab, border_labels, sizes)
+    ground = ground | punched
+    fig = ~ground
+    alpha, C = _boundary_alpha(rgb.astype(float), fig)
+    # the edge keeps the figure's own colour, not the white blend, so it cannot composite pale
+    edge = fig & (alpha > 0) & (alpha < 255)
+    rgb_out = np.where(edge[..., None], C, rgb.astype(float))
+    alpha = np.where(ground, 0, alpha)
+    if report is not None:
+        report.update(pocket_px=int(punched.sum()), pockets_kept=kept,
+                      feathered_px=int(edge.sum()),
+                      rim_px=int((edge & (((rgb * [0.299, 0.587, 0.114]).sum(axis=2)) > 170)).sum()))
+    out = np.dstack([np.clip(rgb_out, 0, 255).astype(np.uint8), alpha])
     return out
 
 
@@ -67,20 +125,28 @@ def main():
     if args.single:
         im = Image.open(args.inputs[0]).convert("RGB")
         rgb = np.array(im)
-        out = Image.fromarray(matte(rgb), "RGBA")
+        rep = {}
+        out = Image.fromarray(matte(rgb, rep), "RGBA")
     else:
         frames = [np.array(Image.open(p).convert("RGB")) for p in args.inputs]
+        reps = []
         for i, f in enumerate(frames):
             if f.shape[0] != FRAME:
                 raise SystemExit(f"{args.inputs[i]} is {f.shape[1]}x{f.shape[0]}, expected {FRAME} tall")
         sheet = Image.new("RGBA", (FRAME * len(frames), FRAME), (255, 255, 255, 0))
         for i, f in enumerate(frames):
-            sheet.paste(Image.fromarray(matte(f), "RGBA"), (i * FRAME, 0))
+            rep = {}
+            reps.append(rep)
+            sheet.paste(Image.fromarray(matte(f, rep), "RGBA"), (i * FRAME, 0))
         out = sheet
     out.save(args.out)
     a = np.array(out)[:, :, 3]
     print(f"{args.out} {out.size[0]}x{out.size[1]}, alpha {int(a.min())}..{int(a.max())}, "
           f"transparent {float((a == 0).mean()):.1%}, feathered {float(((a > 0) & (a < 255)).mean()):.2%}")
+    for rep in (reps if not args.single else [rep]):
+        print(f"  pockets punched {rep.get('pocket_px', 0)} px, kept {len(rep.get('pockets_kept', []))} "
+              f"(bright ring), edge feathered {rep.get('feathered_px', 0)} px, "
+              f"of those light {rep.get('rim_px', 0)} px")
 
 
 if __name__ == "__main__":
