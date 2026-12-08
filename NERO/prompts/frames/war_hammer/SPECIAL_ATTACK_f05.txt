@@ -1,12 +1,12 @@
 NERO gameplay frame, one pose only: War Hammer SPECIAL_ATTACK, frame 5 of 10
-Limb spec 069695bc5217 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 007cae8b1bcd (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for SPECIAL_ATTACK: two-handed guard: lead hand under the head, rear hand a third of the way up the haft, hands about a forearm apart, head above shoulder height, edge forward
+Animation context for SPECIAL_ATTACK: two-handed guard: lead hand under the head, rear hand further along the same haft line toward the butt, hands about a forearm apart, head above shoulder height, edge forward
 
 POSE: turn.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=222 y=756, rear hand x=255 y=559, hands a forearm apart on the haft, haft -9.5 degrees from vertical; near arm: shoulder +51.3 raised forward, elbow 75.2 flexed; far arm: shoulder +51.3, elbow 75.2; hip 18.7 flexed, knee 27.9 flexed, head pitched +2.8; front foot 68 px ahead of the body centre line, back foot -64 px behind it, weight over the front foot; weapon head at x=210 px from the body centre line, y=825 px above the ground line, travelling +149 px horizontally and +65 px vertically from the previous frame.

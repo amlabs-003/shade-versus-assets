@@ -30,12 +30,13 @@ GUARD_CTX = {
     "WALK": "two hands on the haft, guard carried lower than the attack rows, head up and forward",
     "RUN": "two hands on the haft, guard carried lower than the attack rows, head up and forward, "
            "edge clear of the body",
-    "ATTACK_1": "two-handed guard: lead hand under the head, rear hand a third of the way up the haft, "
-                "hands about a forearm apart, head above shoulder height, edge forward",
-    "ATTACK_2": "two-handed guard: lead hand under the head, rear hand a third of the way up the haft, "
-                "hands about a forearm apart, head above shoulder height, edge forward",
-    "SPECIAL_ATTACK": "two-handed guard: lead hand under the head, rear hand a third of the way up the "
-                      "haft, hands about a forearm apart, head above shoulder height, edge forward",
+    "ATTACK_1": "two-handed guard: lead hand under the head, rear hand further along the same haft line "
+                "toward the butt, hands about a forearm apart, head above shoulder height, edge forward",
+    "ATTACK_2": "two-handed guard: lead hand under the head, rear hand further along the same haft line "
+                "toward the butt, hands about a forearm apart, head above shoulder height, edge forward",
+    "SPECIAL_ATTACK": "two-handed guard: lead hand under the head, rear hand further along the same haft "
+                      "line toward the butt, hands about a forearm apart, head above shoulder height, "
+                      "edge forward",
 }
 # A family's own stance words, where its stance is not the axe group's. The numbers live in
 # NERO/manifests/stance_manifest.json; these are the plain words that carry the pose, because the lane

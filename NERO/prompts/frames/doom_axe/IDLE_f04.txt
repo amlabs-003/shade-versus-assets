@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Doom Axe IDLE, frame 4 of 6
-Limb spec 305647380c03 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 57fd45a9f642 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for IDLE: shoulder rest: the head rests behind the shoulder at or above the shoulder line, both hands on the haft, the lead hand in front of the shoulder at chest height and the rear hand further down the haft toward the butt, the haft runs from the head behind the shoulder forward and down to a butt in front of the hip, one haft, one head, one butt
 
 POSE: small weight shift.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=-4 y=647, rear hand x=85 y=468, hands a forearm apart on the haft, haft -26.3 degrees from vertical; near arm: shoulder +25.4 raised forward, elbow 111.0 flexed; far arm: shoulder +25.4, elbow 111.0; hip 16.6 flexed, knee 23.4 flexed, head pitched +12.6; front foot 59 px ahead of the body centre line, back foot -59 px behind it, weight over the front foot; weapon head at x=-62 px from the body centre line, y=764 px above the ground line, travelling -4 px horizontally and -1 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=145 y=699, rear hand x=334 y=634, hands a forearm apart on the haft, haft -26.3 degrees from vertical; near arm: shoulder +25.4 raised forward, elbow 111.0 flexed; far arm: shoulder +25.4, elbow 111.0; hip 16.6 flexed, knee 23.4 flexed, head pitched +12.6; front foot 59 px ahead of the body centre line, back foot -59 px behind it, weight over the front foot; weapon head at x=-136 px from the body centre line, y=796 px above the ground line, travelling +3 px horizontally and +2 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

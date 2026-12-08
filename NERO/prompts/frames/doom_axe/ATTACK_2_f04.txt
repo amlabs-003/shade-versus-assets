@@ -1,12 +1,12 @@
 NERO gameplay frame, one pose only: Doom Axe ATTACK_2, frame 4 of 8
-Limb spec 305647380c03 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 57fd45a9f642 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for ATTACK_2: two-handed guard: lead hand under the head, rear hand a third of the way up the haft, hands about a forearm apart, head above shoulder height, edge forward
+Animation context for ATTACK_2: two-handed guard: lead hand under the head, rear hand further along the same haft line toward the butt, hands about a forearm apart, head above shoulder height, edge forward
 
 POSE: wide arc.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=228 y=742, rear hand x=220 y=542, hands a forearm apart on the haft, haft +2.2 degrees from vertical; near arm: shoulder +58.4 raised forward, elbow 74.5 flexed; far arm: shoulder +58.4, elbow 74.5; hip 19.4 flexed, knee 28.1 flexed, head pitched +5.4; front foot 69 px ahead of the body centre line, back foot -65 px behind it, weight over the front foot; weapon head at x=231 px from the body centre line, y=812 px above the ground line, travelling +133 px horizontally and +64 px vertically from the previous frame.

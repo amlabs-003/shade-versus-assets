@@ -241,6 +241,32 @@ def carry_class(family, anim):
     return fam.get("carry_class", HAFT_LIMIT_MEASURE)
 
 
+def grip_geometry(family, anim):
+    """The measured line the hands lie on, when a family declares one.
+
+    The approved master does not carry the haft at the angle a hand offset assumes: the grip sits 297 px
+    along the rendered haft from the head centre at 19 degrees below horizontal, which is +281 px
+    forward and 96 px below the head. Deriving the hands down a line from vertical put them on the
+    wrong side of the body - behind the centre line, and the rear hand past the head end of the haft,
+    off the weapon. So a family may declare the measured line, in the animation's values first and then
+    on the family block, and a family that declares nothing keeps the haft-angle derivation it already
+    has. Declared per family so the default changes no other family's numbers.
+    """
+    st = stance(family, anim) or {}
+    g = (st.get("values") or {}).get("grip")
+    if not g:
+        g = ((_STANCE.get("families") or {}).get(family) or {}).get("grip")
+    if not g:
+        return None
+    try:
+        along = float(g["along_px"])
+        below = float(g["below_horizontal_deg"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    rad = math.radians(below)
+    return (along * math.cos(rad), -along * math.sin(rad))
+
+
 def carry_failures(tag, s, family):
     """The head-below-hands measure: what a rest whose head hangs below the grip has to satisfy.
 
@@ -455,6 +481,15 @@ def _row_params(anim, frames, family):
     key = (anim, frames, family)
     if key in _ROW_CACHE:
         return _ROW_CACHE[key]
+    declared = profile(anim, family).get("boost")
+    if declared:
+        # a rest row rocks as declared instead of being widened to the locomotion travel floor: the
+        # floor exists so a walk or a run cannot be too still to animate, and an idle is not that
+        boost = float(declared)
+        ys = [g[1] for g in _raw_geometry(anim, frames, family, boost)]
+        shift = max(0.0, int(profile(anim, family)["floor"]) - min(ys))
+        _ROW_CACHE[key] = (boost, shift)
+        return boost, shift
     raw = _raw_geometry(anim, frames, family, 1.0)
     xs = [g[0] for g in raw]
     ys = [g[1] for g in raw]
@@ -566,7 +601,20 @@ def _spec(anim, frames, family, i, boost, shift=0.0):
         wy = max(wy, int(prof["floor"]))
         lead_x = int(round(wx - math.sin(rad) * LEAD_OFFSET))
         lead_y = int(round(wy - math.cos(rad) * LEAD_OFFSET))
-    if hands == 2:
+    grip = grip_geometry(family, anim)
+    if grip:
+        # the hands lie on the measured haft line, forward and slightly below the head, and the rear
+        # hand further along that same line toward the butt
+        lead_x = int(round(wx + grip[0]))
+        lead_y = int(round(wy + grip[1]))
+        gx, gy = math.hypot(grip[0], grip[1]), 0.0
+        ux, uy = grip[0] / gx, grip[1] / gx
+        if hands == 2:
+            rear_x = int(round(lead_x + ux * REAR_OFFSET))
+            rear_y = int(round(lead_y + uy * REAR_OFFSET))
+        else:
+            rear_x = rear_y = None
+    elif hands == 2:
         rear_x = int(round(lead_x - math.sin(rad) * REAR_OFFSET))
         rear_y = int(round(lead_y - math.cos(rad) * REAR_OFFSET))
     else:
@@ -715,7 +763,14 @@ def gates(anim, frames, family):
             if not (40 <= gap <= 120):
                 out.append(f"{tag}: lead hand {gap} px under the head, outside 40 to 120 px")
             if s["hands"] == 2:
-                if s["lead_y"] - s["rear_y"] < MIN_HAND_GAP:
+                if grip_geometry(family, anim):
+                    # on a near-horizontal haft the rear hand is behind the lead hand, not below it, so
+                    # the measure is how far apart the hands are, not how far one sits under the other
+                    apart = math.hypot(s["lead_x"] - s["rear_x"], s["lead_y"] - s["rear_y"])
+                    if apart < MIN_HAND_GAP:
+                        out.append(f"{tag}: hands only {apart:.0f} px apart on the haft, under "
+                                   f"{MIN_HAND_GAP} px")
+                elif s["lead_y"] - s["rear_y"] < MIN_HAND_GAP:
                     out.append(f"{tag}: rear hand not below the lead hand on the haft")
     if anim in ("ATTACK_1", "ATTACK_2", "SPECIAL_ATTACK") and family in AXE_FAMILIES:
         if not (25.0 <= specs[0]["haft"] <= 45.0):
@@ -737,7 +792,7 @@ def gates(anim, frames, family):
                            f"guard, so the edge cannot face the direction of travel")
     if row_pose_duplicates(anim, frames, family):
         out.append(f"{family} {anim}: two frames share a pose")
-    if "lead_anchor" in profile(anim, family):
+    if "lead_anchor" in profile(anim, family) or "boost" in profile(anim, family):
         # a rest pose rocks instead of travelling, so it is gated on the rock, the settle and the
         # head clearing the shoulder line, not on the travel floor
         s = row_span(anim, frames, family)
