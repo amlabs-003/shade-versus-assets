@@ -166,7 +166,7 @@
       "video": "video/special_attack.mp4"
     },
     "victory": {
-      "frames": 0,
+      "frames": 6,
       "fps": 8,
       "loop": false,
       "hold_last_frame": false,
@@ -254,12 +254,13 @@
   },
   "pack_complete": false,
   "status": {
-    "frames_placed": 64,
+    "frames_placed": 70,
     "frames_expected": 80,
     "animations_complete": [
       "attack_1",
       "attack_2",
       "jump",
+      "victory",
       "fall",
       "get_up",
       "death"
@@ -272,9 +273,7 @@
       "block",
       "special_attack"
     ],
-    "animations_not_started": [
-      "victory"
-    ],
+    "animations_not_started": [],
     "per_animation": {
       "idle": {
         "expected_frames": 6,
@@ -348,16 +347,9 @@
       },
       "victory": {
         "expected_frames": 6,
-        "present_frames": 0,
-        "complete": false,
-        "missing_slots": [
-          "01",
-          "02",
-          "03",
-          "04",
-          "05",
-          "06"
-        ]
+        "present_frames": 6,
+        "complete": true,
+        "missing_slots": []
       },
       "fall": {
         "expected_frames": 4,
