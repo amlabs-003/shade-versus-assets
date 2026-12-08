@@ -184,7 +184,14 @@ def check_derived():
     lane_tools = os.path.join(N, "weapons", "shadow_blade", "tools")
     if lane_tools not in sys.path:
         sys.path.insert(0, lane_tools)
-    import build_weapon_frame_prompts as G
+    try:
+        import build_weapon_frame_prompts as G
+    except Exception as exc:
+        # The generator is the other lane's, and it is the only thing that can re-derive these
+        # numbers. A traceback here would land after the rest of the report and take the exit code
+        # with it; a silent skip would let the check pass without running. So it is a named failure.
+        return 0, [("derived", "-", "cannot run", f"import failed from {os.path.relpath(lane_tools)}",
+                    f"{type(exc).__name__}: {exc}")]
 
     bad = []
     checked = 0
