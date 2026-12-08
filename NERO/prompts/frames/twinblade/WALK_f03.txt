@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for WALK: weapon carried level across the body
 
 POSE: passing.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=404 y=677, rear hand x=333 y=490, hands a forearm apart on the haft, haft +20.9 degrees from vertical; near arm: shoulder +23.6 raised forward, elbow 87.0 flexed; far arm: shoulder +23.6, elbow 87.0; hip 19.6 flexed, knee 30.3 flexed, head pitched +6.6; front foot 77 px ahead of the body centre line, back foot -77 px behind it, weight over the front foot; weapon head at x=429 px from the body centre line, y=742 px above the ground line, travelling +62 px horizontally and +57 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=382 y=677, rear hand x=311 y=490, hands a forearm apart on the haft, haft +20.9 degrees from vertical; near arm: shoulder +23.6 raised forward, elbow 87.0 flexed; far arm: shoulder +23.6, elbow 87.0; hip 19.6 flexed, knee 30.3 flexed, head pitched +6.6; front foot 77 px ahead of the body centre line, back foot -77 px behind it, weight over the front foot; weapon head at x=407 px from the body centre line, y=742 px above the ground line, travelling +58 px horizontally and +57 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
