@@ -1,0 +1,277 @@
+# Gap audit: every row in the pack, and the order to spend the pool in
+
+Written 2026-12-08 at 20:40 EET, before the midnight reset. It answers one question: of the 104 rows the
+brief asks for, which are delivered, which are missing, and where do the 210 image calls go first.
+
+## How each line was measured
+
+- Frame counts per animation come from `NERO/manifests/rig_manifest.json`, not from the sheets.
+- Every delivered sheet was run through `NERO/tools/weapon_gate.py` tonight, in one sweep, and the fail
+  count and the dominant failing measure are recorded per row. The sweep is `NERO/tools/gap_sweep.py`,
+  which reproduces these numbers for anyone reading them.
+- Repair and matte history comes from the git log, not from memory: the alpha-only re-matte (0ab12ff),
+  the edge colour pass (5b33da5), and the one frame-level fix (5d35e8c).
+- The three undelivered void_spear attack rows were rebuilt tonight from the raw takes in `/downloads`
+  with `build_anim_sheets.py` and compared byte for byte against the previews that were committed and
+  then removed at 07:24.
+
+## The pack in numbers
+
+| | rows | frames |
+| --- | --- | --- |
+| the brief | 104 | 640 |
+| delivered | 26 | 156 |
+| drawn, not delivered | 3 | 24 |
+| not drawn | 75 | 460 |
+
+The gate passes 3 of the 26 delivered rows: doom_axe IDLE, void_spear DEATH, void_spear FALL. The other
+23 fail, and every one of them fails on the blade-class measures (head overlap, head area, blade length,
+blade width, haft angle). `NERO/docs/generation_routes.md` already records that those measures are pose
+contaminated on a long blade and that a delivered row failing them is a question about the gate. So the
+23 fails are not a defect list, and they are not a pass rate either. Those rows stand on the sheet and
+the eye, which is a weaker basis than a measure, and the table says so row by row.
+
+Repair history, in full: no delivered row carries an executed weapon repair. One frame was redrawn and
+spliced into soul_reaper SPECIAL_ATTACK before it was delivered (5d35e8c). Twelve rows were re-matted
+alpha-only (0ab12ff) and 25 got the edge colour pass (5b33da5). The doom_axe IDLE row needed neither
+repair nor re-matte after its own matte.
+
+## The table
+
+Columns: state is delivered, drawn but not delivered, or missing. Gate is the weapon gate run tonight.
+Basis says what the row rests on: a measure, the sheet and the eye, or nothing yet.
+
+### doom_axe (heavy axe): 1 of 13 rows, 6 of 80 frames
+
+Frame prompts for all 13 rows are in `NERO/prompts/frames/doom_axe`, and the IDLE row is the master a new row is measured against.
+
+| row | frames | state | gate | basis | repair | open in the record |
+| --- | --- | --- | --- | --- | --- | --- |
+| IDLE | 6 | delivered | pass, 0 fails | measured | none recorded | the reference row: gate passes all six frames, alpha-only matte, no repair. The only row in the pack with a measure behind it. |
+| WALK | 8 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| RUN | 8 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| BLOCK | 4 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| HIT | 3 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| ATTACK_1 | 6 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| ATTACK_2 | 8 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| SPECIAL_ATTACK | 10 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| JUMP | 6 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| FALL | 4 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| GET_UP | 5 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| DEATH | 6 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+| VICTORY | 6 | missing | - | not drawn | n/a | nothing drawn; the reference row is what it draws against. |
+
+### shadow_blade (sword): 2 of 13 rows, 14 of 80 frames
+
+The drawing lane holds the prompts and the row order for this family.
+
+| row | frames | state | gate | basis | repair | open in the record |
+| --- | --- | --- | --- | --- | --- | --- |
+| IDLE | 6 | delivered | 29 fails, blade length | sheet and eye, named exception | none recorded | delivered on the sheet and the eye. Named exception: 0.75 neutral light pixels on the silhouette boundary against 0.20 on the reference row, same two matte passes. The blade class has no working measure, so the gate's 29 fails are a question about the gate, not a defect list. |
+| WALK | 8 | delivered | 23 fails, blade length | sheet and eye, named exception | none recorded | delivered on the sheet and the eye. Named exception: 0.65 neutral light pixels on the silhouette boundary against 0.20 on the reference row, same two matte passes. The blade class has no working measure, so the gate's 23 fails are a question about the gate, not a defect list. |
+| RUN | 8 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| BLOCK | 4 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| HIT | 3 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| ATTACK_1 | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| ATTACK_2 | 8 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| SPECIAL_ATTACK | 10 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| JUMP | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| FALL | 4 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| GET_UP | 5 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| DEATH | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| VICTORY | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+
+### void_spear (polearm): 10 of 13 rows, 56 of 80 frames
+
+
+| row | frames | state | gate | basis | repair | open in the record |
+| --- | --- | --- | --- | --- | --- | --- |
+| IDLE | 6 | delivered | 20 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 20 times across 6 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| WALK | 8 | delivered | 30 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 30 times across 8 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| RUN | 8 | delivered | 36 fails, haft angle | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 36 times across 8 frames, dominated by haft angle. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| BLOCK | 4 | delivered | 15 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 15 times across 4 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| HIT | 3 | delivered | 5 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 5 times across 3 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| ATTACK_1 | 6 | drawn, not delivered | not run on a committed sheet | rebuilt tonight | none recorded | the a/b v3 takes in /downloads hold all six frames. A build from those takes tonight splits on whole figures and reads as a thrust row with the weapon in hand in every frame. A different build of this row existed at 07:23 and was dropped with the folder, and it does not match this one. The gate fails this build 27 times on the blade class, which is not a verdict. Nothing is committed and no row record exists. |
+| ATTACK_2 | 8 | drawn, not delivered | not run on a committed sheet | built and dropped | none recorded | the a/b v3 takes hold all eight. Rebuilding from them reproduces the 07:23 preview byte for byte (md5 da09b330), so this exact row was built and dropped. Frame 4 carries a curved scythe blade instead of the spear head, and several frames carry a second head at the butt. |
+| SPECIAL_ATTACK | 10 | drawn, not delivered | not run on a committed sheet | built and dropped | none recorded | the a/b v3 takes hold all ten. Rebuilding reproduces the dropped 07:23 preview byte for byte (md5 38d8cdc9). Six of ten frames carry a chunk of the neighbouring figure because the strip has no column gaps for the builder to cut on, and frame 7 carries the scythe crescent. The cut is the first thing to fix, and it costs no calls. |
+| JUMP | 6 | delivered | 25 fails, blade width | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 25 times across 6 frames, dominated by blade width. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| FALL | 4 | delivered | pass, 0 fails | measured | none recorded | gate passes all 4 frames as well as the eye. No per-row exception recorded. |
+| GET_UP | 5 | delivered | 9 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 9 times across 5 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| DEATH | 6 | delivered | pass, 0 fails | measured | none recorded | gate passes all 6 frames as well as the eye. No per-row exception recorded. |
+| VICTORY | 6 | delivered | 24 fails, blade width | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 24 times across 6 frames, dominated by blade width. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+
+### soul_reaper (polearm): 13 of 13 rows, 80 of 80 frames
+
+
+| row | frames | state | gate | basis | repair | open in the record |
+| --- | --- | --- | --- | --- | --- | --- |
+| IDLE | 6 | delivered | 5 fails, haft angle | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 5 times across 6 frames, dominated by haft angle. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| WALK | 8 | delivered | 24 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 24 times across 8 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| RUN | 8 | delivered | 32 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 32 times across 8 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| BLOCK | 4 | delivered | 14 fails, haft angle | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 14 times across 4 frames, dominated by haft angle. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| HIT | 3 | delivered | 6 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 6 times across 3 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| ATTACK_1 | 6 | delivered | 27 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 27 times across 6 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| ATTACK_2 | 8 | delivered | 34 fails, blade width | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 34 times across 8 frames, dominated by blade width. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| SPECIAL_ATTACK | 10 | delivered | 41 fails, haft angle | sheet and eye | one frame redrawn and spliced (5d35e8c) | delivered on the sheet and the eye. Gate fails 41 times across 10 frames, dominated by haft angle. The blade class has no working measure, so this is not a pass rate and not a defect list. One frame was redrawn and spliced before delivery. |
+| JUMP | 6 | delivered | 25 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 25 times across 6 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| FALL | 4 | delivered | 10 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 10 times across 4 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| GET_UP | 5 | delivered | 13 fails, head overlap | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 13 times across 5 frames, dominated by head overlap. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| DEATH | 6 | delivered | 24 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 24 times across 6 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+| VICTORY | 6 | delivered | 27 fails, blade length | sheet and eye | none recorded | delivered on the sheet and the eye. Gate fails 27 times across 6 frames, dominated by blade length. The blade class has no working measure, so this is not a pass rate and not a defect list. |
+
+### war_hammer (heavy bludgeon): 0 of 13 rows, 0 of 80 frames
+
+Frame prompts for all 13 rows are in `NERO/prompts/frames/war_hammer`. Nothing is drawn.
+
+| row | frames | state | gate | basis | repair | open in the record |
+| --- | --- | --- | --- | --- | --- | --- |
+| IDLE | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| WALK | 8 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| RUN | 8 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| BLOCK | 4 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| HIT | 3 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| ATTACK_1 | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| ATTACK_2 | 8 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| SPECIAL_ATTACK | 10 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| JUMP | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| FALL | 4 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| GET_UP | 5 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| DEATH | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| VICTORY | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+
+### war_claws (hand-mounted): 0 of 13 rows, 0 of 80 frames
+
+Frame prompts for all 13 rows are in `NERO/prompts/frames/war_claws`. Nothing is drawn.
+
+| row | frames | state | gate | basis | repair | open in the record |
+| --- | --- | --- | --- | --- | --- | --- |
+| IDLE | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| WALK | 8 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| RUN | 8 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| BLOCK | 4 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| HIT | 3 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| ATTACK_1 | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| ATTACK_2 | 8 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| SPECIAL_ATTACK | 10 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| JUMP | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| FALL | 4 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| GET_UP | 5 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| DEATH | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| VICTORY | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+
+### twinblade (double-ended): 0 of 13 rows, 0 of 80 frames
+
+Frame prompts for all 13 rows are in `NERO/prompts/frames/twinblade`. Nothing is drawn.
+
+| row | frames | state | gate | basis | repair | open in the record |
+| --- | --- | --- | --- | --- | --- | --- |
+| IDLE | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| WALK | 8 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| RUN | 8 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| BLOCK | 4 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| HIT | 3 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| ATTACK_1 | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| ATTACK_2 | 8 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| SPECIAL_ATTACK | 10 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| JUMP | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| FALL | 4 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| GET_UP | 5 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| DEATH | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+| VICTORY | 6 | missing | - | not drawn | n/a | nothing drawn; prompts ready. |
+
+### twin_fangs (paired daggers): 0 of 13 rows, 0 of 80 frames
+
+The drawing lane holds the prompts and the row order for this family.
+
+| row | frames | state | gate | basis | repair | open in the record |
+| --- | --- | --- | --- | --- | --- | --- |
+| IDLE | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| WALK | 8 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| RUN | 8 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| BLOCK | 4 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| HIT | 3 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| ATTACK_1 | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| ATTACK_2 | 8 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| SPECIAL_ATTACK | 10 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| JUMP | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| FALL | 4 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| GET_UP | 5 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| DEATH | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+| VICTORY | 6 | missing | - | not drawn | n/a | nothing drawn; prompts held by the drawing lane. |
+
+## What we believe and what we hope about
+
+Measured, gate and eye agree (3 rows): doom_axe IDLE, void_spear DEATH, void_spear FALL.
+
+Believed on the sheet and the eye, no measure behind them (21 rows): the 13 soul_reaper rows and eight
+void_spear rows. For these the gate fails and nothing in the repo can say whether the row or the measure
+is wrong, so the row stands on the sheet and the eye and the table labels it that way.
+
+Believed on the sheet and the eye with a named exception (2 rows): shadow_blade IDLE and WALK carry
+0.75 and 0.65 neutral light pixels on the silhouette boundary against 0.20 on the reference row,
+measured the same way. Same two matte passes, so the residue is in the source art.
+
+Hoped about (3 rows): the void_spear attack rows. The frames exist and two of the three rebuild byte for
+byte to the builds that were dropped at 07:24. They were not dropped for nothing: ATTACK_2 has a curved
+scythe blade where the spear head should be on one frame, and SPECIAL_ATTACK has a chunk of the next
+figure inside six of its ten frames. ATTACK_1 is the one that reads clean in a fresh build.
+
+Nothing at all (75 rows): no frame, no master, no gate class measured for four families.
+
+## The order to spend the 210 in
+
+Finishing beats starting, so the pool goes in this order and it stops where the night stops. Numbers in
+calls assume the rate measured on the Muse route tonight, two to three calls per usable frame, 2.5 for
+the arithmetic. The platform route has no rate yet: its trial log is empty until the first call after
+midnight, and the rate it produces replaces this assumption rather than being fitted to it.
+
+**1. void_spear ATTACK_1, 6 frames, about 0 calls.** Six of six frames are drawn. A build from the a/b
+v3 takes splits on whole figures and reads as a thrust row with the weapon in hand in every frame. The
+work is a repair pass if the gate names a head, then the matte, then the record. Cheapest row in the
+pack and it moves void_spear to 11 of 13.
+
+**2. void_spear ATTACK_2, 8 frames, about 3 calls.** Eight of eight drawn, but frame 4 has the scythe
+head. One re-draw of that frame plus the compositor replacing the duplicated head on the frames that
+carry one. Moves void_spear to 12 of 13.
+
+**3. void_spear SPECIAL_ATTACK, 10 frames, about 6 calls.** Fix the cut first, which costs nothing: the
+strip has no column gaps, so the builder even-splits it and slices through the neighbouring figure. Then
+one or two frames re-drawn for the scythe crescent. This one row completes void_spear at 13 of 13, the
+second family closed after soul_reaper.
+
+**4. doom_axe, 12 rows, 74 frames, about 185 calls.** Smallest rows first, because a row finished is worth
+more than a row started: HIT 3, BLOCK 4, FALL 4, GET_UP 5, then ATTACK_1 6, JUMP 6, DEATH 6, VICTORY 6,
+then ATTACK_2 8, RUN 8, WALK 8, SPECIAL_ATTACK 10. This is the only family whose gate class works: the
+heavy axe measures pass on the reference row, so the gate can actually judge these rows as they land,
+and the reference row and 78 frame prompts already exist. It is also the only family where a new row has
+something to be measured against on the first frame.
+
+Tiers 1 to 3 cost under 10 calls and close a family. Tier 4 costs about 185 and closes a second. Together
+that is 98 frames and 15 rows for one night of 210 calls, taking the pack from 26 rows and 156 frames to
+41 rows and 254 frames.
+
+**5. shadow_blade, 11 rows, 66 frames.** The drawing lane holds these. Both delivered rows fail the gate
+on the blade class, so this family needs the blade measure before its rows can be judged by anything but
+the eye. Not pool work tonight; it is finish work when frames land.
+
+**6. war_hammer, war_claws, twinblade, twin_fangs, 52 rows, 320 frames.** Nothing drawn, no master, no
+gate class measured, and twin_fangs has no frame prompts in this repo. Starting here spends the pool on
+first frames of rows that cannot be judged, and it is the order that produced the pose-contaminated rows
+in the first place.
+
+## Five days or fifteen
+
+484 frames are missing. At 2.5 calls per usable frame that is 1,210 calls, or 5.8 nights at 210 a night.
+At 3 calls per frame it is 6.9 nights. A five-day pack needs 97 frames a night, which is 242 calls a
+night, above the cap at the measured rate. So the pack is six nights, not five, and the only lever that
+moves it is the re-roll rate: at 1.5 calls per usable frame the same 484 frames cost 726 calls, or 3.5
+nights. That is why the trial record matters more than the cap.
+
+## What this audit does not claim
+
+- It does not claim the 23 gate-failing rows are good. It claims they were delivered on the sheet and the
+  eye, and that no measure in the repo can currently tell a good long-blade row from a bad one.
+- It does not claim the three void_spear attack rows are nearly done. Two of them were built and dropped
+  for visible reasons, and the reasons are written above so they are not rediscovered at midnight.
+- It does not claim the 2.5 calls per frame holds on the platform route. It has not been measured there.
+
