@@ -155,9 +155,14 @@ def main():
 
     frames, (w, h), n = slices(path)
     name = os.path.basename(path)
-    expect_name = f"anim_{fam}_{anim}_{n}x1024_v01.png"
-    if name != expect_name:
-        fails.append(f"name {name} does not match {expect_name}")
+    # the version in the name is the row's own, not a fixed v01: a re-drawn row gets the next number and
+    # the older sheet keeps its own, so a new row never has to be renamed to look like an old one. The
+    # check still insists on the family, the animation and the frame count being the ones under audit.
+    m = re.match(rf"^anim_{fam}_{anim}_(\d+)x1024_v(\d+)\.png$", name)
+    if not m:
+        fails.append(f"name {name} is not anim_{fam}_{anim}_<n>x1024_v<nn>.png")
+    elif int(m.group(1)) != n:
+        fails.append(f"name says {m.group(1)} frames, the sheet holds {n}")
     if h != FRAME:
         fails.append(f"sheet height {h}, expected {FRAME}")
     if want is not None and n != want:
