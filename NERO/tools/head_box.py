@@ -44,7 +44,7 @@ def _body_centre(mask):
     return float(xs[core].mean()), float(ys[core].mean())
 
 
-def find(a, prefer="compact", anim=None):
+def find(a, prefer="compact", anim=None, radius=None):
     """Return the head box for one RGBA frame, and refuse when the head is not where it belongs.
 
     compact, rest pose (anim IDLE): the head is the mass outboard of the shoulder spikes and above
@@ -97,7 +97,9 @@ def find(a, prefer="compact", anim=None):
             cand = np.ones(len(xs_all), dtype=bool)
         far = int(np.argmax(np.where(cand, dist, -1.0)))
         tip = (float(xs_all[far]), float(ys_all[far]))
-        R = (BLADE_R if prefer == "blade" else COMPACT_R) * fig_h
+        # a radius given by the caller is a row constant taken from the master, so every frame is
+        # measured through a window of the same physical size and the areas are comparable
+        R = float(radius) if radius else (BLADE_R if prefer == "blade" else COMPACT_R) * fig_h
         keep = ((xs_all - tip[0]) ** 2 + (ys_all - tip[1]) ** 2) <= R * R
         xs, ys = xs_all[keep], ys_all[keep]
         method = "blade-tip" if prefer == "blade" else "head-tip"
@@ -125,4 +127,5 @@ def find(a, prefer="compact", anim=None):
     return dict(box=(bx0, by0, bx1, by1), method=method, head_centre=(hx, hy),
                 body_centre=(cx, cy), tip=None if tip is None else tuple(int(v) for v in tip),
                 area=int(mask[by0:by1 + 1, bx0:bx1 + 1].sum()),
+                radius=(float(radius) if (radius and not rest) else None),
                 touches_body=bool(reasons), reasons=reasons)

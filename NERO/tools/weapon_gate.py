@@ -24,6 +24,13 @@ NERO/manifests/weapon_gate.json and the gate refuses to run for a family with no
 Alignment is a rotation and a translation, not a scale, so a head that changed size cannot be
 aligned into a pass.
 
+Known limit, measured: the head region is anchored on the weapon's own tip and is a disc around it,
+so when the pose turns the weapon relative to the body the disc holds a different share of the body
+and of the haft. On the delivered rows that reads as every frame after the master failing by a
+similar amount with a stable area ratio inside the row, which is a window effect and not drift. The
+fix is to anchor the region on the grip and keep the silhouette beyond it, which is the same grip
+point the repair step needs, so it should come from one hand locator rather than a second guess here.
+
 Usage:
   python3 NERO/tools/weapon_gate.py --family doom_axe --anim IDLE
   python3 NERO/tools/weapon_gate.py --family doom_axe --anim IDLE --sheet PATH --json
@@ -88,14 +95,14 @@ def frame_count(anim):
 GRID = 400
 
 
-def _head(a, prefer="compact", anim=None):
+def _head(a, prefer="compact", anim=None, radius=None):
     """Head mask and box for one frame, found from the pixels rather than from the limb numbers.
 
     prefer says what shape the family's head is: a compact head is found outboard of the shoulder,
     a long blade is the whole weapon lobe, because a spear or a scythe held at the side is not
     necessarily above the shoulder line at all.
     """
-    found = head_box.find(a, prefer=prefer, anim=anim)
+    found = head_box.find(a, prefer=prefer, anim=anim, radius=radius)
     if found["box"] is None:
         return None, found
     x0, y0, x1, y1 = found["box"]
@@ -166,6 +173,7 @@ def run(family, anim, path=None):
     want = frame_count(anim)
     out = dict(family=family, anim=anim, **{"class": cls["name"]}, sheet=path,
                frames=len(frames), expected=want, fails=[], notes=[], per_frame=[],
+               fails_by_frame={},
                thresholds={k: v for k, v in cls.items() if k != "description"})
     if want and len(frames) != want:
         out["fails"].append(f"sheet holds {len(frames)} frames, manifest says {want}")
@@ -173,9 +181,20 @@ def run(family, anim, path=None):
         out["fails"].append(f"sheet height {h}, every frame must be {FRAME}x{FRAME}")
 
     prefer = "compact" if cls["name"] == "compact_head" else "blade"
+    # the master sets the window size for the whole row: one radius, measured on the master's own
+    # head, so a frame is never judged through a window that changed size with its pose
+    row_radius = None
+    m0, info0 = _head(frames[0], prefer=prefer, anim=anim)
+    if m0 is not None and info0.get("tip"):
+        ys0, xs0 = np.where(m0)
+        tx, ty = info0["tip"]
+        row_radius = 1.05 * float(np.max(np.hypot(xs0 - tx, ys0 - ty)))
     heads, infos = [], []
     for i, a in enumerate(frames):
-        m, info = _head(a, prefer=prefer, anim=anim)
+        if i == 0:
+            m, info = m0, info0
+        else:
+            m, info = _head(a, prefer=prefer, anim=anim, radius=row_radius)
         heads.append(m)
         infos.append(info)
         if m is None:
@@ -183,6 +202,9 @@ def run(family, anim, path=None):
             why_ = "; ".join(info.get("reasons", [])) if isinstance(info, dict) else ""
             out["fails"].append(f"f{i + 1}: no weapon head found, so the frame cannot be compared "
                                 f"(box tried {tried}; {why_ or 'no reason given'})")
+            out["fails_by_frame"].setdefault(str(i + 1), []).append(
+                dict(measure="head_found", text="no weapon head found", box=tried,
+                     detail=why_ or "no reason given"))
     if heads[0] is None:
         out["notes"].append("master frame has no readable head, gate cannot run")
         return out
@@ -213,30 +235,37 @@ def run(family, anim, path=None):
                    shoulder_span=round(sh, 1), width_over_shoulder=round(ratio, 4),
                    box=[int(v) for v in infos[i]["box"]])
         out["per_frame"].append(row)
+        def fail(measure, text, value, limit):
+            out["fails"].append(f"f{i + 1}: {text}")
+            out["fails_by_frame"].setdefault(str(i + 1), []).append(
+                dict(measure=measure, text=text, value=round(float(value), 4), limit=limit))
+
         if iou < cls["iou_min"]:
-            out["fails"].append(f"f{i + 1}: head overlap {iou:.3f} against the master, "
-                                f"under {cls['iou_min']}")
+            fail("overlap", f"head overlap {iou:.3f} against the master, under {cls['iou_min']}",
+                 iou, cls["iou_min"])
         if abs(area - 1.0) > cls["area_tol"]:
-            out["fails"].append(f"f{i + 1}: head area {area:.2f} of the master, outside "
-                                f"{int(cls['area_tol'] * 100)} percent")
+            fail("area", f"head area {area:.2f} of the master, outside "
+                         f"{int(cls['area_tol'] * 100)} percent", area, cls["area_tol"])
         if adeg > cls["axis_tol_deg"]:
-            out["fails"].append(f"f{i + 1}: head axis {adeg:.1f} degrees off the master, over "
-                                f"{cls['axis_tol_deg']}")
+            fail("axis", f"head axis {adeg:.1f} degrees off the master, over "
+                         f"{cls['axis_tol_deg']}", adeg, cls["axis_tol_deg"])
         if compact:
             if abs(wdel) > cls["width_over_shoulder_tol"]:
-                out["fails"].append(f"f{i + 1}: head width over shoulder span {ratio:.3f} against "
-                                    f"the master's {m_ratio:.3f}, outside "
-                                    f"{int(cls['width_over_shoulder_tol'] * 100)} percent")
+                fail("width_over_shoulder",
+                     f"head width over shoulder span {ratio:.3f} against the master's "
+                     f"{m_ratio:.3f}, outside {int(cls['width_over_shoulder_tol'] * 100)} percent",
+                     wdel, cls["width_over_shoulder_tol"])
             if abs(dlen) > cls["length_tol"]:
-                out["fails"].append(f"f{i + 1}: head length {dlen:+.1%} of the master, outside "
-                                    f"{int(cls['length_tol'] * 100)} percent")
+                fail("length", f"head length {dlen:+.1%} of the master, outside "
+                               f"{int(cls['length_tol'] * 100)} percent", dlen, cls["length_tol"])
         else:
             if abs(dlen) > cls["length_tol"]:
-                out["fails"].append(f"f{i + 1}: blade length {dlen:+.1%} of the master, outside "
-                                    f"{int(cls['length_tol'] * 100)} percent")
+                fail("length", f"blade length {dlen:+.1%} of the master, outside "
+                               f"{int(cls['length_tol'] * 100)} percent", dlen, cls["length_tol"])
             if abs(dwid) > cls["width_tol"]:
-                out["fails"].append(f"f{i + 1}: blade width {dwid:+.1%} of the master, outside "
-                                    f"{int(cls['width_tol'] * 100)} percent")
+                fail("width", f"blade width {dwid:+.1%} of the master, outside "
+                              f"{int(cls['width_tol'] * 100)} percent", dwid, cls["width_tol"])
+    out["window_radius"] = None if row_radius is None else round(row_radius, 1)
     out["master"] = dict(area=infos[0]["area"], head_width=round(infos[0]["width"], 1),
                          length=round(infos[0]["length"], 1), across=round(infos[0]["across"], 1),
                          shoulder_span=round(m_shoulder, 1),

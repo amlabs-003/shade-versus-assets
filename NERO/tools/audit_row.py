@@ -8,7 +8,7 @@ Usage:
   python3 NERO/tools/audit_row.py --family doom_axe --anim IDLE
   python3 NERO/tools/audit_row.py --family doom_axe --anim IDLE --sheet PATH --preview /downloads/x.png
 """
-import argparse, glob, json, os, sys
+import argparse, glob, json, os, re, sys
 import numpy as np
 from PIL import Image
 
@@ -44,6 +44,37 @@ def slices(path):
     w, h = im.size
     n = w // FRAME
     return [np.array(im.crop((i * FRAME, 0, (i + 1) * FRAME, h))) for i in range(n)], (w, h), n
+
+
+def classify(text):
+    """Failure class for one of this file's own fail strings.
+
+    The routing loop needs to tell a pose failure from a structural one: a pose failure is re-rolled,
+    a structural one is the lane's problem before any frame is worth keeping. Keeping the mapping
+    here, beside the strings it reads, is what stops the two drifting apart.
+    """
+    if text.startswith("no sheet at") or text.startswith("sheet height") or \
+            text.startswith("sheet holds") or re.match(r"^name .* does not match", text):
+        return "structure"
+    if re.search(r"^f\d+: fully transparent frame", text):
+        return "structure"
+    if re.search(r"^f\d+: subject touches the frame edge", text):
+        return "pose"
+    if re.search(r"^f\d+: sole at y=", text):
+        return "pose"
+    if re.search(r"^f\d+ and f\d+ are the same pose", text):
+        return "pose"
+    return "unclassified"
+
+
+def by_frame(fails):
+    """Group the fail strings by frame, with the class of each, for the router."""
+    out = {}
+    for text in fails:
+        m = re.match(r"^f(\d+)", text)
+        key = m.group(1) if m else "all"
+        out.setdefault(key, []).append(dict(**{"class": classify(text)}, text=text))
+    return out
 
 
 def frame_facts(a):
@@ -174,8 +205,11 @@ def main():
             strip.paste(bg, (i * 256, 0))
         strip.save(args.preview)
 
+    grouped = by_frame(fails)
     out = dict(family=fam, anim=anim, sheet=path, frames=n, expected=want,
-               fails=fails, notes=notes, frames_detail=rows, profile=prof)
+               fails=fails, notes=notes, frames_detail=rows, profile=prof,
+               fails_by_frame=grouped,
+               classes=sorted({c["class"] for v in grouped.values() for c in v}))
     if args.json:
         print(json.dumps(out, indent=2))
     else:
