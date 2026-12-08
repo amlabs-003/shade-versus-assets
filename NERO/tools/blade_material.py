@@ -95,39 +95,21 @@ def metrics(path):
                 gold_share=100.0 * float(gold.sum()) / n)
 
 
-def baseline(family, repo_root):
-    """The gold share an accepted row of this family measured, or None.
-
-    The sprite is a weapon on a plain plate; a delivered frame is a character wearing gold fracture
-    lines on the armour by design. Measured on shadow_blade RUN: the sprite carries 0.04 percent and
-    the frames carry 1.5 to 1.8, so a sprite-only floor of 2.04 percent would pass them by 0.2 and
-    fail the first frame whose armour catches a little more light. The sprite still decides whether
-    the family's blade has any gold at all; the accepted row decides how much gold a correct frame
-    of this character carries.
-    """
-    import json, os
-    path = os.path.join(repo_root, "NERO", "weapons", family, "material_baseline.json")
-    try:
-        with open(path, encoding="utf-8") as fh:
-            return json.load(fh)
-    except (OSError, ValueError):
-        return None
-
-
 def check(family, frames, sprite, repo_root=None):
-    """Per-frame verdicts for a row against the family's sprite and its accepted baseline."""
+    """Per-frame verdicts for a row against the family's sprite.
+
+    A per-family baseline from the first accepted row was tried here and withdrawn: a whole frame
+    carries the costume's gold fracture lines as well as the blade, so calibrating on it made
+    whatever that row happened to carry the standard, and a later frame with more armour in shot
+    would fail for being correct. The measurement has to be taken where the blade is, not scaled
+    until two different things agree. Until the blade region is measured directly, this gate reports
+    the whole frame and says so on its line.
+    """
     ref = metrics(sprite)
     out = dict(family=family, sprite=ref, frames=[], ok=True, failures=[])
     threshold = max(GOLD_RATIO * ref['gold_share'], ref['gold_share'] + GOLD_MARGIN_PTS)
-    base = baseline(family, repo_root) if repo_root else None
-    out['baseline'] = base
-    if base and base.get('gold_share_max') is not None:
-        threshold = max(threshold, BASELINE_RATIO * float(base['gold_share_max']))
-        out['calibration'] = (f"floor raised to {threshold:.2f} percent by the family baseline: "
-                              f"{base['gold_share_max']} percent measured on {base.get('source_row')}")
-    else:
-        out['calibration'] = ("sprite-only floor: no accepted row recorded for this family yet, so "
-                             "the floor does not yet allow for the gold the costume carries")
+    out['calibration'] = ("whole-frame measure: this counts the costume's gold as well as the "
+                         "blade's, so it is a screen, not the gate. The gate is the blade region.")
     out['gold_threshold'] = threshold
     if ref['red_px'] < RED_MIN_PIXELS or ref['red_share'] < RED_MIN_SHARE:
         out['ok'] = False
