@@ -753,3 +753,20 @@ in the row, 1720 and 1722, produced a square and a portrait, so the aspect does 
 length and cannot be predicted from it. Normalisation is therefore aspect-agnostic: find the figure,
 anchor on its sole and crown, fit the figure to the 1024 square with the sole at y=968 and the body
 axis at x=512, and record the observed shape per frame rather than assuming one for the row.
+
+The rule that follows: the output shape is not predictable from the prompt, so the pipeline has to cope
+with whatever comes back rather than try to control it. Nobody should try to steer the aspect by editing
+prompt length: 1720 characters came back square and 1722 came back portrait on the same template in the
+same hour. Normalise per frame, record the observed shape per frame, and leave the text alone.
+
+### Nothing below the sole, nothing past an edge
+
+A weapon that hangs below the ground line cannot be fitted to a baseline: the figure's sole lands on
+968 and the butt runs off the bottom of the canvas, so the frame fails the edge rule and the baseline
+rule at once and no normalisation can rescue it. doom_axe WALK f02 did exactly that on 2026-12-08 and
+was re-drawn. The clause that goes with the landmark rule:
+
+> Nothing of the weapon below the ground line, the butt stays above the sole, nothing past any edge.
+
+This is a frame-edge rule for every row, not just walk frames. An idle frame with a lowered hammer or
+a resting blade will hit it first.
