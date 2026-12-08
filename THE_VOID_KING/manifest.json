@@ -251,5 +251,116 @@
     "void_death_effect": {
       "file": "effects/void_death_effect.png"
     }
+  },
+  "pack_complete": true,
+  "status": {
+    "frames_placed": 80,
+    "frames_expected": 80,
+    "animations_complete": [
+      "idle",
+      "walk",
+      "run",
+      "attack_1",
+      "attack_2",
+      "hit",
+      "block",
+      "jump",
+      "special_attack",
+      "victory",
+      "fall",
+      "get_up",
+      "death"
+    ],
+    "animations_partial": [],
+    "animations_not_started": [],
+    "per_animation": {
+      "idle": {
+        "expected_frames": 6,
+        "present_frames": 6,
+        "complete": true,
+        "missing_slots": []
+      },
+      "walk": {
+        "expected_frames": 8,
+        "present_frames": 8,
+        "complete": true,
+        "missing_slots": []
+      },
+      "run": {
+        "expected_frames": 8,
+        "present_frames": 8,
+        "complete": true,
+        "missing_slots": []
+      },
+      "attack_1": {
+        "expected_frames": 6,
+        "present_frames": 6,
+        "complete": true,
+        "missing_slots": []
+      },
+      "attack_2": {
+        "expected_frames": 8,
+        "present_frames": 8,
+        "complete": true,
+        "missing_slots": []
+      },
+      "hit": {
+        "expected_frames": 3,
+        "present_frames": 3,
+        "complete": true,
+        "missing_slots": []
+      },
+      "block": {
+        "expected_frames": 4,
+        "present_frames": 4,
+        "complete": true,
+        "missing_slots": []
+      },
+      "jump": {
+        "expected_frames": 6,
+        "present_frames": 6,
+        "complete": true,
+        "missing_slots": []
+      },
+      "special_attack": {
+        "expected_frames": 10,
+        "present_frames": 10,
+        "complete": true,
+        "missing_slots": []
+      },
+      "victory": {
+        "expected_frames": 6,
+        "present_frames": 6,
+        "complete": true,
+        "missing_slots": []
+      },
+      "fall": {
+        "expected_frames": 4,
+        "present_frames": 4,
+        "complete": true,
+        "missing_slots": []
+      },
+      "get_up": {
+        "expected_frames": 5,
+        "present_frames": 5,
+        "complete": true,
+        "missing_slots": []
+      },
+      "death": {
+        "expected_frames": 6,
+        "present_frames": 6,
+        "complete": true,
+        "missing_slots": []
+      }
+    },
+    "missing_assets": {
+      "base_layers": "0 of 14 PNG on 1024x1024 plus pivots.json plus assembled_preview.png",
+      "effect_sprites": "0 of 8 PNG at 512x512 (definitions are in effects/effects.json)",
+      "sheets": "animations/<anim>.png",
+      "contact_sheets": "contact/<anim>_contact.jpg",
+      "videos": "video/<anim>.mp4",
+      "zip": "release zip"
+    },
+    "note": "Frames only. Do not treat this pack as playable while pack_complete is false."
   }
 }

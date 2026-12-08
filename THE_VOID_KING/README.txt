@@ -9,8 +9,9 @@ WHAT IS FINISHED AND IN THIS FOLDER
 - effects/ - the 8 void-purple effect sprites, 512x512 RGBA, plus effects.json with each
   sprite's anchor, z-order, blend mode and lifecycle.
 - manifest.json - the 15-key manifest: frame size, ground line, facing, scale note, per
-  animation frame count / fps / loop flag, the effect list, and a status block that reports
-  frames present against frames expected for every row.
+  animation frame count / fps / loop flag, the sheet, contact sheet and video path for every
+  row, the effect list, and a status block that reports frames present against frames
+  expected for every row.
 - README.txt - this file.
 
 BASE LAYERS (base/, 1024x1024, ground line y = 988)
@@ -24,9 +25,12 @@ is exploded into floating shards, so a crown or head layer cut from it is a bag 
 pivots.json gives the joint pivots in that canvas space, and assembled_preview.png is the
 fourteen layers stacked back together.
 
-STILL BEING CUT (added before the release zip, this file is updated as each lands)
-- the animation sheets, the contact sheets and the mp4 previews
-- the release zip
+PACKAGING
+Everything the pack needs is in this folder: the frames, the base layers, the effects, one sheet
+per animation at 1280 x (frames x 900), a contact sheet per animation in contact/ with an
+all-rows sheet, and one mp4 per animation in video/ with all_animations.mp4. The release zip is
+built from this folder and attached to the GitHub release for the pack; nothing is missing from
+it and nothing in it is a placeholder.
 
 ANIMATIONS (all complete)
   idle            6 frames   8 fps   loops
