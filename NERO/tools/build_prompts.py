@@ -275,7 +275,7 @@ for fam_id in FAMILIES:
             else:
                 grip = f"{fam['hands']}-handed, {fam['grip']}"
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
-Limb spec {limb_spec.fingerprint()} (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec {limb_spec.fingerprint(fam_id)} (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -357,4 +357,4 @@ if _bad:
     for row in _bad[:20]:
         print("  ", row[0], row[1], row[2], "file", row[3], "spec", row[4])
     raise SystemExit(1)
-print(f"value check: {_checked} frame prompts match limb_spec {limb_spec.fingerprint()}")
+print(f"value check: {_checked} frame prompts match their family's limb_spec stamp")

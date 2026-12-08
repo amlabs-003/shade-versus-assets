@@ -54,7 +54,6 @@ def check_all():
     """(frames checked, mismatches). Empty mismatch list means every file matches the spec."""
     bad = []
     checked = 0
-    want_hash = L.fingerprint()
     for fam in sorted(os.listdir(FRAMES_DIR)):
         d = os.path.join(FRAMES_DIR, fam)
         if not os.path.isdir(d):
@@ -72,6 +71,7 @@ def check_all():
                 bad.append((fam, fn, "frame", idx, f"row has {frames} frames"))
                 continue
             text = open(os.path.join(d, fn)).read()
+            want_hash = L.fingerprint(fam)
             stamp = re.search(r"Limb spec ([0-9a-f]{12,40})", text)
             if not stamp:
                 bad.append((fam, fn, "spec hash", "absent", want_hash))
@@ -243,7 +243,10 @@ def check_derived():
 
 if __name__ == "__main__":
     checked, bad = check_all()
-    print(f"frame prompts checked: {checked} against limb_spec {L.fingerprint()}")
+    stamps = {f: L.fingerprint(f) for f in sorted(os.listdir(FRAMES_DIR))
+              if os.path.isdir(os.path.join(FRAMES_DIR, f))}
+    print(f"frame prompts checked: {checked} against per-family limb_spec stamps "
+          f"({len(set(stamps.values()))} distinct across {len(stamps)} families)")
     print(f"mismatches: {len(bad)}")
     for row in bad[:40]:
         print("  ", row[0], row[1], row[2], "file", row[3], "spec", row[4])

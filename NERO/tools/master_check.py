@@ -159,7 +159,7 @@ def check_prompt_set():
     problems += [f"derived value {f[0]}/{f[1]}: {f[2]} stated {f[3]}, derived {f[4]}"
                  for f in derived_bad[:10]]
     return dict(ok=not (bad or compact_bad or derived_bad),
-                spec_hash=prompts_lint.L.fingerprint(),
+                spec_hash="per family",
                 frames_checked=checked, frame_mismatches=len(bad),
                 compact_checked=compact_checked, compact_mismatches=len(compact_bad),
                 derived_checked=derived_checked, derived_mismatches=len(derived_bad),
