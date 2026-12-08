@@ -41,8 +41,11 @@ HEAD_INSET = 0.05
 # magnitude tolerance only: a head on the wrong side of the body fails on its own, at any distance,
 # because a side is a direction and not a distance. f2 and f4 sit at 67 and 84 px and read correctly.
 WEAPON_X_TOL = 90
-# a few px of wobble between neighbours is measurement noise, not a reversal; the real ones are hundreds
-WEAPON_X_WOBBLE = 25
+# a reversal deadband has to scale with the row: a fixed pixel number is right only for rows whose travel
+# happens to be that size, and would swallow most of the motion of a row that rocks the weapon a short way.
+# Ten percent of the row's derived travel, with a floor for a row whose derived values barely move.
+WEAPON_X_WOBBLE_FRAC = 0.10
+WEAPON_X_WOBBLE_FLOOR = 4
 WEAPON_X_DIR = os.path.join(N, "prompts", "compact", "frames")
 AIRBORNE = ("JUMP", "FALL")
 
@@ -233,15 +236,19 @@ def main():
         peaks = [(i, d) for i, d in enumerate(derived) if d is not None and i in {k for k, _ in known}]
         if len(known) >= 3 and peaks:
             peak = max(peaks, key=lambda kv: kv[1])[0]
+            travel = max(d for _, d in peaks) - min(d for _, d in peaks)
+            wobble = max(WEAPON_X_WOBBLE_FLOOR, WEAPON_X_WOBBLE_FRAC * travel)
+            notes.append(f"weapon reversal deadband {wobble:.0f} px, {WEAPON_X_WOBBLE_FRAC:.0%} of this "
+                         f"row's {travel} px of derived travel, floor {WEAPON_X_WOBBLE_FLOOR} px")
             idx = [i for i, _ in known]
             for a_i, b_i in zip(idx, idx[1:]):
                 if a_i < peak < b_i:
                     continue
                 step = weapon_x[b_i][1] - weapon_x[a_i][1]
-                if a_i < peak and step < -WEAPON_X_WOBBLE:
+                if a_i < peak and step < -wobble:
                     fails.append(f"f{a_i + 1} to f{b_i + 1}: weapon head moves back {round(step):+d} px "
                                  f"before the peak at f{peak + 1}, where the cycle should be moving forward")
-                elif a_i >= peak and step > WEAPON_X_WOBBLE:
+                elif a_i >= peak and step > wobble:
                     fails.append(f"f{a_i + 1} to f{b_i + 1}: weapon head moves forward {round(step):+d} px "
                                  f"after the peak at f{peak + 1}, where the cycle should be moving back")
 
