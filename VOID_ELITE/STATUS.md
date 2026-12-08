@@ -4,7 +4,7 @@ Chapter 5, THE VOID REALM, void purple. 160 px elite enemy, drawn 422 px on a
 1024x640 canvas, ground line 600.
 
 Rows placed: idle 6/6, walk 8/8, run 8/8, attack_1 6/6, attack_2 8/8, hit 3/3,
-block 4/4 in the build at the time of writing. Everything else is unbuilt.
+block 4/4, jump 6/6 in the build at the time of writing. Everything else is unbuilt.
 
 ## Known deviations (stated here so a reviewer reads them from us)
 
@@ -26,3 +26,9 @@ block 4/4 in the build at the time of writing. Everything else is unbuilt.
   its hand, plus exactly three armour fragments. That number comes from the brief
   text and is not a measurement of what the drawings did. It is now gated hard on
   every block frame (block/03's first draw was refused at five).
+- Scale anchor and ground line were rebuilt on 2026-12-08 after an audit found the
+  placement scaling on the blade tip instead of the crown (frames up to 20 percent
+  small) and sinking frames up to 27 px below the ground line. All 47 placed frames
+  now measure 421-424 head to foot with every planted frame at y 600. See NOTES.md.
+- jump/06 reads as a dagger rather than the long narrow blade: the blade points
+  down-forward from a low hand in the ready stance. Noted, not redrawn.
