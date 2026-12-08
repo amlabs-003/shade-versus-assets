@@ -87,8 +87,13 @@
     ],
     "pauldron_spread_pct": 84.8
    },
-   "verdict": "re-cut",
-   "verdict_reason": "its raws are published at NERO/raws/void_spear/ATTACK_1, so it is the one row that normalises the sheet and re-cuts from the raws for comparison"
+   "verdict": "brief-level failure",
+   "verdict_reason": "a clipped cell fails on the brief's no-cropping rule whatever the bands say: cell 3 left+right, cell 4 left+right, cell 5 left. Whether the clip is in the raw or in the paste is foundation's test, and it decides redraw against re-paste.",
+   "clip_gate_cells": [
+    "cell 3 left+right",
+    "cell 4 left+right",
+    "cell 5 left"
+   ]
   },
   "IDLE": {
    "frames": 6,
@@ -179,7 +184,8 @@
     "pauldron_spread_pct": 15.1
    },
    "verdict": "derived hold",
-   "verdict_reason": "an idle whose legs move 38 px is not an idle, and no amount of drawing makes one; the hold derives from the family master"
+   "verdict_reason": "an idle whose legs move 38 px is not an idle, and no amount of drawing makes one; the hold derives from the family master",
+   "clip_gate_cells": []
   },
   "WALK": {
    "frames": 8,
@@ -262,7 +268,8 @@
     "pauldron_spread_pct": 9.4
    },
    "verdict": "pending the tolerance",
-   "verdict_reason": "motion is over the 30 px band but that band is under review, so the row is not failed on a number we already know is shaky"
+   "verdict_reason": "motion is over the 30 px band but that band is under review, so the row is not failed on a number we already know is shaky",
+   "clip_gate_cells": []
   },
   "RUN": {
    "frames": 8,
@@ -345,7 +352,8 @@
     "pauldron_spread_pct": 153.2
    },
    "verdict": "pending the comparison",
-   "verdict_reason": "identity spread shows the retired per-frame band; motion contaminated by the scale"
+   "verdict_reason": "identity spread shows the retired per-frame band; motion contaminated by the scale",
+   "clip_gate_cells": []
   },
   "BLOCK": {
    "frames": 4,
@@ -391,8 +399,14 @@
     ],
     "pauldron_spread_pct": 110.8
    },
-   "verdict": "pending the comparison",
-   "verdict_reason": "no class rule, so no motion verdict; the 128 px step is not read as a pose defect because the row's size changes"
+   "verdict": "brief-level failure",
+   "verdict_reason": "a clipped cell fails on the brief's no-cropping rule whatever the bands say: cell 1 left+right, cell 2 left+right, cell 3 left+right, cell 4 left+right. Whether the clip is in the raw or in the paste is foundation's test, and it decides redraw against re-paste.",
+   "clip_gate_cells": [
+    "cell 1 left+right",
+    "cell 2 left+right",
+    "cell 3 left+right",
+    "cell 4 left+right"
+   ]
   },
   "HIT": {
    "frames": 3,
@@ -434,8 +448,11 @@
     ],
     "pauldron_spread_pct": 53.5
    },
-   "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; identity spread shows the retired band"
+   "verdict": "brief-level failure",
+   "verdict_reason": "a clipped cell fails on the brief's no-cropping rule whatever the bands say: cell 3 left+right. Whether the clip is in the raw or in the paste is foundation's test, and it decides redraw against re-paste.",
+   "clip_gate_cells": [
+    "cell 3 left+right"
+   ]
   },
   "JUMP": {
    "frames": 6,
@@ -489,8 +506,11 @@
     ],
     "pauldron_spread_pct": 131.4
    },
-   "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; a sole-to-crown change is expected when the body leaves the ground"
+   "verdict": "brief-level failure",
+   "verdict_reason": "a clipped cell fails on the brief's no-cropping rule whatever the bands say: cell 3 top. Whether the clip is in the raw or in the paste is foundation's test, and it decides redraw against re-paste.",
+   "clip_gate_cells": [
+    "cell 3 top"
+   ]
   },
   "FALL": {
    "frames": 4,
@@ -537,7 +557,8 @@
     "pauldron_spread_pct": 23.4
    },
    "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; height change expected"
+   "verdict_reason": "no class rule; height change expected",
+   "clip_gate_cells": []
   },
   "GET_UP": {
    "frames": 5,
@@ -588,7 +609,8 @@
     "pauldron_spread_pct": 48.5
    },
    "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; height change expected, hips band unavailable"
+   "verdict_reason": "no class rule; height change expected, hips band unavailable",
+   "clip_gate_cells": []
   },
   "DEATH": {
    "frames": 6,
@@ -643,7 +665,8 @@
     "pauldron_spread_pct": 893.3
    },
    "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; height change expected"
+   "verdict_reason": "no class rule; height change expected",
+   "clip_gate_cells": []
   },
   "VICTORY": {
    "frames": 6,
@@ -698,11 +721,57 @@
     "pauldron_spread_pct": 119.4
    },
    "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; identity spread shows the retired band and contaminates the motion"
+   "verdict_reason": "no class rule; identity spread shows the retired band and contaminates the motion",
+   "clip_gate_cells": []
   }
  },
  "policies": {
   "idle": "no idle is redrawn in any family of this library. Four families' idles failed the same bands by the same rule, so a hold cannot be drawn by independent renders; every family's idle derives from its own master instead.",
   "walk_tolerance": "the 30 px walk band in band_motion.CLASS_RULES is under review: it was calibrated on doom_axe WALK v01 at 22.6 px, the quietest walk in the library, and three other families exceed it. Main ordered it re-derived as a fraction of figure height on 2026-12-09, so no walk row is failed against it until that lands."
+ },
+ "clip_gate": {
+  "rule": "the brief's own no-cropping rule, NERO/docs/NERO_modular_asset_prompts.md line 154: no cropping, filler duplicates or off-canvas weapon/effects. A cell whose content box comes within 2 px of the cell edge has been cut off, and that fails whatever the band or tolerance rules say. This is a gate on the brief, not on a number of ours.",
+  "source": "NERO/tools/clip_gate.py, run by this lane on every void_spear sheet on 2026-12-09; the result matched foundation's independent run cell for cell",
+  "margin_px": 2,
+  "results": {
+   "ATTACK_1_v01": [
+    "cell 3 left+right",
+    "cell 4 left+right",
+    "cell 5 left"
+   ],
+   "ATTACK_1_v02": [
+    "cell 3 left+right",
+    "cell 4 left+right",
+    "cell 5 left"
+   ],
+   "ATTACK_2_v01": [
+    "cell 3 left+right",
+    "cell 4 left+right",
+    "cell 5 left+right",
+    "cell 7 left"
+   ],
+   "SPECIAL_ATTACK_v01": [
+    "cell 4 left+right",
+    "cell 5 right",
+    "cell 6 left+right",
+    "cell 7 left+right",
+    "cell 8 left",
+    "cell 9 left+right"
+   ],
+   "BLOCK_v01": [
+    "cell 1 left+right",
+    "cell 2 left+right",
+    "cell 3 left+right",
+    "cell 4 left+right"
+   ],
+   "HIT_v01": [
+    "cell 3 left+right"
+   ],
+   "JUMP_v01": [
+    "cell 3 top"
+   ]
+  },
+  "reading": "A row clipped on every cell was drawn past the cell and pasted anyway, which is a different defect from a frame that merely measures badly. Whether each clip is in the raw or was introduced by the paste is foundation's test on the raws, and until that answer lands no work is planned on the strength of these cells.",
+  "on_the_drawn_rows": "ATTACK_1 v01 and v02, ATTACK_2 and SPECIAL_ATTACK are clipped too, and all three of my built rows put the widest frame at x=1 to 1023 because the old width fit left no margin. The re-paste under the family scale has to clear 2 px on every side, which the current rule does not."
  }
 }
