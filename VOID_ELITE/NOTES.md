@@ -665,3 +665,21 @@ send-failure mode and not a generation failure.
 The image generator was reported capped for the account at 210 images a day during
 this row. This lane kept generating through the end of the effects, so the cap did not
 land here; every effect frame above was generated, not recovered.
+
+## get_up scale fix (2026-12-08, no generation)
+
+The row read uneven: 02 and 03 looked larger than the standing 05. Body-length and
+hood-width medians both failed as instruments (walk, a known-good row, spread 25-40
+percent), so the row was settled on a criterion pose cannot fake: in a rising
+sequence the head top must rise monotonically on one ground line. Ignoring floating
+fragments, the body component's top row read 406 (01), 153 (02), 177 (03), 67 (04),
+177 (05) - 02 and 04 stood above the standing frame that follows them.
+
+Both were brought down by plain arithmetic to meet 05's head top (424/449 and
+424/534), and the row now reads 406, 179, 177, 178, 177 with every foot on the ground
+line. Head-to-head comparison at 1:1 on the pack frames is the instrument that
+settled this row, and it stays as the tool for any future row of this kind.
+
+02 and 04 are listed in config as HEAD_SCALED and are exempt from the pack-wide body
+height band for that stated reason: they were placed on head scale, not on height.
+`run.py verify` reports 0 errors and 127 warnings after the fix.

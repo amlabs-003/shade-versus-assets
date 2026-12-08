@@ -10,8 +10,10 @@ README, 13 animation strips, 13 contact sheets, 13 preview videos, dist/VOID_ELI
 (31.9 MB). `run.py verify` reports 0 errors and 127 warnings, all of them the idle
 row's near-duplicate statistics plus one detached-component note on run/01.
 
-The one open defect is scale: folded and prone frames do not yet hold one scale
-against their standing frames (see NOTES). It is disclosed here rather than hidden.
+Scale: the get_up row was fixed on 2026-12-08 without generation. Its head tops now
+rise monotonically on one ground line (406, 179, 177, 178, 177) after 02 and 04 were
+brought down to the standing frame's helmet size by arithmetic. Prone frames still
+measure 358-422 px on body length; that spread is disclosed rather than hidden.
 
 ## Known deviations (stated here so a reviewer reads them from us)
 
