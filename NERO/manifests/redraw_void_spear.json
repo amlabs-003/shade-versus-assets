@@ -183,6 +183,90 @@
     "outcome": "pasted",
     "gate": "unjudged, bands unavailable on 2 frames"
    }
+  },
+  "FALL": {
+   "frames": 4,
+   "brief": "airborne descent",
+   "context": "four frames of a descent: the body drops in one direction, the legs reach for the ground and the spear is carried so it does not catch on the legs. Every frame is airborne, and the row is a loop.",
+   "phases": [
+    "drop",
+    "drift",
+    "reach",
+    "brace"
+   ],
+   "class_requirement": "one direction down, feet off the ground; the figure box reverses direction at most once and the band centroids are not applicable",
+   "class_target_px": {
+    "box_reversals_max": 1
+   },
+   "extra": " Every frame is airborne: the feet are off the ground line in all four.",
+   "class": "fall",
+   "frame_notes": {
+    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are off the ground line in all four. This frame is the drop pose of the row.",
+    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are off the ground line in all four. This frame is the drift pose of the row.",
+    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are off the ground line in all four. This frame is the reach pose of the row.",
+    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are off the ground line in all four. This frame is the brace pose of the row."
+   },
+   "status": "drawn and pasted",
+   "drawn": {
+    "draws": 1,
+    "frames": 4,
+    "outcome": "pasted",
+    "gate": "pass on box reversals; feet-off-ground not met"
+   }
+  },
+  "GET_UP": {
+   "frames": 5,
+   "brief": "from the ground to standing",
+   "context": "five frames from the ground to standing: he pushes off the ground, gathers a knee under him, rises and settles into the stance. One direction upward, one settle at the end.",
+   "phases": [
+    "push",
+    "gather",
+    "knee",
+    "rise",
+    "settle"
+   ],
+   "class_requirement": "one direction upward, one settle; the figure box reverses at most once and the band centroids are not applicable",
+   "class_target_px": {
+    "box_reversals_max": 1
+   },
+   "extra": " Frame 1 starts on the ground with the body low and the spear still gripped.",
+   "class": "get_up",
+   "frame_notes": {
+    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the push pose of the row.",
+    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the gather pose of the row.",
+    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the knee pose of the row.",
+    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the rise pose of the row.",
+    "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the settle pose of the row."
+   },
+   "status": "prompts built, not drawn"
+  },
+  "DEATH": {
+   "frames": 6,
+   "brief": "stagger, collapse, settle",
+   "context": "six frames of a death: the stagger, the knees giving, the collapse and the settle on the ground. One direction down, and no direction change after the settle.",
+   "phases": [
+    "stagger",
+    "give",
+    "drop",
+    "collapse",
+    "land",
+    "settle"
+   ],
+   "class_requirement": "one direction down and then still; the figure box reverses at most once and the band centroids are not applicable",
+   "class_target_px": {
+    "box_reversals_max": 1
+   },
+   "extra": " The spear stays in his hands through the collapse; nothing is thrown.",
+   "class": "death",
+   "frame_notes": {
+    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the stagger pose of the row.",
+    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the give pose of the row.",
+    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the drop pose of the row.",
+    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the collapse pose of the row.",
+    "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the land pose of the row.",
+    "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the settle pose of the row."
+   },
+   "status": "prompts built, not drawn"
   }
  },
  "verification": "after drawing: band_motion.report + verdict on the strip against the row's class, the clip gate at zero cells with the 2 px margin, exactly one spear gripped in both hands on every frame, and figure height against the family target. A pass obtained by re-scaling a clipped cell does not count (docs/motion_and_identity_spec.md section 14).",

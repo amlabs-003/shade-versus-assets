@@ -811,51 +811,71 @@
   },
   "FALL": {
    "frames": 4,
-   "row_class": null,
+   "row_class": "fall",
    "motion_verdict": {
-    "class": null,
-    "known": false
+    "class": "fall",
+    "known": true,
+    "passes": true,
+    "judged": true,
+    "derived_from": "the requirement of the animation: one direction down, feet off the ground",
+    "checks": [
+     {
+      "band": "body box",
+      "kind": "box_reversals",
+      "value": 1,
+      "max": 1,
+      "pass": true
+     }
+    ]
    },
    "motion_px": {
-    "hips": 90.6,
-    "legs": 17.5,
-    "hips_wrap": 90.6,
-    "hips_available": true,
-    "legs_available": true
+    "source": "band_motion.report and verdict on the strip, class fall from band_motion.CLASS_RULES",
+    "band_centroids": "not applicable on this class: the body redistributes, so the figure box is the instrument",
+    "vertical": {
+     "soles": [
+      969,
+      984,
+      980,
+      969
+     ],
+     "note": "frames 2 and 3 sit 16 and 12 px below the 968 px ground line because their content is taller than the margin allows; the class asks for the feet off the ground and this paste does not achieve it"
+    }
    },
    "identity": {
-    "head_w": [
-     261,
-     128,
-     139,
-     188
+    "method": "direct alpha>64 measure per cell",
+    "content_h": [
+     948,
+     963,
+     960,
+     948
     ],
-    "head_w_spread_pct": 81.3,
-    "sole_to_crown": [
-     550,
-     593,
-     526,
-     365
+    "content_w": [
+     536,
+     706,
+     763,
+     568
     ],
-    "sole_to_crown_spread_pct": 42.4,
-    "head_w_over_h": [
-     0.475,
-     0.216,
-     0.264,
-     0.515
-    ],
-    "head_w_over_h_spread_pct": 80.9,
-    "pauldron_w": [
-     242,
-     314,
-     311,
-     305
-    ],
-    "pauldron_spread_pct": 23.4
+    "mass_px": [
+     140783,
+     162001,
+     134837,
+     134814
+    ]
    },
-   "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; height change expected",
-   "clip_gate_cells": []
+   "fragments": {
+    "components_per_cell": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "note": "one component above 40 px in every cell"
+   },
+   "clip_gate_cells": [],
+   "clip_gate_at_paste": 0,
+   "verdict": "pass, with a placement defect recorded",
+   "verdict_reason": "clip gate zero and the fall class's only gate, one box reversal against a max of one, passes. The feet-off-the-ground half of the class is not met: frames 2 and 3 hang below the ground line because the margin clamp cannot lift content that is 963 px tall",
+   "failed_before": "motion pass on the delivered row; this row is redrawn because it had no raws in the tree"
   },
   "GET_UP": {
    "frames": 5,

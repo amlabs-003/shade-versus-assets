@@ -1,0 +1,48 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/FALL",
+ "frames_count": 4,
+ "what": "pasted cell measurements for the four frames of the fall",
+ "coordinate_system": "pasted cell pixels, 1024 per cell, origin top left",
+ "placement": "grounded build, no airborne rule. Frames 1 and 4 land their soles at 969; frames 2 and 3 sit at 984 and 980, below the 968 baseline, because their content is 963 and 960 px tall and the builder clamps the top to the 20 px margin, which pushes the bottom down past the baseline",
+ "ground_line_problem": "the fall class requires the feet off the ground, and this paste cannot deliver that: a frame with 963 px of content cannot sit above the 968 baseline without its crown crossing the 2 px clip gate. The same content-height ceiling that caps the jump's arc",
+ "frames": [
+  {
+   "frame": "01",
+   "sole_y": 969,
+   "crown_y": 22,
+   "content_w": 536,
+   "content_h": 948,
+   "mass_px": 140783,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "02",
+   "sole_y": 984,
+   "crown_y": 22,
+   "content_w": 706,
+   "content_h": 963,
+   "mass_px": 162001,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "03",
+   "sole_y": 980,
+   "crown_y": 21,
+   "content_w": 763,
+   "content_h": 960,
+   "mass_px": 134837,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "04",
+   "sole_y": 969,
+   "crown_y": 22,
+   "content_w": 568,
+   "content_h": 948,
+   "mass_px": 134814,
+   "components_ge_40px": 1
+  }
+ ],
+ "clip_gate_at_paste": 0
+}
