@@ -30,5 +30,6 @@ block 4/4, jump 6/6 in the build at the time of writing. Everything else is unbu
   placement scaling on the blade tip instead of the crown (frames up to 20 percent
   small) and sinking frames up to 27 px below the ground line. All 47 placed frames
   now measure 421-424 head to foot with every planted frame at y 600. See NOTES.md.
-- jump/06 reads as a dagger rather than the long narrow blade: the blade points
-  down-forward from a low hand in the ready stance. Noted, not redrawn.
+- jump/06 was redrawn: its first draw carried a dagger-length blade because its
+  prompt file entry had lost the character body and with it the blade description.
+  The redrawn frame carries the blade long with the tip near the ground.

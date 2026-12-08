@@ -388,6 +388,76 @@ glow split.
 Lift ladder used, now 0, 10, 95, 60, 0, 0 for frames 1 to 6, so the feet read 600,
 600, 505, 540, 600, 600 with the two airborne frames where they should be.
 
+jump/06 was redrawn on main's call. The first draw came back with a blade about a
+third the length of the blade on frames 01 to 04, a dagger at the end of a jump in
+which the character had been holding a long energy blade - a visible pop on the last
+frame of a six-frame animation even though the frame passed every gate on its own.
+The cause was in the prompt file, not in the model: the jump/06 entry in
+prompts.json held only the spec line and had lost the whole character body ("Draw
+ONE figure: tall slim black void warrior ... narrow purple-edge blade"), so the
+frame was drawn with no blade description at all. The redraw used the full prompt
+rebuilt from jump/05's template with the blade named as the same length as the
+reference image and the hand placed so it can be carried long, and it holds a long
+blade with the tip near the ground. Lesson: a prompts.json entry can be silently
+SHORT, and a truncated prompt passes the length check as easily as a full one -
+read the entry before blaming the draw. Draws for this frame: three.
+
+## Scale anchor and ground line (2026-12-08, after main's cross-lane anchor audit)
+
+Two placement faults, both of the same class as the component count: an instrument
+measuring something other than the character and passing silently.
+
+Anchor. dense_extent() decided a row was body once its alpha mass passed 2 percent
+of the widest row. A 3-6 px blade shaft clears that on a 1088x2256 raw, so on a
+frame whose blade rose above the head the anchor took the BLADE TIP and the frame
+was scaled so that tip-to-feet equalled 422. Measured on the placed frames, the
+character came out 19.7 percent small on attack_2/01, 11 percent on jump/01, 7 to
+12 percent on attack_2/03 and 16 to 32 percent on jump/02, while every gate passed.
+It now anchors on the crown: the largest connected component (so floating fragments
+are excluded), the first row whose contiguous run reaches 6 percent of that
+component's height, then a walk back up while the row above keeps 75 percent of that
+width so the crown's taper is not lost. The threshold is relative on purpose: the
+same frame is measured at raw scale and again after placement, and an absolute pixel
+run found the crown lower on the smaller copy (a first attempt with 25 px absolute
+put attack_2/01 at 481). After the fix every one of the 47 placed frames measures
+421 to 424 head to foot.
+
+Ground line. Placement put the frame on the mass-based bottom, which ignores the
+last few rows of a boot toe, so frames sank up to 27 px below the line (run/08 was
+the worst). It now puts the lowest drawn pixel on the line. Every planted frame
+sits at exactly y 600; the only frames above it are the ones that should be
+airborne (run/03 582, run/04 574, run/07 588, jump/02 590, jump/03 505, jump/04 540).
+
+figure_sanity max height raised from 1000 to 1500 px. The crown anchor made the
+normalised figure bigger, and a jump frame with a raised blade has a full silhouette
+1.3 to 1.4 times its body height (jump/02: 1335 with a 967 body), so three jump
+frames were refused as "not this character's figure". That check exists to catch
+another chat's figure - the case it was written for was a 520 px figure - not to cap
+a legitimately tall frame, and placement rescales to 422 regardless.
+
+Lift ladder corrected for jump: frame 4 (descending) was 130, higher than frame 3's
+apex at 95, and it clipped the canvas once the anchor was right; it is 60 now, and
+frame 5 (landing contact, both feet planted) went from 60 to 0. The ladder is now
+0, 10, 95, 60, 0, 0.
+
+## jump row complete: six frames, six draws (2026-12-08)
+
+01 crouch, 02 launch, 03 apex, 04 descending, 05 landing contact, 06 recover. Every
+frame was a first draw except 01, which needed two sends because the first one
+produced no image. Component count four on every frame (body plus three fragments,
+the brief's legal number), hue 271.9 to 275.4 at 97.9 to 100 percent in band.
+
+Blade numbers: 01 len 311 thick 5.16 elong 60.2 pass; 02 len 146 elong 27.4 below
+the band because the hands split the component; 03 unmeasured, the mask splits along
+the thin edge; 04 len 302 thick 4.83 elong 62.5 pass; 05 len 145.6 elong 37.9 below
+the band with the blade pointing down; 06 len 221.3 thick 4.83 elong 45.8 pass with
+one off-axis stray read as the thigh accent line. Frames 02, 03, 04 and 05 are
+judged by eye on the 3x crop, as the shape gate cannot see a blade the hands or the
+glow split.
+
+Lift ladder used, now 0, 10, 95, 60, 0, 0 for frames 1 to 6, so the feet read 600,
+600, 505, 540, 600, 600 with the two airborne frames where they should be.
+
 Deviation recorded: jump/06's blade reads shorter and points down-forward from a low
 hand, so the silhouette at that moment is a dagger rather than the long narrow blade
 the rest of the pack shows. The spec line asks for the hand at the hip in the ready
