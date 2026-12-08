@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for JUMP: 
 
 POSE: rise.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +50.2 raised forward, elbow 66.9 flexed, gripping hand at x=100 y=650; left arm: shoulder +50.2, elbow 66.9, empty hand balancing away from the blade; haft +9.1 degrees from vertical; hip 31.6 flexed, knee 45.1 flexed, head pitched +5.0; front foot 65 px ahead of the body centre line, back foot -65 px behind it, weight over the front foot; sword head at x=434 px from the body centre line, y=784 px above the ground line, the gripping hand at x=100 y=650, the head travelling +54 px horizontally and -143 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +50.2 raised forward, elbow 66.9 flexed, gripping hand at x=100 y=650; left arm: shoulder +50.2, elbow 66.9, empty hand balancing away from the blade; haft +9.1 degrees from vertical; hip 31.6 flexed, knee 45.1 flexed, head pitched +5.0; front foot 65 px ahead of the body centre line, back foot -65 px behind it, weight over the front foot; sword head at x=455 px from the body centre line, y=141 px above the ground line, the gripping hand at x=100 y=650, the head travelling -3 px horizontally and -74 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

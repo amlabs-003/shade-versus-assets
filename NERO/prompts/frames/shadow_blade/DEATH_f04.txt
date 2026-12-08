@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for DEATH: 
 
 POSE: one knee.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +11.2 raised forward, elbow 93.6 flexed, gripping hand at x=84 y=752; left arm: shoulder +11.2, elbow 93.6, empty hand balancing away from the blade; haft -0.4 degrees from vertical; hip 30.0 flexed, knee 43.8 flexed, head pitched -2.2; front foot 58 px ahead of the body centre line, back foot -58 px behind it, weight over the front foot; sword head at x=223 px from the body centre line, y=891 px above the ground line, the gripping hand at x=84 y=752, the head travelling -6 px horizontally and +19 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +11.2 raised forward, elbow 93.6 flexed, gripping hand at x=84 y=752; left arm: shoulder +11.2, elbow 93.6, empty hand balancing away from the blade; haft -0.4 degrees from vertical; hip 30.0 flexed, knee 43.8 flexed, head pitched -2.2; front foot 58 px ahead of the body centre line, back foot -58 px behind it, weight over the front foot; sword head at x=460 px from the body centre line, y=258 px above the ground line, the gripping hand at x=84 y=752, the head travelling +0 px horizontally and +14 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

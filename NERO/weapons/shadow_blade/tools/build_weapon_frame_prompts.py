@@ -7,6 +7,7 @@ TOOLS = os.path.join(REPO, "tools")
 sys.path.insert(0, TOOLS)
 import limb_spec, nero_data as D, check_prompt_numbers as C
 X_LIMIT, Y_TOP, Y_BOTTOM = 472, 928, 30
+PAD = 10.0   # keep the blade inside the margin rather than on it
 
 STUDIO = """Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
@@ -59,21 +60,35 @@ def hand_at(sh, el):
 
 
 def head_raw(hand_x, hand_y, sh, reach, scale=1.0, bias_deg=0.0):
-    """Blade head from the gripping hand at an angle set by the shoulder, before any fitting."""
-    th = math.radians(52.0 - 0.6 * sh + bias_deg)
-    r = reach * scale
-    return hand_x + r * math.cos(th), hand_y + r * math.sin(th)
+    """Blade head from the gripping hand at the weapon's own carry angle, at its true reach.
 
-
-def fit_row(raw, hands):
-    """Scale a row's blade heads about their own hands, with one factor for the whole row.
-
-    One factor, because two factors shear the blade's angle between frames. The factor comes from
-    the offset above and beside each frame's own hand, taken as the minimum across the row, so a
-    frame lands inside the margin rather than on it. Dividing by the absolute head position instead
-    (the previous shape) left the head overshooting the ceiling, and the clamp then parked every
-    frame of three rows at y=928, which reads as a carry that does not move.
+    The angle starts from the shoulder and is then the one closest to it that keeps the tip inside
+    the margin, swept outward in both directions. Reach is never shortened here: a fit that shortens
+    each blade until it clears the margin makes a 620 px sword and a 300 px dagger come out with the
+    same head position, and reach is the number that tells them apart. A long blade carried at the
+    side therefore rides flatter, or trails behind the figure, and a short one still rides high.
     """
+    th0 = math.radians(52.0 - 0.6 * sh + bias_deg)
+    r = reach * scale
+
+    def head(t):
+        return hand_x + r * math.cos(t), hand_y + r * math.sin(t)
+
+    def fits(t):
+        x, y = head(t)
+        return abs(x) <= X_LIMIT - PAD and Y_BOTTOM + PAD <= y <= Y_TOP - PAD
+
+    if fits(th0):
+        return head(th0)
+    for step in range(1, 181):
+        for t in (th0 - math.radians(step), th0 + math.radians(step)):
+            if fits(t):
+                return head(t)
+    return head(th0)   # a 1024 canvas always leaves some angle, so this is unreachable
+
+
+def row_factor(raw, hands):
+    """The smallest factor that puts this row's heads inside the margin, measured from the hand."""
     s = 1.0
     for (x, y), (hx, hy) in zip(raw, hands):
         if y > hy:
@@ -84,9 +99,42 @@ def fit_row(raw, hands):
             s = min(s, (X_LIMIT - hx) / (x - hx))
         elif x < hx:
             s = min(s, (-X_LIMIT - hx) / (x - hx))
-    s = max(0.0, min(1.0, s))
+    return max(0.0, min(1.0, s))
+
+
+def scale_row(raw, hands, s):
+    """Map a row's heads with one factor, about each frame's own hand, so the blade keeps one angle."""
     return [(int(round(hx + (x - hx) * s)), int(round(hy + (y - hy) * s)))
             for (x, y), (hx, hy) in zip(raw, hands)]
+
+
+_FAMILY_FACTOR = {}
+
+
+def family_factor(family):
+    """One foreshortening constant for the whole family, so its rows share one blade length.
+
+    A safety net, not the carry: head_raw already keeps each frame inside the margin at true reach,
+    so this is 1.0 unless a row would still leave the canvas. It is per family rather than per row
+    because a per-row fit is what erased the difference between a 620 px sword and a 300 px dagger.
+    """
+    if family in _FAMILY_FACTOR:
+        return _FAMILY_FACTOR[family]
+    fam = next(w for w in D.WEAPONS if w["id"] == family)
+    reach = fam["reach_px"]
+    s = 1.0
+    for anim, frames, *_ in D.ANIMATIONS:
+        specs = [limb_spec.frame_spec(anim, frames, family, i) for i in range(frames)]
+        hands = [hand_at(sp["sh"], sp["el"]) for sp in specs]
+        raw = [head_raw(h[0], h[1], sp["sh"], reach) for h, sp in zip(hands, specs)]
+        s = min(s, row_factor(raw, hands))
+        if fam["hands"] != "one":
+            hands_l = [hand_at(sp["fsh"], sp["fel"]) for sp in specs]
+            raw_l = [head_raw(h[0], h[1], sp["fsh"], reach, 0.9, -22.0)
+                     for h, sp in zip(hands_l, specs)]
+            s = min(s, row_factor(raw_l, hands_l))
+    _FAMILY_FACTOR[family] = s
+    return s
 
 
 def family_row(family, joints):
@@ -99,15 +147,16 @@ def family_row(family, joints):
     fam = next(w for w in D.WEAPONS if w["id"] == family)
     reach = fam["reach_px"]
     single = fam["hands"] == "one"
+    s = family_factor(family)
     hands = [hand_at(sp["sh"], sp["el"]) for sp in joints]
     raw_r = [head_raw(h[0], h[1], sp["sh"], reach) for h, sp in zip(hands, joints)]
-    fitted_r = fit_row(raw_r, hands)
+    fitted_r = scale_row(raw_r, hands, s)
     if single:
         return [{"hand_r": (int(round(hx)), int(round(hy))), "head_r": (bx, by)}
                 for (hx, hy), (bx, by) in zip(hands, fitted_r)]
     hands_l = [hand_at(sp["fsh"], sp["fel"]) for sp in joints]
     raw_l = [head_raw(h[0], h[1], sp["fsh"], reach, 0.9, -22.0) for h, sp in zip(hands_l, joints)]
-    fitted_l = fit_row(raw_l, hands_l)
+    fitted_l = scale_row(raw_l, hands_l, s)
     out = []
     for i, ((hx, hy), (bx, by), (lx, ly)) in enumerate(zip(hands, fitted_r, fitted_l)):
         if abs(lx - bx) < 12:

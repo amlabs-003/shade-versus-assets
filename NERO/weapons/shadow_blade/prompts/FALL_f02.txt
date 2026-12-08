@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for FALL: 
 
 POSE: spread.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +53.4 raised forward, elbow 81.6 flexed, gripping hand at x=101 y=651; left arm: shoulder +53.4, elbow 81.6, empty hand balancing away from the blade; haft +15.9 degrees from vertical; hip 26.2 flexed, knee 42.1 flexed, head pitched +8.7; front foot 73 px ahead of the body centre line, back foot -80 px behind it, weight over the back foot; sword head at x=465 px from the body centre line, y=783 px above the ground line, the gripping hand at x=101 y=651, the head travelling +42 px horizontally and -99 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +53.4 raised forward, elbow 81.6 flexed, gripping hand at x=101 y=651; left arm: shoulder +53.4, elbow 81.6, empty hand balancing away from the blade; haft +15.9 degrees from vertical; hip 26.2 flexed, knee 42.1 flexed, head pitched +8.7; front foot 73 px ahead of the body centre line, back foot -80 px behind it, weight over the back foot; sword head at x=457 px from the body centre line, y=143 px above the ground line, the gripping hand at x=101 y=651, the head travelling +2 px horizontally and -33 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for GET_UP: 
 
 POSE: push.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +47.3 raised forward, elbow 68.4 flexed, gripping hand at x=99 y=657; left arm: shoulder +47.3, elbow 68.4, empty hand balancing away from the blade; haft +7.2 degrees from vertical; hip 18.8 flexed, knee 35.0 flexed, head pitched +5.0; front foot 52 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; sword head at x=340 px from the body centre line, y=762 px above the ground line, the gripping hand at x=99 y=657, the head travelling +24 px horizontally and -73 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +47.3 raised forward, elbow 68.4 flexed, gripping hand at x=99 y=657; left arm: shoulder +47.3, elbow 68.4, empty hand balancing away from the blade; haft +7.2 degrees from vertical; hip 18.8 flexed, knee 35.0 flexed, head pitched +5.0; front foot 52 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; sword head at x=460 px from the body centre line, y=153 px above the ground line, the gripping hand at x=99 y=657, the head travelling +1 px horizontally and -42 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
