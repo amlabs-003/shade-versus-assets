@@ -1,0 +1,418 @@
+{
+  "pack": "SHADE VERSUS - The Void King, complete character package",
+  "character": "The Void King",
+  "class": "chapter boss",
+  "theme_color": "void purple",
+  "in_game_size_px": 224,
+  "description": "Drawn-frame animation set (no rig, no rotated parts): every frame is its own drawing generated image-to-image from the approved character, with the previous frame attached as the second reference. All 13 animations, 14 base layers, 8 effect sprites.",
+  "method": "every frame drawn image-to-image from the approved character with the previous frame as a second reference, then matted to real alpha",
+  "order": [
+    "idle",
+    "walk",
+    "run",
+    "attack_1",
+    "attack_2",
+    "hit",
+    "block",
+    "jump",
+    "special_attack",
+    "victory",
+    "fall",
+    "get_up",
+    "death"
+  ],
+  "frame_size": [
+    1280,
+    900
+  ],
+  "ground_line_y": 840,
+  "facing": "right",
+  "scale_note": "One fixed scale for the whole set, set so his standing height is 591 px: 422 px is the standing height used for the 160 px regular enemies, and 224/160 x 422 = 591. Canvas 1280x900 because the crown, the three floating crown fragments and the raised weapon need the room.",
+  "ground_note": "Lowest solid pixel of a grounded frame sits on y=840. Airborne frames (jump, the run flight frames, the first two fall frames) are lifted off it.",
+  "animations": {
+    "idle": {
+      "frames": 4,
+      "fps": 8,
+      "loop": true,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/idle.png",
+      "frames_dir": "animations/frames/idle/",
+      "contact_sheet": "contact/idle_contact.jpg",
+      "video": "video/idle.mp4"
+    },
+    "walk": {
+      "frames": 7,
+      "fps": 10,
+      "loop": true,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/walk.png",
+      "frames_dir": "animations/frames/walk/",
+      "contact_sheet": "contact/walk_contact.jpg",
+      "video": "video/walk.mp4"
+    },
+    "run": {
+      "frames": 4,
+      "fps": 13,
+      "loop": true,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/run.png",
+      "frames_dir": "animations/frames/run/",
+      "contact_sheet": "contact/run_contact.jpg",
+      "video": "video/run.mp4"
+    },
+    "attack_1": {
+      "frames": 6,
+      "fps": 14,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/attack_1.png",
+      "frames_dir": "animations/frames/attack_1/",
+      "contact_sheet": "contact/attack_1_contact.jpg",
+      "video": "video/attack_1.mp4"
+    },
+    "attack_2": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/attack_2.png",
+      "frames_dir": "animations/frames/attack_2/",
+      "contact_sheet": "contact/attack_2_contact.jpg",
+      "video": "video/attack_2.mp4"
+    },
+    "hit": {
+      "frames": 2,
+      "fps": 12,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/hit.png",
+      "frames_dir": "animations/frames/hit/",
+      "contact_sheet": "contact/hit_contact.jpg",
+      "video": "video/hit.mp4"
+    },
+    "block": {
+      "frames": 3,
+      "fps": 10,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/block.png",
+      "frames_dir": "animations/frames/block/",
+      "contact_sheet": "contact/block_contact.jpg",
+      "video": "video/block.mp4"
+    },
+    "jump": {
+      "frames": 1,
+      "fps": 12,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/jump.png",
+      "frames_dir": "animations/frames/jump/",
+      "contact_sheet": "contact/jump_contact.jpg",
+      "video": "video/jump.mp4"
+    },
+    "special_attack": {
+      "frames": 9,
+      "fps": 12,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/special_attack.png",
+      "frames_dir": "animations/frames/special_attack/",
+      "contact_sheet": "contact/special_attack_contact.jpg",
+      "video": "video/special_attack.mp4"
+    },
+    "victory": {
+      "frames": 0,
+      "fps": 8,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/victory.png",
+      "frames_dir": "animations/frames/victory/",
+      "contact_sheet": "contact/victory_contact.jpg",
+      "video": "video/victory.mp4"
+    },
+    "fall": {
+      "frames": 0,
+      "fps": 12,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/fall.png",
+      "frames_dir": "animations/frames/fall/",
+      "contact_sheet": "contact/fall_contact.jpg",
+      "video": "video/fall.mp4"
+    },
+    "get_up": {
+      "frames": 0,
+      "fps": 10,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/get_up.png",
+      "frames_dir": "animations/frames/get_up/",
+      "contact_sheet": "contact/get_up_contact.jpg",
+      "video": "video/get_up.mp4"
+    },
+    "death": {
+      "frames": 0,
+      "fps": 10,
+      "loop": false,
+      "hold_last_frame": false,
+      "frame_size": [
+        1280,
+        900
+      ],
+      "ground_line_y": 840,
+      "sheet": "animations/death.png",
+      "frames_dir": "animations/frames/death/",
+      "contact_sheet": "contact/death_contact.jpg",
+      "video": "video/death.mp4"
+    }
+  },
+  "effects": {
+    "void_dominion_energy": {
+      "file": "effects/void_dominion_energy.png"
+    },
+    "void_weapon_transformation": {
+      "file": "effects/void_weapon_transformation.png"
+    },
+    "massive_void_slash": {
+      "file": "effects/massive_void_slash.png"
+    },
+    "purple_void_explosion": {
+      "file": "effects/purple_void_explosion.png"
+    },
+    "dark_energy_shockwave": {
+      "file": "effects/dark_energy_shockwave.png"
+    },
+    "floating_void_particles": {
+      "file": "effects/floating_void_particles.png"
+    },
+    "void_block_effect": {
+      "file": "effects/void_block_effect.png"
+    },
+    "void_death_effect": {
+      "file": "effects/void_death_effect.png"
+    }
+  },
+  "pack_complete": false,
+  "status": {
+    "as_of": "2026-12-08 07:31 EET",
+    "frames_placed": 44,
+    "frames_expected": 80,
+    "animations_complete": [
+      "attack_1",
+      "attack_2"
+    ],
+    "animations_partial": [
+      "idle",
+      "walk",
+      "run",
+      "hit",
+      "block",
+      "jump",
+      "special_attack"
+    ],
+    "animations_not_started": [
+      "victory",
+      "fall",
+      "get_up",
+      "death"
+    ],
+    "per_animation": {
+      "idle": {
+        "expected_frames": 6,
+        "present_frames": 4,
+        "complete": false,
+        "missing_slots": [
+          "05",
+          "06"
+        ]
+      },
+      "walk": {
+        "expected_frames": 8,
+        "present_frames": 7,
+        "complete": false,
+        "missing_slots": [
+          "08"
+        ]
+      },
+      "run": {
+        "expected_frames": 8,
+        "present_frames": 4,
+        "complete": false,
+        "missing_slots": [
+          "05",
+          "06",
+          "07",
+          "08"
+        ]
+      },
+      "attack_1": {
+        "expected_frames": 6,
+        "present_frames": 6,
+        "complete": true,
+        "missing_slots": []
+      },
+      "attack_2": {
+        "expected_frames": 8,
+        "present_frames": 8,
+        "complete": true,
+        "missing_slots": []
+      },
+      "hit": {
+        "expected_frames": 3,
+        "present_frames": 2,
+        "complete": false,
+        "missing_slots": [
+          "03"
+        ]
+      },
+      "block": {
+        "expected_frames": 4,
+        "present_frames": 3,
+        "complete": false,
+        "missing_slots": [
+          "04"
+        ]
+      },
+      "jump": {
+        "expected_frames": 6,
+        "present_frames": 1,
+        "complete": false,
+        "missing_slots": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06"
+        ]
+      },
+      "special_attack": {
+        "expected_frames": 10,
+        "present_frames": 9,
+        "complete": false,
+        "missing_slots": [
+          "02"
+        ]
+      },
+      "victory": {
+        "expected_frames": 6,
+        "present_frames": 0,
+        "complete": false,
+        "missing_slots": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06"
+        ]
+      },
+      "fall": {
+        "expected_frames": 4,
+        "present_frames": 0,
+        "complete": false,
+        "missing_slots": [
+          "01",
+          "02",
+          "03",
+          "04"
+        ]
+      },
+      "get_up": {
+        "expected_frames": 5,
+        "present_frames": 0,
+        "complete": false,
+        "missing_slots": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05"
+        ]
+      },
+      "death": {
+        "expected_frames": 6,
+        "present_frames": 0,
+        "complete": false,
+        "missing_slots": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06"
+        ]
+      }
+    },
+    "missing_assets": {
+      "base_layers": "0 of 14 PNG on 1024x1024 plus pivots.json plus assembled_preview.png",
+      "effect_sprites": "0 of 8 PNG at 512x512 (definitions are in effects/effects.json)",
+      "sheets": "animations/<anim>.png not built",
+      "contact_sheets": "contact/<anim>_contact.jpg not built",
+      "videos": "video/<anim>.mp4 not built",
+      "readme": "README.txt not written",
+      "zip": "pack zip not built"
+    },
+    "blocked_by": "daily image limit reached (210 per day); resets at the user's local midnight",
+    "note": "Frames only. Do not treat this pack as playable: no base layers, no effect sprites, no sheets, no videos, and 4 of 13 animations have not started."
+  }
+}

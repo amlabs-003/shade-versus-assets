@@ -48,3 +48,12 @@ Click a file name, then the download button. Each zip is the complete character:
 - For the 128 px in-game height, scale the frame by 0.303.
 - Effect sheets are 6 frames of 512x512 at 12 fps, transparent, and never baked into a character sheet. They are built for additive or screen blending.
 | GOLDEN WARLORD (Chapter 4: The Lost Dynasty, royal gold) | [GOLDEN_WARLORD.zip](GOLDEN_WARLORD.zip) | 55.7 MB |
+
+## Work in progress (not a finished pack)
+
+`THE_VOID_KING/` holds the drawn frames as individual PNGs, with its `manifest.json`, `README.txt` and
+`effects/effects.json`. 44 of 80 frames: attack_1 and attack_2 are complete, special_attack is 9/10, walk 7/8,
+idle 4/6, run 4/8, block 3/4, hit 2/3, jump 1/6, and fall, get_up, death and victory are not started. No base
+layers, no effect sprites, no sheets or videos yet. Its manifest carries `pack_complete: false`, the missing
+slot numbers and the cause. Kept in the tree as individual frames rather than a zip so a lost session loses
+nothing; the finished pack will go out as a release asset, not as a file in history.
