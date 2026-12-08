@@ -521,11 +521,12 @@ def build_manifest():
     json.dump(manifest, open(p, "w"), indent=1)
     # integrity block: file sizes and hashes of everything the manifest points at
     files = {}
-    for root, _, names in os.walk(OUT):
-        for n in sorted(names):
-            if n.endswith(".png"):
-                fp = os.path.join(root, n)
-                files[rel(fp)] = {"bytes": os.path.getsize(fp), "sha256": sha(fp)}
+    for base in (OUT, os.path.join(ROOT, "NERO", "ability")):
+        for root, _, names in os.walk(base):
+            for n in sorted(names):
+                if n.endswith(".png"):
+                    fp = os.path.join(root, n)
+                    files[rel(fp)] = {"bytes": os.path.getsize(fp), "sha256": sha(fp)}
     json.dump(files, open(os.path.join(OUT, "asset_checksums.json"), "w"), indent=1)
     return p
 

@@ -314,5 +314,57 @@
  "skill_tree/icons/second_wind/icon_second_wind_purchased_v01.png": {
   "bytes": 73880,
   "sha256": "ec72c979041245f51bf661a718d6e2d3ff798c0328edd968742c7e775e7b2d5a"
+ },
+ "ability/anim/anim_ability_AFTERIMAGE_DODGE_8x1024_v01.png": {
+  "bytes": 2843077,
+  "sha256": "6be0f69430f63ca75a9ba427aeeb65d8001460cc281ef8f2309e81908e010f8f"
+ },
+ "ability/anim/anim_ability_SECOND_WIND_RECOVERY_5x1024_v01.png": {
+  "bytes": 1829949,
+  "sha256": "ba3053dec32852f65c4fb99a858bcef9176bfd8b93906538aac82b876a9a8e70"
+ },
+ "ability/anim/anim_ability_SECOND_WIND_SURVIVE_6x1024_v01.png": {
+  "bytes": 1962672,
+  "sha256": "73ef9619475528b85af72363b3b62d8bc63b6720753f03dcb3a8dca955bbc00b"
+ },
+ "ability/anim/anim_ability_SECOND_WIND_TRIGGER_4x1024_v01.png": {
+  "bytes": 1838114,
+  "sha256": "643c3633e6769c836e12230bfb6c060648763fd3a3172341ead3c778dd6080f5"
+ },
+ "ability/previews/afterimage_preview_no_weapon_v01.png": {
+  "bytes": 200764,
+  "sha256": "5c02d97ae570a4aef5d9a977286e95c39479a64a90f0b6ea9d0feb87a049b021"
+ },
+ "ability/previews/afterimage_preview_with_weapon_v01.png": {
+  "bytes": 404565,
+  "sha256": "f4c8f0af26d98b11d8e7b7249b1ee65826cb48d46fe461b3cb350fe97a0fb714"
+ },
+ "ability/previews/second_wind_preview_no_weapon_v01.png": {
+  "bytes": 378323,
+  "sha256": "1268be841a05e8657bf3aa8af24b6be142c1130178d1bf81e2d22496738cdefa"
+ },
+ "ability/previews/second_wind_preview_with_weapon_v01.png": {
+  "bytes": 351336,
+  "sha256": "91b2665b33d6687e25c0e4476f03e2b26d6f53a912a6bcbf2772d52845ce5059"
+ },
+ "ability/effects/fx_ability_afterimage_flash_v01.png": {
+  "bytes": 596176,
+  "sha256": "ec0226eda6ae513f264ceb8197a3e56aeb9552649f7692d178542dab0c5e240b"
+ },
+ "ability/effects/fx_ability_afterimage_trail_v01.png": {
+  "bytes": 1218901,
+  "sha256": "8ad31b13edf4f233497e0d23bc41a3a259a584b7f5181a74b708233ebcabb535"
+ },
+ "ability/effects/fx_ability_second_wind_activation_v01.png": {
+  "bytes": 1296395,
+  "sha256": "5b20a283345c1fcf805f16794b49b5096135d4a74645bdcf1799648b03ed3b97"
+ },
+ "ability/effects/fx_ability_second_wind_aura_v01.png": {
+  "bytes": 1138633,
+  "sha256": "d3f3f4eff8e3f39a1731b2289c1b2688d65b04fb68823e7a701074c5ce4a73d9"
+ },
+ "ability/effects/fx_ability_second_wind_recovery_v01.png": {
+  "bytes": 811664,
+  "sha256": "70703d352a408d5503dcc1d8c9b9b86316ce1b70a880476ab4c1a35e14877894"
  }
 }

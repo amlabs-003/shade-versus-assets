@@ -26,43 +26,58 @@ def frames(ability):
 def fx(name):
     return Image.open(os.path.join(A,"ability","effects","fx_ability_%s_v01.png"%name)).convert("RGBA")
 
-def strip(ability, with_weapon=False, weapon=None, wparams=None):
+def strip(ability, with_weapon=False):
     fs=frames(ability); n=len(fs)
-    cols=min(n,8); cell=210; pad=24
-    W=pad*2+cols*cell; H=pad*3+cell+70
+    cols=min(n,8); rows=(n+cols-1)//cols
+    cell=210; pad=24; foot=96
+    W=pad*2+cols*cell; H=pad+rows*cell+foot
     img=vgrad((W,H),(20,21,27),(8,9,12)).convert("RGBA"); d=ImageDraw.Draw(img)
     title="SECOND WIND" if ability=="second_wind" else "AFTERIMAGE"
-    d.text((pad,H-46),"%s  ·  assembled preview  ·  %s"%(title,"weapon attached as a separate layer" if with_weapon else "no weapon visible (character layer only)"),
-           font=font(FONT_B,22),fill=(226,230,238))
-    d.text((pad,H-22),"ability frames + effect layers, 1024x1024 each, shared NERO rig, facing right",font=font(FONT_R,18),fill=(140,148,164))
+    sub="no weapon visible (character layer only)" if not with_weapon else "weapon attached at the grip as a separate layer"
+    d.text((pad,H-foot+18),"%s  ·  assembled preview  ·  %s"%(title,sub),
+           font=font(FONT_B,24),fill=(226,230,238))
+    d.text((pad,H-foot+52),"%d frames, 1024x1024 each, shared NERO rig, facing right, effect layers separate"%n,
+           font=font(FONT_R,18),fill=(140,148,164))
     for i,f in enumerate(fs):
         f=f.copy()
         e=FX_MAP[ability].get(i+1)
         if e:
-            f=Image.alpha_composite(f,fx(e))
-        if with_weapon and weapon is not None:
-            wf=weapon.copy()
-            f=Image.alpha_composite(f,wf)
+            EFF={"second_wind_aura":(0.86,"back"),"second_wind_recovery":(0.90,"back"),
+                 "afterimage_trail":(0.85,"back"),"second_wind_activation":(0.60,"front"),
+                 "afterimage_flash":(0.65,"front")}
+            k,layer=EFF[e]
+            eff=fx(e).resize((int(1024*k),int(1024*k)),Image.LANCZOS)
+            off=((1024-eff.width)//2,(1024-eff.height)//2)
+            base=Image.new("RGBA",(1024,1024),(0,0,0,0))
+            if layer=="back":
+                base.alpha_composite(eff,off); base.alpha_composite(f)
+            else:
+                base.alpha_composite(f); base.alpha_composite(eff,off)
+            f=base
         th=f.resize((cell-6,cell-6),Image.LANCZOS)
-        x=pad+(i%cols)*cell; y=pad+(i//cols)*(cell)
+        x=pad+(i%cols)*cell; y=pad+(i//cols)*cell
         img.alpha_composite(th,(x,y))
-        d.text((x+4,y+2),"%d"%(i+1),font=font(FONT_B,16),fill=(210,214,224))
+        d.text((x+4,y+2),"%d"%(i+1),font=font(FONT_B,16),fill=(214,218,228))
     return img.convert("RGB")
 
-def weapon_layer(frame, dx, dy, rot, scale):
+def weapon_layer(hand, rot, scale, gx=0.22, gy=0.80):
+    """Attach the weapon at its grip anchor (gx, gy of its own box) onto a hand point."""
     w=load_keyed(os.path.join(A,"weapons","shadow_blade","t1","weapon_shadow_blade_t1_sprite_v01.png"))
     w=w.resize((round(w.width*scale),round(w.height*scale)),Image.LANCZOS)
     w=w.rotate(rot,expand=True,resample=Image.BICUBIC)
     canvas=Image.new("RGBA",(1024,1024),(0,0,0,0))
-    canvas.alpha_composite(w,(dx,dy))
+    canvas.alpha_composite(w,(int(hand[0]-w.width*gx),int(hand[1]-w.height*gy)))
     return canvas
+
+HAND={"second_wind":((560,455),-15,0.55),"afterimage":((640,300),-10,0.50)}
 
 if __name__=="__main__":
     for ab in ("second_wind","afterimage"):
         strip(ab).save(os.path.join(OUT,"%s_preview_no_weapon_v01.png"%ab))
         # weapon attached on the final frame only, shown next to the bare frame
         fs=frames(ab); last=fs[-1]
-        wl=weapon_layer(last, 470, 180, 8, 0.62)
+        hand,rot,sc=HAND[ab]
+        wl=weapon_layer(hand, rot, sc)
         comp=Image.alpha_composite(last,wl)
         W,H=2048,1024
         out=Image.new("RGB",(W,H),(10,11,14))
