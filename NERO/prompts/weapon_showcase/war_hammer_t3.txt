@@ -1,0 +1,28 @@
+NERO weapon showcase pose: War Hammer tier 3
+
+Front-facing, full-body showcase pose of NERO holding the War Hammer at tier 3, looking
+toward the viewer, the whole weapon visible from butt to tip, both hands where the family's grip
+requires (two-handed, grip: both hands on the haft with leverage-appropriate spacing). This is a shop and upgrade screen pose.
+
+Weapon construction: heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections
+Reach, mass and balance: 560 px reach, very heavy mass, head-heavy, needs counterweight.
+Tier 3 finish follows the family's tier escalation; the construction must not change between
+tiers, only material, finish and restrained effect.
+
+The weapon is a separate layer parented to the grip: it is never fused into the hand, and the hand
+must be visibly closed on the grip.
+
+Character identity, fixed by the approved reference: spiky black hair with a violet edge,
+black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light
+on the far side, torn skirt, spiked pauldrons and shins, and a head held in shadow with no readable
+facial features. Never invent a face, a glow inside the chest, or a flame where the reference has
+none. The reference image is the authority for construction, not this description.
+
+Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
+floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
+border. The subject is lit so its edges stay clean against white, ready for a straight alpha key:
+no green screen and no dark backdrop, because green turns the black plate black-on-black and a
+dark key eats the shadowed face and the torso.
+
+Canvas: 1024x1024, the subject fully inside it with generous margin, nothing touching the
+edge, one subject only, nothing from another pose or another variant anywhere in the image.

@@ -1,0 +1,35 @@
+NERO armor component: Shadow Hunter / belt
+
+One isolated armor piece, drawn on its own. belt and pouches. Bone it mounts on: waist. Role in the set: armor.
+
+Character identity, fixed by the approved reference: spiky black hair with a violet edge,
+black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light
+on the far side, torn skirt, spiked pauldrons and shins, and a head held in shadow with no readable
+facial features. Never invent a face, a glow inside the chest, or a flame where the reference has
+none. The reference image is the authority for construction, not this description.
+
+Family silhouette identity for Shadow Hunter: agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots
+
+Tier escalation for this set, applied to this component only:
+  tier 1: practical and worn, minimal ornament, plainly cut plates, visible scuffs | fracture lines: none | energy: faint red rim only
+  tier 2: strapped plates on shoulders and thighs, a second leather layer over the chest | fracture lines: thin lines along the seams | energy: stronger red rim
+  tier 3: full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder | fracture lines: crisp lines across chest and near forearm | energy: red and violet rim
+
+This component must composite into the existing Shadow Hunter showcase master without a relight:
+same shared character scale (figure height 900 px on a 1024 frame, feet on the ground line at
+y=968), same camera, same light direction from the upper front, same rim lights, same material
+response. Draw the piece in the same 2D side-on-to-three-quarter presentation the showcase uses,
+facing right, so it drops onto the master with no rotation.
+
+Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
+floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
+border. The subject is lit so its edges stay clean against white, ready for a straight alpha key:
+no green screen and no dark backdrop, because green turns the black plate black-on-black and a
+dark key eats the shadowed face and the torso.
+
+Canvas: 1024x1024, the subject fully inside it with generous margin, nothing touching the
+edge, one subject only, nothing from another pose or another variant anywhere in the image.
+
+Edges must be transparent-ready: no white fringe baked into the silhouette, no soft glow bleeding
+past the plate edge, and the joint areas left clean so a neighbouring component can overlap by at
+least 24 px without a seam.
