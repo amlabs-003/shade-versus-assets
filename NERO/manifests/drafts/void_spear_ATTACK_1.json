@@ -213,7 +213,8 @@
  ],
  "largest_step_px": 77,
  "known_departures": [
-  "a small pointed blade at the far end of the shaft, below the rear hand, where the master has none; recorded in the stance entry as known_departures"
+  "a small pointed blade at the far end of the shaft, below the rear hand, where the master has none; recorded in the stance entry as known_departures",
+  "the impact spark at the blade tip in the delivered contact frame is absent from the redraw, deliberately. Effects are separate layers aligned to the weapon's motion in the same frame index and never baked into a character frame (NERO/docs/animation_set_spec.md, Effect alignment), so the spark in the old raw was an effect in the wrong place. The old sheet is the only record of that original raw, so a reader comparing the two sheets should read the missing spark as the correction, not as a loss"
  ],
  "rejects": [],
  "supersedes": "void_spear/ATTACK_1 delivered 2026-12-08",
