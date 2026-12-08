@@ -1,0 +1,185 @@
+{
+ "schema": "nero/weapons-family-fragment/1",
+ "family": "twin_fangs",
+ "display_name": "TWIN FANGS",
+ "family_id": "twin_fangs",
+ "tiers": [
+  1,
+  2,
+  3
+ ],
+ "tier_sprites": {
+  "t1": "weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png",
+  "t2": "weapons/twin_fangs/t2/weapon_twin_fangs_t2_sprite_v01.png",
+  "t3": "weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v01.png"
+ },
+ "hands": 2,
+ "class": "paired daggers",
+ "reach_px": 300,
+ "mass": "very light",
+ "balance": "tip-forward, fast recovery",
+ "grip": {
+  "hands": "both",
+  "grip_bones": [
+   "grip_near",
+   "grip_far"
+  ],
+  "attachment_points": [
+   "grip_near",
+   "grip_far"
+  ],
+  "left_asset": "character's left hand",
+  "right_asset": "character's right hand",
+  "z_layers": [
+   84,
+   88
+  ],
+  "rule": "two independent blades, one per hand, never animated or drawn as one sword; hands and daggers stay separate layers"
+ },
+ "identity_rule": "one matched pair across all three tiers; tiers change material, hooks, spine etching and edge glow only",
+ "choreography_source": "NERO/docs/component_breakdown_weapons.md",
+ "frames_per_family": 80,
+ "animations": [
+  {
+   "animation": "IDLE",
+   "frames": 6,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "WALK",
+   "frames": 8,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_WALK_8x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "RUN",
+   "frames": 8,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "BLOCK",
+   "frames": 4,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "HIT",
+   "frames": 3,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_HIT_3x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_ATTACK_1_6x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_ATTACK_2_8x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_SPECIAL_ATTACK_10x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "JUMP",
+   "frames": 6,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_JUMP_6x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "FALL",
+   "frames": 4,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_FALL_4x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "GET_UP",
+   "frames": 5,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_GET_UP_5x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "DEATH",
+   "frames": 6,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_DEATH_6x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "VICTORY",
+   "frames": 6,
+   "sheet_path": "anim/twin_fangs/anim_twin_fangs_VICTORY_6x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  }
+ ],
+ "effects": [
+  {
+   "name": "twin_fangs_left_trail",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "name": "twin_fangs_right_trail",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "name": "twin_fangs_cross_slash",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "name": "twin_fangs_special_burst",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "name": "twin_fangs_block",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  }
+ ],
+ "showcase_poses": [
+  {
+   "tier": 1,
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "tier": 2,
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "tier": 3,
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  }
+ ],
+ "notes": [
+  "frames are authored on the family master: NERO base form, side view facing +X, 1024x1024, transparent",
+  "one animation set per family, reused across the three tiers as the brief requires",
+  "rows are generated per frame from the approved reference plus the family master, then keyed, scaled to 900 px and grounded on y=968"
+ ],
+ "generated": "2026-12-08"
+}

@@ -1,0 +1,399 @@
+{
+ "schema": "nero/weapons-family-fragment/1",
+ "family": "shadow_blade",
+ "display_name": "SHADOW BLADE",
+ "family_id": "shadow_blade",
+ "tiers": [
+  1,
+  2,
+  3
+ ],
+ "tier_sprites": {
+  "t1": "weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v01.png",
+  "t2": "weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v01.png",
+  "t3": "weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v01.png"
+ },
+ "hands": 1,
+ "class": "sword",
+ "reach_px": 620,
+ "mass": "light",
+ "balance": "neutral, slightly forward",
+ "grip": {
+  "hand": "right",
+  "grip_bone": "grip_near",
+  "attachment_point": "grip_near",
+  "z_layer": 88,
+  "free_hand": "left, balances and defends",
+  "rule": "the sword is a separate layer, never fused into the hand"
+ },
+ "identity_rule": "one construction across all three tiers; tiers change material, fuller, guard and edge glow only",
+ "choreography_source": "NERO/docs/component_breakdown_weapons.md",
+ "frames_per_family": 80,
+ "animations": [
+  {
+   "animation": "IDLE",
+   "frames": 6,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png",
+   "status": "delivered",
+   "validation": {
+    "sheet_width": 6144,
+    "sheet_height": 1024,
+    "all_frame_gates_passed": true,
+    "gate_set": "feet on baseline y=968 (+/-2), subject coverage 0.12-0.40, silhouette inside canvas",
+    "per_frame": [
+     {
+      "frame": 1,
+      "tag": "SB-IDLE-F01",
+      "coverage": 0.2285,
+      "bbox": [
+       107,
+       68,
+       917,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.8219,
+      "sha256_1024": "5793ba5a9a1f45bd9254f45bfd48cd09f3b40a9feb8dc1d7bd5dd05d4426d94c",
+      "passed": true
+     },
+     {
+      "frame": 2,
+      "tag": "SB-IDLE-F02",
+      "coverage": 0.2146,
+      "bbox": [
+       118,
+       68,
+       906,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.7895,
+      "sha256_1024": "ac93e6f77bade56ca4c97b6e276d2f959a7eac570edf6f48fd734983e7d7b8f8",
+      "passed": true
+     },
+     {
+      "frame": 3,
+      "tag": "SB-IDLE-F03",
+      "coverage": 0.2091,
+      "bbox": [
+       150,
+       67,
+       874,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.7765,
+      "sha256_1024": "dc8e8b3500036fd911bd93867ad9f87e733279d699bf81fd4a1ba9182f4de936",
+      "passed": true
+     },
+     {
+      "frame": 4,
+      "tag": "SB-IDLE-F04",
+      "coverage": 0.2195,
+      "bbox": [
+       112,
+       68,
+       911,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.8079,
+      "sha256_1024": "cb274036912c3a925509896a8074937fc981ed605231249e1633dbf91c2eea07",
+      "passed": true
+     },
+     {
+      "frame": 5,
+      "tag": "SB-IDLE-F05",
+      "coverage": 0.2037,
+      "bbox": [
+       145,
+       68,
+       879,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.8007,
+      "sha256_1024": "eb7a6891109318914998d2080779f97be2457c53820ad2b344528ead8d01b095",
+      "passed": true
+     },
+     {
+      "frame": 6,
+      "tag": "SB-IDLE-F06",
+      "coverage": 0.242,
+      "bbox": [
+       102,
+       69,
+       923,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.8014,
+      "sha256_1024": "965fee10432ba36a1d1906e16f223362e85ec2317602262570440aa562abd798",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "animation": "WALK",
+   "frames": 8,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png",
+   "status": "delivered",
+   "validation": {
+    "sheet_width": 8192,
+    "sheet_height": 1024,
+    "all_frame_gates_passed": true,
+    "gate_set": "feet on baseline y=968 (+/-2), subject coverage 0.12-0.40, silhouette inside canvas",
+    "per_frame": [
+     {
+      "frame": 1,
+      "tag": "SB-WALK-F01",
+      "coverage": 0.1962,
+      "bbox": [
+       147,
+       68,
+       878,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.7874,
+      "sha256_1024": "8864ce87ed1eedc0a9453de76f2e02e575f4970e2192a7d06fb2eb87049a9f0d",
+      "passed": true
+     },
+     {
+      "frame": 2,
+      "tag": "SB-WALK-F02",
+      "coverage": 0.2026,
+      "bbox": [
+       148,
+       69,
+       876,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.793,
+      "sha256_1024": "123d5eb3eb1216198984f3b0ecf52dfbebc9882520cd2701b06819fe30ccb6b9",
+      "passed": true
+     },
+     {
+      "frame": 3,
+      "tag": "SB-WALK-F03",
+      "coverage": 0.1992,
+      "bbox": [
+       106,
+       69,
+       918,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.7799,
+      "sha256_1024": "4280fdc7437c206b741678cc7cc4ab7e0ca6eddcd8f98e0137db19edcaed2ecb",
+      "passed": true
+     },
+     {
+      "frame": 4,
+      "tag": "SB-WALK-F04",
+      "coverage": 0.1997,
+      "bbox": [
+       156,
+       67,
+       869,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.7653,
+      "sha256_1024": "f5eab593dea0fb4af04f2924d61ee7a548bc094f1e73dbdf9937440dde4c07fd",
+      "passed": true
+     },
+     {
+      "frame": 5,
+      "tag": "SB-WALK-F05",
+      "coverage": 0.2105,
+      "bbox": [
+       107,
+       67,
+       916,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.7916,
+      "sha256_1024": "2f5775d97f1519601b2fc6e76e90c1ac2629d4f399a33b8bd6d30c2aedeced7a",
+      "passed": true
+     },
+     {
+      "frame": 6,
+      "tag": "SB-WALK-F06",
+      "coverage": 0.2553,
+      "bbox": [
+       79,
+       68,
+       946,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.8364,
+      "sha256_1024": "05c561e4b910b6c9d3ee48e9121d16122af8ed050afdc0926d7154f3be5142cc",
+      "passed": true
+     },
+     {
+      "frame": 7,
+      "tag": "SB-WALK-F07",
+      "coverage": 0.2085,
+      "bbox": [
+       122,
+       69,
+       902,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.7937,
+      "sha256_1024": "815e5319ad957eb88be3e5f94d880cd23f9d02aeb39aa680302517ef76c1083c",
+      "passed": true
+     },
+     {
+      "frame": 8,
+      "tag": "SB-WALK-F08",
+      "coverage": 0.2397,
+      "bbox": [
+       58,
+       68,
+       967,
+       968
+      ],
+      "bottom_y": 968,
+      "scale": 0.8242,
+      "sha256_1024": "a7d3ba13c7684c86abe726b32c1b23c232e412c676544d580c544c7f3584d8ec",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "animation": "RUN",
+   "frames": 8,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_RUN_8x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "BLOCK",
+   "frames": 4,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "HIT",
+   "frames": 3,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_HIT_3x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_ATTACK_1_6x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_ATTACK_2_8x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "JUMP",
+   "frames": 6,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_JUMP_6x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "FALL",
+   "frames": 4,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_FALL_4x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "GET_UP",
+   "frames": 5,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_GET_UP_5x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "DEATH",
+   "frames": 6,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_DEATH_6x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "animation": "VICTORY",
+   "frames": 6,
+   "sheet_path": "anim/shadow_blade/anim_shadow_blade_VICTORY_6x1024_v01.png",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  }
+ ],
+ "effects": [
+  {
+   "name": "shadow_blade_trail",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "name": "shadow_blade_charge",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "name": "shadow_blade_impact",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "name": "shadow_blade_block",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "name": "shadow_blade_special_burst",
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  }
+ ],
+ "showcase_poses": [
+  {
+   "tier": 1,
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "tier": 2,
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  },
+  {
+   "tier": 3,
+   "status": "planned",
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+  }
+ ],
+ "notes": [
+  "frames are authored on the family master: NERO base form, side view facing +X, 1024x1024, transparent",
+  "one animation set per family, reused across the three tiers as the brief requires",
+  "rows are generated per frame from the approved reference plus the family master, then keyed, scaled to 900 px and grounded on y=968"
+ ],
+ "generated": "2026-12-08"
+}
