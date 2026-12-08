@@ -49,6 +49,7 @@ Gates, run by `--check` before a row is generated:
 - no two frames of a row sharing a pose, comparing every channel except travel
 """
 
+import hashlib
 import math
 import json
 import os
@@ -214,6 +215,18 @@ REACH_REF = 600
 # body centre line the tip lands on 1492 px of a 1024 canvas, and the only thing a renderer can do
 # with that instruction is cut the weapon off at the edge. The limits below are the canvas minus a
 # 40 px margin on every side, and every row is fitted inside them rather than clamped per frame.
+def fingerprint():
+    """This module's own git blob hash, so a prompt can say which spec it was built from.
+
+    A generated file that carries the hash of the spec that produced it can be checked against the
+    spec at any commit without re-running the builder: same hash, same numbers. Files without the
+    hash, or with a different one, are stale.
+    """
+    with open(os.path.abspath(__file__), "rb") as fh:
+        data = fh.read()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()[:12]
+
+
 CANVAS_W = 1024
 GROUND_Y = 968
 EDGE_MARGIN = 40

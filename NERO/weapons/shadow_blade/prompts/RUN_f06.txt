@@ -1,4 +1,6 @@
 NERO gameplay frame, one pose only: Shadow Blade RUN, frame 6 of 8
+Limb spec da370eb41858 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,

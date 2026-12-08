@@ -275,6 +275,8 @@ for fam_id in FAMILIES:
             else:
                 grip = f"{fam['hands']}-handed, {fam['grip']}"
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
+Limb spec {limb_spec.fingerprint()} (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
@@ -345,3 +347,13 @@ Two rules are baked into every file because both cost a day to rediscover:
 write("README.md", index)
 print(json.dumps(counts, indent=1))
 print("total prompt files:", sum(counts.values()))
+
+# ---------------------------------------------------------------- last: refuse to finish stale
+import check_prompt_numbers
+_checked, _bad = check_prompt_numbers.check_all()
+if _bad:
+    print(f"BUILD FAILED: {len(_bad)} frame prompt values disagree with limb_spec")
+    for row in _bad[:20]:
+        print("  ", row[0], row[1], row[2], "file", row[3], "spec", row[4])
+    raise SystemExit(1)
+print(f"value check: {_checked} frame prompts match limb_spec {limb_spec.fingerprint()}")
