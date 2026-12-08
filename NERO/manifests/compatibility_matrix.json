@@ -1,0 +1,5315 @@
+{
+  "schema": "nero.compatibility_matrix/v1",
+  "library": "NERO",
+  "generated": "2026-12-08",
+  "dimensions": {
+    "forms": [
+      "base",
+      "awakened",
+      "ascended",
+      "elite",
+      "eclipse"
+    ],
+    "armor_sets": [
+      "shadow_hunter_t1",
+      "shadow_hunter_t2",
+      "shadow_hunter_t3",
+      "iron_reaper_t1",
+      "iron_reaper_t2",
+      "iron_reaper_t3",
+      "night_stalker_t1",
+      "night_stalker_t2",
+      "night_stalker_t3",
+      "infernal_t1",
+      "infernal_t2",
+      "infernal_t3",
+      "void_sovereign_t1",
+      "void_sovereign_t2",
+      "void_sovereign_t3"
+    ],
+    "weapon_families": [
+      "shadow_blade",
+      "twin_fangs",
+      "void_spear",
+      "soul_reaper",
+      "war_hammer",
+      "doom_axe",
+      "war_claws",
+      "twinblade"
+    ],
+    "weapon_tiers": [
+      1,
+      2,
+      3
+    ]
+  },
+  "status_legend": {
+    "supported": "assembles as authored, no component change",
+    "supported_with_override": "assembles, but a named component is replaced or recoloured first; the override is listed in notes",
+    "restricted": "assembles with a documented visual compromise that a reviewer must accept",
+    "unsupported": "must not be assembled"
+  },
+  "rules": [
+    {
+      "id": "glove_far",
+      "rule": "two-handed weapons need the far hand open on the shaft; armor sets with a sealed gauntlet suppress glove_far and use the weapon-hand variant instead"
+    },
+    {
+      "id": "claw_replace",
+      "rule": "War Claws replace glove_near and glove_far entirely; every armor set keeps only its forearm guards"
+    },
+    {
+      "id": "ember_recolour",
+      "rule": "Infernal ember channels are recoloured to void violet on the Eclipse form so the two energy languages do not fight"
+    },
+    {
+      "id": "scarf_clearance",
+      "rule": "long cloth (night_stalker tier 3 scarf) moves to the far side for wide-arc weapons so the blade does not pass through it"
+    },
+    {
+      "id": "face_always_visible",
+      "rule": "no combination may cover head_face or hair; helmet stays absent"
+    },
+    {
+      "id": "energy_ceiling",
+      "rule": "a form's energy level is the ceiling: armor accents above it are damped, never boosted"
+    }
+  ],
+  "counts": {
+    "combinations_listed": 600,
+    "expected": 600,
+    "by_status": {
+      "supported": 394,
+      "supported_with_override": 206,
+      "restricted": 0,
+      "unsupported": 0
+    }
+  },
+  "combinations": [
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "iron_reaper_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "night_stalker_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "infernal_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "base",
+      "armor": "void_sovereign_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "iron_reaper_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "night_stalker_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "infernal_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "awakened",
+      "armor": "void_sovereign_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "iron_reaper_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "night_stalker_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "infernal_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "ascended",
+      "armor": "void_sovereign_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "iron_reaper_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "night_stalker_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "infernal_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "elite",
+      "armor": "void_sovereign_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "shadow_hunter_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "iron_reaper_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "long scarf moved to the far side so the weapon arc does not clip it"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "night_stalker_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace",
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace",
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace",
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "infernal_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "ember channels recoloured to void violet for the Eclipse form"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t1",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t1",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t1",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t1",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t1",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t1",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t1",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t2",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t2",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": []
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t2",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t2",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t2",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t2",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t2",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t3",
+      "weapon": "shadow_blade",
+      "tier": 3,
+      "status": "supported",
+      "notes": [
+        "canonical pairing: eclipse ring and shard crown stack without a duplicate motif"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t3",
+      "weapon": "twin_fangs",
+      "tier": 3,
+      "status": "supported",
+      "notes": [
+        "canonical pairing: eclipse ring and shard crown stack without a duplicate motif"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t3",
+      "weapon": "void_spear",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far",
+        "canonical pairing: eclipse ring and shard crown stack without a duplicate motif"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t3",
+      "weapon": "soul_reaper",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far",
+        "canonical pairing: eclipse ring and shard crown stack without a duplicate motif"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_hammer",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far",
+        "canonical pairing: eclipse ring and shard crown stack without a duplicate motif"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t3",
+      "weapon": "doom_axe",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far",
+        "canonical pairing: eclipse ring and shard crown stack without a duplicate motif"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t3",
+      "weapon": "war_claws",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_near+glove_far replaced by the claw brace",
+        "canonical pairing: eclipse ring and shard crown stack without a duplicate motif"
+      ]
+    },
+    {
+      "form": "eclipse",
+      "armor": "void_sovereign_t3",
+      "weapon": "twinblade",
+      "tier": 3,
+      "status": "supported_with_override",
+      "notes": [
+        "glove_far",
+        "canonical pairing: eclipse ring and shard crown stack without a duplicate motif"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amlabs-003.github.io/shade-versus-assets/nero/schemas/compatibility_matrix.schema.json",
+  "title": "NERO compatibility_matrix",
+  "type": "object",
+  "required": [
+    "schema",
+    "dimensions",
+    "status_legend",
+    "rules",
+    "combinations"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nero.compatibility_matrix/v1"
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "forms",
+        "armor_sets",
+        "weapon_families"
+      ]
+    },
+    "combinations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "form",
+          "armor",
+          "weapon",
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "supported",
+              "supported_with_override",
+              "restricted",
+              "unsupported"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,3163 @@
+{
+  "schema": "nero.armor_manifest/v1",
+  "library": "NERO",
+  "generated": "2026-12-08",
+  "families": [
+    {
+      "id": "shadow_hunter",
+      "name": "Shadow Hunter",
+      "design": "agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots",
+      "tiers": [
+        {
+          "tier": 1,
+          "summary": "practical and worn, minimal ornament, plainly cut plates, visible scuffs",
+          "gold_fracture": "none",
+          "energy": "faint red rim only"
+        },
+        {
+          "tier": 2,
+          "summary": "strapped plates on shoulders and thighs, a second leather layer over the chest",
+          "gold_fracture": "thin lines along the seams",
+          "energy": "stronger red rim"
+        },
+        {
+          "tier": 3,
+          "summary": "full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder",
+          "gold_fracture": "crisp lines across chest and near forearm",
+          "energy": "red and violet rim"
+        }
+      ]
+    },
+    {
+      "id": "iron_reaper",
+      "name": "Iron Reaper",
+      "design": "dark-metal heavy plate: tall gorget, broad chest plate with a rib-cage reaper motif, heavy layered pauldrons, thick vambraces and plated gauntlets, wide segmented belt, heavy cuisses and greaves",
+      "tiers": [
+        {
+          "tier": 1,
+          "summary": "blunt and heavy, thick unornamented plates, wide simple pauldrons, low collar",
+          "gold_fracture": "none",
+          "energy": "cold red rim only"
+        },
+        {
+          "tier": 2,
+          "summary": "raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets",
+          "gold_fracture": "along the rib motif",
+          "energy": "red rim with dull heat in the cracks"
+        },
+        {
+          "tier": 3,
+          "summary": "tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt",
+          "gold_fracture": "chest, ribs, both forearms",
+          "energy": "red and violet rim, heat in the plate edges"
+        }
+      ]
+    },
+    {
+      "id": "night_stalker",
+      "name": "Night Stalker",
+      "design": "low-profile agile armor: wrapped cloth, soft leather, thin dark plates, wrapped collar that leaves the face open, thin layered shoulder plates, wrapped forearms and hands, low belt, wrapped thighs, slim boots",
+      "tiers": [
+        {
+          "tier": 1,
+          "summary": "mostly cloth and thin leather with a few small plates, matte and light-absorbing",
+          "gold_fracture": "none",
+          "energy": "faintest red edge light"
+        },
+        {
+          "tier": 2,
+          "summary": "overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips",
+          "gold_fracture": "one thin gold thread on a seam",
+          "energy": "restrained violet bleed"
+        },
+        {
+          "tier": 3,
+          "summary": "dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees",
+          "gold_fracture": "chest and near forearm",
+          "energy": "red and violet rim"
+        }
+      ]
+    },
+    {
+      "id": "infernal",
+      "name": "Infernal Armor",
+      "design": "blackened plate with infernal accents: heat vents and ember channels in the chest and forearms, heavy collar, broad pauldrons with cracked edges, ragged waist wrap, plated thighs, shins and boots",
+      "tiers": [
+        {
+          "tier": 1,
+          "summary": "restrained infernal detail, a few narrow ember seams in the chest and one forearm",
+          "gold_fracture": "none",
+          "energy": "dull orange ember seams"
+        },
+        {
+          "tier": 2,
+          "summary": "wider ember channels branching across chest, pauldrons and thighs, cracked plate edges",
+          "gold_fracture": "faint lines merging with the embers",
+          "energy": "dull red cracked edges, faint heat shimmer"
+        },
+        {
+          "tier": 3,
+          "summary": "lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates",
+          "gold_fracture": "merged with the ember veins",
+          "energy": "controlled infernal glow, red and violet rim"
+        }
+      ]
+    },
+    {
+      "id": "void_sovereign",
+      "name": "Void Sovereign",
+      "design": "black plate with void geometry: sharp angular plates, floating shard motifs at shoulders and back, high collar, layered chest plates with an eclipse sigil, long ragged skirt, plated thighs, shins and boots",
+      "tiers": [
+        {
+          "tier": 1,
+          "summary": "angular plain plates with sharp edges, simple eclipse sigil, two floating shards at one shoulder",
+          "gold_fracture": "none",
+          "energy": "cold violet rim"
+        },
+        {
+          "tier": 2,
+          "summary": "layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders",
+          "gold_fracture": "thin lines on the bevels",
+          "energy": "violet light bleeding from seams"
+        },
+        {
+          "tier": 3,
+          "summary": "intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back",
+          "gold_fracture": "chest and both forearms",
+          "energy": "void light through every seam, dominant violet rim with red near side"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "shadow_hunter_t1",
+      "family": "shadow_hunter",
+      "family_name": "Shadow Hunter",
+      "tier": 1,
+      "design": "agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots",
+      "tier_summary": "practical and worn, minimal ornament, plainly cut plates, visible scuffs",
+      "gold_fracture": "none",
+      "energy": "faint red rim only",
+      "showcase_path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "shadow_hunter_t2",
+      "family": "shadow_hunter",
+      "family_name": "Shadow Hunter",
+      "tier": 2,
+      "design": "agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots",
+      "tier_summary": "strapped plates on shoulders and thighs, a second leather layer over the chest",
+      "gold_fracture": "thin lines along the seams",
+      "energy": "stronger red rim",
+      "showcase_path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "shadow_hunter_t3",
+      "family": "shadow_hunter",
+      "family_name": "Shadow Hunter",
+      "tier": 3,
+      "design": "agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots",
+      "tier_summary": "full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder",
+      "gold_fracture": "crisp lines across chest and near forearm",
+      "energy": "red and violet rim",
+      "showcase_path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_cape_v01.png",
+          "status": "planned",
+          "note": "short torn cloak, secondary motion layer"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 23,
+      "covered_regions": [
+        "arms",
+        "cloth",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "iron_reaper_t1",
+      "family": "iron_reaper",
+      "family_name": "Iron Reaper",
+      "tier": 1,
+      "design": "dark-metal heavy plate: tall gorget, broad chest plate with a rib-cage reaper motif, heavy layered pauldrons, thick vambraces and plated gauntlets, wide segmented belt, heavy cuisses and greaves",
+      "tier_summary": "blunt and heavy, thick unornamented plates, wide simple pauldrons, low collar",
+      "gold_fracture": "none",
+      "energy": "cold red rim only",
+      "showcase_path": "armor/iron_reaper/t1/armor_iron_reaper_t1_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "iron_reaper_t2",
+      "family": "iron_reaper",
+      "family_name": "Iron Reaper",
+      "tier": 2,
+      "design": "dark-metal heavy plate: tall gorget, broad chest plate with a rib-cage reaper motif, heavy layered pauldrons, thick vambraces and plated gauntlets, wide segmented belt, heavy cuisses and greaves",
+      "tier_summary": "raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets",
+      "gold_fracture": "along the rib motif",
+      "energy": "red rim with dull heat in the cracks",
+      "showcase_path": "armor/iron_reaper/t2/armor_iron_reaper_t2_showcase_front_v01.png",
+      "showcase_status": "planned",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "iron_reaper_t3",
+      "family": "iron_reaper",
+      "family_name": "Iron Reaper",
+      "tier": 3,
+      "design": "dark-metal heavy plate: tall gorget, broad chest plate with a rib-cage reaper motif, heavy layered pauldrons, thick vambraces and plated gauntlets, wide segmented belt, heavy cuisses and greaves",
+      "tier_summary": "tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt",
+      "gold_fracture": "chest, ribs, both forearms",
+      "energy": "red and violet rim, heat in the plate edges",
+      "showcase_path": "armor/iron_reaper/t3/armor_iron_reaper_t3_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "night_stalker_t1",
+      "family": "night_stalker",
+      "family_name": "Night Stalker",
+      "tier": 1,
+      "design": "low-profile agile armor: wrapped cloth, soft leather, thin dark plates, wrapped collar that leaves the face open, thin layered shoulder plates, wrapped forearms and hands, low belt, wrapped thighs, slim boots",
+      "tier_summary": "mostly cloth and thin leather with a few small plates, matte and light-absorbing",
+      "gold_fracture": "none",
+      "energy": "faintest red edge light",
+      "showcase_path": "armor/night_stalker/t1/armor_night_stalker_t1_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "night_stalker_t2",
+      "family": "night_stalker",
+      "family_name": "Night Stalker",
+      "tier": 2,
+      "design": "low-profile agile armor: wrapped cloth, soft leather, thin dark plates, wrapped collar that leaves the face open, thin layered shoulder plates, wrapped forearms and hands, low belt, wrapped thighs, slim boots",
+      "tier_summary": "overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips",
+      "gold_fracture": "one thin gold thread on a seam",
+      "energy": "restrained violet bleed",
+      "showcase_path": "armor/night_stalker/t2/armor_night_stalker_t2_showcase_front_v01.png",
+      "showcase_status": "planned",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "night_stalker_t3",
+      "family": "night_stalker",
+      "family_name": "Night Stalker",
+      "tier": 3,
+      "design": "low-profile agile armor: wrapped cloth, soft leather, thin dark plates, wrapped collar that leaves the face open, thin layered shoulder plates, wrapped forearms and hands, low belt, wrapped thighs, slim boots",
+      "tier_summary": "dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees",
+      "gold_fracture": "chest and near forearm",
+      "energy": "red and violet rim",
+      "showcase_path": "armor/night_stalker/t3/armor_night_stalker_t3_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_scarf_v01.png",
+          "status": "planned",
+          "note": "long torn scarf, secondary motion layer"
+        }
+      ],
+      "components_present": 23,
+      "covered_regions": [
+        "arms",
+        "cloth",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "infernal_t1",
+      "family": "infernal",
+      "family_name": "Infernal Armor",
+      "tier": 1,
+      "design": "blackened plate with infernal accents: heat vents and ember channels in the chest and forearms, heavy collar, broad pauldrons with cracked edges, ragged waist wrap, plated thighs, shins and boots",
+      "tier_summary": "restrained infernal detail, a few narrow ember seams in the chest and one forearm",
+      "gold_fracture": "none",
+      "energy": "dull orange ember seams",
+      "showcase_path": "armor/infernal/t1/armor_infernal_t1_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "infernal_t2",
+      "family": "infernal",
+      "family_name": "Infernal Armor",
+      "tier": 2,
+      "design": "blackened plate with infernal accents: heat vents and ember channels in the chest and forearms, heavy collar, broad pauldrons with cracked edges, ragged waist wrap, plated thighs, shins and boots",
+      "tier_summary": "wider ember channels branching across chest, pauldrons and thighs, cracked plate edges",
+      "gold_fracture": "faint lines merging with the embers",
+      "energy": "dull red cracked edges, faint heat shimmer",
+      "showcase_path": "armor/infernal/t2/armor_infernal_t2_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "infernal_t3",
+      "family": "infernal",
+      "family_name": "Infernal Armor",
+      "tier": 3,
+      "design": "blackened plate with infernal accents: heat vents and ember channels in the chest and forearms, heavy collar, broad pauldrons with cracked edges, ragged waist wrap, plated thighs, shins and boots",
+      "tier_summary": "lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates",
+      "gold_fracture": "merged with the ember veins",
+      "energy": "controlled infernal glow, red and violet rim",
+      "showcase_path": "armor/infernal/t3/armor_infernal_t3_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "void_sovereign_t1",
+      "family": "void_sovereign",
+      "family_name": "Void Sovereign",
+      "tier": 1,
+      "design": "black plate with void geometry: sharp angular plates, floating shard motifs at shoulders and back, high collar, layered chest plates with an eclipse sigil, long ragged skirt, plated thighs, shins and boots",
+      "tier_summary": "angular plain plates with sharp edges, simple eclipse sigil, two floating shards at one shoulder",
+      "gold_fracture": "none",
+      "energy": "cold violet rim",
+      "showcase_path": "armor/void_sovereign/t1/armor_void_sovereign_t1_showcase_front_v01.png",
+      "showcase_status": "delivered",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "void_sovereign_t2",
+      "family": "void_sovereign",
+      "family_name": "Void Sovereign",
+      "tier": 2,
+      "design": "black plate with void geometry: sharp angular plates, floating shard motifs at shoulders and back, high collar, layered chest plates with an eclipse sigil, long ragged skirt, plated thighs, shins and boots",
+      "tier_summary": "layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders",
+      "gold_fracture": "thin lines on the bevels",
+      "energy": "violet light bleeding from seams",
+      "showcase_path": "armor/void_sovereign/t2/armor_void_sovereign_t2_showcase_front_v01.png",
+      "showcase_status": "planned",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    },
+    {
+      "id": "void_sovereign_t3",
+      "family": "void_sovereign",
+      "family_name": "Void Sovereign",
+      "tier": 3,
+      "design": "black plate with void geometry: sharp angular plates, floating shard motifs at shoulders and back, high collar, layered chest plates with an eclipse sigil, long ragged skirt, plated thighs, shins and boots",
+      "tier_summary": "intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back",
+      "gold_fracture": "chest and both forearms",
+      "energy": "void light through every seam, dominant violet rim with red near side",
+      "showcase_path": "armor/void_sovereign/t3/armor_void_sovereign_t3_showcase_front_v01.png",
+      "showcase_status": "planned",
+      "components": [
+        {
+          "slot": "helmet",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "absent by design on every set so the face stays visible; optional layer only"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_collar_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "chest_plate",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "back_attachment",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_back_attachment_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_near",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_pauldron_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "pauldron_far",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_pauldron_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_near",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_upper_arm_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "upper_arm_far",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_upper_arm_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_near",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_forearm_guard_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "forearm_guard_far",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_forearm_guard_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_near",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_glove_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "glove_far",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_glove_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "belt",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_belt_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_front",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_skirt_front_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "skirt_back",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_skirt_back_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_near",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_hip_tasset_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "hip_tasset_far",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_hip_tasset_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_near",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_thigh_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "thigh_far",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_thigh_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_near",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_shin_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "shin_far",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_shin_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_near",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_boot_near_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "boot_far",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_boot_far_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "cape",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no cape in this family"
+        },
+        {
+          "slot": "scarf",
+          "present": false,
+          "path": null,
+          "status": "planned",
+          "note": "no scarf in this family"
+        }
+      ],
+      "components_present": 22,
+      "covered_regions": [
+        "arms",
+        "feet",
+        "hands",
+        "legs",
+        "shoulders",
+        "torso",
+        "waist"
+      ],
+      "face_visible": true,
+      "restrictions": []
+    }
+  ],
+  "component_contract": {
+    "rule": "each component is its own transparent PNG on the full 1024x1024 frame, pivoted on the bone named in rig_manifest.part_pivots, drawn at the z in rig_manifest.layer_order",
+    "overlap_rule": "every component overlaps its neighbour by at least 24 px at the joint so a joint rotation never opens a seam",
+    "grip_rule": "no armor component may enter the 40 px radius around grip_near or grip_far, or the 60 px box in front of the palm; the hand and grip stay clear",
+    "face_rule": "head_face and hair are never covered by any armor set; helmet is optional and absent on all 15 sets"
+  },
+  "counts": {
+    "families": 5,
+    "tiers_per_family": 3,
+    "sets": 15,
+    "component_slots_per_set": 25
+  }
+}

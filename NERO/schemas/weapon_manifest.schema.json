@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amlabs-003.github.io/shade-versus-assets/nero/schemas/weapon_manifest.schema.json",
+  "title": "NERO weapon_manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "families",
+    "frame_budget",
+    "sheet_rule"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nero.weapon_manifest/v1"
+    },
+    "families": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "hands",
+          "grip",
+          "hand_attachments",
+          "tiers",
+          "animation_sheets",
+          "effects"
+        ]
+      }
+    },
+    "frame_budget": {
+      "type": "object",
+      "required": [
+        "per_family",
+        "families",
+        "gameplay_frames_total"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

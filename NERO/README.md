@@ -1,0 +1,170 @@
+# NERO modular asset library
+
+Modular production assets for NERO, the SHADE VERSUS hero. Built to PROMPT 00 of the
+production brief archived at `NERO/NERO_modular_asset_prompts.md` in the
+`amlabs-003/shade-versus-prompts` repo, alongside the approved reference
+`NERO_reference_approved.jpg`.
+
+The library is assembled at runtime from shared layers. There is one rig, one canvas and one
+naming scheme, and no full character is redrawn per combination.
+
+## What is in here
+
+```
+NERO/
+  README.md                     this file
+  manifests/                    the five manifests (generated, do not hand-edit)
+    asset_manifest.json         every asset, its path, size, frame count and status
+    rig_manifest.json           bones, pivots, attachment points, origin, baseline, scale
+    armor_manifest.json         five families x three tiers, components and covered regions
+    weapon_manifest.json        eight families x three tiers, grips, choreography, sheets
+    compatibility_matrix.json   all 600 form x armor x weapon combinations
+  schemas/                      JSON Schema for each manifest
+  docs/                         component breakdowns and production specs
+  base/body/                    base body, face layer, hair layer
+  armor/<family>/t<tier>/       showcase pose per set, component PNGs when built
+  weapons/<family>/t<tier>/     weapon sprite per tier
+  anim/<family>/                one horizontal sheet per animation, per weapon family
+  effects/<family>/             weapon and impact effects
+  previews/                     assembled previews and overviews
+  tools/                        generators and the validator
+```
+
+## Status right now
+
+- Manifests: all five written and schema-validated.
+- Assets contracted in `asset_manifest.json`: 197.
+- Delivered and measured: 27.
+- Planned: 170 (animation sheets, effect layers, armor component PNGs, form previews).
+
+Delivered means the file exists at the declared path and its width, height, colour mode,
+alpha coverage and SHA-256 are measured and stored in the manifest. Planned means the path and
+frame count are fixed but the art does not exist yet. Nothing in this repo is marked delivered
+on the strength of intent.
+
+## Canonical rig
+
+- Canvas 1024x1024, origin top-left, +X screen right, +Y screen down, sRGB, straight alpha.
+- Character height 900 px, 7.5 heads of 120 px.
+- Ground baseline y=968; crown y=68; body centre line x=512.
+- Scale 450 px per metre, character 2.0 m tall.
+- Gameplay view is a side view, NERO faces +X. Showcase view is front-facing, full body.
+- `near` means the character's right side (camera-near in the side view); `far` means his left.
+  `left_asset` / `right_asset` on paired weapons means the character's left and right hand.
+
+## Layer order
+
+Draw order is fixed by `rig_manifest.json`. Back to front:
+
+| z | slot |
+|---|---|
+| 0 | cape_back |
+| 5 | hair_back |
+| 10 | back_attachment |
+| 12 | pauldron_far |
+| 14 | arm_far_upper |
+| 16 | arm_far_forearm |
+| 18 | glove_far |
+| 20 | leg_far |
+| 24 | torso_underlayer |
+| 28 | skirt_back |
+| 32 | belt |
+| 36 | chest_plate |
+| 40 | collar |
+| 44 | leg_near |
+| 48 | skirt_front |
+| 52 | head_face |
+| 56 | hair_front |
+| 60 | helmet |
+| 64 | arm_near_upper |
+| 68 | arm_near_forearm |
+| 72 | glove_near |
+| 76 | pauldron_near |
+| 80 | fx_aura_back |
+| 84 | weapon_far |
+| 88 | weapon_near |
+| 92 | fx_weapon_front |
+| 96 | scarf_front |
+
+## Naming conventions
+
+```
+nero_<slot>_<variant>_v01.png                       character layers
+armor_<family>_t<tier>_<slot>_v01.png               one armor component
+armor_<family>_t<tier>_showcase_front_v01.png       front-facing showcase pose for that set
+weapon_<family>_t<tier>_sprite_v01.png              weapon sprite
+anim_<family>_<ANIMATION>_<frames>x1024_v01.png     one horizontal sheet, frames x 1024 wide
+fx_<family>_<effect>_v01.png                        one effect layer
+form_<form>_assembled_front_v01.png                 assembled preview for a form
+```
+
+Family ids: shadow_hunter, iron_reaper, night_stalker, infernal, void_sovereign (armor);
+shadow_blade, twin_fangs, void_spear, soul_reaper, war_hammer, doom_axe, war_claws, twinblade (weapons).
+
+Form ids: base, awakened, ascended, elite, eclipse.
+Animation ids: IDLE, WALK, RUN, BLOCK, HIT, ATTACK_1, ATTACK_2, SPECIAL_ATTACK, JUMP, FALL, GET_UP, DEATH, VICTORY.
+
+Version suffix is `_v01`, `_v02` and so on. A new version is a new file; published files are
+never overwritten in place.
+
+## Import settings
+
+Unity: Texture Type Sprite (2D and UI), Sprite Mode Single for component layers and Multiple
+with a one-row grid for sheets, Pixels Per Unit 450, Pivot Custom at the frame corner (0,0) and
+the rig pivot applied per bone in the prefab, Filter Mode Bilinear, Compression None,
+sRGB on, Alpha Is Transparency on, Mip Maps off, Max Size 2048.
+
+Godot: import as Texture2D, filter on, mipmaps off, and slice sheets with AtlasTexture regions
+of 1024 px per frame. Compress to Lossless.
+
+Unreal: import as Texture with Compression Settings UserInterface2D, alpha channel as
+transparency, Mip Gen Settings NoMipmaps, Filter Bilinear.
+
+Everywhere: premultiplied alpha off, one sprite per layer, no atlasing across z layers that
+have to interleave with the weapon.
+
+## Assembly
+
+1. Load the form's base body, face and hair layers (`base/body/`).
+2. Load the armor set's present components from `armor_manifest.json`, in `layer_order` z order.
+3. Parent each component to the bone named in `part_pivots`; do not parent to the bone's parent.
+4. Apply the compatibility overrides from `compatibility_matrix.json` for this form, armor set
+   and weapon: `glove_far` suppressed for sealed gauntlets on two-handed weapons, gloves
+   replaced by the War Claws brace, Infernal ember channels recoloured on the Eclipse form.
+5. Attach the weapon to `grip_near` (plus `grip_far` for two-handed and paired weapons) at
+   z 88 in front of the body or z 84 behind it. The weapon is never merged into the hand layer.
+6. Play the animation sheet for the weapon family; effects draw at z 92 in front of the weapon.
+
+## Identity
+
+The approved reference is the only authority for NERO's identity. The identity anchors the rig
+and every layer must preserve:
+
+- spiky black hair with a violet edge light
+- face held in shadow under the fringe, no readable facial features
+- layered matte black plate with thin gold fracture lines
+- red rim light on the near side, violet on the far side
+- ragged waist wrap and torn skirt of cloth strips
+- spiked pauldron on the right shoulder
+- spiked shin and boot plates
+- long straight blade with a red glowing edge in the right hand
+
+The face layer keeps the silhouette and the shadow; it does not invent facial features, because
+the reference does not show any.
+
+## Known limitations
+
+- Bone pivots are declared from canonical proportions and are not yet hand-fitted to a painted
+  layer set. The contract is fixed; the fit is still to be verified against real layers.
+- Weapon grip anchors are declared nominal per family. The exact grip pixel is measured when a
+  family's sheets are cut, and then written back into `weapon_manifest.json`.
+- No animation sheet, effect layer, armor component PNG or assembled preview exists yet. All of
+  them are contracted with fixed paths and frame counts and marked planned.
+
+## Regenerating
+
+```
+python3 NERO/tools/build_manifests.py    # manifests + schemas from nero_data.py
+python3 NERO/tools/build_docs.py         # this README and the docs
+python3 NERO/tools/validate.py           # schema + file + alpha audit -> docs/validation_report.md
+```

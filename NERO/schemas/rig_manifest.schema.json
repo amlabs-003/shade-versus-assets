@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amlabs-003.github.io/shade-versus-assets/nero/schemas/rig_manifest.schema.json",
+  "title": "NERO rig_manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "canvas",
+    "orientation",
+    "scale",
+    "baseline",
+    "origin",
+    "bones",
+    "attachment_points",
+    "layer_order",
+    "slots"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nero.rig_manifest/v1"
+    },
+    "canvas": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "const": 1024
+        },
+        "height": {
+          "const": 1024
+        }
+      }
+    },
+    "bones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "pivot"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pivot": {
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "attachment_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "bone",
+          "pos",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "bone": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          },
+          "kind": {
+            "enum": [
+              "weapon",
+              "mount",
+              "armor",
+              "cloth",
+              "fx",
+              "identity"
+            ]
+          }
+        }
+      }
+    },
+    "layer_order": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "z",
+          "slot"
+        ],
+        "properties": {
+          "z": {
+            "type": "integer"
+          },
+          "slot": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "region",
+          "role"
+        ]
+      }
+    },
+    "scale": {
+      "type": "object",
+      "required": [
+        "character_height_px",
+        "baseline_y"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

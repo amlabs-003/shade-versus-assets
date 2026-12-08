@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amlabs-003.github.io/shade-versus-assets/nero/schemas/asset_manifest.schema.json",
+  "title": "NERO asset_manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "canvas",
+    "counts",
+    "assets"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nero.asset_manifest/v1"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "kind",
+          "path",
+          "expected_width",
+          "expected_height",
+          "frame_count",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "character_base",
+              "armor",
+              "weapon",
+              "animation_sheet",
+              "effect",
+              "form_preview"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "expected_width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "frame_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "enum": [
+              "delivered",
+              "planned"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "measured": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "assets_total",
+        "delivered",
+        "planned"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

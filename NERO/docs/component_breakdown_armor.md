@@ -1,0 +1,115 @@
+# Armor library: modular component breakdown
+
+Five families, three tiers each, fifteen sets. Every set is a set of independent component
+layers fitted to one rig, not a redrawn character.
+
+## Component contract
+
+- Each component is its own transparent PNG on the full 1024x1024 frame.
+- Each component pivots on the bone named in `rig_manifest.part_pivots`.
+- Each component overlaps its neighbour by at least 24 px at the joint.
+- No component enters the 40 px radius around `grip_near` / `grip_far`, or the 60 px box in
+  front of the palm, so the grip stays clear for every weapon family.
+- `head_face` and `hair` are never covered. `helmet` exists as an optional layer and is absent
+  on all fifteen sets, so the face is visible in every set.
+
+## Component slots
+
+| slot | region | notes |
+|---|---|---|
+| `helmet` | head | helmet or headgear; absent on all 15 sets so the face stays visible, provided as an optional layer |
+| `chest_plate` | torso | chest and back plate |
+| `collar` | torso | collar, gorget, neck cloth |
+| `back_attachment` | torso | back ornaments, sheathed weapon mount |
+| `pauldron_near` | shoulders | near shoulder |
+| `pauldron_far` | shoulders | far shoulder |
+| `upper_arm_near` | arms | near upper arm |
+| `upper_arm_far` | arms | far upper arm |
+| `forearm_guard_near` | arms | near forearm |
+| `forearm_guard_far` | arms | far forearm |
+| `glove_near` | hands | near hand |
+| `glove_far` | hands | far hand |
+| `belt` | waist | belt and pouches |
+| `skirt_front` | waist | front waist cloth |
+| `skirt_back` | waist | rear waist cloth |
+| `hip_tasset_near` | waist | near hip plate |
+| `hip_tasset_far` | waist | far hip plate |
+| `thigh_near` | legs | near thigh |
+| `thigh_far` | legs | far thigh |
+| `shin_near` | legs | near shin |
+| `shin_far` | legs | far shin |
+| `boot_near` | feet | near boot |
+| `boot_far` | feet | far boot |
+| `cape` | cloth | cape, secondary motion |
+| `scarf` | cloth | long scarf, secondary motion |
+
+## The fifteen sets
+
+### Shadow Hunter (`shadow_hunter`)
+
+agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots.
+
+| tier | construction | gold fracture lines | energy | extra cloth |
+|---|---|---|---|---|
+| 1 | practical and worn, minimal ornament, plainly cut plates, visible scuffs | none | faint red rim only | none |
+| 2 | strapped plates on shoulders and thighs, a second leather layer over the chest | thin lines along the seams | stronger red rim | none |
+| 3 | full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder | crisp lines across chest and near forearm | red and violet rim | short torn cloak |
+
+### Iron Reaper (`iron_reaper`)
+
+dark-metal heavy plate: tall gorget, broad chest plate with a rib-cage reaper motif, heavy layered pauldrons, thick vambraces and plated gauntlets, wide segmented belt, heavy cuisses and greaves.
+
+| tier | construction | gold fracture lines | energy | extra cloth |
+|---|---|---|---|---|
+| 1 | blunt and heavy, thick unornamented plates, wide simple pauldrons, low collar | none | cold red rim only | none |
+| 2 | raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets | along the rib motif | red rim with dull heat in the cracks | none |
+| 3 | tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt | chest, ribs, both forearms | red and violet rim, heat in the plate edges | none |
+
+### Night Stalker (`night_stalker`)
+
+low-profile agile armor: wrapped cloth, soft leather, thin dark plates, wrapped collar that leaves the face open, thin layered shoulder plates, wrapped forearms and hands, low belt, wrapped thighs, slim boots.
+
+| tier | construction | gold fracture lines | energy | extra cloth |
+|---|---|---|---|---|
+| 1 | mostly cloth and thin leather with a few small plates, matte and light-absorbing | none | faintest red edge light | none |
+| 2 | overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips | one thin gold thread on a seam | restrained violet bleed | none |
+| 3 | dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees | chest and near forearm | red and violet rim | long torn scarf |
+
+### Infernal Armor (`infernal`)
+
+blackened plate with infernal accents: heat vents and ember channels in the chest and forearms, heavy collar, broad pauldrons with cracked edges, ragged waist wrap, plated thighs, shins and boots.
+
+| tier | construction | gold fracture lines | energy | extra cloth |
+|---|---|---|---|---|
+| 1 | restrained infernal detail, a few narrow ember seams in the chest and one forearm | none | dull orange ember seams | none |
+| 2 | wider ember channels branching across chest, pauldrons and thighs, cracked plate edges | faint lines merging with the embers | dull red cracked edges, faint heat shimmer | none |
+| 3 | lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates | merged with the ember veins | controlled infernal glow, red and violet rim | none |
+
+### Void Sovereign (`void_sovereign`)
+
+black plate with void geometry: sharp angular plates, floating shard motifs at shoulders and back, high collar, layered chest plates with an eclipse sigil, long ragged skirt, plated thighs, shins and boots.
+
+| tier | construction | gold fracture lines | energy | extra cloth |
+|---|---|---|---|---|
+| 1 | angular plain plates with sharp edges, simple eclipse sigil, two floating shards at one shoulder | none | cold violet rim | none |
+| 2 | layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders | thin lines on the bevels | violet light bleeding from seams | none |
+| 3 | intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back | chest and both forearms | void light through every seam, dominant violet rim with red near side | none |
+
+## Progression rules across tiers
+
+- Tier 1 is the plainest construction of the family: fewer plates, no gold fracture lines,
+  weakest energy.
+- Tier 2 adds reinforcement and the first gold fracture lines, without changing the family's
+  silhouette identity.
+- Tier 3 is the finished harness: full plate coverage, crisp gold lines, both rim lights, and
+  the family's signature cloth piece where it has one.
+- A tier never adds height or changes the baseline. Shoulder width may grow by at most 6 percent
+  from tier 1 to tier 3.
+
+## Restrictions
+
+- Sealed gauntlets (Iron Reaper 2-3, Void Sovereign 2-3) suppress `glove_far` on two-handed
+  weapons; the weapon-hand variant is used instead.
+- War Claws replace both gloves; the set keeps only its forearm guards.
+- Infernal ember channels are recoloured to void violet on the Eclipse form.
+- Long cloth (Night Stalker tier 3 scarf) moves to the far side for wide-arc weapons.

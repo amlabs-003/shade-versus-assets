@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amlabs-003.github.io/shade-versus-assets/nero/schemas/armor_manifest.schema.json",
+  "title": "NERO armor_manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "families",
+    "sets",
+    "component_contract"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nero.armor_manifest/v1"
+    },
+    "families": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "sets": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "family",
+          "tier",
+          "components",
+          "covered_regions",
+          "face_visible"
+        ]
+      }
+    },
+    "component_contract": {
+      "type": "object",
+      "required": [
+        "rule",
+        "overlap_rule",
+        "grip_rule",
+        "face_rule"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

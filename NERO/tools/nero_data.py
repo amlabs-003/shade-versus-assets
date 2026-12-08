@@ -1,0 +1,500 @@
+"""Canonical data for the NERO modular asset library.
+
+Every manifest is generated from this module so the schemas, the docs and the
+art pipeline cannot drift apart. Change a value here, rerun build_manifests.py.
+"""
+
+DATE = "2026-12-08"
+SCHEMA_PREFIX = "nero"
+
+CANVAS = {
+    "width": 1024,
+    "height": 1024,
+    "origin": "top-left (0,0)",
+    "x_axis": "+X is screen right (the direction NERO faces in gameplay)",
+    "y_axis": "+Y is screen down",
+    "color_space": "sRGB",
+    "alpha": "straight (non-premultiplied) alpha, genuine transparency",
+    "frame_rule": "every frame of every sheet is exactly 1024x1024",
+}
+
+ORIENTATION = {
+    "gameplay": "2D side view, NERO faces +X (screen right)",
+    "showcase": "front view, facing the viewer, full body",
+    "camera_side": "the camera sits on NERO's right side, so his right limbs are the near limbs",
+    "naming": {
+        "near": "character's RIGHT side, closest to the camera in the gameplay side view",
+        "far": "character's LEFT side, furthest from the camera in the gameplay side view",
+        "left_asset / right_asset": "used only for paired weapons (Twin Fangs, War Claws) and means the character's left and right, never screen left/right",
+    },
+}
+
+SCALE = {
+    "character_height_px": 900,
+    "head_height_px": 120,
+    "head_units": 7.5,
+    "baseline_y": 968,
+    "sole_y": 968,
+    "crown_y": 68,
+    "body_center_x": 512,
+    "pixels_per_meter": 450,
+    "character_height_m": 2.0,
+    "note": "900 px from crown to sole inside a 1024 px frame leaves 56 px above the crown and 56 px below the sole for jump, crouch and weapon travel.",
+}
+
+BONES = [
+    ("root", None, 512, 480, "whole-character transform; every other bone is a child of this"),
+    ("pelvis", "root", 512, 480, "hip centre"),
+    ("spine_01", "pelvis", 512, 430, "lower spine"),
+    ("spine_02", "spine_01", 512, 372, "mid spine"),
+    ("chest", "spine_02", 512, 300, "upper chest / ribcage"),
+    ("neck", "chest", 512, 216, "neck base"),
+    ("head", "neck", 512, 188, "head pivot at the jaw line; rotates about the neck"),
+    ("hair_01", "head", 512, 120, "hair root, secondary motion"),
+    ("hair_02", "hair_01", 512, 84, "hair tip cluster, secondary motion"),
+    ("clavicle_near", "chest", 540, 258, "near shoulder yoke"),
+    ("upper_arm_near", "clavicle_near", 548, 268, "near shoulder joint"),
+    ("forearm_near", "upper_arm_near", 556, 404, "near elbow"),
+    ("hand_near", "forearm_near", 566, 540, "near wrist; weapon grip pivot"),
+    ("clavicle_far", "chest", 486, 258, "far shoulder yoke"),
+    ("upper_arm_far", "clavicle_far", 480, 268, "far shoulder joint"),
+    ("forearm_far", "upper_arm_far", 474, 404, "far elbow"),
+    ("hand_far", "forearm_far", 468, 540, "far wrist; secondary grip pivot"),
+    ("thigh_near", "pelvis", 528, 486, "near hip joint"),
+    ("shin_near", "thigh_near", 536, 700, "near knee"),
+    ("foot_near", "shin_near", 544, 940, "near ankle"),
+    ("toe_near", "foot_near", 620, 962, "near toe"),
+    ("thigh_far", "pelvis", 494, 486, "far hip joint"),
+    ("shin_far", "thigh_far", 486, 700, "far knee"),
+    ("foot_far", "shin_far", 478, 940, "far ankle"),
+    ("toe_far", "foot_far", 554, 962, "far toe"),
+    ("cape_01", "chest", 500, 300, "cape root, secondary motion"),
+    ("cape_02", "cape_01", 492, 430, "cape mid, secondary motion"),
+    ("cape_03", "cape_02", 486, 560, "cape hem, secondary motion"),
+    ("skirt_01", "pelvis", 512, 470, "skirt root, secondary motion"),
+    ("skirt_02", "skirt_01", 512, 560, "skirt hem, secondary motion"),
+]
+
+ATTACHMENTS = [
+    ("grip_near", "hand_near", 566, 540, 0, "weapon", "primary weapon grip; every weapon family uses this"),
+    ("grip_far", "hand_far", 468, 540, 0, "weapon", "secondary grip; used by two-handed weapons (Void Spear, Soul Reaper, War Hammer, Doom Axe, Twinblade) and by the off-hand dagger of Twin Fangs"),
+    ("grip_near_alt", "hand_near", 566, 540, 0, "weapon", "reverse-grip socket for War Claws and for inverted Twin Fang holds"),
+    ("back_mount", "chest", 500, 320, 0, "mount", "sheathed weapon and back ornaments"),
+    ("pauldron_mount_near", "upper_arm_near", 548, 262, 0, "armor", "near pauldron"),
+    ("pauldron_mount_far", "upper_arm_far", 480, 262, 0, "armor", "far pauldron"),
+    ("waist_mount_near", "pelvis", 540, 476, 0, "armor", "near hip tasset and pouches"),
+    ("waist_mount_far", "pelvis", 484, 476, 0, "armor", "far hip tasset and pouches"),
+    ("cape_root", "chest", 500, 300, 0, "cloth", "cape and long scarf root"),
+    ("fx_weapon_tip", "grip_near", 566, 540, 0, "fx", "weapon-local tip anchor, offset is defined per weapon family"),
+    ("fx_ground_impact", "root", 512, 968, 0, "fx", "ground contact point for shockwaves and dust"),
+    ("fx_aura_centre", "chest", 512, 320, 0, "fx", "body aura centre"),
+    ("head_anchor", "head", 512, 150, 0, "identity", "face and helmet registration point"),
+]
+
+LAYER_ORDER = [
+    (0, "cape_back", "cape and long trailing cloth, behind everything"),
+    (5, "hair_back", "hair mass behind the head silhouette"),
+    (10, "back_attachment", "back ornaments, sheathed weapon"),
+    (12, "pauldron_far", "far pauldron, behind the torso"),
+    (14, "arm_far_upper", "far upper arm"),
+    (16, "arm_far_forearm", "far forearm guard"),
+    (18, "glove_far", "far hand and glove"),
+    (20, "leg_far", "far thigh, shin, boot"),
+    (24, "torso_underlayer", "body base layer, always present"),
+    (28, "skirt_back", "rear cloth panels of the waist wrap"),
+    (32, "belt", "belt and pouches"),
+    (36, "chest_plate", "chest and back plates"),
+    (40, "collar", "collar, gorget, neck cloth"),
+    (44, "leg_near", "near thigh, shin, boot"),
+    (48, "skirt_front", "front cloth panels of the waist wrap"),
+    (52, "head_face", "face and head identity layer"),
+    (56, "hair_front", "front hair mass and fringe"),
+    (60, "helmet", "helmet or headgear, optional and removable"),
+    (64, "arm_near_upper", "near upper arm"),
+    (68, "arm_near_forearm", "near forearm guard"),
+    (72, "glove_near", "near hand and glove"),
+    (76, "pauldron_near", "near pauldron"),
+    (80, "fx_aura_back", "energy aura behind the character"),
+    (84, "weapon_far", "weapon or off-hand weapon drawn behind the body"),
+    (88, "weapon_near", "primary weapon in the near hand"),
+    (92, "fx_weapon_front", "weapon trails, impact flashes, charge effects"),
+    (96, "scarf_front", "front scarf and loose cloth in front of the body"),
+]
+
+SLOTS = [
+    ("head_face", "head", "identity", "face and head; never fully covered by any armor set"),
+    ("hair", "head", "identity", "hair mass; never covered by any armor set"),
+    ("helmet", "head", "optional", "helmet or headgear; absent on all 15 sets so the face stays visible, provided as an optional layer"),
+    ("torso_underlayer", "torso", "base", "bodysuit under everything"),
+    ("chest_plate", "torso", "armor", "chest and back plate"),
+    ("collar", "torso", "armor", "collar, gorget, neck cloth"),
+    ("back_attachment", "torso", "armor", "back ornaments, sheathed weapon mount"),
+    ("pauldron_near", "shoulders", "armor", "near shoulder"),
+    ("pauldron_far", "shoulders", "armor", "far shoulder"),
+    ("upper_arm_near", "arms", "armor", "near upper arm"),
+    ("upper_arm_far", "arms", "armor", "far upper arm"),
+    ("forearm_guard_near", "arms", "armor", "near forearm"),
+    ("forearm_guard_far", "arms", "armor", "far forearm"),
+    ("glove_near", "hands", "armor", "near hand"),
+    ("glove_far", "hands", "armor", "far hand"),
+    ("belt", "waist", "armor", "belt and pouches"),
+    ("skirt_front", "waist", "cloth", "front waist cloth"),
+    ("skirt_back", "waist", "cloth", "rear waist cloth"),
+    ("hip_tasset_near", "waist", "armor", "near hip plate"),
+    ("hip_tasset_far", "waist", "armor", "far hip plate"),
+    ("thigh_near", "legs", "armor", "near thigh"),
+    ("thigh_far", "legs", "armor", "far thigh"),
+    ("shin_near", "legs", "armor", "near shin"),
+    ("shin_far", "legs", "armor", "far shin"),
+    ("boot_near", "feet", "armor", "near boot"),
+    ("boot_far", "feet", "armor", "far boot"),
+    ("cape", "cloth", "cloth", "cape, secondary motion"),
+    ("scarf", "cloth", "cloth", "long scarf, secondary motion"),
+]
+
+ANIMATIONS = [
+    ("IDLE", 6, "loop", "balanced ready stance, weight settled, weapon in its own guard angle"),
+    ("WALK", 8, "loop", "grounded stride with contact, down, pass and up poses per step"),
+    ("RUN", 8, "loop", "committed sprint, torso pitched forward, weapon carried to clear the legs"),
+    ("BLOCK", 4, "hold", "guard pose entered, held, and absorbing a hit"),
+    ("HIT", 3, "one-shot", "impact, recoil, partial recovery"),
+    ("ATTACK_1", 6, "one-shot", "anticipation, active frames, impact, recovery"),
+    ("ATTACK_2", 8, "one-shot", "second attack with distinct body rotation and footwork"),
+    ("SPECIAL_ATTACK", 10, "one-shot", "charge, weapon-specific path, impact, finish"),
+    ("JUMP", 6, "one-shot", "crouch, launch, rise"),
+    ("FALL", 4, "loop", "airborne descent"),
+    ("GET_UP", 5, "one-shot", "from the ground to standing"),
+    ("DEATH", 6, "one-shot", "stagger, collapse, settle"),
+    ("VICTORY", 6, "one-shot", "weapon displayed, identity readable"),
+]
+
+FORMS = [
+    {
+        "id": "base",
+        "name": "Base Form",
+        "reference_anchor": "matches the approved reference most closely; establishes the canonical rig",
+        "progression": "layered matte black plate, gold fracture lines, red near-side rim light, violet far-side rim light, ragged waist wrap and skirt, spiked pauldron on the right shoulder",
+        "energy": "none beyond rim light",
+        "silhouette_delta": "baseline silhouette",
+        "identity_checks": ["spiky black hair with violet edge", "face in shadow with no readable features", "torn skirt silhouette", "long straight blade with a red edge"],
+    },
+    {
+        "id": "awakened",
+        "name": "Awakened",
+        "reference_anchor": "same character, restrained awakening accents",
+        "progression": "the gold fracture lines begin to carry a faint violet light, the pauldron gains one extra layered plate, the blade edge burns a little hotter",
+        "energy": "low, confined to the fracture lines",
+        "silhouette_delta": "plus one pauldron plate, no silhouette break",
+        "identity_checks": ["same hair", "same face shadow", "same skirt silhouette"],
+    },
+    {
+        "id": "ascended",
+        "name": "Ascended",
+        "reference_anchor": "same character, refined advanced detail",
+        "progression": "articulated plate seams, gold inlay channels, a taller collar, segmented greaves, the skirt lengthened by one torn panel",
+        "energy": "medium, channeled through the inlay",
+        "silhouette_delta": "taller collar, longer skirt panel",
+        "identity_checks": ["same hair", "same face shadow", "same red blade edge"],
+    },
+    {
+        "id": "elite",
+        "name": "Elite",
+        "reference_anchor": "same character, premium battle-ready finish",
+        "progression": "full plate coverage with polished facets, reinforced joints, a two-layer skirt, a heavier pauldron with a second spike",
+        "energy": "medium-high, fracture lines fully lit",
+        "silhouette_delta": "broader shoulders, two-layer skirt",
+        "identity_checks": ["same hair", "same face shadow", "same blade profile"],
+    },
+    {
+        "id": "eclipse",
+        "name": "Eclipse Form",
+        "reference_anchor": "same character, most advanced state; cohesive eclipse and void language",
+        "progression": "black-violet gradient plate, an eclipse ring motif behind the shoulders, void light bleeding from every seam, the ragged skirt kept as the identity signature",
+        "energy": "high, dominant violet with red on the near side",
+        "silhouette_delta": "eclipse ring behind the shoulders, otherwise the Base silhouette is preserved",
+        "identity_checks": ["same hair silhouette", "same face shadow", "torn skirt kept", "red blade edge kept as the constant identity mark"],
+    },
+]
+
+ARMOR = [
+    {
+        "id": "shadow_hunter", "name": "Shadow Hunter",
+        "design": "agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots",
+        "tiers": {
+            1: {"summary": "practical and worn, minimal ornament, plainly cut plates, visible scuffs", "gold_fracture": "none", "energy": "faint red rim only"},
+            2: {"summary": "strapped plates on shoulders and thighs, a second leather layer over the chest", "gold_fracture": "thin lines along the seams", "energy": "stronger red rim"},
+            3: {"summary": "full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder", "gold_fracture": "crisp lines across chest and near forearm", "energy": "red and violet rim"},
+        },
+    },
+    {
+        "id": "iron_reaper", "name": "Iron Reaper",
+        "design": "dark-metal heavy plate: tall gorget, broad chest plate with a rib-cage reaper motif, heavy layered pauldrons, thick vambraces and plated gauntlets, wide segmented belt, heavy cuisses and greaves",
+        "tiers": {
+            1: {"summary": "blunt and heavy, thick unornamented plates, wide simple pauldrons, low collar", "gold_fracture": "none", "energy": "cold red rim only"},
+            2: {"summary": "raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets", "gold_fracture": "along the rib motif", "energy": "red rim with dull heat in the cracks"},
+            3: {"summary": "tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt", "gold_fracture": "chest, ribs, both forearms", "energy": "red and violet rim, heat in the plate edges"},
+        },
+    },
+    {
+        "id": "night_stalker", "name": "Night Stalker",
+        "design": "low-profile agile armor: wrapped cloth, soft leather, thin dark plates, wrapped collar that leaves the face open, thin layered shoulder plates, wrapped forearms and hands, low belt, wrapped thighs, slim boots",
+        "tiers": {
+            1: {"summary": "mostly cloth and thin leather with a few small plates, matte and light-absorbing", "gold_fracture": "none", "energy": "faintest red edge light"},
+            2: {"summary": "overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips", "gold_fracture": "one thin gold thread on a seam", "energy": "restrained violet bleed"},
+            3: {"summary": "dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees", "gold_fracture": "chest and near forearm", "energy": "red and violet rim"},
+        },
+    },
+    {
+        "id": "infernal", "name": "Infernal Armor",
+        "design": "blackened plate with infernal accents: heat vents and ember channels in the chest and forearms, heavy collar, broad pauldrons with cracked edges, ragged waist wrap, plated thighs, shins and boots",
+        "tiers": {
+            1: {"summary": "restrained infernal detail, a few narrow ember seams in the chest and one forearm", "gold_fracture": "none", "energy": "dull orange ember seams"},
+            2: {"summary": "wider ember channels branching across chest, pauldrons and thighs, cracked plate edges", "gold_fracture": "faint lines merging with the embers", "energy": "dull red cracked edges, faint heat shimmer"},
+            3: {"summary": "lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates", "gold_fracture": "merged with the ember veins", "energy": "controlled infernal glow, red and violet rim"},
+        },
+    },
+    {
+        "id": "void_sovereign", "name": "Void Sovereign",
+        "design": "black plate with void geometry: sharp angular plates, floating shard motifs at shoulders and back, high collar, layered chest plates with an eclipse sigil, long ragged skirt, plated thighs, shins and boots",
+        "tiers": {
+            1: {"summary": "angular plain plates with sharp edges, simple eclipse sigil, two floating shards at one shoulder", "gold_fracture": "none", "energy": "cold violet rim"},
+            2: {"summary": "layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders", "gold_fracture": "thin lines on the bevels", "energy": "violet light bleeding from seams"},
+            3: {"summary": "intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back", "gold_fracture": "chest and both forearms", "energy": "void light through every seam, dominant violet rim with red near side"},
+        },
+    },
+]
+
+ARMOR_COMPONENTS = [
+    "helmet", "collar", "chest_plate", "back_attachment", "pauldron_near", "pauldron_far",
+    "upper_arm_near", "upper_arm_far", "forearm_guard_near", "forearm_guard_far",
+    "glove_near", "glove_far", "belt", "skirt_front", "skirt_back",
+    "hip_tasset_near", "hip_tasset_far", "thigh_near", "thigh_far",
+    "shin_near", "shin_far", "boot_near", "boot_far", "cape", "scarf",
+]
+
+# per family: which components are present (helmet is always absent -> face visible)
+ARMOR_PRESENCE = {
+    "shadow_hunter": {"cape": [3], "scarf": [], "helmet": []},
+    "iron_reaper": {"cape": [], "scarf": [], "helmet": []},
+    "night_stalker": {"cape": [], "scarf": [3], "helmet": []},
+    "infernal": {"cape": [], "scarf": [], "helmet": []},
+    "void_sovereign": {"cape": [], "scarf": [], "helmet": []},
+}
+
+WEAPONS = [
+    {
+        "id": "shadow_blade", "name": "Shadow Blade", "hands": "one", "class": "sword",
+        "grip": "one hand on the grip, the free hand balances and defends",
+        "reach_px": 620, "mass": "light", "balance": "neutral, slightly forward",
+        "construction": "fast one-handed sword, clean dark silhouette, straight slightly tapered blade, short crossguard, wrapped grip, plain pommel",
+        "choreography": {
+            "IDLE": "balanced ready stance, blade at a readable diagonal guard angle",
+            "WALK": "controlled walk with the blade carried low and clear of the legs",
+            "RUN": "blade angled back along the forearm, torso pitched forward",
+            "BLOCK": "sword guard, blade across the body, free hand braced behind the flat",
+            "HIT": "recoil with the guard pushed inward",
+            "ATTACK_1": "quick diagonal cut from the high near side",
+            "ATTACK_2": "committed horizontal follow-up with body rotation and a step",
+            "SPECIAL_ATTACK": "shadow charge, drawn-back blade, then a lunging cut with a visible blade path and a finishing impact",
+            "VICTORY": "confident low guard, blade presented across the body",
+        },
+        "effects": ["shadow_blade_trail", "shadow_blade_charge", "shadow_blade_impact", "shadow_blade_block", "shadow_blade_special_burst"],
+        "tiers": {
+            1: {"summary": "simple forged construction, matte dark steel, plain iron fittings", "grip_anchor_px": [300, 760]},
+            2: {"summary": "fuller groove, gold fracture lines on the steel, longer crossguard with a ward spike", "grip_anchor_px": [300, 760]},
+            3: {"summary": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge, violet mist", "grip_anchor_px": [300, 760]},
+        },
+    },
+    {
+        "id": "twin_fangs", "name": "Twin Fangs", "hands": "two", "class": "paired daggers",
+        "grip": "one compact dagger in each hand, both hands and blades move independently",
+        "reach_px": 300, "mass": "very light", "balance": "tip-forward, fast recovery",
+        "construction": "matched pair of compact daggers, curved single-edged blades, short wrapped grips, small round pommels",
+        "choreography": {
+            "IDLE": "agile guarded pose with both blades visible, weight on the balls of the feet",
+            "WALK": "short quick steps, blades held at chest height",
+            "RUN": "blades swept back, torso low",
+            "BLOCK": "crossed-dagger defense",
+            "HIT": "shoulder turn with both blades dropping",
+            "ATTACK_1": "alternating left then right strike",
+            "ATTACK_2": "flowing combination with changed footwork and crossing blade paths",
+            "SPECIAL_ATTACK": "rapid twin-dagger sequence ending in a readable crossed or outward finish",
+            "VICTORY": "both daggers displayed, one high one low",
+        },
+        "effects": ["twin_fangs_left_trail", "twin_fangs_right_trail", "twin_fangs_cross_slash", "twin_fangs_special_burst", "twin_fangs_block"],
+        "tiers": {
+            1: {"summary": "simple forged pair, matte dark steel, plain grips", "grip_anchor_px": [330, 700]},
+            2: {"summary": "gold fracture lines, hooked tips, red edge glow", "grip_anchor_px": [330, 700]},
+            3: {"summary": "black steel with gold-etched spines, sharp hooks, violet thread grips, bright red edges", "grip_anchor_px": [330, 700]},
+        },
+    },
+    {
+        "id": "void_spear", "name": "Void Spear", "hands": "two", "class": "polearm",
+        "grip": "both hands on the shaft at spaced positions; the full length stays visible",
+        "reach_px": 900, "mass": "medium", "balance": "long, momentum at the tip",
+        "construction": "long-reach two-handed spear, straight tapered head with a central ridge, long dark shaft with two wrapped grip sections, spiked butt cap",
+        "choreography": {
+            "IDLE": "balanced spear-ready stance, shaft low across the body, both hands set",
+            "WALK": "shaft carried level, butt clear of the ground",
+            "RUN": "shaft angled back, both hands fixed",
+            "BLOCK": "plausible shaft guard, both hands spaced, head angled to deflect",
+            "HIT": "shaft driven back into the body",
+            "ATTACK_1": "direct thrust with full extension, contact and recovery",
+            "ATTACK_2": "thrust that converts into a sweep",
+            "SPECIAL_ATTACK": "void-charged thrust and rotation with a clear final impact",
+            "VICTORY": "stable two-handed display, butt planted",
+        },
+        "effects": ["void_spear_thrust_trail", "void_spear_sweep_trail", "void_spear_charge", "void_spear_impact", "void_spear_special_burst", "void_spear_block"],
+        "tiers": {
+            1: {"summary": "plain dark shaft, matte iron head, single thin red edge", "grip_anchor_px": [420, 620]},
+            2: {"summary": "segmented shaft with dark bands, gold fracture lines on the head, violet socket light", "grip_anchor_px": [420, 620]},
+            3: {"summary": "black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards", "grip_anchor_px": [420, 620]},
+        },
+    },
+    {
+        "id": "soul_reaper", "name": "Soul Reaper", "hands": "two", "class": "polearm",
+        "grip": "two-handed grip with proper hand spacing along the shaft",
+        "reach_px": 780, "mass": "heavy at the head", "balance": "top-heavy, circular momentum",
+        "construction": "long-handled scythe with a clearly readable curved blade, straight dark shaft, two wrapped grip sections",
+        "choreography": {
+            "IDLE": "controlled grounded stance, scythe held across the body, blade away from the legs",
+            "WALK": "shaft carried at the side, blade trailing",
+            "RUN": "scythe angled back over the shoulder",
+            "BLOCK": "shaft and blade forming a defensive angle",
+            "HIT": "stagger with the shaft swinging loose",
+            "ATTACK_1": "broad horizontal sweep",
+            "ATTACK_2": "rising hook-like cut with a different path",
+            "SPECIAL_ATTACK": "circular reaper sequence with wind-up, full rotation and a finishing arc",
+            "VICTORY": "stable display of the full scythe, butt planted",
+        },
+        "effects": ["soul_reaper_trail", "soul_reaper_charge", "soul_reaper_arc", "soul_reaper_impact", "soul_reaper_special_burst", "soul_reaper_block"],
+        "tiers": {
+            1: {"summary": "plain dark shaft, matte iron blade, thin red edge along the curve", "grip_anchor_px": [400, 640]},
+            2: {"summary": "reinforced socket, gold fracture lines along the curve, violet light in the beard", "grip_anchor_px": [400, 640]},
+            3: {"summary": "black steel blade with gold-etched spine, violet void slit, red edge, drifting soul motes", "grip_anchor_px": [400, 640]},
+        },
+    },
+    {
+        "id": "war_hammer", "name": "War Hammer", "hands": "two", "class": "heavy bludgeon",
+        "grip": "both hands on the haft with leverage-appropriate spacing",
+        "reach_px": 560, "mass": "very heavy", "balance": "head-heavy, needs counterweight",
+        "construction": "heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections",
+        "choreography": {
+            "IDLE": "grounded heavy stance, head resting low, both hands set",
+            "WALK": "heavy deliberate steps, head carried low",
+            "RUN": "head carried back, torso pitched",
+            "BLOCK": "defensive brace using the head and haft",
+            "HIT": "deep stagger, hammer swinging wide",
+            "ATTACK_1": "overhead slam with anticipation, acceleration, impact and slow recovery",
+            "ATTACK_2": "heavy horizontal swing with a full hip turn",
+            "SPECIAL_ATTACK": "charged heavy strike with ground impact and shockwave",
+            "VICTORY": "grounded two-handed display, head down",
+        },
+        "effects": ["war_hammer_charge", "war_hammer_swing_trail", "war_hammer_impact", "war_hammer_ground_shockwave", "war_hammer_special_burst", "war_hammer_block"],
+        "tiers": {
+            1: {"summary": "plain iron head with chipped edges, plain dark haft", "grip_anchor_px": [380, 700]},
+            2: {"summary": "banded iron head, gold fracture line across the face, dull red heat in the cracks", "grip_anchor_px": [380, 700]},
+            3: {"summary": "black steel head with gold band, glowing red cracks, spiked reverse, violet embers", "grip_anchor_px": [380, 700]},
+        },
+    },
+    {
+        "id": "doom_axe", "name": "Doom Axe", "hands": "two", "class": "heavy axe",
+        "grip": "both hands on the haft for leverage",
+        "reach_px": 600, "mass": "heavy", "balance": "edge-forward, wide arc",
+        "construction": "heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt",
+        "choreography": {
+            "IDLE": "strong balanced stance, axe head low and outside the leg",
+            "WALK": "axe carried at the side, edge back",
+            "RUN": "axe angled back, edge clear of the body",
+            "BLOCK": "shaft and axe head forming a guard",
+            "HIT": "twist with the axe dropping",
+            "ATTACK_1": "powerful diagonal chop",
+            "ATTACK_2": "horizontal cleave with a distinct arc and body movement",
+            "SPECIAL_ATTACK": "charged cleaving attack with a strong finishing arc and impact",
+            "VICTORY": "full axe displayed, haft across the body",
+        },
+        "effects": ["doom_axe_trail", "doom_axe_charge", "doom_axe_impact", "doom_axe_cleave_arc", "doom_axe_special_burst", "doom_axe_block"],
+        "tiers": {
+            1: {"summary": "plain iron head, rough ground edge, plain dark haft", "grip_anchor_px": [380, 690]},
+            2: {"summary": "reinforced cheek, gold fracture lines on the crescent, dull red heat", "grip_anchor_px": [380, 690]},
+            3: {"summary": "black steel crescent with gold-etched cheek, glowing red edge, violet embers", "grip_anchor_px": [380, 690]},
+        },
+    },
+    {
+        "id": "war_claws", "name": "War Claws", "hands": "two", "class": "hand-mounted",
+        "grip": "no handle: each assembly mounts to its hand and forearm, both hands move independently",
+        "reach_px": 220, "mass": "light", "balance": "close-range, wrist-led",
+        "construction": "matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers",
+        "choreography": {
+            "IDLE": "close-range guarded pose with both claws visible, hands open",
+            "WALK": "short steps, claws held low and open",
+            "RUN": "claws swept back, arms pumping",
+            "BLOCK": "crossed-forearm and claw guard",
+            "HIT": "arms thrown open",
+            "ATTACK_1": "rapid rake with one hand then the other",
+            "ATTACK_2": "crossing slash with distinct left and right paths",
+            "SPECIAL_ATTACK": "alternating dual-claw sequence with a strong finish",
+            "VICTORY": "both claws shown with natural hands",
+        },
+        "effects": ["war_claws_left_trail", "war_claws_right_trail", "war_claws_cross_slash", "war_claws_special_burst", "war_claws_impact", "war_claws_block"],
+        "tiers": {
+            1: {"summary": "three plain curved blades per assembly, strapped leather and iron brace", "grip_anchor_px": [330, 620]},
+            2: {"summary": "four blades per hand with a hooked outer blade, gold fracture lines on the braces", "grip_anchor_px": [330, 620]},
+            3: {"summary": "black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light", "grip_anchor_px": [330, 620]},
+        },
+    },
+    {
+        "id": "twinblade", "name": "Twinblade", "hands": "two", "class": "double-ended",
+        "grip": "both hands on the central grip, both ends connected and visible",
+        "reach_px": 700, "mass": "medium", "balance": "balanced at the centre, rotational",
+        "construction": "one connected double-ended weapon, two identical straight blades joined by a central wrapped grip",
+        "choreography": {
+            "IDLE": "balanced two-handed ready stance, one end forward and low",
+            "WALK": "weapon carried level across the body",
+            "RUN": "weapon angled back, both ends clear of the ground",
+            "BLOCK": "guard using the connected weapon, one end braced",
+            "HIT": "rotation broken, weapon dipping",
+            "ATTACK_1": "controlled rotation with one leading end",
+            "ATTACK_2": "alternating-end combination",
+            "SPECIAL_ATTACK": "signature spin sequence with readable acceleration and a final pose",
+            "VICTORY": "both ends and the central grip displayed",
+        },
+        "effects": ["twinblade_spin_trail", "twinblade_end_trails", "twinblade_charge", "twinblade_impact", "twinblade_special_burst", "twinblade_block"],
+        "tiers": {
+            1: {"summary": "two plain dark blades joined at a plain central grip, thin red edge lines", "grip_anchor_px": [512, 640]},
+            2: {"summary": "gold fracture lines on both blades, reinforced central collar, violet joint light", "grip_anchor_px": [512, 640]},
+            3: {"summary": "black steel blades with gold-etched fullers, ornate central collar, red edges, violet mist", "grip_anchor_px": [512, 640]},
+        },
+    },
+]
+
+TWO_HANDED = {"void_spear", "soul_reaper", "war_hammer", "doom_axe", "twinblade"}
+SEALED_GLOVE_TIERS = {("iron_reaper", 2), ("iron_reaper", 3), ("void_sovereign", 2), ("void_sovereign", 3)}
+
+def full_choreography(fam):
+    """Every animation in the set, with locomotion and death filled in per weapon class."""
+    ch = dict(fam["choreography"])
+    name = fam["name"]
+    cls = fam["class"]
+    hands = fam["hands"]
+    if fam["id"] == "war_claws":
+        ch["JUMP"] = "crouch with both claws tucked to the chest, then launch with the arms driving up"
+        ch["FALL"] = "airborne with both claws pulled back and open, ready to rake on landing"
+        ch["GET_UP"] = "push up from one knee with the claws dragging across the ground"
+        ch["DEATH"] = "stagger, arms falling open, then collapse onto the side with the claws splayed"
+    elif cls in ("polearm", "heavy bludgeon", "heavy axe", "double-ended"):
+        ch["JUMP"] = f"crouch with the {name} pulled in close, then launch keeping the far end clear of the ground"
+        ch["FALL"] = f"airborne with the {name} held back and braced, ready to land in guard"
+        ch["GET_UP"] = f"push up from one knee with the {name} planted as a support"
+        ch["DEATH"] = f"stagger back, the {name} swinging loose, then collapse with it falling across the body"
+    elif hands == "two":
+        ch["JUMP"] = f"crouch with both {name} blades tucked in, then launch with the arms driving up"
+        ch["FALL"] = f"airborne with both {name} blades back and open, ready to land in a rake"
+        ch["GET_UP"] = f"push up from one knee with one {name} blade on the ground for balance"
+        ch["DEATH"] = f"stagger, the {name} blades dropping from the grip, then collapse onto the side"
+    else:
+        ch["JUMP"] = f"crouch with the {name} pulled in close, then launch with the blade clear of the legs"
+        ch["FALL"] = f"airborne with the {name} angled back, ready to land in guard"
+        ch["GET_UP"] = f"push up from one knee, the {name} held clear of the ground"
+        ch["DEATH"] = f"stagger, the {name} dropping from the grip, then collapse onto the side"
+    return ch

@@ -1,0 +1,462 @@
+#!/usr/bin/env python3
+"""Generate the five NERO manifests, their JSON Schemas, and the docs.
+
+Run from the repo root:  python3 NERO/tools/build_manifests.py
+Optional input: NERO/tools/measured.json produced by key_and_validate.py.
+Every delivered asset in asset_manifest.json is backed by a measurement of the
+file on disk; nothing is marked delivered without one.
+"""
+import json, os, sys, hashlib, datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+N = os.path.join(ROOT, "NERO")
+sys.path.insert(0, HERE)
+import nero_data as D
+
+MEASURED_PATH = os.path.join(HERE, "measured.json")
+MEASURED = json.load(open(MEASURED_PATH)) if os.path.exists(MEASURED_PATH) else {}
+
+def w(rel, obj):
+    p = os.path.join(N, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w") as f:
+        json.dump(obj, f, indent=2, sort_keys=False)
+        f.write("\n")
+    return p
+
+def wtxt(rel, text):
+    p = os.path.join(N, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w").write(text if text.endswith("\n") else text + "\n")
+    return p
+
+# ---------------------------------------------------------------- paths
+def base_path(key):
+    return {
+        "base_body": "base/body/nero_body_base_side_v01.png",
+        "base_head_face": "base/body/nero_head_face_identity_side_v01.png",
+        "base_hair": "base/body/nero_hair_side_v01.png",
+    }[key]
+
+def armor_path(fam, tier):
+    return f"armor/{fam}/t{tier}/armor_{fam}_t{tier}_showcase_front_v01.png"
+
+def weapon_path(fam, tier):
+    return f"weapons/{fam}/t{tier}/weapon_{fam}_t{tier}_sprite_v01.png"
+
+def anim_path(fam, anim, frames):
+    return f"anim/{fam}/anim_{fam}_{anim}_{frames}x1024_v01.png"
+
+def fx_path(fam, fx):
+    return f"effects/{fam}/fx_{fx}_v01.png"
+
+# ---------------------------------------------------------------- rig manifest
+rig = {
+    "schema": "nero.rig_manifest/v1",
+    "library": "NERO",
+    "generated": D.DATE,
+    "reference": {
+        "identity_authority": "NERO/NERO_reference_approved.jpg (repo amlabs-003/shade-versus-prompts, NERO/NERO_reference_approved.jpg)",
+        "identity_anchors": [
+            "spiky black hair with a violet edge light",
+            "face held in shadow under the fringe, no readable facial features",
+            "layered matte black plate with thin gold fracture lines",
+            "red rim light on the near side, violet rim light on the far side",
+            "ragged waist wrap and torn skirt of cloth strips",
+            "spiked pauldron on the character's right shoulder",
+            "spiked shin and boot plates",
+            "long straight blade with a red glowing edge, held in the right hand",
+        ],
+        "reference_crop_note": "the reference is a full-body front view on a flat dark backdrop; proportions and silhouette are read from it, exact pixel pivots are derived from the canonical proportions below",
+    },
+    "canvas": D.CANVAS,
+    "orientation": D.ORIENTATION,
+    "scale": D.SCALE,
+    "baseline": {
+        "ground_y": D.SCALE["baseline_y"],
+        "sole_y": D.SCALE["sole_y"],
+        "crown_y": D.SCALE["crown_y"],
+        "rule": "in every gameplay frame the planted foot's sole sits on y=968; the rig root stays on the body centre line x=512",
+    },
+    "origin": {"x": 512, "y": 480, "bone": "root", "rule": "every layer is authored on the full 1024x1024 frame, so a layer's own origin is the frame corner and its content lands where the rig says it should"},
+    "bones": [
+        {"id": b[0], "parent": b[1], "pivot": {"x": b[2], "y": b[3]}, "notes": b[4]}
+        for b in D.BONES
+    ],
+    "attachment_points": [
+        {"id": a[0], "bone": a[1], "pos": {"x": a[2], "y": a[3]}, "rotation_deg": a[4], "kind": a[5], "notes": a[6]}
+        for a in D.ATTACHMENTS
+    ],
+    "part_pivots": [
+        {"slot": s[0], "bone": s[1], "pivot_rule": f"pivot on the {s[1]} bone pivot; the component rotates with that bone and never with the parent"}
+        for s in D.SLOTS
+    ],
+    "layer_order": [
+        {"z": l[0], "slot": l[1], "notes": l[2]} for l in D.LAYER_ORDER
+    ],
+    "slots": [
+        {"id": s[0], "region": s[1], "role": s[2], "notes": s[3]} for s in D.SLOTS
+    ],
+    "animation_frame_counts": [
+        {"animation": a[0], "frames": a[1], "type": a[2], "notes": a[3]} for a in D.ANIMATIONS
+    ],
+    "frames_per_weapon_family": sum(a[1] for a in D.ANIMATIONS),
+    "pivot_verification": {
+        "status": "declared, not hand-placed against the artwork",
+        "detail": "bone pivots are derived from canonical 7.5-head proportions on the 900 px character; they are the contract every layer is authored to. They are not yet measured against a hand-painted layer set, because no layer set exists yet.",
+    },
+}
+w("manifests/rig_manifest.json", rig)
+
+# ---------------------------------------------------------------- asset manifest
+assets = []
+def add(**kw):
+    assets.append(kw)
+
+def measure(key):
+    m = MEASURED.get(key)
+    if not m:
+        return None
+    return {
+        "width": m["width"], "height": m["height"], "mode": m["mode"],
+        "sha256": m["sha256"], "alpha_transparent_px": m["alpha_transparent_px"],
+        "subject_coverage": m["subject_coverage"], "bbox": m["bbox"],
+        "alpha_verified": m["alpha_verified"], "normalized": m.get("normalized", False),
+    }
+
+for key, label in (("base_body", "base body, side view"), ("base_head_face", "head and face identity layer"), ("base_hair", "hair layer")):
+    m = measure(key)
+    add(id=key, category="character_base", kind="layer", form="base", path=base_path(key),
+        expected_width=1024, expected_height=1024, frame_count=1,
+        status="delivered" if m else "planned",
+        reason=None if m else "art not produced yet",
+        description=label, measured=m)
+
+for fam, tier in [(f["id"], t) for f in D.ARMOR for t in (1, 2, 3)]:
+    key = f"armor_{fam}_t{tier}"
+    m = measure(key)
+    add(id=key, category="armor", kind="showcase", family=fam, tier=tier, path=armor_path(fam, tier),
+        expected_width=1024, expected_height=1024, frame_count=1,
+        status="delivered" if m else "planned",
+        reason=None if m else "art not produced yet",
+        description=f"{fam} tier {tier} front-facing showcase pose", measured=m)
+
+for f in D.WEAPONS:
+    for tier in (1, 2, 3):
+        key = f"weapon_{f['id']}_t{tier}"
+        m = measure(key)
+        add(id=key, category="weapon", kind="sprite", family=f["id"], tier=tier,
+            path=weapon_path(f["id"], tier),
+            expected_width=1024, expected_height=1024, frame_count=1,
+            status="delivered" if m else "planned",
+            reason=None if m else "art not produced yet",
+            description=f"{f['name']} tier {tier} weapon sprite", measured=m)
+
+# planned animation sheets: the full production target, one entry per sheet
+for f in D.WEAPONS:
+    for a in D.ANIMATIONS:
+        add(id=f"anim_{f['id']}_{a[0]}", category="animation_sheet", kind="sheet", family=f["id"],
+            path=anim_path(f["id"], a[0], a[1]), expected_width=a[1] * 1024, expected_height=1024,
+            frame_count=a[1], status="planned",
+            reason="frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+            description=f"{f['name']} {a[0]} sheet, {a[1]} frames of 1024x1024 in one horizontal row",
+            measured=None)
+
+for f in D.WEAPONS:
+    for fx in f["effects"]:
+        add(id=f"fx_{fx}", category="effect", kind="layer", family=f["id"],
+            path=fx_path(f["id"], fx), expected_width=1024, expected_height=1024, frame_count=1,
+            status="planned", reason="effect layer not produced yet",
+            description=f"{f['name']} effect layer {fx}", measured=None)
+
+for form in D.FORMS:
+    add(id=f"form_{form['id']}_assembled", category="form_preview", kind="preview", form=form["id"],
+        path=f"previews/form_{form['id']}_assembled_front_v01.png", expected_width=1024,
+        expected_height=1024, frame_count=1, status="planned",
+        reason="assembled preview needs the layer set for that form, which is not produced yet",
+        description=f"{form['name']} assembled front preview", measured=None)
+
+delivered = [a for a in assets if a["status"] == "delivered"]
+asset_manifest = {
+    "schema": "nero.asset_manifest/v1",
+    "library": "NERO",
+    "game": "SHADE VERSUS",
+    "generated": D.DATE,
+    "canvas": {"width": 1024, "height": 1024, "frame_rule": D.CANVAS["frame_rule"]},
+    "counts": {
+        "assets_total": len(assets),
+        "delivered": len(delivered),
+        "planned": len(assets) - len(delivered),
+        "by_category": {c: sum(1 for a in assets if a["category"] == c) for c in sorted({a["category"] for a in assets})},
+        "by_category_delivered": {c: sum(1 for a in delivered if a["category"] == c) for c in sorted({a["category"] for a in assets})},
+    },
+    "status_legend": {
+        "delivered": "file exists at path, and its dimensions, alpha and checksum are measured and recorded in measured",
+        "planned": "contracted in this manifest with a fixed path and frame count, not produced yet",
+    },
+    "assets": assets,
+}
+w("manifests/asset_manifest.json", asset_manifest)
+
+# ---------------------------------------------------------------- armor manifest
+armor_sets = []
+for fam in D.ARMOR:
+    for tier in (1, 2, 3):
+        comps = []
+        for slot in D.ARMOR_COMPONENTS:
+            if slot in ("helmet",):
+                present = False
+                note = "absent by design on every set so the face stays visible; optional layer only"
+            elif slot == "cape":
+                present = tier in D.ARMOR_PRESENCE[fam["id"]]["cape"]
+                note = "short torn cloak, secondary motion layer" if present else "no cape in this family"
+            elif slot == "scarf":
+                present = tier in D.ARMOR_PRESENCE[fam["id"]]["scarf"]
+                note = "long torn scarf, secondary motion layer" if present else "no scarf in this family"
+            else:
+                present = True
+                note = "present"
+            comps.append({
+                "slot": slot,
+                "present": present,
+                "path": f"armor/{fam['id']}/t{tier}/armor_{fam['id']}_t{tier}_{slot}_v01.png" if present else None,
+                "status": "planned",
+                "note": note,
+            })
+        covered = sorted({D.__dict__["SLOTS"][i][1] for i, s in enumerate(D.SLOTS) if s[0] in {c["slot"] for c in comps if c["present"]}})
+        armor_sets.append({
+            "id": f"{fam['id']}_t{tier}",
+            "family": fam["id"],
+            "family_name": fam["name"],
+            "tier": tier,
+            "design": fam["design"],
+            "tier_summary": fam["tiers"][tier]["summary"],
+            "gold_fracture": fam["tiers"][tier]["gold_fracture"],
+            "energy": fam["tiers"][tier]["energy"],
+            "showcase_path": armor_path(fam["id"], tier),
+            "showcase_status": "delivered" if measure(f"armor_{fam['id']}_t{tier}") else "planned",
+            "components": comps,
+            "components_present": sum(1 for c in comps if c["present"]),
+            "covered_regions": covered,
+            "face_visible": True,
+            "restrictions": [],
+        })
+
+armor_manifest = {
+    "schema": "nero.armor_manifest/v1",
+    "library": "NERO",
+    "generated": D.DATE,
+    "families": [
+        {"id": f["id"], "name": f["name"], "design": f["design"],
+         "tiers": [{"tier": t, **f["tiers"][t]} for t in (1, 2, 3)]}
+        for f in D.ARMOR
+    ],
+    "sets": armor_sets,
+    "component_contract": {
+        "rule": "each component is its own transparent PNG on the full 1024x1024 frame, pivoted on the bone named in rig_manifest.part_pivots, drawn at the z in rig_manifest.layer_order",
+        "overlap_rule": "every component overlaps its neighbour by at least 24 px at the joint so a joint rotation never opens a seam",
+        "grip_rule": "no armor component may enter the 40 px radius around grip_near or grip_far, or the 60 px box in front of the palm; the hand and grip stay clear",
+        "face_rule": "head_face and hair are never covered by any armor set; helmet is optional and absent on all 15 sets",
+    },
+    "counts": {"families": 5, "tiers_per_family": 3, "sets": len(armor_sets),
+               "component_slots_per_set": len(D.ARMOR_COMPONENTS)},
+}
+w("manifests/armor_manifest.json", armor_manifest)
+
+# ---------------------------------------------------------------- weapon manifest
+weapon_families = []
+for f in D.WEAPONS:
+    tiers = []
+    for tier in (1, 2, 3):
+        key = f"weapon_{f['id']}_t{tier}"
+        m = measure(key)
+        tiers.append({
+            "tier": tier,
+            "summary": f["tiers"][tier]["summary"],
+            "path": weapon_path(f["id"], tier),
+            "status": "delivered" if m else "planned",
+            "grip_anchor_px": {"x": f["tiers"][tier]["grip_anchor_px"][0], "y": f["tiers"][tier]["grip_anchor_px"][1]},
+            "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
+            "measured": m,
+        })
+    weapon_families.append({
+        "id": f["id"],
+        "name": f["name"],
+        "hands": f["hands"],
+        "class": f["class"],
+        "grip": f["grip"],
+        "hand_attachments": (["grip_near", "grip_far"] if f["id"] in D.TWO_HANDED
+                             else ["grip_near", "grip_far"] if f["id"] == "twin_fangs"
+                             else ["grip_near_alt"] if f["id"] == "war_claws"
+                             else ["grip_near"]),
+        "reach_px": f["reach_px"],
+        "mass": f["mass"],
+        "balance": f["balance"],
+        "construction": f["construction"],
+        "choreography": D.full_choreography(f),
+        "effects": [{"id": fx, "path": fx_path(f["id"], fx), "status": "planned"} for fx in f["effects"]],
+        "tiers": tiers,
+        "animation_sheets": [
+            {"animation": a[0], "frames": a[1], "path": anim_path(f["id"], a[0], a[1]),
+             "expected_width": a[1] * 1024, "expected_height": 1024, "status": "planned"}
+            for a in D.ANIMATIONS
+        ],
+        "frames_total": sum(a[1] for a in D.ANIMATIONS),
+    })
+
+weapon_manifest = {
+    "schema": "nero.weapon_manifest/v1",
+    "library": "NERO",
+    "generated": D.DATE,
+    "attachment_rule": "the weapon is never fused into the hand: it is a separate layer parented to grip_near (and grip_far for two-handed and paired weapons), drawn at z 84 (behind the body) or z 88 (in front of it)",
+    "sheet_rule": "one horizontal row per animation, each frame exactly 1024x1024, genuine alpha, character facing +X, sheet width = frames x 1024",
+    "frame_budget": {"per_family": sum(a[1] for a in D.ANIMATIONS),
+                     "families": len(D.WEAPONS),
+                     "gameplay_frames_total": sum(a[1] for a in D.ANIMATIONS) * len(D.WEAPONS)},
+    "families": weapon_families,
+    "counts": {"families": len(D.WEAPONS), "tiers": len(D.WEAPONS) * 3,
+               "sheets": len(D.WEAPONS) * len(D.ANIMATIONS),
+               "effect_layers": sum(len(f["effects"]) for f in D.WEAPONS)},
+}
+w("manifests/weapon_manifest.json", weapon_manifest)
+
+# ---------------------------------------------------------------- compatibility matrix
+STATUS = ["supported", "supported_with_override", "restricted", "unsupported"]
+combos = []
+for form in D.FORMS:
+    for fam in D.ARMOR:
+        for tier in (1, 2, 3):
+            for wf in D.WEAPONS:
+                reasons = []
+                status = "supported"
+                if wf["id"] in D.TWO_HANDED and (fam["id"], tier) in D.SEALED_GLOVE_TIERS:
+                    status = "supported_with_override"
+                    reasons.append("glove_far")
+                if wf["id"] == "war_claws":
+                    status = "supported_with_override"
+                    reasons.append("glove_near+glove_far replaced by the claw brace")
+                if form["id"] == "eclipse" and fam["id"] == "infernal":
+                    if status == "supported":
+                        status = "supported_with_override"
+                    reasons.append("ember channels recoloured to void violet for the Eclipse form")
+                if form["id"] == "eclipse" and fam["id"] == "void_sovereign" and tier == 3:
+                    reasons.append("canonical pairing: eclipse ring and shard crown stack without a duplicate motif")
+                if wf["id"] in ("soul_reaper", "doom_axe") and fam["id"] == "night_stalker" and tier == 3:
+                    if status == "supported":
+                        status = "supported_with_override"
+                    reasons.append("long scarf moved to the far side so the weapon arc does not clip it")
+                combos.append({
+                    "form": form["id"], "armor": f"{fam['id']}_t{tier}", "weapon": wf["id"],
+                    "tier": 3, "status": status, "notes": reasons,
+                })
+
+matrix = {
+    "schema": "nero.compatibility_matrix/v1",
+    "library": "NERO",
+    "generated": D.DATE,
+    "dimensions": {
+        "forms": [f["id"] for f in D.FORMS],
+        "armor_sets": [f"{f['id']}_t{t}" for f in D.ARMOR for t in (1, 2, 3)],
+        "weapon_families": [f["id"] for f in D.WEAPONS],
+        "weapon_tiers": [1, 2, 3],
+    },
+    "status_legend": {
+        "supported": "assembles as authored, no component change",
+        "supported_with_override": "assembles, but a named component is replaced or recoloured first; the override is listed in notes",
+        "restricted": "assembles with a documented visual compromise that a reviewer must accept",
+        "unsupported": "must not be assembled",
+    },
+    "rules": [
+        {"id": "glove_far", "rule": "two-handed weapons need the far hand open on the shaft; armor sets with a sealed gauntlet suppress glove_far and use the weapon-hand variant instead"},
+        {"id": "claw_replace", "rule": "War Claws replace glove_near and glove_far entirely; every armor set keeps only its forearm guards"},
+        {"id": "ember_recolour", "rule": "Infernal ember channels are recoloured to void violet on the Eclipse form so the two energy languages do not fight"},
+        {"id": "scarf_clearance", "rule": "long cloth (night_stalker tier 3 scarf) moves to the far side for wide-arc weapons so the blade does not pass through it"},
+        {"id": "face_always_visible", "rule": "no combination may cover head_face or hair; helmet stays absent"},
+        {"id": "energy_ceiling", "rule": "a form's energy level is the ceiling: armor accents above it are damped, never boosted"},
+    ],
+    "counts": {
+        "combinations_listed": len(combos),
+        "expected": len(D.FORMS) * len(D.ARMOR) * 3 * len(D.WEAPONS),
+        "by_status": {s: sum(1 for c in combos if c["status"] == s) for s in STATUS},
+    },
+    "combinations": combos,
+}
+w("manifests/compatibility_matrix.json", matrix)
+
+# ---------------------------------------------------------------- JSON Schemas
+def schema(title, required, props, defs=None):
+    s = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": f"https://amlabs-003.github.io/shade-versus-assets/nero/schemas/{title}.schema.json",
+        "title": f"NERO {title}",
+        "type": "object",
+        "required": ["schema"] + required,
+        "properties": {"schema": {"type": "string", "const": f"nero.{title}/v1"}},
+        "additionalProperties": True,
+    }
+    s["properties"].update(props)
+    if defs:
+        s["$defs"] = defs
+    return s
+
+point = {"type": "object", "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}
+
+schemas = {
+    "rig_manifest": schema("rig_manifest",
+        ["canvas", "orientation", "scale", "baseline", "origin", "bones", "attachment_points", "layer_order", "slots"],
+        {
+            "canvas": {"type": "object", "required": ["width", "height"], "properties": {"width": {"const": 1024}, "height": {"const": 1024}}},
+            "bones": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "pivot"], "properties": {"id": {"type": "string"}, "parent": {"type": ["string", "null"]}, "pivot": point}}},
+            "attachment_points": {"type": "array", "items": {"type": "object", "required": ["id", "bone", "pos", "kind"], "properties": {"id": {"type": "string"}, "bone": {"type": "string"}, "pos": point, "kind": {"enum": ["weapon", "mount", "armor", "cloth", "fx", "identity"]}}}},
+            "layer_order": {"type": "array", "items": {"type": "object", "required": ["z", "slot"], "properties": {"z": {"type": "integer"}, "slot": {"type": "string"}}}},
+            "slots": {"type": "array", "items": {"type": "object", "required": ["id", "region", "role"]}},
+            "scale": {"type": "object", "required": ["character_height_px", "baseline_y"]},
+        }),
+    "asset_manifest": schema("asset_manifest",
+        ["canvas", "counts", "assets"],
+        {
+            "assets": {"type": "array", "items": {
+                "type": "object",
+                "required": ["id", "category", "kind", "path", "expected_width", "expected_height", "frame_count", "status"],
+                "properties": {
+                    "id": {"type": "string"},
+                    "category": {"enum": ["character_base", "armor", "weapon", "animation_sheet", "effect", "form_preview"]},
+                    "kind": {"type": "string"},
+                    "path": {"type": "string"},
+                    "expected_width": {"type": "integer", "minimum": 1},
+                    "expected_height": {"type": "integer", "minimum": 1},
+                    "frame_count": {"type": "integer", "minimum": 1},
+                    "status": {"enum": ["delivered", "planned"]},
+                    "reason": {"type": ["string", "null"]},
+                    "measured": {"type": ["object", "null"]},
+                },
+            }},
+            "counts": {"type": "object", "required": ["assets_total", "delivered", "planned"]},
+        }),
+    "armor_manifest": schema("armor_manifest",
+        ["families", "sets", "component_contract"],
+        {
+            "families": {"type": "array", "minItems": 5, "maxItems": 5},
+            "sets": {"type": "array", "minItems": 15, "maxItems": 15, "items": {"type": "object", "required": ["id", "family", "tier", "components", "covered_regions", "face_visible"]}},
+            "component_contract": {"type": "object", "required": ["rule", "overlap_rule", "grip_rule", "face_rule"]},
+        }),
+    "weapon_manifest": schema("weapon_manifest",
+        ["families", "frame_budget", "sheet_rule"],
+        {
+            "families": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"type": "object", "required": ["id", "hands", "grip", "hand_attachments", "tiers", "animation_sheets", "effects"]}},
+            "frame_budget": {"type": "object", "required": ["per_family", "families", "gameplay_frames_total"]},
+        }),
+    "compatibility_matrix": schema("compatibility_matrix",
+        ["dimensions", "status_legend", "rules", "combinations"],
+        {
+            "dimensions": {"type": "object", "required": ["forms", "armor_sets", "weapon_families"]},
+            "combinations": {"type": "array", "items": {"type": "object", "required": ["form", "armor", "weapon", "status"], "properties": {"status": {"enum": STATUS}}}},
+        }),
+}
+for name, s in schemas.items():
+    w(f"schemas/{name}.schema.json", s)
+
+print("wrote manifests + schemas")
+print("assets", len(assets), "delivered", len(delivered))
+print("combos", len(combos))
