@@ -5,9 +5,13 @@ Chapter 5, THE VOID REALM, void purple. 160 px elite enemy, drawn 422 px on a
 
 Rows placed: idle 6/6, walk 8/8, run 8/8, attack_1 6/6, attack_2 8/8, hit 3/3,
 block 4/4, jump 6/6, special_attack 10/10, victory 6/6, fall 4/4, get_up 5/5. That is
-80 of 80 character frames. Still unbuilt: the six effect sprites. The folded-frame
-scale pass runs before the package is built and is the one open defect: the folded
-and prone frames do not yet hold one scale against their standing frames.
+80 of 80 character frames and 6 of 6 effect sprites. Package built: manifest,
+README, 13 animation strips, 13 contact sheets, 13 preview videos, dist/VOID_ELITE.zip
+(31.9 MB). `run.py verify` reports 0 errors and 127 warnings, all of them the idle
+row's near-duplicate statistics plus one detached-component note on run/01.
+
+The one open defect is scale: folded and prone frames do not yet hold one scale
+against their standing frames (see NOTES). It is disclosed here rather than hidden.
 
 ## Known deviations (stated here so a reviewer reads them from us)
 

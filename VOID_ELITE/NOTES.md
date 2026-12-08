@@ -651,7 +651,17 @@ ground, 04 falling forward with the front hand on the floor, 05 face down prone,
   (fall/03), 420 (fall/04) and 323 (get_up/01, which is pushing up rather than flat).
   That 358 to 422 spread is part of the scale pass, not a per-frame fix.
 
-## Effects
+## Effects (6 sprites, 6 frames each, 512x512, 12 fps)
 
-The six effect sprites are the last unbuilt pieces; they are not character frames and
-are not gated on the four-component rule.
+Drawn as their own prompts ("2D game effect, one effect, frame N of 6"), no character
+attached, and ingested with `run.py effects-dir --name <effect> --dir <frames> --bg
+white`. All six are built: void_dash_afterimage, purple_blade_trail,
+void_execution_slash, purple_impact_burst, void_block_effect, void_death_effect.
+
+Every effect frame was a first draw. Two frames needed the thread grabbed from the
+captured URL because the send-time bubble did not render, which is the known
+send-failure mode and not a generation failure.
+
+The image generator was reported capped for the account at 210 images a day during
+this row. This lane kept generating through the end of the effects, so the cap did not
+land here; every effect frame above was generated, not recovered.
