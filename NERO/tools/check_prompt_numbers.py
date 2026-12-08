@@ -260,6 +260,17 @@ def check_derived():
     return checked, bad
 
 
+def family_counts():
+    """How many frame prompts each family has on disk, so the per-family line has a denominator."""
+    out = {}
+    for fam in sorted(os.listdir(FRAMES_DIR)):
+        d = os.path.join(FRAMES_DIR, fam)
+        if os.path.isdir(d):
+            out[fam] = sum(1 for fn in os.listdir(d)
+                           if re.match(r"[A-Z_0-9]+_f\d\d\.txt$", fn))
+    return out
+
+
 if __name__ == "__main__":
     checked, bad = check_all()
     stamps = {f: L.fingerprint(f) for f in sorted(os.listdir(FRAMES_DIR))
@@ -267,6 +278,16 @@ if __name__ == "__main__":
     print(f"frame prompts checked: {checked} against per-family limb_spec stamps "
           f"({len(set(stamps.values()))} distinct across {len(stamps)} families)")
     print(f"mismatches: {len(bad)}")
+    # One line per family, printed whether or not anything is wrong: the stamp each family's files
+    # are held to, whether that stamp comes from a stance entry or from the module alone, and the
+    # count checked. A total of zero is only worth as much as the denominators behind it.
+    per_fam = {}
+    for fam, fn, key, found, want in bad:
+        per_fam[fam] = per_fam.get(fam, 0) + 1
+    for fam, n in family_counts().items():
+        own = "stance entry" if L.has_stance(fam) else "no stance entry, module hash only"
+        print(f"  {fam:14s} {n:3d} prompts  stamp {stamps[fam]}  {own}  "
+              f"mismatches {per_fam.get(fam, 0)}")
     for row in bad[:40]:
         print("  ", row[0], row[1], row[2], "file", row[3], "spec", row[4])
     compact_checked, compact_bad = check_compact()
