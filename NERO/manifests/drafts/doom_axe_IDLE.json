@@ -4,98 +4,91 @@
  "frames": 6,
  "supersedes": {
   "row": "doom_axe/IDLE",
-  "delivered": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png",
-  "date": "2026-12-08"
+  "delivered": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png",
+  "date": "2026-12-09",
+  "why": "v02 drew one gauntlet on the haft with bare haft above it, reproducing the master and contradicting the brief, which is the same rejection this row already took once tonight"
  },
- "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png",
- "strip_sha256_16": "c1eb83638c6f857d",
- "route": "platform pool, tools image edit, smart, 1:1, composite reference template from the IDLE master, one call per frame",
- "prompts": "NERO/prompts/compact/frames/doom_axe/IDLE_f01..f06.txt, rebuilt on the butt-anchored hand pair (foundation ba23231); stamp 9e6a33c2e666 at draw time",
+ "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+ "strip_sha256_16": "d449269b5ca06b6f",
+ "route": "platform pool, tools image edit, smart, 1:1, TWO references: the IDLE master template for pose and identity plus a 4x grip-zone crop of WALK f01 showing both gauntlets on the haft, one call per frame",
+ "prompts": "NERO/prompts/compact/frames/doom_axe/IDLE_f01..f06.txt, rebuilt with the idle sentence naming both hands (build_prompts_compact IDLE_REST_WORDS), plus the grip-reference paragraph; drawn prompts kept as /downloads/doom_axe/IDLE/prompt_v03_f01..f06.txt",
  "source": [
-  "pool1 f01-f06",
-  "raw files in /downloads/doom_axe/IDLE as doom_axe_IDLE_pool1_fNN.png"
+  "tools image edit, six calls, 1254x1254 RGB each",
+  "/downloads/doom_axe_IDLE_v03_f01..f06.png",
+  "second reference /downloads/doom_axe/IDLE/ref_grip_two_hands.png"
  ],
  "frames_sha256_16": {
-  "f01": "80322dbbadf3a3df",
-  "f02": "20f329870efe9d1c",
-  "f03": "a87961e065cf1d3b",
-  "f04": "0ed37c9d37b28f47",
-  "f05": "e98e2f5d9be376f4",
-  "f06": "e41bbc1e3d19c9cd"
+  "f01": "9baed46dde24fad3",
+  "f02": "559cf66d4522071c",
+  "f03": "6b33ec7d0c3cabb3",
+  "f04": "ee00e20ddaab11c9",
+  "f05": "6d66efa0afc38936",
+  "f06": "ebb02e1ed9ee322a"
  },
- "cut": "per frame, normalised aspect-agnostically: figure fitted to the 1024 square on sole 968 and crown 68, body axis at 512",
+ "cut": "per frame, normalised aspect-agnostically: figure fitted to the 1024 square on sole 968 and crown 68, body axis at 512; one scale band 0.746 to 0.772",
  "structure": {
   "verdict": "pass",
-  "note": "audit_row on the 6x1024 strip: structural pass, crown 68"
+  "note": "audit_row on the 6x1024 strip: structural pass, no fails, one connected mass per frame, no dropped fragments, crown 68 to 69"
  },
  "gate": {
-  "sheet": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png",
-  "wrong_side": 0,
-  "head_masses_per_frame": "1 every frame, 2435 to 2891 px against the 800 px floor",
+  "sheet": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+  "head_masses_per_frame": "1 every frame, 2318 to 2591 px against the 800 px floor",
   "hold": {
    "return_ratio": 0.04,
    "band_px": 60,
    "jump_px": 40,
-   "largest_adjacent_jump": "small, no failure"
+   "note": "the row is a hold: it ends 1 px from where it started on 24 px of travel"
   },
   "rendered_x_against_derived": {
    "f01": [
-    -120,
-    -160
+    -160,
+    -156
    ],
    "f02": [
-    -135,
-    -152
+    -152,
+    -168
    ],
    "f03": [
-    -124,
-    -139
+    -139,
+    -171
    ],
    "f04": [
-    -126,
-    -136
+    -136,
+    -144
    ],
    "f05": [
-    -141,
-    -148
+    -148,
+    -154
    ],
    "f06": [
-    -136,
-    -159
+    -159,
+    -168
    ]
   },
-  "deltas_px": "7 to 40, all inside the 60 px hold band",
-  "rendered_travel": "21 px against the 24 px the table asks",
-  "head_ink_range": "0.393 to 0.464, ratios 0.88 to 1.04 against f1",
-  "adjacent_step": "widest f4-f5 4.77 percent, tightest f1-f2 2.85 percent",
-  "body_centroid_px": 0.2
+  "deltas_px": "4 to 32, all inside the 60 px hold band",
+  "rendered_travel": "24 px against the 24 px the table asks, so not short",
+  "head_ink_range": "0.506 to 0.544, ratios 0.95 to 1.02 against f1",
+  "adjacent_step": "widest f3-f4 5.01 percent, tightest f1-f2 2.69 percent",
+  "body_centroid_px": 2.7
  },
  "grip": {
   "verdict": "pass on the marked pixels",
-  "note": "both gauntlets on the haft in all six frames, lower hand at the master's grip point, no fist at the waist",
-  "rendered_lower_hand_against_derived": {
-   "f02": [
-    105,
-    626,
-    "129,686"
-   ],
-   "f03": [
-    138,
-    618,
-    "142,697"
-   ],
-   "f06": [
-    136,
-    626,
-    "122,681"
-   ]
-  },
+  "note": "two gauntlets on the haft in all six frames, checked on a 3x crop of the grip zone of every frame: a pale-plated upper gauntlet with fingers over the haft at the collar and a dark lower gauntlet below it. audit_row's profile reports 2 hands on the haft, haft -34 to -26 degrees",
+  "crops": "/downloads/doom_axe/occl/v03_grip_f01..f06.png",
   "known_property": "the lower hand renders 25 to 70 px below its derived point, always still on the haft"
  },
  "matte": {
   "verdict": "run",
-  "stats": "alpha 0..255, transparent 85.6 percent, feathered 1.10 percent, pockets punched 22765 px, none kept",
-  "key_test": "enclosed clear px in the processed frame 4711 against 4954 enclosed white px in the raw (f03), 2993 against 3319 (f01); 162 to 290 px per frame inside the eroded silhouette in the 205-242 band along plate joins"
+  "stats": "alpha 0..255, transparent 85.2 percent, feathered 1.17 percent, pockets punched 20156 px, none kept",
+  "key_test": "enclosed clear px in the matted frame 3197 against 3291 in the same frame before the matte (f01), 3745 against 3856 (f03); the matte removes no interior white, it keeps pockets under the fill threshold opaque"
  },
- "open": "supersedes the delivered one-handed IDLE row: the brief is two-handed and the entry was not, then the hand line was wrong, then the rear offset sat past the butt spike; this row is drawn on the fixed geometry"
+ "defect_and_fix": {
+  "what_v02_did": "one gauntlet on the haft, bare haft above it, matching the master and contradicting the brief",
+  "two_causes": [
+   "the compact prompt's idle sentence named ONE hand ('hand in front of the shoulder at chest height') while the full prompt for the same frame said both hands: the compaction dropped the second hand, so the compact prompt argued with its own Grip clause",
+   "the edit's only reference was the master, which shows one gauntlet, so the picture agreed with the wrong sentence"
+  ],
+  "fix": "the idle sentence now names both hands and the upper hand's place, and the edit gets a second reference crop of a two-handed grip; the first redraw with both changes in place drew two gauntlets in all six frames"
+ },
+ "open": "delivered as v03 on main's ruling that the brief governs the number of hands and the master is a pose reference that simplifies"
 }

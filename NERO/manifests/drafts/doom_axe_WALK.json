@@ -91,7 +91,13 @@
     "88,652"
    ]
   },
-  "known_property": "the lower hand renders 25 to 70 px below its derived point, always still on the haft; systematic across both rows tonight, recorded so no later row spends calls chasing it"
+  "known_property": "the lower hand renders 25 to 70 px below its derived point, always still on the haft; systematic across both rows tonight, recorded so no later row spends calls chasing it",
+  "second_hand": {
+   "master": "one gauntlet on the haft at 626,283, bare haft above it to the socket, no second gauntlet anywhere; the far arm is behind the torso and off the weapon",
+   "row": "two gauntlets on the haft in all eight frames; the upper one is pale plated and reads as shoulder plate at full size, which is why it was missed on the sheet",
+   "ruling": "two hands is correct because the brief says so: 'Both hands grip the handle for leverage' (NERO/NERO_modular_asset_prompts.md line 334 at 65a26d6 on shade-versus-prompts), with line 470 requiring correct grip and hand placement in every frame. Where the reference image and the brief disagree on the number of hands, the brief wins and the master's single hand is the reference's own simplification, not a defect in the draw",
+   "rendered_separation_px": "about 70 between the two gauntlets on f01 and f06 against the 200 the table derives; natural for a shoulder carry and recorded so no later row chases it, but the wide separation is what the attack rows need"
+  }
  },
  "matte": {
   "verdict": "run",
