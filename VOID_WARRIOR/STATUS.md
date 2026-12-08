@@ -1,12 +1,12 @@
 # VOID WARRIOR - chapter 5, THE VOID REALM, VOID PURPLE
 
-WORK IN PROGRESS. 39 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
+WORK IN PROGRESS. 47 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
 sole on every frame, print scale 0.379. Faces right, one dark corrupted sword, no text, no background.
 
 ## Row lengths (stated, not implied)
-idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6
+idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6 | attack_2 8
 
-## Rows complete and gated (39 frames)
+## Rows complete and gated (47 frames)
 - idle 6/6 - blade angle, band +/-10 of the 47.2 deg master: 47.4, 47.5, 49.6, 39.6, 42.3, 54.7
 - walk 8/8 - tip height above the ground line, band 0..169 px; reads as a walk cycle on the strip
 - run 8/8 - tip trailing behind the figure centre, >= 40 px (direction hard, attitude warn only);
@@ -16,6 +16,11 @@ idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6
 - jump 6/6 - blade angle, band +/-12 of the 47.2 deg master: 39.6, 43.2, 44.1, 43.7, 56.3, 38.3;
   airborne frames lifted off the ground line by the declared offsets 0/-35/-95/-140/-85/0 px, so the feet
   sit at 599/566/508/463/516/599. Reads as crouch, launch, rise, apex, descend, land on the strip
+- attack_2 8/8 - diagonal descending cut from the back-hand side. The row note was restated at 05:01 (it
+  read "horizontal sweep at chest height", which a side-on sprite cannot show as travel - the tip moves in
+  depth, and five draws came back as one static guard). The action and the hand are unchanged. Frames read
+  up and back behind the right shoulder (01-02), level through the cut (03-04), across and down to the left
+  side (05-07), recovery (08). Blade stays one sword; all eight face right.
 - hit 2/3 - weapon gate hold, band +/-45 anchored on frame 01: 38.8 and 7.1 deg. Both frames keep the
   body facing right; the head turn in frame 02 is a known defect, recorded below
 
@@ -60,7 +65,10 @@ occlusion rather than a short sword. That is exactly the case the one-sided rule
 - crown-to-sole 337-339 px; raster aspect 1.50:1 landscape; plain white background at source
 - weapon gate per row, declared in packs/VOID_WARRIOR.weapon.json (mode, reference, band, carry source)
 - blade constancy, master-anchored, one-sided 25 percent band, per row (tools/rowgate.py)
-- pack-wide md5 uniqueness: 39 frames, 39 unique images
+- scale: every frame re-scaled on HEAD HEIGHT (74 px on the pack's 338 px body, from the master's own
+  head-to-body ratio) rather than on the alpha box, which the cape and a raised blade both distort - inside
+  attack_2 the heads ranged 73-93 px before this pass
+- pack-wide md5 uniqueness: 47 frames, 47 unique images
 
 ## Provenance
 PROVENANCE.md holds the thread index built from the Meta AI sidebar sweep: thread id, every prompt
