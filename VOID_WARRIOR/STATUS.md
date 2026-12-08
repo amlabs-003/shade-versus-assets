@@ -1,10 +1,10 @@
 # VOID WARRIOR - chapter 5, THE VOID REALM, VOID PURPLE
 
-WORK IN PROGRESS. 47 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
+WORK IN PROGRESS. 57 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
 sole on every frame, print scale 0.379. Faces right, one dark corrupted sword, no text, no background.
 
 ## Row lengths (stated, not implied)
-idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6 | attack_2 8
+idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6 | attack_2 8 | special_attack 10
 
 ## Rules
 
@@ -30,11 +30,16 @@ the pack's 338 px body) with the feet kept on the ground line. Head range per ro
 | jump | 6 | 76-82 |
 | attack_2 | 8 | 73-74 (rescaled) |
 
+Head-height scale did NOT calibrate on special_attack and is dropped for that row: scale factors came back
+0.70-0.97 across ten frames of one row, a 30 percent shrink on a frame already normalised to 338 px. That is
+the VOID KING failure (the band above the head catches arms and collar on a raised-blade pose). It stays valid
+on attack_2, where it moved a 73-93 spread to 73-74 with plausible factors. Do not re-apply it blind.
+
 The seven rows above attack_2 are the pre-fix draws, which is why they run 75-95. They are queued for the
 same mechanical rescale LAST, after the remaining rows and the effects (main 05:10); if the rescale ever
 needs a regeneration rather than a scale, it stops and reports instead.
 
-## Rows complete and gated (47 frames)
+## Rows complete and gated (57 frames)
 - idle 6/6 - blade angle, band +/-10 of the 47.2 deg master: 47.4, 47.5, 49.6, 39.6, 42.3, 54.7
 - walk 8/8 - tip height above the ground line, band 0..169 px; reads as a walk cycle on the strip
 - run 8/8 - tip trailing behind the figure centre, >= 40 px (direction hard, attitude warn only);
@@ -49,6 +54,14 @@ needs a regeneration rather than a scale, it stops and reports instead.
   depth, and five draws came back as one static guard). The action and the hand are unchanged. Frames read
   up and back behind the right shoulder (01-02), level through the cut (03-04), across and down to the left
   side (05-07), recovery (08). Blade stays one sword; all eight face right.
+- special_attack 10/10 - VOID BREAKER: gather, lift, raise, apex, drive down, mid slam, impact, hold, recover,
+  settle. Three prompt rewrites went into the energy problem: asking for a "purple shock ring" or a "purple
+  trail behind the blade" returns a crescent WELDED to the blade, which fails the elongated component gate,
+  and the brief puts particles in the effects layer anyway. The wording that works is the comparative one -
+  "the purple cracks look exactly as they do in the reference image" - plus an explicit "no energy trail, no
+  sparks, no lightning off the blade: the sword only". The wave beat is a low hold, not a drawn wave; the wave
+  belongs to the effects layer. Weak frames, named: 04 reads small for its pose, 06's left arm is flung wide,
+  09 carries the blade forward rather than back.
 - hit 2/3 - weapon gate hold, band +/-45 anchored on frame 01: 38.8 and 7.1 deg. Both frames keep the
   body facing right; the head turn in frame 02 is a known defect, recorded below
 
@@ -96,7 +109,7 @@ occlusion rather than a short sword. That is exactly the case the one-sided rule
 - scale: every frame re-scaled on HEAD HEIGHT (74 px on the pack's 338 px body, from the master's own
   head-to-body ratio) rather than on the alpha box, which the cape and a raised blade both distort - inside
   attack_2 the heads ranged 73-93 px before this pass
-- pack-wide md5 uniqueness: 47 frames, 47 unique images
+- pack-wide md5 uniqueness: 57 frames, 57 unique images
 
 ## Provenance
 PROVENANCE.md holds the thread index built from the Meta AI sidebar sweep: thread id, every prompt
