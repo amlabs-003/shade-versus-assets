@@ -824,8 +824,8 @@
       1236,
       1160
      ],
-     "w": 1208,
-     "h": 1009,
+     "w": 1220,
+     "h": 842,
      "route": "source_alpha",
      "raw_sha256": "45aa40d19206cca2463266bd1c4342e03532cc44dcd3aa6a871d15b7d210cc9a",
      "figure_extent": {
@@ -835,7 +835,13 @@
       "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
       "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
       "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
-     }
+     },
+     "box": [
+      17,
+      231,
+      1237,
+      1073
+     ]
     },
     {
      "frame": "f07",
@@ -876,8 +882,8 @@
       1237,
       1110
      ],
-     "w": 1210,
-     "h": 1012,
+     "w": 1212,
+     "h": 1049,
      "route": "source_alpha",
      "raw_sha256": "c1c9fde09895646409df97692540a05f7e157b2baa8680bc5256872237c7a775",
      "figure_extent": {
@@ -887,7 +893,13 @@
       "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
       "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
       "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
-     }
+     },
+     "box": [
+      28,
+      110,
+      1240,
+      1159
+     ]
     },
     {
      "frame": "f09",

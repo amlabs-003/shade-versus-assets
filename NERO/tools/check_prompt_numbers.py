@@ -86,7 +86,12 @@ def check_all():
             if line is None:
                 bad.append((fam, fn, "LIMB SPEC", "missing", ""))
                 continue
-            spec = L.frame_spec(anim, frames, fam, idx - 1)
+            try:
+                spec = L.frame_spec(anim, frames, fam, idx - 1)
+            except KeyError as e:
+                # one family with no entry in the data tables must not take down the whole run
+                bad.append((fam, fn, "skipped", str(e), "family missing from the tables; every frame in it skipped"))
+                continue
             checked += 1
             for key, pat, cast, tol in PATTERNS:
                 if key in ("wx", "wy") and fam not in BUILDER_FAMILIES:

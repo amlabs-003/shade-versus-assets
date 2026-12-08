@@ -237,7 +237,7 @@ Colour follows the family: {'violet and cold white' if fam['id'] in ('void_spear
 counts["effects"] = n
 
 # ---------------------------------------------------------------- 5. frame prompts
-FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
+FAMILIES = ["doom_axe", "shadow_blade", "twin_fangs", "war_hammer", "war_claws", "twinblade"]
 # Weapon glow colour per family. nero_data carries no colour field yet, so the mapping lives here,
 # beside the effect-colour rule below, until it moves into the data module.
 GLOW = {

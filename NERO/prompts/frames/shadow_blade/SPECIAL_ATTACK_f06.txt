@@ -45,3 +45,7 @@ dark key eats the shadowed face and the torso.
 
 Canvas: 1024x1024, the subject fully inside it with generous margin, nothing touching the
 edge, one subject only, nothing from another pose or another variant anywhere in the image.
+
+EFFECTS IN THIS FRAME: a thin trail along the blade's own path, connected to the blade, and
+nothing else. No detached fragments, no spray, no burst, no impact cloud, no flying pieces:
+those belong to the effects sheet, never to a character frame.

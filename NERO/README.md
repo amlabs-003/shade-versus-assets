@@ -200,8 +200,22 @@ keeps its raws where the drawing tools expect them. Nothing moves on a family th
 accepted.
 
 Size as measured on 2026-12-09: 1.4 GB of history and 386 MB of working tree, so trigger 1 is
-already met and the move is now a matter of doing it for the families that reach acceptance,
+met. The move is deliberately delayed while four lanes are pushing, because moving raws out of
+the tree mid-flight would break them. It is the first chore once tonight's rows have landed,
 not a question of whether the repository will get there.
+
+## What a pasted row must show
+
+Every pasted row is judged on these, in this order:
+
+1. No cell touches the 1024 cell edge; the brief asks for a 20 px margin and a frame that crops
+   is a brief-level failure, not a tolerance question.
+2. One connected component per frame. The builder reports the count per cell. One blob is
+   clean; anything well above it is a finding regardless of how the frame looks, because a
+   spray, a burst or a detached trail is the same measure. A frame whose count is a finding is
+   redrawn, not argued about.
+3. Every frame on the row's ground baseline, and the row's scale from the family scale in the
+   stance manifest, never a per-frame rescale.
 
 ## The brief
 
