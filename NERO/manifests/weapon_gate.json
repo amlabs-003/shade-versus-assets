@@ -111,6 +111,9 @@
     "worst": "f4 317.6 px against a mean of 541.2",
     "frames_answered": "7/8"
    }
-  }
+  },
+  "status": "experimental",
+  "in_gate_path": false,
+  "why": "Experimental, not in the gate verdict: the anchor is not a stable feature. It moves between the pommel fitting and the butt of the shaft depending on how much of the arm merges into the weapon component, which on soul_reaper VICTORY f4 read 800.7 px against a row mean of 533.6. The blade class stays on the sheet and the eye until the anchor is stable."
  }
 }
