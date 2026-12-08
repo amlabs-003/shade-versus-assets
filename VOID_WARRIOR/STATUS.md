@@ -71,15 +71,13 @@ needs a regeneration rather than a scale, it stops and reports instead.
   body's long axis is within 20 degrees of horizontal, and in exchange the 3x weapon crop is mandatory on
   those frames and the frame cannot be accepted without it (review/fall_04_weapon3x.png, one blade, one
   crossguard, tip intact). Clipping stays a hard fail either way.
-- victory 6/6 - with one recorded DEVIATION from the row note. The note wants "blade raised, weight settled".
-  Frames: 01 standing with the blade low, 02 the left fist raised with the blade still low, 03 both arms up with
-  the sword vertical above the helmet (the note's pose, verified on a 3x crop), then 04, 05 and 06 settle back
-  to the low carry. Three rewrites told the model in as many words that the arms do not lower and the sword
-  does not come down; it came down every time, which is the same attractor as the special_attack wave beat: a
-  static hold invites the carry the model knows. So the animation reads raise-then-lower rather than a held
-  raise. Fixing it properly needs a different source or a hand-posed frame, not another reseed; main ruled to
-  accept and record rather than spend the night on it. Visor FLAG on 03 is the head tilted back under the
-  raised arms, not a facing defect (crop in review/victory_03_raise3x.png).
+- victory 6/6 - raise then hold. 01 stands with the blade low, 02 raises the left fist with the blade still
+  low, 03 both arms up with the sword vertical above the helmet, then 04, 05 and 06 hold the blade up in the
+  right hand while the left arm comes down by degrees. Getting the hold took a different lever, not better
+  words: three rewrites that said "the arms do not lower and the sword does not come down" all came back with
+  the low carry, and the draw that worked attached the frame that already had the pose (03) as the reference
+  image and asked for that pose with one change. THE RULE: to hold a pose the model keeps abandoning, attach
+  the frame that has it - the reference panel holds identity all night where words do not hold a pose.
 - hit 2/3 - weapon gate hold, band +/-45 anchored on frame 01: 38.8 and 7.1 deg. Both frames keep the
   body facing right; the head turn in frame 02 is a known defect, recorded below
 
