@@ -47,8 +47,11 @@ def _selftest():
     written: a frame one pixel narrower than the cell passes a test written against the
     frame, and fails a test written against the margin.
     """
+    # The same function serves both axes, so each case is asserted for a width and again for a
+    # height. The last one is content exactly as large as the cell: it must not fit.
     cases = ((FRAME - 2 * MARGIN, MARGIN, True), (FRAME - 2, 1, False),
-             (FRAME, 0, False), (984, MARGIN, True), (FRAME - 2 * MARGIN + 1, MARGIN, False))
+             (FRAME, 0, False), (984, MARGIN, True), (FRAME - 2 * MARGIN + 1, MARGIN, False),
+             (FRAME, MARGIN, False), (FRAME - MARGIN, MARGIN, False))
     for w, left, want in cases:
         got = fits_cell(w, left)
         if got is not want:
@@ -247,12 +250,19 @@ def main():
         sub = sub.resize((w, h), Image.LANCZOS)
         bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if a.airborne else 0)
         left = FRAME // 2 - w // 2
-        top = max(0, min(FRAME - h, bottom - h + 1))
+        top = max(MARGIN, min(FRAME - MARGIN - h, bottom - h + 1))
         if not fits_cell(w, left):
             # never clamp: a clamped edge is a frame sitting in its neighbour's cell
             raise SystemExit(
                 f"refusing to write {a.family} {a.anim}: frame {i + 1} is {w} px wide at left {left} "
-                f"{scale:.3f} and does not fit one {FRAME} px cell (left {left})")
+                f"at scale {scale:.3f} and does not fit one {FRAME} px cell inside a {MARGIN} px margin")
+        if not fits_cell(h, top):
+            # the vertical side gets the same test as the width. soul_reaper JUMP clips the top of
+            # cells 3 and 4 in the delivered sheet, and a re-cut through a fit that can still touch
+            # the top edge would reproduce the clip we already know about.
+            raise SystemExit(
+                f"refusing to write {a.family} {a.anim}: frame {i + 1} is {h} px tall at top {top} "
+                f"at scale {scale:.3f} and does not fit one {FRAME} px cell inside a {MARGIN} px margin")
         sheet.paste(sub, (FRAME * i + left, top), sub)
         blobs = components(np.array(sub)[:, :, 3] > ALPHA_MIN, 40)
         report.append({"frame": i + 1, "row": c["row"], "scale": round(scale, 3),
