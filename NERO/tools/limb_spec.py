@@ -221,15 +221,25 @@ REACH_REF = 600
 # with that instruction is cut the weapon off at the edge. The limits below are the canvas minus a
 # 40 px margin on every side, and every row is fitted inside them rather than clamped per frame.
 def fingerprint():
-    """This module's own git blob hash, so a prompt can say which spec it was built from.
+    """A hash of everything that decides a pose number, so a prompt can say which spec built it.
+
+    Two inputs, both live: this module, and NERO/manifests/stance_manifest.json, which the module
+    reads at import and which carries the per-family stance that overrides the shared arcs. Hashing
+    the module alone was a stamp that could say "current" over numbers from a stale stance: the
+    stance manifest changed, every prompt kept the same stamp, and the one cheap check that would
+    have caught it agreed with itself. So a stance edit is now a library-wide re-stamp, not a
+    sixteen-file change.
 
     A generated file that carries the hash of the spec that produced it can be checked against the
     spec at any commit without re-running the builder: same hash, same numbers. Files without the
     hash, or with a different one, are stale.
     """
-    with open(os.path.abspath(__file__), "rb") as fh:
-        data = fh.read()
-    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()[:12]
+    parts = []
+    for path in (os.path.abspath(__file__), os.path.abspath(_STANCE_PATH)):
+        with open(path, "rb") as fh:
+            data = fh.read()
+        parts.append(b"blob %d\0" % len(data) + data)
+    return hashlib.sha1(b"".join(parts)).hexdigest()[:12]
 
 
 CANVAS_W = 1024
