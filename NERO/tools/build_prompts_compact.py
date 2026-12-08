@@ -105,12 +105,15 @@ INTENT = {
     "VICTORY": "weapon displayed",
 }
 
-# the axe and hammer idle on the shoulder, the claws and the staff do not, so their intent differs
+# the axe idles on the shoulder and the hammer rests its head low in front, so a family's idle words
+# are its own; the claws and the staff idle otherwise again
 INTENT_FAM = {
     "doom_axe": {"IDLE": IDLE_REST_WORDS,
                  "WALK": "guard lower, head up", "RUN": "guard lower, head forward",
                  "ATTACK_1": "diagonal chop", "SPECIAL_ATTACK": "charged cleave, full body"},
-    "war_hammer": {"IDLE": IDLE_REST_WORDS,
+    "war_hammer": {"IDLE": ("head resting low in front: both hands on the haft at waist height, haft "
+                            "running down and forward, block head near the ground in front of the lead "
+                            "foot, head level, one haft, one head"),
                    "WALK": "guard lower, head up", "RUN": "guard lower, head forward",
                    "ATTACK_1": "overhead slam", "ATTACK_2": "horizontal swing, hips rotated",
                    "SPECIAL_ATTACK": "charged slam, full body"},

@@ -32,7 +32,9 @@ butt. Hand order therefore cannot invert inside a row, and the validator checks 
 
 Positive haft angle means the head leans forward of the hands (the combat guard: head above shoulder
 height, edge forward, butt low and behind). Negative means the head leans back behind the hands (the
-shoulder rest used for idle). The angle is held inside about 45 degrees of vertical everywhere.
+shoulder rest used for idle). The angle is held inside about 45 degrees of vertical except where a
+family's own stance puts the head below its hands, as the war hammer's rest does: a hammer whose head
+rests low in front has the haft past 90 degrees from vertical, and that is geometry, not drift.
 
 The axe families (Doom Axe, War Hammer) override the arcs in `AXE_OVERRIDES`, evaluated in front of
 `ARCS`. `ARCS` itself is not edited, because the blade families are delivered from it and their
@@ -179,6 +181,10 @@ def stance(family, anim):
     entry = (fam.get("animations") or {}).get(anim)
     if not entry:
         return None
+    if entry.get("inherits"):
+        # a family can own one animation's stance and still inherit another's, and the manifest
+        # records which is which so the debt is per animation and visible
+        return stance(entry["inherits"], anim)
     out = {"values": dict(entry.get("values") or {}), "status": fam.get("status")}
     if entry.get("haft_keys"):
         out["haft_keys"] = entry["haft_keys"]
@@ -395,7 +401,10 @@ def _spec(anim, frames, family, i, boost, shift=0.0):
         lead_y = int(round(_val(anchor["y"], u)))
         L = float(prof.get("lead_offset", LEAD_OFFSET))
         wx = int(round(max(WX_MIN, min(WX_MAX, lead_x + math.sin(rad) * L))))
-        wy = int(round(max(WY_MIN, min(WY_MAX, lead_y + math.cos(rad) * L))))
+        # a stance may rest the head lower than the global floor allows, which a hammer whose head
+        # sits near the ground in front needs; the number is recorded per family, not loosened here
+        wy_min = float(prof.get("wy_min", WY_MIN))
+        wy = int(round(max(wy_min, min(WY_MAX, lead_y + math.cos(rad) * L))))
         wy = max(wy, int(prof["floor"]))
     else:
         raw = _raw_geometry(anim, frames, family, boost)[i]

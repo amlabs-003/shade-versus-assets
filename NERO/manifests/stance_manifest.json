@@ -313,9 +313,76 @@
       }
     },
     "war_hammer": {
-      "status": "inherited",
-      "inherits": "doom_axe",
-      "reason": "a hammer is not an axe: a heavier head on a shorter haft wants a different rest and a different guard. It keeps the axe group's recorded stance for now so the refactor changes no prompt, and it is recorded as inherited so the debt cannot be mistaken for a decision."
+      "status": "own",
+      "reason": "a hammer is not an axe. Its own manifest says two hands, very heavy, reach 560, and the idle is a grounded heavy stance with the head resting low and both hands set. The head therefore sits below the hands, which puts the haft past 90 degrees from vertical by construction: hands at waist height, haft running down and forward, head block near the ground in front of the lead foot. Derived from that geometry and not yet validated by a generated row; the first war_hammer row tests it, the way the first doom_axe row tested the shoulder rest.",
+      "animations": {
+        "IDLE": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              132.0,
+              140.0
+            ],
+            "wx": [
+              180.0,
+              300.0
+            ],
+            "wy": [
+              110.0,
+              200.0
+            ],
+            "floor": 120,
+            "lead_offset": 314.0,
+            "lead_anchor": {
+              "x": [
+                48.0,
+                18.0
+              ],
+              "y": [
+                404.0,
+                372.0
+              ]
+            },
+            "wy_min": 110.0
+          }
+        },
+        "WALK": {
+          "inherits": "doom_axe"
+        },
+        "RUN": {
+          "inherits": "doom_axe"
+        },
+        "BLOCK": {
+          "inherits": "doom_axe"
+        },
+        "HIT": {
+          "inherits": "doom_axe"
+        },
+        "ATTACK_1": {
+          "inherits": "doom_axe"
+        },
+        "ATTACK_2": {
+          "inherits": "doom_axe"
+        },
+        "SPECIAL_ATTACK": {
+          "inherits": "doom_axe"
+        },
+        "JUMP": {
+          "inherits": "doom_axe"
+        },
+        "FALL": {
+          "inherits": "doom_axe"
+        },
+        "GET_UP": {
+          "inherits": "doom_axe"
+        },
+        "DEATH": {
+          "inherits": "doom_axe"
+        },
+        "VICTORY": {
+          "inherits": "doom_axe"
+        }
+      }
     },
     "shadow_blade": {
       "status": "shared",

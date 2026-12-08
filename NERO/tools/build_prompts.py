@@ -37,6 +37,16 @@ GUARD_CTX = {
     "SPECIAL_ATTACK": "two-handed guard: lead hand under the head, rear hand a third of the way up the "
                       "haft, hands about a forearm apart, head above shoulder height, edge forward",
 }
+# A family's own stance words, where its stance is not the axe group's. The numbers live in
+# NERO/manifests/stance_manifest.json; these are the plain words that carry the pose, because the lane
+# reads a sentence and the numbers only confirm it.
+GUARD_CTX_FAM = {
+    "war_hammer": {
+        "IDLE": "head resting low in front: both hands on the haft at waist height, the haft running "
+                "down and forward from the hands, the block head near the ground in front of the lead "
+                "foot, head level, one haft, one head",
+    },
+}
 GUARD_GRIP_ONE = ("one hand closed on the haft under the head, haft behind the fingers and in front of "
                   "the palm, every finger curled over the front, thumb on the near side, the other hand free")
 
@@ -254,8 +264,10 @@ for fam_id in FAMILIES:
             phase = phases[i] if i < len(phases) else f"pose {i + 1}"
             spec = limb_spec.frame_spec(anim, frames, fam_id, i)
             limb = limb_spec.limb_line(spec, i, frames, family=fam_id, anim=anim)
-            profiled = fam_id in limb_spec.AXE_FAMILIES
-            ctx = GUARD_CTX.get(anim, choreo.get(anim, '')) if profiled else choreo.get(anim, '')
+            profiled = limb_spec.has_stance(fam_id)
+            own = GUARD_CTX_FAM.get(fam_id, {}).get(anim)
+            ctx = ((own or GUARD_CTX.get(anim, choreo.get(anim, ''))) if profiled
+                   else choreo.get(anim, ''))
             if profiled and spec["hands"] == 1:
                 grip = GUARD_GRIP_ONE
             elif fam["grip"].startswith("no handle"):

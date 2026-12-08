@@ -4,16 +4,16 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for IDLE: shoulder rest: the head rests behind the shoulder at or above the shoulder line, the gripping hand is in front of the shoulder at chest height, the haft runs from the head behind the shoulder forward and down to a butt in front of the hip, one haft, one head, one butt, off hand free and off the weapon
+Animation context for IDLE: head resting low in front: both hands on the haft at waist height, the haft running down and forward from the hands, the block head near the ground in front of the lead foot, head level, one haft, one head
 
 POSE: settle.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=44 y=668, one hand only on the haft, the rear hand free and held as a relaxed closed fist at the side, fingers not splayed, haft -34.0 degrees from vertical; near arm: shoulder +10.0 raised forward, elbow 86.0 flexed; far arm: shoulder +10.0, elbow 86.0; hip 7.0 flexed, knee 9.0 flexed, head pitched +3.0; front foot 38 px ahead of the body centre line, back foot -38 px behind it, weight over the front foot; weapon head at x=-29 px from the body centre line, y=776 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=48 y=404, rear hand x=-101 y=538, hands a forearm apart on the haft, haft +132.0 degrees from vertical; near arm: shoulder +10.0 raised forward, elbow 86.0 flexed; far arm: shoulder +10.0, elbow 86.0; hip 7.0 flexed, knee 9.0 flexed, head pitched +3.0; front foot 38 px ahead of the body centre line, back foot -38 px behind it, weight over the front foot; weapon head at x=281 px from the body centre line, y=194 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the War Hammer, heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections. Grip: one hand closed on the haft under the head, haft behind the fingers and in front of the palm, every finger curled over the front, thumb on the near side, the other hand free.
+Weapon: the War Hammer, heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections. Grip: two-handed, both hands on the haft with leverage-appropriate spacing.
 The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

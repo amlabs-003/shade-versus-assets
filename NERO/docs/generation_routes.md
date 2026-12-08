@@ -353,9 +353,24 @@ from there. Each family carries a status:
 As of this writing `doom_axe` is `own`, with the shoulder rest from the reference the user sent: one
 hand under the head at chest height in front of the shoulder, head laid back behind the shoulder at
 or above the shoulder line, butt forward and low, and attack rows opening in the combat guard so the
-arc has somewhere to go. `war_hammer` is `inherited` from `doom_axe`, because a heavier head on a
-shorter haft wants its own rest and its own guard, and it keeps the axe group's numbers only so that
-the refactor changed no prompt. The other six families are `shared` and are next.
+arc has somewhere to go.
+
+`war_hammer` is `own` for IDLE and `inherited` from `doom_axe` per animation for the rest, which is
+the honest state: its own manifest says two hands, very heavy, reach 560, and a grounded heavy stance
+with the head resting low and both hands set, so the head sits below the hands and the haft runs past
+90 degrees from vertical. Its rest puts the head near the ground in front of the lead foot with both
+hands at waist height, and it needed a per-stance `wy_min` to do it, because the global floor keeps
+every weapon head above 380 px and a resting hammer head belongs below that. The numbers are derived
+from its own geometry and have not been through a generated row yet; the first war_hammer row tests
+them the way the first doom_axe row tested the shoulder rest. Its other twelve animations still use
+the axe group's stance, recorded as inherited per animation rather than as a decision.
+
+The other six families are `shared` and are next.
+
+One thing still lives in the prompt builders rather than the manifest: the plain-words stance
+sentence. The numbers are per family in the manifest, the words are per family in `GUARD_CTX_FAM`
+and `INTENT_FAM`. That split is worth closing, because a stance is words and numbers together, and
+today only one of the two is in the recorded place.
 
 The refactor itself was checked by rebuilding all 320 compact prompts: not one byte changed, which is
 the only proof that moving the numbers out of the code into the manifest did not move a pose.
