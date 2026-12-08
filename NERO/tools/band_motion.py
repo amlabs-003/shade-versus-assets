@@ -23,8 +23,19 @@ so a solid pixel counts 255 times a nearly transparent one. Reported in frame pi
 
 A band with less than MIN_WEIGHT of total alpha mass is reported as None (unavailable) rather
 than as a centroid: a handful of fringe pixels is not a body part, and a centroid taken from
-them moves for reasons that have nothing to do with the pose. A row with any band unavailable
-is not gated on that band; the reader sees which band and why.
+them moves for reasons that have nothing to do with the pose.
+
+The same rule catches a band that is not empty but has something in it that is not the body.
+Each band's alpha mass is reported per frame, and a frame whose band mass departs from the
+row's median by more than MASS_DEVIATION is marked unavailable for that frame: something
+entered or left the band, and the centroid is then partly that thing. The top of the figure is
+where a carried weapon lives, so on a row that carries an axe high the head band is the band
+this catches. The fraction is calibrated on the drawn rows: the clean bands of doom_axe WALK
+v01 and IDLE v03 sit inside 13 percent of their median (hips -13.4 worst), while the head band
+of WALK v01, which the axe head passes through, swings from -38 to +31 percent.
+
+The gate is the two bands a carried weapon is least likely to enter: hips and legs. A row
+passes when both pass. Head and shoulder are reported and are not gated.
 
 Cyclic rows have no separate loop-closure quantity. The wrap step, frame N to frame 1, is an
 adjacent step and is measured against the same adjacent tolerance as every other step.
@@ -46,6 +57,8 @@ BAND_FRACTIONS = (
     ("legs", 0.55, 1.00),
 )
 PRIMARY = "hips"
+GATED_BANDS = ("hips", "legs")
+MASS_DEVIATION = 0.20
 
 
 def figure_box(alpha):
@@ -73,26 +86,52 @@ def centroid_x(alpha):
 
 
 def frame_series(frame):
-    """{band: centroid x or None} for one frame (H x W x 4 array)."""
+    """({band: centroid x or None}, {band: alpha mass}) for one frame (H x W x 4 array)."""
     alpha = frame[:, :, 3]
     box = figure_box(alpha)
-    out = {}
+    out, mass = {}, {}
     for name, lo, hi in BAND_FRACTIONS:
         if box is None:
             out[name] = None
+            mass[name] = 0.0
             continue
         r0, r1 = band_rows(box, (lo, hi))
-        out[name] = centroid_x(alpha[r0:max(r0 + 1, r1), :])
-    return out
+        band = alpha[r0:max(r0 + 1, r1), :]
+        out[name] = centroid_x(band)
+        mass[name] = float(band.astype(float).sum())
+    return out, mass
+
+
+def contaminated(masses):
+    """{frame index: set of bands whose mass is off the row median by more than MASS_DEVIATION}."""
+    bad = {}
+    for name, _, _ in BAND_FRACTIONS:
+        vals = [m[name] for m in masses]
+        if not vals:
+            continue
+        med = sorted(vals)[len(vals) // 2]
+        if med <= 0:
+            continue
+        for i, v in enumerate(vals):
+            if abs(v - med) / med > MASS_DEVIATION:
+                bad.setdefault(i, set()).add(name)
+    return bad
 
 
 def strip_series(path, frames=None):
-    """[{band: centroid x or None}] per frame of a horizontal strip."""
+    """([{band: centroid or None}] per frame, [{band: mass}] per frame, {frame: bad bands})."""
     im = Image.open(path).convert('RGBA')
     a = np.asarray(im)
     n = frames or 1
     w = a.shape[1] // n
-    return [frame_series(a[:, i * w:(i + 1) * w, :]) for i in range(n)]
+    pairs = [frame_series(a[:, i * w:(i + 1) * w, :]) for i in range(n)]
+    series = [p[0] for p in pairs]
+    masses = [p[1] for p in pairs]
+    bad = contaminated(masses)
+    for i, bands in bad.items():
+        for name in bands:
+            series[i][name] = None
+    return series, masses, bad
 
 
 def stats(series):
@@ -115,11 +154,22 @@ def stats(series):
 
 
 def report(path, frames):
-    ser = strip_series(path, frames)
+    ser, masses, bad = strip_series(path, frames)
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        out[name] = stats([f[name] for f in ser])
+        st = stats([f[name] for f in ser])
+        st["mass_px"] = [int(m[name]) for m in masses]
+        st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
+        out[name] = st
     return out
+
+
+def gate(res):
+    """The row's verdict: both gated bands available and inside the adjacent tolerance."""
+    return {name: {"available": res[name]["available"],
+                   "wrap_step_px": res[name].get("wrap_step_px"),
+                   "worst_step_px": res[name].get("worst_step_px"),
+                   "reversals": res[name].get("reversals")} for name in GATED_BANDS}
 
 
 def main(argv):
@@ -128,14 +178,13 @@ def main(argv):
         return 2
     res = report(argv[1], int(argv[2]))
     for name, st in res.items():
+        tag = "GATED" if name in GATED_BANDS else "     "
         if not st["available"]:
-            print(f'{name:9s} unavailable')
+            print(f'{name:9s} {tag} unavailable')
             continue
-        print(f'{name:9s} wrap {st["wrap_step_px"]:6.1f}  worst step {st["worst_step_px"]:6.1f}  '
-              f'reversals {st["reversals"]}  steps {st["steps_px"]}')
-    p = res[PRIMARY]
-    print(f'primary ({PRIMARY}): wrap {p["wrap_step_px"]}  worst step {p["worst_step_px"]}  '
-          f'reversals {p["reversals"]}')
+        print(f'{name:9s} {tag} wrap {st["wrap_step_px"]:6.1f}  worst step {st["worst_step_px"]:6.1f}  '
+              f'reversals {st["reversals"]}  mass {st["mass_px"]}  unavailable frames {st["unavailable_frames"]}')
+    print(f'gate ({" + ".join(GATED_BANDS)}):', gate(res))
     return 0
 
 
