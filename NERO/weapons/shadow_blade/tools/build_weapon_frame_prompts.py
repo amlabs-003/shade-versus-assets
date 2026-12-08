@@ -175,7 +175,7 @@ full extension.""")
                 f"px ahead of the body centre line, back foot {spec['fb']} px behind it, weight over "
                 f"the {spec['weight']} foot; {blades}.")
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
-Limb spec {limb_spec.fingerprint()} (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec {limb_spec.fingerprint(family)} (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -259,7 +259,8 @@ def main():
     checked, bad = C.check_all()
     compact_checked, compact_bad = C.check_compact()
     derived_checked, derived_bad = C.check_derived()
-    print(f"value check: {checked} frame prompts against limb_spec {limb_spec.fingerprint()}")
+    stamps = ", ".join(f"{f} {limb_spec.fingerprint(f)}" for f in ("shadow_blade", "twin_fangs"))
+    print(f"value check: {checked} frame prompts against limb_spec {stamps}")
     print(f"value check: {compact_checked} compact prompts against their full prompts")
     print(f"value check: {derived_checked} derived hand and blade head values")
     if bad or compact_bad or derived_bad:
