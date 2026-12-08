@@ -275,5 +275,136 @@
  "known_departures": [
   "a small pointed blade at the far end of the shaft, below the rear hand, where the master has none; recorded in the stance entry as known_departures"
  ],
- "rejects": []
+ "rejects": [],
+ "pose_geometry": [
+  {
+   "frame": 1,
+   "haft_deg_from_vertical": 34.0,
+   "head_xy": [
+    179,
+    720
+   ],
+   "lead_hand_xy": [
+    140,
+    662
+   ],
+   "raw_ink_box": [
+    1196,
+    1186
+   ]
+  },
+  {
+   "frame": 2,
+   "haft_deg_from_vertical": 30.2,
+   "head_xy": [
+    149,
+    731
+   ],
+   "lead_hand_xy": [
+    114,
+    671
+   ],
+   "raw_ink_box": [
+    1101,
+    1142
+   ]
+  },
+  {
+   "frame": 3,
+   "haft_deg_from_vertical": 26.4,
+   "head_xy": [
+    120,
+    743
+   ],
+   "lead_hand_xy": [
+    89,
+    680
+   ],
+   "raw_ink_box": [
+    1216,
+    1028
+   ]
+  },
+  {
+   "frame": 4,
+   "haft_deg_from_vertical": 36.3,
+   "head_xy": [
+    243,
+    693
+   ],
+   "lead_hand_xy": [
+    202,
+    637
+   ],
+   "raw_ink_box": [
+    1189,
+    988
+   ]
+  },
+  {
+   "frame": 5,
+   "haft_deg_from_vertical": 47.7,
+   "head_xy": [
+    303,
+    669
+   ],
+   "lead_hand_xy": [
+    251,
+    622
+   ],
+   "raw_ink_box": [
+    1212,
+    945
+   ]
+  },
+  {
+   "frame": 6,
+   "haft_deg_from_vertical": 53.3,
+   "head_xy": [
+    351,
+    650
+   ],
+   "lead_hand_xy": [
+    295,
+    608
+   ],
+   "raw_ink_box": [
+    1169,
+    1061
+   ]
+  },
+  {
+   "frame": 7,
+   "haft_deg_from_vertical": 51.6,
+   "head_xy": [
+    384,
+    636
+   ],
+   "lead_hand_xy": [
+    329,
+    593
+   ],
+   "raw_ink_box": [
+    1179,
+    912
+   ]
+  },
+  {
+   "frame": 8,
+   "haft_deg_from_vertical": 50.0,
+   "head_xy": [
+    399,
+    630
+   ],
+   "lead_hand_xy": [
+    345,
+    585
+   ],
+   "raw_ink_box": [
+    1098,
+    1180
+   ]
+  }
+ ],
+ "pose_geometry_note": "per frame, the haft angle from vertical and the weapon head in rig px, with the raw render's ink box. The box goes square as the thrust extends because the butt travels down-left while the tip travels up-right, which is why a per-frame box fit shrank the character on the extended frames. No frame in this row carries a vertical or near-vertical spear: the angles run 26.4 to 53.3 degrees from vertical."
 }

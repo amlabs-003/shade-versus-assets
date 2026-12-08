@@ -218,5 +218,104 @@
  "rejects": [],
  "supersedes": "void_spear/ATTACK_1 delivered 2026-12-08",
  "open": "redrawn on 2026-12-09 at the path-B reach factor so the six frames are consistent with ATTACK_2 and SPECIAL_ATTACK; the delivered v01 strip is left in place and untouched",
- "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v02.png"
+ "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v02.png",
+ "pose_geometry": [
+  {
+   "frame": 1,
+   "haft_deg_from_vertical": 34.0,
+   "head_xy": [
+    198,
+    762
+   ],
+   "lead_hand_xy": [
+    159,
+    704
+   ],
+   "raw_ink_box": [
+    1208,
+    1114
+   ]
+  },
+  {
+   "frame": 2,
+   "haft_deg_from_vertical": 29.7,
+   "head_xy": [
+    169,
+    770
+   ],
+   "lead_hand_xy": [
+    134,
+    709
+   ],
+   "raw_ink_box": [
+    1229,
+    927
+   ]
+  },
+  {
+   "frame": 3,
+   "haft_deg_from_vertical": 37.0,
+   "head_xy": [
+    244,
+    750
+   ],
+   "lead_hand_xy": [
+    202,
+    694
+   ],
+   "raw_ink_box": [
+    1188,
+    900
+   ]
+  },
+  {
+   "frame": 4,
+   "haft_deg_from_vertical": 52.0,
+   "head_xy": [
+    321,
+    730
+   ],
+   "lead_hand_xy": [
+    266,
+    687
+   ],
+   "raw_ink_box": [
+    1174,
+    869
+   ]
+  },
+  {
+   "frame": 5,
+   "haft_deg_from_vertical": 51.0,
+   "head_xy": [
+    375,
+    716
+   ],
+   "lead_hand_xy": [
+    321,
+    672
+   ],
+   "raw_ink_box": [
+    1174,
+    961
+   ]
+  },
+  {
+   "frame": 6,
+   "haft_deg_from_vertical": 50.0,
+   "head_xy": [
+    399,
+    710
+   ],
+   "lead_hand_xy": [
+    345,
+    665
+   ],
+   "raw_ink_box": [
+    1133,
+    1035
+   ]
+  }
+ ],
+ "pose_geometry_note": "per frame, the haft angle from vertical and the weapon head in rig px, with the raw render's ink box. The box goes square as the thrust extends because the butt travels down-left while the tip travels up-right, which is why a per-frame box fit shrank the character on the extended frames. No frame in this row carries a vertical or near-vertical spear: the angles run 29.7 to 52.0 degrees from vertical."
 }
