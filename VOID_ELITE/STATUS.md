@@ -5,7 +5,9 @@ Chapter 5, THE VOID REALM, void purple. 160 px elite enemy, drawn 422 px on a
 
 Rows placed: idle 6/6, walk 8/8, run 8/8, attack_1 6/6, attack_2 8/8, hit 3/3,
 block 4/4, jump 6/6, special_attack 10/10, victory 6/6, fall 4/4, get_up 5/5. That is
-74 of 80 frames. Still unbuilt: death 6 and the six effect sprites.
+80 of 80 character frames. Still unbuilt: the six effect sprites. The folded-frame
+scale pass runs before the package is built and is the one open defect: the folded
+and prone frames do not yet hold one scale against their standing frames.
 
 ## Known deviations (stated here so a reviewer reads them from us)
 
@@ -54,6 +56,9 @@ block 4/4, jump 6/6, special_attack 10/10, victory 6/6, fall 4/4, get_up 5/5. Th
   canvas; it is measured on height now. The get_up contact sheet also shows the
   folded frames (02, 03) reading larger than the standing frame (05) on one scale
   and one ground line, which is the open scale doubt with a picture attached.
+- Lying frames measure 358 to 422 px on body length with the blade removed (death/05
+  389, death/06 358, fall/03 422, fall/04 420, get_up/01 323). Recorded as part of
+  the open scale pass.
 - OPEN: folded frames (deep crouches, kneeling, prone) are placed on crown-to-feet
   height like every other frame, which may make the body larger than life by 25 to
   40 percent. Recorded with the audit numbers in NOTES.md; the scale pass runs after

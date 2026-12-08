@@ -601,3 +601,57 @@ differing by one clause match each other's threads: get_up/05 and special_attack
 are the same pose line, and the send-time capture still bound the right thread.
 The composer readback (typed text must equal the prompt exactly) remains the guard
 before the send.
+
+## Folded-frame scale: the hood instrument, first attempt (NOT yet trusted)
+
+Order changed on 2026-12-08: the scale pass runs before the package, not after it,
+and the get_up row may not ship with its folded frames reading larger than the
+standing frame that follows.
+
+tools/hood.py measures the helmet width on a PLACED pack frame (largest component,
+then the widest contiguous run in a 55 px band starting at the first row at least
+25 px wide, so a blade tip above the head is skipped). Three defects were found and
+fixed while building it: it was reading the 1200x1400 normalised cutouts instead of
+the 1024x640 pack frames, it masked transparent pixels as ink (every frame measured
+the whole canvas), and its band started at the top of the component rather than at
+the first helmet-wide row.
+
+It is still NOT trustworthy, and nothing has been re-placed with it:
+- idle, the tightest known-good row, reads 49 to 56 px, a 14 percent spread;
+- walk, also known good, reads 54 to 80 px, a 40 percent spread on a row that holds
+  one scale by eye. A measure with that spread would move frames that are fine,
+  which is the failure the instrument is supposed to prevent;
+- on lying frames it returns the body's horizontal extent (get_up/01 reads 307).
+
+Next: anchor the head by shape rather than by a band - the helmet is the only part
+of the body with the purple eye line, and it is separable from the shoulders - then
+validate on idle and walk until the spread inside each row is a few percent before
+any frame is re-placed.
+
+## death row (6 frames)
+
+01 stagger, 02 knees buckling, 03 down on both knees with the blade point on the
+ground, 04 falling forward with the front hand on the floor, 05 face down prone,
+06 face down and still. With this row every character frame in the pack is drawn:
+80 of 80.
+
+- death/02's first draw came back with FIVE components - an extra shard beside the
+  three - and was refused. The redraw holds four.
+- death/03 took two draws and one instrument finding. Its first draw carried a
+  fragment large enough that ingest refused the frame as "2 figures", and that draw
+  also clipped at the top of the normalised frame, which ingest reported as "border
+  is not a screen". The prompt now caps each fragment at the reference size ("each a
+  small plate no larger than the fragments in the reference image"), and the redraw
+  places clean at four components.
+- death/04 reads as a handstand-ish tumble rather than a plain fall forward. It is
+  the pose the line asked for (front hand on the floor, back hand on the blade,
+  knees off the floor) and the gates pass, so it stands as drawn.
+- Lying-frame length is not one number yet: with the blade removed by a morphological
+  opening, the placed prone frames measure 389 px (death/05), 358 (death/06), 422
+  (fall/03), 420 (fall/04) and 323 (get_up/01, which is pushing up rather than flat).
+  That 358 to 422 spread is part of the scale pass, not a per-frame fix.
+
+## Effects
+
+The six effect sprites are the last unbuilt pieces; they are not character frames and
+are not gated on the four-component rule.
