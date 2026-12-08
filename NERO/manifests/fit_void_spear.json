@@ -1,0 +1,229 @@
+{
+ "family": "void_spear",
+ "what": "fit evidence for the paste: per raw frame the content width, the body height by the soft band (head top = first row within 100 px of the body centre carrying a 40 px solid mass, bottom = lowest ink row), and the alpha box height that includes the spear above the crown",
+ "budget_px": 984,
+ "library_height_px": 872,
+ "test": "content width times the family scale against 984, where family scale is the library height over the family's standing body height",
+ "break_even": "a frame fits only if the standing body height is at least content width times 0.88618",
+ "rows": {
+  "ATTACK_1": [
+   {
+    "frame": "01",
+    "content_w": 1206,
+    "body_h": 950,
+    "box_h": 1114,
+    "body_over_box": 0.853,
+    "stand_needed_for_fit": 1069
+   },
+   {
+    "frame": "02",
+    "content_w": 1229,
+    "body_h": 905,
+    "box_h": 926,
+    "body_over_box": 0.977,
+    "stand_needed_for_fit": 1089
+   },
+   {
+    "frame": "03",
+    "content_w": 1187,
+    "body_h": 850,
+    "box_h": 900,
+    "body_over_box": 0.944,
+    "stand_needed_for_fit": 1052
+   },
+   {
+    "frame": "04",
+    "content_w": 1173,
+    "body_h": 851,
+    "box_h": 868,
+    "body_over_box": 0.98,
+    "stand_needed_for_fit": 1039
+   },
+   {
+    "frame": "05",
+    "content_w": 1173,
+    "body_h": 892,
+    "box_h": 961,
+    "body_over_box": 0.928,
+    "stand_needed_for_fit": 1039
+   },
+   {
+    "frame": "06",
+    "content_w": 1132,
+    "body_h": 931,
+    "box_h": 1034,
+    "body_over_box": 0.9,
+    "stand_needed_for_fit": 1003
+   }
+  ],
+  "ATTACK_2": [
+   {
+    "frame": "01",
+    "content_w": 1196,
+    "body_h": 1005,
+    "box_h": 1185,
+    "body_over_box": 0.848,
+    "stand_needed_for_fit": 1060
+   },
+   {
+    "frame": "02",
+    "content_w": 1100,
+    "body_h": 931,
+    "box_h": 1141,
+    "body_over_box": 0.816,
+    "stand_needed_for_fit": 975
+   },
+   {
+    "frame": "03",
+    "content_w": 1216,
+    "body_h": 983,
+    "box_h": 1028,
+    "body_over_box": 0.956,
+    "stand_needed_for_fit": 1078
+   },
+   {
+    "frame": "04",
+    "content_w": 1189,
+    "body_h": 910,
+    "box_h": 987,
+    "body_over_box": 0.922,
+    "stand_needed_for_fit": 1054
+   },
+   {
+    "frame": "05",
+    "content_w": 1211,
+    "body_h": 894,
+    "box_h": 944,
+    "body_over_box": 0.947,
+    "stand_needed_for_fit": 1073
+   },
+   {
+    "frame": "06",
+    "content_w": 1169,
+    "body_h": 946,
+    "box_h": 1060,
+    "body_over_box": 0.892,
+    "stand_needed_for_fit": 1036
+   },
+   {
+    "frame": "07",
+    "content_w": 1179,
+    "body_h": 896,
+    "box_h": 911,
+    "body_over_box": 0.984,
+    "stand_needed_for_fit": 1045
+   },
+   {
+    "frame": "08",
+    "content_w": 1097,
+    "body_h": 1026,
+    "box_h": 1180,
+    "body_over_box": 0.869,
+    "stand_needed_for_fit": 972
+   }
+  ],
+  "SPECIAL_ATTACK": [
+   {
+    "frame": "01",
+    "content_w": 1137,
+    "body_h": 933,
+    "box_h": 1098,
+    "body_over_box": 0.85,
+    "stand_needed_for_fit": 1008
+   },
+   {
+    "frame": "02",
+    "content_w": 1187,
+    "body_h": 967,
+    "box_h": 1127,
+    "body_over_box": 0.858,
+    "stand_needed_for_fit": 1052
+   },
+   {
+    "frame": "03",
+    "content_w": 1164,
+    "body_h": 975,
+    "box_h": 1137,
+    "body_over_box": 0.858,
+    "stand_needed_for_fit": 1032
+   },
+   {
+    "frame": "04",
+    "content_w": 1218,
+    "body_h": 853,
+    "box_h": 868,
+    "body_over_box": 0.983,
+    "stand_needed_for_fit": 1079
+   },
+   {
+    "frame": "05",
+    "content_w": 1203,
+    "body_h": 901,
+    "box_h": 934,
+    "body_over_box": 0.965,
+    "stand_needed_for_fit": 1066
+   },
+   {
+    "frame": "06",
+    "content_w": 1225,
+    "body_h": 903,
+    "box_h": 919,
+    "body_over_box": 0.983,
+    "stand_needed_for_fit": 1086
+   },
+   {
+    "frame": "07",
+    "content_w": 1189,
+    "body_h": 855,
+    "box_h": 978,
+    "body_over_box": 0.874,
+    "stand_needed_for_fit": 1054
+   },
+   {
+    "frame": "08",
+    "content_w": 1217,
+    "body_h": 810,
+    "box_h": 824,
+    "body_over_box": 0.983,
+    "stand_needed_for_fit": 1078
+   },
+   {
+    "frame": "09",
+    "content_w": 1192,
+    "body_h": 881,
+    "box_h": 933,
+    "body_over_box": 0.944,
+    "stand_needed_for_fit": 1056
+   },
+   {
+    "frame": "10",
+    "content_w": 1151,
+    "body_h": 909,
+    "box_h": 1037,
+    "body_over_box": 0.877,
+    "stand_needed_for_fit": 1020
+   }
+  ]
+ },
+ "summary": {
+  "frames": 24,
+  "widest": {
+   "frame": "02",
+   "content_w": 1229,
+   "body_h": 905,
+   "box_h": 926,
+   "body_over_box": 0.977,
+   "stand_needed_for_fit": 1089
+  },
+  "body_h_range": [
+   810,
+   1026
+  ],
+  "box_h_range": [
+   824,
+   1185
+  ],
+  "frames_that_fit_at_body_1005": 3,
+  "frames_that_fit_at_body_933": 0
+ }
+}
