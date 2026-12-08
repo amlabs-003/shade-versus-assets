@@ -196,7 +196,7 @@
       "video": "video/fall.mp4"
     },
     "get_up": {
-      "frames": 3,
+      "frames": 5,
       "fps": 10,
       "loop": false,
       "hold_last_frame": false,
@@ -254,13 +254,14 @@
   },
   "pack_complete": false,
   "status": {
-    "frames_placed": 56,
+    "frames_placed": 58,
     "frames_expected": 80,
     "animations_complete": [
       "attack_1",
       "attack_2",
       "jump",
-      "fall"
+      "fall",
+      "get_up"
     ],
     "animations_partial": [
       "idle",
@@ -268,8 +269,7 @@
       "run",
       "hit",
       "block",
-      "special_attack",
-      "get_up"
+      "special_attack"
     ],
     "animations_not_started": [
       "victory",
@@ -367,12 +367,9 @@
       },
       "get_up": {
         "expected_frames": 5,
-        "present_frames": 3,
-        "complete": false,
-        "missing_slots": [
-          "04",
-          "05"
-        ]
+        "present_frames": 5,
+        "complete": true,
+        "missing_slots": []
       },
       "death": {
         "expected_frames": 6,
