@@ -1,10 +1,10 @@
 # VOID WARRIOR - chapter 5, THE VOID REALM, VOID PURPLE
 
-WORK IN PROGRESS. 67 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
+WORK IN PROGRESS. 72 of 79 frames (the brief's 80, less the one hit frame the row could not draw). Canvas 1024x640, ground line 600, body height 338 px crown to
 sole on every frame, print scale 0.379. Faces right, one dark corrupted sword, no text, no background.
 
 ## Row lengths (stated, not implied)
-idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6 | attack_2 8 | special_attack 10 | fall 4 | victory 6
+idle 6 | walk 8 | run 8 | block 4 | attack_1 5 | hit 2 | jump 6 | attack_2 8 | special_attack 10 | fall 4 | victory 6 | get_up 5
 
 ## Rules
 
@@ -39,7 +39,7 @@ The seven rows above attack_2 are the pre-fix draws, which is why they run 75-95
 same mechanical rescale LAST, after the remaining rows and the effects (main 05:10); if the rescale ever
 needs a regeneration rather than a scale, it stops and reports instead.
 
-## Rows complete and gated (67 frames)
+## Rows complete and gated (72 frames)
 - idle 6/6 - blade angle, band +/-10 of the 47.2 deg master: 47.4, 47.5, 49.6, 39.6, 42.3, 54.7
 - walk 8/8 - tip height above the ground line, band 0..169 px; reads as a walk cycle on the strip
 - run 8/8 - tip trailing behind the figure centre, >= 40 px (direction hard, attitude warn only);
@@ -78,6 +78,10 @@ needs a regeneration rather than a scale, it stops and reports instead.
   the low carry, and the draw that worked attached the frame that already had the pose (03) as the reference
   image and asked for that pose with one change. THE RULE: to hold a pose the model keeps abandoning, attach
   the frame that has it - the reference panel holds identity all night where words do not hold a pose.
+- get_up 5/5 - down on one knee, kneeling upright, knee leaving the ground, pushing up into a stride, standing.
+  Frame 04 was refused once on apparent size (411 px crown to sole against the 338 target - the anchor slip on a
+  pose with the blade low and the body rising) and came in on the attached-reference draw: frame 03 attached,
+  asked for the next moment of the same rise. Weak point: 01 and 04 read slightly smaller than 02 and 03.
 - hit 2/3 - weapon gate hold, band +/-45 anchored on frame 01: 38.8 and 7.1 deg. Both frames keep the
   body facing right; the head turn in frame 02 is a known defect, recorded below
 
@@ -125,7 +129,7 @@ occlusion rather than a short sword. That is exactly the case the one-sided rule
 - scale: every frame re-scaled on HEAD HEIGHT (74 px on the pack's 338 px body, from the master's own
   head-to-body ratio) rather than on the alpha box, which the cape and a raised blade both distort - inside
   attack_2 the heads ranged 73-93 px before this pass
-- pack-wide md5 uniqueness: 67 frames, 67 unique images
+- pack-wide md5 uniqueness: 72 frames, 72 unique images
 
 ## Provenance
 PROVENANCE.md holds the thread index built from the Meta AI sidebar sweep: thread id, every prompt
