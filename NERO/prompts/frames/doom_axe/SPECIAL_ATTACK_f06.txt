@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for SPECIAL_ATTACK: charged cleaving attack with a strong finishing arc and impact
 
 POSE: second strike.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +86.0 raised forward, elbow 49.0 flexed, wrist 564 px above the ground line; far arm: shoulder +86.0, elbow 49.0, wrist 564 px above the ground line; hip 31.2 flexed, knee 43.1 flexed, head pitched +13.9; front foot 107 px ahead of the body centre line, back foot -101 px behind it, weight over the front foot; weapon head at x=675 px from the body centre line, y=464 px above the ground line, travelling +107 px horizontally and +76 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +78.3 raised forward, elbow 54.8 flexed, wrist 545 px above the ground line; far arm: shoulder +78.3, elbow 54.8, wrist 545 px above the ground line; hip 28.4 flexed, knee 39.7 flexed, head pitched +11.5; front foot 98 px ahead of the body centre line, back foot -92 px behind it, weight over the front foot; weapon head at x=632 px from the body centre line, y=433 px above the ground line, travelling +118 px horizontally and +83 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

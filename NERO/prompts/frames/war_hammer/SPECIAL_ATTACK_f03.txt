@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for SPECIAL_ATTACK: charged heavy strike with ground impact and shockwave
 
 POSE: charge peak.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +15.8 raised forward, elbow 102.1 flexed, wrist 393 px above the ground line; far arm: shoulder +15.8, elbow 102.1, wrist 393 px above the ground line; hip 5.8 flexed, knee 12.4 flexed, head pitched -8.5; front foot 27 px ahead of the body centre line, back foot -26 px behind it, weight over the front foot; weapon head at x=280 px from the body centre line, y=183 px above the ground line, travelling -63 px horizontally and -45 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +16.7 raised forward, elbow 101.4 flexed, wrist 395 px above the ground line; far arm: shoulder +16.7, elbow 101.4, wrist 395 px above the ground line; hip 6.1 flexed, knee 12.8 flexed, head pitched -8.2; front foot 28 px ahead of the body centre line, back foot -27 px behind it, weight over the front foot; weapon head at x=266 px from the body centre line, y=174 px above the ground line, travelling -65 px horizontally and -47 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

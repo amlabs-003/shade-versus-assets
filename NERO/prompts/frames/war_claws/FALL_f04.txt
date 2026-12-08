@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for FALL: airborne with both claws pulled back and open, ready to rake on landing
 
 POSE: brace.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +34.0 raised forward, elbow 58.0 flexed, wrist 444 px above the ground line; far arm: shoulder +48.0, elbow 75.0, wrist 485 px above the ground line; hip 13.0 flexed, knee 22.0 flexed, head pitched -1.0; front foot 48 px ahead of the body centre line, back foot -48 px behind it, weight over the front foot; weapon head at x=352 px from the body centre line, y=272 px above the ground line, travelling -87 px horizontally and -70 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +34.0 raised forward, elbow 58.0 flexed, wrist 444 px above the ground line; far arm: shoulder +48.0, elbow 75.0, wrist 485 px above the ground line; hip 13.0 flexed, knee 22.0 flexed, head pitched -1.0; front foot 48 px ahead of the body centre line, back foot -48 px behind it, weight over the front foot; weapon head at x=439 px from the body centre line, y=339 px above the ground line, travelling -108 px horizontally and -88 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

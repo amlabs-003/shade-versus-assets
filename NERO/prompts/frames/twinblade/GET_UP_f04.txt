@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for GET_UP: push up from one knee with the Twinblade planted as a support
 
 POSE: rise.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +60.1 raised forward, elbow 57.9 flexed, wrist 511 px above the ground line; far arm: shoulder +60.1, elbow 57.9, wrist 511 px above the ground line; hip 13.7 flexed, knee 24.7 flexed, head pitched +1.9; front foot 48 px ahead of the body centre line, back foot -48 px behind it, weight over the front foot; weapon head at x=393 px from the body centre line, y=258 px above the ground line, travelling +34 px horizontally and +51 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +60.1 raised forward, elbow 57.9 flexed, wrist 511 px above the ground line; far arm: shoulder +60.1, elbow 57.9, wrist 511 px above the ground line; hip 13.7 flexed, knee 24.7 flexed, head pitched +1.9; front foot 48 px ahead of the body centre line, back foot -48 px behind it, weight over the front foot; weapon head at x=458 px from the body centre line, y=301 px above the ground line, travelling +39 px horizontally and +59 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

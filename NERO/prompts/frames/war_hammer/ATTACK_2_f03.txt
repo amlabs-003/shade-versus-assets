@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for ATTACK_2: heavy horizontal swing with a full hip turn
 
 POSE: turn.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +23.7 raised forward, elbow 99.8 flexed, wrist 417 px above the ground line; far arm: shoulder +23.7, elbow 99.8, wrist 417 px above the ground line; hip 7.0 flexed, knee 13.4 flexed, head pitched -5.2; front foot 34 px ahead of the body centre line, back foot -33 px behind it, weight over the front foot; weapon head at x=309 px from the body centre line, y=248 px above the ground line, travelling -61 px horizontally and -30 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +23.2 raised forward, elbow 100.2 flexed, wrist 416 px above the ground line; far arm: shoulder +23.2, elbow 100.2, wrist 416 px above the ground line; hip 6.9 flexed, knee 13.2 flexed, head pitched -5.4; front foot 33 px ahead of the body centre line, back foot -33 px behind it, weight over the front foot; weapon head at x=286 px from the body centre line, y=230 px above the ground line, travelling -67 px horizontally and -33 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

@@ -8,14 +8,26 @@ the body centre line is x=512.
 The numbers are not typed per frame. Each animation has an arc profile - a start and an end value per
 joint - and a drive curve that says how far through that arc a given frame sits. The curve is what
 makes a row animate: a loop swings out and back, a swing holds an anticipation dip and then snaps,
-a rise climbs. Twin-handed families run both arms on the same phase because both hands are on the
-haft; a dual-wield family runs the far arm a quarter phase behind.
+a rise climbs.
 
-Run `python3 NERO/tools/limb_spec.py --check` to list rows whose numbers barely move. That is the bug
-this module exists to prevent: a row of frames that pass every static check and do not animate.
+Three things then make a row read as its own weapon rather than as the same character with a
+different prop:
+
+1. Reach. Weapon head x and y scale with the family's `reach_px` against a 600 px reference, so a
+   700 px twinblade sweeps wider than a 560 px war hammer.
+2. Mass. A heavier family dips deeper into its anticipation frame and spends more of the row getting
+   there, then settles faster; a light one starts moving sooner and settles later. That asymmetry is
+   what reads as weight.
+3. A floor. No row ships too still to animate. Any row whose weapon head travel falls under
+   MIN_WEAPON_TRAVEL after scaling is boosted until it clears the floor, and the boost is reported by
+   `--check` rather than applied silently.
+
+Run `python3 NERO/tools/limb_spec.py --check` for the row report.
 """
 
 import math
+
+import nero_data as D
 
 # shape: how the drive value travels across the row
 # start/end pairs are (frame 1 value, extreme value); the arc is interpolated by the drive curve.
@@ -65,17 +77,39 @@ ARCS = {
 DUAL_FAMILIES = {"war_claws"}
 PHASE_OFFSET = 0.25
 
+REACH_REF = 600          # the reach a row's numbers are written against
+WX_MIN, WX_MAX = 180, 950
+WY_MIN, WY_MAX = 55, 700
+
 # minimum travel for a row to read as motion: total weapon head travel in px, and shoulder swing
 MIN_WEAPON_TRAVEL = 140
 MIN_SHOULDER_SPAN = 12.0
+BOOST_CEILING = 3.4
+
+MASS_W = {"very heavy": 1.0, "heavy": 0.8, "medium": 0.5, "light": 0.25}
 
 
-def drive(shape, t):
+def _fam(family):
+    for f in D.WEAPONS:
+        if f["id"] == family:
+            return f
+    raise KeyError(family)
+
+
+def mass_weight(family):
+    return MASS_W.get(_fam(family)["mass"], 0.5)
+
+
+def reach_ratio(family):
+    return _fam(family)["reach_px"] / REACH_REF
+
+
+def drive(shape, t, dip_scale=1.0):
     """How far through its arc a frame sits, t = frame index / (frames - 1)."""
     if shape == "loop":
         return 0.5 - 0.5 * math.cos(2.0 * math.pi * t)
     if shape in ("swing", "swing2", "special", "jump"):
-        dip = {"swing": -0.22, "swing2": -0.28, "special": -0.34, "jump": -0.26}[shape]
+        dip = {"swing": -0.22, "swing2": -0.28, "special": -0.34, "jump": -0.26}[shape] * dip_scale
         if t < 0.3:
             return dip * (t / 0.3)
         u = (t - 0.3) / 0.7
@@ -103,19 +137,48 @@ def _val(arc, u):
     return lo + (hi - lo) * u
 
 
-def frame_spec(anim, frames, family, i):
-    """Limb numbers for one frame, plus the travel from the previous frame."""
+def _boost(anim, frames, family):
+    """How much a row's weapon arc has to be widened to clear the floor. 1.0 when it already does."""
+    raw = _raw_specs(anim, frames, family)
+    xs = [s["wx"] for s in raw]
+    ys = [s["wy"] for s in raw]
+    travel = (max(xs) - min(xs)) + (max(ys) - min(ys))
+    if travel >= MIN_WEAPON_TRAVEL * 1.05:
+        return 1.0
+    return min(BOOST_CEILING, (MIN_WEAPON_TRAVEL * 1.05) / max(1, travel))
+
+
+_BOOST_CACHE = {}
+
+
+def _boost_for(anim, frames, family):
+    key = (anim, frames, family)
+    if key not in _BOOST_CACHE:
+        _BOOST_CACHE[key] = _boost(anim, frames, family)
+    return _BOOST_CACHE[key]
+
+
+def _spec(anim, frames, family, i, boost):
     prof = ARCS[anim]
     shape = prof["shape"]
+    w = mass_weight(family)
+    ratio = reach_ratio(family)
+
     t = i / (frames - 1) if frames > 1 else 0.0
-    u = _norm(shape, drive(shape, t))
+    # a heavier family reaches its extreme later in the row and settles faster after it
+    if shape in ("swing", "swing2", "special", "jump"):
+        t = t ** (1.0 + 0.5 * (w - 0.5))
+    dip_scale = 0.6 + 0.8 * w
+    u = _norm(shape, drive(shape, t, dip_scale))
 
     if family in DUAL_FAMILIES:
         tf = (t + PHASE_OFFSET) % 1.0
-        uf = _norm(shape, drive(shape, tf))
+        uf = _norm(shape, drive(shape, tf, dip_scale))
     else:
         uf = u
 
+    wx = _val(prof["wx"], u) * ratio * boost
+    wy = _val(prof["wy"], u) * ratio * boost
     spec = dict(
         sh=round(_val(prof["sh"], u), 1),
         el=round(_val(prof["el"], u), 1),
@@ -128,14 +191,28 @@ def frame_spec(anim, frames, family, i):
         head=round(_val(prof["head"], u), 1),
         ff=int(round(_val(prof["ff"], u))),
         fb=int(round(_val(prof["fb"], u))),
-        wx=int(round(_val(prof["wx"], u))),
-        wy=int(round(_val(prof["wy"], u))),
+        wx=int(round(max(WX_MIN, min(WX_MAX, wx)))),
+        wy=int(round(max(WY_MIN, min(WY_MAX, wy)))),
+        reach_ratio=round(ratio, 2),
+        mass=round(w, 2),
+        boost=round(boost, 2),
     )
     spec["weight"] = "front" if spec["ff"] >= abs(spec["fb"]) else "back"
+    return spec
+
+
+def _raw_specs(anim, frames, family):
+    return [_spec(anim, frames, family, i, 1.0) for i in range(frames)]
+
+
+def frame_spec(anim, frames, family, i):
+    """Limb numbers for one frame, plus the travel from the previous frame."""
+    boost = _boost_for(anim, frames, family)
+    spec = _spec(anim, frames, family, i, boost)
     if i == 0:
         spec["travel"] = None
     else:
-        prev = frame_spec(anim, frames, family, i - 1)
+        prev = _spec(anim, frames, family, i - 1, boost)
         spec["travel"] = (spec["wx"] - prev["wx"], spec["wy"] - prev["wy"])
     return spec
 
@@ -164,14 +241,16 @@ def limb_line(spec, i, frames):
 def row_span(anim, frames, family):
     """Motion span of a row: shoulder swing, weapon head travel and per-joint ranges."""
     specs = [frame_spec(anim, frames, family, i) for i in range(frames)]
+
     def rng(k):
         vs = [s[k] for s in specs]
         return max(vs) - min(vs)
+
     wx = rng("wx")
     wy = rng("wy")
     return dict(sh=rng("sh"), el=rng("el"), wr=rng("wr"), hip=rng("hip"), knee=rng("knee"),
                 head=rng("head"), ff=rng("ff"), wx=wx, wy=wy,
-                travel=wx + wy, frames=frames)
+                travel=wx + wy, frames=frames, boost=_boost_for(anim, frames, family))
 
 
 def too_still(anim, frames, family):
@@ -182,24 +261,39 @@ def too_still(anim, frames, family):
 
 
 if __name__ == "__main__":
-    import sys
-    sys.path.insert(0, __file__.rsplit("/", 1)[0])
-    import nero_data as D
-
     families = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
-    still = []
-    rows = 0
+    still, rows, raised = [], 0, []
+    spans = []
     for fam in families:
         for anim, frames, *_ in D.ANIMATIONS:
             rows += 1
+            s = row_span(anim, frames, fam)
+            s["row"] = f"{fam} {anim}"
+            spans.append(s)
+            if s["boost"] > 1.0:
+                raised.append(s)
             bad = too_still(anim, frames, fam)
             if bad:
                 still.append((fam, anim, bad))
+
     print(f"rows checked: {rows}")
     print(f"rows too still to animate: {len(still)}")
     for fam, anim, s in still:
         print(f"  {fam} {anim}: weapon travel {s['travel']} px, shoulder span {s['sh']} deg")
-    # a worked row, so the numbers can be eyeballed
+    spans.sort(key=lambda s: s["travel"])
+    print(f"travel range: {spans[0]['travel']} px ({spans[0]['row']}) "
+          f"to {spans[-1]['travel']} px ({spans[-1]['row']})")
+    print(f"min shoulder span: {min(s['sh'] for s in spans)} deg")
+    print(f"rows raised to clear the floor: {len(raised)}")
+    for s in sorted(raised, key=lambda s: -s["boost"]):
+        print(f"  {s['row']}: travel {s['travel']} px, boost x{s['boost']}")
+
+    print("\nweapon head travel by family, ATTACK_1 (6 frames):")
+    for fam in families:
+        s = row_span("ATTACK_1", 6, fam)
+        print(f"  {fam:11s} reach x{reach_ratio(fam):.2f} mass {mass_weight(fam):.2f} "
+              f"travel {s['travel']:4d} px  shoulder span {s['sh']:5.1f} deg")
+
     print("\ndoom_axe ATTACK_1 row:")
     for i in range(6):
         sp = frame_spec("ATTACK_1", 6, "doom_axe", i)

@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for GET_UP: push up from one knee with the War Hammer planted as a support
 
 POSE: stand in guard.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +72.0 raised forward, elbow 48.0 flexed, wrist 546 px above the ground line; far arm: shoulder +72.0, elbow 48.0, wrist 546 px above the ground line; hip 9.0 flexed, knee 15.0 flexed, head pitched -1.0; front foot 44 px ahead of the body centre line, back foot -44 px behind it, weight over the front foot; weapon head at x=424 px from the body centre line, y=306 px above the ground line, travelling +31 px horizontally and +48 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +72.0 raised forward, elbow 48.0 flexed, wrist 546 px above the ground line; far arm: shoulder +72.0, elbow 48.0, wrist 546 px above the ground line; hip 9.0 flexed, knee 15.0 flexed, head pitched -1.0; front foot 44 px ahead of the body centre line, back foot -44 px behind it, weight over the front foot; weapon head at x=396 px from the body centre line, y=286 px above the ground line, travelling +29 px horizontally and +45 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

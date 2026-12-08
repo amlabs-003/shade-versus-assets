@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for SPECIAL_ATTACK: alternating dual-claw sequence with a strong finish
 
 POSE: accelerate.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +101.8 raised forward, elbow 37.0 flexed, wrist 603 px above the ground line; far arm: shoulder +124.6, elbow 19.8, wrist 658 px above the ground line; hip 36.9 flexed, knee 50.0 flexed, head pitched +19.0; front foot 125 px ahead of the body centre line, back foot -117 px behind it, weight over the front foot; weapon head at x=764 px from the body centre line, y=527 px above the ground line, travelling +89 px horizontally and +63 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +106.1 raised forward, elbow 33.8 flexed, wrist 613 px above the ground line; far arm: shoulder +126.0, elbow 18.7, wrist 662 px above the ground line; hip 38.5 flexed, knee 51.9 flexed, head pitched +20.3; front foot 130 px ahead of the body centre line, back foot -122 px behind it, weight over the front foot; weapon head at x=289 px from the body centre line, y=200 px above the ground line, travelling +28 px horizontally and +20 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

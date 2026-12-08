@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for HIT: arms thrown open
 
 POSE: impact.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +28.0 raised forward, elbow 58.0 flexed, wrist 424 px above the ground line; far arm: shoulder +52.0, elbow 90.5, wrist 482 px above the ground line; hip 5.0 flexed, knee 13.0 flexed, head pitched -9.0; front foot 28 px ahead of the body centre line, back foot -28 px behind it, weight over the front foot; weapon head at x=314 px from the body centre line, y=232 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +28.0 raised forward, elbow 58.0 flexed, wrist 424 px above the ground line; far arm: shoulder +52.0, elbow 90.5, wrist 482 px above the ground line; hip 5.0 flexed, knee 13.0 flexed, head pitched -9.0; front foot 28 px ahead of the body centre line, back foot -28 px behind it, weight over the front foot; weapon head at x=391 px from the body centre line, y=289 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
