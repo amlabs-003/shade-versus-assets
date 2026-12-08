@@ -66,23 +66,27 @@ def head_raw(hand_x, hand_y, sh, reach, scale=1.0, bias_deg=0.0):
 
 
 def fit_row(raw, hands):
-    """Scale a row's blade heads about their own hands so the row fits the canvas margin.
+    """Scale a row's blade heads about their own hands, with one factor for the whole row.
 
-    Scaling about the hand keeps the blade's angle and shortens only its reach, so the row keeps its
-    motion. Clamping per frame would park several frames on the limit, and a row of identical frames
-    passes every static check and still does not animate.
+    One factor, because two factors shear the blade's angle between frames. The factor comes from
+    the offset above and beside each frame's own hand, taken as the minimum across the row, so a
+    frame lands inside the margin rather than on it. Dividing by the absolute head position instead
+    (the previous shape) left the head overshooting the ceiling, and the clamp then parked every
+    frame of three rows at y=928, which reads as a carry that does not move.
     """
-    x_max = max(abs(x) for x, _ in raw) or 1.0
-    y_max = max(y for _, y in raw) or 1.0
-    sx = min(1.0, X_LIMIT / x_max)
-    sy = min(1.0, Y_TOP / y_max)
-    out = []
+    s = 1.0
     for (x, y), (hx, hy) in zip(raw, hands):
-        fx = hx + (x - hx) * sx
-        fy = hy + (y - hy) * sy
-        out.append((int(round(max(-X_LIMIT, min(X_LIMIT, fx)))),
-                    int(round(max(Y_BOTTOM, min(Y_TOP, fy))))))
-    return out
+        if y > hy:
+            s = min(s, (Y_TOP - hy) / (y - hy))
+        elif y < hy:
+            s = min(s, (hy - Y_BOTTOM) / (hy - y))
+        if x > hx:
+            s = min(s, (X_LIMIT - hx) / (x - hx))
+        elif x < hx:
+            s = min(s, (-X_LIMIT - hx) / (x - hx))
+    s = max(0.0, min(1.0, s))
+    return [(int(round(hx + (x - hx) * s)), int(round(hy + (y - hy) * s)))
+            for (x, y), (hx, hy) in zip(raw, hands)]
 
 
 def family_row(family, joints):
@@ -237,8 +241,18 @@ def main():
     print("blade heads outside the margin:", len(bad_head), bad_head[:3])
     print("rows with a duplicate limb line:", len(dup))
     print("frames where both blades share x:", len(same_blades))
-    still = [(f, a) for f in ("shadow_blade", "twin_fangs") for a, fr, *_ in D.ANIMATIONS if limb_spec.too_still(a, fr, f)]
-    print("rows too still under the shared check:", len(still), still[:4])
+    # the derived head is what the frame draws, so this reads the derived head rather than the
+    # shared spec: a row whose blade head never moves passed the old check three times
+    travel = []
+    for family in ("shadow_blade", "twin_fangs"):
+        for anim, frames, *_ in D.ANIMATIONS:
+            specs = [limb_spec.frame_spec(anim, frames, family, i) for i in range(frames)]
+            pts = [g["head_r"] for g in family_row(family, specs)]
+            travel.append((family, anim, sum(abs(b[0] - a[0]) + abs(b[1] - a[1])
+                                             for a, b in zip(pts, pts[1:]))))
+    dead = [r for r in travel if r[2] < 12]
+    print("rows whose derived blade head does not move:", len(dead), dead[:4])
+    print("smallest derived head travel:", sorted(travel, key=lambda r: r[2])[:3])
 
     # Last step, same shape as build_prompts.py: a prompt whose numbers or spec hash do not
     # match what limb_spec computes for that frame fails the build instead of shipping.

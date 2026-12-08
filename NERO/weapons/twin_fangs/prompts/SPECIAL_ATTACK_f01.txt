@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Twin Fangs SPECIAL_ATTACK, frame 1 of 10
-Limb spec e6ea6943a1e1 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 35c680e02b54 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for SPECIAL_ATTACK: rapid twin-dagger sequence ending in a readable crossed or outward finish
 
 POSE: gather.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +38.2 raised forward, elbow 85.2 flexed, gripping hand at x=95 y=687; left hand: shoulder +38.2, elbow 85.2, gripping hand at x=95 y=687; haft -9.7 degrees from vertical; hip 13.9 flexed, knee 22.2 flexed, head pitched -1.4; front foot 53 px ahead of the body centre line, back foot -50 px behind it, weight over the front foot; right-hand blade head at x=357 px from the body centre line, y=830 px above the ground line, the gripping hand at x=95 y=687, the first frame of the row, so it sets the right-hand blade position the rest of the row moves from; left-hand blade head at x=333 y=720 above the ground line, carried by the other hand at x=95 y=687, at a different height and angle from the right-hand blade.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +38.2 raised forward, elbow 85.2 flexed, gripping hand at x=95 y=687; left hand: shoulder +38.2, elbow 85.2, gripping hand at x=95 y=687; haft -9.7 degrees from vertical; hip 13.9 flexed, knee 22.2 flexed, head pitched -1.4; front foot 53 px ahead of the body centre line, back foot -50 px behind it, weight over the front foot; right-hand blade head at x=330 px from the body centre line, y=818 px above the ground line, the gripping hand at x=95 y=687, the first frame of the row, so it sets the right-hand blade position the rest of the row moves from; left-hand blade head at x=363 y=720 above the ground line, carried by the other hand at x=95 y=687, at a different height and angle from the right-hand blade.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

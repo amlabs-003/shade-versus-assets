@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Shadow Blade DEATH, frame 5 of 6
-Limb spec e6ea6943a1e1 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 35c680e02b54 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for DEATH: 
 
 POSE: fall to the side.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +7.6 raised forward, elbow 102.8 flexed, gripping hand at x=83 y=765; left arm: shoulder +7.6, elbow 102.8, empty hand balancing away from the blade; haft +4.8 degrees from vertical; hip 35.0 flexed, knee 52.4 flexed, head pitched -6.6; front foot 65 px ahead of the body centre line, back foot -65 px behind it, weight over the front foot; sword head at x=429 px from the body centre line, y=928 px above the ground line, the gripping hand at x=83 y=765, the head travelling -15 px horizontally and +0 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +7.6 raised forward, elbow 102.8 flexed, gripping hand at x=83 y=765; left arm: shoulder +7.6, elbow 102.8, empty hand balancing away from the blade; haft +4.8 degrees from vertical; hip 35.0 flexed, knee 52.4 flexed, head pitched -6.6; front foot 65 px ahead of the body centre line, back foot -65 px behind it, weight over the front foot; sword head at x=216 px from the body centre line, y=910 px above the ground line, the gripping hand at x=83 y=765, the head travelling -7 px horizontally and +19 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

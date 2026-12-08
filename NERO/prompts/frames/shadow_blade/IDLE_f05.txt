@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Shadow Blade IDLE, frame 5 of 6
-Limb spec e6ea6943a1e1 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 35c680e02b54 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for IDLE: balanced ready stance, blade at a readable diagonal guard angle
 
 POSE: shoulder settle.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +17.9 raised forward, elbow 98.8 flexed, gripping hand at x=87 y=740; left arm: shoulder +17.9, elbow 98.8, empty hand balancing away from the blade; haft -3.2 degrees from vertical; hip 11.9 flexed, knee 16.4 flexed, head pitched +7.9; front foot 49 px ahead of the body centre line, back foot -49 px behind it, weight over the front foot; sword head at x=462 px from the body centre line, y=928 px above the ground line, the gripping hand at x=87 y=740, the head travelling -10 px horizontally and +0 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +17.9 raised forward, elbow 98.8 flexed, gripping hand at x=87 y=740; left arm: shoulder +17.9, elbow 98.8, empty hand balancing away from the blade; haft -3.2 degrees from vertical; hip 11.9 flexed, knee 16.4 flexed, head pitched +7.9; front foot 49 px ahead of the body centre line, back foot -49 px behind it, weight over the front foot; sword head at x=274 px from the body centre line, y=903 px above the ground line, the gripping hand at x=87 y=740, the head travelling -15 px horizontally and +24 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

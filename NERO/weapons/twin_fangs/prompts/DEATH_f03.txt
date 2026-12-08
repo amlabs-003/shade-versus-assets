@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Twin Fangs DEATH, frame 3 of 6
-Limb spec e6ea6943a1e1 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 35c680e02b54 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for DEATH: 
 
 POSE: knees buckle.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +14.8 raised forward, elbow 84.4 flexed, gripping hand at x=86 y=738; left hand: shoulder +14.8, elbow 84.4, gripping hand at x=86 y=738; haft -5.6 degrees from vertical; hip 25.0 flexed, knee 35.2 flexed, head pitched +2.2; front foot 52 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; right-hand blade head at x=305 px from the body centre line, y=927 px above the ground line, the gripping hand at x=86 y=738, the right-hand blade travelling -9 px horizontally and +21 px vertically from the previous frame; left-hand blade head at x=338 y=835 above the ground line, carried by the other hand at x=86 y=738, at a different height and angle from the right-hand blade.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: right hand: shoulder +14.8 raised forward, elbow 84.4 flexed, gripping hand at x=86 y=738; left hand: shoulder +14.8, elbow 84.4, gripping hand at x=86 y=738; haft -5.6 degrees from vertical; hip 25.0 flexed, knee 35.2 flexed, head pitched +2.2; front foot 52 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; right-hand blade head at x=229 px from the body centre line, y=872 px above the ground line, the gripping hand at x=86 y=738, the right-hand blade travelling -7 px horizontally and +19 px vertically from the previous frame; left-hand blade head at x=338 y=835 above the ground line, carried by the other hand at x=86 y=738, at a different height and angle from the right-hand blade.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, hand, hip, knee, foot and blade head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

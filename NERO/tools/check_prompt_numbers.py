@@ -238,6 +238,13 @@ def check_derived():
                 for key in ("hand_r", "head_r", "hand_l", "head_l"):
                     if key in want and want[key] != got[key]:
                         bad.append((fam, fn, key, want[key], got[key]))
+            # a row whose derived head never moves is a still dressed as an animation, and reading
+            # the shared spec never saw it: three rows passed the old check that way
+            pts = [g["head_r"] for g in geom]
+            travel = sum(abs(b[0] - a[0]) + abs(b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+            if len(set(pts)) == 1 or travel < 12:
+                bad.append((fam, f"{anim} (row)", "head travel", travel,
+                            "the row's derived blade head does not move"))
     return checked, bad
 
 
