@@ -101,6 +101,20 @@ without a change: six lossy WebP frames of a delivered row matte to the same 84.
 as the PNGs with a mean alpha difference of 0.067, and the repair runs all six with no refusal. The
 weapon's own scale drifts under instruction on that route, which is what the repair step exists for.
 
+### Recording what each call was and what came back, from 2026-12-08
+
+The cap is not the thing to attack, the re-roll rate is: two to three calls per delivered frame is
+where the images go. So every image call gets one line in `NERO/manifests/prompt_trials.jsonl` with
+the prompt file it used, the template, the mode and the outcome, and the reasons are a closed list so
+they can be counted: black_background, duplicate_pose, weapon_scale, weapon_missing, identity_drift,
+template_ignored, framing, other. `NERO/tools/prompt_trials.py add` writes a line, `summary` prints
+the tally and the calls per usable frame.
+
+`NERO/tools/frame_probe.py` compares a candidate frame against the Muse frame for the same slot on the
+same measurement the gate uses: silhouette IoU, figure height, baseline, centre and head box. Checked
+on the delivered doom_axe row, where the raw frame and the delivered frame agree at 0.9982 with
+identical geometry and head box, so a difference it reports is a real difference.
+
 ## The reference image is not what holds identity
 
 On the browser route the magenta-backed reference uploaded successfully, and the output was still
