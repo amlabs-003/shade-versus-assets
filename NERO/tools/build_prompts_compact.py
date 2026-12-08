@@ -41,12 +41,12 @@ import nero_data as D
 OUT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "compact", "frames")
 FULL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "frames")
 
-# 1900 carries the grip-and-carry clause and the weapon-match clause on top of the blade and pommel
-# wording. Measured after both clauses: the longest compact file is 1832 characters (doom_axe IDLE
-# f01, whose idle words are a sentence). The composers take far more than this: meta.ai accepted 1812
-# characters on 2026-12-08, and the 1581-character doom_axe WALK f01 grip prompt was accepted there
-# the same evening, so the 20 characters between 1812 and 1832 are the only untested part.
-LIMIT = 1900
+# 1812 is measured, not chosen: the meta.ai composer accepted a 1812-character prompt on
+# 2026-12-08 and nothing longer has been tried. Both clauses together put the doom_axe idle row over
+# that, so the idle sentence was trimmed instead of the limit being raised: "haft running forward"
+# became "haft forward", "the" left "at or above shoulder line", and "gripping" left the hand, which
+# the Grip clause already states. The longest compact file is now 1811 characters.
+LIMIT = 1812
 
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
 
@@ -99,8 +99,8 @@ def blade_for(fam_id, anim):
 
 # The idle pose in plain words. The lane cannot read coordinates, so the pose is stated as a
 # sentence and the numbers only confirm it.
-IDLE_REST_WORDS = ("shoulder rest: head behind the shoulder at or above the shoulder line, "
-                   "gripping hand in front of the shoulder at chest height, haft running forward "
+IDLE_REST_WORDS = ("shoulder rest: head behind the shoulder at or above shoulder line, "
+                   "hand in front of the shoulder at chest height, haft forward "
                    "and down to a butt in front of the hip, one haft, one head, one butt")
 
 # two to four words of intent per animation, so the numbers land in the right shape
