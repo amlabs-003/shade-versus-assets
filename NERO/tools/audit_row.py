@@ -18,6 +18,7 @@ N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 import nero_data as D
 import limb_spec
+import head_box
 
 FRAME = 1024
 BASELINE = 968
@@ -80,6 +81,11 @@ def by_frame(fails):
 def frame_facts(a):
     alpha = a[:, :, 3]
     mask = alpha >= ALPHA_MIN
+    if bool((alpha >= ALPHA_MIN).all()):
+        # an opaque frame has no alpha edge to read, so the figure is found against the white ground
+        # instead. Generated frames come back opaque on white, and reading alpha alone would call
+        # every one of them a subject that touches all four edges
+        mask = head_box._mask(a)
     ys, xs = np.where(mask)
     if len(xs) == 0:
         return dict(empty=True)
@@ -103,7 +109,7 @@ def main():
     args = ap.parse_args()
 
     fam, anim = args.family, args.anim
-    fails, notes, rows = [], [], []
+    fails, notes, rows, masks = [], [], [], []
     want = expected_frames().get(anim)
     path = args.sheet or find_sheet(fam, anim)
 
@@ -128,6 +134,7 @@ def main():
         if f.get("empty"):
             fails.append(f"{tag}: fully transparent frame")
             continue
+        masks.append(f["mask"])
         rows.append(dict(frame=i + 1, top=f["top"], sole=f["sole"], height=f["height"],
                          left=f["left"], right=f["right"], cx=round(f["cx"], 1),
                          cy=round(f["cy"], 1), cover=round(f["cover"], 4)))
@@ -148,9 +155,7 @@ def main():
         for j in range(i + 1, len(frames)):
             mi, mj = rows[i], rows[j]
             if abs(mi["cx"] - mj["cx"]) < 6 and abs(mi["cy"] - mj["cy"]) < 6:
-                a = frames[i][:, :, 3] >= ALPHA_MIN
-                b = frames[j][:, :, 3] >= ALPHA_MIN
-                diff = float(np.logical_xor(a, b).mean())
+                diff = float(np.logical_xor(masks[i], masks[j]).mean())
                 if diff < 0.01:
                     dups.append((i + 1, j + 1, round(diff, 4)))
     for i, j, d in dups:
@@ -165,8 +170,7 @@ def main():
     # the weapon side: topmost pixel of the far half, and the extreme reach of the silhouette
     weapon = []
     for i, a in enumerate(frames):
-        alpha = a[:, :, 3]
-        mask = alpha >= ALPHA_MIN
+        mask = masks[i] if i < len(masks) else head_box._mask(a)
         if not mask.any():
             continue
         upper = mask[: max(1, BASELINE - 40)]

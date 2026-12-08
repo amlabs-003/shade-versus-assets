@@ -11,6 +11,7 @@ shoulder or the pauldron, because a reference that shows shoulder spikes beside 
 spikes on the head.
 """
 import numpy as np
+from scipy import ndimage
 
 ALPHA_MIN = 24
 BODY_X = 512
@@ -22,6 +23,10 @@ SPIKE_X0 = BODY_X - 100
 BLADE_R = 0.35
 COMPACT_R = 0.28
 OUTBOARD_X = 130
+# the haft is the thin structure between the head and the hand: a pixel is haft-thin when its
+# distance to the background is at most this
+HAFT_HALF_MAX = 16
+HAFT_MIN_PX = 150
 
 
 def _mask(a):
@@ -129,3 +134,72 @@ def find(a, prefer="compact", anim=None, radius=None):
                 area=int(mask[by0:by1 + 1, bx0:bx1 + 1].sum()),
                 radius=(float(radius) if (radius and not rest) else None),
                 touches_body=bool(reasons), reasons=reasons)
+
+
+def haft(a, found=None, mask=None):
+    """The haft, found as the thin structure between the weapon head and the body.
+
+    The head's own principal axis is useless for a crescent: a crescent is close to isotropic, so a
+    couple of hundred pixels of difference swing its principal direction by tens of degrees. The haft
+    is a thin line, and a thin line has one direction.
+
+    Returns the haft's axis, its angle from vertical, its thickness, and the point where it meets the
+    hand side, which is what the angle relative to the frame's own forearm is measured from.
+    """
+    mask = _mask(a) if mask is None else mask
+    found = found or find(a)
+    if not found.get("box"):
+        return None
+    dt = ndimage.distance_transform_edt(mask)
+    thin = mask & (dt <= HAFT_HALF_MAX)
+    hx, hy = found["head_centre"]
+    cx, cy = found["body_centre"]
+    u = np.array([cx - hx, cy - hy], dtype=float)
+    nu = float(np.hypot(*u))
+    if nu < 1.0:
+        return None
+    u /= nu
+    perp = np.array([-u[1], u[0]])
+    ys, xs = np.where(thin)
+    if len(xs) < HAFT_MIN_PX:
+        return None
+    d = np.stack([xs - hx, ys - hy], axis=1).astype(float)
+    along = d @ u
+    across = d @ perp
+    keep = (np.abs(across) <= 60) & (along >= 20) & (along <= 420)
+    if int(keep.sum()) < HAFT_MIN_PX:
+        return None
+    sub = np.zeros_like(mask)
+    sub[ys[keep], xs[keep]] = True
+    lab, n = ndimage.label(sub, structure=np.ones((3, 3), dtype=int))
+    if n == 0:
+        return None
+    sizes = ndimage.sum(sub, lab, index=range(1, n + 1))
+    keep_i = int(np.argmax(sizes)) + 1
+    px = lab == keep_i
+    pys, pxs = np.where(px)
+    if len(pxs) < HAFT_MIN_PX:
+        return None
+    # the axis of a thin line: its own principal direction
+    mx, my = pxs.mean(), pys.mean()
+    dx, dy = pxs - mx, pys - my
+    cov = np.array([[float((dx * dx).mean()), float((dx * dy).mean())],
+                    [float((dx * dy).mean()), float((dy * dy).mean())]])
+    w, v = np.linalg.eigh(cov)
+    axis = v[:, int(np.argmax(w))]
+    # point the axis toward the head, which is the direction the weapon points
+    if axis @ (np.array([hx, hy]) - np.array([mx, my])) < 0:
+        axis = -axis
+    ang = float(np.degrees(np.arctan2(axis[0], -axis[1])))  # 0 = straight up, positive = forward
+    thick = float(2.0 * np.median(dt[pys, pxs]))
+    along_p = np.stack([pxs - hx, pys - hy], axis=1).astype(float) @ u
+    hand_i = int(np.argmax(along_p))
+    hand = (float(pxs[hand_i]), float(pys[hand_i]))
+    shoulder = np.array([float(BODY_X), float(BASELINE - 740)])
+    fore = np.array(hand) - shoulder
+    nf = float(np.hypot(*fore))
+    fore_ang = float(np.degrees(np.arctan2(fore[0], -fore[1]))) if nf > 1.0 else None
+    vs_fore = None if fore_ang is None else float(((ang - fore_ang + 180.0) % 360.0) - 180.0)
+    return dict(angle=ang, thickness=thick, hand=hand, shoulder=tuple(shoulder),
+                forearm_angle=fore_ang, vs_forearm=vs_fore, px=int(px.sum()),
+                centroid=(float(mx), float(my)), axis=axis)

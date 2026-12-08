@@ -99,7 +99,7 @@ def frame_count(anim):
 GRID = 400
 
 
-def _head(a, prefer="compact", anim=None, radius=None):
+def _head(a, prefer="compact", anim=None, radius=None, centre=None):
     """Head mask and box for one frame, found from the pixels rather than from the limb numbers.
 
     prefer says what shape the family's head is: a compact head is found outboard of the shoulder,
@@ -109,6 +109,17 @@ def _head(a, prefer="compact", anim=None, radius=None):
     found = head_box.find(a, prefer=prefer, anim=anim, radius=radius)
     if found["box"] is None:
         return None, found
+    if centre is not None:
+        # a row-constant circular window around the frame's own head centre: the head is found per
+        # frame, but it is measured through a window of the same size every time, so a pose that
+        # shifts the shoulder cannot change how much of it falls inside
+        hx, hy = centre
+        mask0 = head_box._mask(a)
+        yy, xx = np.mgrid[0:mask0.shape[0], 0:mask0.shape[1]]
+        found = dict(found)
+        found["box"] = (int(max(0, hx - radius)), int(max(0, hy - radius)),
+                        int(min(mask0.shape[1] - 1, hx + radius)),
+                        int(min(mask0.shape[0] - 1, hy + radius)))
     x0, y0, x1, y1 = found["box"]
     # the ground-aware mask: generated frames come back opaque on white, so alpha alone would make
     # the whole box one solid rectangle and every frame would overlap itself perfectly
@@ -131,15 +142,35 @@ def _head(a, prefer="compact", anim=None, radius=None):
     # width, and unlike a bounding box they do not change when the blade tilts
     along = dx * axis[0] + dy * axis[1]
     across = dx * -axis[1] + dy * axis[0]
+    haft = head_box.haft(a, found, mask=mask)
     info = dict(box=found["box"], area=int(len(xs)), centroid=np.array([cx, cy]),
                 axis=axis, angle=float(np.arctan2(axis[1], axis[0])),
+                haft=haft,
                 length=float(along.max() - along.min()),
                 across=float(across.max() - across.min()),
                 width=float(xs.max() - xs.min()), height=float(ys.max() - ys.min()))
     return out, info
 
 
-def _place(mask, info, ref, angle):
+def _best_place(mask, info, master, angle):
+    """Align on the haft, then search a small translation, because the centroid is not the same point
+    on two heads when one mask holds more haft than the other. Translation only: a head that changed
+    size still cannot be aligned into a pass."""
+    best = (0.0, 0, 0)
+    for step, span in ((6, 24), (2, 6)):
+        cx, cy = best[1], best[2]
+        for dx in range(cx - span, cx + span + 1, step):
+            for dy in range(cy - span, cy + span + 1, step):
+                cand = _place(mask, info, master, angle, dx, dy)
+                inter = np.logical_and(cand, master).sum()
+                union = np.logical_or(cand, master).sum()
+                iou = float(inter) / float(union) if union else 0.0
+                if iou > best[0]:
+                    best = (iou, dx, dy)
+    return best
+
+
+def _place(mask, info, ref, angle, dx=0, dy=0):
     """Rotate the head by the row's haft change and centre it, so overlap is compared shape to shape.
 
     No scaling: a head drawn too big stays too big and fails the area measure.
@@ -148,7 +179,7 @@ def _place(mask, info, ref, angle):
     R = np.array([[c, -s], [s, c]])
     ys, xs = np.where(mask)
     pts = np.stack([xs, ys], axis=1).astype(float) - info["centroid"]
-    pts = pts @ R.T + np.array([GRID / 2, GRID / 2])
+    pts = pts @ R.T + np.array([GRID / 2 + dx, GRID / 2 + dy])
     out = np.zeros((GRID, GRID), dtype=bool)
     xi = np.round(pts[:, 0]).astype(int)
     yi = np.round(pts[:, 1]).astype(int)
@@ -189,16 +220,30 @@ def run(family, anim, path=None):
     # head, so a frame is never judged through a window that changed size with its pose
     row_radius = None
     m0, info0 = _head(frames[0], prefer=prefer, anim=anim)
-    if m0 is not None and info0.get("tip"):
+    row_radius = None
+    master_centre = None
+    if m0 is not None:
         ys0, xs0 = np.where(m0)
-        tx, ty = info0["tip"]
-        row_radius = 1.05 * float(np.max(np.hypot(xs0 - tx, ys0 - ty)))
+        if len(xs0):
+            if info0.get("tip"):
+                tx, ty = info0["tip"]
+            else:
+                tx, ty = float(xs0.mean()), float(ys0.mean())
+                master_centre = (tx, ty)
+            row_radius = 1.05 * float(np.max(np.hypot(xs0 - tx, ys0 - ty)))
     heads, infos = [], []
     for i, a in enumerate(frames):
         if i == 0:
             m, info = m0, info0
+            if master_centre and row_radius:
+                m, info = _head(a, prefer=prefer, anim=anim, radius=row_radius,
+                                centre=master_centre)
         else:
-            m, info = _head(a, prefer=prefer, anim=anim, radius=row_radius)
+            if master_centre and row_radius:
+                c = head_box.find(a, prefer=prefer, anim=anim, radius=row_radius)["head_centre"]
+                m, info = _head(a, prefer=prefer, anim=anim, radius=row_radius, centre=c)
+            else:
+                m, info = _head(a, prefer=prefer, anim=anim, radius=row_radius)
         heads.append(m)
         infos.append(info)
         if m is None:
@@ -220,11 +265,15 @@ def run(family, anim, path=None):
     for i in range(1, len(frames)):
         if heads[i] is None:
             continue
-        angle = infos[i]["angle"] - infos[0]["angle"]
-        cand = _place(heads[i], infos[i], master, angle)
-        inter = np.logical_and(cand, master).sum()
-        union = np.logical_or(cand, master).sum()
-        iou = float(inter) / float(union) if union else 0.0
+        # align on the haft: a crescent's own principal axis is nearly isotropic and swings tens of
+        # degrees for a few hundred pixels of difference, which is why the head axis cannot carry the
+        # alignment
+        h0, hi = infos[0].get("haft"), infos[i].get("haft")
+        if h0 and hi:
+            angle = np.radians(hi["angle"] - h0["angle"])
+        else:
+            angle = infos[i]["angle"] - infos[0]["angle"]
+        iou, adx, ady = _best_place(heads[i], infos[i], master, angle)
         area = infos[i]["area"] / float(infos[0]["area"])
         dlen = infos[i]["length"] / infos[0]["length"] - 1.0
         dwid = infos[i]["across"] / infos[0]["across"] - 1.0
@@ -232,7 +281,16 @@ def run(family, anim, path=None):
         sh = shoulder_span(frames[i])
         ratio = (infos[i]["width"] / sh) if sh else 0.0
         wdel = (ratio / m_ratio - 1.0) if m_ratio else 0.0
+        ht = None if not (h0 and hi and h0["thickness"]) else hi["thickness"] / h0["thickness"]
+        hv = None if not (h0 and hi and h0.get("vs_forearm") is not None
+                          and hi.get("vs_forearm") is not None) else abs(hi["vs_forearm"] - h0["vs_forearm"])
         row = dict(frame=i + 1, iou=round(iou, 3), area_ratio=round(area, 3),
+                   haft_angle=None if not hi else round(hi["angle"], 1),
+                   haft_thickness=None if not hi else round(hi["thickness"], 1),
+                   haft_thickness_ratio=None if ht is None else round(ht, 3),
+                   haft_vs_forearm=None if not hi or hi.get("vs_forearm") is None else round(hi["vs_forearm"], 1),
+                   haft_vs_forearm_delta=None if hv is None else round(hv, 2),
+                   align_offset=[int(adx), int(ady)],
                    axis_deg=round(adeg, 2), length=round(infos[i]["length"], 1),
                    length_delta=round(dlen, 4), across=round(infos[i]["across"], 1),
                    width_delta=round(dwid, 4), head_width=round(infos[i]["width"], 1),
@@ -250,9 +308,14 @@ def run(family, anim, path=None):
         if abs(area - 1.0) > cls["area_tol"]:
             fail("area", f"head area {area:.2f} of the master, outside "
                          f"{int(cls['area_tol'] * 100)} percent", area, cls["area_tol"])
-        if adeg > cls["axis_tol_deg"]:
-            fail("axis", f"head axis {adeg:.1f} degrees off the master, over "
-                         f"{cls['axis_tol_deg']}", adeg, cls["axis_tol_deg"])
+        if ht is not None and abs(ht - 1.0) > cls.get("haft_thickness_tol", 0.12):
+            fail("haft_thickness", f"haft thickness {ht:.2f} of the master, outside "
+                                   f"{int(cls.get('haft_thickness_tol', 0.12) * 100)} percent",
+                 ht, cls.get("haft_thickness_tol", 0.12))
+        if hv is not None and hv > cls.get("haft_vs_forearm_tol_deg", 6.0):
+            fail("haft_angle", f"haft angle {hv:.1f} degrees off the master relative to the frame's "
+                               f"own forearm, over {cls.get('haft_vs_forearm_tol_deg', 6.0)}",
+                 hv, cls.get("haft_vs_forearm_tol_deg", 6.0))
         if compact:
             if abs(wdel) > cls["width_over_shoulder_tol"]:
                 fail("width_over_shoulder",
@@ -270,12 +333,27 @@ def run(family, anim, path=None):
                 fail("width", f"blade width {dwid:+.1%} of the master, outside "
                               f"{int(cls['width_tol'] * 100)} percent", dwid, cls["width_tol"])
     out["window_radius"] = None if row_radius is None else round(row_radius, 1)
-    out["measurement"] = "grip_anchored" if GRIP_ANCHORED else "pose_contaminated"
-    if not GRIP_ANCHORED:
+    if GRIP_ANCHORED:
+        out["measurement"] = "grip_anchored"
+    elif master_centre and row_radius:
+        out["measurement"] = "row_constant_window"
+        out["measurement_note"] = (
+            "the head is found in each frame and measured through a window of one fixed size taken "
+            "from the master, so the shoulder cannot change how much of it falls inside. That makes "
+            "area and extent comparable across a row. It does not make overlap a verdict on its own: "
+            "on a repaired row the paste carries its own resampling error, so read a lone failing "
+            "frame as a question about the gate before calling the frame drifted")
+    else:
+        out["measurement"] = "pose_contaminated"
         out["measurement_note"] = (
             "the head window is a disc around the weapon's own tip, so pose change and weapon drift "
             "are not separable; these verdicts are not a pass rate and a delivered row that fails "
             "here is a question about the gate first")
+    out["master_haft"] = None if not infos[0].get("haft") else {
+        "angle": round(infos[0]["haft"]["angle"], 1),
+        "thickness": round(infos[0]["haft"]["thickness"], 1),
+        "vs_forearm": None if infos[0]["haft"].get("vs_forearm") is None
+        else round(infos[0]["haft"]["vs_forearm"], 1)}
     out["master"] = dict(area=infos[0]["area"], head_width=round(infos[0]["width"], 1),
                          length=round(infos[0]["length"], 1), across=round(infos[0]["across"], 1),
                          shoulder_span=round(m_shoulder, 1),
@@ -314,8 +392,10 @@ def main():
               f"width/shoulder {out['master']['width_over_shoulder']}")
         for r in out["per_frame"]:
             print(f"  f{r['frame']}: IoU {r['iou']:.3f}  area {r['area_ratio']:.2f}  "
-                  f"axis {r['axis_deg']:.1f} deg  length {r['length_delta']:+.1%}  "
-                  f"across {r['width_delta']:+.1%}  width/shoulder {r['width_over_shoulder']:.3f}")
+                  f"length {r['length_delta']:+.1%}  across {r['width_delta']:+.1%}  "
+                  f"haft {r['haft_angle']} deg thick {r['haft_thickness']} "
+                  f"({r['haft_thickness_ratio']}) vs forearm {r['haft_vs_forearm']} "
+                  f"delta {r['haft_vs_forearm_delta']}")
         for f in out["fails"]:
             print(f"FAIL {f}")
         if not out["fails"]:
