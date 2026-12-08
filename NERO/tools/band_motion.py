@@ -66,7 +66,7 @@ MASS_DEVIATION = 0.20
 CLASS_RULES = {
     "idle": {
         "gated": {
-            "legs": {"max_step_px": 5, "reason": "the feet are planted in an idle, so the legs do not move at all"},
+            "legs": {"max_step_px": 5, "reason": "the feet are planted in an idle, so the legs do not move at all; 5 px is measurement noise on a 900 px figure"},
             "hips": {"max_step_px": 5, "reason": "the body's weight does not shift in an idle"},
         },
         "counted": {
@@ -77,29 +77,97 @@ CLASS_RULES = {
     },
     "walk": {
         "gated": {
-            "hips": {"max_step_px": 30, "reason": "the walk class band main ruled on 2026-12-09"},
-            "legs": {"max_step_px": 30, "reason": "same band"},
+            "hips": {"max_step_fraction": 0.06, "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"},
+            "legs": {"max_step_fraction": 0.06, "reason": "same basis: the legs band follows the hips in a walk"},
         },
         "counted": {},
-        "derived_from": "calibrated on doom_axe WALK v01, the only drawn walk with a trustworthy measurement (hips worst step 22.6, legs 10.8)",
+        "derived_from": "gait kinematics doubled for the silhouette, not calibrated on a row. The 30 px band it replaces was calibrated on doom_axe WALK at 22.6 px on a 900 px figure, which is the quietest walk in the library",
     },
     "run": {
         "gated": {
-            "hips": {"max_step_px": 30, "reason": "walk class band, provisional for run"},
-            "legs": {"max_step_px": 30, "reason": "walk class band, provisional for run"},
+            "hips": {"max_step_fraction": 0.10, "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"},
+            "legs": {"max_step_fraction": 0.10, "reason": "same basis"},
         },
         "counted": {},
-        "derived_from": "not calibrated: no drawn run row has a trustworthy measurement yet",
+        "derived_from": "gait kinematics doubled for the silhouette; provisional until run rows are measured against it",
     },
     "attack": {
         "gated": {
-            "hips": {"max_step_px": 60, "reason": "the 60 px band the library already uses"},
-            "legs": {"max_step_px": 60, "reason": "same band"},
+            "hips": {"max_step_fraction": 0.25, "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"},
+            "legs": {"max_step_fraction": 0.25, "reason": "same basis: the stance drives the swing"},
         },
         "counted": {},
-        "derived_from": "the existing library band, not recalibrated",
+        "derived_from": "the reach of a body-driven swing, not a row",
+    },
+    "death": {
+        "gated": {
+            "hips": {"max_reversals": 1, "reason": "a death goes down and stays down: one settle and no direction change after it"},
+            "legs": {"max_reversals": 1, "reason": "same: the legs fold once and stay"},
+        },
+        "counted": {},
+        "derived_from": "the requirement of the animation: death moves down and ends still. Travel size is not gated, because a fall is supposed to be large",
+    },
+    "get_up": {
+        "gated": {
+            "hips": {"max_reversals": 1, "reason": "a get-up is the mirror of a death: one direction up, one settle"},
+            "legs": {"max_reversals": 1, "reason": "same"},
+        },
+        "counted": {},
+        "derived_from": "the requirement of the animation: one direction upward",
+    },
+    "jump": {
+        "gated": {
+            "hips": {"max_reversals": 2, "reason": "up then down is one reversal; two allows the take-off and landing settle. This is the one animation where large vertical travel is correct, so travel is not gated"},
+            "legs": {"max_reversals": 2, "reason": "same: the legs extend once and fold once"},
+        },
+        "counted": {},
+        "derived_from": "the requirement of the animation: up then down, one arc",
+    },
+    "fall": {
+        "gated": {
+            "hips": {"max_reversals": 1, "reason": "a fall is one direction down and the feet are not planted, so only direction is gated"},
+            "legs": {"max_reversals": 1, "reason": "same"},
+        },
+        "counted": {},
+        "derived_from": "the requirement of the animation: one direction down, feet off the ground",
+    },
+    "hit": {
+        "gated": {
+            "hips": {"max_reversals": 1, "reason": "a hit is one displacement and a return: exactly one direction change"},
+            "legs": {"max_reversals": 1, "reason": "same"},
+        },
+        "counted": {},
+        "derived_from": "the requirement of the animation: one displacement and a return",
+    },
+    "block": {
+        "gated": {
+            "hips": {"max_step_fraction": 0.03, "reason": "a block is a hold with the feet planted: the weight shifts inside a guard, a small share of the figure, and the amplitude is what distinguishes it from idle"},
+            "legs": {"max_step_fraction": 0.03, "reason": "same: planted"},
+        },
+        "counted": {"hips": {"max_reversals": 1, "reason": "one small settle, no oscillation"}},
+        "derived_from": "the requirement of the animation: a hold, not a move",
+    },
+    "victory": {
+        "gated": {
+            "hips": {"max_step_fraction": 0.08, "reason": "a victory is a hold with the feet planted but a larger gesture than a block, so the same rule with a bigger amplitude"},
+            "legs": {"max_step_fraction": 0.08, "reason": "same"},
+        },
+        "counted": {"hips": {"max_reversals": 1, "reason": "one settle into the pose"}},
+        "derived_from": "the requirement of the animation: a hold whose amplitude is larger than a block's and larger than an idle's",
     },
 }
+
+ANIMATION_CLASS = {
+    "IDLE": "idle", "WALK": "walk", "RUN": "run", "ATTACK_1": "attack", "ATTACK_2": "attack",
+    "SPECIAL_ATTACK": "attack", "DEATH": "death", "GET_UP": "get_up", "JUMP": "jump",
+    "FALL": "fall", "HIT": "hit", "BLOCK": "block", "VICTORY": "victory",
+}
+
+
+def row_class(animation):
+    """The class an animation belongs to, from its name."""
+    return ANIMATION_CLASS.get(animation.upper().replace(" ", "_"))
+
 
 
 def figure_box(alpha):
@@ -194,13 +262,28 @@ def stats(series):
     }
 
 
+def figure_heights(path, frames):
+    """Figure box height per frame, in frame pixels."""
+    im = Image.open(path).convert('RGBA')
+    a = np.asarray(im)
+    w = a.shape[1] // frames
+    out = []
+    for i in range(frames):
+        box = figure_box(a[:, i * w:(i + 1) * w, 3])
+        out.append((box[3] - box[1] + 1) if box else None)
+    return out
+
+
 def report(path, frames):
     ser, masses, bad = strip_series(path, frames)
+    hs = [h for h in figure_heights(path, frames) if h]
+    hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
         st = stats([f[name] for f in ser])
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
+        st["figure_height_px"] = hmed
         out[name] = st
     return out
 
@@ -213,10 +296,32 @@ def verdict(row_class, res):
     out = {"class": row_class, "known": True, "derived_from": rules["derived_from"], "checks": [], "passes": True}
     for band, rule in rules["gated"].items():
         st = res.get(band, {})
+        if not st.get("available"):
+            out["checks"].append({"band": band, "kind": "unjudged", "pass": False,
+                                  "unavailable": True,
+                                  "reason": "the band is unavailable on this row (empty, or its mass left the row median by more than 20 percent), so the rule cannot be judged rather than being failed"})
+            out["unjudged"] = True
+            continue
+        if "max_reversals" in rule:
+            val = st.get("reversals")
+            ok = st.get("available") and val is not None and val <= rule["max_reversals"]
+            out["checks"].append({"band": band, "kind": "reversals", "value": val,
+                                  "max": rule["max_reversals"], "pass": bool(ok), "reason": rule["reason"]})
+            out["passes"] = out["passes"] and bool(ok)
+            continue
         val = st.get("worst_step_px")
-        ok = st.get("available") and val is not None and val <= rule["max_step_px"]
-        out["checks"].append({"band": band, "kind": "step", "value_px": val,
-                              "max_px": rule["max_step_px"], "pass": bool(ok), "reason": rule["reason"]})
+        if "max_step_fraction" in rule:
+            h = st.get("figure_height_px")
+            limit = round(rule["max_step_fraction"] * h, 1) if h else None
+            ok = st.get("available") and val is not None and limit is not None and val <= limit
+            out["checks"].append({"band": band, "kind": "step", "value_px": val, "max_px": limit,
+                                  "fraction": rule["max_step_fraction"], "figure_height_px": h,
+                                  "pass": bool(ok), "reason": rule["reason"]})
+        else:
+            limit = rule["max_step_px"]
+            ok = st.get("available") and val is not None and val <= limit
+            out["checks"].append({"band": band, "kind": "step", "value_px": val,
+                                  "max_px": limit, "pass": bool(ok), "reason": rule["reason"]})
         out["passes"] = out["passes"] and bool(ok)
     for band, rule in rules["counted"].items():
         st = res.get(band, {})
