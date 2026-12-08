@@ -1,0 +1,45 @@
+{
+ "soul_reaper": {
+  "idle": [
+   "/downloads/raw_anim_soul_reaper_idle.png:6"
+  ],
+  "walk": [
+   "/downloads/raw_anim_soul_reaper_walk.png:8"
+  ],
+  "run": [
+   "/downloads/raw_anim_soul_reaper_run.png:8"
+  ],
+  "block": [
+   "/downloads/raw_anim_soul_reaper_block.png:4"
+  ],
+  "hit": [
+   "/downloads/raw_anim_soul_reaper_hit.png:3"
+  ],
+  "attack_1": [
+   "/downloads/raw_anim_soul_reaper_attack_1.png:6"
+  ],
+  "attack_2": [
+   "/downloads/raw_anim_soul_reaper_attack_2a.png:4",
+   "/downloads/raw_anim_soul_reaper_attack_2b.png:4"
+  ],
+  "special_attack": [
+   "/downloads/raw_anim_soul_reaper_special_a.png:5",
+   "/downloads/raw_anim_soul_reaper_special_b.png:5"
+  ],
+  "jump": [
+   "/downloads/raw_anim_soul_reaper_jump.png:6"
+  ],
+  "fall": [
+   "/downloads/raw_anim_soul_reaper_fall.png:4"
+  ],
+  "get_up": [
+   "/downloads/raw_anim_soul_reaper_get_up.png:5"
+  ],
+  "death": [
+   "/downloads/raw_anim_soul_reaper_death.png:6"
+  ],
+  "victory": [
+   "/downloads/raw_anim_soul_reaper_victory.png:6"
+  ]
+ }
+}

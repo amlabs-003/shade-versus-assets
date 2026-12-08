@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Turn a generated one-row frame strip into a NERO animation sprite sheet.
+
+Takes the raw row the image model produced (figures on a flat magenta backdrop, or
+already transparent), splits the row into the requested number of frames, drops
+fragments left over from the neighbouring frame, normalises every frame onto the
+1024x1024 rig canvas with one shared scale and one shared ground line, and writes the
+final horizontal sheet plus a small preview strip.
+
+Usage:
+  python3 tools/build_anim_sheets.py --family soul_reaper --anim idle --frames 6 \
+      --raw /downloads/raw_anim_soul_reaper_idle.png [--airborne] [--dry-run]
+
+Reports a per-frame JSON summary (bbox, blobs, dropped fragments) so a bad row is
+caught before it reaches a commit.
+"""
+import argparse, json, os, sys, collections
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+N = os.path.join(ROOT, "NERO")
+sys.path.insert(0, HERE)
+from key_and_validate import key_out, despill  # same keyer the stills use
+
+FRAME = 1024
+BASELINE = 968
+CHAR_H = 900
+ALPHA_MIN = 24
+
+
+def load_rgba(path):
+    im = Image.open(path).convert("RGBA")
+    a = np.array(im)
+    alpha = a[:, :, 3]
+    transparent = float((alpha < ALPHA_MIN).mean())
+    if transparent > 0.02 and alpha.max() > 200:
+        return a, "source alpha"
+    rgba, bg, how = key_out(np.array(im.convert("RGB")))
+    return despill(rgba), how
+
+
+def components(mask, min_px):
+    """Connected components (4-way) on a boolean mask; returns list of dicts."""
+    h, w = mask.shape
+    seen = np.zeros_like(mask, dtype=bool)
+    out = []
+    for y in range(h):
+        row = np.where(mask[y] & ~seen[y])[0]
+        for x in row:
+            if seen[y, x]:
+                continue
+            q = collections.deque([(y, x)])
+            seen[y, x] = True
+            pix = []
+            while q:
+                cy, cx = q.popleft()
+                pix.append((cy, cx))
+                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    ny, nx = cy + dy, cx + dx
+                    if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        q.append((ny, nx))
+            if len(pix) >= min_px:
+                ys = [p[0] for p in pix]
+                xs = [p[1] for p in pix]
+                out.append({"n": len(pix), "bbox": [min(xs), min(ys), max(xs), max(ys)],
+                            "edge": min(xs) == 0 or min(ys) == 0 or max(xs) == w - 1 or max(ys) == h - 1})
+    out.sort(key=lambda d: d["n"], reverse=True)
+    return out
+
+
+def column_gaps(alpha):
+    cols = alpha.max(axis=0) > ALPHA_MIN
+    gaps, run = [], None
+    for i, filled in enumerate(cols):
+        if not filled and run is None:
+            run = i
+        elif filled and run is not None:
+            gaps.append((run, i - 1))
+            run = None
+    if run is not None:
+        gaps.append((run, len(cols) - 1))
+    return gaps, cols
+
+
+def split_row(alpha, frames):
+    gaps, cols = column_gaps(alpha)
+    total = alpha.shape[1]
+    interior = [g for g in gaps if g[0] > 0 and g[1] < total - 1 and g[1] - g[0] + 1 >= 3]
+    interior.sort(key=lambda g: g[1] - g[0], reverse=True)
+    if len(interior) >= frames - 1:
+        cuts = sorted((g[0] + g[1]) // 2 for g in interior[: frames - 1])
+        bounds = [0] + cuts + [total]
+        return [(bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1)], "gaps"
+    # fall back to an even split of the occupied span
+    filled = np.where(cols)[0]
+    if len(filled) == 0:
+        raise SystemExit("nothing found in the row")
+    x0, x1 = int(filled[0]), int(filled[-1]) + 1
+    step = (x1 - x0) / float(frames)
+    bounds = [x0] + [int(round(x0 + step * i)) for i in range(1, frames)] + [x1]
+    return [(bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1)], "even split"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--family", required=True)
+    ap.add_argument("--anim", required=True)
+    ap.add_argument("--frames", type=int, required=True)
+    ap.add_argument("--raw", action="append", required=True,
+                    help="PATH:FRAMES, repeatable; several rows are concatenated in order")
+    ap.add_argument("--airborne", action="store_true")
+    ap.add_argument("--tier", default="t1")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    rows = []
+    for spec in a.raw:
+        p, _, cnt = spec.rpartition(":")
+        rows.append((p, int(cnt)))
+    if sum(c for _, c in rows) != a.frames:
+        raise SystemExit(f"raw frame counts {[c for _, c in rows]} do not sum to {a.frames}")
+
+    segs, methods, how = [], [], []
+    for p, cnt in rows:
+        rgba, h = load_rgba(p)
+        how.append(h)
+        s, m = split_row(rgba[:, :, 3], cnt)
+        methods.append(m)
+        for (x0, x1) in s:
+            segs.append((rgba, x0, x1, len(methods) - 1))
+    method = "+".join(methods)
+    how = "/".join(sorted(set(how)))
+
+    cells = []
+    for (rgba, x0, x1, ridx) in segs:
+        seg = rgba[:, x0:x1].copy()
+        mask = seg[:, :, 3] > ALPHA_MIN
+        if not mask.any():
+            raise SystemExit(f"empty frame between columns {x0}-{x1}")
+        comps = components(mask, 60)
+        dropped = 0
+        if comps:
+            biggest = comps[0]["n"]
+            for c in comps[1:]:
+                if c["n"] < 0.18 * biggest and c["edge"]:
+                    bx0, by0, bx1, by1 = c["bbox"]
+                    seg[by0:by1 + 1, bx0:bx1 + 1] = 0
+                    dropped += 1
+        m = seg[:, :, 3] > ALPHA_MIN
+        ys, xs = np.where(m)
+        cells.append({"seg": seg, "y0": int(ys.min()), "y1": int(ys.max()),
+                      "x0": int(xs.min()), "x1": int(xs.max()), "dropped": dropped, "row": ridx})
+
+    # one scale per generated row, so a second row drawn smaller lands at the same size
+    row_max = {}
+    for c in cells:
+        h = c["y1"] - c["y0"] + 1
+        row_max[c["row"]] = max(row_max.get(c["row"], 0), h)
+    max_bottom = max(c["y1"] for c in cells)
+
+    sheet = Image.new("RGBA", (FRAME * a.frames, FRAME), (0, 0, 0, 0))
+    report = []
+    for i, c in enumerate(cells):
+        scale = CHAR_H / float(row_max[c["row"]])
+        sub = Image.fromarray(c["seg"][c["y0"]:c["y1"] + 1, c["x0"]:c["x1"] + 1])
+        w = max(1, int(round(sub.width * scale)))
+        h = max(1, int(round(sub.height * scale)))
+        if h > FRAME:
+            r = FRAME / float(h)
+            w, h = max(1, int(round(w * r))), FRAME
+        sub = sub.resize((w, h), Image.LANCZOS)
+        bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if a.airborne else 0)
+        left = FRAME // 2 - w // 2
+        top = max(0, min(FRAME - h, bottom - h + 1))
+        left = max(0, min(FRAME - w, left))
+        sheet.paste(sub, (FRAME * i + left, top), sub)
+        blobs = components(np.array(sub)[:, :, 3] > ALPHA_MIN, 40)
+        report.append({"frame": i + 1, "row": c["row"], "scale": round(scale, 3),
+                       "out_px": [left, top, left + w, top + h],
+                       "blob_count": len(blobs), "blobs": [b["n"] for b in blobs[:4]],
+                       "dropped_fragments": c["dropped"]})
+
+    anim_dir = os.path.join(N, "weapons", a.family, "anim")
+    out = os.path.join(anim_dir, f"{a.family}_{a.anim}_{a.frames}f_{a.tier}_v01.png")
+    os.makedirs(anim_dir, exist_ok=True)
+    prev = os.path.join(ROOT, "NERO", "previews", f"anim_{a.family}_{a.anim}.png")
+    if not a.dry_run:
+        sheet.save(out)
+        strip = sheet.resize((FRAME * a.frames // 4, FRAME // 4), Image.LANCZOS)
+        bgc = Image.new("RGBA", strip.size, (32, 30, 40, 255))
+        bgc.alpha_composite(strip)
+        bgc.convert("RGB").save(prev)
+    print(json.dumps({"family": a.family, "anim": a.anim, "frames": a.frames,
+                      "background": how, "split": method, "raws": [p for p, _ in rows],
+                      "scales": sorted({r["scale"] for r in report}),
+                      "airborne": a.airborne, "out": out, "preview": prev,
+                      "written": not a.dry_run, "cells": report}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
