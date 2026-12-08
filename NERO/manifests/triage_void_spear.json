@@ -203,7 +203,8 @@
       "kind": "step",
       "value_px": 32.4,
       "max_px": 56.0,
-      "pass": true
+      "pass": true,
+      "note": "32.4 is the value band_motion.verdict reports on its own series; the largest step in the published body-box hips series is 33.8, and both are inside the 56 px limit"
      },
      {
       "band": "legs",
@@ -261,7 +262,8 @@
     "limit_basis": "0.06 of the figure height, band_motion.CLASS_RULES walk max_step_fraction",
     "figure_height_px": 838,
     "source": "band_motion.report_body with the weapon removed, class walk from band_motion.CLASS_RULES",
-    "wrap_note": "the row is a loop class, so the step from frame 8 back to frame 1 is counted: 1.7 px on the hips and 14.1 px on the legs, both far inside the limit, so the loop closes"
+    "wrap_note": "the row is a loop class, so the step from frame 8 back to frame 1 is counted: 1.7 px on the hips and 14.1 px on the legs, both far inside the limit, so the loop closes",
+    "max_step_note": "the published hips series has a largest single step of 33.8 px (frame 5 to frame 6) against the verdict's 32.4; the two come from different series inside band_motion and the difference does not change the verdict"
    },
    "identity": {
     "method": "direct alpha>64 measure per cell",
