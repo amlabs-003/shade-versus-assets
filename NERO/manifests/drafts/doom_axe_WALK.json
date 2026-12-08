@@ -14,8 +14,21 @@
     "note": "audit_row on the 8x1024 strip: structural pass, no edge contact, every crown at 67-68"
   },
   "gate": {
-    "verdict": "not run",
-    "note": "weapon_gate still to run on the strip"
+    "sheet": "/downloads/doom_axe/anim_doom_axe_WALK_8x1024_v02.png (not committed: the row does not pass)",
+    "wrong_side": 0,
+    "magnitude_failures": [
+      "f1 +107 over",
+      "f6 -101 under"
+    ],
+    "reversals": [
+      "f1->f2 -18",
+      "f3->f4 -46",
+      "f6->f7 +83"
+    ],
+    "rendered_peak": "f3 at 276, derived peak is f5 at 318",
+    "body_centroid_px": -14.1,
+    "tightest_adjacent_step": "9.37% at f3-f4",
+    "head_ink_range": "0.94 to 1.06"
   },
   "matte": "not run",
   "identity": {
@@ -52,7 +65,7 @@
   "basis": "measured",
   "open": "the row needs re-drawing whole on the pool with the landmark wording, and the peak travel runs about half again as far as the spec at the start of the row",
   "frames_note": "f02 re-drawn with the landmark and frame-edge clauses",
-  "status": "in progress: 2 of 8 frames captured with the landmark carry wording",
+  "status": "drawn and measured: 8 of 8 frames at full size, 3 reversals, does not pass its gate",
   "prompt_change": {
     "commit": "be144bd",
     "what": "the carry is stated as a landmark in body units per frame, not as a pixel coordinate and not as \"carried across the body\"",
@@ -65,24 +78,83 @@
       "file": "f01_raw.webp",
       "bytes": 230124,
       "dims": "1376x1824",
-      "format": "WEBP",
       "sha256": "fdd89963bc7d5be6b1eaf71868112b130d4f18dcd55a19002c79aa10dde90799",
       "derived_x": 150,
-      "normalised_x": 257,
-      "check": "right side, 107 px over the 90 tolerance"
+      "rendered_x": 257,
+      "delta": 107
     },
     {
       "frame": "f02",
       "file": "f02_raw.webp",
       "bytes": 254204,
       "dims": "1376x1824",
-      "format": "WEBP",
       "sha256": "a024252f4a050f0d34348f032f7d897d04f2d715a1ba54a123615bcac59c86fa",
       "derived_x": 179,
-      "normalised_x": 238,
-      "check": "right side, inside tolerance"
+      "rendered_x": 238,
+      "delta": 59
+    },
+    {
+      "frame": "f03",
+      "file": "f03_raw.webp",
+      "bytes": 184076,
+      "dims": "1600x1600",
+      "sha256": "8eea211d4e2ce91ee8d2f8f89d4f0caebba066bfe683d2720676ea65796fc193",
+      "derived_x": 245,
+      "rendered_x": 276,
+      "delta": 31
+    },
+    {
+      "frame": "f04",
+      "file": "f04_raw.webp",
+      "bytes": 203198,
+      "dims": "1376x1824",
+      "sha256": "aa3b46fa362ef6794df6a0bf3cbb9e818baeb2c032d083f137816fe07c9b1c3d",
+      "derived_x": 305,
+      "rendered_x": 230,
+      "delta": -75
+    },
+    {
+      "frame": "f05",
+      "file": "f05_raw.webp",
+      "bytes": 192754,
+      "dims": "1376x1824",
+      "sha256": "9d68711e4c1bbc8f3a61efe32b1bee7f663b1824d974cc0b2b2f9876ca5078b5",
+      "derived_x": 318,
+      "rendered_x": 248,
+      "delta": -70
+    },
+    {
+      "frame": "f06",
+      "file": "f06_raw.webp",
+      "bytes": 192608,
+      "dims": "1376x1824",
+      "sha256": "5ed1e163da5863dc60b6c8333ffab160b2bd080682534b710fcf4f1c043c4ab0",
+      "derived_x": 275,
+      "rendered_x": 174,
+      "delta": -101
+    },
+    {
+      "frame": "f07",
+      "file": "f07_raw.webp",
+      "bytes": 177796,
+      "dims": "1600x1600",
+      "sha256": "0ae0772a0d3837c38837b7231a367c5dd4029a91ba90ad374ba09b01eb5070fc",
+      "derived_x": 206,
+      "rendered_x": 257,
+      "delta": 51
+    },
+    {
+      "frame": "f08",
+      "file": "f08_raw.webp",
+      "bytes": 197688,
+      "dims": "1376x1824",
+      "sha256": "2e63b2c4dc4c0089effe9b73ade3a2e186ab157fa1f1def6443197f83514921a",
+      "derived_x": 156,
+      "rendered_x": 222,
+      "delta": 66
     }
   ],
-  "gap": "f03 to f08 not captured: drawn but only the 900x1200 render ever reached the DOM",
-  "capture_route": "read the img src out of the DOM, curl it from the workspace; HTTP 200 image/webp 1376x1824; full size appears on the first send after a fresh page load and not on later sends in the same session"
+  "gap": "",
+  "capture_route": "read the img src out of the DOM, curl it from the workspace; HTTP 200 image/webp 1376x1824; full size appears on the first send after a fresh page load and not on later sends in the same session",
+  "next": "the carry holds the side and the distance; it does not hold the peak frame. The prompt needs a sentence saying the maximum travel is at f05, not just that there is one."
 }
