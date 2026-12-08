@@ -706,3 +706,27 @@ that is wrong on one frame in six puts a head in the wrong place, which is worse
 the compositor repair stays a doom_axe-class tool, the class it was measured on and the class it works on,
 and a polearm row with a wrong head is a re-draw rather than a repair. The next person starts from this
 table, not from the idea.
+
+## A dropped submit is not a refusal, 2026-12-08
+
+Five sends on the Muse route were recorded as refusals tonight and were not refusals. A send the app
+discards leaves the same trace as a send the model declines unless you read the URL and the composer
+as well as the image. Three readings identify a dropped submit, and all three are checked before any
+call is called a refusal:
+
+1. the composer is at 1 character ten seconds after the click, so the prompt is gone rather than sent
+2. the tab is still at `https://www.meta.ai/`, with no `/prompt/<id>` in the URL
+3. there is no image at fifty seconds
+
+A refusal shows a `/prompt/<id>` URL and no image: the message reached the model and the model
+returned nothing. A dropped submit shows the root URL and no image: nothing reached the model at all.
+Five attempts between 19:34 and 21:06 were recorded as refusals on readings 1 and 3 alone, and the
+plan built on them, a seven-image daily allowance and a door that closed and reopened, was wrong.
+Muse refused nothing that evening; twelve images were accepted and none was declined.
+
+What causes it: filling a second or two after the composer first appears, on a freshly acquired
+browser or a new tab, before the app finishes mounting. The fill lands in a composer the app then
+replaces. What works, in this order: wait for the composer, let the page settle a few seconds, fill,
+read the composer length back, and only then click Send. If the composer reads empty after the click
+and the URL is still the root, re-fill and send again; that costs nothing and is not an attempt, and
+it must not be logged as one.
