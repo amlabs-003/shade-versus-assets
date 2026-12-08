@@ -46,6 +46,12 @@ WEAPON_X_TOL = 90
 # Ten percent of the row's derived travel, with a floor for a row whose derived values barely move.
 WEAPON_X_WOBBLE_FRAC = 0.10
 WEAPON_X_WOBBLE_FLOOR = 4
+# a hold row carries its weapon within a band rather than swinging it, so a monotonic test is meaningless
+# on it: the whole travel can be smaller than the deadband. Under half a hand-width of derived travel the
+# checks become a band and a jump, and wrong side stays a hard failure in both kinds of row.
+HOLD_TRAVEL = 80
+HOLD_BAND = 60
+HOLD_JUMP = 40
 WEAPON_X_DIR = os.path.join(N, "prompts", "compact", "frames")
 AIRBORNE = ("JUMP", "FALL")
 
@@ -53,6 +59,12 @@ AIRBORNE = ("JUMP", "FALL")
 def expected_frames():
     rig = json.load(open(os.path.join(N, "manifests/rig_manifest.json")))
     return {a["animation"]: a["frames"] for a in rig["animation_frame_counts"]}
+
+
+def _travel(derived):
+    """The row's derived travel: the range the spec asks the weapon head to cover."""
+    vals = [d for d in derived if d is not None]
+    return (max(vals) - min(vals)) if len(vals) >= 2 else 0
 
 
 def derived_weapon_x(family, anim, i):
@@ -232,14 +244,24 @@ def main():
                 # so the side is its own hard failure and does not wait on the magnitude tolerance
                 fails.append(f"{t}: weapon head on the wrong side of the body, rendered {round(o):+d} px "
                              f"against a derived {d:+d} px")
-            elif abs(o - d) > WEAPON_X_TOL:
+            elif abs(o - d) > (HOLD_BAND if _travel(derived) < HOLD_TRAVEL else WEAPON_X_TOL):
+                tol = HOLD_BAND if _travel(derived) < HOLD_TRAVEL else WEAPON_X_TOL
                 fails.append(f"{t}: weapon head rendered at {round(o):+d} px from the body centre, over "
-                             f"the derived {d:+d} px by {round(o - d):+d} beyond {WEAPON_X_TOL}")
+                             f"the derived {d:+d} px by {round(o - d):+d} beyond {tol}")
         # the cycle rises to its peak and falls back from it, so the direction flips at the peak frame
         # rather than pointing one way for the whole row
         known = [(i, v[1]) for i, v in enumerate(weapon_x) if v[1] is not None]
         peaks = [(i, d) for i, d in enumerate(derived) if d is not None and i in {k for k, _ in known}]
-        if len(known) >= 3 and peaks:
+        if len(known) >= 3 and peaks and _travel(derived) < HOLD_TRAVEL:
+            notes.append(f"weapon row is a hold: derived travel {_travel(derived)} px, so the band is "
+                         f"{HOLD_BAND} px and the jump limit {HOLD_JUMP} px, not a monotonic walk")
+            idx = [i for i, _ in known]
+            for a_i, b_i in zip(idx, idx[1:]):
+                jump = abs(weapon_x[b_i][1] - weapon_x[a_i][1])
+                if jump > HOLD_JUMP:
+                    fails.append(f"f{a_i + 1} to f{b_i + 1}: weapon head jumps {round(jump):+d} px "
+                                 f"between adjacent frames, beyond {HOLD_JUMP} on a hold row")
+        elif len(known) >= 3 and peaks:
             peak = max(peaks, key=lambda kv: kv[1])[0]
             travel = max(d for _, d in peaks) - min(d for _, d in peaks)
             wobble = max(WEAPON_X_WOBBLE_FLOOR, WEAPON_X_WOBBLE_FRAC * travel)
