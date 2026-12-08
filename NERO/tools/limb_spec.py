@@ -81,10 +81,21 @@ REACH_REF = 600          # the reach a row's numbers are written against
 WX_MIN, WX_MAX = 180, 950
 WY_MIN, WY_MAX = 55, 700
 
-# minimum travel for a row to read as motion: total weapon head travel in px, and shoulder swing
-MIN_WEAPON_TRAVEL = 140
+# Floor: how far a row's weapon head has to travel to read as motion. It is a fraction of the
+# family's own reach, not an absolute number, because an absolute floor punishes a short-reach family
+# for being short: a 220 px claw judged against a 700 px twinblade is a units error, not a quality bar.
+# The fraction comes from the delivered Soul Reaper sheets, which are the rows known to read
+# correctly. Measuring the rightmost silhouette point per frame against its 780 px reach, the quietest
+# delivered rows travel 0.24 (WALK, 190 px), 0.26 (HIT) and 0.38 (BLOCK) of reach, and the loud ones
+# run 0.58 to 1.45. A floor at 0.20 of reach therefore passes every delivered row with room.
+FLOOR_FRAC = 0.20
+FLOOR_MIN = 40           # so no row can be literally static
 MIN_SHOULDER_SPAN = 12.0
 BOOST_CEILING = 3.4
+
+
+def floor_for(family):
+    return max(FLOOR_MIN, FLOOR_FRAC * _fam(family)["reach_px"])
 
 MASS_W = {"very heavy": 1.0, "heavy": 0.8, "medium": 0.5, "light": 0.25}
 
@@ -143,9 +154,10 @@ def _boost(anim, frames, family):
     xs = [s["wx"] for s in raw]
     ys = [s["wy"] for s in raw]
     travel = (max(xs) - min(xs)) + (max(ys) - min(ys))
-    if travel >= MIN_WEAPON_TRAVEL * 1.05:
+    floor = floor_for(family) * 1.05
+    if travel >= floor:
         return 1.0
-    return min(BOOST_CEILING, (MIN_WEAPON_TRAVEL * 1.05) / max(1, travel))
+    return min(BOOST_CEILING, floor / max(1, travel))
 
 
 _BOOST_CACHE = {}
@@ -255,7 +267,7 @@ def row_span(anim, frames, family):
 
 def too_still(anim, frames, family):
     s = row_span(anim, frames, family)
-    if s["travel"] < MIN_WEAPON_TRAVEL or s["sh"] < MIN_SHOULDER_SPAN:
+    if s["travel"] < floor_for(family) or s["sh"] < MIN_SHOULDER_SPAN:
         return s
     return None
 
@@ -287,6 +299,17 @@ if __name__ == "__main__":
     print(f"rows raised to clear the floor: {len(raised)}")
     for s in sorted(raised, key=lambda s: -s["boost"]):
         print(f"  {s['row']}: travel {s['travel']} px, boost x{s['boost']}")
+
+    print("\nordering per family, weapon head travel in px (floor in brackets):")
+    for fam in families:
+        rs = sorted(((row_span(anim, frames, fam)["travel"], anim, frames)
+                     for anim, frames, *_ in D.ANIMATIONS), reverse=True)
+        print(f"  {fam} reach {_fam(fam)['reach_px']} floor {floor_for(fam):.0f}: " +
+              " > ".join(f"{a} {t}" for t, a, _ in rs))
+    for fam in families:
+        d = {a: row_span(a, f, fam)["travel"] for a, f, *_ in D.ANIMATIONS}
+        wide_ok = min(d["ATTACK_1"], d["ATTACK_2"], d["SPECIAL_ATTACK"]) > max(d["IDLE"], d["WALK"], d["BLOCK"])
+        print(f"  {fam}: attacks above idle/walk/block -> {wide_ok}")
 
     print("\nweapon head travel by family, ATTACK_1 (6 frames):")
     for fam in families:

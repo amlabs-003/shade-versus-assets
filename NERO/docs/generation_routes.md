@@ -74,9 +74,19 @@ loop swings out and back, a swing dips into an anticipation frame and then snaps
 different numbers.
 
 `python3 NERO/tools/limb_spec.py` prints the row check: for all 52 rows it reports the weapon head
-travel and the shoulder span, and lists any row whose numbers barely move. A row below 140 px of
-weapon travel or 12 degrees of shoulder swing is too still to animate and must be fixed in the arc
-profile, not in the prompt text.
+travel, the shoulder span, the ordering within each family, and any row whose numbers barely move.
+
+The floor is a fraction of the family's own reach, 0.20 of `reach_px` with a 40 px minimum
+underneath it, not an absolute px number. An absolute floor punishes a short-reach family for being
+short: a 220 px claw judged against the same travel as a 700 px twinblade is a units error. The
+fraction comes from the delivered Soul Reaper sheets, the rows known to read correctly: measured as
+the rightmost silhouette point per frame against its 780 px reach, the quiet delivered rows travel
+0.24 (WALK), 0.26 (HIT) and 0.38 (BLOCK) of reach, and the loud ones run 0.58 to 1.45, so a floor at
+0.20 passes every delivered row with room.
+
+Within a family the ordering has to hold on its own: attack and special_attack above idle, walk and
+block, and the wide rows above the narrow ones. A row that still falls under its floor is raised by a
+boost derived from its unboosted arc, printed by the check rather than applied silently.
 
 Both `README.md` and `prompts/README.md` are written by `build_docs.py` and `build_prompts.py`, so
 this note is deliberately a separate file: a generator run will not overwrite it.

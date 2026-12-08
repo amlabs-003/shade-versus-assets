@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for BLOCK: crossed-forearm and claw guard
 
 POSE: impact settle.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +63.6 raised forward, elbow 97.4 flexed, wrist 523 px above the ground line; far arm: shoulder +64.0, elbow 98.0, wrist 524 px above the ground line; hip 23.7 flexed, knee 36.6 flexed, head pitched +8.8; front foot 72 px ahead of the body centre line, back foot -72 px behind it, weight over the front foot; weapon head at x=589 px from the body centre line, y=631 px above the ground line, travelling +73 px horizontally and +102 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +63.6 raised forward, elbow 97.4 flexed, wrist 523 px above the ground line; far arm: shoulder +64.0, elbow 98.0, wrist 524 px above the ground line; hip 23.7 flexed, knee 36.6 flexed, head pitched +8.8; front foot 72 px ahead of the body centre line, back foot -72 px behind it, weight over the front foot; weapon head at x=258 px from the body centre line, y=277 px above the ground line, travelling +32 px horizontally and +45 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
