@@ -288,3 +288,27 @@ thrust does not fit inside that at the family scale, which is a fact about the r
 the polearm frame prompts now carry the constraint that the weapon stays inside the frame at full thrust,
 and a pose that clips is a pose drawn too long for the canvas. Delivered void_spear HIT f3 and BLOCK f1 to
 f4 carry the same condition, so the exception is recorded rather than treated as new.
+
+## What the structural audit found in the delivered rows
+
+The row record written after this audit needed the rig contract checked on every delivered sheet, not just
+the gate, and six of the 27 rows fail it. This is new information about rows that were already delivered,
+so it is written here rather than left in the record file.
+
+| row | frames | what the audit says |
+| --- | --- | --- |
+| void_spear BLOCK | 4 | f1 to f4 touch the frame edge, the spear runs off both sides |
+| void_spear HIT | 3 | f3 touches the frame edge, the spear runs off both sides |
+| void_spear JUMP | 6 | f3 crown clipped at the top of the frame |
+| soul_reaper JUMP | 6 | f3 and f4 crown clipped at the top of the frame |
+| void_spear ATTACK_1 | 6 | f3 and f4 touch the frame edge, f5 touches the left edge, the exception recorded above |
+| void_spear VICTORY | 6 | f5 and f6 are the same pose, silhouettes differing by 0.63 percent |
+
+Five of the six are the same clipping: a weapon longer than the frame at the family's shared scale, or a
+crown above the top of the canvas on a jump. That is the rig limit recorded in the polearm prompt
+constraint, and it is the reason the constraint exists.
+
+The sixth is different and it is not a rig limit. void_spear VICTORY holds the same pose twice, so the row
+plays as a stutter on the last two frames. Nothing in the gate or the sheet review would catch that, which
+is why it is worth naming: a duplicated frame is a drawing defect in a delivered row, and it was delivered
+on the sheet and the eye like everything else in this family.
