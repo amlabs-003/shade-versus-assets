@@ -210,8 +210,17 @@ DUAL_FAMILIES = {"war_claws"}
 PHASE_OFFSET = 0.25
 
 REACH_REF = 600
-WX_MIN, WX_MAX = -340, 980
-WY_MIN, WY_MAX = 380, 990
+# The canvas every frame has to sit in. A weapon head outside it is not a pose: at x=980 px from the
+# body centre line the tip lands on 1492 px of a 1024 canvas, and the only thing a renderer can do
+# with that instruction is cut the weapon off at the edge. The limits below are the canvas minus a
+# 40 px margin on every side, and every row is fitted inside them rather than clamped per frame.
+CANVAS_W = 1024
+GROUND_Y = 968
+EDGE_MARGIN = 40
+X_LIMIT = CANVAS_W // 2 - EDGE_MARGIN      # 472 px either side of the centre line
+Y_LIMIT = GROUND_Y - EDGE_MARGIN           # 928 px up from the ground line
+WX_MIN, WX_MAX = -X_LIMIT, X_LIMIT
+WY_MIN, WY_MAX = 30, Y_LIMIT
 
 # hand offsets along the haft, px: the lead hand sits just under the head, the rear hand a forearm
 # further down
@@ -367,6 +376,31 @@ def _raw_geometry(anim, frames, family, boost):
     return out
 
 
+
+_FIT_CACHE = {}
+
+
+def _fitted_geometry(anim, frames, family, boost):
+    """The row's weapon head positions, scaled so the whole row fits the canvas with its margin.
+
+    Scaling the row uniformly rather than clamping each frame keeps the motion intact: every frame
+    keeps its place in the arc, the row just loses reach. Clamping per frame would park several
+    frames on the limit and hand back a row that passes the still check and does not animate, which
+    is the failure this module exists to prevent.
+    """
+    key = (anim, frames, family, round(float(boost), 3))
+    if key in _FIT_CACHE:
+        return _FIT_CACHE[key]
+    pts = _raw_geometry(anim, frames, family, boost)
+    x_max = max(abs(p[0]) for p in pts) or 1.0
+    y_max = max(p[1] for p in pts) or 1.0
+    sx = min(1.0, X_LIMIT / x_max)
+    sy = min(1.0, Y_LIMIT / y_max)
+    out = [(p[0] * sx, p[1] * sy) for p in pts]
+    _FIT_CACHE[key] = out
+    return out
+
+
 def _spec(anim, frames, family, i, boost, shift=0.0):
     prof = profile(anim, family)
     shape = prof["shape"]
@@ -400,14 +434,15 @@ def _spec(anim, frames, family, i, boost, shift=0.0):
         lead_x = int(round(_val(anchor["x"], u)))
         lead_y = int(round(_val(anchor["y"], u)))
         L = float(prof.get("lead_offset", LEAD_OFFSET))
-        wx = int(round(max(WX_MIN, min(WX_MAX, lead_x + math.sin(rad) * L))))
+        fit = min(1.0, X_LIMIT / max(1.0, abs(lead_x + math.sin(rad) * L)))
+        wx = int(round(max(WX_MIN, min(WX_MAX, (lead_x + math.sin(rad) * L) * fit))))
         # a stance may rest the head lower than the global floor allows, which a hammer whose head
         # sits near the ground in front needs; the number is recorded per family, not loosened here
         wy_min = float(prof.get("wy_min", WY_MIN))
         wy = int(round(max(wy_min, min(WY_MAX, lead_y + math.cos(rad) * L))))
         wy = max(wy, int(prof["floor"]))
     else:
-        raw = _raw_geometry(anim, frames, family, boost)[i]
+        raw = _fitted_geometry(anim, frames, family, boost)[i]
         wx = int(round(max(WX_MIN, min(WX_MAX, raw[0]))))
         wy = int(round(max(WY_MIN, min(WY_MAX, raw[1] + shift))))
         # the head never drops below the animation's floor: a guard is not a carry
