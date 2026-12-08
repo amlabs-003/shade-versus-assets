@@ -183,13 +183,25 @@ the reference does not show any.
   already ahead of them. Read the old strip as superseded, not as correct. It was the only
   one-hand stance in the manifest, so no other family is affected.
 
-## Regenerating
+## Where the raws live, and when they move
 
-```
-python3 NERO/tools/build_manifests.py    # manifests + schemas from nero_data.py
-python3 NERO/tools/build_docs.py         # this README and the docs
-python3 NERO/tools/validate.py           # schema + file + alpha audit -> docs/validation_report.md
-```
+The raw renders are in git, one file per frame, under `NERO/weapons/<family>/raw/`, with no
+LFS. LFS would add a tool the owner has to install before he can clone his own project, and the
+failure this project has actually hit is a sandbox lost mid-run, not repository size. So the
+raws stay in the working tree until one of two triggers fires:
+
+1. The repository passes one gigabyte of history, or
+2. a family is accepted and its re-cut is signed off.
+
+When a trigger fires for a family, that family's raws move out of the working tree into a
+release asset. The tree keeps the box files, the sheets and a pointer naming the release. The
+trigger is per family, so an accepted family's raws can move while a family still being drawn
+keeps its raws where the drawing tools expect them. Nothing moves on a family that has not been
+accepted.
+
+Size as measured on 2026-12-09: 1.4 GB of history and 386 MB of working tree, so trigger 1 is
+already met and the move is now a matter of doing it for the families that reach acceptance,
+not a question of whether the repository will get there.
 
 ## The brief
 
@@ -201,3 +213,11 @@ anywhere else must name the line it came from.
 
 The motion and identity measures, and what each one would miss, are in
 `docs/motion_and_identity_spec.md`.
+
+## Regenerating
+
+```
+python3 NERO/tools/build_manifests.py    # manifests + schemas from nero_data.py
+python3 NERO/tools/build_docs.py         # this README and the docs
+python3 NERO/tools/validate.py           # schema + file + alpha audit -> docs/validation_report.md
+```
