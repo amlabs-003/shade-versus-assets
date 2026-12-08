@@ -1,0 +1,42 @@
+{
+ "family": "void_spear",
+ "status": "ready, unfired. Nothing here has been drawn and nothing is authorised; main decides when these three rows are drawn.",
+ "why": "Three rows fail and none of them can be repaired by pasting again: BLOCK, HIT and JUMP have no published raws, so their clips are unclassified, and BLOCK and HIT also fail their own animation class on motion. Minimum cost is 13 frames: BLOCK 4, HIT 3, JUMP 6.",
+ "derived_from": [
+  "NERO/docs/animation_set_spec.md: frame counts, the row's one-line purpose, and the no-crop rule",
+  "NERO/tools/band_motion.py CLASS_RULES: the motion requirement each row must meet on the sheet",
+  "the delivered sheets are not a source: they are the defect these prompts replace"
+ ],
+ "figure_height_px": 900,
+ "rows": {
+  "BLOCK": {
+   "class": "block",
+   "frames": 4,
+   "brief": "guard pose entered, held, and absorbing a hit",
+   "context": "a planted hold: the guard is entered and then held while a blow lands on it. The feet do not move from where they land on the first frame and the weight shifts inside the guard instead of travelling; the spear stays gripped two-handed across the body as a bar, never swung and never thrust. The amplitude is what makes it a block rather than an idle: a visible settle inside the guard, not a static frame and not a lunge.",
+   "phases": ["brace", "settle", "absorb", "hold"],
+   "class_requirement": "hips and legs each move no more than 0.03 of figure height between adjacent frames, which is 27 px on a 900 px figure, and the hips reverse direction at most once. An idle allows 5 px; a block is allowed this much and no more.",
+   "class_target_px": {"hips_step_max": 27, "legs_step_max": 27, "hips_reversals_max": 1}
+  },
+  "HIT": {
+   "class": "hit",
+   "frames": 3,
+   "brief": "impact, recoil, partial recovery",
+   "context": "one displacement and a return: the blow lands, the body is driven back along one line, and he recovers partway toward his stance. Exactly one direction change in the body and no oscillation, because a second reversal reads as a shake rather than a hit. The spear stays gripped two-handed through the whole displacement.",
+   "phases": ["impact", "recoil", "recover"],
+   "class_requirement": "the hips reverse direction exactly once and no more; travel size is not gated on a hit, so the displacement may be large and the return is what makes it a hit",
+   "class_target_px": {"hips_reversals_max": 1}
+  },
+  "JUMP": {
+   "class": "jump",
+   "frames": 6,
+   "brief": "crouch, launch, rise",
+   "context": "up and down in one arc: he crouches, launches, rises, reaches an apex, descends and lands. This is the one class where large travel is correct, so the vertical travel is not limited; what is limited is that the arc turns round at most twice. The feet leave the ground line and come back to it by the last frame.",
+   "phases": ["crouch", "launch", "rise", "apex", "descend", "land"],
+   "class_requirement": "the hips and legs each reverse direction at most twice: up, then down, with one settle allowed at the take-off or the landing. Travel is not gated.",
+   "class_target_px": {"hips_reversals_max": 2, "legs_reversals_max": 2}
+  }
+ },
+ "verification": "after drawing: band_motion.report + verdict on the strip against the row's class, the clip gate at zero cells with the 2 px margin, exactly one spear gripped in both hands on every frame, and figure height against the family target. A pass obtained by re-scaling a clipped cell does not count (docs/motion_and_identity_spec.md section 14).",
+ "prompts_dir": "NERO/prompts/frames/void_spear_redraw"
+}
