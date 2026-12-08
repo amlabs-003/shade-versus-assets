@@ -66,6 +66,7 @@ BAND_FRACTIONS = (
     ("hips", 0.39, 0.55),
     ("legs", 0.55, 1.00),
 )
+MAX_ALIGN_PX = 160
 PRIMARY = "hips"
 GATED_BANDS = ("hips", "legs")
 MASS_DEVIATION = 0.20
@@ -506,6 +507,139 @@ def figure_heights(path, frames):
     for i in range(frames):
         box = figure_box(a[:, i * w:(i + 1) * w, 3])
         out.append((box[3] - box[1] + 1) if box else None)
+    return out
+
+
+def body_mask(frame, family=None, grow=6):
+    """(mask, how) of the body in one frame, with the weapon taken out.
+
+    The weapon is removed because the alignment reference and the bands must not follow a spear
+    whose angle changes from frame to frame: that is the defect this measure exists to remove.
+    """
+    from scipy import ndimage as ndi
+    try:
+        import hand_locator as HL
+    except Exception:
+        HL = None
+    fig = frame[:, :, 3] >= ALPHA_MIN
+    if HL is not None:
+        try:
+            geo = HL.weapon_component(frame, name=family)
+            W = ndi.binary_dilation(geo['W'], iterations=grow)
+            cand = fig & ~W
+            if cand.sum() > 0.05 * fig.sum():
+                return _largest(cand), 'weapon removed'
+            return fig, 'weapon removal left too little, the body mask is the figure mask'
+        except Exception as e:
+            return fig, 'weapon finder refused (%s), the body mask is the figure mask' % type(e).__name__
+    return fig, 'no weapon finder, the body mask is the figure mask'
+
+
+def align_offset(ref_mask, mask, max_shift=MAX_ALIGN_PX):
+    """Integer column shift that puts this mask onto the reference, by least disagreement.
+
+    Translation only: a render places the character where it placed it, and a paste re-centres on
+    whatever the content box held. Both are shifts. Nothing here rotates or scales, so a pose that
+    really moved still moves.
+    """
+    best, best_shift = None, 0
+    h, w = mask.shape
+    for d in range(-max_shift, max_shift + 1):
+        moved = np.zeros_like(mask)
+        if d >= 0:
+            moved[:, d:w] = mask[:, 0:w - d]
+        else:
+            moved[:, 0:w + d] = mask[:, -d:w]
+        score = int(np.logical_xor(ref_mask, moved).sum())
+        if best is None or score < best:
+            best, best_shift = score, d
+    return best_shift
+
+
+def align_frames(frames, family=None):
+    """([aligned frames], [shift per frame], reference note)."""
+    masks, notes = [], []
+    for fr in frames:
+        m, note = body_mask(fr, family)
+        masks.append(m)
+        notes.append(note)
+    # the reference is the median area silhouette: a frame whose body is half out of the canvas is
+    # then not the thing everything else is matched to
+    areas = [int(m.sum()) for m in masks]
+    order = np.argsort(areas)
+    ref = masks[order[len(order) // 2]]
+    shifts = [0 if i == order[len(order) // 2] else align_offset(ref, m) for i, m in enumerate(masks)]
+    out = []
+    for fr, d in zip(frames, shifts):
+        g = np.zeros_like(fr)
+        w = fr.shape[1]
+        if d >= 0:
+            g[:, d:w, :] = fr[:, 0:w - d, :]
+        else:
+            g[:, 0:w + d, :] = fr[:, -d:w, :]
+        out.append(g)
+    return out, shifts, sorted(set(notes))
+
+
+def strip_series_aligned(path, frames, family=None):
+    """strip_series_body on registration-aligned frames, plus the shifts and the foot slide.
+
+    foot_slide_px is the largest horizontal move of a frame's own ground contact reference between
+    consecutive frames. A band centroid after alignment cannot see a planted foot sliding, and this
+    can, so it is reported as its own quantity rather than folded into the bands.
+    """
+    a, w = _frames(path, frames)
+    raw = [a[:, i * w:(i + 1) * w, :] for i in range(frames)]
+    aligned, shifts, notes = align_frames(raw, family)
+    pairs, boxes, groups = [], [], []
+    for fr in aligned:
+        box, note = frame_body_box(fr, family)
+        boxes.append(box)
+        pairs.append(frame_series(fr, box))
+        groups.append(contact_groups(fr[:, :, 3]))
+    # the foot is tracked as one group carried forward by nearest column, not re-picked as "the
+    # lowest" every frame: a reference that can jump between groups reports the jump as a slide
+    supports = []
+    prev = None
+    for gs in groups:
+        if not gs:
+            supports.append(None)
+            continue
+        pick = gs[0] if prev is None else min(gs, key=lambda g: abs(g[0] - prev))
+        prev = pick[0]
+        supports.append(pick[0])
+    series = [q[0] for q in pairs]
+    masses = [q[1] for q in pairs]
+    bad = contaminated(masses)
+    for i, bands in bad.items():
+        for name in bands:
+            series[i][name] = None
+    slides = [None if (a is None or b is None) else abs(b - a) for a, b in zip(supports, supports[1:])]
+    return (series, masses, bad, boxes, supports, shifts, slides, sorted(set(notes)))
+
+
+def report_aligned(path, frames, family=None, loop=True):
+    """The governing report: bands on the body box of registration-aligned frames."""
+    ser, masses, bad, boxes, supports, shifts, slides, notes = strip_series_aligned(path, frames, family)
+    hs = [b[3] - b[1] + 1 for b in boxes if b]
+    hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
+    out = {}
+    for name, _, _ in BAND_FRACTIONS:
+        st = stats([f[name] for f in ser], loop=loop)
+        st["mass_px"] = [int(m[name]) for m in masses]
+        st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
+        st["figure_height_px"] = hmed
+        st["alpha_min"] = ALPHA_MIN
+        st["canvas"] = canvas_of(path, frames)
+        st["box"] = "body"
+        st["measure"] = "band centroid on frames aligned to the body silhouette by translation only"
+        st["align_shift_px"] = shifts
+        st["support_px"] = [None if v is None else round(v, 1) for v in supports]
+        out[name] = st
+    foot = [v for v in slides if v is not None]
+    out["_align"] = {"shifts_px": shifts, "how": notes, "height_median_px": hmed, "boxes": boxes,
+                     "foot_slide_px": round(max(foot), 1) if foot else None,
+                     "foot_slide_per_step_px": [None if v is None else round(v, 1) for v in slides]}
     return out
 
 
