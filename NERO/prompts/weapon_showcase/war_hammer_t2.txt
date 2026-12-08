@@ -19,6 +19,9 @@ facial features. Never invent a face, a glow inside the chest, or a flame where 
 none. The reference image is the authority for construction, not this description.
 Hands are black plated gauntlets with gold fracture lines, fingers segmented in plate, no bare skin
 anywhere: the figure is fully armoured and a bare hand breaks identity on every frame.
+The head is a deep hood pulled forward, the face entirely in shadow: no face visible, no eyes, no
+horns, no crest, no helm visor, and no visible helmet under the hood. A helm, a horn or a lit face is
+identity drift, not a detail.
 
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no

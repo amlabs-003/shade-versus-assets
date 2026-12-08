@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Audit one delivered animation row against the rig contract and its pose profile.
+
+Structural checks are pass/fail. The profile checks are measurements printed for a
+human to judge, because a sheet cannot prove which hand is where.
+
+Usage:
+  python3 NERO/tools/audit_row.py --family doom_axe --anim IDLE
+  python3 NERO/tools/audit_row.py --family doom_axe --anim IDLE --sheet PATH --preview /downloads/x.png
+"""
+import argparse, glob, json, os, sys
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+N = os.path.join(ROOT, "NERO")
+sys.path.insert(0, HERE)
+import nero_data as D
+import limb_spec
+
+FRAME = 1024
+BASELINE = 968
+CROWN = 68
+CHAR_H = CROWN - BASELINE  # negative: crown above the sole
+ALPHA_MIN = 24
+EDGE_MARGIN = 6
+AIRBORNE = ("JUMP", "FALL")
+
+
+def expected_frames():
+    rig = json.load(open(os.path.join(N, "manifests/rig_manifest.json")))
+    return {a["animation"]: a["frames"] for a in rig["animation_frame_counts"]}
+
+
+def find_sheet(family, anim):
+    pat = os.path.join(N, "anim", family, f"anim_{family}_{anim}_*x1024_v01.png")
+    hits = sorted(glob.glob(pat))
+    return hits[-1] if hits else None
+
+
+def slices(path):
+    im = Image.open(path).convert("RGBA")
+    w, h = im.size
+    n = w // FRAME
+    return [np.array(im.crop((i * FRAME, 0, (i + 1) * FRAME, h))) for i in range(n)], (w, h), n
+
+
+def frame_facts(a):
+    alpha = a[:, :, 3]
+    mask = alpha >= ALPHA_MIN
+    ys, xs = np.where(mask)
+    if len(xs) == 0:
+        return dict(empty=True)
+    bbox = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
+    return dict(
+        empty=False, bbox=bbox, width=bbox[2] - bbox[0] + 1, height=bbox[3] - bbox[1] + 1,
+        top=bbox[1], sole=bbox[3], left=bbox[0], right=bbox[2],
+        cx=float(xs.mean()), cy=float(ys.mean()),
+        cover=float(mask.mean()), opaque=float((alpha >= 200).mean()),
+        mask=mask, alpha=alpha,
+    )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--family", required=True)
+    ap.add_argument("--anim", required=True)
+    ap.add_argument("--sheet")
+    ap.add_argument("--preview")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    fam, anim = args.family, args.anim
+    fails, notes, rows = [], [], []
+    want = expected_frames().get(anim)
+    path = args.sheet or find_sheet(fam, anim)
+
+    if not path or not os.path.exists(path):
+        fails.append(f"no sheet at NERO/anim/{fam}/anim_{fam}_{anim}_<n>x1024_v01.png")
+        print("\n".join(f"FAIL {f}" for f in fails))
+        return 1
+
+    frames, (w, h), n = slices(path)
+    name = os.path.basename(path)
+    expect_name = f"anim_{fam}_{anim}_{n}x1024_v01.png"
+    if name != expect_name:
+        fails.append(f"name {name} does not match {expect_name}")
+    if h != FRAME:
+        fails.append(f"sheet height {h}, expected {FRAME}")
+    if want is not None and n != want:
+        fails.append(f"sheet holds {n} frames, manifest says {want} for {anim}")
+
+    for i, a in enumerate(frames):
+        f = frame_facts(a)
+        tag = f"f{i + 1}"
+        if f.get("empty"):
+            fails.append(f"{tag}: fully transparent frame")
+            continue
+        rows.append(dict(frame=i + 1, top=f["top"], sole=f["sole"], height=f["height"],
+                         left=f["left"], right=f["right"], cx=round(f["cx"], 1),
+                         cy=round(f["cy"], 1), cover=round(f["cover"], 4)))
+        if min(f["left"], f["top"], FRAME - 1 - f["right"], FRAME - 1 - f["sole"]) < EDGE_MARGIN:
+            fails.append(f"{tag}: subject touches the frame edge "
+                         f"(l{f['left']} t{f['top']} r{f['right']} b{f['sole']})")
+        if f["top"] > CROWN + 40 or f["top"] < CROWN - 40:
+            notes.append(f"{tag}: crown at y={f['top']}, rig crown is y={CROWN} "
+                         f"(+/-40 allowed)")
+        if anim not in AIRBORNE and abs(f["sole"] - BASELINE) > 12:
+            fails.append(f"{tag}: sole at y={f['sole']}, baseline is y={BASELINE}")
+        if not (0.06 <= f["cover"] <= 0.60):
+            notes.append(f"{tag}: silhouette covers {f['cover']:.1%} of the frame, unusual")
+
+    # duplicate poses: near-identical alpha masks
+    dups = []
+    for i in range(len(frames)):
+        for j in range(i + 1, len(frames)):
+            mi, mj = rows[i], rows[j]
+            if abs(mi["cx"] - mj["cx"]) < 6 and abs(mi["cy"] - mj["cy"]) < 6:
+                a = frames[i][:, :, 3] >= ALPHA_MIN
+                b = frames[j][:, :, 3] >= ALPHA_MIN
+                diff = float(np.logical_xor(a, b).mean())
+                if diff < 0.01:
+                    dups.append((i + 1, j + 1, round(diff, 4)))
+    for i, j, d in dups:
+        fails.append(f"f{i} and f{j} are the same pose (silhouette differs by {d:.2%})")
+
+    # row motion and weapon-side extents, for judging against the profile
+    if len(rows) >= 2:
+        dx = rows[-1]["cx"] - rows[0]["cx"]
+        dtop = rows[-1]["top"] - rows[0]["top"]
+        notes.append(f"body centroid moves {dx:+.1f} px across the row, crown {dtop:+.1f} px")
+
+    # the weapon side: topmost pixel of the far half, and the extreme reach of the silhouette
+    weapon = []
+    for i, a in enumerate(frames):
+        alpha = a[:, :, 3]
+        mask = alpha >= ALPHA_MIN
+        if not mask.any():
+            continue
+        upper = mask[: max(1, BASELINE - 40)]
+        ys, xs = np.where(upper)
+        top_x = int(xs[np.argmin(ys)])
+        weapon.append(dict(frame=i + 1, top_x=top_x, top_y=int(ys.min()),
+                           leftmost=int(xs.min()), rightmost=int(xs.max())))
+    if weapon:
+        notes.append("weapon-side extreme per frame: "
+                     + ", ".join(f"f{w['frame']} x={w['top_x']} y={w['top_y']}" for w in weapon))
+
+    prof = None
+    if fam in limb_spec.AXE_FAMILIES:
+        p = limb_spec.profile(anim, fam)
+        prof = dict(hands=p["hands"], haft=p["haft"], wy=p["wy"], floor=p["floor"],
+                    edge=limb_spec.edge_faces(anim))
+        notes.append(f"profile: {prof['hands']} hand(s), haft {prof['haft'][0]:+.0f} to "
+                     f"{prof['haft'][1]:+.0f} deg, head y {prof['wy'][0]:.0f} to {prof['wy'][1]:.0f} px "
+                     f"above the ground, floor {prof['floor']} px, edge {prof['edge']}")
+        if prof["edge"] == limb_spec.EDGE_AWAY:
+            behind = [w for w in weapon if w["top_x"] < 512]
+            if weapon and len(behind) < max(1, len(weapon) // 2):
+                notes.append("rest row but the highest point sits in front of the body centre on "
+                             "most frames, worth a look")
+        else:
+            lead = [w for w in weapon if w["top_x"] > 512]
+            if weapon and not lead:
+                notes.append("guard row but the weapon never crosses in front of the body centre")
+
+    if args.preview and frames:
+        strip = Image.new("RGBA", (len(frames) * 256, 256), (255, 255, 255, 255))
+        for i, a in enumerate(frames):
+            im = Image.fromarray(a).resize((256, 256), Image.LANCZOS)
+            bg = Image.new("RGBA", (256, 256), (255, 255, 255, 255))
+            bg.alpha_composite(im)
+            strip.paste(bg, (i * 256, 0))
+        strip.save(args.preview)
+
+    out = dict(family=fam, anim=anim, sheet=path, frames=n, expected=want,
+               fails=fails, notes=notes, frames_detail=rows, profile=prof)
+    if args.json:
+        print(json.dumps(out, indent=2))
+    else:
+        print(f"{fam} {anim}: {n} frames, sheet {name}")
+        for f in fails:
+            print(f"FAIL {f}")
+        if not fails:
+            print("structural: pass")
+        for nt in notes:
+            print(f"note {nt}")
+        if args.preview:
+            print(f"preview {args.preview}")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

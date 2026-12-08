@@ -41,8 +41,9 @@ FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
 # fixed header: identity and surface rules in as few words as will hold. The grip and blade clauses
 # are the family's own, because a haft grip is wrong for the claws and for the staff.
 HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, "
-            "flat painted, no cel lines. Hands are black plated gauntlets with gold fracture lines, "
-            "fingers segmented in plate, no bare skin anywhere. ")
+            "flat painted, no cel lines. Head: deep hood pulled forward, face entirely in shadow, "
+            "no face, no eyes, no horns, no crest, no visor, no helmet under the hood. "
+            "Hands: black plated gauntlets, gold fracture lines, fingers segmented, no bare skin. ")
 
 AXE_GRIP_TWO = ("Grip: both hands closed around the haft, haft behind the fingers and in front of the "
                 "palm, every finger curled over the front, both thumbs on the near side, axe head below "
@@ -62,8 +63,8 @@ BLADE_TRAVEL = ("Blade: edge faces the direction the figure faces, right of fram
 BLADE_AWAY = ("Blade: edge faces up and away from the body, never toward the neck or the back of the "
               "head. ")
 BLADE_CLAW = ("Blade: the blades point the way the hand faces, never through the palm. ")
-IDENTITY = ("Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, "
-            "shins, torn skirt, shadowed face.")
+IDENTITY = ("Identity: black plate, gold cracks, red near rim, violet far rim, spiked "
+            "pauldron, shins, torn skirt.")
 
 
 def grip_for(fam_id, hands):

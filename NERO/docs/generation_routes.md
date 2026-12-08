@@ -171,7 +171,7 @@ python3 NERO/tools/build_prompts_compact.py          # writes prompts/compact/fr
 python3 NERO/tools/build_prompts_compact.py --check   # stats and the four-row proof only
 ```
 
-Current distribution across all 320 frames: min 859, median 1056, max 1102 characters, none over
+Current distribution across all 320 frames: min 950, median 1147, max 1193 characters, none over
 the 1,200 limit, and every frame carries all eleven pose channels plus the gauntlet and edge clauses. The four-row proof (Doom Axe IDLE and
 ATTACK_1, War Claws WALK and SPECIAL_ATTACK) compares the compact numbers against the full prompt on
 disk frame by frame: zero frames differ.
@@ -232,6 +232,10 @@ prompts now.
 
 - Every prompt, all four families, carries the gauntlet clause: hands are black plated gauntlets with
   gold fracture lines, fingers segmented in plate, no bare skin anywhere.
+- Every prompt carries the head clause: a deep hood pulled forward with the face entirely in shadow,
+  no face, no eyes, no horns, no crest, no visor and no helmet under the hood. A generated guard frame
+  came back with a horned conical helm and a face plate, which is identity drift and reads as a
+  different character.
 - The axe and hammer idle says the rear hand is free and held as a relaxed closed fist at the side,
   fingers not splayed. Other animations are unchanged.
 
