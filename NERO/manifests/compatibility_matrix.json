@@ -58,6 +58,7 @@
           "RUN",
           "BLOCK",
           "HIT",
+          "ATTACK_1",
           "JUMP",
           "FALL",
           "GET_UP",
@@ -65,11 +66,10 @@
           "VICTORY"
         ],
         "missing": [
-          "ATTACK_1",
           "ATTACK_2",
           "SPECIAL_ATTACK"
         ],
-        "frames_delivered": 56,
+        "frames_delivered": 62,
         "frames_contracted": 80,
         "playable": false
       },
@@ -119,9 +119,10 @@
       },
       {
         "weapon_family": "doom_axe",
-        "delivered": [],
+        "delivered": [
+          "IDLE"
+        ],
         "missing": [
-          "IDLE",
           "WALK",
           "RUN",
           "BLOCK",
@@ -135,7 +136,7 @@
           "DEATH",
           "VICTORY"
         ],
-        "frames_delivered": 0,
+        "frames_delivered": 6,
         "frames_contracted": 80,
         "playable": false
       },

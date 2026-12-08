@@ -10,8 +10,8 @@
   },
   "counts": {
     "assets_total": 197,
-    "delivered": 67,
-    "planned": 130,
+    "delivered": 69,
+    "planned": 128,
     "by_category": {
       "animation_sheet": 104,
       "armor": 15,
@@ -21,7 +21,7 @@
       "weapon": 24
     },
     "by_category_delivered": {
-      "animation_sheet": 25,
+      "animation_sheet": 27,
       "armor": 15,
       "character_base": 3,
       "effect": 0,
@@ -1307,7 +1307,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 3483568
+        "bytes": 3479814
       }
     },
     {
@@ -1326,7 +1326,7 @@
         "width": 8192,
         "height": 1024,
         "frame_count": 8,
-        "bytes": 4518781
+        "bytes": 4509456
       }
     },
     {
@@ -1681,7 +1681,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 2577900
+        "bytes": 2577812
       }
     },
     {
@@ -1700,7 +1700,7 @@
         "width": 8192,
         "height": 1024,
         "frame_count": 8,
-        "bytes": 3390395
+        "bytes": 3390344
       }
     },
     {
@@ -1719,7 +1719,7 @@
         "width": 8192,
         "height": 1024,
         "frame_count": 8,
-        "bytes": 4151481
+        "bytes": 4151468
       }
     },
     {
@@ -1738,7 +1738,7 @@
         "width": 4096,
         "height": 1024,
         "frame_count": 4,
-        "bytes": 2385464
+        "bytes": 2385450
       }
     },
     {
@@ -1757,7 +1757,7 @@
         "width": 3072,
         "height": 1024,
         "frame_count": 3,
-        "bytes": 1594549
+        "bytes": 1594526
       }
     },
     {
@@ -1769,10 +1769,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Void Spear ATTACK_1 sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 2837092
+      }
     },
     {
       "id": "anim_void_spear_ATTACK_2",
@@ -1818,7 +1823,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 1968628
+        "bytes": 1968578
       }
     },
     {
@@ -1837,7 +1842,7 @@
         "width": 4096,
         "height": 1024,
         "frame_count": 4,
-        "bytes": 1275519
+        "bytes": 1275486
       }
     },
     {
@@ -1856,7 +1861,7 @@
         "width": 5120,
         "height": 1024,
         "frame_count": 5,
-        "bytes": 1667319
+        "bytes": 1667308
       }
     },
     {
@@ -1875,7 +1880,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 1731025
+        "bytes": 1730967
       }
     },
     {
@@ -1894,7 +1899,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 1541227
+        "bytes": 1541123
       }
     },
     {
@@ -1913,7 +1918,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 2019800
+        "bytes": 2019811
       }
     },
     {
@@ -1932,7 +1937,7 @@
         "width": 8192,
         "height": 1024,
         "frame_count": 8,
-        "bytes": 3130505
+        "bytes": 3130391
       }
     },
     {
@@ -1951,7 +1956,7 @@
         "width": 8192,
         "height": 1024,
         "frame_count": 8,
-        "bytes": 4291327
+        "bytes": 4291827
       }
     },
     {
@@ -1970,7 +1975,7 @@
         "width": 4096,
         "height": 1024,
         "frame_count": 4,
-        "bytes": 1950662
+        "bytes": 1963261
       }
     },
     {
@@ -1989,7 +1994,7 @@
         "width": 3072,
         "height": 1024,
         "frame_count": 3,
-        "bytes": 1475374
+        "bytes": 1475431
       }
     },
     {
@@ -2008,7 +2013,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 2781036
+        "bytes": 2789477
       }
     },
     {
@@ -2027,7 +2032,7 @@
         "width": 8192,
         "height": 1024,
         "frame_count": 8,
-        "bytes": 3004277
+        "bytes": 3023809
       }
     },
     {
@@ -2046,7 +2051,7 @@
         "width": 10240,
         "height": 1024,
         "frame_count": 10,
-        "bytes": 3716965
+        "bytes": 3716768
       }
     },
     {
@@ -2065,7 +2070,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 1774023
+        "bytes": 1774125
       }
     },
     {
@@ -2084,7 +2089,7 @@
         "width": 4096,
         "height": 1024,
         "frame_count": 4,
-        "bytes": 1492086
+        "bytes": 1501863
       }
     },
     {
@@ -2103,7 +2108,7 @@
         "width": 5120,
         "height": 1024,
         "frame_count": 5,
-        "bytes": 1777321
+        "bytes": 1777342
       }
     },
     {
@@ -2122,7 +2127,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 2421013
+        "bytes": 2430281
       }
     },
     {
@@ -2141,7 +2146,7 @@
         "width": 6144,
         "height": 1024,
         "frame_count": 6,
-        "bytes": 1621550
+        "bytes": 1621467
       }
     },
     {
@@ -2335,10 +2340,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Doom Axe IDLE sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 2143718
+      }
     },
     {
       "id": "anim_doom_axe_WALK",

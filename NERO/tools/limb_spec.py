@@ -135,7 +135,12 @@ AXE_OVERRIDES = {
     "IDLE": dict(hands=1, haft=(-34.0, -26.0), wx=(-280.0, -180.0), wy=(745.0, 790.0),
                  floor=740, lead_offset=130.0,
                  lead_anchor=dict(x=(44.0, -6.0), y=(668.0, 646.0))),
-    "WALK": dict(hands=2, haft=(12.0, 26.0), wx=(150.0, 320.0), wy=(670.0, 770.0), floor=660),
+    # the approved master carries the axe up and behind the shoulder: its own box on the 1024
+    # canvas is (270,126,433,255) against an axis at 512, which is wx -242 to -79, not in front of
+    # the body. Eight frames were drawn chasing a carry the reference does not have before this.
+    # A rock of 26 px rather than 170: a heavy axe on a shoulder does not swing a hand and a half
+    # while walking.
+    "WALK": dict(hands=2, haft=(12.0, 26.0), wx=(-164.0, -138.0), wy=(764.0, 778.0), floor=660),
     "RUN": dict(hands=2, haft=(16.0, 30.0), wx=(170.0, 360.0), wy=(680.0, 790.0), floor=660),
     "BLOCK": dict(hands=2, haft=(22.0, 34.0), wx=(190.0, 280.0), wy=(720.0, 810.0), floor=680),
     "HIT": dict(hands=2, haft=(-4.0, 22.0), wx=(120.0, 300.0), wy=(620.0, 750.0), floor=600),
