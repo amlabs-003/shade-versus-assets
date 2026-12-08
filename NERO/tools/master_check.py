@@ -3,10 +3,11 @@
 
 The checks are the ones that stop a defect from being baked into a reference sheet:
 
-  prompts    the prompt set the frames are built from matches limb_spec and the compact set matches
-             the full prompts. A frame drawn from a stale prompt is drawn from numbers nobody
-             checked, so this runs with the frame checks rather than beside them: a row cannot pass
-             master_check while its prompts are out of step
+  prompts    the prompt set the frames are built from matches limb_spec, the compact set matches the
+             full prompts, and a derived hand or blade head matches the joints it came from. A frame
+             drawn from a stale prompt is drawn from numbers nobody checked, so this runs with the
+             frame checks rather than beside them: a row cannot pass master_check while its prompts
+             are out of step
 
   ground     the ground is white: every corner and the whole border ring within a small tolerance of
              white, so a grey or cream background cannot pass as a sheet
@@ -145,18 +146,23 @@ def check_frame(rgb):
 def check_prompt_set():
     """The prompt set has to be in step with the spec before any frame is judged.
 
-    Two things are checked, both off disk: every full prompt against limb_spec and its stamped hash,
-    and every compact prompt against the full prompt it is built from. This is the same lint as
-    check_prompt_numbers.py, called here so it cannot be the check nobody ran.
+    Three things are checked, all off disk: every full prompt against limb_spec and its stamped hash,
+    every compact prompt against the full prompt it is built from, and the hand and blade head the
+    weapons lane derives recomputed from the row's own joints and compared with the stated value. This
+    is the same lint as check_prompt_numbers.py, called here so it cannot be the check nobody ran.
     """
     checked, bad = prompts_lint.check_all()
     compact_checked, compact_bad = prompts_lint.check_compact()
+    derived_checked, derived_bad = prompts_lint.check_derived()
     problems = [f"frame prompt {f[0]}/{f[1]}: {f[2]} is {f[3]}, spec says {f[4]}" for f in bad[:10]]
     problems += [f"compact prompt {f[0]}/{f[1]}: {f[2]} {f[3]} {f[4]}" for f in compact_bad[:10]]
-    return dict(ok=not (bad or compact_bad),
+    problems += [f"derived value {f[0]}/{f[1]}: {f[2]} stated {f[3]}, derived {f[4]}"
+                 for f in derived_bad[:10]]
+    return dict(ok=not (bad or compact_bad or derived_bad),
                 spec_hash=prompts_lint.L.fingerprint(),
                 frames_checked=checked, frame_mismatches=len(bad),
                 compact_checked=compact_checked, compact_mismatches=len(compact_bad),
+                derived_checked=derived_checked, derived_mismatches=len(derived_bad),
                 problems=problems)
 
 
@@ -207,7 +213,7 @@ def main():
     else:
         print(f"{'PASS' if prompt_res['ok'] else 'FAIL'} prompt set "
               f"({prompt_res['frames_checked']} full, {prompt_res['compact_checked']} compact, "
-              f"limb_spec {prompt_res['spec_hash']})")
+              f"{prompt_res['derived_checked']} derived, limb_spec {prompt_res['spec_hash']})")
         for problem in prompt_res["problems"]:
             print(f"  fail: {problem}")
         for r in results:
