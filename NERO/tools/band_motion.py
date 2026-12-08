@@ -60,6 +60,47 @@ PRIMARY = "hips"
 GATED_BANDS = ("hips", "legs")
 MASS_DEVIATION = 0.20
 
+# Per-class rules. Each entry says whether its numbers come from what the animation must do or
+# from what we have shipped, because those two age differently: a requirement holds until the
+# animation changes, a calibration holds until a better row exists. See docs/MOTION_GATE.md.
+CLASS_RULES = {
+    "idle": {
+        "gated": {
+            "legs": {"max_step_px": 5, "reason": "the feet are planted in an idle, so the legs do not move at all"},
+            "hips": {"max_step_px": 5, "reason": "the body's weight does not shift in an idle"},
+        },
+        "counted": {
+            "head": {"max_reversals": 1, "reason": "a breath goes out and comes back, which is one direction change"},
+            "shoulder": {"max_reversals": 1, "reason": "same as the head: the breath carries the shoulder with it"},
+        },
+        "derived_from": "the requirement of the animation, not from any shipped row. An idle whose legs move is not an idle with a tolerance problem",
+    },
+    "walk": {
+        "gated": {
+            "hips": {"max_step_px": 30, "reason": "the walk class band main ruled on 2026-12-09"},
+            "legs": {"max_step_px": 30, "reason": "same band"},
+        },
+        "counted": {},
+        "derived_from": "calibrated on doom_axe WALK v01, the only drawn walk with a trustworthy measurement (hips worst step 22.6, legs 10.8)",
+    },
+    "run": {
+        "gated": {
+            "hips": {"max_step_px": 30, "reason": "walk class band, provisional for run"},
+            "legs": {"max_step_px": 30, "reason": "walk class band, provisional for run"},
+        },
+        "counted": {},
+        "derived_from": "not calibrated: no drawn run row has a trustworthy measurement yet",
+    },
+    "attack": {
+        "gated": {
+            "hips": {"max_step_px": 60, "reason": "the 60 px band the library already uses"},
+            "legs": {"max_step_px": 60, "reason": "same band"},
+        },
+        "counted": {},
+        "derived_from": "the existing library band, not recalibrated",
+    },
+}
+
 
 def figure_box(alpha):
     """(x0, y0, x1, y1) of every pixel over ALPHA_MIN, or None for an empty frame."""
@@ -161,6 +202,29 @@ def report(path, frames):
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         out[name] = st
+    return out
+
+
+def verdict(row_class, res):
+    """Pass or fail a row against its class rules, with the reason for each rule."""
+    rules = CLASS_RULES.get(row_class)
+    if rules is None:
+        return {"class": row_class, "known": False}
+    out = {"class": row_class, "known": True, "derived_from": rules["derived_from"], "checks": [], "passes": True}
+    for band, rule in rules["gated"].items():
+        st = res.get(band, {})
+        val = st.get("worst_step_px")
+        ok = st.get("available") and val is not None and val <= rule["max_step_px"]
+        out["checks"].append({"band": band, "kind": "step", "value_px": val,
+                              "max_px": rule["max_step_px"], "pass": bool(ok), "reason": rule["reason"]})
+        out["passes"] = out["passes"] and bool(ok)
+    for band, rule in rules["counted"].items():
+        st = res.get(band, {})
+        val = st.get("reversals")
+        ok = st.get("available") and val is not None and val <= rule["max_reversals"]
+        out["checks"].append({"band": band, "kind": "reversals", "value": val,
+                              "max": rule["max_reversals"], "pass": bool(ok), "reason": rule["reason"]})
+        out["passes"] = out["passes"] and bool(ok)
     return out
 
 
