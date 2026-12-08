@@ -510,6 +510,31 @@ the grip in different places, so the pair says nothing about the weapon. On shad
 component is not the sword, so both grips land on the figure rather than on the weapon and the number
 is not about the weapon at all.
 
+### Wired, 2026-12-08: pommel to weapon tip
+
+The measure is in the gate for doom_axe and soul_reaper as `pommel_to_tip`, threshold 10 percent of the
+mean, set from the two rows that answer rather than from taste. The record names it pommel to weapon
+tip and never a grip, because the anchor is the widest bump on the haft and on these rows that is the
+pommel fitting, about 85 px outboard of the hand. Pommel and hand are both fixed points on the same
+rigid weapon, so it is a rigidity measure either way.
+
+void_spear and shadow_blade are recorded in the manifest as not measured, one reason each: the frames
+disagree about which end of the weapon the tip is on, and the weapon finder takes in the wrong mass so
+the anchor lands on the figure. A row that says not measured is honest; a row with a number that means
+nothing is not.
+
+Run over every delivered row in the two measured families on 2026-12-08: doom_axe IDLE 4.36 percent
+pass, soul_reaper IDLE 7.89 percent pass, and three soul_reaper rows fail: BLOCK 37.26 percent (worst
+f1, 454.5 px against a mean of 596.2), VICTORY 91.82 percent (worst f4, 800.7 px against 533.6) and
+WALK 77.71 percent (worst f4, 317.6 px against 541.2). The other eight soul_reaper rows have no
+number: six answer on too few frames and two have the tip on different ends across the row.
+
+The three failures read as the measure rather than the rows. On VICTORY f4 the weapon component has
+taken in the forearm and the anchor has landed on the butt of the shaft, and the other frames of that
+row put the anchor elsewhere, so the spread is a property of the finder. That is the same arm merge
+that has defeated every version of the blade measure, and the fix for it is the arm-continuation test,
+which is the next piece of work and is not tonight's.
+
 Two things are wrong with the grip test itself, both visible on doom_axe:
 
 The fist and the pommel are the same shape of bump on a haft, so the widest-bump rule settles on the

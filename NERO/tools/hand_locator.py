@@ -553,8 +553,8 @@ def weapon_stations(geo, step=2.0):
     return out, t0, t1
 
 
-def grip_point(a, name=None, reach=3.0, bare=1.35, span=50.0, min_hand=2.0):
-    """The grip, from what a grip is rather than from the shape of one hand.
+def haft_anchor(a, name=None, reach=3.0, bare=1.35, span=50.0, min_hand=2.0):
+    """The anchor on the haft, from what a hand on a haft is rather than from the shape of one hand.
 
     A grip is a station along the weapon where the figure's silhouette is a bump on the shaft and no
     more: the body core lies on one side of it only, the bump is no wider than a hand on that shaft,
@@ -609,14 +609,16 @@ def grip_point(a, name=None, reach=3.0, bare=1.35, span=50.0, min_hand=2.0):
                 stations=len(st), t_span=(t0, t1), geo=geo)
 
 
-def grip_to_tip(a, name=None):
-    """Grip to tip in pixels: the farthest weapon pixel from the grip, with no half-plane.
+def anchor_to_tip(a, name=None):
+    """Pommel to tip in pixels: the farthest weapon pixel from the haft anchor, with no half-plane.
 
     A weapon carried across the body, the axe over the shoulder being the case in hand, puts its head
     behind the body core, so a rule that looks away from the core finds the pommel instead. The
-    farthest point on the weapon itself needs no such assumption.
+    farthest point on the weapon itself needs no such assumption. The anchor is the widest bump on
+    the haft, which on the delivered rows is the pommel fitting rather than the hand; pommel and hand
+    are both fixed points on the same rigid weapon, so the distance is a rigidity measure either way.
     """
-    g = grip_point(a, name=name)
+    g = haft_anchor(a, name=name)
     W = g["geo"]["W"]
     ys, xs = np.where(W)
     d = np.hypot(xs - g["point"][0], ys - g["point"][1])

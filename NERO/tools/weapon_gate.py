@@ -285,6 +285,73 @@ def figure_span(a):
     return float(ys.max() - ys.min())
 
 
+def rigidity_spec(family):
+    """The rigidity measure recorded for a family, or None when the manifest says nothing about it."""
+    try:
+        man = json.load(open(GATE_MANIFEST))
+    except Exception:
+        return None
+    rig = man.get("rigidity") or {}
+    fam = (rig.get("families") or {}).get(family)
+    if fam is None:
+        return None
+    if not fam.get("measured"):
+        return dict(measure="not_measured", name=rig.get("name"), reason=fam.get("reason"))
+    return dict(measure=rig.get("measure"), name=rig.get("name"), tolerance=float(rig["tolerance"]),
+                note=rig.get("note"), measured_spread=fam.get("measured_spread"))
+
+
+def pommel_to_tip_row(frames, spec):
+    """Pommel to weapon tip: one distance in pixels per frame, and the spread of the row.
+
+    Pommel and hand are both fixed points on the same rigid weapon, so this is a rigidity measure
+    either way. The anchor the finder settles on is the widest bump on the haft, which on the
+    delivered rows is the pommel fitting, and the record names the measure for what it is.
+
+    A row is measured only when at least half its frames answer and every answering frame puts the
+    tip on the same end of the weapon. A row that fails either is recorded as not measured with the
+    reason, because a number whose end flips between frames is not about the weapon.
+    """
+    tol = float(spec["tolerance"])
+    per, vals, ends = [], [], []
+    for i, a in enumerate(frames):
+        try:
+            r = HL.anchor_to_tip(a, name="f%d" % (i + 1))
+        except HL.Refuse as e:
+            per.append(dict(frame=i + 1, measured=False, refusal=e.record.get("code"),
+                            detail=e.record.get("detail")))
+            continue
+        except Exception as e:
+            per.append(dict(frame=i + 1, measured=False, refusal=type(e).__name__, detail=str(e)))
+            continue
+        e_ = int(np.sign(r["tip_end"]))
+        per.append(dict(frame=i + 1, measured=True, px=round(float(r["dist"]), 1), end=e_,
+                        anchor=[round(float(v), 1) for v in r["grip"]],
+                        tip=[round(float(v), 1) for v in r["tip"]],
+                        haft_width=round(float(r["width"]), 1), shaft=round(float(r["shaft"]), 1)))
+        vals.append(float(r["dist"]))
+        ends.append(e_)
+    out = dict(measure="pommel_to_tip", name=spec["name"], tolerance=tol, note=spec.get("note"),
+               per_frame=per, answered=len(vals), frames=len(frames))
+    if 2 * len(vals) < len(frames):
+        out.update(status="not measured",
+                   reason="only %d of %d frames yield a distance" % (len(vals), len(frames)))
+        return out
+    if len(set(ends)) > 1:
+        out.update(status="not measured",
+                   reason="the frames disagree about which end of the weapon the tip is on")
+        return out
+    v = np.array(vals)
+    mean = float(v.mean())
+    spread = float((v.max() - v.min()) / mean) if mean else 0.0
+    k = int(np.argmax(np.abs(v - mean)))
+    wf = [q for q in per if q.get("measured")][k]
+    out.update(status="measured", mean_px=round(mean, 1), spread=round(spread, 4),
+               worst_frame=wf["frame"], worst_px=wf["px"],
+               worst_delta=round((wf["px"] - mean) / mean, 4) if mean else 0.0, end=ends[0])
+    return out
+
+
 def run(family, anim, path=None):
     cls, why = gate_class(family)
     if cls is None:
@@ -457,6 +524,29 @@ def run(family, anim, path=None):
             if abs(dwid) > cls["width_tol"]:
                 fail("width", f"blade width {dwid:+.1%} of the master, outside "
                               f"{int(cls['width_tol'] * 100)} percent", dwid, cls["width_tol"])
+    # pommel to tip: the rigidity measure, for the families the manifest records one for. A row the
+    # finder cannot measure is recorded as not measured with its reason, never left with a number.
+    spec = rigidity_spec(family)
+    if spec is not None and HL is not None:
+        if spec["measure"] == "not_measured":
+            out["rigidity"] = dict(measure="not_measured", name=spec.get("name"),
+                                   reason=spec.get("reason"))
+            out["notes"].append("%s: not measured, %s" % (spec.get("name"), spec.get("reason")))
+        else:
+            rig = pommel_to_tip_row(frames, spec)
+            out["rigidity"] = rig
+            if rig.get("status") == "measured":
+                if rig["spread"] > rig["tolerance"]:
+                    txt = ("%s spans %.2f percent of the mean across the row, over the %.0f percent "
+                           "the threshold allows; worst frame f%d at %.1f px against a mean of %.1f"
+                           % (rig["name"], 100 * rig["spread"], 100 * rig["tolerance"],
+                              rig["worst_frame"], rig["worst_px"], rig["mean_px"]))
+                    out["fails"].append("f%d: %s" % (rig["worst_frame"], txt))
+                    out["fails_by_frame"].setdefault(str(rig["worst_frame"]), []).append(
+                        dict(measure="pommel_to_tip", text=txt, value=round(rig["spread"], 4),
+                             limit=rig["tolerance"]))
+            else:
+                out["notes"].append("%s: %s" % (rig.get("name"), rig["reason"]))
     out["window_radius"] = None if row_radius is None else round(row_radius, 1)
     if GRIP_ANCHORED:
         out["measurement"] = "grip_anchored"
@@ -521,6 +611,17 @@ def main():
                   f"haft {r['haft_angle']} deg thick {r['haft_thickness']} "
                   f"({r['haft_thickness_ratio']}) vs forearm {r['haft_vs_forearm']} "
                   f"delta {r['haft_vs_forearm_delta']}")
+        rig = out.get("rigidity")
+        if rig:
+            if rig.get("measure") == "not_measured":
+                print(f"rigidity: {rig.get('name')} not measured, {rig.get('reason')}")
+            elif rig.get("status") == "measured":
+                print(f"rigidity: {rig['name']} mean {rig['mean_px']} px, spread "
+                      f"{100 * rig['spread']:.2f} percent of the mean, worst f{rig['worst_frame']} at "
+                      f"{rig['worst_px']} px, threshold {100 * rig['tolerance']:.0f} percent, "
+                      f"{rig['answered']} of {rig['frames']} frames")
+            else:
+                print(f"rigidity: {rig.get('name')} not measured, {rig.get('reason')}")
         for f in out["fails"]:
             print(f"FAIL {f}")
         if not out["fails"]:
