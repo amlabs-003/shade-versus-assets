@@ -127,8 +127,13 @@ def blade_for(fam_id, anim):
 
 # The idle pose in plain words. The lane cannot read coordinates, so the pose is stated as a
 # sentence and the numbers only confirm it.
+# The idle sentence named one hand, and the row came back with one hand while the brief asks for two
+# on every frame of a heavy axe (his line 334, "Both hands grip the handle for leverage"). The full
+# prompt for the same frame has said both hands all along; the compaction dropped the second one, so
+# the compact prompt argued with its own Grip clause and the lane drew the single hand.
 IDLE_REST_WORDS = ("shoulder rest: head behind the shoulder at or above shoulder line, "
-                   "hand in front of the shoulder at chest height, haft forward "
+                   "both hands on the haft, the lower hand in front of the shoulder at chest "
+                   "height and the upper hand above it toward the head, haft forward "
                    "and down to a butt in front of the hip, one haft, one head, one butt")
 
 # two to four words of intent per animation, so the numbers land in the right shape
