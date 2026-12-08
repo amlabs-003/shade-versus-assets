@@ -90,3 +90,31 @@ boost derived from its unboosted arc, printed by the check rather than applied s
 
 Both `README.md` and `prompts/README.md` are written by `build_docs.py` and `build_prompts.py`, so
 this note is deliberately a separate file: a generator run will not overwrite it.
+
+## Two implementations, one convention
+
+There are two generators, one per lane. They produce the same LIMB SPEC line, so the only question is
+which family you are generating. Do not merge them: the convention has converged and the code is
+allowed to differ.
+
+| implementation | families | prompts it writes |
+| --- | --- | --- |
+| `NERO/tools/limb_spec.py`, called by `NERO/tools/build_prompts.py` | Doom Axe, War Hammer, War Claws, Twinblade | the 320 frame prompts under `prompts/frames/` |
+| `NERO/weapons/shadow_blade/tools/` (`limbspec.py`, `rowspec.py`, `gen_prompts.py`) | SHADOW BLADE, TWIN FANGS | the 160 frame prompts under `NERO/weapons/shadow_blade/prompts/` |
+
+The line format is the interface between them. Both open with "LIMB SPEC, for this frame only, side
+view facing right, angles in degrees from the neutral joint:", then give near arm (shoulder raise,
+elbow flexion, wrist height above the ground line), far arm (the same three), hip and knee flexion,
+head pitch, front and back foot px either side of the body centre line, which foot carries the
+weight, and weapon head x from the centre line, y above the ground line, and its travel in px from
+the previous frame. Same units, same order, same wording, so one generator or one checker can read
+either family's prompts without knowing which produced them.
+
+Inside, they differ. The weapons lane's is three layers: a motion profile per animation, a gain row
+per animation saying how far each channel moves, and a stance baseline per family with a per-animation
+offset. Mine is one arc profile per animation with a drive curve, plus reach and mass scaling read
+from `nero_data.py`. Both refuse a row where two frames render the same spec line, which is the check
+that matters: a row that fails it cannot animate, whatever else is right about it.
+
+A family adopting the scheme sets its stance baseline and its gain rows for that weapon's mass and
+arc, and leaves the profiles alone. Then run that generator's duplicate check before generating.
