@@ -1,0 +1,151 @@
+# BRIEF - verbatim, as received
+
+source: WhatsApp message from the user
+message_id: wamid.HBgMMjAxMDMyNjUzMDkzFQIAEhggQUMzNjEwRThCM0QwNkM0OERDNzMwOTUzQzA2ODg5MzYA
+sent_at: Monday, December 7, 2026, 4:07:49 PM EET
+
+---
+
+Create a complete 2D game character asset package for a dark fantasy fighting game called SHADE VERSUS.
+
+CHARACTER: VOID WARRIOR
+CHAPTER: THE VOID REALM
+VISUAL THEME: VOID PURPLE
+IN-GAME CHARACTER SIZE: 128px
+
+CHARACTER DESIGN
+
+Create a corrupted warrior whose armor has been consumed by the Void.
+
+The character should look mysterious, dangerous, and partially corrupted by an unknown cosmic force.
+
+BODY AND ARMOR:
+
+- Entire body is almost completely black.
+- Wears dark, heavy, medieval-inspired combat armor.
+- Armor is visibly cracked and damaged.
+- Bright Void Purple energy shines through the cracks.
+- Some armor sections appear partially broken or eroded.
+- Purple energy should look like an unnatural force leaking from inside the armor.
+- Use subtle dark metallic surfaces with very limited purple highlights.
+- Head is protected by a damaged helmet.
+- Face is completely hidden in darkness.
+- Eyes glow intensely with Void Purple light.
+- Silhouette should be strong and recognizable.
+- Carry one dark corrupted sword.
+- Sword has a black blade with glowing purple cracks.
+- The sword must be a separate asset.
+- Purple energy must not overwhelm the black silhouette.
+
+The character should look like a normal enemy corrupted by the Void, not a boss.
+
+BASE CHARACTER ASSETS
+
+Create separate transparent PNG files:
+
+- head.png
+- body.png
+- front_arm.png
+- back_arm.png
+- front_leg.png
+- back_leg.png
+- weapon.png
+
+Every file must use an exact 1024x1024 canvas.
+
+CRITICAL ALIGNMENT RULES:
+
+- All components must preserve identical canvas dimensions.
+- Maintain the exact same origin, positioning, scale, and alignment across every file.
+- Never crop individual body parts.
+- Never independently center or resize individual components.
+- Preserve original coordinates.
+- Keep the sword completely separate from the hand and body.
+- Purple energy cracks must follow the armor design consistently.
+- Preserve slight overlaps at joints to prevent gaps during animation.
+
+Create assembled_preview.png showing the correctly assembled character.
+
+ANIMATION SPRITE SHEETS
+
+Create 13 separate transparent PNG sprite sheets:
+
+1. idle — 6 frames
+2. walk — 8 frames
+3. run — 8 frames
+4. block — 4 frames
+5. hit — 3 frames
+6. attack_1 — 6 frames
+7. attack_2 — 8 frames
+8. special_attack — 10 frames
+9. jump — 6 frames
+10. fall — 4 frames
+11. get_up — 5 frames
+12. death — 6 frames
+13. victory — 6 frames
+
+ANIMATION RULES
+
+- Each animation must be a separate transparent PNG.
+- Arrange frames horizontally from left to right in chronological order.
+- Every frame must have identical dimensions within its sprite sheet.
+- Use genuine transparent alpha backgrounds.
+- Character must always face RIGHT.
+- Maintain consistent side-view perspective and camera scale.
+- Preserve the exact armor, helmet, sword, and proportions.
+- Purple energy cracks must remain visually consistent.
+- Every frame must represent a meaningful pose change.
+- Never duplicate identical frames to fill the frame count.
+- Do not crop the character or weapon.
+- Keep a consistent ground reference whenever the action allows.
+- The corrupted armor must move naturally with the character.
+- No text, frame numbers, UI, or backgrounds.
+
+SPECIAL ATTACK
+
+Create a signature attack called VOID BREAKER.
+
+The warrior gathers Void Purple energy inside the sword, then performs a powerful forward slash.
+
+The sword releases a concentrated purple energy wave with dark particles and a brief distortion effect.
+
+The attack should feel corrupted and unstable.
+
+Keep the energy wave and particles separate from the character and weapon whenever possible.
+
+SEPARATE VISUAL EFFECTS
+
+Create:
+
+- void_sword_slash.png
+- purple_energy_burst.png
+- void_impact.png
+- void_block_effect.png
+- void_death_effect.png
+- void_corruption_particles.png
+
+FINAL DELIVERY STRUCTURE
+
+VOID_WARRIOR/
+base/
+animations/
+effects/
+assembled_preview.png
+
+STRICT STYLE RULES
+
+- 2D side-view fighting game art.
+- Dark Fantasy silhouette aesthetic.
+- Almost entirely black character.
+- Void Purple is the only dominant accent color.
+- Glowing purple eyes.
+- Cracked armor with visible purple energy.
+- No realistic skin colors.
+- No background or scenery.
+- No ground illustration.
+- No text, logos, or watermarks.
+- No multiple characters.
+- No multiple base poses.
+- No animation inside base assets.
+
+Deliver production-ready modular assets for SHADE VERSUS.
