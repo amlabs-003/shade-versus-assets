@@ -141,6 +141,51 @@ def rematte(rgba, report=None):
     return out
 
 
+def edge_colour(rgba, report=None, tol=0.25, levels=6.0):
+    """Give a semi-transparent edge pixel the figure's own colour instead of the white blend.
+
+    After the alpha pass the edge is the right opacity but its stored colour is still the blend of the
+    figure with the ground, so over a dark background it composites as a faint light tint rather than
+    as the figure. Where a pixel's colour lies on the line between its nearest interior colour and
+    white, the blend is exact and the pixel takes the interior colour; where it does not, the pixel is
+    a coloured glow and is left alone.
+
+    Only pixels with alpha strictly between 1 and 254 are touched. Alpha 0 and alpha 255 keep their
+    exact bytes, and that is asserted rather than assumed, because the count of changed pixels is the
+    whole risk of this pass.
+    """
+    rgb = rgba[..., :3]
+    al = rgba[..., 3]
+    fig = al > 0
+    solid = fig & ~ndimage.binary_dilation(~fig, np.ones((5, 5), bool))
+    out = rgb.copy()
+    changed = 0
+    band = 0
+    if solid.any():
+        idx = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True)
+        C = rgb[idx[0], idx[1]].astype(float)
+        P = rgb.astype(float)
+        t = (255.0 - P) / np.clip(255.0 - C, 1.0, None)
+        on_line = (t.max(axis=2) - t.min(axis=2)) <= tol
+        band = int(((al > 0) & (al < 255)).sum())
+        # the stored alpha has to be the alpha this blend solves to, or the pixel is not a pure blend
+        # of the figure with white and taking the interior colour would change what it looks like on a
+        # white ground. That is the one way this pass can do damage, so it is the gate on the change.
+        # per channel, not on the mean: the composite over white is C*a + 255*(1-a), so the pixel
+        # keeps its appearance on white only where every channel solves to the stored alpha. The
+        # allowance is 6 levels of 255, which is the most the white ground may move.
+        agrees = (np.abs(t * 255.0 - al[..., None]) <= 6.0).all(axis=2)
+        take = (al > 0) & (al < 255) & on_line & agrees
+        out[take] = C[take].astype(np.uint8)
+        changed = int((out != rgb).any(axis=2).sum())
+    alpha = al.copy()
+    keep = (alpha == 0) | (alpha == 255)
+    assert not (out[keep] != rgb[keep]).any(), "a pixel at alpha 0 or 255 changed colour"
+    if report is not None:
+        report.update(rgb_changed=changed, semi_band=band)
+    return np.dstack([out, alpha])
+
+
 def matte(rgb, report=None):
     """RGBA from an opaque frame: ground becomes transparent, edge alpha taken from luminance."""
     h, w = rgb.shape[:2]
@@ -176,23 +221,34 @@ def main():
     ap.add_argument("--in", dest="inputs", nargs="+", required=True)
     ap.add_argument("--out", required=False)
     ap.add_argument("--single", action="store_true", help="the input is already one sheet")
+    ap.add_argument("--colour-only", action="store_true",
+                    help="only the edge colour pass, on a row whose alpha is already right")
+    ap.add_argument("--edge-colour", action="store_true",
+                    help="with --from-rgba: also give semi-transparent edge pixels the figure's colour")
     ap.add_argument("--from-rgba", action="store_true",
                     help="the input is already matted: re-solve alpha in place, in place meaning the "
                          "same file, and change no colour")
     args = ap.parse_args()
-    if args.from_rgba:
+    if args.from_rgba or args.colour_only:
         if args.out:
             raise SystemExit("--from-rgba rewrites each input in place; drop --out")
         for src in args.inputs:
             im = Image.open(src).convert("RGBA")
             rep = {}
-            out = Image.fromarray(rematte(np.array(im), rep), "RGBA")
+            arr = np.array(im)
+            if not args.colour_only:
+                arr = rematte(arr, rep)
+            if args.edge_colour or args.colour_only:
+                arr = edge_colour(arr, rep)
+            out = Image.fromarray(arr, "RGBA")
             out.save(src)
             a = np.array(out)[:, :, 3]
-            print(f"{src}: alpha lowered on {rep['alpha_lowered']} px, pockets punched "
-                  f"{rep['pocket_px']} px (kept {len(rep['pockets_kept'])}), "
+            print(f"{src}: alpha lowered on {rep.get('alpha_lowered', 0)} px, pockets punched "
+                  f"{rep.get('pocket_px', 0)} px (kept {len(rep.get('pockets_kept', []))}), "
                   f"transparent {float((a == 0).mean()):.1%}, feathered "
-                  f"{float(((a > 0) & (a < 255)).mean()):.2%}")
+                  f"{float(((a > 0) & (a < 255)).mean()):.2%}"
+                  + (f", RGB changed on {rep.get('rgb_changed', 0)} of {rep.get('semi_band', 0)} "
+                     f"semi-transparent px" if args.edge_colour else ""))
         return 0
     if args.single:
         im = Image.open(args.inputs[0]).convert("RGB")
