@@ -1,0 +1,682 @@
+{
+ "family": "void_spear",
+ "what": "triage of the eleven rows with no published raws",
+ "measured_by": "void spear lane, 2026-12-09",
+ "tolerances": {
+  "source": "NERO/tools/band_motion.py CLASS_RULES, and only that file",
+  "classes": {
+   "idle": 5,
+   "walk": 30,
+   "run": 30,
+   "attack": 60
+  },
+  "note": "no other number is quoted anywhere in this record; a row whose animation has no class there gets no motion verdict"
+ },
+ "contamination": "On a row whose figure changes size between frames the band centroids move with the scale, so a hips or legs step on RUN, VICTORY, BLOCK or HIT is at least partly the retired per-frame band and is not read here as a pose defect. The size-stable rows, IDLE at 3.4 per cent and WALK at 0.6 per cent on sole-to-crown, are the only two whose motion numbers are clean.",
+ "instrument_failures": "figure_head loses the head on the ground and air rows: head width ranges 11 to 286 px within one row and pauldron width 14 to 348 px, which is the finder, not eleven different characters. Those rows get no identity verdict from this measurement.",
+ "rows": {
+  "ATTACK_1": {
+   "frames": 6,
+   "row_class": "attack",
+   "motion_verdict": {
+    "class": "attack",
+    "known": true,
+    "derived_from": "the existing library band, not recalibrated",
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value_px": 85.4,
+      "max_px": 60,
+      "pass": false,
+      "reason": "the 60 px band the library already uses"
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value_px": 60.2,
+      "max_px": 60,
+      "pass": false,
+      "reason": "same band"
+     }
+    ],
+    "passes": false
+   },
+   "motion_px": {
+    "hips": 85.4,
+    "legs": 60.2,
+    "hips_wrap": 77.7,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     99,
+     162,
+     330,
+     215,
+     110,
+     94
+    ],
+    "head_w_spread_pct": 173.5,
+    "sole_to_crown": [
+     571,
+     561,
+     523,
+     550,
+     636,
+     674
+    ],
+    "sole_to_crown_spread_pct": 26.7,
+    "head_w_over_h": [
+     0.173,
+     0.289,
+     0.631,
+     0.391,
+     0.173,
+     0.139
+    ],
+    "head_w_over_h_spread_pct": 213.0,
+    "pauldron_w": [
+     328,
+     448,
+     650,
+     592,
+     715,
+     274
+    ],
+    "pauldron_spread_pct": 84.8
+   }
+  },
+  "IDLE": {
+   "frames": 6,
+   "row_class": "idle",
+   "motion_verdict": {
+    "class": "idle",
+    "known": true,
+    "derived_from": "the requirement of the animation, not from any shipped row. An idle whose legs move is not an idle with a tolerance problem",
+    "checks": [
+     {
+      "band": "legs",
+      "kind": "step",
+      "value_px": 38.1,
+      "max_px": 5,
+      "pass": false,
+      "reason": "the feet are planted in an idle, so the legs do not move at all"
+     },
+     {
+      "band": "hips",
+      "kind": "step",
+      "value_px": 45.3,
+      "max_px": 5,
+      "pass": false,
+      "reason": "the body's weight does not shift in an idle"
+     },
+     {
+      "band": "head",
+      "kind": "reversals",
+      "value": 3,
+      "max": 1,
+      "pass": false,
+      "reason": "a breath goes out and comes back, which is one direction change"
+     },
+     {
+      "band": "shoulder",
+      "kind": "reversals",
+      "value": 1,
+      "max": 1,
+      "pass": true,
+      "reason": "same as the head: the breath carries the shoulder with it"
+     }
+    ],
+    "passes": false
+   },
+   "motion_px": {
+    "hips": 45.3,
+    "legs": 38.1,
+    "hips_wrap": 45.3,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     99,
+     101,
+     76,
+     90,
+     66,
+     52
+    ],
+    "head_w_spread_pct": 59.0,
+    "sole_to_crown": [
+     769,
+     774,
+     773,
+     749,
+     771,
+     775
+    ],
+    "sole_to_crown_spread_pct": 3.4,
+    "head_w_over_h": [
+     0.129,
+     0.13,
+     0.098,
+     0.12,
+     0.086,
+     0.067
+    ],
+    "head_w_over_h_spread_pct": 57.8,
+    "pauldron_w": [
+     331,
+     334,
+     330,
+     289,
+     332,
+     339
+    ],
+    "pauldron_spread_pct": 15.1
+   }
+  },
+  "WALK": {
+   "frames": 8,
+   "row_class": "walk",
+   "motion_verdict": {
+    "class": "walk",
+    "known": true,
+    "derived_from": "calibrated on doom_axe WALK v01, the only drawn walk with a trustworthy measurement (hips worst step 22.6, legs 10.8)",
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value_px": 58.3,
+      "max_px": 30,
+      "pass": false,
+      "reason": "the walk class band main ruled on 2026-12-09"
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value_px": 62.1,
+      "max_px": 30,
+      "pass": false,
+      "reason": "same band"
+     }
+    ],
+    "passes": false
+   },
+   "motion_px": {
+    "hips": 58.3,
+    "legs": 62.1,
+    "hips_wrap": 58.3,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     115,
+     120,
+     114,
+     114,
+     114,
+     102,
+     90,
+     97
+    ],
+    "head_w_spread_pct": 26.3,
+    "sole_to_crown": [
+     813,
+     812,
+     810,
+     809,
+     811,
+     814,
+     812,
+     812
+    ],
+    "sole_to_crown_spread_pct": 0.6,
+    "head_w_over_h": [
+     0.141,
+     0.148,
+     0.141,
+     0.141,
+     0.141,
+     0.125,
+     0.111,
+     0.119
+    ],
+    "head_w_over_h_spread_pct": 26.2,
+    "pauldron_w": [
+     336,
+     332,
+     339,
+     340,
+     345,
+     344,
+     364,
+     345
+    ],
+    "pauldron_spread_pct": 9.4
+   }
+  },
+  "RUN": {
+   "frames": 8,
+   "row_class": "run",
+   "motion_verdict": {
+    "class": "run",
+    "known": true,
+    "derived_from": "not calibrated: no drawn run row has a trustworthy measurement yet",
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value_px": 197.1,
+      "max_px": 30,
+      "pass": false,
+      "reason": "walk class band, provisional for run"
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value_px": 92.2,
+      "max_px": 30,
+      "pass": false,
+      "reason": "walk class band, provisional for run"
+     }
+    ],
+    "passes": false
+   },
+   "motion_px": {
+    "hips": 197.1,
+    "legs": 92.2,
+    "hips_wrap": 197.1,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     228,
+     290,
+     317,
+     335,
+     12,
+     153,
+     304,
+     151
+    ],
+    "head_w_spread_pct": 124.7,
+    "sole_to_crown": [
+     762,
+     672,
+     680,
+     652,
+     496,
+     875,
+     680,
+     685
+    ],
+    "sole_to_crown_spread_pct": 55.7,
+    "head_w_over_h": [
+     0.299,
+     0.432,
+     0.466,
+     0.514,
+     0.024,
+     0.175,
+     0.447,
+     0.22
+    ],
+    "head_w_over_h_spread_pct": 134.1,
+    "pauldron_w": [
+     217,
+     466,
+     675,
+     618,
+     325,
+     125,
+     731,
+     126
+    ],
+    "pauldron_spread_pct": 153.2
+   }
+  },
+  "BLOCK": {
+   "frames": 4,
+   "row_class": null,
+   "motion_verdict": {
+    "class": null,
+    "known": false
+   },
+   "motion_px": {
+    "hips": 128.4,
+    "legs": 91.3,
+    "hips_wrap": 13.8,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     109,
+     322,
+     394,
+     72
+    ],
+    "head_w_spread_pct": 149.4,
+    "sole_to_crown": [
+     725,
+     566,
+     566,
+     719
+    ],
+    "sole_to_crown_spread_pct": 24.7,
+    "head_w_over_h": [
+     0.15,
+     0.569,
+     0.696,
+     0.1
+    ],
+    "head_w_over_h_spread_pct": 165.8,
+    "pauldron_w": [
+     581,
+     735,
+     585,
+     89
+    ],
+    "pauldron_spread_pct": 110.8
+   }
+  },
+  "HIT": {
+   "frames": 3,
+   "row_class": null,
+   "motion_verdict": {
+    "class": null,
+    "known": false
+   },
+   "motion_px": {
+    "hips": 93.6,
+    "legs": 138.0,
+    "hips_wrap": 81.7,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     237,
+     223,
+     256
+    ],
+    "head_w_spread_pct": 13.9,
+    "sole_to_crown": [
+     617,
+     592,
+     498
+    ],
+    "sole_to_crown_spread_pct": 20.1,
+    "head_w_over_h": [
+     0.384,
+     0.377,
+     0.514
+    ],
+    "head_w_over_h_spread_pct": 35.7,
+    "pauldron_w": [
+     535,
+     328,
+     387
+    ],
+    "pauldron_spread_pct": 53.5
+   }
+  },
+  "JUMP": {
+   "frames": 6,
+   "row_class": null,
+   "motion_verdict": {
+    "class": null,
+    "known": false
+   },
+   "motion_px": {
+    "hips": 177.1,
+    "legs": 64.3,
+    "hips_wrap": 177.1,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     202,
+     157,
+     286,
+     254,
+     225,
+     95
+    ],
+    "head_w_spread_pct": 89.5,
+    "sole_to_crown": [
+     369,
+     542,
+     610,
+     259,
+     583,
+     455
+    ],
+    "sole_to_crown_spread_pct": 70.4,
+    "head_w_over_h": [
+     0.547,
+     0.29,
+     0.469,
+     0.981,
+     0.386,
+     0.209
+    ],
+    "head_w_over_h_spread_pct": 180.6,
+    "pauldron_w": [
+     184,
+     338,
+     268,
+     161,
+     360,
+     63
+    ],
+    "pauldron_spread_pct": 131.4
+   }
+  },
+  "FALL": {
+   "frames": 4,
+   "row_class": null,
+   "motion_verdict": {
+    "class": null,
+    "known": false
+   },
+   "motion_px": {
+    "hips": 90.6,
+    "legs": 17.5,
+    "hips_wrap": 90.6,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     261,
+     128,
+     139,
+     188
+    ],
+    "head_w_spread_pct": 81.3,
+    "sole_to_crown": [
+     550,
+     593,
+     526,
+     365
+    ],
+    "sole_to_crown_spread_pct": 42.4,
+    "head_w_over_h": [
+     0.475,
+     0.216,
+     0.264,
+     0.515
+    ],
+    "head_w_over_h_spread_pct": 80.9,
+    "pauldron_w": [
+     242,
+     314,
+     311,
+     305
+    ],
+    "pauldron_spread_pct": 23.4
+   }
+  },
+  "GET_UP": {
+   "frames": 5,
+   "row_class": null,
+   "motion_verdict": {
+    "class": null,
+    "known": false
+   },
+   "motion_px": {
+    "hips": null,
+    "legs": 27.0,
+    "hips_wrap": null,
+    "hips_available": false,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     227,
+     221,
+     107,
+     93,
+     87
+    ],
+    "head_w_spread_pct": 130.8,
+    "sole_to_crown": [
+     341,
+     423,
+     547,
+     652,
+     705
+    ],
+    "sole_to_crown_spread_pct": 66.5,
+    "head_w_over_h": [
+     0.666,
+     0.522,
+     0.196,
+     0.143,
+     0.123
+    ],
+    "head_w_over_h_spread_pct": 277.0,
+    "pauldron_w": [
+     212,
+     179,
+     160,
+     196,
+     255
+    ],
+    "pauldron_spread_pct": 48.5
+   }
+  },
+  "DEATH": {
+   "frames": 6,
+   "row_class": null,
+   "motion_verdict": {
+    "class": null,
+    "known": false
+   },
+   "motion_px": {
+    "hips": 54.5,
+    "legs": 62.5,
+    "hips_wrap": 54.5,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     95,
+     21,
+     63,
+     62,
+     103,
+     13
+    ],
+    "head_w_spread_pct": 144.0,
+    "sole_to_crown": [
+     662,
+     776,
+     806,
+     806,
+     612,
+     157
+    ],
+    "sole_to_crown_spread_pct": 90.3,
+    "head_w_over_h": [
+     0.144,
+     0.027,
+     0.078,
+     0.077,
+     0.168,
+     0.083
+    ],
+    "head_w_over_h_spread_pct": 175.2,
+    "pauldron_w": [
+     348,
+     33,
+     14,
+     13,
+     101,
+     42
+    ],
+    "pauldron_spread_pct": 893.3
+   }
+  },
+  "VICTORY": {
+   "frames": 6,
+   "row_class": null,
+   "motion_verdict": {
+    "class": null,
+    "known": false
+   },
+   "motion_px": {
+    "hips": 65.9,
+    "legs": 56.1,
+    "hips_wrap": 4.2,
+    "hips_available": true,
+    "legs_available": true
+   },
+   "identity": {
+    "head_w": [
+     79,
+     74,
+     77,
+     81,
+     11,
+     11
+    ],
+    "head_w_spread_pct": 92.7,
+    "sole_to_crown": [
+     583,
+     550,
+     557,
+     559,
+     728,
+     728
+    ],
+    "sole_to_crown_spread_pct": 31.2,
+    "head_w_over_h": [
+     0.136,
+     0.135,
+     0.138,
+     0.145,
+     0.015,
+     0.015
+    ],
+    "head_w_over_h_spread_pct": 95.9,
+    "pauldron_w": [
+     75,
+     241,
+     174,
+     166,
+     111,
+     112
+    ],
+    "pauldron_spread_pct": 119.4
+   }
+  }
+ }
+}
