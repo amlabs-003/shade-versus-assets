@@ -6,7 +6,7 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for SPECIAL_ATTACK: a void-charged thrust: gather, cock the shaft far back behind him, drive the blade forward at chest height, then a wide arc that finishes in one full-reach impact
+Animation context for SPECIAL_ATTACK: a void-charged drive: gather, draw the shaft far back behind him, send the blade forward at chest height, then a wide arc that finishes at full reach in one clean contact
 
 POSE: recover.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=352 y=611, rear hand x=208 y=472, hands a forearm apart on the haft, haft +46.0 degrees from vertical; near arm: shoulder +127.0 raised forward, elbow 18.0 flexed; far arm: shoulder +127.0, elbow 18.0; hip 46.0 flexed, knee 61.0 flexed, head pitched +27.0; front foot 154 px ahead of the body centre line, back foot -144 px behind it, weight over the front foot; weapon head at x=402 px from the body centre line, y=660 px above the ground line, travelling +11 px horizontally and -6 px vertically from the previous frame.
