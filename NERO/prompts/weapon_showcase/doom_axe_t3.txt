@@ -4,7 +4,7 @@ Front-facing, full-body showcase pose of NERO holding the Doom Axe at tier 3, lo
 toward the viewer, the whole weapon visible from butt to tip, both hands where the family's grip
 requires (two-handed, grip: both hands on the haft for leverage). This is a shop and upgrade screen pose.
 
-Weapon construction: heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt
+Weapon construction: one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon
 Reach, mass and balance: 600 px reach, heavy mass, edge-forward, wide arc.
 Tier 3 finish follows the family's tier escalation; the construction must not change between
 tiers, only material, finish and restrained effect.

@@ -210,7 +210,13 @@ travel and the profile decides the guard. `ARCS` is unchanged, and every other f
 directly. Each profile carries hand count, both hand positions, a haft angle range and a head-height
 floor in px:
 
-- IDLE and the idle-adjacent rows: one hand, shoulder rest. Reference `NERO/refs/axe-grip-shoulder.jpg` in `amlabs-003/shade-versus-prompts`.
+- IDLE and the idle-adjacent rows: one hand, shoulder rest. The hand is the anchor, held at chest
+  height in front of the shoulder (y 646 to 668 px above the ground line), and the head hangs from it
+  at the haft angle so it clears the shoulder line (y 764 to 776 px against a 740 px shoulder) and sits
+  59 to 73 px behind the hand. The row rocks on the haft, 7.7 degrees, and settles 45 px; it is gated
+  on that rock and on the head clearing the shoulder line rather than on the travel floor, because a
+  rest pose does not travel and forcing it to was what produced a carry. Reference
+  `NERO/refs/axe-grip-shoulder.jpg` in `amlabs-003/shade-versus-prompts`.
 - ATTACK_1, ATTACK_2, SPECIAL_ATTACK: two hands, lead hand under the head, rear hand a third of the
   way up the haft, hands about a forearm apart, head above shoulder height, edge forward, haft 30 to
   40 degrees from vertical at the open of the row. Reference `NERO/refs/axe-grip-combat.jpg` in
@@ -255,3 +261,11 @@ the existing guard gate and the edge gate. Both failures were reproduced by flip
 
 The validator gates numbers. It does not prove a frame is usable: a 3x zoom on a generated frame is
 what caught the bare hand, so the visual gate stays with the lane that renders the row.
+
+## One weapon, one haft
+
+The axe idle frame said "butt forward and low" while the weapon line named a crescent head and a butt
+spike. Two pointed ends named in two places is what the model satisfies by drawing two objects: the
+axe over the shoulder plus a separate spiked shaft behind the legs, which three of six keeper frames
+came back with. The weapon line now describes one object, a single haft with the crescent head at one
+end and the butt at the far end of that same haft, and says the butt is not a second weapon.

@@ -127,7 +127,7 @@ GLOW = {
     "twinblade": "red and ember orange",
 }
 SHORT_WEAPON = {
-    "doom_axe": "two-handed battle axe, crescent head, butt spike",
+    "doom_axe": "one battle axe: single haft, crescent head one end, spike butt the far end of the same haft",
     "war_hammer": "two-handed war hammer, block head",
     "war_claws": "paired wrist-mounted claws",
     "twinblade": "double-bladed staff, two-handed at the centre",

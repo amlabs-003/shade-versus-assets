@@ -125,7 +125,11 @@ FLOOR = {
 # shoulder rest from the reference the user sent - one hand under the head, head laid back behind the
 # shoulder, butt forward and low. Attack rows open in the guard so the arc has somewhere to go.
 AXE_OVERRIDES = {
-    "IDLE": dict(hands=1, haft=(-34.0, -26.0), wx=(-200.0, -150.0), wy=(720.0, 770.0), floor=700),
+    # the idle is a shoulder rest: the hand is the anchor at chest height in front of the shoulder,
+    # and the head hangs above and behind it, clearing the shoulder line
+    "IDLE": dict(hands=1, haft=(-34.0, -26.0), wx=(-280.0, -180.0), wy=(745.0, 790.0),
+                 floor=740, lead_offset=130.0,
+                 lead_anchor=dict(x=(44.0, -6.0), y=(668.0, 646.0))),
     "WALK": dict(hands=2, haft=(12.0, 26.0), wx=(150.0, 320.0), wy=(670.0, 770.0), floor=660),
     "RUN": dict(hands=2, haft=(16.0, 30.0), wx=(170.0, 360.0), wy=(680.0, 790.0), floor=660),
     "BLOCK": dict(hands=2, haft=(22.0, 34.0), wx=(190.0, 280.0), wy=(720.0, 810.0), floor=680),
@@ -166,6 +170,10 @@ WY_MIN, WY_MAX = 380, 990
 LEAD_OFFSET = 70
 REAR_OFFSET = 200
 MIN_HAND_GAP = 120
+# a 900 px figure with its feet on y=968 carries its shoulders about 740 px above the ground line
+SHOULDER_Y = 740
+REST_HAFT_SPAN = 6.0
+REST_MIN_TRAVEL = 40
 
 # floor: fraction of the family's reach, with a small absolute minimum
 FLOOR_FRAC = 0.20
@@ -327,20 +335,31 @@ def _spec(anim, frames, family, i, boost, shift=0.0):
     else:
         uf = u
 
-    raw = _raw_geometry(anim, frames, family, boost)[i]
-    wx = int(round(max(WX_MIN, min(WX_MAX, raw[0]))))
-    wy = int(round(max(WY_MIN, min(WY_MAX, raw[1] + shift))))
-    # the head never drops below the animation's floor: a guard is not a carry
-    wy = max(wy, int(prof["floor"]))
-
     if "haft_keys" in prof:
         haft = round(_interp(prof["haft_keys"], i / (frames - 1) if frames > 1 else 0.0), 1)
     else:
         haft = round(_val(prof["haft"], u), 1)
     hands = int(prof["hands"])
     rad = math.radians(haft)
-    lead_x = int(round(wx - math.sin(rad) * LEAD_OFFSET))
-    lead_y = int(round(wy - math.cos(rad) * LEAD_OFFSET))
+
+    if "lead_anchor" in prof:
+        # the hand holds the haft and stays put; the head hangs from it at the haft angle. A rest
+        # pose rocks from the anchor instead of travelling an arc, so no boost or shift is applied.
+        anchor = prof["lead_anchor"]
+        lead_x = int(round(_val(anchor["x"], u)))
+        lead_y = int(round(_val(anchor["y"], u)))
+        L = float(prof.get("lead_offset", LEAD_OFFSET))
+        wx = int(round(max(WX_MIN, min(WX_MAX, lead_x + math.sin(rad) * L))))
+        wy = int(round(max(WY_MIN, min(WY_MAX, lead_y + math.cos(rad) * L))))
+        wy = max(wy, int(prof["floor"]))
+    else:
+        raw = _raw_geometry(anim, frames, family, boost)[i]
+        wx = int(round(max(WX_MIN, min(WX_MAX, raw[0]))))
+        wy = int(round(max(WY_MIN, min(WY_MAX, raw[1] + shift))))
+        # the head never drops below the animation's floor: a guard is not a carry
+        wy = max(wy, int(prof["floor"]))
+        lead_x = int(round(wx - math.sin(rad) * LEAD_OFFSET))
+        lead_y = int(round(wy - math.cos(rad) * LEAD_OFFSET))
     if hands == 2:
         rear_x = int(round(lead_x - math.sin(rad) * REAR_OFFSET))
         rear_y = int(round(lead_y - math.cos(rad) * REAR_OFFSET))
@@ -506,7 +525,21 @@ def gates(anim, frames, family):
                            f"guard, so the edge cannot face the direction of travel")
     if row_pose_duplicates(anim, frames, family):
         out.append(f"{family} {anim}: two frames share a pose")
-    if too_still(anim, frames, family):
+    if "lead_anchor" in profile(anim, family):
+        # a rest pose rocks instead of travelling, so it is gated on the rock, the settle and the
+        # head clearing the shoulder line, not on the travel floor
+        s = row_span(anim, frames, family)
+        if s["haft"] < REST_HAFT_SPAN:
+            out.append(f"{family} {anim}: rest row rocks only {s['haft']} deg, under "
+                       f"{REST_HAFT_SPAN} deg")
+        if s["travel"] < REST_MIN_TRAVEL:
+            out.append(f"{family} {anim}: rest row settles only {s['travel']} px, under "
+                       f"{REST_MIN_TRAVEL} px")
+        for i, sp in enumerate(specs):
+            if sp["wy"] < SHOULDER_Y:
+                out.append(f"{family} {anim} f{i + 1}: weapon head {sp['wy']} px, below the "
+                           f"{SHOULDER_Y} px shoulder line")
+    elif too_still(anim, frames, family):
         s = row_span(anim, frames, family)
         out.append(f"{family} {anim}: too still, travel {s['travel']} px")
     return out

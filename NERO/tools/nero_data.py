@@ -401,7 +401,7 @@ WEAPONS = [
         "id": "doom_axe", "name": "Doom Axe", "hands": "two", "class": "heavy axe",
         "grip": "both hands on the haft for leverage",
         "reach_px": 600, "mass": "heavy", "balance": "edge-forward, wide arc",
-        "construction": "heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt",
+        "construction": "one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon",
         "choreography": {
             "IDLE": "strong balanced stance, axe head low and outside the leg",
             "WALK": "axe carried at the side, edge back",

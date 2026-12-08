@@ -7,13 +7,13 @@ full body from head to feet.
 Animation context for IDLE: shoulder rest: one hand closed on the haft under the head, head laid back behind the shoulder, butt of the haft forward and low, off hand free
 
 POSE: shoulder settle.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=-140 y=684, one hand only on the haft, the rear hand free and held as a relaxed closed fist at the side, fingers not splayed, haft -30.1 degrees from vertical; near arm: shoulder +17.9 raised forward, elbow 98.8 flexed; far arm: shoulder +17.9, elbow 98.8; hip 11.9 flexed, knee 16.4 flexed, head pitched +7.9; front foot 49 px ahead of the body centre line, back foot -49 px behind it, weight over the front foot; weapon head at x=-175 px from the body centre line, y=745 px above the ground line, travelling -30 px horizontally and -30 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=19 y=657, one hand only on the haft, the rear hand free and held as a relaxed closed fist at the side, fingers not splayed, haft -30.1 degrees from vertical; near arm: shoulder +17.9 raised forward, elbow 98.8 flexed; far arm: shoulder +17.9, elbow 98.8; hip 11.9 flexed, knee 16.4 flexed, head pitched +7.9; front foot 49 px ahead of the body centre line, back foot -49 px behind it, weight over the front foot; weapon head at x=-46 px from the body centre line, y=769 px above the ground line, travelling +16 px horizontally and +5 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Doom Axe, heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt. Grip: one hand closed on the haft under the head, haft behind the fingers and in front of the palm, every finger curled over the front, thumb on the near side, the other hand free.
+Weapon: the Doom Axe, one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon. Grip: one hand closed on the haft under the head, haft behind the fingers and in front of the palm, every finger curled over the front, thumb on the near side, the other hand free.
 The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
