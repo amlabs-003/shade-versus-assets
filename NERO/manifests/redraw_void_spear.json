@@ -145,6 +145,44 @@
     "frames": 8,
     "outcome": "pasted"
    }
+  },
+  "RUN": {
+   "class": "run",
+   "frames": 8,
+   "brief": "committed sprint, torso pitched forward, weapon carried to clear the legs",
+   "context": "a committed sprint in eight frames, two strides of four poses: contact, down, push and flight. The torso is pitched forward through the whole row, the stride is longer than the walk's, and the spear is carried angled back and out so it clears the legs on both sides. The row is a loop, so frame 8 has to lead back into frame 1.",
+   "phases": [
+    "contact",
+    "down",
+    "push",
+    "flight",
+    "contact",
+    "down",
+    "push",
+    "flight"
+   ],
+   "class_requirement": "the hips and legs each move at most 0.10 of the figure height between adjacent frames, and the row is a loop so the wrap step from frame 8 to frame 1 counts",
+   "class_target_px": {
+    "hips_step_fraction_max": 0.1,
+    "legs_step_fraction_max": 0.1
+   },
+   "frame_notes": {
+    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the contact pose of stride 1; the row loops, so the last frame must lead back into the first.",
+    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the down pose of stride 1; the row loops, so the last frame must lead back into the first.",
+    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the push pose of stride 1; the row loops, so the last frame must lead back into the first.",
+    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the flight pose of stride 1; the row loops, so the last frame must lead back into the first.",
+    "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the contact pose of stride 2; the row loops, so the last frame must lead back into the first.",
+    "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the down pose of stride 2; the row loops, so the last frame must lead back into the first.",
+    "7": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the push pose of stride 2; the row loops, so the last frame must lead back into the first.",
+    "8": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the flight pose of stride 2; the row loops, so the last frame must lead back into the first."
+   },
+   "status": "drawn and pasted, unjudged",
+   "drawn": {
+    "draws": 1,
+    "frames": 8,
+    "outcome": "pasted",
+    "gate": "unjudged, bands unavailable on 2 frames"
+   }
   }
  },
  "verification": "after drawing: band_motion.report + verdict on the strip against the row's class, the clip gate at zero cells with the 2 px margin, exactly one spear gripped in both hands on every frame, and figure height against the family target. A pass obtained by re-scaling a clipped cell does not count (docs/motion_and_identity_spec.md section 14).",

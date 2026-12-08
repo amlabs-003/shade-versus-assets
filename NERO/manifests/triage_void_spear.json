@@ -323,83 +323,124 @@
    "motion_verdict": {
     "class": "run",
     "known": true,
-    "derived_from": "not calibrated: no drawn run row has a trustworthy measurement yet",
+    "passes": null,
+    "judged": false,
+    "reason": "both gated bands came back unavailable on frames the mass guard zeroed, so the class was not judged on this paste. This lane is not re-drawing to satisfy a band that cannot report",
     "checks": [
      {
       "band": "hips",
-      "kind": "step",
-      "value_px": 197.1,
-      "max_px": 30,
-      "pass": false,
-      "reason": "walk class band, provisional for run"
+      "kind": "unjudged",
+      "pass": false
      },
      {
       "band": "legs",
-      "kind": "step",
-      "value_px": 92.2,
-      "max_px": 30,
-      "pass": false,
-      "reason": "walk class band, provisional for run"
+      "kind": "unjudged",
+      "pass": false
      }
-    ],
-    "passes": false
+    ]
    },
    "motion_px": {
-    "hips": 197.1,
-    "legs": 92.2,
-    "hips_wrap": 197.1,
-    "hips_available": true,
-    "legs_available": true
+    "hips_series": [
+     462.3,
+     464.4,
+     439.2,
+     417.1,
+     456.6,
+     450.0
+    ],
+    "hips_steps": [
+     2.1,
+     -25.2,
+     -22.1,
+     39.5,
+     -6.6
+    ],
+    "hips_wrap_px": 12.3,
+    "hips_reversals": 4,
+    "hips_unavailable_frames": [
+     4,
+     8
+    ],
+    "legs_series": [
+     440.5,
+     433.8,
+     438.9,
+     374.3,
+     426.1,
+     444.7,
+     438.8
+    ],
+    "legs_steps": [
+     -6.7,
+     5.2,
+     -64.7,
+     51.8,
+     18.7,
+     -5.9
+    ],
+    "legs_wrap_px": 1.6,
+    "legs_reversals": 5,
+    "legs_unavailable_frames": [
+     8
+    ],
+    "limit_px": 73.4,
+    "limit_basis": "0.10 of the figure height, band_motion.CLASS_RULES run max_step_fraction",
+    "figure_height_px": 734,
+    "source": "band_motion.report_body with the weapon removed, class run from band_motion.CLASS_RULES",
+    "wrap_note": "frame 8 back to frame 1 is 12.3 px on the hips and 1.6 px on the legs, so the loop closes; both wrap figures are inside the step limit",
+    "read_with_care": "the hips series and the legs series carry 4 and 5 reversals, which is what a sprint's alternating stride looks like in a lateral centroid, and reversals are not gated on the run class"
    },
    "identity": {
-    "head_w": [
-     228,
-     290,
-     317,
-     335,
-     12,
-     153,
-     304,
-     151
+    "method": "direct alpha>64 measure per cell",
+    "content_h": [
+     755,
+     802,
+     881,
+     877,
+     810,
+     826,
+     843,
+     796
     ],
-    "head_w_spread_pct": 124.7,
-    "sole_to_crown": [
-     762,
-     672,
-     680,
-     652,
-     496,
-     875,
-     680,
-     685
+    "content_w": [
+     949,
+     962,
+     939,
+     956,
+     905,
+     951,
+     944,
+     928
     ],
-    "sole_to_crown_spread_pct": 55.7,
-    "head_w_over_h": [
-     0.299,
-     0.432,
-     0.466,
-     0.514,
-     0.024,
-     0.175,
-     0.447,
-     0.22
-    ],
-    "head_w_over_h_spread_pct": 134.1,
-    "pauldron_w": [
-     217,
-     466,
-     675,
-     618,
-     325,
-     125,
-     731,
-     126
-    ],
-    "pauldron_spread_pct": 153.2
+    "mass_px": [
+     190311,
+     194061,
+     199961,
+     190260,
+     188203,
+     197424,
+     195077,
+     193278
+    ]
    },
-   "verdict": "pending the comparison",
-   "verdict_reason": "identity spread shows the retired per-frame band; motion contaminated by the scale",
-   "clip_gate_cells": []
+   "fragments": {
+    "components_per_cell": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    "note": "frames 4 and 6 have a second component at 2.2 px from the mass, inside the 10 px line, so nothing is detached"
+   },
+   "clip_gate_cells": [],
+   "clip_gate_at_paste": 0,
+   "verdict": "unjudged",
+   "verdict_reason": "clip gate zero on all eight cells and the loop closes, but the hips band reports on six of eight frames and the legs on seven, so the class could not be judged here. Needs the aligned measure, which is the gate lane's, not this lane's",
+   "failed_before": "motion failure on the delivered row"
   },
   "BLOCK": {
    "frames": 4,

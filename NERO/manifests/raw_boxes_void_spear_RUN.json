@@ -1,0 +1,84 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/RUN",
+ "frames_count": 8,
+ "what": "pasted cell measurements for the eight frames of the run",
+ "coordinate_system": "pasted cell pixels, 1024 per cell, origin top left",
+ "placement": "grounded, no airborne rule: every frame's lowest foot sits on the builder's baseline. The brief's run entry does not ask for a flight phase; the two frames whose phase is flight therefore read as long lunges rather than as air",
+ "frames": [
+  {
+   "frame": "01",
+   "sole_y": 967,
+   "crown_y": 213,
+   "content_w": 949,
+   "content_h": 755,
+   "mass_px": 190311,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "02",
+   "sole_y": 967,
+   "crown_y": 166,
+   "content_w": 962,
+   "content_h": 802,
+   "mass_px": 194061,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "03",
+   "sole_y": 967,
+   "crown_y": 87,
+   "content_w": 939,
+   "content_h": 881,
+   "mass_px": 199961,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "04",
+   "sole_y": 967,
+   "crown_y": 91,
+   "content_w": 956,
+   "content_h": 877,
+   "mass_px": 190260,
+   "components_ge_40px": 2
+  },
+  {
+   "frame": "05",
+   "sole_y": 968,
+   "crown_y": 159,
+   "content_w": 905,
+   "content_h": 810,
+   "mass_px": 188203,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "06",
+   "sole_y": 967,
+   "crown_y": 142,
+   "content_w": 951,
+   "content_h": 826,
+   "mass_px": 197424,
+   "components_ge_40px": 2
+  },
+  {
+   "frame": "07",
+   "sole_y": 968,
+   "crown_y": 126,
+   "content_w": 944,
+   "content_h": 843,
+   "mass_px": 195077,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "08",
+   "sole_y": 967,
+   "crown_y": 172,
+   "content_w": 928,
+   "content_h": 796,
+   "mass_px": 193278,
+   "components_ge_40px": 1
+  }
+ ],
+ "clip_gate_at_paste": 0,
+ "fragment_judgement": "frames 4 and 6 carry a second component, 633 px and 88 px, both 2.2 px from the body mass, inside the 10 px line in MOTION_GATE.md. Nothing detached and away from the weapon, so nothing to judge"
+}
