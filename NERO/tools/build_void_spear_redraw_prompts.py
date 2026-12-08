@@ -8,8 +8,14 @@ The words come from the brief and from band_motion.CLASS_RULES, never from the d
 because the sheets are the defect these prompts replace. The per-frame numbers come from
 limb_spec.frame_spec, exactly as the delivered rows did, so a frame still says what body to draw.
 
-Output goes to NERO/prompts/frames/void_spear_redraw/ and never over the delivered rows' prompts,
-which are the record of what drew the defect.
+Output goes to NERO/prompts/redraw/void_spear/ and never into NERO/prompts/frames/, because every tool
+that walks the family tree treats each directory there as a family: a redraw set in that tree crashed
+limb_spec._fam with a KeyError and took the shared prompt gate down with it. It also never overwrites
+the delivered rows' prompts, which are the record of what drew the defect.
+
+Every row is validated before any file is written. A generator that rewrites part of its output and
+then raises leaves a half-rebuilt set behind, so a bad row stops the run at the first file, not after
+the last good one.
 
 Run:  python3 NERO/tools/build_void_spear_redraw_prompts.py
 """
@@ -28,22 +34,43 @@ import build_void_spear_prompts as BASE
 
 FAMILY = "void_spear"
 MANIFEST = os.path.join(N, "manifests", "redraw_void_spear.json")
+OUT_DIR = os.path.join(N, "prompts", "redraw", FAMILY)
+
+
+def preflight(spec):
+    """Raise before a single file is written if any row cannot be built."""
+    problems = []
+    if not limb_spec.has_stance(FAMILY):
+        problems.append(f"{FAMILY} has no recorded stance, so it has no numbers to write prompts from")
+    table = {a[0]: a[1] for a in D.ANIMATIONS}
+    if not spec.get("rows"):
+        problems.append("the redraw manifest lists no rows")
+    for anim, row in (spec.get("rows") or {}).items():
+        frames = row.get("frames")
+        phases = row.get("phases") or []
+        if anim not in table:
+            problems.append(f"{anim}: not an animation in the frame table")
+        elif table[anim] != frames:
+            problems.append(f"{anim}: manifest says {frames} frames, the brief's frame table says {table[anim]}")
+        if len(phases) != frames:
+            problems.append(f"{anim}: {len(phases)} phase words for {frames} frames")
+        if row.get("class") not in limb_spec.__dict__.get("CLASS_RULES", {}) and row.get("class") not in (
+                "idle", "walk", "run", "attack", "block", "hit", "jump", "fall", "get_up", "death", "victory"):
+            problems.append(f"{anim}: class {row.get('class')!r} is not a class in band_motion.CLASS_RULES")
+    if problems:
+        raise SystemExit("refusing to write any redraw prompt: " + "; ".join(problems))
 
 
 def main():
-    if not limb_spec.has_stance(FAMILY):
-        raise SystemExit(f"{FAMILY} has no recorded stance, so it has no numbers to write prompts from.")
     spec = json.load(open(MANIFEST))
+    preflight(spec)
     fam = next(f for f in D.WEAPONS if f["id"] == FAMILY)
     stamp = limb_spec.fingerprint(FAMILY)
-    out_dir = os.path.join(N, "prompts", "frames", "void_spear_redraw")
-    os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)
     written = []
     for anim, row in spec["rows"].items():
         frames = row["frames"]
         phases = row["phases"]
-        if len(phases) != frames:
-            raise SystemExit(f"{anim}: {len(phases)} phase words for {frames} frames")
         for i in range(frames):
             s = limb_spec.frame_spec(anim, frames, FAMILY, i)
             limb = limb_spec.limb_line(s, i, frames, family=FAMILY, anim=anim)
@@ -86,11 +113,11 @@ centred on x=512, the whole weapon inside the frame with margin.
 {BASE.STUDIO}
 
 {BASE.CANVAS}"""
-            p = os.path.join(out_dir, f"{anim}_f{i + 1:02d}.txt")
+            p = os.path.join(OUT_DIR, f"{anim}_f{i + 1:02d}.txt")
             with open(p, "w") as fh:
                 fh.write(textwrap.dedent(text).strip() + "\n")
             written.append(p)
-    print(f"{FAMILY}: {len(written)} redraw prompts written to {os.path.relpath(out_dir, ROOT)}, stamped {stamp}")
+    print(f"{FAMILY}: {len(written)} redraw prompts written to {os.path.relpath(OUT_DIR, ROOT)}, stamped {stamp}")
 
 
 if __name__ == "__main__":
