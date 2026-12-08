@@ -293,8 +293,12 @@ def relative_series(series, supports):
     return out
 
 
-def frame_series(frame, box="default"):
+def frame_series(frame, box="default", mask=None):
     """({band: centroid x or None}, {band: alpha mass}) for one frame (H x W x 4 array).
+
+    Pass a mask to measure the centroid on those pixels only. The body mask is what the aligned
+    report passes, so a weapon swinging through the hips band cannot drag the centroid across the
+    frame: the weapon is removed from the measurement rather than flagged after it.
 
     Pass a box to put the bands on something other than the frame's alpha box, which is what the
     body box is for: on a row whose weapon is the tallest thing in the frame the top bands of the
@@ -302,8 +306,10 @@ def frame_series(frame, box="default"):
     steady centroid and a clean mass status.
     """
     alpha = frame[:, :, 3]
+    if mask is not None:
+        alpha = np.where(mask, alpha, 0.0)
     if box == "default":
-        box = figure_box(alpha)
+        box = figure_box(frame[:, :, 3])
     out, mass = {}, {}
     for name, lo, hi in BAND_FRACTIONS:
         if box is None:
@@ -597,6 +603,37 @@ def align_frames(frames, family=None):
     return out, shifts, sorted(set(notes))
 
 
+WEAPON_OCCLUSION_MAX = 0.25     # of the band's body pixels
+# Reason: the centroid is taken on the body mask, so a weapon passing through the band no longer
+# drags it. What is left is the rarer case where the weapon covers the body: at a quarter of the
+# band's body pixels the covering is enough that the body's own centroid is being read through a
+# hole, and the band is then unjudged rather than failed. A tenth would retire bands on any row with
+# a haft crossing the hips; a half would let a covering that hides a third of the band through.
+
+
+def weapon_occlusion(frame, box, family=None):
+    """Share of each band's body pixels that the weapon covers, or None when there is no weapon."""
+    from scipy import ndimage as ndi
+    try:
+        import hand_locator as HL
+        W = HL.weapon_component(frame, name=family)['W']
+    except Exception:
+        return None
+    if box is None or not W.any():
+        return None
+    bmask, _ = body_mask(frame, family)
+    out = {}
+    for name, lo, hi in BAND_FRACTIONS:
+        r0, r1 = band_rows(box, (lo, hi))
+        body = bmask[r0:max(r0 + 1, r1), :]
+        tot = int(body.sum())
+        if not tot:
+            out[name] = None
+            continue
+        out[name] = round(float((body & W[r0:max(r0 + 1, r1), :]).sum()) / tot, 3)
+    return out
+
+
 def strip_series_aligned(path, frames, family=None):
     """strip_series_body on registration-aligned frames, plus the shifts and the foot slide.
 
@@ -607,12 +644,14 @@ def strip_series_aligned(path, frames, family=None):
     a, w = _frames(path, frames)
     raw = [a[:, i * w:(i + 1) * w, :] for i in range(frames)]
     aligned, shifts, notes = align_frames(raw, family)
-    pairs, boxes, groups = [], [], []
+    pairs, boxes, groups, shares = [], [], [], []
     for fr in aligned:
         box, note = frame_body_box(fr, family)
+        bmask, _ = body_mask(fr, family)
         boxes.append(box)
-        pairs.append(frame_series(fr, box))
+        pairs.append(frame_series(fr, box, mask=bmask))
         groups.append(contact_groups(fr[:, :, 3]))
+        shares.append(weapon_occlusion(fr, box, family))
     # the foot is tracked as one group carried forward by nearest column, not re-picked as "the
     # lowest" every frame: a reference that can jump between groups reports the jump as a slide
     supports = []
@@ -628,7 +667,7 @@ def strip_series_aligned(path, frames, family=None):
     masses = [q[1] for q in pairs]
     bad = {}
     slides = [None if (a is None or b is None) else abs(b - a) for a, b in zip(supports, supports[1:])]
-    return (series, masses, bad, boxes, supports, shifts, slides, sorted(set(notes)))
+    return (series, masses, bad, boxes, supports, shifts, slides, shares, sorted(set(notes)))
 
 
 FOOT_SLIDE_FRACTION = 0.25      # of the row's own foot length; a foot that moves a quarter of
@@ -716,7 +755,7 @@ def _frames_of_name(path):
 
 def report_aligned(path, frames, family=None, loop=True):
     """The governing report: bands on the body box of registration-aligned frames."""
-    ser, masses, bad, boxes, supports, shifts, slides, notes = strip_series_aligned(path, frames, family)
+    ser, masses, bad, boxes, supports, shifts, slides, shares, notes = strip_series_aligned(path, frames, family)
     hs = [b[3] - b[1] + 1 for b in boxes if b]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
@@ -731,6 +770,13 @@ def report_aligned(path, frames, family=None, loop=True):
         st["measure"] = "band centroid on frames aligned to the body silhouette by translation only"
         st["align_shift_px"] = shifts
         st["support_px"] = [None if v is None else round(v, 1) for v in supports]
+        st["weapon_occlusion"] = [sh.get(name) if sh else None for sh in shares]
+        occ = [i + 1 for i, sh in enumerate(shares)
+               if sh and sh.get(name) is not None and sh[name] >= WEAPON_OCCLUSION_MAX]
+        st["occluded_frames"] = occ
+        st["unavailable_frames"] = sorted(set(st["unavailable_frames"]) | set(occ))
+        st["measure"] = ("band centroid on the body mask, weapon removed, on frames aligned to the "
+                         "body silhouette by translation only")
         out[name] = st
     foot = [v for v in slides if v is not None]
     flen, ffrom = foot_length(path, frames, family)
