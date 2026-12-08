@@ -2125,70 +2125,66 @@
    ],
    "bands": {
     "head": {
-     "worst_step_px": 130.5,
+     "worst_step_px": 96.2,
      "reversals": 1,
      "weapon_share": [
-      0.666,
-      0.249,
-      0.288
+      0.442,
+      0.486,
+      0.509
      ],
      "weapon_frames": [
-      1
-     ],
-     "mass_frames": [
       3
-     ]
+     ],
+     "mass_frames": []
     },
     "shoulder": {
-     "worst_step_px": 91.1,
-     "reversals": 2,
-     "weapon_share": [
-      0.301,
-      0.174,
-      0.175
-     ],
-     "weapon_frames": [],
-     "mass_frames": [
-      2
-     ]
-    },
-    "torso": {
-     "worst_step_px": 83.5,
-     "reversals": 2,
-     "weapon_share": [
-      0.258,
-      0.247,
-      0.215
-     ],
-     "weapon_frames": [],
-     "mass_frames": [
-      1
-     ]
-    },
-    "hips": {
-     "worst_step_px": 134.6,
+     "worst_step_px": 118.1,
      "reversals": 1,
      "weapon_share": [
-      0.046,
-      0.175,
-      0.062
+      0.209,
+      0.088,
+      0.196
+     ],
+     "weapon_frames": [],
+     "mass_frames": []
+    },
+    "torso": {
+     "worst_step_px": 144.0,
+     "reversals": 1,
+     "weapon_share": [
+      0.174,
+      0.0,
+      0.068
+     ],
+     "weapon_frames": [],
+     "mass_frames": []
+    },
+    "hips": {
+     "worst_step_px": 60.2,
+     "reversals": 1,
+     "weapon_share": [
+      0.074,
+      0.099,
+      0.003
      ],
      "weapon_frames": [],
      "mass_frames": []
     },
     "legs": {
-     "worst_step_px": 147.8,
+     "worst_step_px": 8.0,
      "reversals": 1,
      "weapon_share": [
-      0.12,
-      0.106,
-      0.066
+      0.051,
+      0.041,
+      0.064
      ],
      "weapon_frames": [],
      "mass_frames": []
     }
    },
-   "before_massguard_retired": "PASS"
+   "before_massguard_retired": "PASS",
+   "remeasured": "the row was re-drawn by the spear lane in 4100cd82 at 01:44, after the first run of this table",
+   "verdict_before_redraw": "PASS"
   },
   {
    "family": "void_spear",
@@ -2807,5 +2803,6 @@
    },
    "before_massguard_retired": "FAIL"
   }
- ]
+ ],
+ "row_changed_under_measurement": "void_spear HIT was re-drawn in 4100cd82 at 01:44, after this table first ran. The earlier run of that row measured the previous content of the same path. Any number quoted for that row before 01:44 belongs to the old draw"
 }
