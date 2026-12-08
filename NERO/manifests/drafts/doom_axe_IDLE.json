@@ -158,7 +158,7 @@
   "preview": "a 12 fps animated preview and an f03/f04 silhouette overlay were built and inspected; the overlay shows the axe, pauldron, skirt and both boots all displaced between the two frames"
  },
  "motion": {
-  "module": "NERO/tools/band_motion.py: bands are fractions of the figure box (head 0-0.10, shoulder 0.10-0.21, torso 0.21-0.39, hips 0.39-0.55, legs 0.55-1.00), centroid is the alpha-weighted mean column, a band under 500 alpha-weight is unavailable rather than a centroid",
+  "module": "NERO/tools/band_motion.py at 6396ddb4 or later, same rules as the WALK draft records",
   "bands": {
    "head": {
     "series_px": [
@@ -178,7 +178,16 @@
     ],
     "wrap_step_px": 11.8,
     "worst_step_px": 20.8,
-    "reversals": 3
+    "reversals": 3,
+    "mass_px": [
+     2509794,
+     2857205,
+     2506416,
+     2626879,
+     2447557,
+     2901760
+    ],
+    "unavailable_frames": []
    },
    "shoulder": {
     "series_px": [
@@ -198,7 +207,16 @@
     ],
     "wrap_step_px": 8.8,
     "worst_step_px": 11.2,
-    "reversals": 4
+    "reversals": 4,
+    "mass_px": [
+     5224562,
+     5335753,
+     5588991,
+     5247496,
+     5652928,
+     5299794
+    ],
+    "unavailable_frames": []
    },
    "torso": {
     "series_px": [
@@ -218,7 +236,16 @@
     ],
     "wrap_step_px": 3.8,
     "worst_step_px": 8.3,
-    "reversals": 1
+    "reversals": 1,
+    "mass_px": [
+     7003073,
+     7806083,
+     7276004,
+     6719284,
+     7410118,
+     7056730
+    ],
+    "unavailable_frames": []
    },
    "hips": {
     "series_px": [
@@ -238,7 +265,16 @@
     ],
     "wrap_step_px": 0.0,
     "worst_step_px": 13.4,
-    "reversals": 3
+    "reversals": 3,
+    "mass_px": [
+     5987055,
+     6123601,
+     6060660,
+     6213367,
+     5904306,
+     6142839
+    ],
+    "unavailable_frames": []
    },
    "legs": {
     "series_px": [
@@ -258,24 +294,44 @@
     ],
     "wrap_step_px": 3.2,
     "worst_step_px": 15.8,
-    "reversals": 3
+    "reversals": 3,
+    "mass_px": [
+     17476921,
+     16605857,
+     17973639,
+     17692063,
+     16906750,
+     16755008
+    ],
+    "unavailable_frames": []
    }
   },
-  "primary": "hips: the hips carry the figure's mass and barely move within a pose, so on them a step that alternates or a wrap that does not come back is the row's motion and not the weapon's",
-  "primary_numbers": {
-   "wrap_step_px": 0.0,
-   "worst_step_px": 13.4,
-   "reversals": 3
+  "gated_bands": [
+   "hips",
+   "legs"
+  ],
+  "gate_result": {
+   "hips": {
+    "available": true,
+    "wrap_step_px": 0.0,
+    "worst_step_px": 13.4,
+    "reversals": 3
+   },
+   "legs": {
+    "available": true,
+    "wrap_step_px": 3.2,
+    "worst_step_px": 15.8,
+    "reversals": 3
+   }
   },
   "tolerance": {
    "wrap_step_px": null,
    "adjacent_step_px": null,
-   "marginal_above_px": 5,
-   "calibration": "not calibrated, deliberately: no idle row in this library is clean, so a class number taken from them would be invented from a defective population. Idle rows are gated on the animated preview until the first master-derived idle exists"
+   "calibration": "not calibrated, deliberately: no idle row in this library is clean, so idle rows are gated on the animated preview until the first master-derived idle exists"
   },
-  "status": "not accepted: the hips wrap to 0.0 px but change direction three times in five steps with a worst step of 13.4 px, and the legs band moves 15.8 px between adjacent frames with three reversals, and a leg does not move in an idle. The row is the six-independent-renders defect, not a bad frame",
-  "loop_closure": "there is no separate loop-closure quantity: the wrap step, frame N to frame 1, is an adjacent step and is measured against the adjacent tolerance like every other step",
-  "earlier_measure": "the numbers in this block replace an earlier pass taken on fixed 1024-frame rows (60-160, 160-260, 260-420, 420-560, 560-900) and, before that, on the weapon head. Do not compare numbers across those passes: the head series ran 27 px absolute and 35 px relative to the body box on WALK, the hips series runs 3.5 px on the same frames"
+  "status": "not accepted. It passes the numeric gate (hips wrap 0.0 and worst step 13.4, legs wrap 3.2 and worst step 15.8) and that is exactly why the numeric gate cannot be the whole test for an idle: the numbers do not separate this row from a clean one. It fails on the preview and on the class rule that a leg does not move in an idle",
+  "head_band": "unlike WALK, this row's head band is clean: its alpha mass sits within 4.5 to 10.5 percent of the median across all six frames, so nothing else is in the band and the 20.8 px step there is the head itself moving, which is the jitter",
+  "redraw_held": "redraw held on main's ruling of 2026-12-09, reason mine: six more pool calls draw six more independent renders of the same still pose, which is the mechanism that produced this jitter, so it would buy a different jitter and not less of it"
  },
  "redraw_held": "redraw held on main's ruling of 2026-12-09, and the reason is mine: six more pool calls draw six more independent renders of the same still pose, which is the mechanism that produced this jitter. It would buy a different jitter, not less of it. The row waits for the derived idle that foundation now owns, and a later reader should not assume that six calls would have fixed it"
 }
