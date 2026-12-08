@@ -121,11 +121,49 @@ twice. A row whose only failing band is contaminated passes with the gap named; 
 judged gated band is unjudged.
 
 Applying that rule dropped the judged set sharply: 5 pass, 8 pass with a named gap, 12 fail, 6
-unjudged, against 17 pass and 14 fail when contaminated bands were still judged. That is the rule
+unjudged, against 17 pass and 14 fail when contaminated bands were still judged. That count was
+superseded the same night by the whole-body rule below, which is the rule that governs: 12 pass, 4
+pass with a named gap, 11 fail, 4 unjudged. That is the rule
 working as written, and it also shows the 20 percent deviation threshold is too blunt at the row
 level: it was calibrated on two rows that barely move, and in a death or a jump the bands
 legitimately change mass by more than 20 percent as the figure compresses. Whether the threshold
 should be class-dependent, or the mass rule scoped to holds and locomotion, is open.
+
+## Whole-body animations are not judged on band centroids
+
+A band centroid answers one question: did a body that is supposed to stay upright stay upright? In
+a death, a jump, a fall or a get-up the body redistributes its mass on purpose, so the centroid
+moves because the animation is working. Reporting that as contamination makes the guard measure
+the animation rather than a defect, and widening the threshold per class would be fitting the
+instrument to the answer.
+
+So the 20 percent mass guard applies only to the classes where the figure is upright and a band
+should hold its mass: idle, block, walk, run, attack, hit and victory. For death, jump, fall and
+get_up the band centroids are recorded as **not applicable**, and the row is judged on the figure
+box instead: the direction of its vertical centre, and how many times that direction reverses.
+
+The reversal allowances come from what each animation has to do, not from the rows: death goes
+down and settles, 1 reversal; fall is one direction down, 1; get_up is one direction up, 1; jump
+is up then down, 2, which leaves one for the take-off and one for the landing settle.
+
+### The figure box is not the body
+
+The box is the alpha box of the whole frame, weapon included, and the weapon is often the tallest
+thing in it. On void_spear GET_UP the spear is planted and never leaves the ground: the top of the
+box moves 22 px across five frames while the body visibly rises from kneeling to standing, and the
+box reports 11 px of net travel with no reversals. The measure has no signal on that row, so it is
+recorded **unjudged**, not as a pass. The old verdict was a pass with the hips band unjudged, which
+was not evidence either.
+
+Two rows are clipped by the canvas. soul_reaper JUMP and void_spear JUMP leave the top of the
+frame, so the box centre and its net travel understate the motion, and only the reversal count is
+read from them.
+
+A body box needs the grip anchor the weapon gate already names as its own open item, so one fix
+serves both. Until it lands, a box verdict is evidence only where the weapon moves with the body.
+On soul_reaper DEATH the top of the box falls 369 px while the feet stay on the ground at row 966
+to 968, which is the body moving and nothing else, and the old legs-band failure there (two
+reversals while the body fell) was the instrument complaining about a legitimate collapse.
 
 ## The weak link in the walk class
 

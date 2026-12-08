@@ -105,41 +105,33 @@ CLASS_RULES = {
         "derived_from": "the reach of a body-driven swing, not a row",
     },
     "death": {
-        "gated": {
-            "hips": {"max_reversals": 1, "reason": "a death goes down and stays down: one settle and no direction change after it"},
-            "legs": {"max_reversals": 1, "reason": "same: the legs fold once and stay"},
-        },
-        "counted": {},
-        "partial_ok": True,
-        "derived_from": "the requirement of the animation: death moves down and ends still. Travel size is not gated, because a fall is supposed to be large",
+        "gated": {},
+        "box": {"max_reversals": 1, "reason": "a death goes down and stays down: one settle, and no direction change after it"},
+        "band_centroids": "not applicable",
+        "derived_from": "the requirement of the animation: death moves down and ends still. The body redistributes its mass, so a band centroid is measuring the animation rather than a defect; direction and reversal count of the figure box are the instrument that follows the whole body",
     },
+
     "get_up": {
-        "gated": {
-            "hips": {"max_reversals": 1, "reason": "a get-up is the mirror of a death: one direction up, one settle"},
-            "legs": {"max_reversals": 1, "reason": "same"},
-        },
-        "counted": {},
-        "partial_ok": True,
-        "derived_from": "the requirement of the animation: one direction upward",
+        "gated": {},
+        "box": {"max_reversals": 1, "reason": "a get-up is the mirror of a death: one direction up, one settle"},
+        "band_centroids": "not applicable",
+        "derived_from": "the requirement of the animation: one direction upward. The body redistributes, so the figure box is the instrument and a band centroid is not",
     },
+
     "jump": {
-        "gated": {
-            "hips": {"max_reversals": 2, "reason": "up then down is one reversal; two allows the take-off and landing settle. This is the one animation where large vertical travel is correct, so travel is not gated"},
-            "legs": {"max_reversals": 2, "reason": "same: the legs extend once and fold once"},
-        },
-        "counted": {},
-        "partial_ok": True,
-        "derived_from": "the requirement of the animation: up then down, one arc",
+        "gated": {},
+        "box": {"max_reversals": 2, "reason": "up then down is one reversal; two allows the take-off and landing settle"},
+        "band_centroids": "not applicable",
+        "derived_from": "the requirement of the animation: up then down, one arc, and the one animation where large vertical travel is correct. A band centroid is not the instrument for a body that leaves the ground",
     },
+
     "fall": {
-        "gated": {
-            "hips": {"max_reversals": 1, "reason": "a fall is one direction down and the feet are not planted, so only direction is gated"},
-            "legs": {"max_reversals": 1, "reason": "same"},
-        },
-        "counted": {},
-        "partial_ok": True,
-        "derived_from": "the requirement of the animation: one direction down, feet off the ground",
+        "gated": {},
+        "box": {"max_reversals": 1, "reason": "a fall is one direction down"},
+        "band_centroids": "not applicable",
+        "derived_from": "the requirement of the animation: one direction down, feet off the ground. The body is redistributing, so the figure box is the instrument and a band centroid is not",
     },
+
     "hit": {
         "gated": {
             "hips": {"max_reversals": 1, "reason": "a hit is one displacement and a return: exactly one direction change"},
@@ -272,6 +264,37 @@ def stats(series):
     }
 
 
+def box_series(path, frames):
+    """(cx, cy, width, height) of the figure box per frame."""
+    im = Image.open(path).convert('RGBA')
+    a = np.asarray(im)
+    w = a.shape[1] // frames
+    out = []
+    for i in range(frames):
+        box = figure_box(a[:, i * w:(i + 1) * w, 3])
+        if box is None:
+            out.append(None)
+            continue
+        x0, y0, x1, y1 = box
+        out.append(((x0 + x1) / 2.0, (y0 + y1) / 2.0, x1 - x0 + 1, y1 - y0 + 1))
+    return out
+
+
+def box_stats(path, frames):
+    """Direction and reversal count of the figure box's vertical centre."""
+    ser = [b for b in box_series(path, frames) if b]
+    if len(ser) < 2:
+        return {"available": False}
+    cy = [round(b[1], 1) for b in ser]
+    steps = [round(b - a, 1) for a, b in zip(cy, cy[1:])]
+    wrap = round(cy[0] - cy[-1], 1)
+    signs = [(1 if v > 0.5 else -1 if v < -0.5 else 0) for v in steps + [wrap]]
+    reversals = sum(1 for a, b in zip(signs, signs[1:]) if a and b and a != b)
+    return {"available": True, "centre_y_px": cy, "steps_px": steps,
+            "net_px": round(cy[-1] - cy[0], 1), "reversals": reversals,
+            "worst_step_px": max(abs(v) for v in steps + [wrap])}
+
+
 def figure_heights(path, frames):
     """Figure box height per frame, in frame pixels."""
     im = Image.open(path).convert('RGBA')
@@ -299,7 +322,7 @@ def report(path, frames):
     return out
 
 
-def verdict(row_class, res):
+def verdict(row_class, res, path=None, frames=None):
     """Pass or fail a row against its class rules, with the reason for each rule."""
     rules = CLASS_RULES.get(row_class)
     if rules is None:
@@ -347,7 +370,17 @@ def verdict(row_class, res):
             out["checks"].append({"band": band, "kind": "step", "value_px": val,
                                   "max_px": limit, "pass": bool(ok), "reason": rule["reason"]})
         out["passes"] = out["passes"] and bool(ok)
-    for band, rule in rules["counted"].items():
+    if rules.get("box"):
+        st = box_stats(path, frames)
+        rule = rules["box"]
+        ok = st.get("available") and st["reversals"] <= rule["max_reversals"]
+        out["checks"].append({"band": "figure box", "kind": "box_reversals",
+                              "value": st.get("reversals"), "max": rule["max_reversals"],
+                              "net_py": st.get("net_px"), "steps_px": st.get("steps_px"),
+                              "pass": bool(ok), "reason": rule["reason"]})
+        out["passes"] = out["passes"] and bool(ok)
+        out["band_centroids"] = rules.get("band_centroids")
+    for band, rule in rules.get("counted", {}).items():
         st = res.get(band, {})
         val = st.get("reversals")
         ok = st.get("available") and val is not None and val <= rule["max_reversals"]

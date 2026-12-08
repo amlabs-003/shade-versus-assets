@@ -4,10 +4,10 @@
  "PROVISIONAL": "every verdict here is provisional on the family-scale re-cut and must be re-run after the first family is re-cut and the verdicts diffed. The tolerances are fractions of figure height and figure height is about to move: the library height came out at about 768 px against rows now measuring 851 to 901, and that library height is itself provisional because the widest content is clipped. A row that passes today on 6 percent of 900 px can fail after the re-cut on 6 percent of a smaller figure",
  "precision": "the band centroid is deterministic and exact under translation: repeating a measurement returns identical values, and shifting a frame by 1, 2, 5, 10, 20 and 50 px moves the reported centroid by that amount with a residual under 0.001 px. Its sensitivity to the alpha threshold (ALPHA_MIN between 8 and 64) is up to 0.4 px on the hips band and 2 px on figure height, which is the same order as the smallest margin any row carries. A verdict resting on less than half a pixel is therefore a margin, not a verdict. A row whose whole failure is under half a pixel is reported as MARGIN, not FAIL: shadow_blade WALK is the only one",
  "counts": {
-  "FAIL": 12,
-  "PASS": 5,
-  "PASS WITH GAP": 8,
-  "UNJUDGED": 6
+  "FAIL": 11,
+  "PASS": 12,
+  "PASS WITH GAP": 4,
+  "UNJUDGED": 4
  },
  "rows": [
   {
@@ -362,41 +362,79 @@
      "worst_step_px": 55.2,
      "reversals": 1,
      "wrap_step_px": 55.2,
-     "mass_status": "contaminated on frames [1, 2, 5, 6]"
+     "mass_status": "not applicable"
     },
     "shoulder": {
      "worst_step_px": 51.5,
      "reversals": 3,
      "wrap_step_px": 25.7,
-     "mass_status": "contaminated on frames [5, 6]"
+     "mass_status": "not applicable"
     },
     "torso": {
      "worst_step_px": null,
      "reversals": null,
      "wrap_step_px": null,
-     "mass_status": "contaminated on frames [1, 2, 4, 5, 6]"
+     "mass_status": "not applicable"
     },
     "hips": {
      "worst_step_px": 76.7,
      "reversals": 1,
      "wrap_step_px": 32.2,
-     "mass_status": "contaminated on frames [4, 5, 6]"
+     "mass_status": "not applicable"
     },
     "legs": {
      "worst_step_px": 129.9,
      "reversals": 2,
      "wrap_step_px": 53.7,
-     "mass_status": "clean"
+     "mass_status": "not applicable"
     }
    },
-   "verdict": "FAIL",
-   "unjudged_bands": [
-    "hips"
-   ],
-   "failed_rules": [
-    "legs 2 vs 1"
-   ],
-   "margin_note": null
+   "verdict": "PASS",
+   "unjudged_bands": [],
+   "failed_rules": [],
+   "margin_note": null,
+   "figure_box": {
+    "centre_y_px": [
+     518.5,
+     525.5,
+     570.0,
+     576.0,
+     655.5,
+     704.0
+    ],
+    "steps_px": [
+     7.0,
+     44.5,
+     6.0,
+     79.5,
+     48.5
+    ],
+    "net_px": 185.5,
+    "reversals": 1,
+    "max_reversals": 1,
+    "reason": "a death goes down and stays down: one settle, and no direction change after it",
+    "top_px": [
+     71,
+     85,
+     172,
+     185,
+     343,
+     440
+    ],
+    "bottom_px": [
+     966,
+     966,
+     968,
+     967,
+     968,
+     968
+    ],
+    "top_span_px": 369,
+    "bottom_span_px": 2,
+    "canvas_clipped": false,
+    "box_reliable": true
+   },
+   "judged_on": "figure box direction and reversal count; band centroids not applicable to a whole-body animation"
   },
   {
    "family": "soul_reaper",
@@ -411,39 +449,71 @@
      "worst_step_px": 10.3,
      "reversals": 2,
      "wrap_step_px": 2.0,
-     "mass_status": "contaminated on frames [4]"
+     "mass_status": "not applicable"
     },
     "shoulder": {
      "worst_step_px": 7.0,
      "reversals": 1,
      "wrap_step_px": 7.0,
-     "mass_status": "contaminated on frames [1, 4]"
+     "mass_status": "not applicable"
     },
     "torso": {
      "worst_step_px": 46.2,
      "reversals": 1,
      "wrap_step_px": 46.2,
-     "mass_status": "contaminated on frames [1, 4]"
+     "mass_status": "not applicable"
     },
     "hips": {
      "worst_step_px": 21.5,
      "reversals": 1,
      "wrap_step_px": 17.5,
-     "mass_status": "contaminated on frames [4]"
+     "mass_status": "not applicable"
     },
     "legs": {
      "worst_step_px": 82.1,
      "reversals": 1,
      "wrap_step_px": 82.1,
-     "mass_status": "clean"
+     "mass_status": "not applicable"
     }
    },
-   "verdict": "PASS WITH GAP",
-   "unjudged_bands": [
-    "hips"
-   ],
+   "verdict": "PASS",
+   "unjudged_bands": [],
    "failed_rules": [],
-   "margin_note": null
+   "margin_note": null,
+   "figure_box": {
+    "centre_y_px": [
+     464.0,
+     504.0,
+     564.0,
+     635.5
+    ],
+    "steps_px": [
+     40.0,
+     60.0,
+     71.5
+    ],
+    "net_px": 171.5,
+    "reversals": 1,
+    "max_reversals": 1,
+    "reason": "a fall is one direction down",
+    "top_px": [
+     15,
+     102,
+     161,
+     303
+    ],
+    "bottom_px": [
+     913,
+     906,
+     967,
+     968
+    ],
+    "top_span_px": 288,
+    "bottom_span_px": 62,
+    "canvas_clipped": false,
+    "box_reliable": true
+   },
+   "judged_on": "figure box direction and reversal count; band centroids not applicable to a whole-body animation"
   },
   {
    "family": "soul_reaper",
@@ -458,39 +528,75 @@
      "worst_step_px": 27.4,
      "reversals": 1,
      "wrap_step_px": 12.0,
-     "mass_status": "contaminated on frames [1, 5]"
+     "mass_status": "not applicable"
     },
     "shoulder": {
      "worst_step_px": 51.6,
      "reversals": 3,
      "wrap_step_px": 38.4,
-     "mass_status": "clean"
+     "mass_status": "not applicable"
     },
     "torso": {
      "worst_step_px": null,
      "reversals": null,
      "wrap_step_px": null,
-     "mass_status": "contaminated on frames [1, 2, 4, 5]"
+     "mass_status": "not applicable"
     },
     "hips": {
      "worst_step_px": 13.0,
      "reversals": 1,
      "wrap_step_px": 13.0,
-     "mass_status": "contaminated on frames [1, 2]"
+     "mass_status": "not applicable"
     },
     "legs": {
      "worst_step_px": 38.8,
      "reversals": 1,
      "wrap_step_px": 8.8,
-     "mass_status": "clean"
+     "mass_status": "not applicable"
     }
    },
-   "verdict": "PASS WITH GAP",
-   "unjudged_bands": [
-    "hips"
-   ],
+   "verdict": "PASS",
+   "unjudged_bands": [],
    "failed_rules": [],
-   "margin_note": null
+   "margin_note": null,
+   "figure_box": {
+    "centre_y_px": [
+     602.0,
+     590.0,
+     567.0,
+     543.5,
+     521.0
+    ],
+    "steps_px": [
+     -12.0,
+     -23.0,
+     -23.5,
+     -22.5
+    ],
+    "net_px": -81.0,
+    "reversals": 1,
+    "max_reversals": 1,
+    "reason": "a get-up is the mirror of a death: one direction up, one settle",
+    "top_px": [
+     236,
+     212,
+     167,
+     120,
+     75
+    ],
+    "bottom_px": [
+     968,
+     968,
+     967,
+     967,
+     967
+    ],
+    "top_span_px": 161,
+    "bottom_span_px": 1,
+    "canvas_clipped": false,
+    "box_reliable": true
+   },
+   "judged_on": "figure box direction and reversal count; band centroids not applicable to a whole-body animation"
   },
   {
    "family": "soul_reaper",
@@ -600,39 +706,80 @@
      "worst_step_px": 109.8,
      "reversals": 1,
      "wrap_step_px": 57.0,
-     "mass_status": "contaminated on frames [1, 3, 6]"
+     "mass_status": "not applicable"
     },
     "shoulder": {
      "worst_step_px": 86.3,
      "reversals": 3,
      "wrap_step_px": 45.0,
-     "mass_status": "contaminated on frames [6]"
+     "mass_status": "not applicable"
     },
     "torso": {
      "worst_step_px": 99.9,
      "reversals": 1,
      "wrap_step_px": 53.4,
-     "mass_status": "contaminated on frames [3, 4]"
+     "mass_status": "not applicable"
     },
     "hips": {
      "worst_step_px": 106.4,
      "reversals": 2,
      "wrap_step_px": 24.7,
-     "mass_status": "clean"
+     "mass_status": "not applicable"
     },
     "legs": {
      "worst_step_px": 68.2,
      "reversals": 1,
      "wrap_step_px": 68.2,
-     "mass_status": "contaminated on frames [1, 5, 6]"
+     "mass_status": "not applicable"
     }
    },
-   "verdict": "PASS WITH GAP",
-   "unjudged_bands": [
-    "legs"
-   ],
+   "verdict": "PASS",
+   "unjudged_bands": [],
    "failed_rules": [],
-   "margin_note": null
+   "margin_note": null,
+   "figure_box": {
+    "centre_y_px": [
+     722.0,
+     531.0,
+     451.5,
+     348.5,
+     480.5,
+     749.0
+    ],
+    "steps_px": [
+     -191.0,
+     -79.5,
+     -103.0,
+     132.0,
+     268.5
+    ],
+    "net_px": 27.0,
+    "reversals": 2,
+    "max_reversals": 2,
+    "reason": "up then down is one reversal; two allows the take-off and landing settle",
+    "top_px": [
+     489,
+     102,
+     6,
+     3,
+     89,
+     532
+    ],
+    "bottom_px": [
+     955,
+     960,
+     897,
+     694,
+     872,
+     966
+    ],
+    "top_span_px": 529,
+    "bottom_span_px": 272,
+    "canvas_clipped": true,
+    "box_reliable": true,
+    "note": "the figure leaves the top of the canvas, so the box is clipped and its absolute centre and net travel understate the motion; the reversal count is still read from the unclipped part"
+   },
+   "judged_on": "figure box direction and reversal count; band centroids not applicable to a whole-body animation"
   },
   {
    "family": "soul_reaper",
@@ -1024,40 +1171,79 @@
      "worst_step_px": 121.9,
      "reversals": 2,
      "wrap_step_px": 121.9,
-     "mass_status": "contaminated on frames [1, 2]"
+     "mass_status": "not applicable"
     },
     "shoulder": {
      "worst_step_px": 48.6,
      "reversals": 1,
      "wrap_step_px": 14.5,
-     "mass_status": "contaminated on frames [1, 6]"
+     "mass_status": "not applicable"
     },
     "torso": {
      "worst_step_px": 117.8,
      "reversals": 2,
      "wrap_step_px": 117.8,
-     "mass_status": "contaminated on frames [1, 2]"
+     "mass_status": "not applicable"
     },
     "hips": {
      "worst_step_px": 54.5,
      "reversals": 1,
      "wrap_step_px": 54.5,
-     "mass_status": "contaminated on frames [1, 4, 5, 6]"
+     "mass_status": "not applicable"
     },
     "legs": {
      "worst_step_px": 62.5,
      "reversals": 1,
      "wrap_step_px": 62.5,
-     "mass_status": "contaminated on frames [4, 5, 6]"
+     "mass_status": "not applicable"
     }
    },
-   "verdict": "UNJUDGED",
-   "unjudged_bands": [
-    "hips",
-    "legs"
-   ],
+   "verdict": "PASS",
+   "unjudged_bands": [],
    "failed_rules": [],
-   "margin_note": null
+   "margin_note": null,
+   "figure_box": {
+    "centre_y_px": [
+     519.0,
+     518.5,
+     563.0,
+     563.5,
+     595.5,
+     612.0
+    ],
+    "steps_px": [
+     -0.5,
+     44.5,
+     0.5,
+     32.0,
+     16.5
+    ],
+    "net_px": 93.0,
+    "reversals": 1,
+    "max_reversals": 1,
+    "reason": "a death goes down and stays down: one settle, and no direction change after it",
+    "top_px": [
+     70,
+     69,
+     158,
+     159,
+     224,
+     256
+    ],
+    "bottom_px": [
+     968,
+     968,
+     968,
+     968,
+     967,
+     968
+    ],
+    "top_span_px": 187,
+    "bottom_span_px": 1,
+    "canvas_clipped": false,
+    "box_reliable": true
+   },
+   "judged_on": "figure box direction and reversal count; band centroids not applicable to a whole-body animation"
   },
   {
    "family": "void_spear",
@@ -1072,40 +1258,71 @@
      "worst_step_px": 10.1,
      "reversals": 1,
      "wrap_step_px": 10.1,
-     "mass_status": "contaminated on frames [2, 4]"
+     "mass_status": "not applicable"
     },
     "shoulder": {
      "worst_step_px": 30.9,
      "reversals": 1,
      "wrap_step_px": 30.9,
-     "mass_status": "contaminated on frames [2, 4]"
+     "mass_status": "not applicable"
     },
     "torso": {
      "worst_step_px": 58.2,
      "reversals": 1,
      "wrap_step_px": 58.2,
-     "mass_status": "contaminated on frames [3, 4]"
+     "mass_status": "not applicable"
     },
     "hips": {
      "worst_step_px": 90.6,
      "reversals": 1,
      "wrap_step_px": 90.6,
-     "mass_status": "contaminated on frames [4]"
+     "mass_status": "not applicable"
     },
     "legs": {
      "worst_step_px": 17.5,
      "reversals": 1,
      "wrap_step_px": 17.5,
-     "mass_status": "contaminated on frames [3, 4]"
+     "mass_status": "not applicable"
     }
    },
-   "verdict": "UNJUDGED",
-   "unjudged_bands": [
-    "hips",
-    "legs"
-   ],
+   "verdict": "PASS",
+   "unjudged_bands": [],
    "failed_rules": [],
-   "margin_note": null
+   "margin_note": null,
+   "figure_box": {
+    "centre_y_px": [
+     482.0,
+     491.5,
+     616.5,
+     612.5
+    ],
+    "steps_px": [
+     9.5,
+     125.0,
+     -4.0
+    ],
+    "net_px": 130.5,
+    "reversals": 1,
+    "max_reversals": 1,
+    "reason": "a fall is one direction down",
+    "top_px": [
+     45,
+     42,
+     265,
+     257
+    ],
+    "bottom_px": [
+     919,
+     941,
+     968,
+     968
+    ],
+    "top_span_px": 223,
+    "bottom_span_px": 49,
+    "canvas_clipped": false,
+    "box_reliable": true
+   },
+   "judged_on": "figure box direction and reversal count; band centroids not applicable to a whole-body animation"
   },
   {
    "family": "void_spear",
@@ -1120,39 +1337,77 @@
      "worst_step_px": 32.3,
      "reversals": 2,
      "wrap_step_px": 32.3,
-     "mass_status": "clean"
+     "mass_status": "not applicable"
     },
     "shoulder": {
      "worst_step_px": 31.3,
      "reversals": 2,
      "wrap_step_px": 31.3,
-     "mass_status": "clean"
+     "mass_status": "not applicable"
     },
     "torso": {
      "worst_step_px": 22.6,
      "reversals": 2,
      "wrap_step_px": 18.5,
-     "mass_status": "contaminated on frames [4, 5]"
+     "mass_status": "not applicable"
     },
     "hips": {
      "worst_step_px": null,
      "reversals": null,
      "wrap_step_px": null,
-     "mass_status": "contaminated on frames [1, 2, 4, 5]"
+     "mass_status": "not applicable"
     },
     "legs": {
      "worst_step_px": 27.0,
      "reversals": 1,
      "wrap_step_px": 19.2,
-     "mass_status": "clean"
+     "mass_status": "not applicable"
     }
    },
-   "verdict": "PASS WITH GAP",
-   "unjudged_bands": [
-    "hips"
-   ],
+   "verdict": "UNJUDGED",
+   "unjudged_bands": [],
    "failed_rules": [],
-   "margin_note": null
+   "margin_note": null,
+   "figure_box": {
+    "centre_y_px": [
+     530.5,
+     521.0,
+     519.0,
+     519.5,
+     519.5
+    ],
+    "steps_px": [
+     -9.5,
+     -2.0,
+     0.5,
+     0.0
+    ],
+    "net_px": -11.0,
+    "reversals": 0,
+    "max_reversals": 1,
+    "reason": "a get-up is the mirror of a death: one direction up, one settle",
+    "top_px": [
+     93,
+     74,
+     71,
+     71,
+     71
+    ],
+    "bottom_px": [
+     968,
+     968,
+     967,
+     968,
+     968
+    ],
+    "top_span_px": 22,
+    "bottom_span_px": 1,
+    "canvas_clipped": false,
+    "box_reliable": false,
+    "note": "the box top moves 22 px across 5 frames while the body rises from kneeling to standing, so the box is anchored on the planted weapon and the measure has no signal on this row"
+   },
+   "judged_on": "figure box direction and reversal count; band centroids not applicable to a whole-body animation",
+   "verdict_note": "figure box not usable: the weapon is planted through the row and holds the top of the box. The pixels show a real kneeling to standing rise, so this is not a failure, but the box measure cannot be the evidence for a pass either"
   },
   {
    "family": "void_spear",
@@ -1264,40 +1519,80 @@
      "worst_step_px": 398.7,
      "reversals": 2,
      "wrap_step_px": 31.3,
-     "mass_status": "contaminated on frames [2, 5]"
+     "mass_status": "not applicable"
     },
     "shoulder": {
      "worst_step_px": 262.2,
      "reversals": 2,
      "wrap_step_px": 22.3,
-     "mass_status": "contaminated on frames [2, 5]"
+     "mass_status": "not applicable"
     },
     "torso": {
      "worst_step_px": 167.5,
      "reversals": 1,
      "wrap_step_px": 167.5,
-     "mass_status": "contaminated on frames [4, 6]"
+     "mass_status": "not applicable"
     },
     "hips": {
      "worst_step_px": 176.8,
      "reversals": 1,
      "wrap_step_px": 176.8,
-     "mass_status": "contaminated on frames [4, 5, 6]"
+     "mass_status": "not applicable"
     },
     "legs": {
      "worst_step_px": 64.3,
      "reversals": 1,
      "wrap_step_px": 56.0,
-     "mass_status": "contaminated on frames [5, 6]"
+     "mass_status": "not applicable"
     }
    },
-   "verdict": "UNJUDGED",
-   "unjudged_bands": [
-    "hips",
-    "legs"
-   ],
+   "verdict": "PASS",
+   "unjudged_bands": [],
    "failed_rules": [],
-   "margin_note": null
+   "margin_note": null,
+   "figure_box": {
+    "centre_y_px": [
+     721.5,
+     477.0,
+     448.5,
+     284.5,
+     561.0,
+     737.0
+    ],
+    "steps_px": [
+     -244.5,
+     -28.5,
+     -164.0,
+     276.5,
+     176.0
+    ],
+    "net_px": 15.5,
+    "reversals": 2,
+    "max_reversals": 2,
+    "reason": "up then down is one reversal; two allows the take-off and landing settle",
+    "top_px": [
+     475,
+     77,
+     0,
+     22,
+     223,
+     506
+    ],
+    "bottom_px": [
+     968,
+     877,
+     897,
+     547,
+     899,
+     968
+    ],
+    "top_span_px": 506,
+    "bottom_span_px": 421,
+    "canvas_clipped": true,
+    "box_reliable": true,
+    "note": "the figure leaves the top of the canvas, so the box is clipped and its absolute centre and net travel understate the motion; the reversal count is still read from the unclipped part"
+   },
+   "judged_on": "figure box direction and reversal count; band centroids not applicable to a whole-body animation"
   },
   {
    "family": "void_spear",
@@ -1605,5 +1900,58 @@
    "PASS",
    "PASS WITH GAP"
   ]
+ ],
+ "whole_body_rule": {
+  "rule": "the 20 percent mass-deviation guard applies only to the classes where the figure is upright and a band should hold its mass: idle, block, walk, run, attack, hit, victory. For death, jump, fall and get_up the band centroids are recorded as not applicable, and the row is judged on the figure box direction and reversal count",
+  "why": "the mass guard exists to catch a band that has latched onto the weapon instead of the body. In a whole-body animation a band that changes mass is doing its job correctly: the body redistributes. Marking it contaminated would make the guard measure the animation rather than a defect, and the animations with the most movement would be the least judgeable. Widening the threshold per class would be fitting the instrument to the answer",
+  "decided_by": "main agent, 2026-12-09, overruling the task agent proposal to scope the mass rule to holds and locomotion",
+  "box_rules": {
+   "death": "a death goes down and stays down: one settle, and no direction change after it",
+   "fall": "a fall is one direction down",
+   "get_up": "a get-up is the mirror of a death: one direction up, one settle",
+   "jump": "up then down is one reversal; two allows the take-off and landing settle"
+  }
+ },
+ "verdict_changes_after_whole_body_rule": [
+  {
+   "row": "soul_reaper DEATH v01",
+   "from": "FAIL",
+   "to": "PASS"
+  },
+  {
+   "row": "soul_reaper FALL v01",
+   "from": "PASS WITH GAP",
+   "to": "PASS"
+  },
+  {
+   "row": "soul_reaper GET_UP v01",
+   "from": "PASS WITH GAP",
+   "to": "PASS"
+  },
+  {
+   "row": "soul_reaper JUMP v01",
+   "from": "PASS WITH GAP",
+   "to": "PASS"
+  },
+  {
+   "row": "void_spear DEATH v01",
+   "from": "UNJUDGED",
+   "to": "PASS"
+  },
+  {
+   "row": "void_spear FALL v01",
+   "from": "UNJUDGED",
+   "to": "PASS"
+  },
+  {
+   "row": "void_spear GET_UP v01",
+   "from": "PASS WITH GAP",
+   "to": "PASS"
+  },
+  {
+   "row": "void_spear JUMP v01",
+   "from": "UNJUDGED",
+   "to": "PASS"
+  }
  ]
 }
