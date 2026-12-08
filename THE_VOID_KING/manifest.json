@@ -181,7 +181,7 @@
       "video": "video/victory.mp4"
     },
     "fall": {
-      "frames": 3,
+      "frames": 4,
       "fps": 12,
       "loop": false,
       "hold_last_frame": false,
@@ -254,12 +254,13 @@
   },
   "pack_complete": false,
   "status": {
-    "frames_placed": 52,
+    "frames_placed": 53,
     "frames_expected": 80,
     "animations_complete": [
       "attack_1",
       "attack_2",
-      "jump"
+      "jump",
+      "fall"
     ],
     "animations_partial": [
       "idle",
@@ -267,8 +268,7 @@
       "run",
       "hit",
       "block",
-      "special_attack",
-      "fall"
+      "special_attack"
     ],
     "animations_not_started": [
       "victory",
@@ -361,11 +361,9 @@
       },
       "fall": {
         "expected_frames": 4,
-        "present_frames": 3,
-        "complete": false,
-        "missing_slots": [
-          "04"
-        ]
+        "present_frames": 4,
+        "complete": true,
+        "missing_slots": []
       },
       "get_up": {
         "expected_frames": 5,
