@@ -492,6 +492,45 @@ grip to tip number.
 So the blade check for now is the sheet and the eye, per row, which is how the drift was caught in the
 first place, and no number goes into a row record until there is one that means something.
 
+### Grip to tip, measured 2026-12-08
+
+The measure: the grip from the geometric test below, the tip as the farthest weapon-component pixel
+from the grip with no half-plane, and the number is that distance in pixels, reported per frame with
+which end of the weapon it landed on. A row whose frames disagree about the end has no number.
+
+Counts over the six IDLE frames of each delivered row, with the spread as a percentage of the mean:
+
+    doom_axe      answers 4/6   spread  4.36 percent   worst f4   same end on every frame
+    soul_reaper   answers 6/6   spread  7.89 percent   worst f1   same end on every frame
+    void_spear    answers 2/6   spread 12.31 percent   worst f6   the two frames disagree about the grip
+    shadow_blade  answers 2/6   spread 20.34 percent   worst f2   both grips land off the weapon
+
+Two families give a number worth having and two do not. On void_spear the two frames that answer put
+the grip in different places, so the pair says nothing about the weapon. On shadow_blade the weapon
+component is not the sword, so both grips land on the figure rather than on the weapon and the number
+is not about the weapon at all.
+
+Two things are wrong with the grip test itself, both visible on doom_axe:
+
+The fist and the pommel are the same shape of bump on a haft, so the widest-bump rule settles on the
+pommel, about 85 px outboard of the hand. The number stays tight, 4.4 percent across the row, but the
+anchor is the pommel fitting and a row record would have to say so rather than call it the grip.
+
+Nearest-the-body was tried as the tiebreak and is worse: it moves the grip up to where the haft leaves
+the shoulder, and the spread across the row goes from 4.4 to 24.5 percent.
+
+The geometric grip test itself: a station along the weapon where the figure's silhouette is a bump on
+the shaft and no more, with the body core on one side only, the bump no wider than a hand on that
+shaft, and bare shaft within a hand's reach on both sides of it. That reads the same on a fist, a spear
+and a scythe, and it fails on a haft lying flat against the torso, where the core straddles the shaft.
+
+The weapon component also had to be repaired before any of this could be measured. The body core is
+dilated, so a weapon carried across the body is cut where it crosses: on doom_axe the axe head above
+the shoulder landed in its own component and the weapon ended at the shoulder, which made the tip the
+shoulder instead of the axe. The component now takes any other piece outside the core that touches the
+weapon's own axis and lies wholly beyond one of its ends. It is not yet reliable: it is what goes wrong
+on shadow_blade.
+
 Next, in order: take the tip as the farthest weapon-component point from the grip with no half-plane,
 fix the fist test so a haft carrying a long blade still yields a grip, then report grip to tip per frame
 with the spread and the worst frame for all four families, with the sheet alongside, before anything is

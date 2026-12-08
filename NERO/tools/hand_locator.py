@@ -280,15 +280,13 @@ def body_core(fig, radius=22):
     return ndi.binary_dilation(core, ndi.generate_binary_structure(2, 1), iterations=radius)
 
 
-def blade_mask(a, name=None, min_px=150, min_len=60.0):
-    """The blade: the weapon mass on the far side of the guard, anchored at the guard.
+def weapon_component(a, name=None, extend=True):
+    """The weapon as one connected mass, with its own axis. The one finder every caller uses.
 
-    A blade has a real principal axis, unlike a crescent, so this path aligns on that axis. The guard
-    is where the weapon stops being a shaft: the outermost point where the cross-section rises above
-    1.6 times the shaft's own width. A sword's crossguard and a spear's blade base both trigger it, so
-    the same rule covers both without a per-family special case. When nothing triggers it the whole
-    weapon is the blade, and when there is no weapon to find it refuses by name with the box it tried,
-    exactly as the head path does.
+    The character's core is eroded out first, so what remains is the long thin thing attached to it.
+    Components are ranked on length squared over thickness: length alone put a leg first on
+    shadow_blade IDLE, because a leg is long and thick and the boot fragment a body subtraction
+    leaves behind is short.
     """
     fig = figure_mask(a)
     D = ndi.distance_transform_edt(fig)
@@ -322,7 +320,7 @@ def blade_mask(a, name=None, min_px=150, min_len=60.0):
             best = (score, m, dict(length=round(L_, 1), thickness=round(thick, 1)))
     if best is None:
         raise Refuse(name, [0, 0, N, N], "no_weapon", "no component outside the body core is big enough")
-    W = best[1]
+    W = best[1].copy()
     ys, xs = np.where(W)
     box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
     pts = np.stack([xs, ys], axis=1).astype(float)
@@ -333,6 +331,48 @@ def blade_mask(a, name=None, min_px=150, min_len=60.0):
     u = v_[:, int(np.argmax(w_))]
     if (c - ctr) @ u < 0:
         u = -u
+    if extend:
+        # The core is dilated, so a weapon carried across the body is cut where it crosses it: the
+        # axe head above the shoulder lands in its own component and the weapon stops at the shoulder.
+        # Any other component outside the core that touches the weapon's own axis and reaches past one
+        # of its ends is part of the weapon, and it is taken whole rather than trimmed to a corridor.
+        n_ = np.array([-u[1], u[0]])
+        shaft = 2.0 * float(np.percentile(D[W], 10))
+        tW = (xs - c[0]) * u[0] + (ys - c[1]) * u[1]
+        t0, t1 = float(tW.min()), float(tW.max())
+        for i in range(1, n + 1):
+            m = (lab == i) & ~W
+            if not m.any() or ndi.sum(m) < 100:
+                continue
+            my, mx = np.where(m)
+            mt = (mx - c[0]) * u[0] + (my - c[1]) * u[1]
+            ms = (mx - c[0]) * n_[0] + (my - c[1]) * n_[1]
+            if float(np.abs(ms).min()) > 2.0 * max(2.0, shaft):
+                continue
+            # the part must lie wholly beyond one end of the weapon, not beside it: an arm or a leg
+            # shares the axis over a stretch and would otherwise be glued on.
+            if mt.min() > t1 + 2.0 or mt.max() < t0 - 2.0:
+                W |= m
+    ys, xs = np.where(W)
+    box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+    return dict(fig=fig, D=D, core=core, W=W, ctr=ctr, c=c, u=u, box=box, weapon=best[2])
+
+
+def blade_mask(a, name=None, min_px=150, min_len=60.0):
+    """The blade: the weapon mass on the far side of the guard, anchored at the guard.
+
+    A blade has a real principal axis, unlike a crescent, so this path aligns on that axis. The guard
+    is where the weapon stops being a shaft: the outermost point where the cross-section rises above
+    1.6 times the shaft's own width. A sword's crossguard and a spear's blade base both trigger it, so
+    the same rule covers both without a per-family special case. When nothing triggers it the whole
+    weapon is the blade, and when there is no weapon to find it refuses by name with the box it tried,
+    exactly as the head path does.
+    """
+    geo = weapon_component(a, name=name)
+    fig, D, W, core, ctr, c, u, box = (geo["fig"], geo["D"], geo["W"], geo["core"],
+                                      geo["ctr"], geo["c"], geo["u"], geo["box"])
+    ys, xs = np.where(W)
+    pts = np.stack([xs, ys], axis=1).astype(float)
     t = (pts - c) @ u
     s = (pts - c) @ np.array([-u[1], u[0]])
     # width profile along the axis, in 4 px bins
@@ -421,7 +461,7 @@ def blade_mask(a, name=None, min_px=150, min_len=60.0):
                 length=float(np.percentile(bt, 99) - np.percentile(bt, 1)),
                 width=wmid,
                 blade_px=npx, weapon_px=int(W.sum()), shaft_width=round(shaft, 1),
-                guard_found=guard_k is not None, weapon=best[2])
+                guard_found=guard_k is not None, weapon=geo["weapon"])
     return blade, info
 
 
@@ -442,3 +482,147 @@ def ground_pockets(a):
     outer = np.isin(lab, border[border > 0])
     enclosed = ground & ~outer
     return enclosed, int(enclosed.sum()), int(len(np.unique(lab[enclosed])) if enclosed.any() else 0)
+
+
+def weapon_stations(geo, step=2.0):
+    """Cross-sections of the figure along the weapon's own axis.
+
+    For each station this reports the run of figure that holds the shaft, how wide that run is, and
+    which side of it the body core falls on: -1 or +1 when the core is wholly on one side, 2 when the
+    core straddles the shaft, 0 when the core is not in the station at all.
+    """
+    fig, W, core, c, u = geo["fig"], geo["W"], geo["core"], geo["c"], geo["u"]
+    n = np.array([-u[1], u[0]])
+    ys, xs = np.where(fig)
+    t = (xs - c[0]) * u[0] + (ys - c[1]) * u[1]
+    s = (xs - c[0]) * n[0] + (ys - c[1]) * n[1]
+    wy, wx = np.where(W)
+    tw = (wx - c[0]) * u[0] + (wy - c[1]) * u[1]
+    sw = (wx - c[0]) * n[0] + (wy - c[1]) * n[1]
+    t0, t1 = float(tw.min()), float(tw.max())
+    nb = max(2, int((t1 - t0) / step) + 1)
+
+    def bins(tv):
+        return np.clip(((tv - t0) / step).astype(int), 0, nb - 1)
+
+    keep = (t >= t0) & (t <= t1)
+    b, sv = bins(t)[keep], s[keep]
+    o = np.lexsort((sv, b))
+    b, sv = b[o], sv[o]
+    edges = np.searchsorted(b, np.arange(nb + 1))
+    centre = np.full(nb, np.nan)
+    for k in range(nb):
+        m = bins(tw) == k
+        if m.any():
+            centre[k] = float(sw[m].mean())
+    cy, cx = np.where(core)
+    tc = (cx - c[0]) * u[0] + (cy - c[1]) * u[1]
+    sc = (cx - c[0]) * n[0] + (cy - c[1]) * n[1]
+    bc = bins(tc)
+    lo_c = np.full(nb, np.nan)
+    hi_c = np.full(nb, np.nan)
+    for k in range(nb):
+        m = bc == k
+        if m.any():
+            lo_c[k], hi_c[k] = float(sc[m].min()), float(sc[m].max())
+    out = []
+    for k in range(nb):
+        lo, hi = int(edges[k]), int(edges[k + 1])
+        if hi <= lo or not np.isfinite(centre[k]):
+            continue
+        vals = sv[lo:hi]
+        gaps = np.where(np.diff(vals) > 4.0)[0]
+        runs = np.split(vals, gaps + 1)
+        run = None
+        for r in runs:
+            if r[0] - 1.0 <= centre[k] <= r[-1] + 1.0:
+                run = (float(r[0]), float(r[-1]))
+                break
+        if run is None:
+            continue
+        if not np.isfinite(lo_c[k]):
+            side = 0
+        elif hi_c[k] < run[0] - 1.0:
+            side = -1
+        elif lo_c[k] > run[1] + 1.0:
+            side = 1
+        else:
+            side = 2
+        out.append(dict(t=float(t0 + (k + 0.5) * step), run=run, width=run[1] - run[0],
+                        core_side=side, n_runs=len(runs)))
+    return out, t0, t1
+
+
+def grip_point(a, name=None, reach=3.0, bare=1.35, span=50.0, min_hand=2.0):
+    """The grip, from what a grip is rather than from the shape of one hand.
+
+    A grip is a station along the weapon where the figure's silhouette is a bump on the shaft and no
+    more: the body core lies on one side of it only, the bump is no wider than a hand on that shaft,
+    and within a hand's reach on the side away from the body the silhouette drops back to bare shaft,
+    so the haft leaves the hand into open air. That reads the same on a fist closed on an axe haft, a
+    hand on a spear shaft and a hand on a scythe snath. It fails on a haft lying flat against the
+    torso, where the core straddles the shaft, and a blade cannot satisfy it: a blade is wider than a
+    hand and does not narrow back to bare shaft on its far side.
+    """
+    geo = weapon_component(a, name=name)
+    st, t0, t1 = weapon_stations(geo)
+    if not st:
+        raise Refuse(name, geo["box"], "no_stations",
+                     "the weapon has no readable cross-sections along its axis")
+    w = np.array([d["width"] for d in st])
+    tt = np.array([d["t"] for d in st])
+    side = np.array([d["core_side"] for d in st])
+    shaft = float(np.percentile(w, 10))
+    if shaft < 2.0:
+        raise Refuse(name, geo["box"], "no_shaft", "the weapon has no thin cross-section to read")
+    cand = []
+    for k in range(1, len(st) - 1):
+        if side[k] not in (-1, 1):
+            continue
+        if not (w[k] >= w[k - 1] and w[k] >= w[k + 1]):
+            continue
+        if w[k] < shaft + min_hand or w[k] > reach * shaft:
+            continue
+        # the weapon has to continue past the bump on both sides, and narrow to bare shaft within a
+        # hand's reach on both of them. That is what separates a hand from a pommel: a pommel is the
+        # end of the weapon, so there is no haft beyond it, while a fist always has haft on two sides.
+        for out in (tt > tt[k], tt < tt[k]):
+            near = w[out & (np.abs(tt - tt[k]) <= span)]
+            if near.size == 0 or float(near.min()) > bare * shaft:
+                break
+        else:
+            cand.append(k)
+        continue
+        cand.append(k)
+    if not cand:
+        raise Refuse(name, geo["box"], "no_grip_bump",
+                     "no station is a hand on the shaft with bare shaft beyond it (shaft %.1f px)" % shaft)
+    # The widest of them, because a hand is thicker than the shaft it closes on. Nearest-the-body was
+    # tried and is wrong: on doom_axe it moves the grip up to where the haft leaves the shoulder, and
+    # the spread across the row goes from 4.4 to 24.5 percent.
+    n = np.array([-geo["u"][1], geo["u"][0]])
+    k = max(cand, key=lambda i: w[i])
+    smid = 0.5 * (st[k]["run"][0] + st[k]["run"][1])
+    point = geo["c"] + st[k]["t"] * geo["u"] + smid * n
+    return dict(name=name, point=point, t=st[k]["t"], width=float(w[k]), shaft=shaft,
+                core_side=int(side[k]), span=st[k]["run"], candidates=len(cand),
+                stations=len(st), t_span=(t0, t1), geo=geo)
+
+
+def grip_to_tip(a, name=None):
+    """Grip to tip in pixels: the farthest weapon pixel from the grip, with no half-plane.
+
+    A weapon carried across the body, the axe over the shoulder being the case in hand, puts its head
+    behind the body core, so a rule that looks away from the core finds the pommel instead. The
+    farthest point on the weapon itself needs no such assumption.
+    """
+    g = grip_point(a, name=name)
+    W = g["geo"]["W"]
+    ys, xs = np.where(W)
+    d = np.hypot(xs - g["point"][0], ys - g["point"][1])
+    i = int(np.argmax(d))
+    tip = np.array([float(xs[i]), float(ys[i])])
+    end = float((tip - g["point"]) @ g["geo"]["u"])
+    return dict(name=name, grip=g["point"], tip=tip, dist=float(d[i]), tip_end=end,
+                width=g["width"], shaft=g["shaft"], core_side=g["core_side"],
+                candidates=g["candidates"], stations=g["stations"])
