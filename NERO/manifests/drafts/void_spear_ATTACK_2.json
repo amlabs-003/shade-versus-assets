@@ -1,0 +1,40 @@
+{
+ "row": "void_spear/ATTACK_2",
+ "date": "2026-12-09",
+ "frames": 8,
+ "status": "drafted ahead of the draw: held behind the doom_axe WALK row and behind foundation's hand-geometry commit to limb_spec.py, because the lead and rear hand values in these prompts come from the derivation that commit replaces",
+ "reach": {
+  "reach_px": 900,
+  "reference_px": 600,
+  "factor": 1.5,
+  "floor": 180.0,
+  "reason": "the family's spear is 900 px against the 600 px reference the shared arcs were written on, so limb_spec multiplies every x and y in the row by 1.5. The head positions in the choreography below are already post-factor: at the same haft angle the shared arc would put this row's furthest head at about 307 px instead of 460 px. That extension is why a full-reach frame can leave the 1024 canvas, and it is the same factor ATTACK_1 was drawn at."
+ },
+ "choreography": [
+  "f01 anticipation: weight back, the shaft drawn back and across the body, the head high behind the shoulder line, front foot planted; lead hand 167/662, rear hand 55/496, haft +34.0 degrees, head 206/720",
+  "f02 first arc: the shaft begins to travel forward, both hands carry it across the chest, the head starts down the arc; lead hand 138/671, rear hand 37/498, haft +30.2 degrees, head 173/731",
+  "f03 turn: the arc turns over, the head passes the body axis at chest height, the hips begin to rotate with it; lead hand 108/680, rear hand 19/501, haft +26.4 degrees, head 139/743",
+  "f04 wide arc: the drive opens, both arms extend, the head swings wide of the lead shoulder; lead hand 240/637, rear hand 122/476, haft +36.3 degrees, head 281/693",
+  "f05 peak: the sweep reaches its widest at chest height, weight on the front foot, the haft past forty-five degrees; lead hand 298/622, rear hand 150/487, haft +47.7 degrees, head 350/669",
+  "f06 carry: the head carries down and through, the shaft flattening toward horizontal, arms still extended; lead hand 349/608, rear hand 189/488, haft +53.3 degrees, head 405/650",
+  "f07 follow through: the blade runs on past the lead hip, the torso rotated, the rear hand pulled toward the butt; lead hand 388/593, rear hand 231/469, haft +51.6 degrees, head 443/636",
+  "f08 recover: the sweep ends low and forward, the shaft still in both hands, the pose ready to reset; lead hand 406/585, rear hand 253/456, haft +50.0 degrees, head 460/630"
+ ],
+ "prompts": {
+  "dir": "NERO/prompts/frames/void_spear",
+  "stamps_seen": [
+   "e9fe18a72709"
+  ],
+  "builder": "NERO/tools/build_void_spear_prompts.py",
+  "note": "the stamp moves when foundation lands the hand-geometry change; rebuild with the builder and re-run NERO/tools/check_prompt_numbers.py, never hand-edit the numbers"
+ },
+ "source": "planned: one image per frame, single pose per image, via gen.sh with three pinned references (the approved NERO reference, the void spear master, the delivered IDLE on white). No wide row: a multi-figure take fuses figures and the even split then keeps a piece of the neighbour in every frame, which is what happened to ATTACK_1",
+ "sheet": "not built",
+ "gate": "not run",
+ "matte": "not run",
+ "open": [
+  "the tip is expected to leave the 1024 frame at full extension; families.void_spear.limitation records that as the owner's canvas-or-reach decision, and until he makes it the row keeps the family scale and a clipped tip is a named exception, never a quiet shrink",
+  "ATTACK_1 (b147ccf) is the precedent: structural audit passes on the figure, the frame edge is the only failure"
+ ],
+ "supersedes": null
+}
