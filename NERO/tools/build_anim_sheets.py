@@ -178,12 +178,27 @@ def main():
     import statistics
     row_med = {r: statistics.median([c["y1"] - c["y0"] + 1 for c in cells if c["row"] == r])
                for r in row_max}
+    # The row scale is the smaller of the height scale and the width that keeps the widest frame inside
+    # one cell. The height rule alone is not enough: a spear is drawn about 1.35 times the figure's height,
+    # so a row 900 px tall is 1097 to 1217 px wide, and at the height scale four of eight frames are wider
+    # than the 1024 cell. The old paste clamped the left edge to 0 and let the overflow sit in the next
+    # frame's cell, which looks fine at one-eighth scale and is a frame bleeding into its neighbour.
+    row_scale = {}
+    for r in row_max:
+        height_scale = CHAR_H / row_med[r]
+        widest = max((c["x1"] - c["x0"] + 1) for c in cells if c["row"] == r)
+        width_scale = (FRAME - 2) / float(widest) if widest else height_scale
+        row_scale[r] = min(height_scale, width_scale)
     for i, c in enumerate(cells):
         h_cell = float(c["y1"] - c["y0"] + 1)
-        base = CHAR_H / row_med[c["row"]]
+        base = row_scale[c["row"]]
         # correct each frame's own scale drift, but only within a small band so a
         # crouch or an extended lunge keeps its real proportion
         scale = min(max(CHAR_H / h_cell, base * 0.88), base * 1.12)
+        # and never past the width cap: a frame that is 1.12 of the row scale can still be wider than the
+        # cell, which is how one frame reached 1155 px
+        w_cell = float(c["x1"] - c["x0"] + 1)
+        scale = min(scale, (FRAME - 2) / w_cell)
         sub = Image.fromarray(c["seg"][c["y0"]:c["y1"] + 1, c["x0"]:c["x1"] + 1])
         w = max(1, int(round(sub.width * scale)))
         h = max(1, int(round(sub.height * scale)))
@@ -194,10 +209,15 @@ def main():
         bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if a.airborne else 0)
         left = FRAME // 2 - w // 2
         top = max(0, min(FRAME - h, bottom - h + 1))
-        left = max(0, min(FRAME - w, left))
+        if w > FRAME or left < 0 or left + w > FRAME:
+            # never clamp: a clamped edge is a frame sitting in its neighbour's cell
+            raise SystemExit(
+                f"refusing to write {a.family} {a.anim}: frame {i + 1} is {w} px wide at scale "
+                f"{scale:.3f} and does not fit one {FRAME} px cell (left {left})")
         sheet.paste(sub, (FRAME * i + left, top), sub)
         blobs = components(np.array(sub)[:, :, 3] > ALPHA_MIN, 40)
         report.append({"frame": i + 1, "row": c["row"], "scale": round(scale, 3),
+                       "row_scale": round(row_scale[c["row"]], 3),
                        "out_px": [left, top, left + w, top + h],
                        "blob_count": len(blobs), "blobs": [b["n"] for b in blobs[:4]],
                        "dropped_fragments": c["dropped"]})
@@ -215,6 +235,7 @@ def main():
     print(json.dumps({"family": a.family, "anim": a.anim, "frames": a.frames,
                       "background": how, "split": method, "raws": [p for p, _ in rows],
                       "scales": sorted({r["scale"] for r in report}),
+                      "row_scales": sorted(set(row_scale.values())),
                       "airborne": a.airborne, "out": out, "preview": prev,
                       "written": not a.dry_run, "cells": report}, indent=1))
 
