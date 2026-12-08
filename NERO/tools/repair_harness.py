@@ -47,7 +47,12 @@ def norm_iou(mask_i, info_i, mask_ref, info_ref):
 
 
 def run(frames, master_name, outdir):
-    paths = sorted(glob.glob(os.path.join(frames, "*.png")))
+    # any still image the repair can read, not only the Muse row's PNG: a frame from another route is
+    # as good a frame, and a directory of WebP is not an empty directory
+    paths = []
+    for pat in ("*.png", "*.webp", "*.jpg", "*.jpeg"):
+        paths += glob.glob(os.path.join(frames, pat))
+    paths = sorted(paths)
     if not paths:
         raise SystemExit("no frames in %s" % frames)
     os.makedirs(outdir, exist_ok=True)

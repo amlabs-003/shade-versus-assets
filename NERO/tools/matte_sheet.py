@@ -216,6 +216,24 @@ def matte(rgb, report=None):
     return out
 
 
+def load_ground(path):
+    """One frame as RGB on a white ground, whatever route produced it.
+
+    Generated frames arrive opaque on white, but not every route does: a frame that comes back with a
+    transparent background would otherwise be read as its RGB under the alpha, which for a transparent
+    ground is usually black, and the whole ground would matte as figure. So a frame that carries real
+    transparency is composited onto white first and matted from there like any other.
+    """
+    im = Image.open(path).convert("RGBA")
+    a = np.asarray(im)
+    if a[:, :, 3].min() < 255:
+        rgb = a[:, :, :3].astype(float)
+        al = a[:, :, 3:4].astype(float) / 255.0
+        a = np.concatenate([np.round(rgb * al + 255.0 * (1.0 - al)), np.full_like(rgb[:, :, :1], 255.0)],
+                           axis=2).astype(np.uint8)
+    return a[:, :, :3]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="inputs", nargs="+", required=True)
@@ -251,16 +269,16 @@ def main():
                      f"semi-transparent px" if args.edge_colour else ""))
         return 0
     if args.single:
-        im = Image.open(args.inputs[0]).convert("RGB")
-        rgb = np.array(im)
+        rgb = load_ground(args.inputs[0])
         rep = {}
         out = Image.fromarray(matte(rgb, rep), "RGBA")
     else:
-        frames = [np.array(Image.open(p).convert("RGB")) for p in args.inputs]
+        frames = [load_ground(p) for p in args.inputs]
         reps = []
         for i, f in enumerate(frames):
-            if f.shape[0] != FRAME:
-                raise SystemExit(f"{args.inputs[i]} is {f.shape[1]}x{f.shape[0]}, expected {FRAME} tall")
+            if f.shape[0] != FRAME or f.shape[1] != FRAME:
+                raise SystemExit(f"{args.inputs[i]} is {f.shape[1]}x{f.shape[0]}, expected "
+                                 f"{FRAME}x{FRAME}")
         sheet = Image.new("RGBA", (FRAME * len(frames), FRAME), (255, 255, 255, 0))
         for i, f in enumerate(frames):
             rep = {}
