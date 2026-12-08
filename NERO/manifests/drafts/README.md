@@ -25,3 +25,14 @@ A row is delivered when all of these are true:
 When a draft becomes a delivered row, its content is normalised into the pack schema in rows.jsonl and
 the draft stays where it is as the audit trail. Two writers on one file is two records that can
 disagree; that is the same failure as two copies of one prompt.
+
+## Superseding a delivered row
+
+A delivered row that is redrawn is replaced by a new record, not overwritten in place. The new record
+carries a `supersedes` field naming the row and the date of the record it replaces, and its `open`
+line says in one sentence why the row was redrawn. That way the pack shows a row that was redrawn and
+why, instead of quietly holding a different strip under the same name.
+
+The first is `doom_axe/IDLE`: its stance was one-handed against a two-handed brief, so the six
+delivered frames are superseded and wait behind the rows already in the draw queue. The old record
+stays in the file as the record of what was delivered first.
