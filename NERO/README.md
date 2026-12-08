@@ -37,8 +37,8 @@ NERO/
 
 - Manifests: all five written and schema-validated.
 - Assets contracted in `asset_manifest.json`: 197.
-- Delivered and measured: 67.
-- Planned: 130 (animation sheets, effect layers, armor component PNGs, form previews).
+- Delivered and measured: 69.
+- Planned: 128 (animation sheets, effect layers, armor component PNGs, form previews).
 
 Delivered means the file exists at the declared path and its width, height, colour mode,
 alpha coverage and SHA-256 are measured and stored in the manifest. Planned means the path and
@@ -170,6 +170,12 @@ the reference does not show any.
   the split drags a limb or cloak from the next pose into a frame. Void Spear ATTACK_1, ATTACK_2
   and SPECIAL_ATTACK are held back for that reason. The next attempt generates one pose per
   generation and composes the row.
+- The limb-spec stamp hashes all of `limb_spec.py`, so any edit to that module, a comment
+  included, re-stamps every prompt in the library: the carry-class change moved 670 files, 658
+  of them on the stamp line alone. The fix is one line's shape: hash the per-family frame
+  numbers the spec emits instead of the module bytes, so a gate change cannot move a stamp. Not
+  done yet because it redefines what every existing stamp means, which is a decision to take
+  deliberately rather than inside another change.
 
 ## Regenerating
 

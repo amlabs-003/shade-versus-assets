@@ -163,7 +163,7 @@ Effects: `war_hammer_charge`, `war_hammer_swing_trail`, `war_hammer_impact`, `wa
 
 - Hands: two. Grip: both hands on the haft for leverage.
 - Class: heavy axe. Reach: 600 px. Mass: heavy. Balance: edge-forward, wide arc.
-- Construction: heavy two-handed battle axe, broad single-bit head with a crescent edge, thick dark haft, spike at the butt.
+- Construction: one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon.
 
 | animation | choreography |
 |---|---|
