@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Void Spear SPECIAL_ATTACK, frame 3 of 10
-Limb spec 7b31941476d7 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec ee1cc2cb93d0 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -9,7 +9,7 @@ full body from head to feet.
 Animation context for SPECIAL_ATTACK: a void-charged thrust: gather, cock the shaft far back behind him, drive the blade forward at chest height, then a wide arc that finishes in one full-reach impact
 
 POSE: charge peak.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=58 y=764, rear hand x=-26 y=582, hands a forearm apart on the haft, haft +24.7 degrees from vertical; near arm: shoulder +15.8 raised forward, elbow 102.1 flexed; far arm: shoulder +15.8, elbow 102.1; hip 5.8 flexed, knee 12.4 flexed, head pitched -8.5; front foot 27 px ahead of the body centre line, back foot -26 px behind it, weight over the front foot; weapon head at x=87 px from the body centre line, y=828 px above the ground line, travelling -38 px horizontally and +17 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=55 y=766, rear hand x=-37 y=588, hands a forearm apart on the haft, haft +27.3 degrees from vertical; near arm: shoulder +15.8 raised forward, elbow 102.1 flexed; far arm: shoulder +15.8, elbow 102.1; hip 5.8 flexed, knee 12.4 flexed, head pitched -8.5; front foot 27 px ahead of the body centre line, back foot -26 px behind it, weight over the front foot; weapon head at x=87 px from the body centre line, y=828 px above the ground line, travelling -38 px horizontally and +17 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
