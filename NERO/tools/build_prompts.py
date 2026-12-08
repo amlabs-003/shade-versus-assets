@@ -49,7 +49,9 @@ IDENTITY = """Character identity, fixed by the approved reference: spiky black h
 black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light
 on the far side, torn skirt, spiked pauldrons and shins, and a head held in shadow with no readable
 facial features. Never invent a face, a glow inside the chest, or a flame where the reference has
-none. The reference image is the authority for construction, not this description."""
+none. The reference image is the authority for construction, not this description.
+Hands are black plated gauntlets with gold fracture lines, fingers segmented in plate, no bare skin
+anywhere: the figure is fully armoured and a bare hand breaks identity on every frame."""
 
 CANVAS = """Canvas: 1024x1024, the subject fully inside it with generous margin, nothing touching the
 edge, one subject only, nothing from another pose or another variant anywhere in the image."""
@@ -247,7 +249,7 @@ for fam_id in FAMILIES:
         for i in range(frames):
             phase = phases[i] if i < len(phases) else f"pose {i + 1}"
             spec = limb_spec.frame_spec(anim, frames, fam_id, i)
-            limb = limb_spec.limb_line(spec, i, frames)
+            limb = limb_spec.limb_line(spec, i, frames, family=fam_id, anim=anim)
             profiled = fam_id in limb_spec.AXE_FAMILIES
             ctx = GUARD_CTX.get(anim, choreo.get(anim, '')) if profiled else choreo.get(anim, '')
             if profiled and spec["hands"] == 1:

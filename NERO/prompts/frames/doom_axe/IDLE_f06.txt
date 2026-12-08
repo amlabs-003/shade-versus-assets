@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for IDLE: shoulder rest: one hand closed on the haft under the head, head laid back behind the shoulder, butt of the haft forward and low, off hand free
 
 POSE: return to guard.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=-167 y=656, one hand only on the haft, the rear hand free, haft -33.7 degrees from vertical; near arm: shoulder +10.6 raised forward, elbow 86.9 flexed; far arm: shoulder +10.6, elbow 86.9; hip 7.4 flexed, knee 9.5 flexed, head pitched +3.4; front foot 39 px ahead of the body centre line, back foot -39 px behind it, weight over the front foot; weapon head at x=-206 px from the body centre line, y=714 px above the ground line, travelling -31 px horizontally and -31 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=-167 y=656, one hand only on the haft, the rear hand free and held as a relaxed closed fist at the side, fingers not splayed, haft -33.7 degrees from vertical; near arm: shoulder +10.6 raised forward, elbow 86.9 flexed; far arm: shoulder +10.6, elbow 86.9; hip 7.4 flexed, knee 9.5 flexed, head pitched +3.4; front foot 39 px ahead of the body centre line, back foot -39 px behind it, weight over the front foot; weapon head at x=-206 px from the body centre line, y=714 px above the ground line, travelling -31 px horizontally and -31 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
@@ -26,6 +26,8 @@ black plate armour with thin gold fracture lines, red rim light on the near side
 on the far side, torn skirt, spiked pauldrons and shins, and a head held in shadow with no readable
 facial features. Never invent a face, a glow inside the chest, or a flame where the reference has
 none. The reference image is the authority for construction, not this description.
+Hands are black plated gauntlets with gold fracture lines, fingers segmented in plate, no bare skin
+anywhere: the figure is fully armoured and a bare hand breaks identity on every frame.
 
 Framing: figure height 900 px on the 1024 canvas, feet on the ground line at y=968, centred on
 x=512, the whole weapon inside the frame with margin.

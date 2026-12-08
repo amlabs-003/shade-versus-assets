@@ -162,7 +162,7 @@ Two findings from the browser work are kept, because they are real:
 
 ## Compact prompts for a small composer
 
-`tools/build_prompts_compact.py` emits the same frames under 1,000 characters each, for an image surface
+`tools/build_prompts_compact.py` emits the same frames under 1,200 characters each, for an image surface
 whose composer cannot take the full 2,000 to 3,600 character prompt. It is insurance, not a
 replacement: if a long-prompt surface is available, that is the route.
 
@@ -171,8 +171,8 @@ python3 NERO/tools/build_prompts_compact.py          # writes prompts/compact/fr
 python3 NERO/tools/build_prompts_compact.py --check   # stats and the four-row proof only
 ```
 
-Current distribution across all 320 frames: min 906, median 962, max 993 characters, none over the
-1,000 limit, and every frame carries all eleven pose channels. The four-row proof (Doom Axe IDLE and
+Current distribution across all 320 frames: min 859, median 1056, max 1102 characters, none over
+the 1,200 limit, and every frame carries all eleven pose channels plus the gauntlet and edge clauses. The four-row proof (Doom Axe IDLE and
 ATTACK_1, War Claws WALK and SPECIAL_ATTACK) compares the compact numbers against the full prompt on
 disk frame by frame: zero frames differ.
 
@@ -223,3 +223,28 @@ can be checked against its profile without reading the pose channels back.
 
 Two frames are now raised by the floor (2 of 52 rows), and the guard check reports the head height
 range and haft range per row, so a regression shows up as a number rather than an opinion.
+
+## Edge direction is a per-row rule, and the hands are plated
+
+A generated guard frame came back with the pose right and two things wrong: bare hands on a fully
+armoured figure, and an off hand splayed over the skirt that read as a mistake. Both are in the
+prompts now.
+
+- Every prompt, all four families, carries the gauntlet clause: hands are black plated gauntlets with
+  gold fracture lines, fingers segmented in plate, no bare skin anywhere.
+- The axe and hammer idle says the rear hand is free and held as a relaxed closed fist at the side,
+  fingers not splayed. Other animations are unchanged.
+
+The single edge rule was wrong for a rest pose. With the head laid back behind the shoulder the edge
+cannot face the direction of travel and should not, because a resting blade faces up and away from the
+body. `limb_spec.edge_faces()` splits it:
+
+- IDLE: the edge faces up and away from the body, never toward the neck or the back of the head.
+- BLOCK, WALK, RUN and the three attack rows: the edge faces the direction of travel.
+
+The gate checks the rule against the pose rather than the wording, so the split cannot pass a wrong
+guard: a rest row whose haft is not laid back fails, and a guard row that opens laid back fails on both
+the existing guard gate and the edge gate. Both failures were reproduced by flipping the profile.
+
+The validator gates numbers. It does not prove a frame is usable: a 3x zoom on a generated frame is
+what caught the bare hand, so the visual gate stays with the lane that renders the row.

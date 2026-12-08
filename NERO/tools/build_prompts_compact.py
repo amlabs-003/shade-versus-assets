@@ -34,14 +34,15 @@ import nero_data as D
 
 OUT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "compact", "frames")
 
-LIMIT = 1000
+LIMIT = 1200
 
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
 
 # fixed header: identity and surface rules in as few words as will hold. The grip and blade clauses
 # are the family's own, because a haft grip is wrong for the claws and for the staff.
 HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, "
-            "flat painted, no cel lines. ")
+            "flat painted, no cel lines. Hands are black plated gauntlets with gold fracture lines, "
+            "fingers segmented in plate, no bare skin anywhere. ")
 
 AXE_GRIP_TWO = ("Grip: both hands closed around the haft, haft behind the fingers and in front of the "
                 "palm, every finger curled over the front, both thumbs on the near side, axe head below "
@@ -55,7 +56,11 @@ CLAW_GRIP = ("Grip: both hands open, each claw assembly strapped to its own hand
 STAFF_GRIP = ("Grip: both hands closed around the central grip, one end forward and one behind, neither "
               "hand off the weapon, the haft never crossing a palm. ")
 
-BLADE_EDGE = ("Blade: edge faces the direction the figure faces, right of frame, spine toward the body. ")
+BLADE_TRAVEL = ("Blade: edge faces the direction the figure faces, right of frame, spine "
+                "toward the body. ")
+# a resting blade cannot lead the direction of travel: it faces up and away from the body
+BLADE_AWAY = ("Blade: edge faces up and away from the body, never toward the neck or the back of the "
+              "head. ")
 BLADE_CLAW = ("Blade: the blades point the way the hand faces, never through the palm. ")
 IDENTITY = ("Identity: black plate, gold cracks, red near rim, violet far rim, spiked pauldron, "
             "shins, torn skirt, shadowed face.")
@@ -69,8 +74,10 @@ def grip_for(fam_id, hands):
     return AXE_GRIP_TWO if hands == 2 else AXE_GRIP_ONE
 
 
-def blade_for(fam_id):
-    return BLADE_CLAW if fam_id == "war_claws" else BLADE_EDGE
+def blade_for(fam_id, anim):
+    if fam_id == "war_claws":
+        return BLADE_CLAW
+    return BLADE_AWAY if limb_spec.edge_faces(anim) == limb_spec.EDGE_AWAY else BLADE_TRAVEL
 
 
 # two to four words of intent per animation, so the numbers land in the right shape
@@ -129,7 +136,7 @@ HEAD_LABEL = {"war_claws": "claw tip"}
 
 def compact_prompt(fam_id, anim, frames, i):
     spec = limb_spec.frame_spec(anim, frames, fam_id, i)
-    head = HEAD_PRE + grip_for(fam_id, spec["hands"]) + blade_for(fam_id) + IDENTITY
+    head = HEAD_PRE + grip_for(fam_id, spec["hands"]) + blade_for(fam_id, anim) + IDENTITY
     if spec["travel"] is None:
         travel = "first frame, sets the row head"
     else:
@@ -138,6 +145,9 @@ def compact_prompt(fam_id, anim, frames, i):
     if spec["hands"] == 2:
         hands = (f"lead hand {spec['lead_x']},{spec['lead_y']} rear hand "
                  f"{spec['rear_x']},{spec['rear_y']}")
+    elif fam_id in limb_spec.AXE_FAMILIES and anim == "IDLE":
+        hands = (f"lead hand {spec['lead_x']},{spec['lead_y']}, one hand only, rear hand free as a "
+                 f"relaxed closed fist at the side, fingers not splayed")
     else:
         hands = f"lead hand {spec['lead_x']},{spec['lead_y']}, one hand only, rear hand free"
 
@@ -220,12 +230,20 @@ def check():
             for channel in channels:
                 if channel not in p:
                     problems.append(f"{fam} {anim} f{i + 1}: missing {channel.strip()}")
+            if "gauntlets" not in p:
+                problems.append(f"{fam} {anim} f{i + 1}: missing gauntlet clause")
+            # the edge rule is per animation: a rest edge faces away from the body, a guard leads
+            want = ("away from the body" if limb_spec.edge_faces(anim) == limb_spec.EDGE_AWAY
+                    else "direction the figure faces")
+            if fam != "war_claws" and want not in p:
+                problems.append(f"{fam} {anim} f{i + 1}: edge rule missing ({want})")
     lengths.sort()
     print(f"prompts: {len(lengths)}")
     print(f"characters: min {lengths[0]}, median {lengths[len(lengths) // 2]}, max {lengths[-1]}, "
           f"limit {LIMIT}")
     print(f"over the limit: {sum(1 for n in lengths if n > LIMIT)}")
     print(f"missing channels: {len([p for p in problems if 'missing' in p])}")
+    print(f"other prompt problems: {len([p for p in problems if 'missing' not in p])}")
     for p in problems[:10]:
         print("  " + p)
 

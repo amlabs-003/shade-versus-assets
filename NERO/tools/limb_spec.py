@@ -379,7 +379,7 @@ def frame_spec(anim, frames, family, i):
     return spec
 
 
-def limb_line(spec, i, frames, compact=False):
+def limb_line(spec, i, frames, compact=False, family=None, anim=None):
     """The LIMB SPEC sentence that goes into the prompt."""
     if i == 0:
         travel = ("the first frame of the row, so it sets the weapon head position the rest of the "
@@ -391,6 +391,9 @@ def limb_line(spec, i, frames, compact=False):
     if spec["hands"] == 2:
         hands = (f"lead hand x={spec['lead_x']} y={spec['lead_y']}, rear hand x={spec['rear_x']} "
                  f"y={spec['rear_y']}, hands a forearm apart on the haft")
+    elif family in AXE_FAMILIES and anim == "IDLE":
+        hands = (f"lead hand x={spec['lead_x']} y={spec['lead_y']}, one hand only on the haft, the "
+                 f"rear hand free and held as a relaxed closed fist at the side, fingers not splayed")
     else:
         hands = (f"lead hand x={spec['lead_x']} y={spec['lead_y']}, one hand only on the haft, the "
                  f"rear hand free")
@@ -447,6 +450,21 @@ def row_pose_duplicates(anim, frames, family):
     return len(keys) - len(set(keys))
 
 
+EDGE_AWAY = "away"
+EDGE_TRAVEL = "travel"
+
+
+def edge_faces(anim):
+    """Which way the blade edge points in this row.
+
+    A rest pose lays the head back behind the shoulder, so its edge cannot face the direction of
+    travel and must not: it faces up and away from the body, never toward the neck or the back of
+    the head. A guard, a walk, a run and a strike all lead with the edge, so there it faces the
+    direction of travel.
+    """
+    return EDGE_AWAY if anim == "IDLE" else EDGE_TRAVEL
+
+
 def gates(anim, frames, family):
     """Everything that has to hold before a row is generated. Returns a list of failures."""
     out = []
@@ -475,6 +493,17 @@ def gates(anim, frames, family):
         if specs[0]["wy"] < 740:
             out.append(f"{family} {anim}: opens with the head at {specs[0]['wy']} px, below the "
                        f"shoulder-height guard")
+    if family in AXE_FAMILIES:
+        want = edge_faces(anim)
+        if want == EDGE_AWAY:
+            for i, s in enumerate(specs):
+                if s["haft"] > -10.0:
+                    out.append(f"{family} {anim} f{i + 1}: haft {s['haft']} deg, head not laid back, "
+                               f"so the rest edge rule (edge up and away from the body) cannot hold")
+        elif anim in ("WALK", "RUN", "BLOCK", "ATTACK_1", "ATTACK_2", "SPECIAL_ATTACK"):
+            if specs[0]["haft"] < 10.0:
+                out.append(f"{family} {anim}: opens at haft {specs[0]['haft']} deg, not a leading "
+                           f"guard, so the edge cannot face the direction of travel")
     if row_pose_duplicates(anim, frames, family):
         out.append(f"{family} {anim}: two frames share a pose")
     if too_still(anim, frames, family):
