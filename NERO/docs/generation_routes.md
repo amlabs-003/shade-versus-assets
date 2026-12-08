@@ -388,3 +388,22 @@ about the gate first. Every output of `weapon_gate.py` and `row_route.py` carrie
 `pose_contaminated` until the window is anchored on the grip, which is the same grip point the repair
 step needs. That anchor comes from one hand locator, shared with the compositor, not from a second
 guess in the gate.
+
+## Matting a row
+
+Generated frames come back opaque on white; every delivered row in `NERO/anim` is transparent, so a
+new row that is opaque is a defect someone finds in three months. `NERO/tools/matte_sheet.py` does the
+matte, and it has two rules that both protect the drawing rather than just clearing the background.
+
+A near-white region becomes transparent when it is connected to the border, or when it is enclosed and
+at least 120 px, which is a hole in the weapon rather than a highlight. Border connectivity alone was
+not enough, and the first attempt proved it: the crescent's own hollow is enclosed by the blade, the
+haft and the pauldron, so it stayed opaque white and showed as a white pocket the moment the row was
+composited over a dark ground. Looking at a matte on white is how this goes wrong; composite it over
+something dark before calling it done.
+
+The figure edge keeps a one pixel feather rather than a hard cut, so the row composites without a
+white halo. After matting the doom_axe reference row, 84.9 percent of the sheet is transparent, the
+structural audit still passes with the sole on y=968 and the same silhouette extremes as the opaque
+frames, and 230 opaque near-white pixels remain inside the figure, all in regions of 107 px or less,
+which are the highlights the rule exists to keep.
