@@ -679,6 +679,271 @@
    ]
   },
   {
+   "animation": "SPECIAL_ATTACK",
+   "frames": [
+    {
+     "frame": "f01",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_01.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      50,
+      87,
+      1235,
+      1168
+     ],
+     "w": 1186,
+     "h": 1082,
+     "route": "source_alpha",
+     "raw_sha256": "ac3b3e30a61d9d8385467957a4b06d3887b3441b1eb96b71d49d8a7b426a9910",
+     "figure_extent": {
+      "head_top": 87,
+      "feet_bottom": 1168,
+      "extent_px": 1081,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    },
+    {
+     "frame": "f02",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_02.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      144,
+      49,
+      1146,
+      1189
+     ],
+     "w": 1003,
+     "h": 1141,
+     "route": "source_alpha",
+     "raw_sha256": "8df563b8db519de0840eeaf3ea75250c5295ed86a5417d909d85d461d97221b5",
+     "figure_extent": {
+      "head_top": 49,
+      "feet_bottom": 1189,
+      "extent_px": 1140,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    },
+    {
+     "frame": "f03",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_03.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      22,
+      95,
+      1232,
+      1150
+     ],
+     "w": 1211,
+     "h": 1056,
+     "route": "source_alpha",
+     "raw_sha256": "d39f04a4e191c8ce0e64cf05c75a14a6169f114a4fcacd0f8478101b8280ccc9",
+     "figure_extent": {
+      "head_top": 95,
+      "feet_bottom": 1150,
+      "extent_px": 1055,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    },
+    {
+     "frame": "f04",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_04.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      22,
+      67,
+      1226,
+      1159
+     ],
+     "w": 1205,
+     "h": 1093,
+     "route": "source_alpha",
+     "raw_sha256": "e9840211cf7a6deeb70eab444ce632792879083fe23d2d631aece08b1d40a816",
+     "figure_extent": {
+      "head_top": 67,
+      "feet_bottom": 1159,
+      "extent_px": 1092,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    },
+    {
+     "frame": "f05",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_05.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      20,
+      187,
+      1232,
+      1142
+     ],
+     "w": 1213,
+     "h": 956,
+     "route": "source_alpha",
+     "raw_sha256": "da4a496fcddc616e4e547e665fd43e188bc662044a5e5b6de2c6b82c45a99721",
+     "figure_extent": {
+      "head_top": 187,
+      "feet_bottom": 1142,
+      "extent_px": 955,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    },
+    {
+     "frame": "f06",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_06.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      29,
+      152,
+      1236,
+      1160
+     ],
+     "w": 1208,
+     "h": 1009,
+     "route": "source_alpha",
+     "raw_sha256": "45aa40d19206cca2463266bd1c4342e03532cc44dcd3aa6a871d15b7d210cc9a",
+     "figure_extent": {
+      "head_top": 152,
+      "feet_bottom": 1160,
+      "extent_px": 1008,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    },
+    {
+     "frame": "f07",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_07.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      32,
+      146,
+      1235,
+      1120
+     ],
+     "w": 1204,
+     "h": 975,
+     "route": "source_alpha",
+     "raw_sha256": "85038af45f01cfa0295b450166c485bcbb0971a8588870ffe553659d5724c80e",
+     "figure_extent": {
+      "head_top": 146,
+      "feet_bottom": 1120,
+      "extent_px": 974,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    },
+    {
+     "frame": "f08",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_08.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      28,
+      99,
+      1237,
+      1110
+     ],
+     "w": 1210,
+     "h": 1012,
+     "route": "source_alpha",
+     "raw_sha256": "c1c9fde09895646409df97692540a05f7e157b2baa8680bc5256872237c7a775",
+     "figure_extent": {
+      "head_top": 99,
+      "feet_bottom": 1110,
+      "extent_px": 1011,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    },
+    {
+     "frame": "f09",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_09.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      21,
+      51,
+      1235,
+      1193
+     ],
+     "w": 1215,
+     "h": 1143,
+     "route": "source_alpha",
+     "raw_sha256": "6659a0011258a86c05fdef6d76a13d7598077e372efde742d5458ccb73f75d1c",
+     "figure_extent": {
+      "head_top": 51,
+      "feet_bottom": 1193,
+      "extent_px": 1142,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    },
+    {
+     "frame": "f10",
+     "raw": "NERO/weapons/shadow_blade/raw/shadow_blade_SPECIAL_ATTACK_10.png",
+     "raw_size": [
+      1254,
+      1254
+     ],
+     "bbox": [
+      57,
+      168,
+      1239,
+      1164
+     ],
+     "w": 1183,
+     "h": 997,
+     "route": "source_alpha",
+     "raw_sha256": "c14b051abf937e9a747a04d63604faacaecab1d67b23d6656d64601907bc6b85",
+     "figure_extent": {
+      "head_top": 168,
+      "feet_bottom": 1164,
+      "extent_px": 996,
+      "head_box_from": "band module head_anchor failed (IndexError), fell back to content top",
+      "feet_box_from": "lowest content pixel in the raw; a blade pointing below the feet would contaminate it, and on this row the blade is held high in every frame",
+      "note": "figure extent is head band top to feet bottom. It is the number that catches the character changing size; the content box is for fitting the cell."
+     }
+    }
+   ]
+  },
+  {
    "animation": "BLOCK",
    "frames": [
     {

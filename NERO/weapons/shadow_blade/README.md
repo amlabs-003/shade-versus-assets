@@ -27,12 +27,12 @@ tier, which is what keeps the family recognisable.
 |---|---|---|---|
 | `IDLE` | 6 | delivered | feet on baseline y=968 (+/-2), subject coverage 0.12-0.40, silhouette inside canvas |
 | `WALK` | 8 | delivered | feet on baseline y=968 (+/-2), subject coverage 0.12-0.40, silhouette inside canvas |
-| `RUN` | 8 | planned |  |
-| `BLOCK` | 4 | planned |  |
-| `HIT` | 3 | planned |  |
-| `ATTACK_1` | 6 | planned |  |
-| `ATTACK_2` | 8 | planned |  |
-| `SPECIAL_ATTACK` | 10 | planned |  |
+| `RUN` | 8 | drawn, raw only (not delivered) |  |
+| `BLOCK` | 4 | drawn, raw only (not delivered) |  |
+| `HIT` | 3 | drawn, raw only (not delivered) |  |
+| `ATTACK_1` | 6 | drawn, raw only (not delivered) |  |
+| `ATTACK_2` | 8 | drawn, raw only (not delivered) |  |
+| `SPECIAL_ATTACK` | 10 | drawn, raw only (not delivered) |  |
 | `JUMP` | 6 | planned |  |
 | `FALL` | 4 | planned |  |
 | `GET_UP` | 5 | planned |  |
@@ -101,7 +101,8 @@ Do not assume it was applied.
 
 ## What remains
 
-- 11 of 13 rows still to generate (RUN, BLOCK, HIT, ATTACK_1, ATTACK_2, SPECIAL_ATTACK, JUMP, FALL, GET_UP, DEATH, VICTORY), blocked by the platform image cap of 210 images per day.
+- 7 of 13 rows still to draw (JUMP, FALL, GET_UP, DEATH, VICTORY, plus the stale IDLE and WALK redraws), blocked by the platform image cap of 210 images per day.
+- RUN, BLOCK, HIT, ATTACK_1, ATTACK_2 and SPECIAL_ATTACK are drawn but not delivered: their raws and raw content boxes are published under NERO/weapons/shadow_blade/raw/ and NERO/manifests/raw_boxes_shadow_blade.json, and nothing is scaled or pasted until foundation's family-scale callable lands.
 - The five effect layers, once the rows they align to exist.
 - The three front-facing showcase poses.
 

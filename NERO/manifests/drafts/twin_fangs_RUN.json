@@ -112,5 +112,19 @@
   ],
   "duplicates_found": [],
   "note": "a byte-identical copy reads 0.00, so the closest genuine pair being 7.6 or more is what makes this a test rather than an absence of evidence"
- }
+ },
+ "gate_findings": [
+  {
+   "id": "clip-cell-8",
+   "date": "2026-12-09",
+   "reported_by": "main, from the new clip gate",
+   "cell": "twin_fangs RUN cell 8 (f08)",
+   "finding": "content touches the cell edge on both the left and the right, on a 2 px margin",
+   "brief_rule": "line 154, the no-cropping rule",
+   "severity": "brief-level failure, not a tolerance question",
+   "status": "recorded, redraw held",
+   "held_because": "the foundation lane is running the same clip test on the raws to say whether the clip is in the raw render or introduced by the paste. A redraw before that answer lands could fix the wrong end of the pipeline.",
+   "next_step": "when the answer lands: if the raw is clipped, redraw f08; if the paste clipped it, fix the paste and re-run the row"
+  }
+ ]
 }
