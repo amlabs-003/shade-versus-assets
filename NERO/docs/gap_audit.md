@@ -229,14 +229,15 @@ v3 takes splits on whole figures and reads as a thrust row with the weapon in ha
 work is a repair pass if the gate names a head, then the matte, then the record. Cheapest row in the
 pack and it moves void_spear to 11 of 13.
 
-**2. void_spear ATTACK_2, 8 frames, about 3 calls.** Eight of eight drawn, but frame 4 has the scythe
-head. One re-draw of that frame plus the compositor replacing the duplicated head on the frames that
-carry one. Moves void_spear to 12 of 13.
+**2. void_spear ATTACK_2, 8 frames, a re-draw.** Eight of eight frames are drawn but frame 4 carries the
+scythe head, and the compositor cannot replace it: the polearm socket was tried four ways tonight and none
+holds, so `axe_repair` has no socket to pin a head on and stays a doom_axe-class tool. The row is a re-draw
+rather than a repair, which costs calls rather than none. Moves void_spear to 12 of 13.
 
-**3. void_spear SPECIAL_ATTACK, 10 frames, about 6 calls.** Fix the cut first, which costs nothing: the
-strip has no column gaps, so the builder even-splits it and slices through the neighbouring figure. Then
-one or two frames re-drawn for the scythe crescent. This one row completes void_spear at 13 of 13, the
-second family closed after soul_reaper.
+**3. void_spear SPECIAL_ATTACK, 10 frames, a re-draw.** The cut is fixed and free, but the row does not
+assemble: the two halves were drawn at two source scales, and mixed they put the a-half figures past the
+top and bottom of the frame. Reconciling them by resampling is the defect refused on ATTACK_1, so the row
+is re-drawn. It completes void_spear at 13 of 13, the second family closed after soul_reaper.
 
 **4. doom_axe, 12 rows, 74 frames, about 185 calls.** Smallest rows first, because a row finished is worth
 more than a row started: HIT 3, BLOCK 4, FALL 4, GET_UP 5, then ATTACK_1 6, JUMP 6, DEATH 6, VICTORY 6,
@@ -245,7 +246,7 @@ heavy axe measures pass on the reference row, so the gate can actually judge the
 and the reference row and 78 frame prompts already exist. It is also the only family where a new row has
 something to be measured against on the first frame.
 
-Tiers 1 to 3 cost under 10 calls and close a family. Tier 4 costs about 185 and closes a second. Together
+Tiers 1 to 3 close a family; the two re-draws are about 18 calls between them. Tier 4 costs about 185 and closes a second. Together
 that is 98 frames and 15 rows for one night of 210 calls, taking the pack from 26 rows and 156 frames to
 41 rows and 254 frames.
 
