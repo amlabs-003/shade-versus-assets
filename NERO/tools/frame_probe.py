@@ -12,8 +12,22 @@ from PIL import Image
 import head_box
 
 
-def load(path):
-    a = np.array(Image.open(path).convert('RGBA'))
+def _frame(path, size=None):
+    """Read a frame as RGBA, resampled to `size` when the two frames differ.
+
+    The platform returns a 1K image at 1254 px square, not the 1024 canvas the prompt asks for, so a
+    probe that assumes both frames share a canvas dies on a shape mismatch instead of reporting a
+    number. The resample is recorded in the output, because every length below is then in the muse
+    frame's pixels rather than in the candidate's own.
+    """
+    im = Image.open(path).convert('RGBA')
+    if size is not None and im.size != size:
+        im = im.resize(size, Image.LANCZOS)
+    return np.array(im)
+
+
+def load(path, size=None):
+    a = _frame(path, size)
     return a, head_box._mask(a)
 
 
@@ -26,8 +40,8 @@ def geom(m):
                 left=int(xs.min()), right=int(xs.max()), cx=round(float(xs.mean()), 1))
 
 
-def head(path):
-    a = np.array(Image.open(path).convert('RGBA'))
+def head(path, size=None):
+    a = _frame(path, size)
     try:
         r = head_box.find(a)
         box = r.get('box')
@@ -39,12 +53,15 @@ def head(path):
 
 
 def main(cand, muse):
-    A, ma = load(cand)
+    muse_size = Image.open(muse).size
+    cand_size = Image.open(cand).size
+    A, ma = load(cand, muse_size)
     B, mb = load(muse)
     iou = float((ma & mb).sum() / max((ma | mb).sum(), 1))
     ga, gb = geom(ma), geom(mb)
-    hc, hm = head(cand), head(muse)
-    out = dict(candidate=cand, muse=muse, iou_silhouette=round(iou, 4),
+    hc, hm = head(cand, muse_size), head(muse)
+    out = dict(candidate=cand, muse=muse, candidate_native_size=list(cand_size),
+               compared_at=list(muse_size), iou_silhouette=round(iou, 4),
                candidate_geom=ga, muse_geom=gb, candidate_head=hc, muse_head=hm)
     if ga.get('px') and gb.get('px'):
         out['height_delta_pct'] = round(100.0 * (ga['height'] / gb['height'] - 1.0), 2)
