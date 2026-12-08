@@ -178,3 +178,37 @@ single band all three support. Either the quietest walk we have set the number, 
 band is a property of one row rather than of the class, or two rows are wrong. Both readings are
 open and neither is settled here. Until the lane re-derives the band as a fraction of figure
 height, WALK's status is ungraded for shadow_blade and void_spear and passed for doom_axe.
+
+## 9. One figure height for the whole library
+
+NERO is one character, so its height in a 1024 cell has to be the same number in every
+family. If it is not, a player switching from doom_axe to void_spear watches the character
+change size, which is what the brief's common scale is protecting (line 154). There is
+therefore one library figure height, and every row targets it: re-cut from raws, normalised
+from a sheet, or derived as a hold.
+
+Derived as the largest value at which the widest family's content still fits the cell with
+the margin. Measured on the delivered sheets, the widest content relative to the tallest
+figure in the same row is 1.282 (void_spear HIT, content 1024 wide against a figure 799
+tall), so 984 / 1.282 gives a library figure height of about 768 px.
+
+That number is provisional for one reason worth stating: several void_spear rows measure a
+content width of exactly 1024, which is the cell edge, so their content is clipped and the
+ratio is a measurement of the clip rather than of the weapon. The brief forbids cropping
+(line 154), so those cells are a defect in their own right and the ratio has to be
+re-derived once they are re-cut.
+
+A row median normalises a row to itself and is a diagnostic of how much the retired band
+moved things, not a target. A normalised sheet records the library height as the target
+applied and the row median as the figure it was before.
+
+## 10. Raws stay in git, no LFS
+
+Decided by main on 2026-12-09. Raws stay in git rather than LFS, because LFS would make him
+install a tool to clone his own project and the failure mode being defended against is a
+lost sandbox, not a large repository.
+
+The trigger is written down rather than hoped for: at one gigabyte, or when a family is
+accepted and its re-cut signed off, that family's raws move to a release asset, and the tree
+keeps the box files, the sheets and a pointer naming the release. Nothing moves while a
+family is still being re-cut.

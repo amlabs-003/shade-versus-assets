@@ -190,3 +190,14 @@ python3 NERO/tools/build_manifests.py    # manifests + schemas from nero_data.py
 python3 NERO/tools/build_docs.py         # this README and the docs
 python3 NERO/tools/validate.py           # schema + file + alpha audit -> docs/validation_report.md
 ```
+
+## The brief
+
+`docs/NERO_modular_asset_prompts.md` is the brief itself, 478 lines, copied into this
+repository because every number in this project comes from it and a lane that cannot open
+it is one step removed from the source. It is the authority. A summary of it, a record of
+it, or a lane's restatement of a number from it is not the authority, and a number quoted
+anywhere else must name the line it came from.
+
+The motion and identity measures, and what each one would miss, are in
+`docs/motion_and_identity_spec.md`.
