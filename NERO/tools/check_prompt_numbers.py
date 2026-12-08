@@ -56,6 +56,7 @@ PATTERNS = [
 ]
 
 def check_all():
+    skipped = []
     """(frames checked, mismatches). Empty mismatch list means every file matches the spec."""
     bad = []
     checked = 0
@@ -89,8 +90,9 @@ def check_all():
             try:
                 spec = L.frame_spec(anim, frames, fam, idx - 1)
             except KeyError as e:
-                # one family with no entry in the data tables must not take down the whole run
-                bad.append((fam, fn, "skipped", str(e), "family missing from the tables; every frame in it skipped"))
+                # one family with no entry in the data tables must not take down the whole run,
+                # and its skips must not be counted as mismatches: a skip is not a defect.
+                skipped.append((fam, fn, str(e)))
                 continue
             checked += 1
             for key, pat, cast, tol in PATTERNS:
@@ -110,7 +112,7 @@ def check_all():
                 if abs(found - want) > tol:
                     bad.append((fam, fn, key, found, want))
 
-    return checked, bad
+    return checked, bad, skipped
 
 
 def check_compact():
@@ -277,12 +279,15 @@ def family_counts():
 
 
 if __name__ == "__main__":
-    checked, bad = check_all()
+    checked, bad, skipped = check_all()
     stamps = {f: L.fingerprint(f) for f in sorted(os.listdir(FRAMES_DIR))
               if os.path.isdir(os.path.join(FRAMES_DIR, f))}
     print(f"frame prompts checked: {checked} against per-family limb_spec stamps "
           f"({len(set(stamps.values()))} distinct across {len(stamps)} families)")
     print(f"mismatches: {len(bad)}")
+    print(f"skipped: {len(skipped)}"
+          + (f" ({sorted({s[0] for s in skipped})} have no entry in the tables; their prompts are NOT checked)"
+             if skipped else ""))
     # One line per family, printed whether or not anything is wrong: the stamp each family's files
     # are held to, whether that stamp comes from a stance entry or from the module alone, and the
     # count checked. A total of zero is only worth as much as the denominators behind it.

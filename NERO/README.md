@@ -210,10 +210,19 @@ Every pasted row is judged on these, in this order:
 
 1. No cell touches the 1024 cell edge; the brief asks for a 20 px margin and a frame that crops
    is a brief-level failure, not a tolerance question.
-2. One connected component per frame. The builder reports the count per cell. One blob is
-   clean; anything well above it is a finding regardless of how the frame looks, because a
-   spray, a burst or a detached trail is the same measure. A frame whose count is a finding is
-   redrawn, not argued about.
+2. No detached fragments near the weapon. A component counts as a fragment when it is not part
+   of the figure's own mass, it sits at least 10 px clear of that mass, and its centroid lies
+   within 200 px of the blade's tip in the pasted cell. The radius is measured from the tip and
+   along the swing, and 200 px is the number to change if a family's reach makes it wrong. A
+   frame carrying a fragment is redrawn, not argued about.
+
+   What this cannot see: it catches fragments thrown off the weapon and it will not catch one
+   thrown off a fist or a boot. No row has produced that yet; if one does, the clause gets
+   widened then rather than now.
+
+   Do not use a whole-cell connected-component count as the test. It was tried: a tattered cape
+   reads as a dozen components in any pose where the strips come apart, so the count measures
+   the costume and not the effect. The count is still printed per cell as context, not as a gate.
 3. Every frame on the row's ground baseline, and the row's scale from the family scale in the
    stance manifest, never a per-frame rescale.
 
