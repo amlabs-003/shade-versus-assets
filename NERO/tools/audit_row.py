@@ -19,6 +19,7 @@ sys.path.insert(0, HERE)
 import nero_data as D
 import limb_spec
 import head_box
+import figure_head
 
 FRAME = 1024
 BASELINE = 968
@@ -68,6 +69,8 @@ def classify(text):
         return "pose"
     if re.search(r"^f\d+ and f\d+ are the same pose", text):
         return "pose"
+    if re.search(r"^f\d+: weapon head box .* overlaps the figure head box", text):
+        return "structure"
     return "unclassified"
 
 
@@ -113,6 +116,7 @@ def main():
 
     fam, anim = args.family, args.anim
     fails, notes, rows, masks = [], [], [], []
+    head_fracs = []
     want = expected_frames().get(anim)
     path = args.sheet or find_sheet(fam, anim)
 
@@ -149,8 +153,26 @@ def main():
                          f"(+/-40 allowed)")
         if anim not in AIRBORNE and abs(f["sole"] - BASELINE) > 12:
             fails.append(f"{tag}: sole at y={f['sole']}, baseline is y={BASELINE}")
+        # the weapon head must never be drawn across the face. This is a failure, not a judgment
+        # call: the swing of the axe through a walk or an attack is motion and is allowed, the head
+        # crossing the face is the one thing that reads as broken on every frame it happens.
+        fh = figure_head.find(a)
+        wbox, hbox = fh.get("weapon_box"), fh.get("box")
+        area, obox = figure_head.overlap(wbox, hbox)
+        if area:
+            fails.append(f"{tag}: weapon head box {wbox} overlaps the figure head box {hbox} "
+                         f"by {area} px at {obox}")
+        elif wbox is None:
+            notes.append(f"{tag}: weapon head not located, so the head-overlap check could not run")
+        head_fracs.append((tag, fh.get("frac")))
         if not (0.06 <= f["cover"] <= 0.60):
             notes.append(f"{tag}: silhouette covers {f['cover']:.1%} of the frame, unusual")
+
+    if head_fracs:
+        base = next((fr for _, fr in head_fracs if fr), None)
+        notes.append("head ink in the figure's own box: " + ", ".join(
+            f"{t} {fr:.3f}" + (f" ({fr / base:.2f}x f1)" if (fr and base) else "")
+            for t, fr in head_fracs))
 
     # duplicate poses: near-identical alpha masks
     dups = []
