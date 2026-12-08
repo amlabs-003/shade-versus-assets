@@ -1,0 +1,77 @@
+{
+ "family": "twin_fangs",
+ "schema": "nero/weapon-effects/1",
+ "z_rule": "effects draw at z 92 in front of the weapon and never replace or hide the weapon geometry",
+ "effects": [
+  {
+   "name": "twin_fangs_left_trail",
+   "animation": "ATTACK_1, ATTACK_2",
+   "frame_range": "left-hand active frames",
+   "anchor": "grip_far",
+   "anchor_rule": "follows the character's left dagger only",
+   "size_px": {
+    "w": 300,
+    "h": 200
+   },
+   "z": 84,
+   "colour": "violet core, red fringe",
+   "lifecycle": "2 frames"
+  },
+  {
+   "name": "twin_fangs_right_trail",
+   "animation": "ATTACK_1, ATTACK_2",
+   "frame_range": "right-hand active frames",
+   "anchor": "grip_near",
+   "anchor_rule": "follows the character's right dagger only, independent of the left",
+   "size_px": {
+    "w": 300,
+    "h": 200
+   },
+   "z": 88,
+   "colour": "violet core, red fringe",
+   "lifecycle": "2 frames"
+  },
+  {
+   "name": "twin_fangs_cross_slash",
+   "animation": "ATTACK_2",
+   "frame_range": "4-6",
+   "anchor": "both grips",
+   "anchor_rule": "two strokes that meet where the two blades cross in that frame, never one stroke",
+   "size_px": {
+    "w": 480,
+    "h": 360
+   },
+   "z": 92,
+   "colour": "violet",
+   "lifecycle": "3 frames"
+  },
+  {
+   "name": "twin_fangs_special_burst",
+   "animation": "SPECIAL_ATTACK",
+   "frame_range": "9-10",
+   "anchor": "both grips",
+   "anchor_rule": "outward burst from the crossed finish, one lobe per blade",
+   "size_px": {
+    "w": 600,
+    "h": 600
+   },
+   "z": 92,
+   "colour": "violet burst, red filaments",
+   "lifecycle": "peak frame 9, fade 1 frame"
+  },
+  {
+   "name": "twin_fangs_block",
+   "animation": "BLOCK",
+   "frame_range": "3",
+   "anchor": "crossed blades",
+   "anchor_rule": "sparks at the point where the two blades cross",
+   "size_px": {
+    "w": 300,
+    "h": 240
+   },
+   "z": 92,
+   "colour": "violet sparks",
+   "lifecycle": "1 frame"
+  }
+ ]
+}
