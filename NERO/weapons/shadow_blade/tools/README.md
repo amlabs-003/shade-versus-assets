@@ -12,6 +12,12 @@ kept here so another lane can adopt the same scheme instead of re-deriving it.
 - `rowspec.py` - the pose sentence per frame, and the frame count per animation. The sentence is
   the intent; the numbers are the instruction.
 - `gen_prompts.py` - writes the prompt files from the two above.
+- `build_weapon_frame_prompts.py` - the generator that actually wrote the committed 160 prompts, in
+  the house shape at the house path (`NERO/prompts/frames/<family>/`), on the shared
+  `NERO/tools/limb_spec.py` rather than the local copy above. Its last step runs
+  `NERO/tools/check_prompt_numbers.py` and exits non-zero if any prompt's numbers or spec hash
+  disagree with what the spec computes, the same gate `build_prompts.py` ends with for the other
+  four families, so a rebuild of these two families cannot ship a number nobody checked.
 
 ## The model, in three layers
 
