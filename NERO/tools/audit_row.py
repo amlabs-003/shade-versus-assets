@@ -38,7 +38,11 @@ HEAD_INSET = 0.05
 # derived value is a pose the lane is asked for, not a pixel it can hit, so this is generous on
 # purpose: it catches a frame that puts the head on the wrong side of the body or at the wrong end of
 # the swing, and leaves a frame that reads correctly alone.
+# magnitude tolerance only: a head on the wrong side of the body fails on its own, at any distance,
+# because a side is a direction and not a distance. f2 and f4 sit at 67 and 84 px and read correctly.
 WEAPON_X_TOL = 90
+# a few px of wobble between neighbours is measurement noise, not a reversal; the real ones are hundreds
+WEAPON_X_WOBBLE = 25
 WEAPON_X_DIR = os.path.join(N, "prompts", "compact", "frames")
 AIRBORNE = ("JUMP", "FALL")
 
@@ -215,21 +219,31 @@ def main():
         for (t, o, area), d in zip(weapon_x, derived):
             if o is None or d is None:
                 notes.append(f"{t}: weapon head not located on the render, position check could not run")
+            elif o * d < 0:
+                # a head behind the shoulder when the numbers put it in front is wrong at any distance,
+                # so the side is its own hard failure and does not wait on the magnitude tolerance
+                fails.append(f"{t}: weapon head on the wrong side of the body, rendered {round(o):+d} px "
+                             f"against a derived {d:+d} px")
             elif abs(o - d) > WEAPON_X_TOL:
-                side = "opposite side of the body from" if o * d < 0 else "over"
-                fails.append(f"{t}: weapon head rendered at {round(o):+d} px from the body centre, "
-                             f"{side} the derived {d:+d} px, off by {round(o - d):+d} beyond {WEAPON_X_TOL}")
+                fails.append(f"{t}: weapon head rendered at {round(o):+d} px from the body centre, over "
+                             f"the derived {d:+d} px by {round(o - d):+d} beyond {WEAPON_X_TOL}")
+        # the cycle rises to its peak and falls back from it, so the direction flips at the peak frame
+        # rather than pointing one way for the whole row
         known = [(i, v[1]) for i, v in enumerate(weapon_x) if v[1] is not None]
-        if len(known) >= 3:
-            peak = max(known, key=lambda kv: derived[kv[0]] if derived[kv[0]] is not None else -1)[0]
-            for a_i, b_i in zip([i for i, _ in known], [i for i, _ in known][1:]):
+        peaks = [(i, d) for i, d in enumerate(derived) if d is not None and i in {k for k, _ in known}]
+        if len(known) >= 3 and peaks:
+            peak = max(peaks, key=lambda kv: kv[1])[0]
+            idx = [i for i, _ in known]
+            for a_i, b_i in zip(idx, idx[1:]):
                 if a_i < peak < b_i:
                     continue
-                if (a_i < peak and weapon_x[b_i][1] < weapon_x[a_i][1] - 1) or \
-                   (a_i >= peak and weapon_x[b_i][1] < weapon_x[a_i][1] - 1):
-                    fails.append(f"f{a_i + 1} to f{b_i + 1}: weapon head moves back "
-                                 f"{round(weapon_x[b_i][1] - weapon_x[a_i][1]):+d} px where the cycle "
-                                 f"should be moving {'forward' if a_i < peak else 'back'}")
+                step = weapon_x[b_i][1] - weapon_x[a_i][1]
+                if a_i < peak and step < -WEAPON_X_WOBBLE:
+                    fails.append(f"f{a_i + 1} to f{b_i + 1}: weapon head moves back {round(step):+d} px "
+                                 f"before the peak at f{peak + 1}, where the cycle should be moving forward")
+                elif a_i >= peak and step > WEAPON_X_WOBBLE:
+                    fails.append(f"f{a_i + 1} to f{b_i + 1}: weapon head moves forward {round(step):+d} px "
+                                 f"after the peak at f{peak + 1}, where the cycle should be moving back")
 
     if head_fracs:
         base = next((fr for _, fr in head_fracs if fr), None)
