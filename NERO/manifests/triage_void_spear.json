@@ -87,13 +87,14 @@
     ],
     "pauldron_spread_pct": 84.8
    },
-   "verdict": "brief-level failure",
-   "verdict_reason": "a clipped cell fails on the brief's no-cropping rule whatever the bands say: cell 3 left+right, cell 4 left+right, cell 5 left. Whether the clip is in the raw or in the paste is foundation's test, and it decides redraw against re-paste.",
-   "clip_gate_cells": [
-    "cell 3 left+right",
-    "cell 4 left+right",
-    "cell 5 left"
-   ]
+   "verdict": "pasted at the family scale",
+   "verdict_reason": "re-pasted from the published raws at family_scale 0.8 in b9a25c2: the clip gate reports zero clipped cells, every cell one blob with no dropped fragments and the sole line at 968, and the widest frame is inside the 984 px budget",
+   "clip_gate_cells": [],
+   "previous_verdict": "brief-level failure",
+   "clip_gate_at_paste": {
+    "commit": "b9a25c2",
+    "cells_clipped": 0
+   }
   },
   "IDLE": {
    "frames": 6,
@@ -723,6 +724,32 @@
    "verdict": "pending the comparison",
    "verdict_reason": "no class rule; identity spread shows the retired band and contaminates the motion",
    "clip_gate_cells": []
+  },
+  "ATTACK_2": {
+   "frames": 8,
+   "row_class": "attack",
+   "identity": {},
+   "clip_gate_cells": [],
+   "previous_verdict": "not in this record before",
+   "verdict": "pasted at the family scale",
+   "verdict_reason": "re-pasted from the published raws at family_scale 0.8 in 8524d11: the clip gate reports zero clipped cells, every cell one blob with no dropped fragments and the sole line at 968, and the widest frame is inside the 984 px budget",
+   "clip_gate_at_paste": {
+    "commit": "8524d11",
+    "cells_clipped": 0
+   }
+  },
+  "SPECIAL_ATTACK": {
+   "frames": 10,
+   "row_class": "attack",
+   "identity": {},
+   "clip_gate_cells": [],
+   "previous_verdict": "not in this record before",
+   "verdict": "pasted at the family scale",
+   "verdict_reason": "re-pasted from the published raws at family_scale 0.8 in 11719c9: the clip gate reports zero clipped cells, every cell one blob with no dropped fragments and the sole line at 968, and the widest frame is inside the 984 px budget",
+   "clip_gate_at_paste": {
+    "commit": "11719c9",
+    "cells_clipped": 0
+   }
   }
  },
  "policies": {
