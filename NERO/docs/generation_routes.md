@@ -14,6 +14,13 @@
 4. **Then the matte.** `matte_sheet.py` last, because the gate measures the frames it will ship and
    because a matte over a drifting head hides nothing and costs a re-run.
 
+The prompt set is part of the gate, not a precondition someone remembers. `master_check.py` runs
+`check_prompt_numbers.py` before it judges any frame: every full prompt against `limb_spec` and the
+spec hash stamped into it, and every compact prompt against the full prompt it is built from. A stale
+prompt file fails master_check with the frame itself untouched and the mismatch named, so a row cannot
+be built from numbers nobody checked. The lint is worth nothing if it is a separate thing a lane runs
+when it remembers; on 2026-12-08 that is exactly how two copies of one prompt sat two commits apart.
+
 Generate-and-hope is not a route. It produced the pose-contaminated rows and the three head
 silhouettes in the first place, and the order above exists so that a late shift cannot revert to it
 without contradicting this document.

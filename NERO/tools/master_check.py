@@ -3,6 +3,11 @@
 
 The checks are the ones that stop a defect from being baked into a reference sheet:
 
+  prompts    the prompt set the frames are built from matches limb_spec and the compact set matches
+             the full prompts. A frame drawn from a stale prompt is drawn from numbers nobody
+             checked, so this runs with the frame checks rather than beside them: a row cannot pass
+             master_check while its prompts are out of step
+
   ground     the ground is white: every corner and the whole border ring within a small tolerance of
              white, so a grey or cream background cannot pass as a sheet
   specks     nothing outside the figure's largest connected component above a noise floor. A stray
@@ -24,6 +29,9 @@ The figure itself is never altered.
 import argparse, json, os, sys
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_prompt_numbers as prompts_lint
 
 try:
     from scipy import ndimage
@@ -134,6 +142,24 @@ def check_frame(rgb):
                 textish=textish[:10], border_white=round(ring_white, 4), fig_mask=fig_mask, lab=lab)
 
 
+def check_prompt_set():
+    """The prompt set has to be in step with the spec before any frame is judged.
+
+    Two things are checked, both off disk: every full prompt against limb_spec and its stamped hash,
+    and every compact prompt against the full prompt it is built from. This is the same lint as
+    check_prompt_numbers.py, called here so it cannot be the check nobody ran.
+    """
+    checked, bad = prompts_lint.check_all()
+    compact_checked, compact_bad = prompts_lint.check_compact()
+    problems = [f"frame prompt {f[0]}/{f[1]}: {f[2]} is {f[3]}, spec says {f[4]}" for f in bad[:10]]
+    problems += [f"compact prompt {f[0]}/{f[1]}: {f[2]} {f[3]} {f[4]}" for f in compact_bad[:10]]
+    return dict(ok=not (bad or compact_bad),
+                spec_hash=prompts_lint.L.fingerprint(),
+                frames_checked=checked, frame_mismatches=len(bad),
+                compact_checked=compact_checked, compact_mismatches=len(compact_bad),
+                problems=problems)
+
+
 def clean(rgb, lab, fig_i=1):
     out = rgb.copy()
     sizes = ndimage.sum(_mask(rgb), lab, index=range(1, lab.max() + 1))
@@ -155,6 +181,7 @@ def main():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--write-clean")
     args = ap.parse_args()
+    prompt_res = check_prompt_set()
     results = []
     for path in args.frame:
         im = Image.open(path).convert("RGBA")
@@ -172,10 +199,17 @@ def main():
             res["cleaned"] = args.write_clean
             res["cleaned_px"] = killed
         results.append(res)
-    ok = all(r["ok"] for r in results)
+    ok = all(r["ok"] for r in results) and prompt_res["ok"]
     if args.json:
-        print(json.dumps(results if len(results) > 1 else results[0], indent=2, default=str))
+        print(json.dumps(dict(prompt_set=prompt_res,
+                              frames=results if len(results) > 1 else results[0]),
+                         indent=2, default=str))
     else:
+        print(f"{'PASS' if prompt_res['ok'] else 'FAIL'} prompt set "
+              f"({prompt_res['frames_checked']} full, {prompt_res['compact_checked']} compact, "
+              f"limb_spec {prompt_res['spec_hash']})")
+        for problem in prompt_res["problems"]:
+            print(f"  fail: {problem}")
         for r in results:
             print(f"{'PASS' if r['ok'] else 'FAIL'} {os.path.basename(r['frame'])} "
                   f"{r['size'][0]}x{r['size'][1]}")
