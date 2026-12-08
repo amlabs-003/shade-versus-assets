@@ -106,7 +106,7 @@ def rear_hand_clause(lead, rear):
     down = ly - ry
     fwd = rx - lx
     vert = f"{abs(int(round(down)))} px {'below' if down >= 0 else 'above'} the lead"
-    horiz = f"{abs(int(round(fwd)))} px {'forward' if fwd > 0 else 'behind'} it"
+    horiz = f"{abs(int(round(fwd)))} px {'forward of' if fwd > 0 else 'behind'} it"
     return f"the rear hand {vert} and {horiz} on the haft, toward the butt, "
 
 
