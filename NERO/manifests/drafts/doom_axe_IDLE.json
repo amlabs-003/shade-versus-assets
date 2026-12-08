@@ -1,0 +1,101 @@
+{
+ "row": "doom_axe/IDLE",
+ "date": "2026-12-09",
+ "frames": 6,
+ "supersedes": {
+  "row": "doom_axe/IDLE",
+  "delivered": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png",
+  "date": "2026-12-08"
+ },
+ "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png",
+ "strip_sha256_16": "c1eb83638c6f857d",
+ "route": "platform pool, tools image edit, smart, 1:1, composite reference template from the IDLE master, one call per frame",
+ "prompts": "NERO/prompts/compact/frames/doom_axe/IDLE_f01..f06.txt, rebuilt on the butt-anchored hand pair (foundation ba23231); stamp 9e6a33c2e666 at draw time",
+ "source": [
+  "pool1 f01-f06",
+  "raw files in /downloads/doom_axe/IDLE as doom_axe_IDLE_pool1_fNN.png"
+ ],
+ "frames_sha256_16": {
+  "f01": "80322dbbadf3a3df",
+  "f02": "20f329870efe9d1c",
+  "f03": "a87961e065cf1d3b",
+  "f04": "0ed37c9d37b28f47",
+  "f05": "e98e2f5d9be376f4",
+  "f06": "e41bbc1e3d19c9cd"
+ },
+ "cut": "per frame, normalised aspect-agnostically: figure fitted to the 1024 square on sole 968 and crown 68, body axis at 512",
+ "structure": {
+  "verdict": "pass",
+  "note": "audit_row on the 6x1024 strip: structural pass, crown 68"
+ },
+ "gate": {
+  "sheet": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png",
+  "wrong_side": 0,
+  "head_masses_per_frame": "1 every frame, 2435 to 2891 px against the 800 px floor",
+  "hold": {
+   "return_ratio": 0.04,
+   "band_px": 60,
+   "jump_px": 40,
+   "largest_adjacent_jump": "small, no failure"
+  },
+  "rendered_x_against_derived": {
+   "f01": [
+    -120,
+    -160
+   ],
+   "f02": [
+    -135,
+    -152
+   ],
+   "f03": [
+    -124,
+    -139
+   ],
+   "f04": [
+    -126,
+    -136
+   ],
+   "f05": [
+    -141,
+    -148
+   ],
+   "f06": [
+    -136,
+    -159
+   ]
+  },
+  "deltas_px": "7 to 40, all inside the 60 px hold band",
+  "rendered_travel": "21 px against the 24 px the table asks",
+  "head_ink_range": "0.393 to 0.464, ratios 0.88 to 1.04 against f1",
+  "adjacent_step": "widest f4-f5 4.77 percent, tightest f1-f2 2.85 percent",
+  "body_centroid_px": 0.2
+ },
+ "grip": {
+  "verdict": "pass on the marked pixels",
+  "note": "both gauntlets on the haft in all six frames, lower hand at the master's grip point, no fist at the waist",
+  "rendered_lower_hand_against_derived": {
+   "f02": [
+    105,
+    626,
+    "129,686"
+   ],
+   "f03": [
+    138,
+    618,
+    "142,697"
+   ],
+   "f06": [
+    136,
+    626,
+    "122,681"
+   ]
+  },
+  "known_property": "the lower hand renders 25 to 70 px below its derived point, always still on the haft"
+ },
+ "matte": {
+  "verdict": "run",
+  "stats": "alpha 0..255, transparent 85.6 percent, feathered 1.10 percent, pockets punched 22765 px, none kept",
+  "key_test": "enclosed clear px in the processed frame 4711 against 4954 enclosed white px in the raw (f03), 2993 against 3319 (f01); 162 to 290 px per frame inside the eroded silhouette in the 205-242 band along plate joins"
+ },
+ "open": "supersedes the delivered one-handed IDLE row: the brief is two-handed and the entry was not, then the hand line was wrong, then the rear offset sat past the butt spike; this row is drawn on the fixed geometry"
+}
