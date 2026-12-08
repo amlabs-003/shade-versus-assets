@@ -37,8 +37,8 @@
         "fade_out": 1,
         "loop": false
       },
-      "status": "pending_generation",
-      "note": "the charge that gathers around body and weapon before the strike"
+      "status": "shipped",
+      "note": "the charge that gathers around body and weapon before the strike Generated on a pure black background and keyed to alpha from luminance, then cropped to its content bbox and centred on a 512x512 canvas, so it blends additively over the character without a matte."
     },
     {
       "name": "void_weapon_transformation",
@@ -64,8 +64,8 @@
         "fade_out": 1,
         "loop": false
       },
-      "status": "pending_generation",
-      "note": "the weapon growing into its larger form; drawn over the blade, never baked into the frame"
+      "status": "shipped",
+      "note": "the weapon growing into its larger form; drawn over the blade, never baked into the frame Generated on a pure black background and keyed to alpha from luminance, then cropped to its content bbox and centred on a 512x512 canvas, so it blends additively over the character without a matte."
     },
     {
       "name": "massive_void_slash",
@@ -91,8 +91,8 @@
         "fade_out": 1,
         "loop": false
       },
-      "status": "pending_generation",
-      "note": "the crescent that travels forward off the blade"
+      "status": "shipped",
+      "note": "the crescent that travels forward off the blade Generated on a pure black background and keyed to alpha from luminance, then cropped to its content bbox and centred on a 512x512 canvas, so it blends additively over the character without a matte."
     },
     {
       "name": "purple_void_explosion",
@@ -118,8 +118,8 @@
         "fade_out": 2,
         "loop": false
       },
-      "status": "pending_generation",
-      "note": "final impact burst"
+      "status": "shipped",
+      "note": "final impact burst Generated on a pure black background and keyed to alpha from luminance, then cropped to its content bbox and centred on a 512x512 canvas, so it blends additively over the character without a matte."
     },
     {
       "name": "dark_energy_shockwave",
@@ -145,8 +145,8 @@
         "fade_out": 2,
         "loop": false
       },
-      "status": "pending_generation",
-      "note": "ground ring at the impact point, behind the character"
+      "status": "shipped",
+      "note": "ground ring at the impact point, behind the character Generated on a pure black background and keyed to alpha from luminance, then cropped to its content bbox and centred on a 512x512 canvas, so it blends additively over the character without a matte."
     },
     {
       "name": "floating_void_particles",
@@ -172,8 +172,8 @@
         "fade_out": 0,
         "loop": true
       },
-      "status": "pending_generation",
-      "note": "ambient motes, looped across every animation"
+      "status": "shipped",
+      "note": "ambient motes, looped across every animation Generated on a pure black background and keyed to alpha from luminance, then cropped to its content bbox and centred on a 512x512 canvas, so it blends additively over the character without a matte."
     },
     {
       "name": "void_block_effect",
@@ -199,8 +199,8 @@
         "fade_out": 1,
         "loop": false
       },
-      "status": "pending_generation",
-      "note": "guard flare where the blade takes the hit"
+      "status": "shipped",
+      "note": "guard flare where the blade takes the hit Generated on a pure black background and keyed to alpha from luminance, then cropped to its content bbox and centred on a 512x512 canvas, so it blends additively over the character without a matte."
     },
     {
       "name": "void_death_effect",
@@ -226,8 +226,8 @@
         "fade_out": 2,
         "loop": false
       },
-      "status": "pending_generation",
-      "note": "the body dissolving into the Void on death"
+      "status": "shipped",
+      "note": "the body dissolving into the Void on death Generated on a pure black background and keyed to alpha from luminance, then cropped to its content bbox and centred on a 512x512 canvas, so it blends additively over the character without a matte."
     }
   ],
   "missing": {
