@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+war_claws FALL f3/4: airborne descent.
+Limb: near shoulder +57.8 elbow 86.9 wrist 514px; far shoulder +39.0 elbow 64.0 wrist 459px; hip 29.1 knee 46.6 head +10.9; front foot 79px ahead of centre, back foot -87px behind, weight on back foot; weapon head x=263 y=206, travel +10 x +9 y from previous.
+Weapon: paired claws, wrist-mounted, close range, a claw on each hand; glow red and ember orange.

@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+war_claws WALK f6/8: grounded stride.
+Limb: near shoulder +27.0 elbow 93.1 wrist 462px; far shoulder +14.6 elbow 70.9 wrist 404px; hip 23.0 knee 35.8 head +8.4; front foot 96px ahead of centre, back foot -96px behind, weight on front foot; weapon head x=180 y=93, travel +0 x -12 y from previous.
+Weapon: paired claws, wrist-mounted, close range, a claw on each hand; glow red and ember orange.

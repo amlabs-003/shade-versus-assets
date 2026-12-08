@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+doom_axe SPECIAL_ATTACK f1/10: charged strike, full body.
+Limb: near shoulder +38.2 elbow 85.2 wrist 448px; far shoulder +38.2 elbow 85.2 wrist 448px; hip 13.9 knee 22.2 head -1.4; front foot 53px ahead of centre, back foot -50px behind, weight on front foot; weapon head x=406 y=273, first frame, sets the weapon head the row moves from.
+Weapon: two-handed battle axe, broad crescent head, dark haft, butt spike, both hands on the haft, one weapon; glow red and ember orange.

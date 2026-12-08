@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for RUN: head carried back, torso pitched
 
 POSE: flight.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +30.4 raised forward, elbow 57.4 flexed, wrist 401 px above the ground line; far arm: shoulder +30.4, elbow 57.4, wrist 401 px above the ground line; hip 22.3 flexed, knee 27.4 flexed, head pitched +2.0; front foot 61 px ahead of the body centre line, back foot -61 px behind it, weight over the front foot; weapon head at x=345 px from the body centre line, y=192 px above the ground line, travelling -80 px horizontally and -71 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: near arm: shoulder +35.2 raised forward, elbow 64.4 flexed, wrist 423 px above the ground line; far arm: shoulder +35.2, elbow 64.4, wrist 423 px above the ground line; hip 26.2 flexed, knee 34.4 flexed, head pitched +4.3; front foot 79 px ahead of the body centre line, back foot -79 px behind it, weight over the front foot; weapon head at x=372 px from the body centre line, y=216 px above the ground line, travelling -77 px horizontally and -68 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

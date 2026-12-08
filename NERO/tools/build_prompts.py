@@ -279,6 +279,9 @@ prompts cannot drift from the contracts they serve.
   from `weapon_manifest.json`, drawn to composite over the weapon without hiding it.
 - `frames/<family>/<ANIMATION>_f<NN>.txt` - one prompt per frame, 80 per family, for the four families
   with no art yet: Doom Axe, War Hammer, War Claws, Twinblade. 320 files.
+- `compact/frames/<family>/<ANIMATION>_f<NN>.txt` - the same 320 frames under 900 characters each, for
+  an image surface whose composer cannot take the full prompt. Written by
+  `tools/build_prompts_compact.py`; the pose numbers are identical to the full prompts frame for frame.
 
 Two rules are baked into every file because both cost a day to rediscover:
 

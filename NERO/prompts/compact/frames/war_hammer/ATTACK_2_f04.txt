@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+war_hammer ATTACK_2 f4/8: second arc, hips rotated.
+Limb: near shoulder +53.0 elbow 78.4 wrist 485px; far shoulder +53.0 elbow 78.4 wrist 485px; hip 17.4 knee 25.8 head +3.8; front foot 64px ahead of centre, back foot -60px behind, weight on front foot; weapon head x=449 y=309, travel +163 x +79 y from previous.
+Weapon: two-handed war hammer, block head, long haft, both hands on the haft, one weapon; glow red and ember orange.

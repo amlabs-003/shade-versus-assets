@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+war_hammer SPECIAL_ATTACK f8/10: charged strike, full body.
+Limb: near shoulder +109.5 elbow 31.3 wrist 621px; far shoulder +109.5 elbow 31.3 wrist 621px; hip 39.7 knee 53.3 head +21.4; front foot 134px ahead of centre, back foot -125px behind, weight on front foot; weapon head x=753 y=521, travel +86 x +62 y from previous.
+Weapon: two-handed war hammer, block head, long haft, both hands on the haft, one weapon; glow red and ember orange.

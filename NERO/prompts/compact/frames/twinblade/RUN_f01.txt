@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+twinblade RUN f1/8: committed sprint, torso pitched forward.
+Limb: near shoulder +24.0 elbow 48.0 wrist 372px; far shoulder +24.0 elbow 48.0 wrist 372px; hip 17.0 knee 18.0 head -1.0; front foot 36px ahead of centre, back foot -36px behind, weight on front foot; weapon head x=387 y=201, first frame, sets the weapon head the row moves from.
+Weapon: double-bladed staff, held two-handed at the centre, both hands on the haft, one weapon; glow red and ember orange.

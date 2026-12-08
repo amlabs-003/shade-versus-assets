@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+doom_axe VICTORY f2/6: weapon displayed.
+Limb: near shoulder +47.1 elbow 73.2 wrist 496px; far shoulder +47.1 elbow 73.2 wrist 496px; hip 11.7 knee 16.9 head +9.7; front foot 51px ahead of centre, back foot -51px behind, weight on front foot; weapon head x=387 y=344, travel +91 x +92 y from previous.
+Weapon: two-handed battle axe, broad crescent head, dark haft, butt spike, both hands on the haft, one weapon; glow red and ember orange.

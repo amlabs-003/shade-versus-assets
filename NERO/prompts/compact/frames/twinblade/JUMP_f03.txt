@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+twinblade JUMP f3/6: crouch, launch, rise.
+Limb: near shoulder +45.2 elbow 70.7 wrist 479px; far shoulder +45.2 elbow 70.7 wrist 479px; hip 29.6 knee 42.5 head +3.5; front foot 61px ahead of centre, back foot -61px behind, weight on front foot; weapon head x=452 y=408, travel +61 x +48 y from previous.
+Weapon: double-bladed staff, held two-handed at the centre, both hands on the haft, one weapon; glow red and ember orange.

@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+war_claws VICTORY f2/6: weapon displayed.
+Limb: near shoulder +47.1 elbow 73.2 wrist 496px; far shoulder +70.7 elbow 56.8 wrist 547px; hip 11.7 knee 16.9 head +9.7; front foot 51px ahead of centre, back foot -51px behind, weight on front foot; weapon head x=180 y=126, travel +0 x +34 y from previous.
+Weapon: paired claws, wrist-mounted, close range, a claw on each hand; glow red and ember orange.

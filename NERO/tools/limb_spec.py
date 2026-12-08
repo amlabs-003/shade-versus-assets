@@ -118,7 +118,9 @@ def reach_ratio(family):
 def drive(shape, t, dip_scale=1.0):
     """How far through its arc a frame sits, t = frame index / (frames - 1)."""
     if shape == "loop":
-        return 0.5 - 0.5 * math.cos(2.0 * math.pi * t)
+        # 0.94 of a cycle, not a full one: a full cosine samples the same value on the two frames that
+        # straddle its peak, which renders the same pose twice in the middle of every loop row.
+        return 0.5 - 0.5 * math.cos(2.0 * math.pi * t * 0.94)
     if shape in ("swing", "swing2", "special", "jump"):
         dip = {"swing": -0.22, "swing2": -0.28, "special": -0.34, "jump": -0.26}[shape] * dip_scale
         if t < 0.3:
@@ -126,15 +128,19 @@ def drive(shape, t, dip_scale=1.0):
         u = (t - 0.3) / 0.7
         return 1.0 - (1.0 - u) ** 1.7
     if shape == "hit":
-        return math.sin(math.pi * t)
+        # sin(pi t) is 0 at both ends, so the last frame repeats the first; the small linear term keeps
+        # the recovery frame distinct from the frame before the impact
+        return math.sin(math.pi * t) + 0.06 * t
     if shape == "hold":
-        return min(1.0, t / 0.34)
+        # asymptotic, not clamped: a clamp saturates every frame after the first and they come out
+        # identical
+        return 1.0 - math.exp(-3.0 * t)
     if shape == "rise":
         return t ** 0.8
     if shape == "death":
         return t
     if shape == "victory":
-        return min(1.0, t * 1.25)
+        return 1.0 - math.exp(-2.5 * t)
     return t
 
 
@@ -265,6 +271,20 @@ def row_span(anim, frames, family):
                 travel=wx + wy, frames=frames, boost=_boost_for(anim, frames, family))
 
 
+POSE_KEYS = ("sh", "el", "wr", "fsh", "fel", "fwr", "hip", "knee", "head", "ff", "fb", "wx", "wy")
+
+
+def row_pose_duplicates(anim, frames, family):
+    """Frames whose pose is identical to another frame in the same row.
+
+    The limb line is not the test: two frames can carry the same joints and still differ in the travel
+    clause, which is how a duplicated pose hides inside a row that passes a text-level duplicate check.
+    """
+    specs = [frame_spec(anim, frames, family, i) for i in range(frames)]
+    keys = [tuple(round(float(s[k]), 1) for k in POSE_KEYS) for s in specs]
+    return len(keys) - len(set(keys))
+
+
 def too_still(anim, frames, family):
     s = row_span(anim, frames, family)
     if s["travel"] < floor_for(family) or s["sh"] < MIN_SHOULDER_SPAN:
@@ -296,6 +316,11 @@ if __name__ == "__main__":
     print(f"travel range: {spans[0]['travel']} px ({spans[0]['row']}) "
           f"to {spans[-1]['travel']} px ({spans[-1]['row']})")
     print(f"min shoulder span: {min(s['sh'] for s in spans)} deg")
+    dup_rows = [(fam, anim) for fam in families for anim, frames, *_ in D.ANIMATIONS
+                if row_pose_duplicates(anim, frames, fam)]
+    print(f"rows with a duplicated pose frame: {len(dup_rows)}")
+    for fam, anim in dup_rows:
+        print(f"  {fam} {anim}")
     print(f"rows raised to clear the floor: {len(raised)}")
     for s in sorted(raised, key=lambda s: -s["boost"]):
         print(f"  {s['row']}: travel {s['travel']} px, boost x{s['boost']}")

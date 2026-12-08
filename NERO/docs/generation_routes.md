@@ -159,3 +159,40 @@ Two findings from the browser work are kept, because they are real:
    frame prompts, because the platform tool already produces the delivered look and the block's own
    failure mode is visible: "single dark silhouette mass, low contrast inside the body" flattened the
    gold fracture lines the delivered sheets rely on.
+
+## Compact prompts for a small composer
+
+`tools/build_prompts_compact.py` emits the same frames under 900 characters each, for an image surface
+whose composer cannot take the full 2,000 to 3,600 character prompt. It is insurance, not a
+replacement: if a long-prompt surface is available, that is the route.
+
+```
+python3 NERO/tools/build_prompts_compact.py          # writes prompts/compact/frames/, then reports
+python3 NERO/tools/build_prompts_compact.py --check   # stats and the four-row proof only
+```
+
+Current distribution across all 320 frames: min 683, median 724, max 774 characters, none over the
+900 limit, and every frame carries all eleven pose channels. The four-row proof (Doom Axe IDLE and
+ATTACK_1, War Claws WALK and SPECIAL_ATTACK) compares the compact numbers against the full prompt on
+disk frame by frame: zero frames differ.
+
+How it fits the budget: the identity and surface rules collapse into one fixed header line every
+prompt repeats, the weapon construction drops to a short phrase, and the negative lists, studio
+boilerplate and animation commentary are gone. The budget goes to the numbers, which are the part that
+decides the pose.
+
+## Two frames in a row must not share a pose
+
+A duplicate check on the limb line is not enough: two frames can carry identical joints and still
+differ in the travel clause, which is how a duplicated pose hides inside a row that passes a
+text-level check. `limb_spec.row_pose_duplicates()` compares every pose channel except travel, and it
+found duplicates in 27 of the 52 rows on the first pass:
+
+- a loop drive sampled a full cosine cycle, so the two frames either side of the peak landed on the
+  same value and rendered the same pose. The loop now samples 0.94 of a cycle.
+- `hold` and `victory` clamped at 1.0, so every frame after the first saturated to the same pose. They
+  are asymptotic now (`1 - exp(-kt)`), which never repeats.
+- `hit` used `sin(pi t)`, which is zero at both ends, so the recovery frame repeated the first frame.
+  It carries a small linear term now.
+
+All 52 rows pass with zero duplicated pose frames. Run the check before generating a row, not after.

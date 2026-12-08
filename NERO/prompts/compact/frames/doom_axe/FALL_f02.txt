@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+doom_axe FALL f2/4: airborne descent.
+Limb: near shoulder +53.4 elbow 81.6 wrist 501px; far shoulder +53.4 elbow 81.6 wrist 501px; hip 26.2 knee 42.1 head +8.7; front foot 73px ahead of centre, back foot -80px behind, weight on back foot; weapon head x=432 y=337, travel +80 x +65 y from previous.
+Weapon: two-handed battle axe, broad crescent head, dark haft, butt spike, both hands on the haft, one weapon; glow red and ember orange.

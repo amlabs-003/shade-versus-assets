@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+war_claws DEATH f3/6: stagger and collapse.
+Limb: near shoulder +14.8 elbow 84.4 wrist 378px; far shoulder +10.3 elbow 95.9 wrist 344px; hip 25.0 knee 35.2 head +2.2; front foot 52px ahead of centre, back foot -52px behind, weight on front foot; weapon head x=206 y=115, travel -9 x -19 y from previous.
+Weapon: paired claws, wrist-mounted, close range, a claw on each hand; glow red and ember orange.

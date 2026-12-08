@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+twinblade WALK f8/8: grounded stride.
+Limb: near shoulder +13.7 elbow 69.2 wrist 399px; far shoulder +13.7 elbow 69.2 wrist 399px; hip 9.7 knee 14.1 head +1.4; front foot 22px ahead of centre, back foot -22px behind, weight on front foot; weapon head x=346 y=171, travel -47 x -43 y from previous.
+Weapon: double-bladed staff, held two-handed at the centre, both hands on the haft, one weapon; glow red and ember orange.

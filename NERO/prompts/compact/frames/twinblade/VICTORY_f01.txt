@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+twinblade VICTORY f1/6: weapon displayed.
+Limb: near shoulder +14.0 elbow 96.0 wrist 424px; far shoulder +14.0 elbow 96.0 wrist 424px; hip 7.0 knee 11.0 head +5.0; front foot 44px ahead of centre, back foot -44px behind, weight on front foot; weapon head x=345 y=294, first frame, sets the weapon head the row moves from.
+Weapon: double-bladed staff, held two-handed at the centre, both hands on the haft, one weapon; glow red and ember orange.

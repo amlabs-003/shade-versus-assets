@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+twinblade DEATH f2/6: stagger and collapse.
+Limb: near shoulder +18.4 elbow 75.2 wrist 405px; far shoulder +18.4 elbow 75.2 wrist 405px; hip 20.0 knee 26.6 head +6.6; front foot 45px ahead of centre, back foot -45px behind, weight on front foot; weapon head x=356 y=221, travel -15 x -31 y from previous.
+Weapon: double-bladed staff, held two-handed at the centre, both hands on the haft, one weapon; glow red and ember orange.

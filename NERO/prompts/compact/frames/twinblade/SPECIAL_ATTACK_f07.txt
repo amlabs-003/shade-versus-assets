@@ -1,0 +1,4 @@
+NERO, side view facing right, one full figure, feet y=968, centre x=512, plain white #FFFFFF background, flat painted, no cel lines. Identity per the approved reference: black plate with thin gold cracks, red near rim, violet far rim, spiked pauldron and shins, torn skirt, face in shadow.
+twinblade SPECIAL_ATTACK f7/10: charged strike, full body.
+Limb: near shoulder +101.8 elbow 37.0 wrist 603px; far shoulder +101.8 elbow 37.0 wrist 603px; hip 36.9 knee 50.0 head +19.0; front foot 125px ahead of centre, back foot -117px behind, weight on front foot; weapon head x=892 y=615, travel +104 x +74 y from previous.
+Weapon: double-bladed staff, held two-handed at the centre, both hands on the haft, one weapon; glow red and ember orange.
