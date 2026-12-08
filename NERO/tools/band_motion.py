@@ -213,6 +213,80 @@ def centroid_x(alpha):
     return float((w.sum(axis=0) * np.arange(alpha.shape[1])).sum() / total)
 
 
+CONTACT_BAND_FRACTION = 0.02      # of the figure's height: the rows that count as ground contact
+CONTACT_BAND_MIN_PX = 3
+
+
+def contact_groups(alpha):
+    """[(x, y, mass)] of the figure's ground contact groups in one frame, lowest first.
+
+    The figure's bottom band is labelled into connected groups, so each group is a place where the
+    character meets the ground: two feet apart give two groups, a foot and a weapon head give two.
+    The lowest group is the support foot; on a tie the heavier one wins.
+    """
+    from scipy import ndimage as ndi
+    fig = alpha >= ALPHA_MIN
+    if not fig.any():
+        return []
+    rows = np.where(fig.any(axis=1))[0]
+    y_low, y_top = int(rows.max()), int(rows.min())
+    band = max(CONTACT_BAND_MIN_PX, int(round(CONTACT_BAND_FRACTION * (y_low - y_top + 1))))
+    m = np.zeros_like(fig)
+    m[max(0, y_low - band + 1):y_low + 1, :] = fig[max(0, y_low - band + 1):y_low + 1, :]
+    lab, n = ndi.label(m)
+    cols = np.arange(alpha.shape[1], dtype=float)
+    rws = np.arange(alpha.shape[0], dtype=float)
+    out = []
+    for k in range(1, n + 1):
+        w = np.where(lab == k, alpha.astype(float), 0.0)
+        tot = float(w.sum())
+        if tot <= 0:
+            continue
+        out.append((float((w.sum(axis=0) * cols).sum() / tot),
+                    float((w.sum(axis=1) * rws).sum() / tot), tot))
+    out.sort(key=lambda g: (-g[1], -g[2]))     # image y grows downward: the lowest group has the largest y
+    return out
+
+
+SUPPORT_HOW = "stance"      # "stance": the mass-weighted centre of every ground contact group
+
+
+def support_x(alpha, how=None):
+    """Column the body's position is measured from in one frame, or None without ground contact.
+
+    "lowest" takes the single lowest contact group, which is the planted foot on a one-foot contact.
+    "stance" takes the mass-weighted centre of every contact group, so a two-foot stance has one
+    reference instead of two that swap: on a walk the planted foot alternates, and a reference that
+    follows it reports the stride as a body move.
+    """
+    g = contact_groups(alpha)
+    if not g:
+        return None
+    how = how or SUPPORT_HOW
+    if how == "lowest":
+        return g[0][0]
+    tot = float(sum(x[2] for x in g))
+    return float(sum(x[0] * x[2] for x in g) / tot) if tot else None
+
+
+def relative_series(series, supports):
+    """Band centroids measured from the support foot of the same frame.
+
+    Absolute canvas position carries two errors that are not animation: independent renders place
+    the character up to 40 px apart from one draw to the next, and a paste re-centres on a content
+    box that includes a weapon whose angle changes frame to frame. Both move the foot and the hips
+    together, so subtracting the support foot cancels them and keeps the motion the class is for: a
+    character whose hips slide over a planted foot still moves.
+    """
+    out = []
+    for f, sx in zip(series, supports):
+        if sx is None:
+            out.append(dict(f))
+        else:
+            out.append({k: (None if v is None else v - sx) for k, v in f.items()})
+    return out
+
+
 def frame_series(frame, box="default"):
     """({band: centroid x or None}, {band: alpha mass}) for one frame (H x W x 4 array).
 
@@ -266,7 +340,9 @@ def strip_series(path, frames=None):
     for i, bands in bad.items():
         for name in bands:
             series[i][name] = None
-    return series, masses, bad
+    abs_series = [dict(f) for f in series]
+    supports = [support_x(a[:, i * w:(i + 1) * w, 3]) for i in range(n)]
+    return relative_series(series, supports), masses, bad, abs_series, supports
 
 
 LOOPING_ANIMATIONS = ("IDLE", "WALK", "RUN", "FALL")
@@ -477,12 +553,15 @@ def strip_series_body(path, frames, family=None):
     for i, bands in bad.items():
         for name in bands:
             series[i][name] = None
-    return series, masses, bad, boxes, sorted(set(notes))
+    abs_series = [dict(f) for f in series]
+    supports = [support_x(a[:, i * w:(i + 1) * w, 3]) for i in range(frames)]
+    return (relative_series(series, supports), masses, bad, abs_series, supports,
+            boxes, sorted(set(notes)))
 
 
 def report_body(path, frames, family=None, loop=True):
     """report() with the bands on the body box and the tolerance denominator the body height."""
-    ser, masses, bad, boxes, notes = strip_series_body(path, frames, family)
+    ser, masses, bad, abs_ser, supports, boxes, notes = strip_series_body(path, frames, family)
     hs = [b[3] - b[1] + 1 for b in boxes if b]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
@@ -492,6 +571,9 @@ def report_body(path, frames, family=None, loop=True):
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
+        st["series_abs_px"] = [None if f.get(name) is None else round(f[name], 1) for f in abs_ser]
+        st["support_px"] = [None if v is None else round(v, 1) for v in supports]
+        st["measure"] = "band centroid minus the frame's support foot"
         st["canvas"] = canvas_of(path, frames)
         st["box"] = "body"
         out[name] = st
@@ -524,7 +606,7 @@ def band_weapon_share(frame, family=None, box=None):
 
 def report_share(path, frames, family=None, loop=True):
     """report() with each band's weapon share, and bands that are mostly weapon made unjudged."""
-    ser, masses, bad = strip_series(path, frames)
+    ser, masses, bad, abs_ser, supports = strip_series(path, frames)
     a, w = _frames(path, frames)
     shares = [band_weapon_share(a[:, i * w:(i + 1) * w, :], family) for i in range(frames)]
     hs = [h for h in figure_heights(path, frames) if h]
@@ -541,6 +623,9 @@ def report_share(path, frames, family=None, loop=True):
         st["unavailable_frames"] = sorted(set(st["unavailable_frames"]) | set(wf))
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
+        st["series_abs_px"] = [None if f.get(name) is None else round(f[name], 1) for f in abs_ser]
+        st["support_px"] = [None if v is None else round(v, 1) for v in supports]
+        st["measure"] = "band centroid minus the frame's support foot"
         st["canvas"] = canvas_of(path, frames)
         st["box"] = "frame"
         out[name] = st
@@ -588,6 +673,9 @@ def report_body_share(path, frames, family=None, loop=True):
         alpha = fr[:, :, 3].astype(float)
         alpha[fr[:, :, 3] < ALPHA_MIN] = 0.0
         body_mass.append(float(alpha[box[1]:box[3] + 1, box[0]:box[2] + 1].sum()) if box else 0.0)
+    abs_ser = [dict(f) for f in series]
+    supports = [support_x(fr[:, :, 3]) for fr in (a[:, i * w:(i + 1) * w, :] for i in range(frames))]
+    series = relative_series(series, supports)
     bad, mshare = contaminated_body(masses, body_mass)
     hs = [b[3] - b[1] + 1 for b in boxes if b]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
@@ -608,6 +696,9 @@ def report_body_share(path, frames, family=None, loop=True):
         st["unavailable_frames"] = sorted(set(wf) | (set(mass_frames) if MASS_GUARD_GATES else set()))
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
+        st["series_abs_px"] = [None if f.get(name) is None else round(f[name], 1) for f in abs_ser]
+        st["support_px"] = [None if v is None else round(v, 1) for v in supports]
+        st["measure"] = "band centroid minus the frame's support foot"
         st["canvas"] = canvas_of(path, frames)
         st["box"] = "body"
         out[name] = st
@@ -624,7 +715,7 @@ def canvas_of(path, frames):
 
 
 def report(path, frames, loop=True):
-    ser, masses, bad = strip_series(path, frames)
+    ser, masses, bad, abs_ser, supports = strip_series(path, frames)
     hs = [h for h in figure_heights(path, frames) if h]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
@@ -634,6 +725,9 @@ def report(path, frames, loop=True):
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
+        st["series_abs_px"] = [None if f.get(name) is None else round(f[name], 1) for f in abs_ser]
+        st["support_px"] = [None if v is None else round(v, 1) for v in supports]
+        st["measure"] = "band centroid minus the frame's support foot"
         st["canvas"] = canvas_of(path, frames)
         out[name] = st
     return out
