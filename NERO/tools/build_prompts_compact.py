@@ -2,10 +2,16 @@
 
 The full frame prompts are 2,000 to 3,600 characters, which is fine for the platform image tool and
 impossible for a composer in the few-hundred to one-thousand character range. This generator emits the
-same frame, same pose, same numbers, under 900 characters, by pushing everything repeated into a fixed
-header and spending the budget on the numbers that decide the pose.
+same frame, same pose, same numbers, under the 1,550-character limit, by pushing everything repeated
+into a fixed header and spending the budget on the numbers that decide the pose.
 
-What is kept, frame by frame, exactly as `limb_spec.py` derives it:
+Every pose number is read out of the full prompt file for that frame, never recomputed here. The full
+prompt's LIMB SPEC line is the source: `read_full_values` parses it and `compact_prompt` renders the
+compact line from what it parsed, so the compact set is a build artefact of `prompts/frames` and the
+two cannot disagree. A compact file that disagrees is a file that was not rebuilt, which is exactly
+what `check_prompt_numbers.py` fails on.
+
+What is kept, frame by frame, exactly as the full prompt states it:
 
   near and far shoulder raise, elbow flexion, wrist height above the ground line, hip flexion, knee
   flexion, head pitch, front and back foot px either side of the body centre line, the weight foot, and
@@ -33,6 +39,7 @@ import limb_spec
 import nero_data as D
 
 OUT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "compact", "frames")
+FULL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "frames")
 
 # 1550 carries the grip-and-carry clause on top of the blade and pommel wording.
 # The composers in use take far more than this (meta.ai accepted 1812 characters on 2026-12-08).
@@ -149,32 +156,73 @@ ANGLE_LABEL = {"war_claws": "hand angle"}
 HEAD_LABEL = {"war_claws": "claw tip"}
 
 
-def compact_prompt(fam_id, anim, frames, i):
-    spec = limb_spec.frame_spec(anim, frames, fam_id, i)
-    head = HEAD_PRE + grip_for(fam_id, spec["hands"]) + blade_for(fam_id, anim) + IDENTITY
-    if spec["travel"] is None:
+def _full_path(fam_id, anim, i):
+    return os.path.join(FULL_ROOT, fam_id, f"{anim}_f{i + 1:02d}.txt")
+
+
+def _compact_path(fam_id, anim, i):
+    return os.path.join(OUT_ROOT, fam_id, f"{anim}_f{i + 1:02d}.txt")
+
+
+REQUIRED = ("lead", "haft", "sh", "el", "fsh", "fel", "hip", "knee", "head", "ff", "fb",
+            "weight", "wx", "wy")
+
+
+def read_full_values(fam_id, anim, i):
+    """The pose numbers as written in the full prompt for this frame.
+
+    The full prompt is the source of the numbers; this module only compacts it. A missing file or a
+    missing value raises instead of falling back to `limb_spec`, because a fallback would put a second
+    opinion back into the pipeline and that second opinion is the defect this file exists to avoid.
+    """
+    path = _full_path(fam_id, anim, i)
+    rel = os.path.relpath(path)
+    try:
+        with open(path) as fh:
+            for line in fh:
+                if line.startswith("LIMB SPEC"):
+                    v = _parse_full(line)
+                    missing = [k for k in REQUIRED if v[k] is None]
+                    if missing:
+                        raise SystemExit(f"{rel}: LIMB SPEC line has no {', '.join(missing)}")
+                    return v
+    except FileNotFoundError:
+        raise SystemExit(f"no full prompt to compact: {rel}")
+    raise SystemExit(f"no LIMB SPEC line in {rel}")
+
+
+def compact_prompt(fam_id, anim, frames, i, v):
+    """Render one compact prompt from `v`, the parsed LIMB SPEC line of the full prompt.
+
+    Prose that is not a pose number still comes from the family and animation data: the fixed header,
+    the grip clause, the blade edge rule and the two-word intent are the same in every frame of a row,
+    so the full prompt states them once and the compact file repeats them from here.
+    """
+    two_hands = v["rear"] is not None
+    head = HEAD_PRE + grip_for(fam_id, 2 if two_hands else 1) + blade_for(fam_id, anim) + IDENTITY
+    if v["travel"] is None:
         travel = "first frame, sets the row head"
     else:
-        dx, dy = spec["travel"]
+        dx, dy = v["travel"]
         travel = f"travel {dx:+d} x {dy:+d} y"
-    if spec["hands"] == 2:
-        hands = (f"lead hand {spec['lead_x']},{spec['lead_y']} rear hand "
-                 f"{spec['rear_x']},{spec['rear_y']}")
+    lx, ly = v["lead"]
+    if two_hands:
+        hands = f"lead hand {lx},{ly} rear hand {v['rear'][0]},{v['rear'][1]}"
     elif fam_id in limb_spec.AXE_FAMILIES and anim == "IDLE":
-        hands = (f"lead hand {spec['lead_x']},{spec['lead_y']}, one hand only, rear hand free as a "
+        hands = (f"lead hand {lx},{ly}, one hand only, rear hand free as a "
                  f"relaxed closed fist at the side, fingers not splayed")
     else:
-        hands = f"lead hand {spec['lead_x']},{spec['lead_y']}, one hand only, rear hand free"
+        hands = f"lead hand {lx},{ly}, one hand only, rear hand free"
 
     return (
         f"{head}\n"
         f"{fam_id} {anim} f{i + 1}/{frames}: {intent_for(fam_id, anim)}.\n"
         f"Limb (y is height above the ground line, x from the body centre): {hands}, "
-        f"{ANGLE_LABEL.get(fam_id, 'haft')} {spec['haft']:+.1f}deg; shoulders "
-        f"+{spec['sh']:.1f}/+{spec['fsh']:.1f} elbows {spec['el']:.1f}/{spec['fel']:.1f}; "
-        f"hip {spec['hip']:.1f} knee {spec['knee']:.1f} head {spec['head']:+.1f}; "
-        f"front foot {spec['ff']}px back foot {spec['fb']}px weight {spec['weight']}; "
-        f"{HEAD_LABEL.get(fam_id, 'weapon head')} x={spec['wx']} y={spec['wy']}, {travel}.\n"
+        f"{ANGLE_LABEL.get(fam_id, 'haft')} {v['haft']:+.1f}deg; shoulders "
+        f"+{v['sh']:.1f}/+{v['fsh']:.1f} elbows {v['el']:.1f}/{v['fel']:.1f}; "
+        f"hip {v['hip']:.1f} knee {v['knee']:.1f} head {v['head']:+.1f}; "
+        f"front foot {v['ff']}px back foot {v['fb']}px weight {v['weight']}; "
+        f"{HEAD_LABEL.get(fam_id, 'weapon head')} x={v['wx']} y={v['wy']}, {travel}.\n"
         f"Weapon: {SHORT_WEAPON[fam_id]}; glow {GLOW[fam_id]}."
     )
 
@@ -231,12 +279,14 @@ def _parse_compact(line):
 
 
 def check():
+    """Report character stats and whether every compact file matches the full prompt it came from."""
     rows = [(f, a, n) for f in FAMILIES for a, n, *_ in D.ANIMATIONS]
     lengths = []
     problems = []
+    stale = []
     for fam, anim, frames in rows:
         for i in range(frames):
-            p = compact_prompt(fam, anim, frames, i)
+            p = compact_prompt(fam, anim, frames, i, read_full_values(fam, anim, i))
             lengths.append(len(p))
             if len(p) > LIMIT:
                 problems.append(f"{fam} {anim} f{i + 1}: {len(p)} chars")
@@ -253,6 +303,14 @@ def check():
                     else "direction the figure faces")
             if fam != "war_claws" and want not in p:
                 problems.append(f"{fam} {anim} f{i + 1}: edge rule missing ({want})")
+            path = _compact_path(fam, anim, i)
+            try:
+                on_disk = open(path).read().strip()
+            except FileNotFoundError:
+                stale.append(f"{fam} {anim} f{i + 1}: no compact file")
+                continue
+            if on_disk != p:
+                stale.append(f"{fam} {anim} f{i + 1}: compact file is not what the full prompt gives")
     lengths.sort()
     print(f"prompts: {len(lengths)}")
     print(f"characters: min {lengths[0]}, median {lengths[len(lengths) // 2]}, max {lengths[-1]}, "
@@ -263,29 +321,15 @@ def check():
     for p in problems[:10]:
         print("  " + p)
 
-    # four rows across two families, numbers compared against the full prompts on disk
-    proof = [("doom_axe", "IDLE", 6), ("doom_axe", "ATTACK_1", 6),
-             ("war_claws", "WALK", 8), ("war_claws", "SPECIAL_ATTACK", 10)]
-    full_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "frames")
-    print("\nfour-row proof, compact numbers against the full prompt on disk:")
-    for fam, anim, frames in proof:
-        worst = 0
-        for i in range(frames):
-            full_path = os.path.join(full_root, fam, f"{anim}_f{i + 1:02d}.txt")
-            full = open(full_path).read()
-            full_line = re.search(r"LIMB SPEC.*", full).group(0)
-            a = _parse_full(full_line)
-            comp = compact_prompt(fam, anim, frames, i)
-            b = _parse_compact(re.search(r"Limb[ (:].*", comp).group(0))
-            if a != b:
-                worst += 1
-        lens = [len(compact_prompt(fam, anim, frames, i)) for i in range(frames)]
-        print(f"  {fam} {anim} {frames}f: chars {min(lens)}-{max(lens)}, "
-              f"frames whose numbers differ from the full prompt: {worst}")
+    print(f"compact files out of step with the full prompts: {len(stale)}")
+    for s in stale[:10]:
+        print("  " + s)
 
     print("\nexample, doom_axe IDLE f1:")
-    print(compact_prompt("doom_axe", "IDLE", 6, 0))
-    print(f"[{len(compact_prompt('doom_axe', 'IDLE', 6, 0))} chars]")
+    example = compact_prompt("doom_axe", "IDLE", 6, 0, read_full_values("doom_axe", "IDLE", 0))
+    print(example)
+    print(f"[{len(example)} chars]")
+    return 1 if stale else 0
 
 
 def build():
@@ -295,16 +339,16 @@ def build():
             d = os.path.join(OUT_ROOT, fam)
             os.makedirs(d, exist_ok=True)
             for i in range(frames):
-                text = compact_prompt(fam, anim, frames, i)
+                text = compact_prompt(fam, anim, frames, i, read_full_values(fam, anim, i))
                 with open(os.path.join(d, f"{anim}_f{i + 1:02d}.txt"), "w") as fh:
                     fh.write(text + "\n")
                 n += 1
-    print(f"compact frame prompts written: {n}")
+    print(f"compact frame prompts written: {n}, every number parsed from prompts/frames")
 
 
 if __name__ == "__main__":
     if "--check" in sys.argv:
-        check()
+        sys.exit(check())
     else:
         build()
-        check()
+        sys.exit(check())

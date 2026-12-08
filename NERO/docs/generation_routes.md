@@ -221,19 +221,30 @@ Two findings from the browser work are kept, because they are real:
 
 ## Compact prompts for a small composer
 
-`tools/build_prompts_compact.py` emits the same frames under 1,300 characters each, for an image surface
-whose composer cannot take the full 2,000 to 3,600 character prompt. It is insurance, not a
+`tools/build_prompts_compact.py` emits the same frames under the 1,550-character limit, for an image
+surface whose composer cannot take the full 2,000 to 3,600 character prompt. It is insurance, not a
 replacement: if a long-prompt surface is available, that is the route.
 
 ```
 python3 NERO/tools/build_prompts_compact.py          # writes prompts/compact/frames/, then reports
-python3 NERO/tools/build_prompts_compact.py --check   # stats and the four-row proof only
+python3 NERO/tools/build_prompts_compact.py --check   # stats, and every compact file against its full prompt
 ```
 
-Current distribution across all 320 frames: min 974, median 1171, max 1217 characters, none over
-the 1,300 limit, and every frame carries all eleven pose channels plus the gauntlet and edge clauses. The four-row proof (Doom Axe IDLE and
-ATTACK_1, War Claws WALK and SPECIAL_ATTACK) compares the compact numbers against the full prompt on
-disk frame by frame: zero frames differ.
+Current distribution across all 320 frames: min 1124, median 1244, max 1550 characters, none over
+the 1,550 limit, and every frame carries all eleven pose channels plus the gauntlet and edge clauses.
+
+The compact set is a build artefact of `prompts/frames`, not a second opinion on the same numbers. The
+generator parses the LIMB SPEC line out of the full prompt for each frame and renders the compact line
+from what it parsed, so a pose number can only change in one place. `check_prompt_numbers.py` compares
+every compact file against its full prompt and fails on any disagreement, which is what a stale rebuild
+looks like.
+
+That was not always true, and it cost two commits of confusion. Until 165f4bf the compact set was
+rendered from `limb_spec` directly, a second implementation of the same numbers, so it only agreed with
+the full prompts when both generators were run after a spec change. When cd471dd rebuilt the full set
+against the fitted spec, the compact set was left two commits behind, still carrying lead hand 235
+where the full prompt said 157. Two lanes read the same commit range, quoted a different file each,
+and both were right.
 
 How it fits the budget: the identity and surface rules collapse into one fixed header line every
 prompt repeats, the weapon construction drops to a short phrase, and the negative lists, studio
