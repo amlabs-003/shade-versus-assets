@@ -167,31 +167,39 @@
   "travel_note": "the head's position relative to the body box runs minus 169 to minus 134 across the row with only the last frame returning, so WALK v01 does carry forward motion through the row and closes the loop through a drift rather than a rock. It is not the 82 px the retired test asked for, and it is the motion that test was describing: the row closes, the closure is a drift, and a walk in place should have neither"
  },
  "motion": {
-  "module": "NERO/tools/band_motion.py: bands are fractions of the figure box (head 0-0.10, shoulder 0.10-0.21, torso 0.21-0.39, hips 0.39-0.55, legs 0.55-1.00), centroid is the alpha-weighted mean column, a band under 500 alpha-weight is unavailable rather than a centroid",
+  "module": "NERO/tools/band_motion.py at 6396ddb4 or later: bands are fractions of the figure box, centroid is the alpha-weighted mean column, a band under 500 alpha weight is unavailable, and a band whose mass leaves the row median by more than 20 percent is unavailable for that frame",
   "bands": {
    "head": {
     "series_px": [
      466.3,
-     435.2,
-     411.6,
      448.6,
-     449.5,
-     469.2,
      445.9,
      444.6
     ],
     "steps_px": [
-     -31.1,
-     -23.7,
-     37.0,
-     0.9,
-     19.7,
-     -23.3,
+     -17.7,
+     -2.6,
      -1.4
     ],
     "wrap_step_px": 21.7,
-    "worst_step_px": 37.0,
-    "reversals": 3
+    "worst_step_px": 21.7,
+    "reversals": 1,
+    "mass_px": [
+     2151514,
+     1711888,
+     1331717,
+     2368196,
+     2589387,
+     2821936,
+     1802985,
+     1850392
+    ],
+    "unavailable_frames": [
+     2,
+     3,
+     5,
+     6
+    ]
    },
    "shoulder": {
     "series_px": [
@@ -215,7 +223,18 @@
     ],
     "wrap_step_px": 18.1,
     "worst_step_px": 18.1,
-    "reversals": 3
+    "reversals": 3,
+    "mass_px": [
+     6211228,
+     5217368,
+     5856964,
+     6032870,
+     5501156,
+     5215698,
+     5676192,
+     5111209
+    ],
+    "unavailable_frames": []
    },
    "torso": {
     "series_px": [
@@ -239,7 +258,18 @@
     ],
     "wrap_step_px": 6.7,
     "worst_step_px": 18.0,
-    "reversals": 3
+    "reversals": 3,
+    "mass_px": [
+     7367885,
+     7230464,
+     7577182,
+     7537592,
+     6971673,
+     6985537,
+     7405452,
+     7288250
+    ],
+    "unavailable_frames": []
    },
    "hips": {
     "series_px": [
@@ -263,7 +293,18 @@
     ],
     "wrap_step_px": 3.5,
     "worst_step_px": 22.6,
-    "reversals": 3
+    "reversals": 3,
+    "mass_px": [
+     6096948,
+     5714473,
+     5247534,
+     6184382,
+     5853174,
+     6061406,
+     5704311,
+     6091853
+    ],
+    "unavailable_frames": []
    },
    "legs": {
     "series_px": [
@@ -287,23 +328,69 @@
     ],
     "wrap_step_px": 0.2,
     "worst_step_px": 10.8,
-    "reversals": 3
+    "reversals": 3,
+    "mass_px": [
+     21981905,
+     22067263,
+     21304758,
+     23323497,
+     21309319,
+     21609717,
+     20834319,
+     22278666
+    ],
+    "unavailable_frames": []
    }
   },
-  "primary": "hips: the hips carry the figure's mass and barely move within a pose, so on them a step that alternates or a wrap that does not come back is the row's motion and not the weapon's",
-  "primary_numbers": {
-   "wrap_step_px": 3.5,
-   "worst_step_px": 22.6,
-   "reversals": 3
+  "gated_bands": [
+   "hips",
+   "legs"
+  ],
+  "gate_result": {
+   "hips": {
+    "available": true,
+    "wrap_step_px": 3.5,
+    "worst_step_px": 22.6,
+    "reversals": 3
+   },
+   "legs": {
+    "available": true,
+    "wrap_step_px": 0.2,
+    "worst_step_px": 10.8,
+    "reversals": 3
+   }
   },
   "tolerance": {
    "wrap_step_px": 30,
    "adjacent_step_px": 30,
-   "marginal_above_px": 5,
-   "calibration": "30 is the adjacent band this row already sits inside on its primary series (worst step 22.6) and the walk class number main ruled on 2026-12-09"
+   "calibration": "30 is the walk class band main ruled on 2026-12-09, and this row's gated bands sit well inside it at 22.6 and 10.8"
   },
-  "status": "passes on the primary series: hips wrap 3.5 px and worst step 22.6 px, inside 30. It does not pass on every band: the head band's worst step is 37.0 px, between f03 and f04, so the axe head jerks in the middle of the row while the hips hold. Recorded as passing the primary gate with a head-band step that needs the redraw-after-the-library queue, not the loop point",
-  "loop_closure": "there is no separate loop-closure quantity: the wrap step, frame N to frame 1, is an adjacent step and is measured against the adjacent tolerance like every other step",
-  "earlier_measure": "the numbers in this block replace an earlier pass taken on fixed 1024-frame rows (60-160, 160-260, 260-420, 420-560, 560-900) and, before that, on the weapon head. Do not compare numbers across those passes: the head series ran 27 px absolute and 35 px relative to the body box on WALK, the hips series runs 3.5 px on the same frames"
+  "status": "passes the gate: hips wrap 3.5 and worst step 22.6, legs wrap 0.2 and worst step 10.8, both inside 30. Recorded as a pass on the bands",
+  "head_band_question": "closed, and the answer is the weapon: the head band's alpha mass runs 2.15, 1.71, 1.33, 2.37, 2.59, 2.82, 1.80, 1.85 million, swinging from -38 to +31 percent of the row median, so the axe head enters and leaves the top tenth of the box and drags that centroid. Frames 2, 3, 5 and 6 are therefore unavailable for the head band, and on the frames that remain it reads wrap 21.7 and worst step 21.7. The 37 px step that looked like a mid-row pose defect was the weapon",
+  "why_head_and_shoulder_are_not_gated": "the head band is the most weapon-contaminated band in the figure, and gating it would reintroduce the contamination the weapon-head locator was removed for. Hips is the body's centre of mass and legs are where a walk lives, and they are the two bands a carried weapon is least likely to enter",
+  "loop_closure": "no separate quantity: the wrap step is an adjacent step",
+  "withdrawn_ruling": "main ruled on 2026-12-09 that this row failed loop closure by 5 px at the loop point, then withdrew the ruling when the band module measured the same row: the ruling was issued against a weapon-head number relative to the body box (35) and compared to a hips-band tolerance, which is two different measures. The wrap is not this row's worst step, the mid-row head step was, and that step was the weapon",
+  "assembly_remedy": "dropping the eighth pose so a cycle closes by construction is documented as the remedy for a row whose wrap step really is its worst step. This row is not that row: its eighth frame returns to 3.5 px on the hips and 0.2 on the legs, so dropping it would shorten the row and change nothing",
+  "measures": {
+   "rows": "the same frames of doom_axe WALK v01 measured three ways in one night",
+   "table": [
+    {
+     "value_px": 27,
+     "measure": "weapon-head x, absolute frame coordinates",
+     "wrong_because": "it measured the weapon, not the figure, and the locator only works where the head is a large saturated glow"
+    },
+    {
+     "value_px": 35,
+     "measure": "weapon-head x relative to the frame's figure box centre",
+     "wrong_because": "same contamination, and it was then compared against a hips-band tolerance, which is comparing two different measures"
+    },
+    {
+     "value_px": 3.5,
+     "measure": "hips band alpha-weighted centroid, the module's primary series",
+     "wrong_because": "nothing: this is the number the gate uses"
+    }
+   ],
+   "lesson": "do not compare a number to a tolerance taken on a different measure. Two of these three were quoted as if they were the same quantity"
+  }
  }
 }
