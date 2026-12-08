@@ -56,7 +56,10 @@ GUARD_GRIP_ONE = ("one hand closed on the haft under the head, haft behind the f
                   "the palm, every finger curled over the front, thumb on the near side, the other hand free")
 
 # ---------------------------------------------------------------- shared blocks
-STUDIO = """Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
+STUDIO = """Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
+Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.
+This is a standard, not a per-frame judgement: the same rule holds for every family.
+Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
 border. The subject is lit so its edges stay clean against white, ready for a straight alpha key:
 no green screen and no dark backdrop, because green turns the black plate black-on-black and a

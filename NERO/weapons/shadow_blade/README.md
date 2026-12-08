@@ -108,3 +108,9 @@ Do not assume it was applied.
 
 Everything needed to finish is kept: family master, 80 tagged frame prompts, the keying,
 normalising and sheet pipeline, and the per-frame number records.
+
+## Effects in a character frame
+
+Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
+Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.
+This is a standard, not a per-frame judgement: the same rule holds for every family.
