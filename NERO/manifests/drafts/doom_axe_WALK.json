@@ -1,160 +1,108 @@
 {
-  "row": "doom_axe/WALK",
-  "date": "2026-12-08",
-  "frames": 8,
-  "sheet": "not built yet: the 8x1024 strip and the matte come next; the contact sheet sent for review is /downloads/doom_axe/doom_axe_WALK_contact_sheet.png",
-  "source": [
-    "Muse route, config-h, composite reference template from the IDLE master, one attachment per call",
-    "per-frame files in /downloads/doom_axe/WALK: f01_grip, f02_s11002, f03_s11003, f04, f05, f06, f07_r2 (replaces the rejected f07), f08"
-  ],
-  "cut": "per frame, normalised aspect-agnostically: figure fitted to the 1024 square on sole 968 and crown 68, body axis at 512",
-  "route": "muse, compact prompts with the grip, carry and weapon-match clauses",
-  "structure": {
-    "verdict": "pass",
-    "note": "audit_row on the 8x1024 strip: structural pass, no edge contact, every crown at 67-68"
+ "row": "doom_axe/WALK",
+ "date": "2026-12-09",
+ "frames": 8,
+ "strip": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
+ "strip_sha256_16": "38dc9fd719f883a5",
+ "route": "platform pool, tools image edit, smart, 1:1, composite reference template from the IDLE master, one call per frame",
+ "prompts": "NERO/prompts/compact/frames/doom_axe/WALK_f01..f08.txt, rebuilt on the butt-anchored hand pair (foundation ba23231); stamp 9e6a33c2e666 at draw time",
+ "source": [
+  "pool4 f01-f05 and f08, pool5 f06 and f07 (re-roll)",
+  "per-frame raw files in /downloads/doom_axe/WALK as doom_axe_WALK_pool4_fNN.png and doom_axe_WALK_pool5_f06/f07.png"
+ ],
+ "frames_sha256_16": {
+  "f01": "c172952a00b5f30a",
+  "f02": "29e1fdfcc0fea142",
+  "f03": "35b80a54b473b6ce",
+  "f04": "f9362ae007c9dbae",
+  "f05": "bd7d5fb87384f8e7",
+  "f06": "8feb6c2b9e0dc276",
+  "f07": "d2b6546ab0a474ee",
+  "f08": "a8e27a63e668b694"
+ },
+ "cut": "per frame, normalised aspect-agnostically: figure fitted to the 1024 square on sole 968 and crown 68, body axis at 512",
+ "structure": {
+  "verdict": "pass",
+  "note": "audit_row on the 8x1024 strip: structural pass, no edge contact, crown 67-69"
+ },
+ "gate": {
+  "sheet": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
+  "wrong_side": 0,
+  "head_masses_per_frame": "1 every frame, 2368 to 3592 px against the 800 px floor",
+  "hold": {
+   "return_ratio": 0.04,
+   "band_px": 60,
+   "jump_px": 40,
+   "largest_adjacent_jump": 16
   },
-  "gate": {
-    "sheet": "/downloads/doom_axe/anim_doom_axe_WALK_8x1024_v02.png (not committed: the row does not pass)",
-    "wrong_side": 0,
-    "magnitude_failures": [
-      "f1 +107 over",
-      "f6 -101 under"
-    ],
-    "reversals": [
-      "f1->f2 -18",
-      "f3->f4 -46",
-      "f6->f7 +83"
-    ],
-    "rendered_peak": "f3 at 276, derived peak is f5 at 318",
-    "body_centroid_px": -14.1,
-    "tightest_adjacent_step": "9.37% at f3-f4",
-    "head_ink_range": "0.94 to 1.06"
+  "rendered_x_against_derived": {
+   "f01": [
+    -164,
+    -193
+   ],
+   "f02": [
+    -150,
+    -179
+   ],
+   "f03": [
+    -158,
+    -146
+   ],
+   "f04": [
+    -159,
+    -117
+   ],
+   "f05": [
+    -148,
+    -111
+   ],
+   "f06": [
+    -132,
+    -131
+   ],
+   "f07": [
+    -132,
+    -165
+   ],
+   "f08": [
+    -138,
+    -190
+   ]
   },
-  "matte": "not run",
-  "identity": {
-    "anchor": "figure_head.py: box anchored on the figure's sole and crown, weapon cut out, ratios against the master",
-    "master_frac": 0.563,
-    "ratios": {
-      "f01": 0.963,
-      "f02": 1.04,
-      "f03": 0.999,
-      "f04": 0.999,
-      "f05": 1.001,
-      "f06": 1.007,
-      "f07": 1.009,
-      "f08": 1.004
-    },
-    "void": "the earlier 0.959 / 0.853 / 0.914 for f01 to f03 were measured inside box 263-434 by 92-246, which is the weapon head, not the figure's head; they measure the axe and are void",
-    "note": "re-measured after the f02 re-draw; every frame now within 6 percent of f01"
+  "deltas_px": "1 to 52, all inside the 60 px hold band",
+  "rendered_travel": "32 px against the 82 px the table asks; every frame's head is within 52 px of its own derived value, so the row compresses the arc rather than misplacing it",
+  "exception": "the first draw (v06) failed one gate, f6 to f7 jumping 58 px against the 40 px limit; f06 and f07 were re-rolled, 2 calls, and the jump closed to 0 with both frames at -132, which shortens the row's motion further",
+  "head_ink_range": "0.351 to 0.487, ratios 0.75 to 1.05 against f1",
+  "adjacent_step": "widest f3-f4 7.09 percent, tightest f5-f6 4.29 percent",
+  "body_centroid_px": 1.8
+ },
+ "grip": {
+  "verdict": "pass on the marked pixels",
+  "note": "both gauntlets on the haft in all eight frames, upper hand up the haft near the shoulder, lower hand in front of the chest, no fist at the waist",
+  "rendered_lower_hand_against_derived": {
+   "f02": [
+    120,
+    618,
+    "88,652"
+   ],
+   "f06": [
+    136,
+    660,
+    "88,652"
+   ]
   },
-  "output_shapes": {
-    "f01": "1376x1824",
-    "f02": "1376x1824 (re-draw; the first f02 was 1024x1024)",
-    "f03": "1024x1024",
-    "f04": "1376x1824",
-    "f05": "1376x1824",
-    "f06": "1376x1824",
-    "f07": "1376x1824",
-    "f08": "1600x1600",
-    "note": "aspect does not track prompt length: 1720 characters came back square and 1722 came back portrait"
-  },
-  "rejects": {
-    "f07_first": "one hand off the haft, empty fist at the chest, axe inverted with the head at the thigh",
-    "f02_first": "axe butt hung below the feet, so the frame could not sit on the baseline: sole at 1023 against a baseline of 968"
-  },
-  "basis": "measured",
-  "open": "the row needs re-drawing whole on the pool with the landmark wording, and the peak travel runs about half again as far as the spec at the start of the row",
-  "frames_note": "f02 re-drawn with the landmark and frame-edge clauses",
-  "status": "drawn and measured: 8 of 8 frames at full size, 3 reversals, does not pass its gate",
-  "prompt_change": {
-    "commit": "be144bd",
-    "what": "the carry is stated as a landmark in body units per frame, not as a pixel coordinate and not as \"carried across the body\"",
-    "example_f01": "Carry: the axe head's centre 0.9 hand-widths in front of the chest, the row's start; the row peaks at 2.0 at f05, never behind the shoulder.",
-    "unit": "one hand-width = 160 px at the master scale, measured off the gauntlet"
-  },
-  "frames_captured": [
-    {
-      "frame": "f01",
-      "file": "f01_raw.webp",
-      "bytes": 230124,
-      "dims": "1376x1824",
-      "sha256": "fdd89963bc7d5be6b1eaf71868112b130d4f18dcd55a19002c79aa10dde90799",
-      "derived_x": 150,
-      "rendered_x": 257,
-      "delta": 107
-    },
-    {
-      "frame": "f02",
-      "file": "f02_raw.webp",
-      "bytes": 254204,
-      "dims": "1376x1824",
-      "sha256": "a024252f4a050f0d34348f032f7d897d04f2d715a1ba54a123615bcac59c86fa",
-      "derived_x": 179,
-      "rendered_x": 238,
-      "delta": 59
-    },
-    {
-      "frame": "f03",
-      "file": "f03_raw.webp",
-      "bytes": 184076,
-      "dims": "1600x1600",
-      "sha256": "8eea211d4e2ce91ee8d2f8f89d4f0caebba066bfe683d2720676ea65796fc193",
-      "derived_x": 245,
-      "rendered_x": 276,
-      "delta": 31
-    },
-    {
-      "frame": "f04",
-      "file": "f04_raw.webp",
-      "bytes": 203198,
-      "dims": "1376x1824",
-      "sha256": "aa3b46fa362ef6794df6a0bf3cbb9e818baeb2c032d083f137816fe07c9b1c3d",
-      "derived_x": 305,
-      "rendered_x": 230,
-      "delta": -75
-    },
-    {
-      "frame": "f05",
-      "file": "f05_raw.webp",
-      "bytes": 192754,
-      "dims": "1376x1824",
-      "sha256": "9d68711e4c1bbc8f3a61efe32b1bee7f663b1824d974cc0b2b2f9876ca5078b5",
-      "derived_x": 318,
-      "rendered_x": 248,
-      "delta": -70
-    },
-    {
-      "frame": "f06",
-      "file": "f06_raw.webp",
-      "bytes": 192608,
-      "dims": "1376x1824",
-      "sha256": "5ed1e163da5863dc60b6c8333ffab160b2bd080682534b710fcf4f1c043c4ab0",
-      "derived_x": 275,
-      "rendered_x": 174,
-      "delta": -101
-    },
-    {
-      "frame": "f07",
-      "file": "f07_raw.webp",
-      "bytes": 177796,
-      "dims": "1600x1600",
-      "sha256": "0ae0772a0d3837c38837b7231a367c5dd4029a91ba90ad374ba09b01eb5070fc",
-      "derived_x": 206,
-      "rendered_x": 257,
-      "delta": 51
-    },
-    {
-      "frame": "f08",
-      "file": "f08_raw.webp",
-      "bytes": 197688,
-      "dims": "1376x1824",
-      "sha256": "2e63b2c4dc4c0089effe9b73ade3a2e186ab157fa1f1def6443197f83514921a",
-      "derived_x": 156,
-      "rendered_x": 222,
-      "delta": 66
-    }
-  ],
-  "gap": "",
-  "capture_route": "read the img src out of the DOM, curl it from the workspace; HTTP 200 image/webp 1376x1824; full size appears on the first send after a fresh page load and not on later sends in the same session",
-  "next": "the carry holds the side and the distance; it does not hold the peak frame. The prompt needs a sentence saying the maximum travel is at f05, not just that there is one."
+  "known_property": "the lower hand renders 25 to 70 px below its derived point, always still on the haft; systematic across both rows tonight, recorded so no later row spends calls chasing it"
+ },
+ "matte": {
+  "verdict": "run",
+  "stats": "alpha 0..255, transparent 83.6 percent, feathered 1.23 percent, pockets punched 34403 px, none kept",
+  "key_test": "enclosed clear px in the processed frame 4188 against 4786 enclosed white px in the raw (f03), 4322 against 4880 (f01), so the key adds no interior holes; 269 px per frame inside the eroded silhouette fall in the 205-242 luminance band and sit 1-2 px along plate joins, not on flat planes"
+ },
+ "open": "delivered at v01 on the butt-anchored hand geometry; the row's rock is short of the table (32 px against 82) and the carry sentence's wording experiment is still owed",
+ "rejects": [
+  "v02 forward carry, 3 reversals and 2 magnitude failures, never committed",
+  "v03, v04 one hand on the haft (old hand geometry)",
+  "v05 lead hand right, rear hand a fist at the waist (200 px rear offset past the butt spike)",
+  "v06 one 58 px jump, f06 and f07 re-rolled into v07"
+ ]
 }
