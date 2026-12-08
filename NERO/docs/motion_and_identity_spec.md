@@ -270,3 +270,32 @@ count is unknown rather than printing a number that looks like one.
 Three times in one night a statistic or a listing taken over a partial set was read as a
 complete one: the maximum ratio over cells instead of rows, a frame count against the wrong
 target, and a truncated file listing read as an absence of raws that were there.
+
+## 14. A normalisation never runs after a check, and a check that cannot fail is not a check
+
+The build applied the family scale and then, if the scaled height exceeded the cell, quietly
+rescaled the frame to exactly 1024 with the width and no record. That was a second scale,
+applied to height alone, running before the margin check. The margin check therefore could not
+fail for a tall frame: by the time it ran, the frame had already been shrunk to fit. It could
+only ever catch a frame that was too wide, which was the axis that had already been fixed.
+
+The consequence was invisible for as long as it lasted, because the shrink was doing the right
+work for the wrong reason. At 804 the breaking-frame curve named 21 soul_reaper frames that
+would not fit; those are exactly the 21 frames the shrink was silently resizing. The pipeline
+had been quietly solving, by making the character smaller, the problem the manifest was about
+to ask a human to solve by composing the pose.
+
+Two rules, both learned here:
+
+- A normalisation never runs after a check. A check placed after the transform it is meant to
+  catch is not a check, and it will pass everything.
+- A check that cannot fail is not a check. When a refusal is added, prove it fires: the
+  self-test that ships with `fits_cell` exists because a frame one pixel narrower than the cell
+  passes a test written against the frame and fails one written against the margin.
+
+This sits beside the clip rule for the same reason: a clip is never cleared by re-scaling. A
+frame that does not fit is named, and composition is a human decision recorded in the row, not
+a resize applied in the builder.
+
+Worked example, for the next reader: commit 13a1cece deleted the shrink; the 21 frames it had
+been hiding were then named by the refusal, and they were the same 21 the curve predicted.
