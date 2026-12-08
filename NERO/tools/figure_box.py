@@ -41,7 +41,13 @@ ALPHA_MIN = 24
 def _mask(rgba):
     a = np.asarray(rgba)
     if a.ndim == 3 and a.shape[2] == 4:
-        return a[:, :, 3] > ALPHA_MIN
+        al = a[:, :, 3]
+        # A four-channel raw whose alpha is fully opaque is a white-ground render with an
+        # alpha channel along for the ride, not a keyed frame. Reading its alpha selects the
+        # whole frame and every row passes the mass threshold, which is how a run raw came
+        # back as a 1920x1280 character. Fall through to the white-ground rule instead.
+        if float((al <= ALPHA_MIN).mean()) > 0.02:
+            return al > ALPHA_MIN
     # white-ground RGB: figure is every pixel whose minimum channel is under 235
     return a[:, :, :3].min(axis=2) < 235
 
