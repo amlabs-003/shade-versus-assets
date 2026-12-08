@@ -1,4 +1,19 @@
 {
+    "weapon_form": "hilt",
+    "hilt": {
+      "anchor_px": [
+        201.1,
+        802.7
+      ],
+      "tip_px": [
+        959.0,
+        93.0
+      ],
+      "guard_px": 175.1,
+      "blade_width_px": 59.6,
+      "sprite": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v01.png",
+      "derivation": "sprite pixels, measured on the t1 sprite's single sword: grip centre as the midpoint between the pommel end and the guard along the principal axis, guard as the width profile's single spike (274 px against a 55 px median), tip as the far extreme of the tapered end, blade_width as the median width perpendicular to the axis between 10 and 85 percent of the guard-to-tip span. All three points confirmed by eye on a marked render before the record was written."
+    },
  "schema": "nero/weapons-family-fragment/1",
  "family": "shadow_blade",
  "display_name": "SHADOW BLADE",
