@@ -248,3 +248,21 @@ head, shoulder and accent numbers spread by factors of two to six across poses
 (shoulder 0.18 idle to 1.07 on an attack frame, accent 0.021 to 0.044), so they
 describe the outfit and the pose, not the character. The control that stands is the
 panel readback in the send path plus the by-eye contact sheet.
+
+## hit row complete: three frames, one redraw (2026-12-08)
+
+01 hit reaction, 02 stagger, 03 recover. Contact sheet read as one character at one
+scale and one ground line. One redraw: 02's first draw had the blade crossing the
+leg and reads hunched; the second keeps both feet shuffled back, arms loose and the
+blade low behind.
+
+Deviation recorded: on both draws of 02 the body folds forward rather than bending
+back as the spec line says. Two draws agreed, so it stands with the note rather
+than a third draw.
+
+Head-height normalisation: dropped, with numbers. Measured on rows already accepted,
+the head height in px ranged 84-90 on idle but 50-85 on walk and 34-79 on attack_2,
+a spread that describes the pose and the armour collar rather than the character. It
+failed calibration on known-good frames, so it is not used and not tuned. Scale
+stays on the body extent, with the composer chip readback and the by-eye contact
+sheet as the controls.
