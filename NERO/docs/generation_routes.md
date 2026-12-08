@@ -283,3 +283,48 @@ One convention, and it caused a real misreading in the lane, so it is written do
 
 The compact prompts say so in the limb line and the full prompts say it in the limb spec sentence, so
 neither route has to guess.
+
+## The weapon gate measures by shape class
+
+Every frame in a row is generated fresh, so the weapon is redrawn each time and can change size or
+shape inside the row. Frame 01 is the master. The gate masks its weapon head, aligns every other
+frame to it on the drawn axis, and compares.
+
+One overlap number cannot serve a compact crescent head and a long thin blade. A compact head is read
+by its silhouette, so overlap is the right measure. A long blade is mostly edge, and its silhouette
+overlap swings several points for two degrees of haft angle, so its measures are the blade axis, its
+length and its width. The class is therefore a property of the family, recorded once in
+`NERO/manifests/weapon_gate.json`. The gate refuses to run for a family with no class recorded, so a
+later row cannot quietly loosen a threshold by choosing a different one.
+
+| class | families | measures |
+| --- | --- | --- |
+| compact_head | doom_axe, war_hammer, war_claws, twin_fangs | overlap 0.85, area within 10 percent, head width over shoulder span within 5 percent, head axis within 8 degrees, length within 8 percent |
+| long_blade | void_spear, shadow_blade, soul_reaper, twinblade | axis within 3 degrees, blade length within 4 percent, blade width within 5 percent, overlap 0.70 as a floor, area within 15 percent |
+
+The head is found from the frame, never from the limb numbers, because the numbers say where the
+prompt asked for the head and the pixels say where it landed. In a rest pose the head is the mass
+outboard of the shoulder spikes and above the shoulder line. In an attack, and for a long blade, it
+is what surrounds the weapon's own tip, taken above the hip and outboard of the character's head so a
+hair spike or a skirt tatter cannot win the anchor. When it finds no head it fails by name and prints
+the box or the tip it tried.
+
+Two limits to read the numbers with. A compact head is only held to the shoulder rule in a rest pose,
+because in an attack the head legitimately travels low. And on a long blade the tip anchor can lose
+the blade when another outboard point sits farther from the body core, so a lone catastrophic frame
+means look at that frame before concluding the row drifted.
+
+## Purity first, then the template
+
+A defect on the master is copied into the reference sheet and comes back in every frame of the row,
+so the master is checked before anything is built from it: white ground within tolerance, nothing
+outside the figure's largest connected component, one figure, and a text-shaped component named as a
+warning. A stray speck up to 40 px is whitened and named, which is the fix. Anything larger is
+refused, because a blob that size is a second object the lane has to explain.
+
+The reference sheet for a row is then built from that row's own master frame, with a zoom of that
+master's weapon head below it, on one white portrait sheet. The identity half is the master rather
+than the approved reference sheet, because the approved sheet carries a sword and beside an axe head
+it invites the sword back. The head zoom is cut to the head alone, so shoulder spikes and stray
+specks are not in it, and the build refuses when the head box reaches the shoulder, the torso or the
+character's own head.
