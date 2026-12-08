@@ -157,6 +157,7 @@ def main():
     fails, notes, rows, masks = [], [], [], []
     head_fracs = []
     weapon_x = []
+    head_masses = []
     want = expected_frames().get(anim)
     path = args.sheet or find_sheet(fam, anim)
 
@@ -224,6 +225,11 @@ def main():
         head_fracs.append((tag, fh.get("frac")))
         wx_c, wx_box, wx_area = weapon_pos.centre_x(a)
         weapon_x.append((tag, None if wx_c is None else wx_c - weapon_pos.BODY_X, wx_area))
+        masses = weapon_pos.glow_masses(a)
+        head_masses.append((tag, masses))
+        if len(masses) > 1:
+            fails.append(f"{tag}: {len(masses)} weapon-sized red masses, so more than one head: " +
+                         ", ".join(f"{ar} px at ({cx},{cy})" for ar, cx, cy in masses))
         if not (0.06 <= f["cover"] <= 0.60):
             notes.append(f"{tag}: silhouette covers {f['cover']:.1%} of the frame, unusual")
 
@@ -233,6 +239,9 @@ def main():
     # frames that were right; weapon_pos measures the largest saturated-red mass instead.
     if weapon_x and any(v[1] is not None for v in weapon_x):
         derived = [derived_weapon_x(fam, anim, i) for i in range(len(weapon_x))]
+        notes.append("weapon masses at or above the head floor: " + "; ".join(
+            f"{t} {len(ms)}" + (" (" + ", ".join(f"{ar}px@({cx},{cy})" for ar, cx, cy in ms) + ")" if ms else "")
+            for t, ms in head_masses))
         notes.append("weapon head, derived x against rendered offset: " + ", ".join(
             f"{t} {('-' if d is None else d)} / {('n/a' if o is None else round(o))}"
             for (t, o, _), d in zip(weapon_x, derived)))

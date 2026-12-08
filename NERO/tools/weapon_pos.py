@@ -41,6 +41,29 @@ def glow_head(a):
     return (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())), int(sizes[k - 1])
 
 
+# a second head is the defect the prompt is told not to make and keeps making, so it gets a count rather
+# than a wording: the head is a saturated-red mass of thousands of pixels, and a rim-light artefact or a
+# fracture line never reaches this floor. A double-headed axe shows two masses of comparable size.
+GLOW_HEAD_FLOOR = 800
+
+
+def glow_masses(a, floor=GLOW_HEAD_FLOOR):
+    """Every saturated-red mass at or above `floor`, largest first: (area, cx, cy)."""
+    rgb = a[:, :, :3].astype(int)
+    r, g, b = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
+    glow = (r >= GLOW_MIN_R) & (r >= GLOW_RATIO * g) & (r >= GLOW_RATIO * b)
+    if not glow.any():
+        return []
+    lab, n = ndimage.label(glow, structure=np.ones((3, 3), dtype=int))
+    out = []
+    for k in range(1, n + 1):
+        ys, xs = np.where(lab == k)
+        if len(xs) >= floor:
+            out.append((int(len(xs)), int(xs.mean()), int(ys.mean())))
+    out.sort(reverse=True)
+    return out
+
+
 def centre_x(a):
     box, area = glow_head(a)
     if box is None:
