@@ -1,0 +1,39 @@
+{
+ "family": "shadow_blade",
+ "schema": "nero/weapon-showcase/1",
+ "rules": [
+  "front-facing, full body, looking toward the viewer",
+  "full armour and the full weapon visible",
+  "1024x1024, genuine alpha, crown at y=68 and feet on y=968 so every tier lines up in a shop row",
+  "the tier's construction, material, fitting and edge come from the tier table, never a new design"
+ ],
+ "tiers": {
+  "t1": {
+   "tier": "t1",
+   "pose": "front-facing, full body, sword held out at a readable angle across the body, free hand open",
+   "weapon": "simple forged one-handed sword, straight slightly tapered blade, short crossguard, wrapped grip, plain pommel",
+   "material": "matte dark steel",
+   "edge": "single thin red edge line",
+   "status": "planned",
+   "blocked": "image generation capped (210/day)"
+  },
+  "t2": {
+   "tier": "t2",
+   "pose": "front-facing, full body, sword held out at a readable angle across the body, free hand open",
+   "weapon": "same construction, fuller groove down the blade, longer crossguard with a ward spike",
+   "material": "dark steel with gold fracture lines",
+   "edge": "red edge glow",
+   "status": "planned",
+   "blocked": "image generation capped (210/day)"
+  },
+  "t3": {
+   "tier": "t3",
+   "pose": "front-facing, full body, sword held out at a readable angle across the body, free hand open",
+   "weapon": "same construction, layered black steel, gold-etched fuller, severe ornate guard",
+   "material": "layered black steel",
+   "edge": "bright red glowing edge",
+   "status": "planned",
+   "blocked": "image generation capped (210/day)"
+  }
+ }
+}

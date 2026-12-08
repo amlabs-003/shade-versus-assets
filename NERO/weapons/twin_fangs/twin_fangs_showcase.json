@@ -1,0 +1,39 @@
+{
+ "family": "twin_fangs",
+ "schema": "nero/weapon-showcase/1",
+ "rules": [
+  "front-facing, full body, looking toward the viewer",
+  "full armour and the full weapon visible",
+  "1024x1024, genuine alpha, crown at y=68 and feet on y=968 so every tier lines up in a shop row",
+  "the tier's construction, material, fitting and edge come from the tier table, never a new design"
+ ],
+ "tiers": {
+  "t1": {
+   "tier": "t1",
+   "pose": "front-facing, full body, one dagger high and one low, both blades toward the viewer",
+   "weapon": "matched pair of compact curved single-edged daggers, short wrapped grips, small round pommels",
+   "material": "matte dark steel",
+   "edge": "thin red edge line",
+   "status": "planned",
+   "blocked": "image generation capped (210/day)"
+  },
+  "t2": {
+   "tier": "t2",
+   "pose": "front-facing, full body, one dagger high and one low, both blades toward the viewer",
+   "weapon": "same pair, hooked tips, gold fracture lines",
+   "material": "dark steel with gold fracture lines",
+   "edge": "red edge glow",
+   "status": "planned",
+   "blocked": "image generation capped (210/day)"
+  },
+  "t3": {
+   "tier": "t3",
+   "pose": "front-facing, full body, one dagger high and one low, both blades toward the viewer",
+   "weapon": "same pair, black steel with gold-etched spines, sharp hooks, violet thread grips",
+   "material": "black steel",
+   "edge": "bright red edges",
+   "status": "planned",
+   "blocked": "image generation capped (210/day)"
+  }
+ }
+}
