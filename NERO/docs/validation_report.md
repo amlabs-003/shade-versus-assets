@@ -55,6 +55,8 @@ without a measurement in the same run.
 | `weapon_twinblade_t1` | 1024x1024 | pass | pass | pass |
 | `weapon_twinblade_t2` | 1024x1024 | pass | pass | pass |
 | `weapon_twinblade_t3` | 1024x1024 | pass | pass | pass |
+| `anim_shadow_blade_IDLE` | 6144x1024 6f | pass | pass | pass |
+| `anim_shadow_blade_WALK` | 8192x1024 8f | pass | pass | pass |
 | `anim_void_spear_IDLE` | 6144x1024 6f | pass | pass | pass |
 | `anim_void_spear_WALK` | 8192x1024 8f | pass | pass | pass |
 | `anim_void_spear_RUN` | 8192x1024 8f | pass | pass | pass |
@@ -79,7 +81,7 @@ without a measurement in the same run.
 | `anim_soul_reaper_DEATH` | 6144x1024 6f | pass | pass | pass |
 | `anim_soul_reaper_VICTORY` | 6144x1024 6f | pass | pass | pass |
 
-Delivered assets audited: 65. Passing size, alpha and framing: 65.
+Delivered assets audited: 67. Passing size, alpha and framing: 67.
 
 `alpha ok` means the PNG has both fully transparent and fully opaque pixels and all four
 corner pixels are transparent, which is what a real keyed cutout looks like. It does not prove

@@ -10,8 +10,8 @@
   },
   "counts": {
     "assets_total": 197,
-    "delivered": 65,
-    "planned": 132,
+    "delivered": 67,
+    "planned": 130,
     "by_category": {
       "animation_sheet": 104,
       "armor": 15,
@@ -21,7 +21,7 @@
       "weapon": 24
     },
     "by_category_delivered": {
-      "animation_sheet": 23,
+      "animation_sheet": 25,
       "armor": 15,
       "character_base": 3,
       "effect": 0,
@@ -1300,10 +1300,15 @@
       "expected_width": 6144,
       "expected_height": 1024,
       "frame_count": 6,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Shadow Blade IDLE sheet, 6 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 6144,
+        "height": 1024,
+        "frame_count": 6,
+        "bytes": 3483568
+      }
     },
     {
       "id": "anim_shadow_blade_WALK",
@@ -1314,10 +1319,15 @@
       "expected_width": 8192,
       "expected_height": 1024,
       "frame_count": 8,
-      "status": "planned",
-      "reason": "frame-by-frame animation not produced yet; the sheet contract (frame count, canvas, one row) is fixed in this manifest",
+      "status": "delivered",
+      "reason": null,
       "description": "Shadow Blade WALK sheet, 8 frames of 1024x1024 in one horizontal row",
-      "measured": null
+      "measured": {
+        "width": 8192,
+        "height": 1024,
+        "frame_count": 8,
+        "bytes": 4518781
+      }
     },
     {
       "id": "anim_shadow_blade_RUN",
