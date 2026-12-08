@@ -2,47 +2,278 @@
  "row": "void_spear/ATTACK_2",
  "date": "2026-12-09",
  "frames": 8,
- "status": "drafted and cleared to draw on 2026-12-09 at the reduced reach the owner path B requires: the stance entry records the choice, the row factor and the tip position it solves for",
- "reach": {
-  "reach_px": 900,
-  "reference_px": 600,
-  "family_factor": 1.5,
-  "row_factor": 0.8665,
-  "effective_factor": 1.2997,
-  "floor": 180.0,
-  "reason": "two factors, not one. The family factor is 1.5, because this spear is 900 px against the 600 px reference the shared arcs were written on. The row factor is 0.8665, solved so this row's furthest tip lands at canvas x 978, six px inside the 40 px margin: at full reach that frame's head is at 460 px from the centre line and the tip falls at canvas 1039, 15 px past the edge. Only the forward extension is scaled, so the strike keeps its height and its declared haft angle; the spear keeps one canvas and one family scale, and its 900 px length is true of the carry rows and false of the strike rows. Chosen over a larger canvas (about 98 frames) and over angling the thrust (20 to 35 degrees, which turns it into an upward thrust at head height); both are priced in the stance entry's limitation block.",
-  "tip_check": {
-   "worst_frame": "f08",
-   "head_x_after": 399,
-   "tip_canvas_x": 978,
-   "margin_line": 984
-  }
- },
- "choreography": [
-  "f01 anticipation: weight back, the shaft drawn back and across the body, the head high behind the shoulder line, front foot planted; lead hand 140/662, rear hand 28/496, haft +34.0 degrees, head 179/720",
-  "f02 first arc: the shaft begins to travel forward, both hands carry it across the chest, the head starts down the arc; lead hand 114/671, rear hand 13/498, haft +30.2 degrees, head 149/731",
-  "f03 turn: the arc turns over, the head passes the body axis at chest height, the hips begin to rotate with it; lead hand 89/680, rear hand 0/501, haft +26.4 degrees, head 120/743",
-  "f04 wide arc: the drive opens, both arms extend, the head swings wide of the lead shoulder; lead hand 202/637, rear hand 84/476, haft +36.3 degrees, head 243/693",
-  "f05 peak: the sweep reaches its widest at chest height, weight on the front foot, the haft past forty-five degrees; lead hand 251/622, rear hand 103/487, haft +47.7 degrees, head 303/669",
-  "f06 carry: the head carries down and through, the shaft flattening toward horizontal, arms still extended; lead hand 295/608, rear hand 135/488, haft +53.3 degrees, head 351/650",
-  "f07 follow through: the blade runs on past the lead hip, the torso rotated, the rear hand pulled toward the butt; lead hand 329/593, rear hand 172/469, haft +51.6 degrees, head 384/636",
-  "f08 recover: the sweep ends low and forward, the shaft still in both hands, the pose ready to reset; lead hand 345/585, rear hand 192/456, haft +50.0 degrees, head 399/630"
+ "sources": [
+  "pose_ATTACK_2_f01.png drawn 2026-12-09 from NERO/prompts/frames/void_spear/ATTACK_2_f01.txt, all at 1254 px with their own alpha"
  ],
- "prompts": {
-  "dir": "NERO/prompts/frames/void_spear",
-  "stamps_seen": [
-   "73dab218b031"
+ "prompt_stamp": "4065e3acfeef",
+ "gate": {
+  "row_scales": [
+   0.8405
   ],
-  "builder": "NERO/tools/build_void_spear_prompts.py",
-  "note": "the stamp moves when foundation lands the hand-geometry change; rebuild with the builder and re-run NERO/tools/check_prompt_numbers.py, never hand-edit the numbers"
+  "figure_height_px": {
+   "asked": 900,
+   "tallest_frame": 900,
+   "shortest_frame": 790
+  },
+  "width_px": {
+   "cap": 1024,
+   "widest_frame": 1022,
+   "narrowest_frame": 837
+  },
+  "refused": [],
+  "note": "width fit in at ff82236: the row scale is the smaller of the height scale and the width that keeps the widest frame inside one cell, applied again after the drift band; frames wider than the cap come out shorter than 900 by design rather than bleeding into the next cell"
  },
- "source": "planned: one image per frame, single pose per image, via gen.sh with three pinned references (the approved NERO reference, the void spear master, the delivered IDLE on white). No wide row: a multi-figure take fuses figures and the even split then keeps a piece of the neighbour in every frame, which is what happened to ATTACK_1",
- "sheet": "not built",
- "gate": "not run",
- "matte": "not run",
- "open": [
-  "the clipped tip is no longer open: the stance entry records path B as the chosen fix, with the row factor that solves for it, so this row is drawn short rather than clipped",
-  "if the owner later wants the full 900 px reach in the strike rows, these frames are the ones that get redrawn and nothing else in the pack moves"
+ "alpha": {
+  "mode": "source alpha",
+  "per_frame": [
+   {
+    "frame": 1,
+    "mode": "source alpha"
+   },
+   {
+    "frame": 2,
+    "mode": "source alpha"
+   },
+   {
+    "frame": 3,
+    "mode": "source alpha"
+   },
+   {
+    "frame": 4,
+    "mode": "source alpha"
+   },
+   {
+    "frame": 5,
+    "mode": "source alpha"
+   },
+   {
+    "frame": 6,
+    "mode": "source alpha"
+   },
+   {
+    "frame": 7,
+    "mode": "source alpha"
+   },
+   {
+    "frame": 8,
+    "mode": "source alpha"
+   }
+  ],
+  "note": "every render arrived RGBA with its own alpha, so no luminance key ran on this row and the whole family carries one edge treatment"
+ },
+ "cells": [
+  {
+   "frame": 1,
+   "scale": 0.759,
+   "row_scale": 0.84,
+   "out_px": [
+    58,
+    69,
+    966,
+    969
+   ],
+   "width_px": 908,
+   "height_px": 900,
+   "blob_count": 1,
+   "dropped_fragments": 0,
+   "alpha": "source alpha"
+  },
+  {
+   "frame": 2,
+   "scale": 0.789,
+   "row_scale": 0.84,
+   "out_px": [
+    78,
+    69,
+    946,
+    969
+   ],
+   "width_px": 868,
+   "height_px": 900,
+   "blob_count": 1,
+   "dropped_fragments": 0,
+   "alpha": "source alpha"
+  },
+  {
+   "frame": 3,
+   "scale": 0.84,
+   "row_scale": 0.84,
+   "out_px": [
+    1,
+    105,
+    1023,
+    969
+   ],
+   "width_px": 1022,
+   "height_px": 864,
+   "blob_count": 1,
+   "dropped_fragments": 0,
+   "alpha": "source alpha"
+  },
+  {
+   "frame": 4,
+   "scale": 0.86,
+   "row_scale": 0.84,
+   "out_px": [
+    1,
+    121,
+    1023,
+    969
+   ],
+   "width_px": 1022,
+   "height_px": 848,
+   "blob_count": 2,
+   "dropped_fragments": 0,
+   "alpha": "source alpha"
+  },
+  {
+   "frame": 5,
+   "scale": 0.844,
+   "row_scale": 0.84,
+   "out_px": [
+    1,
+    172,
+    1023,
+    969
+   ],
+   "width_px": 1022,
+   "height_px": 797,
+   "blob_count": 1,
+   "dropped_fragments": 0,
+   "alpha": "source alpha"
+  },
+  {
+   "frame": 6,
+   "scale": 0.849,
+   "row_scale": 0.84,
+   "out_px": [
+    16,
+    69,
+    1009,
+    969
+   ],
+   "width_px": 993,
+   "height_px": 900,
+   "blob_count": 1,
+   "dropped_fragments": 0,
+   "alpha": "source alpha"
+  },
+  {
+   "frame": 7,
+   "scale": 0.867,
+   "row_scale": 0.84,
+   "out_px": [
+    1,
+    179,
+    1023,
+    969
+   ],
+   "width_px": 1022,
+   "height_px": 790,
+   "blob_count": 1,
+   "dropped_fragments": 0,
+   "alpha": "source alpha"
+  },
+  {
+   "frame": 8,
+   "scale": 0.763,
+   "row_scale": 0.84,
+   "out_px": [
+    94,
+    69,
+    931,
+    969
+   ],
+   "width_px": 837,
+   "height_px": 900,
+   "blob_count": 1,
+   "dropped_fragments": 0,
+   "alpha": "source alpha"
+  }
  ],
- "supersedes": null
+ "head_track": [
+  {
+   "frame": 1,
+   "head_x": 179,
+   "head_y": 720,
+   "asked_step": null
+  },
+  {
+   "frame": 2,
+   "head_x": 149,
+   "head_y": 731,
+   "asked_step": null
+  },
+  {
+   "frame": 3,
+   "head_x": 120,
+   "head_y": 743,
+   "asked_step": null
+  },
+  {
+   "frame": 4,
+   "head_x": 243,
+   "head_y": 693,
+   "asked_step": null
+  },
+  {
+   "frame": 5,
+   "head_x": 303,
+   "head_y": 669,
+   "asked_step": null
+  },
+  {
+   "frame": 6,
+   "head_x": 351,
+   "head_y": 650,
+   "asked_step": null
+  },
+  {
+   "frame": 7,
+   "head_x": 384,
+   "head_y": 636,
+   "asked_step": null
+  },
+  {
+   "frame": 8,
+   "head_x": 399,
+   "head_y": 630,
+   "asked_step": null
+  }
+ ],
+ "adjacent_steps_px": [
+  [
+   -30,
+   11
+  ],
+  [
+   -29,
+   12
+  ],
+  [
+   123,
+   -50
+  ],
+  [
+   60,
+   -24
+  ],
+  [
+   48,
+   -19
+  ],
+  [
+   33,
+   -14
+  ],
+  [
+   15,
+   -6
+  ]
+ ],
+ "largest_step_px": 123,
+ "known_departures": [
+  "a small pointed blade at the far end of the shaft, below the rear hand, where the master has none; recorded in the stance entry as known_departures"
+ ],
+ "rejects": []
 }
