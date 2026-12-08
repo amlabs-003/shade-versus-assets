@@ -272,9 +272,29 @@
     "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the land pose of the row.",
     "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the settle pose of the row."
    },
-   "status": "prompts built, not drawn"
+   "status": "drawn and pasted, unjudged",
+   "drawn": {
+    "draws": 1,
+    "frames": 6,
+    "outcome": "pasted",
+    "gate": "not judged, measure mid-change"
+   }
   }
  },
  "verification": "after drawing: band_motion.report + verdict on the strip against the row's class, the clip gate at zero cells with the 2 px margin, exactly one spear gripped in both hands on every frame, and figure height against the family target. A pass obtained by re-scaling a clipped cell does not count (docs/motion_and_identity_spec.md section 14).",
- "prompts_dir": "NERO/prompts/frames/void_spear_redraw"
+ "prompts_dir": "NERO/prompts/frames/void_spear_redraw",
+ "family_known_departures": [
+  {
+   "what": "airborne rows cannot lift their feet clear of the ground line at family scale",
+   "applies_to": [
+    "JUMP",
+    "FALL",
+    "GET_UP"
+   ],
+   "numbers": "a frame whose content is 960 to 985 px tall cannot sit above the 968 px baseline without its crown crossing the 2 px clip gate, because the builder clamps the top to its 20 px margin and pushes the bottom past the baseline. Measured: JUMP apex content 904 px and the crouch 954 px cap the arc at 50 px; FALL frames 2 and 3 sit 16 and 12 px below the baseline; GET_UP frames 4 and 5 sit 17 and 12 px below it",
+   "cause": "the spear is held long and near-vertical, so the content box is 60 to 120 px taller than the figure",
+   "fix": "the airborne and crouch frames need the weapon held compact, which is a drawing change and not a paste change",
+   "status": "recorded; the compact-weapon redraw of JUMP is queued behind VICTORY"
+  }
+ ]
 }

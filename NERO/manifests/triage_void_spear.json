@@ -942,59 +942,70 @@
   },
   "DEATH": {
    "frames": 6,
-   "row_class": null,
+   "row_class": "death",
    "motion_verdict": {
-    "class": null,
-    "known": false
+    "class": "death",
+    "known": true,
+    "passes": null,
+    "judged": false,
+    "reason": "not judged here. The measure is mid-change: the mass guard is retired, the limits moved to fractions of figure height in NERO/docs/CLASS_LIMITS.md, and the band centroid is moving onto the body mask with weapon pixels zeroed. A verdict taken now would be taken against a ruler that is still moving",
+    "checks": []
    },
    "motion_px": {
-    "hips": 54.5,
-    "legs": 62.5,
-    "hips_wrap": 54.5,
-    "hips_available": true,
-    "legs_available": true
+    "source": "none quoted",
+    "limits": "NERO/docs/CLASS_LIMITS.md death: figure box reversals 1"
    },
    "identity": {
-    "head_w": [
-     95,
-     21,
-     63,
-     62,
-     103,
-     13
+    "method": "direct alpha>64 measure per cell",
+    "content_h": [
+     941,
+     929,
+     946,
+     925,
+     930,
+     935
     ],
-    "head_w_spread_pct": 144.0,
-    "sole_to_crown": [
-     662,
-     776,
-     806,
-     806,
-     612,
-     157
+    "content_w": [
+     703,
+     650,
+     644,
+     614,
+     675,
+     747
     ],
-    "sole_to_crown_spread_pct": 90.3,
-    "head_w_over_h": [
-     0.144,
-     0.027,
-     0.078,
-     0.077,
-     0.168,
-     0.083
+    "mass_px": [
+     176159,
+     178062,
+     168527,
+     170944,
+     176849,
+     189329
     ],
-    "head_w_over_h_spread_pct": 175.2,
-    "pauldron_w": [
-     348,
-     33,
-     14,
-     13,
-     101,
-     42
-    ],
-    "pauldron_spread_pct": 893.3
+    "soles": [
+     968,
+     967,
+     968,
+     967,
+     968,
+     967
+    ]
    },
-   "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; height change expected",
-   "clip_gate_cells": []
+   "fragments": {
+    "components_per_cell": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "note": "components counted; nothing inspected, so nothing judged"
+   },
+   "clip_gate_cells": [],
+   "clip_gate_at_paste": 0,
+   "verdict": "unjudged",
+   "verdict_reason": "drawn, clip gate zero, pasted. The verdict belongs to the guard-free, body-mask re-run",
+   "failed_before": "motion pass on the delivered row; redrawn because it had no raws in the tree"
   },
   "VICTORY": {
    "frames": 6,

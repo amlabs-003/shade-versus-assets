@@ -1,0 +1,66 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/DEATH",
+ "frames_count": 6,
+ "what": "pasted cell measurements for the six frames of the death",
+ "coordinate_system": "pasted cell pixels, 1024 per cell, origin top left",
+ "placement": "grounded build, no airborne rule. Soles [968, 967, 968, 967, 968, 967]",
+ "frames": [
+  {
+   "frame": "01",
+   "sole_y": 968,
+   "crown_y": 28,
+   "content_w": 703,
+   "content_h": 941,
+   "mass_px": 176159,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "02",
+   "sole_y": 967,
+   "crown_y": 39,
+   "content_w": 650,
+   "content_h": 929,
+   "mass_px": 178062,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "03",
+   "sole_y": 968,
+   "crown_y": 23,
+   "content_w": 644,
+   "content_h": 946,
+   "mass_px": 168527,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "04",
+   "sole_y": 967,
+   "crown_y": 43,
+   "content_w": 614,
+   "content_h": 925,
+   "mass_px": 170944,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "05",
+   "sole_y": 968,
+   "crown_y": 39,
+   "content_w": 675,
+   "content_h": 930,
+   "mass_px": 176849,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "06",
+   "sole_y": 967,
+   "crown_y": 33,
+   "content_w": 747,
+   "content_h": 935,
+   "mass_px": 189329,
+   "components_ge_40px": 1
+  }
+ ],
+ "clip_gate_at_paste": 0,
+ "limits": "NERO/docs/CLASS_LIMITS.md, death: figure box reversals 1, band centroids not applicable"
+}
