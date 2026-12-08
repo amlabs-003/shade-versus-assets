@@ -139,6 +139,24 @@ gallery image_20261208_032152, md5 7172df5f). The remaining accepted frames are 
 provenance UNVERIFIED - their threads were not reached within the sweep cap, which is a limit of the
 walk, not a defect in the frames.
 
-## Not yet built
-attack_2 8, special_attack 10, fall 4, get_up 5, death 6, victory 6, the 6 effects,
-green sheet, videos, contacts, manifest, package. No zip yet.
+## Rows built (78 frames)
+idle 6, walk 8, run 8, block 4, attack_1 5 (brief asks 6), hit 2 (brief asks 3), jump 6, attack_2 8,
+special_attack 10, fall 4, victory 6, get_up 5, death 6. The two short rows are open, not closed.
+Not built yet: the 6 effects, green sheet, videos, contacts, manifest, package. No zip yet.
+
+## death row (06:16)
+6 frames: 01 fatal hit, 02 knees buckling, 03 going down, 04 hitting the ground, 05 collapsed,
+06 still. One alpha component per frame, every frame on the ground line at 600, visors in the front
+half and within 0.15 of the row median 0.652, blade gate PASS.
+
+PLACEMENT RULE for folded and lying frames (learned the hard way on 04-06): height cannot size them.
+Normalising crown-to-sole makes a lying body 2-3x too long, and normalising body length makes the
+character half size, because the model draws a lying body stretched relative to its head. The sheet is
+the check: the lying frame must read at the same head and limb thickness as the upright frames of the
+same row. 04 sits at scale 0.589 (blade 674 px, -12 percent of the row median 767, the cleanest weapon
+reading because the sword is held clear of the body). 05 at 0.58 and 06 at 0.545 (the largest scale
+that keeps 06 inside the canvas) are placed by eye against 04 from the same generation. The blade
+measure over-reads on 05 and 06 (1089, 1098) because the sword lies along the ground touching the cape
+and merges into one component; it is a warning on this row, not a gate.
+HEAD-WIDTH MEASURE DOES NOT WORK ON A LYING FRAME: the top-22-percent band crosses the body sideways
+and reads thickness (933 px against the row's 204-217), not head size. Do not use it for prone poses.
