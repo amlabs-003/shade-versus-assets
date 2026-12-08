@@ -121,3 +121,34 @@ RUN, JUMP, FALL, DEATH, GET_UP or HIT.
 
 Would miss: a wrong master. A derived row cannot reveal that the approved pose is
 wrong, only that it was reproduced.
+
+## 6. Coverage: what exists against what the library is meant to be
+
+Measured 2026-12-09 from the tree. Rows are animation sheets present; frames are cells
+in those sheets; raws are raw frames behind them, which is a different number and the
+one that decides whether a row can be re-cut.
+
+| family | animations present | rows | frames | raws in the tree |
+|---|---|---|---|---|
+| doom_axe | idle (3 versions), walk | 4 | 26 | 0 |
+| shadow_blade | idle, walk | 2 | 14 | 0 |
+| soul_reaper | all 13 | 13 | 80 | 79, under VOID_WARRIOR/raw/ |
+| twin_fangs | run | 1 | 8 | 0 |
+| void_spear | all 13, attack_1 twice | 14 | 86 | 0 |
+| **total** | | **34** | **214** | **79** |
+
+Two facts worth reading off it. The library is 214 frames, not the 640 that five
+families times thirteen animations suggests, because three of the five families have
+two rows or fewer. And exactly one family has raws in the repo, so exactly one family
+is re-cuttable today; the other four are pasted frames whose raws live in their lanes'
+own workspaces.
+
+soul_reaper DEATH has six delivered frames against five raws. The sixth frame has no raw
+behind it. That is recorded here as an open defect, not a frame count to match.
+
+## 7. Raws are published in the same run that draws them
+
+A lane publishes its raws in the same commit that draws them, never at the end of the
+lane. One lane's sandbox restarted four times in a night and a row's raws were lost,
+which makes that row un-recuttable and freezes it at whatever rule pasted it. The raws
+are the asset; the sheet is a function of them and the pipeline.
