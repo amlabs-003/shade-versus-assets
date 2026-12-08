@@ -2013,7 +2013,8 @@
      "note": "the doubling is still the weakest number in the class rules and no longer decides this row: it fails on any reading of it"
     }
    ],
-   "doubling_note": "the walk allowance is 3 percent measured gait kinematics doubled by judgement. The doubling stays recorded as the weak link in the class rules, and it decides nothing here: 91.0 against 54.0 fails on any reading of the second 3 percent"
+   "doubling_note": "the walk allowance is 3 percent measured gait kinematics doubled by judgement. The doubling stays recorded as the weak link in the class rules, and it decides nothing here: 91.0 against 54.0 fails on any reading of the second 3 percent",
+   "frame_box_basis_context_only": "the 54.5 legs figure this overrule rested on is a frame-box number and is context only; the reversal that followed stands on the body box, where the row fails hips 91.0 against 54.0"
   }
  ],
  "verdict_changes_after_contamination_rule": [
@@ -2169,5 +2170,6 @@
    "to": "PASS"
   }
  ],
- "governing_table": "motion_verdicts_weaponshare_2026-12-09.json: this table judges bands on the frame box without the weapon share, so its head and shoulder verdicts on the tall-weapon families are measurements of the weapon"
+ "governing_table": "motion_verdicts_weaponshare_2026-12-09.json: this table judges bands on the frame box without the weapon share, so its head and shoulder verdicts on the tall-weapon families are measurements of the weapon",
+ "frame_box_numbers": "CONTEXT ONLY, not comparable: every band number in this file was taken on the frame box. Bands are measured on the body box and there is no frame-box variant of the measure, because on a tall-weapon row the frame box top is the weapon tip and the hips band lands on the belt and lower chest. Governing table: motion_verdicts_2026-12-09_massguard_retired.json"
 }

@@ -232,6 +232,17 @@ The rows that still fail fail on bands that are the body.
 
 ## Bands belong on the body, and the guard belongs on the body's own mass
 
+Bands are measured on the body box. There is no frame-box variant of this measure, and a band taken
+as a fraction of the frame box is not a worse measurement of the hips, it is a measurement of
+something else: on a tall-weapon row the frame box top is the weapon tip, so the hips band lands on
+the belt and the lower chest, a hundred and twenty pixels above the body's own hips on void_spear
+HIT. Two bands that far apart are different anatomy, and a number from one must never be quoted
+beside a number from the other or used to judge a row.
+
+Any frame-box figure in this file's history is context at best and is labelled as such where it
+survives, including the legs figure of 54.5 that the shadow_blade WALK overrule was first made on.
+That reversal stands on the body box whatever the frame box said.
+
 A band placed by fractions of the frame box is not a body part on a row whose weapon is the tallest
 thing in the frame: on the tall-weapon rows the head band was the scythe or the spear head. Bands
 are placed on the body box, found with the library's weapon finder and the largest remaining
@@ -299,6 +310,28 @@ soul_reaper ATTACK_2 and SPECIAL_ATTACK pass, soul_reaper BLOCK and void_spear V
 was hiding failures as well as hiding passes, which is what a guard that measures the wrong thing
 does. The upright rows are 11 pass and 12 fail, with nothing unjudged.
 
+## The head is found, not banded
+
+A head band on a row whose weapon stands beside the face is half weapon whatever box it is placed on,
+so the band cannot judge the head there. Two candidates were tested on void_spear IDLE and doom_axe
+IDLE.
+
+Foot-anchored bands, as fractions of the row's median body height measured up from the sole row: the
+numbers move by about a pixel and the head band is not recovered. On void_spear the head band's
+weapon share stays 0.50 to 0.60 against 0.50 to 0.52 on the body box, and the worst head step goes
+from 25.9 to 26.9 px. The anchor is not the cause; the spear beside the head is, and no anchor moves
+the spear.
+
+The head rule is therefore judged on the figure's own head box, found by `figure_head.find`, which
+excludes the weapon by construction and returns a box on every frame of both rows. Its centre is the
+series, and it reads: void_spear IDLE 3 reversals with steps of 12.0, 12.5, 7.0, 12.0 and 7.0 px and
+a 36.5 px wrap; doom_axe IDLE 3 reversals with a 17.0 px worst step. Both rows fail the head rule on
+that measure, which is what the band had been unable to say.
+
+No verdict changed when the head rule moved, because every row that fails it already failed on hips
+or legs, and every passing row passes it. What changed is that no row carries an unjudged band any
+more: the share guard still retires a band, and the head is no longer one of them.
+
 ## The canvas is a spec parameter
 
 Every number here assumes a 1024 frame. The platform route returns its own size, 1254 by 1254 on the
@@ -317,9 +350,11 @@ It no longer decides anything for shadow_blade WALK. The sequence is kept becaus
 changing rather than a decision wobbling:
 
 - On the frame box the row failed the legs rule by 0.5 px, 54.5 against 54.0, which is 6.06 percent
-  against the 6 percent allowance. That is inside the instrument's sensitivity, and main ruled on
-  2026-12-09 that the row passes, on the ground that a redraw spent on one hundredth of a percentage
-  point would be spent on the doubled judgement rather than on the row.
+  against the 6 percent allowance. That figure is a frame-box figure and is context only: it is
+  recorded because it is what the overrule rested on, not because it is comparable with anything
+  below it. It is inside the instrument's sensitivity, and main ruled on 2026-12-09 that the row
+  passes, on the ground that a redraw spent on one hundredth of a percentage point would be spent on
+  the doubled judgement rather than on the row.
 - Bands then moved to the body box, where the hips band is judged instead of unavailable. The row
   fails hips by 37 px, 91.0 against 54.0, with legs at 54.4 against 54.0. Main reversed the ruling
   the same night: a ruling made on a margin does not survive the margin disappearing, and the

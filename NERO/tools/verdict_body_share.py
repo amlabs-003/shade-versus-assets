@@ -34,6 +34,7 @@ def main():
             continue
         n = int(os.path.basename(r["strip"]).split("_")[-2].split("x")[0])
         res = BM.report_body_share(r["strip"], n, r["family"])
+        res["head_box"] = BM.head_box_stats(r["strip"], n)
         v = BM.verdict(r["row_class"], res, r["strip"], n, r["family"])
         out.append({"family": r["family"], "animation": r["animation"], "version": r["version"],
                     "row_class": r["row_class"], "strip": r["strip"], "verdict": label(v),
@@ -46,6 +47,7 @@ def main():
                                 "value": c.get("value", c.get("value_px")),
                                 "limit": c.get("max", c.get("max_px")), "pass": c["pass"]}
                                for c in v["checks"]],
+                    "head_box": res.get("head_box"),
                     "bands": {b: {"worst_step_px": res[b].get("worst_step_px"),
                                   "reversals": res[b].get("reversals"),
                                   "weapon_share": res[b].get("weapon_share"),

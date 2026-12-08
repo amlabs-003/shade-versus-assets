@@ -840,6 +840,39 @@ def report_body_share(path, frames, family=None, loop=True):
     return out
 
 
+def head_box_stats(path, frames):
+    """The figure's own head box per frame, and the motion of its centre.
+
+    A head band is a fraction of a box, and on a row whose weapon stands beside the face the band is
+    half weapon whatever box it is placed on: on void_spear IDLE the head band is 0.50 to 0.60 weapon
+    in every frame, on the body box and on a foot-anchored box alike, because the spear is beside the
+    head. figure_head.find already finds the figure's own head with the weapon excluded, so the head
+    rule is judged there instead of on a band.
+    """
+    try:
+        import figure_head as FH
+    except Exception:
+        return {"available": False, "why": "figure_head not importable"}
+    a, w = _frames(path, frames)
+    boxes, cxs, cys = [], [], []
+    for i in range(frames):
+        try:
+            b = FH.find(a[:, i * w:(i + 1) * w, :])
+            box = b["box"] if isinstance(b, dict) and "box" in b else b
+            x0, y0, x1, y1 = [float(v) for v in box]
+        except Exception as e:
+            return {"available": False, "why": "the head finder refused on frame %d (%s)" % (i + 1, type(e).__name__)}
+        boxes.append([round(x0, 1), round(y0, 1), round(x1, 1), round(y1, 1)])
+        cxs.append((x0 + x1) / 2.0); cys.append((y0 + y1) / 2.0)
+    steps = [round(b - a_, 1) for a_, b in zip(cxs, cxs[1:])]
+    wrap = round(cxs[0] - cxs[-1], 1)
+    signs = [(1 if v > 0.5 else -1 if v < -0.5 else 0) for v in steps + [wrap]]
+    rev = sum(1 for p_, q in zip(signs, signs[1:]) if p_ and q and p_ != q)
+    return {"available": True, "boxes": boxes, "centre_x_px": [round(v, 1) for v in cxs],
+            "steps_px": steps, "wrap_step_px": abs(wrap), "reversals": rev,
+            "worst_step_px": max(abs(v) for v in steps + [wrap])}
+
+
 def canvas_of(path, frames):
     """(width, height) of one frame, and whether it is the canvas the measure assumes."""
     im = Image.open(path)
@@ -930,6 +963,16 @@ def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
         out["passes"] = out["passes"] and bool(ok)
         out["band_centroids"] = rules.get("band_centroids")
     for band, rule in rules.get("counted", {}).items():
+        if band == "head" and res.get("head_box", {}).get("available"):
+            hb = res["head_box"]
+            ok = hb["reversals"] <= rule["max_reversals"]
+            out["checks"].append({"band": "head box", "kind": "head_box_reversals",
+                                  "value": hb["reversals"], "max": rule["max_reversals"],
+                                  "worst_step_px": hb["worst_step_px"], "wrap_step_px": hb["wrap_step_px"],
+                                  "pass": bool(ok), "reason": rule["reason"],
+                                  "why": "judged on the figure's own head box with the weapon excluded, because a head band on this row is mostly weapon"})
+            out["passes"] = out["passes"] and bool(ok)
+            continue
         st = res.get(band, {})
         if st.get("unavailable_frames") or not st.get("available"):
             # a counted band is a band too: if its mass left the row median or most of it is weapon,

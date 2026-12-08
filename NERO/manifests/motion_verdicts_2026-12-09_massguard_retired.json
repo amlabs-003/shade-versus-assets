@@ -2804,5 +2804,6 @@
    "before_massguard_retired": "FAIL"
   }
  ],
- "row_changed_under_measurement": "void_spear HIT was re-drawn in 4100cd82 at 01:44, after this table first ran. The earlier run of that row measured the previous content of the same path. Any number quoted for that row before 01:44 belongs to the old draw"
+ "row_changed_under_measurement": "void_spear HIT was re-drawn in 4100cd82 at 01:44, after this table first ran. The earlier run of that row measured the previous content of the same path. Any number quoted for that row before 01:44 belongs to the old draw",
+ "superseded_by": "motion_verdicts_2026-12-09_head_box.json: the head rule is judged on the figure's own head box"
 }

@@ -3320,5 +3320,6 @@
    "head_band_weapon_share_frame1": 0.32
   }
  ],
- "STATUS": "SUPERSEDED, kept for the record: bands on the body box break the mass guard, see motion_verdicts_weaponshare_2026-12-09.json"
+ "STATUS": "SUPERSEDED, kept for the record: bands on the body box break the mass guard, see motion_verdicts_weaponshare_2026-12-09.json",
+ "frame_box_numbers": "CONTEXT ONLY, not comparable: every band number in this file was taken on the frame box. Bands are measured on the body box and there is no frame-box variant of the measure, because on a tall-weapon row the frame box top is the weapon tip and the hips band lands on the belt and lower chest. Governing table: motion_verdicts_2026-12-09_massguard_retired.json"
 }
