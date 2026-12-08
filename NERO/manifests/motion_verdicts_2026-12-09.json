@@ -4,9 +4,8 @@
  "PROVISIONAL": "every verdict here is provisional on the family-scale re-cut and must be re-run after the first family is re-cut and the verdicts diffed. The tolerances are fractions of figure height and figure height is about to move: the library height came out at about 768 px against rows now measuring 851 to 901, and that library height is itself provisional because the widest content is clipped. A row that passes today on 6 percent of 900 px can fail after the re-cut on 6 percent of a smaller figure",
  "precision": "the band centroid is deterministic and exact under translation: repeating a measurement returns identical values, and shifting a frame by 1, 2, 5, 10, 20 and 50 px moves the reported centroid by that amount with a residual under 0.001 px. Its sensitivity to the alpha threshold (ALPHA_MIN between 8 and 64) is up to 0.4 px on the hips band and 2 px on figure height, which is the same order as the smallest margin any row carries. A verdict resting on less than half a pixel is therefore a margin, not a verdict. A row whose whole failure is under half a pixel is reported as MARGIN, not FAIL: shadow_blade WALK is the only one",
  "counts": {
-  "FAIL": 13,
-  "PASS": 17,
-  "MARGIN": 1
+  "FAIL": 14,
+  "PASS": 17
  },
  "rows": [
   {
@@ -16,29 +15,30 @@
    "row_class": "idle",
    "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
    "figure_height_px": 900,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 20.8,
+     "worst_step_px": 21.3,
      "reversals": 3,
-     "wrap_step_px": 11.8,
+     "wrap_step_px": 12.3,
      "unavailable_frames": []
     },
     "shoulder": {
      "worst_step_px": 11.2,
      "reversals": 4,
-     "wrap_step_px": 8.8,
+     "wrap_step_px": 9.6,
      "unavailable_frames": []
     },
     "torso": {
      "worst_step_px": 8.3,
      "reversals": 1,
-     "wrap_step_px": 3.8,
+     "wrap_step_px": 3.9,
      "unavailable_frames": []
     },
     "hips": {
      "worst_step_px": 13.4,
      "reversals": 3,
-     "wrap_step_px": 0.0,
+     "wrap_step_px": 0.1,
      "unavailable_frames": []
     },
     "legs": {
@@ -64,6 +64,7 @@
    "row_class": "walk",
    "strip": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
    "figure_height_px": 900,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 21.7,
@@ -89,7 +90,7 @@
      "unavailable_frames": []
     },
     "hips": {
-     "worst_step_px": 22.6,
+     "worst_step_px": 22.4,
      "reversals": 3,
      "wrap_step_px": 3.5,
      "unavailable_frames": []
@@ -97,7 +98,7 @@
     "legs": {
      "worst_step_px": 10.8,
      "reversals": 3,
-     "wrap_step_px": 0.2,
+     "wrap_step_px": 0.1,
      "unavailable_frames": []
     }
    },
@@ -112,6 +113,7 @@
    "row_class": "idle",
    "strip": "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png",
    "figure_height_px": 901,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 96.4,
@@ -140,7 +142,7 @@
      ]
     },
     "legs": {
-     "worst_step_px": 27.5,
+     "worst_step_px": 27.6,
      "reversals": 3,
      "wrap_step_px": 20.8,
      "unavailable_frames": []
@@ -149,7 +151,7 @@
    "verdict": "FAIL",
    "unjudged_bands": [],
    "failed_rules": [
-    "legs 27.5 vs 5",
+    "legs 27.6 vs 5",
     "hips 33.3 vs 5",
     "head 4 vs 1",
     "shoulder 3 vs 1"
@@ -161,27 +163,28 @@
    "version": "v01",
    "row_class": "walk",
    "strip": "NERO/anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png",
-   "figure_height_px": 901,
+   "figure_height_px": 900,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 162.3,
+     "worst_step_px": 162.0,
      "reversals": 5,
      "wrap_step_px": 94.8,
      "unavailable_frames": []
     },
     "shoulder": {
-     "worst_step_px": 42.2,
+     "worst_step_px": 42.8,
      "reversals": 3,
-     "wrap_step_px": 7.0,
+     "wrap_step_px": 7.5,
      "unavailable_frames": [
       6,
       8
      ]
     },
     "torso": {
-     "worst_step_px": 39.7,
+     "worst_step_px": 39.6,
      "reversals": 2,
-     "wrap_step_px": 14.6,
+     "wrap_step_px": 14.7,
      "unavailable_frames": [
       6,
       7,
@@ -191,25 +194,24 @@
     "hips": {
      "worst_step_px": 42.2,
      "reversals": 3,
-     "wrap_step_px": 9.5,
+     "wrap_step_px": 9.6,
      "unavailable_frames": [
       6,
       8
      ]
     },
     "legs": {
-     "worst_step_px": 54.4,
+     "worst_step_px": 54.5,
      "reversals": 6,
      "wrap_step_px": 10.8,
      "unavailable_frames": []
     }
    },
-   "verdict": "MARGIN",
+   "verdict": "FAIL",
    "unjudged_bands": [],
    "failed_rules": [
-    "legs 54.4 vs 54.1"
-   ],
-   "margin_note": "fails by 0.3 px, inside the measure's own sensitivity (0.4 px on the hips centroid, 2 px on figure height); recorded as a margin case and re-judged after the re-cut, not as a failure"
+    "legs 54.5 vs 54.0"
+   ]
   },
   {
    "family": "soul_reaper",
@@ -218,11 +220,12 @@
    "row_class": "attack",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_1_6x1024_v01.png",
    "figure_height_px": 851,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 262.4,
+     "worst_step_px": 263.4,
      "reversals": 1,
-     "wrap_step_px": 262.4,
+     "wrap_step_px": 263.4,
      "unavailable_frames": [
       2,
       3,
@@ -242,9 +245,9 @@
      ]
     },
     "torso": {
-     "worst_step_px": 88.6,
+     "worst_step_px": 88.5,
      "reversals": 1,
-     "wrap_step_px": 35.5,
+     "wrap_step_px": 35.6,
      "unavailable_frames": [
       4,
       5
@@ -253,13 +256,13 @@
     "hips": {
      "worst_step_px": 188.5,
      "reversals": 1,
-     "wrap_step_px": 134.6,
+     "wrap_step_px": 134.5,
      "unavailable_frames": []
     },
     "legs": {
-     "worst_step_px": 125.2,
+     "worst_step_px": 125.1,
      "reversals": 1,
-     "wrap_step_px": 125.2,
+     "wrap_step_px": 125.1,
      "unavailable_frames": [
       3,
       4
@@ -277,6 +280,7 @@
    "row_class": "attack",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_2_8x1024_v01.png",
    "figure_height_px": 728,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 145.2,
@@ -290,9 +294,9 @@
      ]
     },
     "shoulder": {
-     "worst_step_px": 294.8,
+     "worst_step_px": 295.6,
      "reversals": 4,
-     "wrap_step_px": 141.3,
+     "wrap_step_px": 142.1,
      "unavailable_frames": [
       3,
       5
@@ -310,9 +314,9 @@
      ]
     },
     "hips": {
-     "worst_step_px": 73.0,
+     "worst_step_px": 72.4,
      "reversals": 1,
-     "wrap_step_px": 4.0,
+     "wrap_step_px": 4.6,
      "unavailable_frames": [
       1,
       4,
@@ -320,9 +324,9 @@
      ]
     },
     "legs": {
-     "worst_step_px": 165.8,
+     "worst_step_px": 165.7,
      "reversals": 5,
-     "wrap_step_px": 122.3,
+     "wrap_step_px": 122.2,
      "unavailable_frames": [
       1,
       7
@@ -340,11 +344,12 @@
    "row_class": "block",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_v01.png",
    "figure_height_px": 898,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 45.6,
      "reversals": 1,
-     "wrap_step_px": 35.1,
+     "wrap_step_px": 34.2,
      "unavailable_frames": [
       1
      ]
@@ -352,19 +357,19 @@
     "shoulder": {
      "worst_step_px": 338.5,
      "reversals": 3,
-     "wrap_step_px": 297.1,
+     "wrap_step_px": 297.2,
      "unavailable_frames": []
     },
     "torso": {
-     "worst_step_px": 185.4,
+     "worst_step_px": 184.9,
      "reversals": 1,
-     "wrap_step_px": 185.4,
+     "wrap_step_px": 184.9,
      "unavailable_frames": []
     },
     "hips": {
-     "worst_step_px": 99.6,
+     "worst_step_px": 99.1,
      "reversals": 1,
-     "wrap_step_px": 99.6,
+     "wrap_step_px": 99.1,
      "unavailable_frames": [
       1
      ]
@@ -379,7 +384,7 @@
    "verdict": "FAIL",
    "unjudged_bands": [],
    "failed_rules": [
-    "hips 99.6 vs 26.9",
+    "hips 99.1 vs 26.9",
     "legs 97.1 vs 26.9"
    ]
   },
@@ -390,6 +395,7 @@
    "row_class": "death",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_DEATH_6x1024_v01.png",
    "figure_height_px": 797,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 55.2,
@@ -403,9 +409,9 @@
      ]
     },
     "shoulder": {
-     "worst_step_px": 51.3,
+     "worst_step_px": 51.5,
      "reversals": 3,
-     "wrap_step_px": 26.0,
+     "wrap_step_px": 25.7,
      "unavailable_frames": [
       5,
       6
@@ -424,7 +430,7 @@
      ]
     },
     "hips": {
-     "worst_step_px": 76.4,
+     "worst_step_px": 76.7,
      "reversals": 1,
      "wrap_step_px": 32.2,
      "unavailable_frames": [
@@ -453,6 +459,7 @@
    "row_class": "fall",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_FALL_4x1024_v01.png",
    "figure_height_px": 807,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 10.3,
@@ -505,20 +512,22 @@
    "version": "v01",
    "row_class": "get_up",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_GET_UP_5x1024_v01.png",
-   "figure_height_px": 804,
+   "figure_height_px": 801,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 27.5,
+     "worst_step_px": 27.4,
      "reversals": 1,
-     "wrap_step_px": 27.5,
+     "wrap_step_px": 12.0,
      "unavailable_frames": [
+      1,
       5
      ]
     },
     "shoulder": {
-     "worst_step_px": 52.1,
+     "worst_step_px": 51.6,
      "reversals": 3,
-     "wrap_step_px": 38.2,
+     "wrap_step_px": 38.4,
      "unavailable_frames": []
     },
     "torso": {
@@ -533,18 +542,18 @@
      ]
     },
     "hips": {
-     "worst_step_px": 12.8,
+     "worst_step_px": 13.0,
      "reversals": 1,
-     "wrap_step_px": 12.8,
+     "wrap_step_px": 13.0,
      "unavailable_frames": [
       1,
       2
      ]
     },
     "legs": {
-     "worst_step_px": 39.1,
+     "worst_step_px": 38.8,
      "reversals": 1,
-     "wrap_step_px": 8.7,
+     "wrap_step_px": 8.8,
      "unavailable_frames": []
     }
    },
@@ -558,20 +567,21 @@
    "version": "v01",
    "row_class": "hit",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_HIT_3x1024_v01.png",
-   "figure_height_px": 862,
+   "figure_height_px": 861,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 20.0,
+     "worst_step_px": 19.9,
      "reversals": 1,
-     "wrap_step_px": 20.0,
+     "wrap_step_px": 19.9,
      "unavailable_frames": [
       3
      ]
     },
     "shoulder": {
-     "worst_step_px": 20.4,
+     "worst_step_px": 20.6,
      "reversals": 1,
-     "wrap_step_px": 20.4,
+     "wrap_step_px": 20.6,
      "unavailable_frames": [
       3
      ]
@@ -586,15 +596,15 @@
      ]
     },
     "hips": {
-     "worst_step_px": 54.8,
+     "worst_step_px": 54.7,
      "reversals": 1,
-     "wrap_step_px": 54.8,
+     "wrap_step_px": 54.7,
      "unavailable_frames": []
     },
     "legs": {
      "worst_step_px": 29.8,
      "reversals": 1,
-     "wrap_step_px": 26.1,
+     "wrap_step_px": 26.0,
      "unavailable_frames": []
     }
    },
@@ -608,30 +618,31 @@
    "version": "v01",
    "row_class": "idle",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v01.png",
-   "figure_height_px": 865,
+   "figure_height_px": 863,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 19.2,
-     "reversals": 4,
-     "wrap_step_px": 3.2,
+     "reversals": 2,
+     "wrap_step_px": 3.1,
      "unavailable_frames": []
     },
     "shoulder": {
-     "worst_step_px": 16.8,
+     "worst_step_px": 16.4,
      "reversals": 3,
-     "wrap_step_px": 0.8,
+     "wrap_step_px": 1.3,
      "unavailable_frames": []
     },
     "torso": {
-     "worst_step_px": 20.6,
+     "worst_step_px": 19.7,
      "reversals": 2,
-     "wrap_step_px": 7.2,
+     "wrap_step_px": 7.1,
      "unavailable_frames": []
     },
     "hips": {
-     "worst_step_px": 15.0,
+     "worst_step_px": 15.1,
      "reversals": 1,
-     "wrap_step_px": 5.6,
+     "wrap_step_px": 5.9,
      "unavailable_frames": []
     },
     "legs": {
@@ -645,8 +656,8 @@
    "unjudged_bands": [],
    "failed_rules": [
     "legs 14.4 vs 5",
-    "hips 15.0 vs 5",
-    "head 4 vs 1",
+    "hips 15.1 vs 5",
+    "head 2 vs 1",
     "shoulder 3 vs 1"
    ]
   },
@@ -656,12 +667,13 @@
    "version": "v01",
    "row_class": "jump",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_JUMP_6x1024_v01.png",
-   "figure_height_px": 786,
+   "figure_height_px": 784,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 108.5,
+     "worst_step_px": 109.8,
      "reversals": 1,
-     "wrap_step_px": 55.7,
+     "wrap_step_px": 57.0,
      "unavailable_frames": [
       1,
       3,
@@ -669,26 +681,26 @@
      ]
     },
     "shoulder": {
-     "worst_step_px": 84.7,
+     "worst_step_px": 86.3,
      "reversals": 3,
-     "wrap_step_px": 43.9,
+     "wrap_step_px": 45.0,
      "unavailable_frames": [
       6
      ]
     },
     "torso": {
-     "worst_step_px": 100.6,
+     "worst_step_px": 99.9,
      "reversals": 1,
-     "wrap_step_px": 56.5,
+     "wrap_step_px": 53.4,
      "unavailable_frames": [
       3,
       4
      ]
     },
     "hips": {
-     "worst_step_px": 106.2,
+     "worst_step_px": 106.4,
      "reversals": 2,
-     "wrap_step_px": 27.3,
+     "wrap_step_px": 24.7,
      "unavailable_frames": []
     },
     "legs": {
@@ -713,6 +725,7 @@
    "row_class": "run",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_RUN_8x1024_v01.png",
    "figure_height_px": 894,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 43.1,
@@ -727,13 +740,13 @@
      "unavailable_frames": []
     },
     "torso": {
-     "worst_step_px": 48.8,
+     "worst_step_px": 46.0,
      "reversals": 4,
      "wrap_step_px": 24.6,
      "unavailable_frames": []
     },
     "hips": {
-     "worst_step_px": 58.3,
+     "worst_step_px": 58.0,
      "reversals": 4,
      "wrap_step_px": 19.0,
      "unavailable_frames": []
@@ -755,27 +768,27 @@
    "version": "v01",
    "row_class": "attack",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png",
-   "figure_height_px": 882,
+   "figure_height_px": 881,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 137.7,
+     "worst_step_px": 185.2,
      "reversals": 1,
-     "wrap_step_px": 137.7,
+     "wrap_step_px": 138.6,
      "unavailable_frames": [
       1,
       2,
       3,
       5,
       6,
-      7,
       9,
       10
      ]
     },
     "shoulder": {
-     "worst_step_px": 237.8,
+     "worst_step_px": 235.3,
      "reversals": 1,
-     "wrap_step_px": 28.6,
+     "wrap_step_px": 23.3,
      "unavailable_frames": [
       1,
       3,
@@ -786,9 +799,9 @@
      ]
     },
     "torso": {
-     "worst_step_px": 35.5,
+     "worst_step_px": 34.6,
      "reversals": 1,
-     "wrap_step_px": 35.5,
+     "wrap_step_px": 34.6,
      "unavailable_frames": [
       2,
       3,
@@ -799,9 +812,9 @@
      ]
     },
     "hips": {
-     "worst_step_px": 131.8,
+     "worst_step_px": 132.0,
      "reversals": 3,
-     "wrap_step_px": 131.8,
+     "wrap_step_px": 132.0,
      "unavailable_frames": [
       1,
       2,
@@ -809,7 +822,7 @@
      ]
     },
     "legs": {
-     "worst_step_px": 96.8,
+     "worst_step_px": 97.1,
      "reversals": 6,
      "wrap_step_px": 23.1,
      "unavailable_frames": [
@@ -829,6 +842,7 @@
    "row_class": "victory",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_VICTORY_6x1024_v01.png",
    "figure_height_px": 811,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 69.4,
@@ -889,30 +903,31 @@
    "version": "v01",
    "row_class": "walk",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_WALK_8x1024_v01.png",
-   "figure_height_px": 893,
+   "figure_height_px": 892,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 43.2,
      "reversals": 3,
-     "wrap_step_px": 32.6,
+     "wrap_step_px": 33.1,
      "unavailable_frames": []
     },
     "shoulder": {
      "worst_step_px": 25.1,
      "reversals": 4,
-     "wrap_step_px": 20.7,
+     "wrap_step_px": 19.5,
      "unavailable_frames": []
     },
     "torso": {
      "worst_step_px": 26.3,
      "reversals": 5,
-     "wrap_step_px": 14.7,
+     "wrap_step_px": 15.0,
      "unavailable_frames": []
     },
     "hips": {
      "worst_step_px": 19.2,
      "reversals": 3,
-     "wrap_step_px": 3.8,
+     "wrap_step_px": 3.7,
      "unavailable_frames": []
     },
     "legs": {
@@ -932,24 +947,25 @@
    "version": "v01",
    "row_class": "run",
    "strip": "NERO/anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png",
-   "figure_height_px": 901,
+   "figure_height_px": 900,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 110.8,
-     "reversals": 3,
-     "wrap_step_px": 37.0,
+     "worst_step_px": 35.8,
+     "reversals": 2,
+     "wrap_step_px": 35.8,
      "unavailable_frames": [
       1,
       3,
+      4,
       7
      ]
     },
     "shoulder": {
-     "worst_step_px": 83.4,
+     "worst_step_px": 82.6,
      "reversals": 1,
-     "wrap_step_px": 42.0,
+     "wrap_step_px": 77.5,
      "unavailable_frames": [
-      1,
       2,
       4,
       5,
@@ -957,17 +973,17 @@
      ]
     },
     "torso": {
-     "worst_step_px": 53.2,
+     "worst_step_px": 53.3,
      "reversals": 4,
-     "wrap_step_px": 48.8,
+     "wrap_step_px": 48.7,
      "unavailable_frames": [
       4
      ]
     },
     "hips": {
-     "worst_step_px": 35.2,
+     "worst_step_px": 36.5,
      "reversals": 3,
-     "wrap_step_px": 35.2,
+     "wrap_step_px": 36.5,
      "unavailable_frames": [
       1
      ]
@@ -975,7 +991,7 @@
     "legs": {
      "worst_step_px": 112.0,
      "reversals": 4,
-     "wrap_step_px": 98.1,
+     "wrap_step_px": 98.0,
      "unavailable_frames": [
       4
      ]
@@ -984,7 +1000,7 @@
    "verdict": "FAIL",
    "unjudged_bands": [],
    "failed_rules": [
-    "legs 112.0 vs 90.1"
+    "legs 112.0 vs 90.0"
    ]
   },
   {
@@ -994,14 +1010,14 @@
    "row_class": "attack",
    "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v02.png",
    "figure_height_px": 900,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": null,
-     "reversals": null,
-     "wrap_step_px": null,
+     "worst_step_px": 19.4,
+     "reversals": 1,
+     "wrap_step_px": 19.4,
      "unavailable_frames": [
       1,
-      2,
       3,
       4,
       6
@@ -1031,9 +1047,9 @@
      ]
     },
     "hips": {
-     "worst_step_px": 85.4,
+     "worst_step_px": 85.5,
      "reversals": 4,
-     "wrap_step_px": 77.7,
+     "wrap_step_px": 77.8,
      "unavailable_frames": []
     },
     "legs": {
@@ -1055,7 +1071,8 @@
    "version": "v01",
    "row_class": "attack",
    "strip": "NERO/anim/void_spear/anim_void_spear_ATTACK_2_8x1024_v01.png",
-   "figure_height_px": 898,
+   "figure_height_px": 897,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 329.9,
@@ -1081,15 +1098,15 @@
      ]
     },
     "torso": {
-     "worst_step_px": 80.3,
+     "worst_step_px": 79.9,
      "reversals": 5,
-     "wrap_step_px": 11.6,
+     "wrap_step_px": 11.4,
      "unavailable_frames": []
     },
     "hips": {
-     "worst_step_px": 51.5,
+     "worst_step_px": 51.1,
      "reversals": 1,
-     "wrap_step_px": 51.5,
+     "wrap_step_px": 51.1,
      "unavailable_frames": [
       7,
       8
@@ -1098,7 +1115,7 @@
     "legs": {
      "worst_step_px": 62.3,
      "reversals": 5,
-     "wrap_step_px": 32.6,
+     "wrap_step_px": 32.5,
      "unavailable_frames": []
     }
    },
@@ -1113,6 +1130,7 @@
    "row_class": "block",
    "strip": "NERO/anim/void_spear/anim_void_spear_BLOCK_4x1024_v01.png",
    "figure_height_px": 876,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 52.7,
@@ -1124,23 +1142,23 @@
      ]
     },
     "shoulder": {
-     "worst_step_px": 124.5,
+     "worst_step_px": 128.6,
      "reversals": 1,
-     "wrap_step_px": 60.2,
+     "wrap_step_px": 64.3,
      "unavailable_frames": [
       1
      ]
     },
     "torso": {
-     "worst_step_px": 45.6,
+     "worst_step_px": 47.5,
      "reversals": 1,
-     "wrap_step_px": 45.6,
+     "wrap_step_px": 47.5,
      "unavailable_frames": [
       1
      ]
     },
     "hips": {
-     "worst_step_px": 128.4,
+     "worst_step_px": 128.7,
      "reversals": 1,
      "wrap_step_px": 13.8,
      "unavailable_frames": []
@@ -1155,7 +1173,7 @@
    "verdict": "FAIL",
    "unjudged_bands": [],
    "failed_rules": [
-    "hips 128.4 vs 26.3",
+    "hips 128.7 vs 26.3",
     "legs 91.3 vs 26.3"
    ]
   },
@@ -1165,19 +1183,20 @@
    "version": "v01",
    "row_class": "death",
    "strip": "NERO/anim/void_spear/anim_void_spear_DEATH_6x1024_v01.png",
-   "figure_height_px": 812,
+   "figure_height_px": 811,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 121.6,
+     "worst_step_px": 121.9,
      "reversals": 2,
-     "wrap_step_px": 121.6,
+     "wrap_step_px": 121.9,
      "unavailable_frames": [
       1,
       2
      ]
     },
     "shoulder": {
-     "worst_step_px": 48.3,
+     "worst_step_px": 48.6,
      "reversals": 1,
      "wrap_step_px": 14.5,
      "unavailable_frames": [
@@ -1227,6 +1246,7 @@
    "row_class": "fall",
    "strip": "NERO/anim/void_spear/anim_void_spear_FALL_4x1024_v01.png",
    "figure_height_px": 875,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 10.1,
@@ -1284,6 +1304,7 @@
    "row_class": "get_up",
    "strip": "NERO/anim/void_spear/anim_void_spear_GET_UP_5x1024_v01.png",
    "figure_height_px": 897,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 32.3,
@@ -1336,7 +1357,8 @@
    "version": "v01",
    "row_class": "hit",
    "strip": "NERO/anim/void_spear/anim_void_spear_HIT_3x1024_v01.png",
-   "figure_height_px": 900,
+   "figure_height_px": 899,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 101.0,
@@ -1361,13 +1383,13 @@
     "hips": {
      "worst_step_px": 93.6,
      "reversals": 2,
-     "wrap_step_px": 81.7,
+     "wrap_step_px": 82.0,
      "unavailable_frames": []
     },
     "legs": {
-     "worst_step_px": 138.0,
+     "worst_step_px": 137.9,
      "reversals": 1,
-     "wrap_step_px": 138.0,
+     "wrap_step_px": 137.9,
      "unavailable_frames": []
     }
    },
@@ -1383,7 +1405,8 @@
    "version": "v01",
    "row_class": "idle",
    "strip": "NERO/anim/void_spear/anim_void_spear_IDLE_6x1024_v01.png",
-   "figure_height_px": 897,
+   "figure_height_px": 896,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 17.7,
@@ -1395,19 +1418,18 @@
      ]
     },
     "shoulder": {
-     "worst_step_px": 10.2,
-     "reversals": 1,
+     "worst_step_px": 22.0,
+     "reversals": 2,
      "wrap_step_px": 9.8,
      "unavailable_frames": [
       1,
-      2,
-      4
+      2
      ]
     },
     "torso": {
-     "worst_step_px": 28.0,
+     "worst_step_px": 27.5,
      "reversals": 1,
-     "wrap_step_px": 28.0,
+     "wrap_step_px": 27.5,
      "unavailable_frames": []
     },
     "hips": {
@@ -1428,7 +1450,8 @@
    "failed_rules": [
     "legs 38.1 vs 5",
     "hips 45.3 vs 5",
-    "head 3 vs 1"
+    "head 3 vs 1",
+    "shoulder 2 vs 1"
    ]
   },
   {
@@ -1438,6 +1461,7 @@
    "row_class": "jump",
    "strip": "NERO/anim/void_spear/anim_void_spear_JUMP_6x1024_v01.png",
    "figure_height_px": 677,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 398.7,
@@ -1467,9 +1491,9 @@
      ]
     },
     "hips": {
-     "worst_step_px": 177.1,
+     "worst_step_px": 176.8,
      "reversals": 1,
-     "wrap_step_px": 177.1,
+     "wrap_step_px": 176.8,
      "unavailable_frames": [
       4,
       5,
@@ -1496,12 +1520,13 @@
    "version": "v01",
    "row_class": "run",
    "strip": "NERO/anim/void_spear/anim_void_spear_RUN_8x1024_v01.png",
-   "figure_height_px": 898,
+   "figure_height_px": 897,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 176.7,
+     "worst_step_px": 176.8,
      "reversals": 3,
-     "wrap_step_px": 176.7,
+     "wrap_step_px": 176.8,
      "unavailable_frames": []
     },
     "shoulder": {
@@ -1514,17 +1539,17 @@
      ]
     },
     "torso": {
-     "worst_step_px": 86.9,
+     "worst_step_px": 87.3,
      "reversals": 3,
-     "wrap_step_px": 86.9,
+     "wrap_step_px": 87.3,
      "unavailable_frames": [
       1
      ]
     },
     "hips": {
-     "worst_step_px": 197.1,
+     "worst_step_px": 198.0,
      "reversals": 5,
-     "wrap_step_px": 197.1,
+     "wrap_step_px": 198.0,
      "unavailable_frames": []
     },
     "legs": {
@@ -1539,8 +1564,8 @@
    "verdict": "FAIL",
    "unjudged_bands": [],
    "failed_rules": [
-    "hips 197.1 vs 89.8",
-    "legs 92.2 vs 89.8"
+    "hips 198.0 vs 89.7",
+    "legs 92.2 vs 89.7"
    ]
   },
   {
@@ -1549,7 +1574,8 @@
    "version": "v01",
    "row_class": "attack",
    "strip": "NERO/anim/void_spear/anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png",
-   "figure_height_px": 841,
+   "figure_height_px": 840,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 273.7,
@@ -1567,9 +1593,9 @@
      ]
     },
     "shoulder": {
-     "worst_step_px": 21.7,
+     "worst_step_px": 26.4,
      "reversals": 1,
-     "wrap_step_px": 16.9,
+     "wrap_step_px": 19.3,
      "unavailable_frames": [
       1,
       2,
@@ -1580,17 +1606,17 @@
      ]
     },
     "torso": {
-     "worst_step_px": 79.4,
+     "worst_step_px": 79.0,
      "reversals": 5,
-     "wrap_step_px": 72.0,
+     "wrap_step_px": 73.0,
      "unavailable_frames": [
       8
      ]
     },
     "hips": {
-     "worst_step_px": 73.5,
+     "worst_step_px": 73.7,
      "reversals": 7,
-     "wrap_step_px": 73.5,
+     "wrap_step_px": 73.7,
      "unavailable_frames": []
     },
     "legs": {
@@ -1612,7 +1638,8 @@
    "version": "v01",
    "row_class": "victory",
    "strip": "NERO/anim/void_spear/anim_void_spear_VICTORY_6x1024_v01.png",
-   "figure_height_px": 895,
+   "figure_height_px": 894,
+   "alpha_min": 64,
    "bands": {
     "head": {
      "worst_step_px": 12.7,
@@ -1675,11 +1702,12 @@
    "row_class": "walk",
    "strip": "NERO/anim/void_spear/anim_void_spear_WALK_8x1024_v01.png",
    "figure_height_px": 874,
+   "alpha_min": 64,
    "bands": {
     "head": {
-     "worst_step_px": 6.9,
+     "worst_step_px": 5.6,
      "reversals": 1,
-     "wrap_step_px": 6.9,
+     "wrap_step_px": 5.6,
      "unavailable_frames": [
       1,
       2,
@@ -1721,5 +1749,15 @@
     "legs 62.1 vs 52.4"
    ]
   }
+ ],
+ "alpha_min": 64,
+ "threshold_policy": "ALPHA_MIN is a spec parameter, pinned at 64 and not a lane choice: the key leaves a faint fringe at the silhouette (alpha 15-20 on doom_axe WALK's sole, 1-11 under shadow_blade WALK's) that moves the figure box by up to 6 px if counted, and figure height is the denominator of every fractional tolerance. Every number taken with this measure states the threshold it was taken at, and two numbers taken at different thresholds are not comparable",
+ "verdict_changes_at_alpha_64": [
+  [
+   "shadow_blade",
+   "WALK",
+   "MARGIN",
+   "FAIL"
+  ]
  ]
 }

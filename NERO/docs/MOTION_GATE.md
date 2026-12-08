@@ -60,6 +60,22 @@ rather than failed: the gate cannot see it.
 There is no loop-closure quantity. The wrap step, frame N back to frame 1, is an adjacent step
 and is measured against the same adjacent tolerance as every other step.
 
+## The alpha threshold is a spec parameter
+
+`ALPHA_MIN` is pinned at **64** and is not a lane choice. It decides which pixels count as figure,
+it sets the figure box, and figure height is the denominator of every fractional tolerance here,
+so two numbers taken at different thresholds are not comparable.
+
+The value comes from the key's own fringe rather than from a preference for a round number. The
+bottom rows of a matted frame carry faint anti-aliased pixels: alpha 15 to 20 under the sole of
+doom_axe WALK, and 1 to 11 under shadow_blade WALK. Counting them moves the figure box by up to
+6 px of height, which moves every fractional tolerance with it. At 64 the fringe is excluded and
+what remains is the drawn figure.
+
+Every number this measure reports states the threshold it was taken at. Pinning it changed one
+verdict: shadow_blade WALK's legs step moves from a 0.3 px margin to a 0.5 px failure, which is
+outside the instrument's sensitivity and is therefore a verdict rather than a coin flip.
+
 ## Precision
 
 The band centroid is deterministic and exact under translation. Repeating a measurement returns

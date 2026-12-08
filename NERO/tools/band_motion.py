@@ -47,7 +47,12 @@ import sys
 import numpy as np
 from PIL import Image
 
-ALPHA_MIN = 24
+# SPEC PARAMETER, not a lane choice: the alpha level above which a pixel counts as figure.
+# Pinned at 64 because the key leaves a faint fringe at the silhouette (alpha 15-20 on the sole of
+# doom_axe WALK, 1-11 under shadow_blade WALK) that moves the figure box by up to 6 px if counted,
+# and figure height is the denominator of every fractional tolerance in this library.
+# Every number taken with this measure states the threshold it was taken at.
+ALPHA_MIN = 64
 MIN_WEIGHT = 500.0
 BAND_FRACTIONS = (
     ("head", 0.00, 0.10),
@@ -289,6 +294,7 @@ def report(path, frames):
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
+        st["alpha_min"] = ALPHA_MIN
         out[name] = st
     return out
 
