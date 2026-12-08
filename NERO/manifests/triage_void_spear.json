@@ -800,7 +800,17 @@
     "HIT",
     "JUMP"
    ],
-   "redraw_list_note": "three rows, four plus one plus one cells. Nothing is ordered: this is the size of the list, not a plan."
+   "redraw_list_note": "three rows, four plus one plus one cells. Nothing is ordered: this is the size of the list, not a plan.",
+   "redraw_cost": {
+    "rows": {
+     "BLOCK": 4,
+     "HIT": 3,
+     "JUMP": 6
+    },
+    "frames": 13,
+    "note": "this is the minimum redraw cost for the family: 13 frames across three rows, 6 of them to fix clipped cells and the rest because BLOCK fails the block class at four times its amplitude and HIT fails on reversals. Nothing is ordered tonight: the family is last in the re-cut order, so the cost is recorded and decided when its turn comes, not spent now."
+   },
+   "no_generations_tonight": "main ruled no generations on void_spear on 2026-12-09, on cost order rather than affordability. The re-paste of ATTACK_1, ATTACK_2 and SPECIAL_ATTACK waits for the builder's width-fit fix, because pasting before it would reproduce the clip."
   }
  }
 }

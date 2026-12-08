@@ -244,6 +244,22 @@ That distinction is the one to check before costing work: test the raw as well a
 sheet, and label each clipped cell raw clip or paste clip. A raw clip means the frame was
 drawn past the cell and only a redraw or a wider cell fixes it; a paste clip costs a paste.
 
+The clean-raw result is a statement about the rows whose raws exist, and it must not be read
+as covering a row that has none. Where a sheet is clipped and no raw was ever published, the
+clip is unclassified rather than a paste clip, and re-pasting is not available because there
+is nothing to paste from. In void_spear that is BLOCK, clipped on all four cells, HIT on cell
+3 and JUMP on cell 3: three rows, six cells, where the delivered sheet fails the brief's
+no-crop rule and the only route out is a redraw.
+
+## 14. A clip is never cleared by re-scaling
+
+Shrinking a clipped cell can pull its content box back inside the 2 px margin and satisfy the
+clip gate, because the gate measures the box the cell now shows. The pixels the crop removed
+are already gone, so a pass obtained that way is a green number over a broken frame. No row is
+ever cleared of a clip by re-scaling: a clip is cleared by re-pasting from a clean raw, or by
+drawing the frame again. This applies with the same force to a normalising pass, which is
+otherwise the cheap route for a row with no raws.
+
 ## 13. Every inventory states its own completeness
 
 An inventory must say how many it found and whether the search was cut short. A listing
