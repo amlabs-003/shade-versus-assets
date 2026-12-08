@@ -47,6 +47,7 @@ RED_MIN_PIXELS = 200
 RED_MIN_SHARE = 0.2          # percent of lit pixels
 GOLD_RATIO = 3.0
 GOLD_MARGIN_PTS = 2.0
+BASELINE_RATIO = 1.6        # a frame may sit this far above its family's accepted rows
 HUE_TOLERANCE_DEG = 10.0
 
 
@@ -94,11 +95,39 @@ def metrics(path):
                 gold_share=100.0 * float(gold.sum()) / n)
 
 
-def check(family, frames, sprite):
-    """Per-frame verdicts for a row against the family's sprite. Returns (ok, report)."""
+def baseline(family, repo_root):
+    """The gold share an accepted row of this family measured, or None.
+
+    The sprite is a weapon on a plain plate; a delivered frame is a character wearing gold fracture
+    lines on the armour by design. Measured on shadow_blade RUN: the sprite carries 0.04 percent and
+    the frames carry 1.5 to 1.8, so a sprite-only floor of 2.04 percent would pass them by 0.2 and
+    fail the first frame whose armour catches a little more light. The sprite still decides whether
+    the family's blade has any gold at all; the accepted row decides how much gold a correct frame
+    of this character carries.
+    """
+    import json, os
+    path = os.path.join(repo_root, "NERO", "weapons", family, "material_baseline.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def check(family, frames, sprite, repo_root=None):
+    """Per-frame verdicts for a row against the family's sprite and its accepted baseline."""
     ref = metrics(sprite)
     out = dict(family=family, sprite=ref, frames=[], ok=True, failures=[])
     threshold = max(GOLD_RATIO * ref['gold_share'], ref['gold_share'] + GOLD_MARGIN_PTS)
+    base = baseline(family, repo_root) if repo_root else None
+    out['baseline'] = base
+    if base and base.get('gold_share_max') is not None:
+        threshold = max(threshold, BASELINE_RATIO * float(base['gold_share_max']))
+        out['calibration'] = (f"floor raised to {threshold:.2f} percent by the family baseline: "
+                              f"{base['gold_share_max']} percent measured on {base.get('source_row')}")
+    else:
+        out['calibration'] = ("sprite-only floor: no accepted row recorded for this family yet, so "
+                             "the floor does not yet allow for the gold the costume carries")
     out['gold_threshold'] = threshold
     if ref['red_px'] < RED_MIN_PIXELS or ref['red_share'] < RED_MIN_SHARE:
         out['ok'] = False

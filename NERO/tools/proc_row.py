@@ -68,7 +68,7 @@ def run(fam, anim, master):
     if len(frames)==n:
         F.sheet(frames,sheet); F.contact(frames,f"{WORK}/contact_{fam}_{anim}.png")
     sprite=f"{REPO}/NERO/weapons/{fam}/t1/weapon_{fam}_t1_sprite_v01.png"
-    bm_ok,bm=BM.check(fam,[x['path'] for x in nums if 'path' in x],sprite)
+    bm_ok,bm=BM.check(fam,[x['path'] for x in nums if 'path' in x],sprite,repo_root=REPO)
     ok=ok and bm_ok
     res={"family":fam,"animation":anim,"frames":n,"sheet":sheet,"all_passed":ok,
          "blade_material":bm,"per_frame":nums}
