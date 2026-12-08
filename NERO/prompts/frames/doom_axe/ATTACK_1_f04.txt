@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Doom Axe ATTACK_1, frame 4 of 6
-Limb spec 00f2ca29cb60 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec d7f4bfbe1ad0 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second

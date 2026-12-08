@@ -517,6 +517,34 @@ def containment_failures(tag, s, family, anim):
     return out
 
 
+def inherited_grip(family):
+    """Rows whose grip line is inherited from another family's measurement: (anim, source, note)."""
+    fam = (_STANCE.get("families") or {}).get(family) or {}
+    out = []
+    for anim, v in (fam.get("animations") or {}).items():
+        if not isinstance(v, dict) or not v.get("inherits"):
+            continue
+        if "grip" in ((stance(family, anim) or {}).get("values") or {}):
+            out.append((anim, v["inherits"], v.get("grip_unverified")))
+    return out
+
+
+def inheritance_failures(family):
+    """An inherited grip line is a warning until the family measures its own weapon, and a failure after.
+
+    Silent inheritance of a measured line onto an unmeasured weapon is the same fault as a rear hand past
+    the butt spike: it passes every number check because the numbers came from a different weapon.
+    """
+    out = []
+    for anim, src, note in inherited_grip(family):
+        if haft_extent(family) is None:
+            continue
+        out.append(f"{family} {anim}: grip line still inherited from {src} while {family} now records its "
+                   f"own {haft_extent(family):.0f} px extent; re-derive the pair from this weapon's own "
+                   f"measurement instead of carrying the other family's")
+    return out
+
+
 def containment_report(families=None):
     """One line per family: how containment was measured, or why it could not be."""
     out = []
@@ -536,8 +564,12 @@ def containment_report(families=None):
             continue
         ext = haft_extent(fam)
         if ext is None:
+            note = ""
+            for anim, src, why in inherited_grip(fam):
+                note = (f"; its {anim} row inherits {src}'s measured grip line unverified, because "
+                        f"{fam} has no haft length of its own")
             out.append(f"{fam}: NOT MEASURED - no haft_px or hilt_px recorded, so hand containment "
-                       f"cannot be evaluated")
+                       f"cannot be evaluated{note}")
         else:
             out.append(f"{fam}: measured on the haft, {ext:.0f} px long, one gauntlet "
                        f"{GAUNTLET_PX:.0f} px inset at each end")
@@ -1080,7 +1112,7 @@ def edge_faces(anim):
 
 def gates(anim, frames, family):
     """Everything that has to hold before a row is generated. Returns a list of failures."""
-    out = []
+    out = inheritance_failures(family)
     specs = [frame_spec(anim, frames, family, i) for i in range(frames)]
     floor = int(profile(anim, family)["floor"])
     hands = int(profile(anim, family)["hands"])

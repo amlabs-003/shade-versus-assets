@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Twin Fangs SPECIAL_ATTACK, frame 10 of 10
-Limb spec ffa385952f68 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec ec6467cf0628 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
