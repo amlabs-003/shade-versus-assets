@@ -136,7 +136,7 @@
       "video": "video/block.mp4"
     },
     "jump": {
-      "frames": 1,
+      "frames": 6,
       "fps": 12,
       "loop": false,
       "hold_last_frame": false,
@@ -254,12 +254,13 @@
   },
   "pack_complete": false,
   "status": {
-    "as_of": "2026-12-08 07:31 EET",
-    "frames_placed": 44,
+    "as_of": "2026-12-08 08:16 EET",
+    "frames_placed": 49,
     "frames_expected": 80,
     "animations_complete": [
       "attack_1",
-      "attack_2"
+      "attack_2",
+      "jump"
     ],
     "animations_partial": [
       "idle",
@@ -267,7 +268,6 @@
       "run",
       "hit",
       "block",
-      "jump",
       "special_attack"
     ],
     "animations_not_started": [
@@ -335,15 +335,9 @@
       },
       "jump": {
         "expected_frames": 6,
-        "present_frames": 1,
-        "complete": false,
-        "missing_slots": [
-          "02",
-          "03",
-          "04",
-          "05",
-          "06"
-        ]
+        "present_frames": 6,
+        "complete": true,
+        "missing_slots": []
       },
       "special_attack": {
         "expected_frames": 10,
@@ -409,10 +403,9 @@
       "sheets": "animations/<anim>.png not built",
       "contact_sheets": "contact/<anim>_contact.jpg not built",
       "videos": "video/<anim>.mp4 not built",
-      "readme": "README.txt not written",
-      "zip": "pack zip not built"
+      "readme": "README.txt written",
+      "zip": "release zip not built"
     },
-    "blocked_by": "daily image limit reached (210 per day); resets at the user's local midnight",
-    "note": "Frames only. Do not treat this pack as playable: no base layers, no effect sprites, no sheets, no videos, and 4 of 13 animations have not started."
+    "note": "Frames only. Do not treat this pack as playable: no base layers, no effect sprites, no sheets, no videos."
   }
 }
