@@ -46,8 +46,17 @@ FULL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prom
 # 2026-12-08 and nothing longer has been tried. Both clauses together put the doom_axe idle row over
 # that, so the idle sentence was trimmed instead of the limit being raised: "haft running forward"
 # became "haft forward", "the" left "at or above shoulder line", and "gripping" left the hand, which
-# the Grip clause already states. The longest compact file is now 1811 characters.
-LIMIT = 1812
+# the Grip clause already states.
+#
+# That trimming is what dropped the second hand from the doom_axe IDLE row on 2026-12-09: the compact
+# sentence said "hand in front of the shoulder" while the full prompt and the Grip clause both said
+# both hands, and the lane drew the sentence. The limit is a property of the meta.ai composer, not of
+# the frame, so it is now a route limit that is reported rather than a reason to drop a property: the
+# compact prompt carries every property the full prompt states (enforced by compact_audit at build
+# time), and a route whose composer is shorter than the prompt says so out loud. The platform image
+# route took a 2265-character prompt on the same night, so it is not the binding route.
+META_LIMIT = 1812
+LIMIT = META_LIMIT
 
 # The carry is stated in body units because a pixel coordinate is a number the lane ignores: the weapon
 # head's x in the prompt failed to hold the row's horizontal twice on 2026-12-08 while a landmark fixed
@@ -304,13 +313,38 @@ def read_full_values(fam_id, anim, i):
     raise SystemExit(f"no LIMB SPEC line in {rel}")
 
 
-def compact_prompt(fam_id, anim, frames, i, v, wx_row=None):
+def read_full_prose(fam_id, anim, i):
+    """The prose facts the full prompt states outside its LIMB SPEC line: pose phase and reach.
+
+    The pose phase (POSE: contact) is the frame's place in the row and the reach is the weapon's
+    length in pixels; both were dropped by the compaction and neither is derivable from the numbers
+    the compact prompt prints, so both are read from the full prompt and carried.
+    """
+    path = _full_path(fam_id, anim, i)
+    pose, reach, mass = None, None, None
+    with open(path) as fh:
+        for line in fh:
+            m = re.match(r"POSE: (.+)$", line.strip())
+            if m:
+                pose = m.group(1).strip()
+            m = re.search(r"Reach is (\d+) px, mass ([a-z \-]+)", line)
+            if m:
+                reach, mass = m.group(1), m.group(2).strip()
+    if pose is None:
+        raise SystemExit(f"{os.path.relpath(path)}: no POSE line")
+    if reach is None:
+        raise SystemExit(f"{os.path.relpath(path)}: no Reach line")
+    return {"pose": pose, "reach": reach, "mass": mass}
+
+
+def compact_prompt(fam_id, anim, frames, i, v, wx_row=None, prose=None):
     """Render one compact prompt from `v`, the parsed LIMB SPEC line of the full prompt.
 
     Prose that is not a pose number still comes from the family and animation data: the fixed header,
     the grip clause, the blade edge rule and the two-word intent are the same in every frame of a row,
     so the full prompt states them once and the compact file repeats them from here.
     """
+    prose = prose or read_full_prose(fam_id, anim, i)
     two_hands = v["rear"] is not None
     head = (HEAD_PRE + grip_for(fam_id, 2 if two_hands else 1, v["lead"], v["rear"])
             + blade_for(fam_id, anim) + IDENTITY)
@@ -330,7 +364,7 @@ def compact_prompt(fam_id, anim, frames, i, v, wx_row=None):
 
     return (
         f"{head}\n"
-        f"{fam_id} {anim} f{i + 1}/{frames}: {intent_for(fam_id, anim)}. "
+        f"{fam_id} {anim} f{i + 1}/{frames} ({prose['pose']}): {intent_for(fam_id, anim)}. "
         f"{carry_for(fam_id, anim, i, wx_row or [])}\n"
         f"Limb (y is height above the ground line, x from the body centre): {hands}, "
         f"{ANGLE_LABEL.get(fam_id, 'haft')} {v['haft']:+.1f}deg; shoulders "
@@ -338,7 +372,8 @@ def compact_prompt(fam_id, anim, frames, i, v, wx_row=None):
         f"hip {v['hip']:.1f} knee {v['knee']:.1f} head {v['head']:+.1f}; "
         f"front foot {v['ff']}px back foot {v['fb']}px weight {v['weight']}; "
         f"{HEAD_LABEL.get(fam_id, 'weapon head')} x={v['wx']} y={v['wy']}, {travel}.\n"
-        f"Weapon: {SHORT_WEAPON[fam_id]}; glow {GLOW[fam_id]}. {WEAPON_MATCH[fam_id]}"
+        f"Weapon: {SHORT_WEAPON[fam_id]}; reach {prose['reach']} px, mass {prose['mass']}; "
+        f"glow {GLOW[fam_id]}. {WEAPON_MATCH[fam_id]}"
     )
 
 
@@ -391,6 +426,40 @@ def _parse_compact(line):
         wx=int(head.group(1)), wy=int(head.group(2)),
         travel=(int(travel.group(1)), int(travel.group(2))) if travel else None,
     )
+
+
+def _edge_phrase(fam_id, anim):
+    """The edge rule this animation needs, in the words the compact prompt must carry."""
+    if fam_id == "war_claws":
+        return None
+    return ("away from the body" if limb_spec.edge_faces(anim) == limb_spec.EDGE_AWAY
+            else "direction the figure faces")
+
+
+def _audit_all():
+    """Render every compact frame prompt and check it against its full prompt.
+
+    Returns the texts and the frames whose compact prompt lost a property or contradicts its own
+    Limb line. build() refuses to write when that list is not empty, which is the gate that stops a
+    shortened sentence from quietly disagreeing with its Grip clause ever again.
+    """
+    import compact_audit
+    texts, findings = {}, []
+    for fam in FAMILIES:
+        for anim, frames, *_ in D.ANIMATIONS:
+            wx_row = [read_full_values(fam, anim, k)["wx"] for k in range(frames)]
+            for i in range(frames):
+                v = read_full_values(fam, anim, i)
+                text = compact_prompt(fam, anim, frames, i, v, wx_row)
+                texts[(fam, anim, i)] = text
+                f = compact_audit.check_frame(
+                    fam=fam, anim=anim, i=i, frames=frames, v=v, compact=text,
+                    full=open(_full_path(fam, anim, i)).read(),
+                    angle_label=ANGLE_LABEL, head_label=HEAD_LABEL,
+                    edge_phrase=_edge_phrase(fam, anim))
+                if f["lost"] or f["contradicted"]:
+                    findings.append((fam, anim, i + 1, f))
+    return texts, findings
 
 
 def check():
@@ -449,18 +518,34 @@ def check():
 
 
 def build():
+    texts, findings = _audit_all()
+    if findings:
+        print("refusing to write: the compact prompt loses a property the full prompt states, "
+              "or contradicts its own Limb line")
+        for fam, anim, frame, f in findings[:20]:
+            for l in f["lost"]:
+                print(f"  {fam} {anim} f{frame}: lost {l['channel']} (expected {l['expected']!r})")
+            for c in f["contradicted"]:
+                print(f"  {fam} {anim} f{frame}: {c['detail']}")
+        if len(findings) > 20:
+            print(f"  ... and {len(findings) - 20} more frames")
+        raise SystemExit(1)
+
     n = 0
-    for fam in FAMILIES:
-        for anim, frames, *_ in D.ANIMATIONS:
-            d = os.path.join(OUT_ROOT, fam)
-            os.makedirs(d, exist_ok=True)
-            for i in range(frames):
-                wx_row = [read_full_values(fam, anim, k)["wx"] for k in range(frames)]
-                text = compact_prompt(fam, anim, frames, i, read_full_values(fam, anim, i), wx_row)
-                with open(os.path.join(d, f"{anim}_f{i + 1:02d}.txt"), "w") as fh:
-                    fh.write(text + "\n")
-                n += 1
-    print(f"compact frame prompts written: {n}, every number parsed from prompts/frames")
+    for (fam, anim, i), text in sorted(texts.items()):
+        d = os.path.join(OUT_ROOT, fam)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, f"{anim}_f{i + 1:02d}.txt"), "w") as fh:
+            fh.write(text + "\n")
+        n += 1
+    over = sorted(((len(t), f"{fam} {anim} f{i + 1}") for (fam, anim, i), t in texts.items()
+                   if len(t) > META_LIMIT), reverse=True)
+    print(f"compact frame prompts written: {n}, every property the full prompt states, "
+          f"checked frame by frame against prompts/frames")
+    print(f"longer than the meta.ai composer's {META_LIMIT} characters: {len(over)} frames"
+          + (f", longest {over[0][0]} ({over[0][1]})" if over else "")
+          + ("; the platform image route took 2265 characters on 2026-12-09, so those frames are "
+             "drawn there rather than shortened here" if over else ""))
 
 
 if __name__ == "__main__":
