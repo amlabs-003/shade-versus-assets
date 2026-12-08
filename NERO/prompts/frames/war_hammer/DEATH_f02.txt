@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for DEATH: stagger back, the War Hammer swinging loose, then collapse with it falling across the body
 
 POSE: stagger.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=162 y=408, rear hand x=198 y=211, hands a forearm apart on the haft, haft -10.4 degrees from vertical; near arm: shoulder +18.4 raised forward, elbow 75.2 flexed; far arm: shoulder +18.4, elbow 75.2; hip 20.0 flexed, knee 26.6 flexed, head pitched +6.6; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=149 px from the body centre line, y=477 px above the ground line, travelling +37 px horizontally and +37 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=162 y=408, rear hand x=198 y=211, hands a forearm apart on the haft, haft -10.4 degrees from vertical; near arm: shoulder +18.4 raised forward, elbow 75.2 flexed; far arm: shoulder +18.4, elbow 75.2; hip 20.0 flexed, knee 26.6 flexed, head pitched +6.6; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=149 px from the body centre line, y=477 px above the ground line, travelling +37 px horizontally and +37 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

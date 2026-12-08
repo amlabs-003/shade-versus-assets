@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for DEATH: stagger back, the Doom Axe swinging loose, then collapse with it falling across the body
 
 POSE: knees buckle.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=206 y=450, rear hand x=223 y=251, hands a forearm apart on the haft, haft -4.8 degrees from vertical; near arm: shoulder +14.8 raised forward, elbow 84.4 flexed; far arm: shoulder +14.8, elbow 84.4; hip 25.0 flexed, knee 35.2 flexed, head pitched +2.2; front foot 52 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; weapon head at x=200 px from the body centre line, y=520 px above the ground line, travelling +40 px horizontally and +40 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=206 y=450, rear hand x=223 y=251, hands a forearm apart on the haft, haft -4.8 degrees from vertical; near arm: shoulder +14.8 raised forward, elbow 84.4 flexed; far arm: shoulder +14.8, elbow 84.4; hip 25.0 flexed, knee 35.2 flexed, head pitched +2.2; front foot 52 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; weapon head at x=200 px from the body centre line, y=520 px above the ground line, travelling +40 px horizontally and +40 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

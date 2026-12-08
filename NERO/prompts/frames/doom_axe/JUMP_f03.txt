@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for JUMP: crouch with the Doom Axe pulled in close, then launch keeping the far end clear of the ground
 
 POSE: rise.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=224 y=615, rear hand x=211 y=415, hands a forearm apart on the haft, haft +3.6 degrees from vertical; near arm: shoulder +39.7 raised forward, elbow 75.0 flexed; far arm: shoulder +39.7, elbow 75.0; hip 27.5 flexed, knee 39.6 flexed, head pitched +1.8; front foot 56 px ahead of the body centre line, back foot -56 px behind it, weight over the front foot; weapon head at x=228 px from the body centre line, y=685 px above the ground line, travelling +55 px horizontally and +41 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=224 y=615, rear hand x=211 y=415, hands a forearm apart on the haft, haft +3.6 degrees from vertical; near arm: shoulder +39.7 raised forward, elbow 75.0 flexed; far arm: shoulder +39.7, elbow 75.0; hip 27.5 flexed, knee 39.6 flexed, head pitched +1.8; front foot 56 px ahead of the body centre line, back foot -56 px behind it, weight over the front foot; weapon head at x=228 px from the body centre line, y=685 px above the ground line, travelling +55 px horizontally and +41 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

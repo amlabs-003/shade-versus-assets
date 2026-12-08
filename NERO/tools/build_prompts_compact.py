@@ -34,7 +34,7 @@ import nero_data as D
 
 OUT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "compact", "frames")
 
-LIMIT = 1300
+LIMIT = 1450
 
 FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
 
@@ -46,13 +46,12 @@ HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white 
             "no mask. "
             "Hands: black plated gauntlets, gold fracture lines, fingers segmented, no bare skin. ")
 
-AXE_GRIP_TWO = ("Grip: both hands closed around the haft, haft behind the fingers and in front of the "
-                "palm, every finger curled over the front, both thumbs on the near side, axe head below "
-                "both hands with clear space between the lower hand and the head, never a hand open or "
-                "beside the weapon, never the haft crossing a palm. ")
-AXE_GRIP_ONE = ("Grip: one hand closed around the haft under the head, haft behind the fingers and in "
-                "front of the palm, every finger curled over the front, thumb on the near side, never a "
-                "hand open or beside the weapon, never the haft crossing a palm. ")
+AXE_GRIP_TWO = ("Grip: both hands closed on the haft, haft in front of the palms behind the "
+                "fingers, thumbs on the near side, hands about a forearm apart, head clear of the "
+                "hands, no open hand, the haft never crossing a palm. ")
+AXE_GRIP_ONE = ("Grip: one hand closed on the haft just under the head, haft in front of the palm "
+                "behind the fingers, thumb on the near side, the other hand empty and off the "
+                "weapon. ")
 CLAW_GRIP = ("Grip: both hands open, each claw assembly strapped to its own hand and forearm, three "
              "blades past the fingers, nothing gripped in a fist. ")
 STAFF_GRIP = ("Grip: both hands closed around the central grip, one end forward and one behind, neither "
@@ -61,8 +60,8 @@ STAFF_GRIP = ("Grip: both hands closed around the central grip, one end forward 
 BLADE_TRAVEL = ("Blade: edge faces the direction the figure faces, right of frame, spine "
                 "toward the body. ")
 # a resting blade cannot lead the direction of travel: it faces up and away from the body
-BLADE_AWAY = ("Blade: edge faces up and away from the body, never toward the neck or the back of the "
-              "head. ")
+BLADE_AWAY = ("Blade: edge up and away from the body, never toward the neck or the back of "
+              "the head. ")
 BLADE_CLAW = ("Blade: the blades point the way the hand faces, never through the palm. ")
 IDENTITY = ("Identity: black plate, gold cracks, red near rim, violet far rim, spiked "
             "pauldron, shins, torn skirt.")
@@ -81,6 +80,12 @@ def blade_for(fam_id, anim):
         return BLADE_CLAW
     return BLADE_AWAY if limb_spec.edge_faces(anim) == limb_spec.EDGE_AWAY else BLADE_TRAVEL
 
+
+# The idle pose in plain words. The lane cannot read coordinates, so the pose is stated as a
+# sentence and the numbers only confirm it.
+IDLE_REST_WORDS = ("shoulder rest: head behind the shoulder at or above the shoulder line, "
+                   "gripping hand in front of the shoulder at chest height, haft running forward "
+                   "and down to a butt in front of the hip, one haft, one head, one butt")
 
 # two to four words of intent per animation, so the numbers land in the right shape
 INTENT = {
@@ -101,10 +106,10 @@ INTENT = {
 
 # the axe and hammer idle on the shoulder, the claws and the staff do not, so their intent differs
 INTENT_FAM = {
-    "doom_axe": {"IDLE": "shoulder rest, butt forward and low",
+    "doom_axe": {"IDLE": IDLE_REST_WORDS,
                  "WALK": "guard lower, head up", "RUN": "guard lower, head forward",
                  "ATTACK_1": "diagonal chop", "SPECIAL_ATTACK": "charged cleave, full body"},
-    "war_hammer": {"IDLE": "shoulder rest, butt forward and low",
+    "war_hammer": {"IDLE": IDLE_REST_WORDS,
                    "WALK": "guard lower, head up", "RUN": "guard lower, head forward",
                    "ATTACK_1": "overhead slam", "ATTACK_2": "horizontal swing, hips rotated",
                    "SPECIAL_ATTACK": "charged slam, full body"},
@@ -156,7 +161,8 @@ def compact_prompt(fam_id, anim, frames, i):
     return (
         f"{head}\n"
         f"{fam_id} {anim} f{i + 1}/{frames}: {intent_for(fam_id, anim)}.\n"
-        f"Limb: {hands}, {ANGLE_LABEL.get(fam_id, 'haft')} {spec['haft']:+.1f}deg; shoulders "
+        f"Limb (y is height above the ground line, x from the body centre): {hands}, "
+        f"{ANGLE_LABEL.get(fam_id, 'haft')} {spec['haft']:+.1f}deg; shoulders "
         f"+{spec['sh']:.1f}/+{spec['fsh']:.1f} elbows {spec['el']:.1f}/{spec['fel']:.1f}; "
         f"hip {spec['hip']:.1f} knee {spec['knee']:.1f} head {spec['head']:+.1f}; "
         f"front foot {spec['ff']}px back foot {spec['fb']}px weight {spec['weight']}; "
@@ -262,7 +268,7 @@ def check():
             full_line = re.search(r"LIMB SPEC.*", full).group(0)
             a = _parse_full(full_line)
             comp = compact_prompt(fam, anim, frames, i)
-            b = _parse_compact(re.search(r"Limb: .*", comp).group(0))
+            b = _parse_compact(re.search(r"Limb[ (:].*", comp).group(0))
             if a != b:
                 worst += 1
         lens = [len(compact_prompt(fam, anim, frames, i)) for i in range(frames)]

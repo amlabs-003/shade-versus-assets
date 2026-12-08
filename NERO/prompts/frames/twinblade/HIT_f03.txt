@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for HIT: rotation broken, weapon dipping
 
 POSE: recover.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=378 y=537, rear hand x=387 y=337, hands a forearm apart on the haft, haft -2.6 degrees from vertical; near arm: shoulder +30.0 raised forward, elbow 60.8 flexed; far arm: shoulder +30.0, elbow 60.8; hip 6.4 flexed, knee 14.7 flexed, head pitched -7.3; front foot 31 px ahead of the body centre line, back foot -32 px behind it, weight over the back foot; weapon head at x=375 px from the body centre line, y=607 px above the ground line, travelling -134 px horizontally and -117 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=378 y=537, rear hand x=387 y=337, hands a forearm apart on the haft, haft -2.6 degrees from vertical; near arm: shoulder +30.0 raised forward, elbow 60.8 flexed; far arm: shoulder +30.0, elbow 60.8; hip 6.4 flexed, knee 14.7 flexed, head pitched -7.3; front foot 31 px ahead of the body centre line, back foot -32 px behind it, weight over the back foot; weapon head at x=375 px from the body centre line, y=607 px above the ground line, travelling -134 px horizontally and -117 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

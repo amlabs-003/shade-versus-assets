@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for FALL: airborne with the Doom Axe held back and braced, ready to land in guard
 
 POSE: drop.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=160 y=530, rear hand x=160 y=330, hands a forearm apart on the haft, haft +0.0 degrees from vertical; near arm: shoulder +34.0 raised forward, elbow 58.0 flexed; far arm: shoulder +34.0, elbow 58.0; hip 13.0 flexed, knee 22.0 flexed, head pitched -1.0; front foot 48 px ahead of the body centre line, back foot -48 px behind it, weight over the front foot; weapon head at x=160 px from the body centre line, y=600 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=160 y=530, rear hand x=160 y=330, hands a forearm apart on the haft, haft +0.0 degrees from vertical; near arm: shoulder +34.0 raised forward, elbow 58.0 flexed; far arm: shoulder +34.0, elbow 58.0; hip 13.0 flexed, knee 22.0 flexed, head pitched -1.0; front foot 48 px ahead of the body centre line, back foot -48 px behind it, weight over the front foot; weapon head at x=160 px from the body centre line, y=600 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

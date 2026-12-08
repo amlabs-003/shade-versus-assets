@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for ATTACK_2: crossing slash with distinct left and right paths
 
 POSE: anticipation.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=167 y=682, rear hand x=192 y=484, hands a forearm apart on the haft, haft -7.3 degrees from vertical; near arm: shoulder +44.4 raised forward, elbow 84.7 flexed; far arm: shoulder +29.9, elbow 95.3; hip 14.4 flexed, knee 22.2 flexed, head pitched +1.1; front foot 55 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; weapon head at x=158 px from the body centre line, y=751 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=167 y=682, rear hand x=192 y=484, hands a forearm apart on the haft, haft -7.3 degrees from vertical; near arm: shoulder +44.4 raised forward, elbow 84.7 flexed; far arm: shoulder +29.9, elbow 95.3; hip 14.4 flexed, knee 22.2 flexed, head pitched +1.1; front foot 55 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; weapon head at x=158 px from the body centre line, y=751 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

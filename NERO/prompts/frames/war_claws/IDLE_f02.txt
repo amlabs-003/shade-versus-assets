@@ -7,7 +7,7 @@ full body from head to feet.
 Animation context for IDLE: close-range guarded pose with both claws visible, hands open
 
 POSE: breath in.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint: lead hand x=114 y=631, rear hand x=141 y=433, hands a forearm apart on the haft, haft -7.9 degrees from vertical; near arm: shoulder +15.0 raised forward, elbow 94.1 flexed; far arm: shoulder +25.1, elbow 110.5; hip 10.1 flexed, knee 13.7 flexed, head pitched +6.1; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=104 px from the body centre line, y=700 px above the ground line, travelling +10 px horizontally and +10 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=114 y=631, rear hand x=141 y=433, hands a forearm apart on the haft, haft -7.9 degrees from vertical; near arm: shoulder +15.0 raised forward, elbow 94.1 flexed; far arm: shoulder +25.1, elbow 110.5; hip 10.1 flexed, knee 13.7 flexed, head pitched +6.1; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=104 px from the body centre line, y=700 px above the ground line, travelling +10 px horizontally and +10 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

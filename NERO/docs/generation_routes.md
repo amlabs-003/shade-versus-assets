@@ -269,3 +269,17 @@ spike. Two pointed ends named in two places is what the model satisfies by drawi
 axe over the shoulder plus a separate spiked shaft behind the legs, which three of six keeper frames
 came back with. The weapon line now describes one object, a single haft with the crescent head at one
 end and the butt at the far end of that same haft, and says the butt is not a second weapon.
+
+## Which way y runs
+
+One convention, and it caused a real misreading in the lane, so it is written down here:
+
+- Anything about the canvas runs down from the top: the canvas is 1024 tall, the sole sits on y=968,
+  the crown on y=68. Canvas y is the only value that runs downward.
+- Every limb-spec y, meaning the weapon head, the lead and rear hands and the shoulder line, is
+  height above the ground line, so it runs up from the sole. The shoulder line is 740, an idle head at
+  764 to 776 is above it, and the gripping hand at 646 to 668 is below it. Convert with
+  canvas_y = 968 - height_above_ground.
+
+The compact prompts say so in the limb line and the full prompts say it in the limb spec sentence, so
+neither route has to guess.

@@ -428,7 +428,7 @@ def limb_line(spec, i, frames, compact=False, family=None, anim=None):
         )
     return (
         "LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral "
-        f"joint: {hands}, haft {spec['haft']:+.1f} degrees from vertical; near arm: shoulder "
+        f"joint, every y measured up from the ground line: {hands}, haft {spec['haft']:+.1f} degrees from vertical; near arm: shoulder "
         f"+{spec['sh']:.1f} raised forward, elbow {spec['el']:.1f} flexed; far arm: shoulder "
         f"+{spec['fsh']:.1f}, elbow {spec['fel']:.1f}; hip {spec['hip']:.1f} flexed, knee "
         f"{spec['knee']:.1f} flexed, head pitched {spec['head']:+.1f}; front foot {spec['ff']} px "
