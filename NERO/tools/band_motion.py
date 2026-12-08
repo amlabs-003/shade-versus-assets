@@ -307,6 +307,14 @@ def verdict(row_class, res):
     out = {"class": row_class, "known": True, "derived_from": rules["derived_from"], "checks": [], "passes": True}
     for band, rule in rules["gated"].items():
         st = res.get(band, {})
+        if st.get("unavailable_frames"):
+            # a contaminated band is not judged at all: the mass rule already handles contamination,
+            # and widening a tolerance to cover it would do the same job twice
+            out["checks"].append({"band": band, "kind": "unjudged", "pass": False,
+                                  "unavailable": True, "contaminated_frames": st["unavailable_frames"],
+                                  "reason": "the band's mass leaves the row median on those frames, so something that is not the body is in it; the band is not judged rather than judged against a widened tolerance"})
+            out.setdefault("unjudged_bands", []).append(band)
+            continue
         if not st.get("available"):
             out["checks"].append({"band": band, "kind": "unjudged", "pass": False,
                                   "unavailable": True,

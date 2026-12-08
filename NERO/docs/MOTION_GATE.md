@@ -113,6 +113,30 @@ finding about the library rather than about two rows: the holds were drawn as sm
 also reported on 2026-12-09 that void_spear BLOCK clips on all four cells, so that row is failed
 twice over and for two different reasons.
 
+## Contamination is handled once, not twice
+
+A gated band whose mass leaves the row median on any frame is not judged on that row. The mass
+rule already handles contamination, and widening a tolerance to cover it would do the same job
+twice. A row whose only failing band is contaminated passes with the gap named; a row with no
+judged gated band is unjudged.
+
+Applying that rule dropped the judged set sharply: 5 pass, 8 pass with a named gap, 12 fail, 6
+unjudged, against 17 pass and 14 fail when contaminated bands were still judged. That is the rule
+working as written, and it also shows the 20 percent deviation threshold is too blunt at the row
+level: it was calibrated on two rows that barely move, and in a death or a jump the bands
+legitimately change mass by more than 20 percent as the figure compresses. Whether the threshold
+should be class-dependent, or the mass rule scoped to holds and locomotion, is open.
+
+## The weak link in the walk class
+
+The walk allowance is 6 percent of figure height: 3 percent from gait kinematics, doubled by
+judgement for skirt and plate. The first 3 percent is a measurement; the second is not. It should
+be revisited when a walk is genuinely redrawn, rather than hardened by being quoted.
+
+shadow_blade WALK fails the legs rule by 0.5 px on a clean band, which is 6.06 percent against the
+6 percent allowance. Main ruled on 2026-12-09 that the row passes, because a redraw spent on one
+hundredth of a percentage point would be spent on the doubled judgement rather than on the row.
+
 ## The lesson this gate exists to carry
 
 A gate calibrated only on accepted rows will pass whatever the accepted rows happened to be.
