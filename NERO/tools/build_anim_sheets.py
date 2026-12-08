@@ -48,7 +48,7 @@ def _selftest():
     frame, and fails a test written against the margin.
     """
     cases = ((FRAME - 2 * MARGIN, MARGIN, True), (FRAME - 2, 1, False),
-             (FRAME, 0, False), (1000, 12, True), (FRAME - 2 * MARGIN + 1, MARGIN, False))
+             (FRAME, 0, False), (984, MARGIN, True), (FRAME - 2 * MARGIN + 1, MARGIN, False))
     for w, left, want in cases:
         got = fits_cell(w, left)
         if got is not want:
