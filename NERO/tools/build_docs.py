@@ -44,6 +44,7 @@ def readme():
     a("    compatibility_matrix.json   all 600 form x armor x weapon combinations")
     a("  schemas/                      JSON Schema for each manifest")
     a("  docs/                         component breakdowns and production specs")
+    a("    generation_routes.md        browser generator verdict, and the limb-level frame prompt standard")
     a("  base/body/                    base body, face layer, hair layer")
     a("  armor/<family>/t<tier>/       showcase pose per set, component PNGs when built")
     a("  weapons/<family>/t<tier>/     weapon sprite per tier")

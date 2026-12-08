@@ -23,6 +23,7 @@ NERO/
     compatibility_matrix.json   all 600 form x armor x weapon combinations
   schemas/                      JSON Schema for each manifest
   docs/                         component breakdowns and production specs
+    generation_routes.md        browser generator verdict, and the limb-level frame prompt standard
   base/body/                    base body, face layer, hair layer
   armor/<family>/t<tier>/       showcase pose per set, component PNGs when built
   weapons/<family>/t<tier>/     weapon sprite per tier
