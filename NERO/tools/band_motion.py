@@ -67,6 +67,9 @@ BAND_FRACTIONS = (
     ("legs", 0.55, 1.00),
 )
 MAX_ALIGN_PX = 160
+# The one measure every limit in this file is written against.
+MEASURE = ("band centroid on the body box of frames aligned to the body silhouette by translation only, "
+           "figure height as the denominator, adjacent frames only")
 PRIMARY = "hips"
 GATED_BANDS = ("hips", "legs")
 MASS_DEVIATION = 0.20
@@ -89,71 +92,73 @@ MASS_GUARD_GATES = False
 CLASS_RULES = {
     "idle": {
         "gated": {
-            "legs": {"max_step_px": 5, "reason": "the feet are planted in an idle, so the legs do not move at all; 5 px is measurement noise on a 900 px figure"},
-            "hips": {"max_step_px": 5, "reason": "the body's weight does not shift in an idle"},
+            "legs": {"max_step_fraction": 0.006, "reason": "the feet are planted in an idle, so the legs do not move at all",
+                     "source": "requirement of the animation, with the number taken from the noise floor: 5 px on the 900 px figure it was first measured on, which is 0.0056 of stature. Restated as a fraction because the 900 px figure is retired and a pixel limit on a row of a different height is not the same requirement"},
+            "hips": {"max_step_fraction": 0.006, "reason": "the body's weight does not shift in an idle",
+                     "source": "same as the legs: the requirement, with the noise floor as its size"},
         },
         "counted": {
-            "head": {"max_reversals": 1, "reason": "a breath goes out and comes back, which is one direction change"},
-            "shoulder": {"max_reversals": 1, "reason": "same as the head: the breath carries the shoulder with it"},
+            "head": {"max_reversals": 1, "reason": "a breath goes out and comes back, which is one direction change", "source": "requirement of the animation: one breath, one direction change"},
+            "shoulder": {"max_reversals": 1, "reason": "same as the head: the breath carries the shoulder with it", "source": "requirement of the animation, as the head"},
         },
         "derived_from": "the requirement of the animation, not from any shipped row. An idle whose legs move is not an idle with a tolerance problem",
     },
     "walk": {
         "gated": {
-            "hips": {"max_step_fraction": 0.06, "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"},
-            "legs": {"max_step_fraction": 0.06, "reason": "same basis: the legs band follows the hips in a walk"},
+            "hips": {"max_step_fraction": 0.06, "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double", "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"},
+            "legs": {"max_step_fraction": 0.06, "reason": "same basis: the legs band follows the hips in a walk", "source": "gait kinematics, doubled for the silhouette"},
         },
         "counted": {},
         "derived_from": "gait kinematics doubled for the silhouette, not calibrated on a row. The 30 px band it replaces was calibrated on doom_axe WALK at 22.6 px on a 900 px figure, which is the quietest walk in the library",
     },
     "run": {
         "gated": {
-            "hips": {"max_step_fraction": 0.10, "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"},
-            "legs": {"max_step_fraction": 0.10, "reason": "same basis"},
+            "hips": {"max_step_fraction": 0.10, "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk", "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"},
+            "legs": {"max_step_fraction": 0.10, "reason": "same basis", "source": "gait kinematics, doubled; provisional"},
         },
         "counted": {},
         "derived_from": "gait kinematics doubled for the silhouette; provisional until run rows are measured against it",
     },
     "attack": {
         "gated": {
-            "hips": {"max_step_fraction": 0.25, "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"},
-            "legs": {"max_step_fraction": 0.25, "reason": "same basis: the stance drives the swing"},
+            "hips": {"max_step_fraction": 0.25, "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation", "source": "the reach of a body-driven swing: convention, not measured on a row"},
+            "legs": {"max_step_fraction": 0.25, "reason": "same basis: the stance drives the swing", "source": "convention, as the hips band"},
         },
         "counted": {},
         "derived_from": "the reach of a body-driven swing, not a row",
     },
     "death": {
         "gated": {},
-        "box": {"max_reversals": 1, "reason": "a death goes down and stays down: one settle, and no direction change after it"},
+        "box": {"max_reversals": 1, "reason": "a death goes down and stays down: one settle, and no direction change after it", "source": "requirement of the animation"},
         "band_centroids": "not applicable",
         "derived_from": "the requirement of the animation: death moves down and ends still. The body redistributes its mass, so a band centroid is measuring the animation rather than a defect; direction and reversal count of the figure box are the instrument that follows the whole body",
     },
 
     "get_up": {
         "gated": {},
-        "box": {"max_reversals": 1, "reason": "a get-up is the mirror of a death: one direction up, one settle"},
+        "box": {"max_reversals": 1, "reason": "a get-up is the mirror of a death: one direction up, one settle", "source": "requirement of the animation"},
         "band_centroids": "not applicable",
         "derived_from": "the requirement of the animation: one direction upward. The body redistributes, so the figure box is the instrument and a band centroid is not",
     },
 
     "jump": {
         "gated": {},
-        "box": {"max_reversals": 2, "reason": "up then down is one reversal; two allows the take-off and landing settle"},
+        "box": {"max_reversals": 2, "reason": "up then down is one reversal; two allows the take-off and landing settle", "source": "requirement of the animation, with the take-off and landing settle allowed by convention"},
         "band_centroids": "not applicable",
         "derived_from": "the requirement of the animation: up then down, one arc, and the one animation where large vertical travel is correct. A band centroid is not the instrument for a body that leaves the ground",
     },
 
     "fall": {
         "gated": {},
-        "box": {"max_reversals": 1, "reason": "a fall is one direction down"},
+        "box": {"max_reversals": 1, "reason": "a fall is one direction down", "source": "requirement of the animation"},
         "band_centroids": "not applicable",
         "derived_from": "the requirement of the animation: one direction down, feet off the ground. The body is redistributing, so the figure box is the instrument and a band centroid is not",
     },
 
     "hit": {
         "gated": {
-            "hips": {"max_reversals": 1, "reason": "a hit is one displacement and a return: exactly one direction change"},
-            "legs": {"max_reversals": 1, "reason": "same"},
+            "hips": {"max_reversals": 1, "reason": "a hit is one displacement and a return: exactly one direction change", "source": "requirement of the animation"},
+            "legs": {"max_reversals": 1, "reason": "same", "source": "requirement of the animation"},
         },
         "counted": {},
         "partial_ok": True,
@@ -161,18 +166,18 @@ CLASS_RULES = {
     },
     "block": {
         "gated": {
-            "hips": {"max_step_fraction": 0.03, "reason": "a block is a hold with the feet planted: the weight shifts inside a guard, a small share of the figure, and the amplitude is what distinguishes it from idle"},
-            "legs": {"max_step_fraction": 0.03, "reason": "same: planted"},
+            "hips": {"max_step_fraction": 0.03, "reason": "a block is a hold with the feet planted: the weight shifts inside a guard, a small share of the figure, and the amplitude is what distinguishes it from idle", "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"},
+            "legs": {"max_step_fraction": 0.03, "reason": "same: planted", "source": "requirement of the animation: planted"},
         },
-        "counted": {"hips": {"max_reversals": 1, "reason": "one small settle, no oscillation"}},
+        "counted": {"hips": {"max_reversals": 1, "reason": "one small settle, no oscillation", "source": "requirement of the animation: one settle"}},
         "derived_from": "the requirement of the animation: a hold, not a move",
     },
     "victory": {
         "gated": {
-            "hips": {"max_step_fraction": 0.08, "reason": "a victory is a hold with the feet planted but a larger gesture than a block, so the same rule with a bigger amplitude"},
-            "legs": {"max_step_fraction": 0.08, "reason": "same"},
+            "hips": {"max_step_fraction": 0.08, "reason": "a victory is a hold with the feet planted but a larger gesture than a block, so the same rule with a bigger amplitude", "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"},
+            "legs": {"max_step_fraction": 0.08, "reason": "same", "source": "requirement of the animation: planted, larger gesture"},
         },
-        "counted": {"hips": {"max_reversals": 1, "reason": "one settle into the pose"}},
+        "counted": {"hips": {"max_reversals": 1, "reason": "one settle into the pose", "source": "requirement of the animation: one settle"}},
         "derived_from": "the requirement of the animation: a hold whose amplitude is larger than a block's and larger than an idle's",
     },
 }
@@ -900,6 +905,42 @@ def report(path, frames, loop=True):
         st["canvas"] = canvas_of(path, frames)
         out[name] = st
     return out
+
+
+
+def limits_table():
+    """One table of class limits, in one unit, against one named measure.
+
+    Every limit is a fraction of the figure height or a reversal count, never a pixel count, so the
+    same table applies to a row of any height. The measure it is applied to is named in MEASURE.
+    """
+    rows = []
+    for cls, rules in CLASS_RULES.items():
+        for band, rule in rules.get("gated", {}).items():
+            kind = ("step fraction of figure height" if "max_step_fraction" in rule
+                    else "reversals" if "max_reversals" in rule else "unknown")
+            value = rule.get("max_step_fraction", rule.get("max_reversals"))
+            rows.append({"class": cls, "band": band, "kind": kind, "limit": value,
+                         "source": rule.get("source", "UNSTATED"), "measure": MEASURE})
+        for band, rule in rules.get("counted", {}).items():
+            rows.append({"class": cls, "band": band, "kind": "reversals",
+                         "limit": rule.get("max_reversals"), "source": rule.get("source", "UNSTATED"),
+                         "measure": MEASURE})
+        if "box" in rules:
+            rows.append({"class": cls, "band": "figure box", "kind": "reversals",
+                         "limit": rules["box"].get("max_reversals"),
+                         "source": rules["box"].get("source", "UNSTATED"), "measure": MEASURE})
+    return rows
+
+
+def limits_markdown():
+    rows = limits_table()
+    out = ["| class | band | quantity | limit | source |", "| --- | --- | --- | --- | --- |"]
+    for r in rows:
+        out.append("| %s | %s | %s | %s | %s |" % (r["class"], r["band"], r["kind"], r["limit"], r["source"]))
+    out.append("")
+    out.append("Measure: " + MEASURE)
+    return "\n".join(out)
 
 
 def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
