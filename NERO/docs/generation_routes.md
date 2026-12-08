@@ -76,6 +76,31 @@ Two prompt requirements before a run on this route:
 2. Ask for a thin rim light, one or two pixels. Unqualified, the rim wraps thicker and brighter than
    the delivered sheets and no longer matches their edge weight.
 
+## What each route can actually deliver, measured 2026-12-08
+
+Muse is the main route and the only one with volume: two images per window, a window of about 35
+minutes, three to four an hour. It produced every delivered row tonight. It took the reference template
+on every one of them, and at 18:07 it began refusing anything carrying an attachment, which is being
+isolated separately.
+
+FLUX.1 Kontext on the public Hugging Face Space works and it genuinely edits rather than drawing again:
+on a test the body silhouette came back at 0.995 IoU with the hand still on the haft, at about 35
+seconds a frame. Its ceiling is the whole story. The ZeroGPU allowance is two minutes of GPU per
+unauthenticated visitor per rolling 24 hours, five minutes on a free account and forty on PRO. At about
+30 seconds of GPU an edit that is four edits anonymous, ten on a free account and eighty on PRO, and
+the allowance is counted per IP across every ZeroGPU Space, so it is one pool rather than one pool per
+Space. A route for a single reference-quality edit, not for a pack.
+
+Pollinations' free host is text-to-image only: it silently ignores a reference image and a model
+override, and its image-to-image needs a bearer key. The Spaces that run off ZeroGPU and take an image
+in are all gated behind a login or the visitor's own API key.
+
+So the volume comes from Muse, a one-off edit can come from Kontext, and nothing free and anonymous
+produces a pack. Kontext frames come back as 1024 square WebP, and the repair and the matte take them
+without a change: six lossy WebP frames of a delivered row matte to the same 84.88 percent transparent
+as the PNGs with a mean alpha difference of 0.067, and the repair runs all six with no refusal. The
+weapon's own scale drifts under instruction on that route, which is what the repair step exists for.
+
 ## The reference image is not what holds identity
 
 On the browser route the magenta-backed reference uploaded successfully, and the output was still
