@@ -71,10 +71,7 @@ IDENTITY = CM.identity_paragraph()
 BUILD = CM.build_paragraph()
 CHARACTER_LOCK = CM.lock_paragraph()
 
-CANVAS = """Canvas: 1024x1024. The whole figure from the crown to the soles of both feet, and the whole
-weapon including its outermost point, sit inside the middle eighty percent of the canvas: at least 102 px of
-white margin on every one of the four sides, no part of the subject touching or crossing the edge. One
-subject only, nothing from another pose or another variant anywhere in the image."""
+CANVAS = WM.canvas_clause()
 
 def write(rel, text):
     p = os.path.join(PROMPTS, rel)

@@ -1,7 +1,7 @@
 NERO gameplay frame, one pose only: Void Spear JUMP, frame 5 of 6
 Limb spec a1baf72c84ec (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
-Weapon block 3b745aedad25 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
+Weapon block 4098c14837ca (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -42,5 +42,4 @@ border. The subject is lit so its edges stay clean against white, ready for a st
 no green screen and no dark backdrop, because green turns the black plate black-on-black and a
 dark key eats the shadowed face and the torso.
 
-Canvas: 1024x1024, the subject fully inside it with generous margin, nothing touching the
-edge, one subject only, nothing from another pose or another variant anywhere in the image.
+Canvas: 1024x1024. The whole figure from the crown to the soles of both feet, and the whole weapon including its outermost point, sit inside the middle eighty percent of the canvas: at least 102 px of white margin on every one of the four sides, no part of the subject touching or crossing the edge. One subject only, nothing from another pose or another variant anywhere in the image.

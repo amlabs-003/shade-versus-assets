@@ -43,8 +43,7 @@ IDENTITY = CM.identity_paragraph()
 BUILD = CM.build_paragraph()
 CHARACTER_LOCK = CM.lock_paragraph()
 
-CANVAS = """Canvas: 1024x1024, the subject fully inside it with generous margin, nothing touching the
-edge, one subject only, nothing from another pose or another variant anywhere in the image."""
+CANVAS = WM.canvas_clause()
 
 GLOW = "violet and purple"
 
@@ -208,7 +207,7 @@ def weapon_stamp(family):
     change invalidate the prompts that quote it.
     """
     parts = (WM.finish(family), WM.glow(family), WM.grip_sentence(family),
-             WM.stays_clause(family), WM.lock_paragraph(family), WM.framing_clause(family), WM.handedness_clause(family),
+             WM.stays_clause(family), WM.lock_paragraph(family), WM.framing_clause(family), WM.handedness_clause(family), WM.canvas_clause(),
              CM.identity_paragraph(), CM.build_paragraph(), CM.lock_paragraph())
     return hashlib.sha256("".join(parts).encode()).hexdigest()[:12]
 

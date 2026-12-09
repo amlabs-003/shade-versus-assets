@@ -212,6 +212,21 @@ def entry(fam_id):
                          "came back in the armour's palette." % fam_id)
 
 
+def canvas_clause():
+    """The canvas sentence, in one place, because two generators carried two copies and they drifted.
+
+    "The subject fully inside it with generous margin" was in the prompt for the third soul_reaper draw and
+    that draw came back clipped at y 0 and y 1599 of 1600. Generous margin is not a quantity. This gives the
+    model a number to fail against: the subject inside the middle eighty percent of a 1024 px canvas, which
+    is 102 px of white margin on each side.
+    """
+    return ("Canvas: 1024x1024. The whole figure from the crown to the soles of both feet, and the whole "
+            "weapon including its outermost point, sit inside the middle eighty percent of the canvas: at "
+            "least 102 px of white margin on every one of the four sides, no part of the subject touching or "
+            "crossing the edge. One subject only, nothing from another pose or another variant anywhere in "
+            "the image.")
+
+
 def framing_clause(fam_id):
     """The framing sentence, shared by the frame and showcase generators.
 
