@@ -74,6 +74,29 @@ def overlap(b1, b2):
     return int((x1 - x0 + 1) * (y1 - y0 + 1)), (x0, y0, x1, y1)
 
 
+def weapon_boxes(a, family=None, passes=2):
+    """Every weapon box on the frame, by re-running the one finder on what it did not take.
+
+    head_box.find returns one box, which is right for a figure carrying one weapon. A paired family
+    carries two, and cutting only the first leaves the second in whatever is measured next: on
+    twin_fangs RUN the crown then landed on a raised dagger in six of eight frames. This asks the same
+    finder again on the frame with the first weapon removed, so the second blade is found by the same
+    rules on the same canonical grid. It stops as soon as the finder refuses, and it never invents a
+    box the finder did not return.
+    """
+    import numpy as np
+    boxes = []
+    cur = a
+    for _ in range(max(1, int(passes))):
+        b = _weapon(cur)
+        if not b:
+            break
+        boxes.append(tuple(int(v) for v in b))
+        cur = cur.copy()
+        cur[max(0, b[1]):b[3] + 1, max(0, b[0]):b[2] + 1] = 0
+    return boxes
+
+
 def find(a, weapon="auto"):
     """The figure's head box for one frame, its ink fraction, and the scale it was measured at.
 
@@ -84,8 +107,22 @@ def find(a, weapon="auto"):
     mask = head_box._mask(a)
     if mask.sum() < 500:
         return dict(box=None, frac=None, reasons=["frame is nearly empty"])
-    wbox = _weapon(a) if weapon == "auto" else weapon
-    body = _cut(mask, wbox)
+    # weapon: "auto" keeps today's behaviour exactly (the one box head_box.find returns), None cuts
+    # nothing, a box cuts that box, and a list of boxes cuts every one of them. A caller with a paired
+    # family passes the whole set, because one box is not the weapon set on a figure carrying two.
+    if weapon == "auto":
+        wboxes = [_weapon(a)]
+    elif weapon is None:
+        wboxes = []
+    elif isinstance(weapon, (list, tuple)) and len(weapon) and isinstance(weapon[0], (list, tuple)):
+        wboxes = list(weapon)
+    else:
+        wboxes = [weapon]
+    wboxes = [tuple(int(v) for v in b) for b in wboxes if b]
+    wbox = None if not wboxes else (wboxes[0] if len(wboxes) == 1 else [list(b) for b in wboxes])
+    body = mask
+    for b in wboxes:
+        body = _cut(body, b)
     if body.sum() < 500:
         return dict(box=None, frac=None, weapon_box=wbox, reasons=["nothing left after the weapon"])
 
