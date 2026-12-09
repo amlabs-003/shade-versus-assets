@@ -688,3 +688,33 @@ identical with an in-page SHA-1 match before one click, page `https://www.meta.a
    is the sheet the family needs except for the shadow. A third draw with the ground stated as no shadow, no cast shadow,
    no ground contact shadow, and no drop shadow under either object should deliver it. That needs main's word: this family
    has now used its two draws.
+
+## Region read: twin_fangs weapon master draw 3, the pair and the ground
+
+Raw `NERO/raws/twin_fangs/MASTER/paste_7fddacc8/01_raw.webp`, served 1600x1600, 265,506 bytes, sha256
+`a99450e2ace9f47e2fe72b79c494d92edf32cc7bf197ed36e4c57a180537e1a6`. Prompt
+`NERO/prompts/masters/master_twin_fangs.txt` at 2713 characters raw and 2704 as pasted, sha1 `7fddacc8`, read back
+identical with an in-page SHA-1 match before one click, page `https://www.meta.ai/prompt/cd4d10a6-713e-44bb-95c6-0d6de9ad5534`.
+
+1. **Two daggers, and the second is turned half a way round.** Components of 303,761 and 303,758 px: the same dagger twice,
+   three pixels apart in size. Measured on the silhouette, the 180-degree rotation overlaps at IoU 0.982 and the mirror at
+   0.484, so this is one dagger turned half a way round rather than a mirrored pair, which is what the block asks for and
+   what its forbidden list names.
+2. **Each dagger has its own bird head at its own handle end.** The lower dagger's head is at the bottom of its handle
+   facing left, the upper dagger's at the top facing right; both carry a feathered crest and one blue eye, and no head is
+   shared where the two stand near each other.
+3. **The ground is clean.** The cast shadow that stopped draw 2 is gone: the sheet carries 10 other components totalling
+   37 px, against 537 components and 16,187 px on draw 2. Prep passes at 2 objects, 607,519 px, 99.9939 % of 607,556 ink
+   px, box x 279-1321 y 37-1562, gaps of 279, 37, 279, 37, so the sheet is neither clipped nor tight. Fit: 715 by 1024,
+   aspect 0.69824, subject 667 by 976 at 24,24, margins 24 on every side, scale 0.639581.
+4. **The tongues are continuous.** The detached 890 px tongue of draw 2 is not repeated: the largest thing on this sheet
+   that is not one of the daggers is a few pixels.
+5. **Points on both blades.** The upper dagger's blade is 4 px wide in its top row, the lower dagger's 2 px in its bottom
+   row, and each narrows from there to the point.
+6. **Colour.** 188,624 gold px, 24,337 blue px, 117,788 orange flame px, 0 strict violet, 1,265 px of pale cyan in the
+   flame cores. Blade interiors sampled across both blades read pale: (255,236,216), (253,218,164), (251,243,223),
+   (252,174,77). The 15,663 px below a maximum channel of 70 have a mean of (43,18,9), which is deep amber shadow inside
+   the flame and not dark steel; there is no grey metal anywhere on the sheet and no gold fracture veining.
+7. **Verdict, as a recommendation.** This is the master. It carries every part the block names, the pair arrangement is
+   measured rather than described, and the two defects that cost draws 1 and 2 are both gone. The prepped frame is kept
+   beside the raw as `prepped_twin_fangs.png`; the family slot was not touched.

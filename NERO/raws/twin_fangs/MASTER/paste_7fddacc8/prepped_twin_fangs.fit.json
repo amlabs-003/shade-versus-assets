@@ -1,0 +1,61 @@
+{
+  "family": "twin_fangs",
+  "raw": "NERO/raws/twin_fangs/MASTER/paste_7fddacc8/01_raw.png",
+  "master": "NERO/raws/twin_fangs/MASTER/paste_7fddacc8/prepped_twin_fangs.png",
+  "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
+  "scale": 0.639581,
+  "canvas": [
+    715,
+    1024
+  ],
+  "canvas_aspect": 0.69824,
+  "raw_box_aspect": 0.68349,
+  "long_edge_px": 1024,
+  "margin_required_px": 24,
+  "margins": {
+    "left": 24,
+    "right": 24,
+    "top": 24,
+    "bottom": 24
+  },
+  "raw_box": [
+    279,
+    37,
+    1321,
+    1562
+  ],
+  "raw_size": [
+    1600,
+    1600
+  ],
+  "subject_measured": "the 2 largest connected component(s) of the ink mask (alpha > 24), the count read from weapon_model.FAMILIES['twin_fangs']['objects'], not every ink pixel",
+  "objects_declared": 2,
+  "objects_measured": 2,
+  "subject_component_px": [
+    303761,
+    303758
+  ],
+  "largest_other_component_px": 15,
+  "largest_outside_box_component_px": 0,
+  "interior_fragments_over_speck_floor_px": [],
+  "speck_max_px": 200,
+  "components": 12,
+  "subject_ink_px": 607519,
+  "subject_ink_share": 0.999939,
+  "ink_px": 607556,
+  "debris_components": 10,
+  "debris_px": 37,
+  "debris_inside_box_px": 37,
+  "subject_edge_gap_px": {
+    "left": 279,
+    "top": 37,
+    "right": 278,
+    "bottom": 37
+  },
+  "raw_tight": false,
+  "subject_share_floor": 0.9,
+  "subject_px": [
+    667,
+    976
+  ]
+}
