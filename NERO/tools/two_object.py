@@ -37,12 +37,29 @@ sys.path.insert(0, HERE)
 import limb_spec
 import weapon_model as WM
 
-CANVAS_HALF = 512          # px from the centre line to the canvas edge
-GROUND_CLEARANCE = 30      # px above the ground line the chain may not come below
-CROWN_Y = 900              # the figure's crown in the prompt's framing
-SAG_FRACTION = 0.08
-SAG_FLOOR = 12
-STEM_PX = 0                # UNMEASURED: the chain eye sits at the grip point until the stem is measured
+# PROVENANCE OF EVERY CONSTANT BELOW, because a constant that looks measured and is not is how the drift
+# screen went wrong. Two kinds only: MEASURED off the reference at 1:1 on the full-resolution sheet, and
+# INFERRED, which is this lane's judgement and is named as such wherever it is used.
+CANVAS_HALF = 512          # the canvas: 1024 px wide, x from the centre line. Not a judgement.
+GROUND_CLEARANCE = 30      # INFERRED: how close the chain may sag to the ground before the frame is refused
+CROWN_Y = 900              # the prompt's own framing: figure height 900 px, feet at y=968. Not a judgement.
+SAG_FRACTION = 0.08        # INFERRED: chain sag as a fraction of the anchor separation
+SAG_FLOOR = 12             # INFERRED: minimum sag in px, so a short span still reads as a chain and not a bar
+LAG_FRAMES = 1             # INFERRED: the far blade trails the near one by one frame of travel
+MIRROR_FAR = True          # INFERRED: the far blade's head is the near head mirrored about the centre line
+
+# MEASURED on NERO/reference/weapons/w_twinblade_chained_blades.jpg at 1:1 with a 10 px grid drawn on the
+# crop, so the numbers are original sheet pixels and not a resampled estimate (brightness raised for
+# viewing only; that moves no pixel). Head A: grip from the collar to the star head 44 px, grip centre
+# (140,656), chain eye where the last link meets the star head (195,735), so the stem is 96 px, a ratio of
+# 2.2 grip lengths. Head B: grip 50 to 55 px, chain eye not separable from the chain mass, so head A's
+# ratio is the one this module carries and head B is UNSETTLED. Sheet B has no grip at all, only a disc and
+# a chain from the hand, so it cannot supply a stem.
+STEM_RATIO_OF_GRIP = 2.2   # MEASURED, head A, as a ratio so it survives any drawing scale
+STEM_PX = 0                # the frame-side grip length is not a recorded quantity for this family
+#                            (no weapon_form, no hilt geometry, no drawn reach), so the ratio cannot be
+#                            converted into frame px yet. Until it can, the anchor sits at the grip point and
+#                            the check prints this line, rather than a number that looks measured.
 
 
 def families():
@@ -65,7 +82,8 @@ def spec(anim, frames, family, i):
     near_grip = (base["lead_x"], base["lead_y"])
     far_grip = (base["rear_x"], base["rear_y"])
     near_head = (base["wx"], base["wy"])
-    far_head = (-(base["wx"] - dx), base["wy"] - dy)
+    far_head = ((-(base["wx"] - dx), base["wy"] - dy) if MIRROR_FAR
+                else (base["wx"] - dx, base["wy"] - dy))
 
     ax, ay = near_grip[0], near_grip[1] - STEM_PX
     bx, by = far_grip[0], far_grip[1] - STEM_PX
@@ -80,7 +98,9 @@ def spec(anim, frames, family, i):
         chain_low_y=round(min(ay, by) - sag, 1),
         travel_near=(dx, dy),
         travel_far=(-dx, -dy) if i else (0, 0),
-        stem_px=STEM_PX, stem_measured=STEM_PX != 0,
+        stem_px=STEM_PX, stem_measured=STEM_PX != 0, stem_ratio_of_grip=STEM_RATIO_OF_GRIP,
+        inferences=dict(sag_fraction=SAG_FRACTION, sag_floor_px=SAG_FLOOR, lag_frames=LAG_FRAMES,
+                        mirror_far=MIRROR_FAR, ground_clearance=GROUND_CLEARANCE),
         body=base,
     )
     problems = refusals(out)
@@ -172,7 +192,11 @@ def main(argv=None):
         import build_family_prompts as B
         rows = [(anim, frames) for fam, anim, frames in B.required_rows() if fam == a.family]
         lines, bad = check(a.family, rows)
-        print("STEM_PX %d (measured: %s)" % (STEM_PX, STEM_PX != 0))
+        print("constants: stem ratio of grip %.1f MEASURED (head A, 1:1 on the full-res sheet); "
+              "stem in frame px %d because the frame-side grip length is unrecorded; sag %.0f%% of the "
+              "anchor separation, %d px floor, %d-frame lag, mirroring %s all INFERRED"
+              % (STEM_RATIO_OF_GRIP, STEM_PX, 100 * SAG_FRACTION, SAG_FLOOR, LAG_FRAMES,
+                 "on" if MIRROR_FAR else "off"))
         print("\n".join(lines))
         print("%d frames refused" % bad)
         return 1 if bad else 0

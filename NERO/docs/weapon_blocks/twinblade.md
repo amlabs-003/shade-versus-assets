@@ -163,6 +163,44 @@ chain leads the action rather than a rigid bar:
 - **SPECIAL_ATTACK**: both blades thrown in turn, the chain reading as one continuous path.
 - **VICTORY**: both blades presented, the chain visible between them, never hidden behind the figure.
 
+## Chain and stem: what is measured, what is inferred
+
+**Measured**, off the full-resolution sheet `w_twinblade_chained_blades.jpg` at 1:1 with a 10 px grid drawn
+on the crop, so every number is an original sheet pixel and not a resampled estimate. Brightness was raised
+for viewing only; that moves no pixel, and no crop was scaled down before reading. Read precision is about
+2 px.
+
+| head | grip, collar to star head | grip centre | chain eye | stem | stem / grip |
+| --- | --- | --- | --- | --- | --- |
+| A, lower right of the sheet | 44 px | (140, 656) | (195, 735) | 96 px | 2.2 |
+| B, upper left of the sheet | 50 to 55 px | not separable | not separable from the chain mass | not measured | UNSETTLED |
+
+The stem is the distance from the middle of the grip, where the hand sits, to the eye where the last chain
+link meets the star head, expressed as a ratio of the grip length so it survives any drawing scale. Head A
+gives 2.2 and that is the number the route carries. Head B's chain eye could not be separated from the
+chain mass at this resolution, so it does not contradict head A and it does not confirm it either.
+
+**Sheet B cannot supply a stem at all**: it shows a disc and a chain running from the hand, with no grip
+between them, so there is nothing to measure the offset against. That is one more reason it is a
+construction reference and not a design.
+
+**What the draw uses:** the ratio 2.2, and the anchor placed at the grip point rather than at the chain eye,
+because the frame-side grip length is not a recorded quantity for this family: it has no `weapon_form`, no
+hilt geometry and no drawn reach in `limb_spec`. The ratio cannot be converted into frame pixels until one
+of those exists, and inventing the conversion is how a measured ratio becomes a guessed pixel count. The
+route prints that state on every run.
+
+**Inferred, not measured**, and named as inference wherever the route uses it:
+
+- the chain sags 8 percent of the anchor separation,
+- with a 12 px floor, so a short span still reads as a chain and not as a straight bar,
+- the far blade trails the near blade by one frame of travel,
+- the far blade's head is the near head mirrored about the body centre line,
+- and the chain is refused if it comes within 30 px of the ground line.
+
+These are judgement, they are sensible defaults, and the refusals are what keep them visible: a frame where
+they produce something impossible is refused with the number, not silently drawn.
+
 ## What has to change in the manifest
 
 - `class` "double-ended" and `construction`/`grip` as quoted above are replaced by the block.
