@@ -1,7 +1,7 @@
 {
  "location": "NERO/manifests/weapon_mask_reference_case",
- "finder": "hand_locator.weapon_component at 2ee60c68, canonical grid with alpha weighting",
- "supersedes": "the pre-canonical masks recorded in f11f83f, where frame 1 read 24,355 px ending at row 475",
+ "finder": "hand_locator.weapon_component on the corrected map back, canonical grid with alpha weighting; pinned 2026-12-10",
+ "supersedes": "the 2026-12-09 pin, whose masks were produced by a map back that multiplied by the canonical scale where it must divide: 56,929 px on frame 1 with 97 percent of it on transparent canvas, 3.0 percent on the artwork's ink. The old numbers are kept below under superseded_pin, because what it was pinned to and why that was wrong is the lesson.",
  "how_to_reproduce": [
   "python3 NERO/tools/weapon_mask_scale_check.py --frame NERO/manifests/weapon_mask_reference_case/frame1.png --sweep",
   "frames 1 and 2 of the derived void_spear IDLE row: the same artwork at scale 0.9980 and 0.999382 about the sole baseline row 968"
@@ -9,130 +9,247 @@
  "frames": {
   "frame1": {
    "scale": 0.998,
-   "weapon_px": 56929,
+   "weapon_px": 17549,
    "weapon_rows": [
     108,
-    763
+    475
    ],
    "weapon_cols": [
-    505,
-    1011
+    509,
+    791
    ],
-   "mask_sha256": "6c9a4267f57017a954314db3eff784028e03bf7c87f1acc86360c1c8809fb667",
+   "mask_sha256": "8c3c4d74d02434266a17094ad3a247c58c40cf8239ff98a9d087ef3d2bfb665c",
    "body_box": [
-    242,
-    109,
-    790,
-    968
+    234,
+    178,
+    765,
+    949
    ],
    "bands": {
     "head": {
      "rows": [
-      109,
-      195
+      178,
+      255
      ],
-     "centroid": 727.5
+     "centroid": 467.7
     },
     "shoulder": {
      "rows": [
-      195,
-      290
+      255,
+      340
      ],
-     "centroid": 565.4
+     "centroid": 429.7
     },
     "torso": {
      "rows": [
-      290,
-      444
+      340,
+      479
      ],
-     "centroid": 471.7
+     "centroid": 447.8
     },
     "hips": {
      "rows": [
-      444,
-      582
+      479,
+      603
      ],
-     "centroid": 443.2
+     "centroid": 446.3
     },
     "legs": {
      "rows": [
-      582,
-      969
+      603,
+      950
      ],
-     "centroid": 475.6
+     "centroid": 480.6
     }
    }
   },
   "frame2": {
    "scale": 0.999382,
-   "weapon_px": 56583,
+   "weapon_px": 17578,
    "weapon_rows": [
     107,
-    763
+    475
    ],
    "weapon_cols": [
-    507,
-    1010
+    509,
+    790
    ],
-   "mask_sha256": "abd6b66eef21303294aff369db73e74e7ce37b9848301d7c5a42d2b3a6752114",
+   "mask_sha256": "44804d46c6baa96c013f947b2af6e0a4332d9f138572acc846cdf9dca79aa3d1",
    "body_box": [
-    241,
-    108,
-    790,
-    968
+    233,
+    177,
+    765,
+    949
    ],
    "bands": {
     "head": {
      "rows": [
-      108,
-      194
+      177,
+      254
      ],
-     "centroid": 728.4
+     "centroid": 467.2
     },
     "shoulder": {
      "rows": [
-      194,
-      289
+      254,
+      339
      ],
-     "centroid": 565.2
+     "centroid": 429.4
     },
     "torso": {
      "rows": [
-      289,
-      444
+      339,
+      478
      ],
-     "centroid": 471.3
+     "centroid": 447.5
     },
     "hips": {
      "rows": [
-      444,
-      582
+      478,
+      602
      ],
-     "centroid": 442.7
+     "centroid": 445.7
     },
     "legs": {
      "rows": [
-      582,
-      969
+      602,
+      950
      ],
-     "centroid": 475.2
+     "centroid": 480.1
     }
    }
   }
  },
  "the_flip": {
-  "weapon_px_frame1": 56929,
-  "weapon_px_frame2": 56583,
+  "weapon_px_frame1": 17549,
+  "weapon_px_frame2": 17578,
   "rows_frame1": [
    108,
-   763
+   475
   ],
   "rows_frame2": [
    107,
-   763
+   475
   ],
-  "hips_frame1": 443.2,
-  "hips_frame2": 442.7,
-  "note": "rebuilt on the alpha-weighted canonical finder; the pre-canonical fixture read 24,355 px on frame 1"
+  "hips_frame1": 446.3,
+  "hips_frame2": 445.7,
+  "note": "re-pinned 2026-12-10 on the corrected map back"
+ },
+ "superseded_pin": {
+  "frames": {
+   "frame1": {
+    "scale": 0.998,
+    "weapon_px": 56929,
+    "weapon_rows": [
+     108,
+     763
+    ],
+    "weapon_cols": [
+     505,
+     1011
+    ],
+    "mask_sha256": "6c9a4267f57017a954314db3eff784028e03bf7c87f1acc86360c1c8809fb667",
+    "body_box": [
+     242,
+     109,
+     790,
+     968
+    ],
+    "bands": {
+     "head": {
+      "rows": [
+       109,
+       195
+      ],
+      "centroid": 727.5
+     },
+     "shoulder": {
+      "rows": [
+       195,
+       290
+      ],
+      "centroid": 565.4
+     },
+     "torso": {
+      "rows": [
+       290,
+       444
+      ],
+      "centroid": 471.7
+     },
+     "hips": {
+      "rows": [
+       444,
+       582
+      ],
+      "centroid": 443.2
+     },
+     "legs": {
+      "rows": [
+       582,
+       969
+      ],
+      "centroid": 475.6
+     }
+    }
+   },
+   "frame2": {
+    "scale": 0.999382,
+    "weapon_px": 56583,
+    "weapon_rows": [
+     107,
+     763
+    ],
+    "weapon_cols": [
+     507,
+     1010
+    ],
+    "mask_sha256": "abd6b66eef21303294aff369db73e74e7ce37b9848301d7c5a42d2b3a6752114",
+    "body_box": [
+     241,
+     108,
+     790,
+     968
+    ],
+    "bands": {
+     "head": {
+      "rows": [
+       108,
+       194
+      ],
+      "centroid": 728.4
+     },
+     "shoulder": {
+      "rows": [
+       194,
+       289
+      ],
+      "centroid": 565.2
+     },
+     "torso": {
+      "rows": [
+       289,
+       444
+      ],
+      "centroid": 471.3
+     },
+     "hips": {
+      "rows": [
+       444,
+       582
+      ],
+      "centroid": 442.7
+     },
+     "legs": {
+      "rows": [
+       582,
+       969
+      ],
+      "centroid": 475.2
+     }
+    }
+   }
+  },
+  "note": "off-artwork masks, pinned from a displaced map back"
  }
 }

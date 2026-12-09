@@ -338,11 +338,17 @@ def _unmap(mask, geo):
     """A canonical-grid mask back in the frame it came from."""
     sc = geo["scale"]; x0, y0, x1, y1 = geo["bbox"]
     im = Image.fromarray((mask.astype(np.uint8)) * 255)
-    n = max(1, int(round(CANON_CANVAS * sc)))
+    # The canonical grid is the frame scaled UP by sc, so coming back is a division, not a
+    # multiplication: x_frame = (x_canon - CANON_CANVAS/2) / sc + centre. Multiplying here put the
+    # mask tens to hundreds of pixels off the artwork, growing with distance from the centre, and a
+    # displaced mask agrees with itself at every scale, which is why a self-consistency fixture
+    # certified it for weeks. Measured 2026-12-10 on the reference case: 1.4 percent of the selected
+    # component on the artwork's ink through the multiplying map, 96.8 through this one.
+    n = max(1, int(round(CANON_CANVAS / sc)))
     m = np.asarray(im.resize((n, n), Image.NEAREST)) > 127
     out = np.zeros(geo["shape"], bool)
-    ox = int(round((x0 + x1) / 2.0 - (CANON_CANVAS / 2.0) * sc))
-    oy = int(round(y0 - CANON_TOP * sc))
+    ox = int(round((x0 + x1) / 2.0 - (CANON_CANVAS / 2.0) / sc))
+    oy = int(round(y0 - CANON_TOP / sc))
     sx, sy = max(0, -ox), max(0, -oy)
     dx, dy = max(0, ox), max(0, oy)
     cw = min(m.shape[1] - sx, geo["shape"][1] - dx); ch = min(m.shape[0] - sy, geo["shape"][0] - dy)

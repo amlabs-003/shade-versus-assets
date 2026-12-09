@@ -280,6 +280,64 @@ def show(label, row):
         print(line)
 
 
+def pin_reference_case(paths, case_json, finder_note):
+    """Re-pin the reference case from the current finder, keeping what it supersedes.
+
+    The case is the fixture the sweep is judged against, so it has to be re-pinned whenever the finder
+    moves: pinned from a displaced mask it certifies the displacement, because a mask displaced from the
+    drawing agrees with itself at every scale.
+    """
+    import hashlib
+    old = json.load(open(case_json)) if os.path.exists(case_json) else {"frames": {}}
+    old_frames = old.get("frames", {})
+    frames = {}
+    for i, p in enumerate(paths, start=1):
+        frame = np.array(Image.open(p).convert("RGBA"))
+        W = find(frame, "void_spear")
+        ys, xs = np.nonzero(W)
+        wa = weapon_centroid_area(W, 1.0)
+        ext = artwork_extent(W, 1.0)
+        box, _ = BM.frame_body_box(frame, family="void_spear")
+        bands = {}
+        for name, cx in band_centroids(frame, "void_spear").items():
+            lo, hi = dict((b[0], (b[1], b[2])) for b in BM.BAND_FRACTIONS)[name]
+            r0, r1 = BM.band_rows(box, (lo, hi))
+            bands[name] = {"rows": [int(r0), int(r1)], "centroid": cx}
+        key = "frame%d" % i
+        frames[key] = {
+            "scale": old_frames.get(key, {}).get("scale"),
+            "weapon_px": int(W.sum()),
+            "weapon_rows": [int(ys.min()), int(ys.max())],
+            "weapon_cols": [int(xs.min()), int(xs.max())],
+            "mask_sha256": hashlib.sha256(np.ascontiguousarray(W).tobytes()).hexdigest(),
+            "body_box": [int(v) for v in box],
+            "bands": bands,
+        }
+        Image.fromarray((W * 255).astype(np.uint8)).save(
+            os.path.join(os.path.dirname(p), "weapon_mask_f%d.png" % i))
+    out = dict(old)
+    out["finder"] = finder_note
+    out["supersedes"] = ("the 2026-12-09 pin, whose masks were produced by a map back that multiplied by the "
+                         "canonical scale where it must divide: 56,929 px on frame 1 with 97 percent of it on "
+                         "transparent canvas, 3.0 percent on the artwork's ink. The old numbers are kept below "
+                         "under superseded_pin, because what it was pinned to and why that was wrong is the "
+                         "lesson.")
+    out["superseded_pin"] = {"frames": old_frames, "note": "off-artwork masks, pinned from a displaced map back"}
+    out["frames"] = frames
+    out["the_flip"] = {
+        "weapon_px_frame1": frames.get("frame1", {}).get("weapon_px"),
+        "weapon_px_frame2": frames.get("frame2", {}).get("weapon_px"),
+        "rows_frame1": frames.get("frame1", {}).get("weapon_rows"),
+        "rows_frame2": frames.get("frame2", {}).get("weapon_rows"),
+        "hips_frame1": frames.get("frame1", {}).get("bands", {}).get("hips", {}).get("centroid"),
+        "hips_frame2": frames.get("frame2", {}).get("bands", {}).get("hips", {}).get("centroid"),
+        "note": "re-pinned 2026-12-10 on the corrected map back",
+    }
+    json.dump(out, open(case_json, "w"), indent=1)
+    open(case_json, "a").write("\n")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--frame", action="append", default=[])
@@ -295,6 +353,7 @@ def main():
     ap.add_argument("--centroid-tolerance", type=float, default=CENTROID_TOLERANCE)
     ap.add_argument("--area-tolerance", type=float, default=AREA_TOLERANCE)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--pin", action="store_true", help="re-pin the reference case from the current finder")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -309,6 +368,14 @@ def main():
            "gate": "weapon centroid within tolerance, area within tolerance, component count equal, "
                    "hips and legs band centroids within tolerance; extent, symmetric difference and "
                    "overlap share diagnostic only", "items": []}
+
+    if args.pin:
+        case_json = os.path.join(REPO, "NERO", "manifests", "weapon_mask_reference_case", "reference_case.json")
+        pin_reference_case(args.frame, case_json,
+                           "hand_locator.weapon_component on the corrected map back, canonical grid with "
+                           "alpha weighting; pinned 2026-12-10")
+        print("re-pinned %d frame(s) into %s" % (len(args.frame), case_json))
+        return 0
 
     for path in args.frame:
         row = compare(np.array(Image.open(path).convert("RGBA")), args.family, scales, args)
