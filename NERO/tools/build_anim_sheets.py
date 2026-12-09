@@ -241,6 +241,15 @@ def main():
         # row scale used to live here; it made one RUN frame 25 percent taller than its neighbour, and it
         # is the rule that every row in the repo was pasted under.
         scale = family_scale
+        seg_w = c["seg"].shape[1]
+        if c["x0"] <= 0 or c["x1"] >= seg_w - 1:
+            # The figure already touches the edge of its own cell, so it was clipped before this
+            # builder saw it: shadow_blade WALK's frames 6 and 8 were pasted with body boxes at
+            # x=0 and x=19 and the row was judged three times on that clip as if it were a gait.
+            raise SystemExit(
+                f"refusing to write {a.family} {a.anim}: frame {i + 1}'s content touches the edge of "
+                f"its cell (x0={c['x0']}, x1={c['x1']} of {seg_w}), so the figure is clipped in the "
+                f"source. A pasted frame that touches the edge is a clip, not a row that failed")
         sub = Image.fromarray(c["seg"][c["y0"]:c["y1"] + 1, c["x0"]:c["x1"] + 1])
         w = max(1, int(round(sub.width * scale)))
         h = max(1, int(round(sub.height * scale)))
