@@ -345,3 +345,39 @@ Gate, on the prepped frame and not on the raw: PASS, margins 24/24/24/24 clear o
 at 25.6 percent of the canvas, subject box height 464 px at 90.6 percent of the canvas height. The one-pixel refusal
 that produced the fix is recorded with it: x = 0, y = 951, smallest channel 243, a 1 px component on column 0, and
 the weapon 30 px away from it.
+
+## Region read: void_spear weapon master draw 1, a single tall object with no side to declare
+
+Raw `NERO/raws/void_spear/MASTER/paste_594ed3e8/01_raw.webp`, served 1600x1600, 145,260 bytes, sha256
+`bf0eeaa5b02e7f20bbec07d51137f9c536f0fbfb8fa5fbf71ebf367b4bc06ca5`. Prompt
+`NERO/prompts/masters/master_void_spear.txt`, 2481 characters raw and 2473 flattened, sha1 `594ed3e8`, read back
+identical with an in-page SHA-1 match before one click, page
+`https://www.meta.ai/prompt/5063c834-90d5-4264-b89c-37ce50c9cdd9`. The prompt carries no handedness sentence, which
+is the declaration for this family and not a gap: the blade is a closed spire symmetric about its own axis, `BLADE_SIDE`
+has no void_spear entry, and `handedness_clause` returns empty for it by design.
+
+1. **One object, one component.** 51 components under the 245 ink rule; the subject is one component of 212,710 px with
+   a box of x 519-1082, y 15-1586, so the blade, the collar, both ravens, the haft, the vine, the blooms and the ferrule
+   are a single connected thing. The other 50 are 4 px or smaller, anti-aliasing flecks on the white ground. Under
+   prep's own ink rule the subject is 211,401 px, 99.9976% of all ink, with five other components totalling 5 px.
+2. **Frame class TIGHT.** Margins 519 left, 517 right, 15 top, 13 bottom; the 15 px at the top is the blade's tip and
+   the 13 px at the bottom is the ferrule's lowest spike. Nothing is cut. Subject 564 by 1572 px, aspect 0.359.
+3. **Prep runs clean on this one.** `prep_weapon_master` reports "tight, not clipped: the weapon's box comes within 13 px
+   of an edge", then delivers a 398 by 1024 canvas, aspect 0.3887, subject 350 by 976 px at 24,24, margins 24 on all
+   four sides, scale 0.62087. The prepped frame is kept beside the raw as `prepped_void_spear.png` with its `.fit.json`
+   and was not written into the family slot: the existing `master_void_spear.png` is restored byte-identical to its
+   commit (sha256 `87b4e2df9d03ecbcdd94fe647369916e54aec27314d0633eff25c4958eb65c0c`) and gating it is foundation's step.
+4. **The parts, and the counts that are not all right.** Present: a long narrow closed spire blade in pale lavender-pink
+   with a long diamond window filled with red-pink lightning-crack lines, small nicks on the upper left edge, uneven and
+   never a saw edge, two short pointed flares at the blade base; a dark violet openwork filigree collar with a glowing
+   pink-red keyhole core and one curved claw hook at each lower side; two ravens perched on the collar, one each side,
+   facing inward with wings raised and spread; a thin straight mauve haft with an ornate silver ring sleeve at its top; a
+   thorned vine spiralling the whole way down; a small ornate spiked ferrule low on the haft; a violet-pink flame coil of
+   two or three loops round the lower third.
+   **One count is short: four lotus blooms, not five.** The block asks for five, three close together near the top, one in
+   the middle and one low. This draw has two near the top (one either side of the haft), one at the middle and one low,
+   which is four, and the low one sits above the flame rather than beside the ferrule. Recorded as a count difference for
+   the close, not as a redraw reason on its own.
+5. **No side claim, and none is available.** Nothing in the drawing is mirrored or off-axis about the weapon's own axis:
+   the blade, the window, the collar, the ring sleeve and the ferrule are all centred on the haft, and the two ravens are
+   placed one each side. That is what makes the family's absent side clause honest rather than unmeasured.

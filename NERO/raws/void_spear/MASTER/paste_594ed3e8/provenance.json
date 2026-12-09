@@ -1,0 +1,16 @@
+{
+  "family": "void_spear",
+  "kind": "weapon-alone master draw, single tall object, no side clause by design",
+  "page": "https://www.meta.ai/prompt/5063c834-90d5-4264-b89c-37ce50c9cdd9",
+  "prompt_file": "NERO/prompts/masters/master_void_spear.txt",
+  "prompt_chars_raw": 2481,
+  "prompt_chars_flat": 2473,
+  "prompt_sha1_flat": "594ed3e82f161efa402538eb558ffdf1dcb91823",
+  "handedness_clause": "absent by design: BLADE_SIDE has no void_spear entry and handedness_clause returns empty for a symmetric weapon",
+  "composer_readback": "identical, 2473/2473, in-page SHA-1 match before one click",
+  "raw_webp_bytes": 145260,
+  "raw_sha256_webp": "bf0eeaa5b02e7f20bbec07d51137f9c536f0fbfb8fa5fbf71ebf367b4bc06ca5",
+  "served_size": [1600, 1600],
+  "served_host": "scontent.xx.fbcdn.net",
+  "prep": "prep_weapon_master: canvas 398x1024 aspect 0.3887, margins 24 all round, subject 350x976, scale 0.62087; prepped frame kept beside the raw as prepped_void_spear.png and NOT written into the family slot"
+}
