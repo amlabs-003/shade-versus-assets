@@ -91,6 +91,15 @@ in, so that every count a block states for this family can be traced to a region
   barbs radiating around the white specular star flash", is superseded: the barbs are denser round the
   flash and every one of them grows out of the back edge, and a prompt that said radiating produced a
   hub with detached spikes. Density is what the picture shows; radiating is what the drawing invented.
+- **Spine, distribution measured 2026-12-09.** The blade's back edge runs x 295 to 664, 369 px long, read
+  at 1:1 with a 71 px median taken as the back edge and the protrusion above it found per column. Five teeth
+  stand above that edge, in order from the socket: x 316 (0.06 of the edge, 8 px), x 438 (0.39, 7 px), x 477
+  (0.49, 25 px), x 502 (0.56, 7 px), x 563 (0.73, 39 px). Bare edge for the first third, then the run of
+  three around the middle and the star flash, then bare edge to three quarters, one long tooth there, and the
+  last quarter smooth to the tip. On a blade 70 to 80 px wide that makes most teeth a tenth of the blade's
+  width and only the two long ones a third to a half, so the earlier blanket "a third to a half" was wrong
+  for the short ones: it described the two long teeth as if they were all of them. A drawing made to the
+  blanket figure came back with 184 teeth, which is what an adjective with no count and no position produces.
 - **Haft, top to bottom.** Dark red-black shaft carrying five spiked star clusters with glowing red
   cores, spaced roughly a hand apart down its length, one of them at the butt end.
 - **Ferrule.** The lowest cluster: a spiked star with a red core and a tapering point below it.
