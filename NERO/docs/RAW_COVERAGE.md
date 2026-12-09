@@ -79,6 +79,26 @@ and that is fine, but a reader should not assume every doom_axe sheet is rebuild
 
 **No row is in tier C.** Nothing shipped is missing entirely.
 
+## Reconciling 206 with the published 218
+
+`NERO/manifests/frame_counts_2026-12-09.json` totals 218 frames over 34 rows. This audit totals 206
+over 32. Both are correct and they count different populations:
+
+- 218 counts **every sheet file in the tree**, including superseded versions.
+- 206 counts **the current version of each row**, which is what this audit reports.
+
+The 12 frame difference is exactly two files: `anim_doom_axe_IDLE_6x1024_v01.png` and
+`..._v02.png`, six frames each, both superseded by v03. Every other row has one version.
+
+Which to publish depends on the question. For "how much of the library exists", the denominator is
+the brief's 640 frames (8 families x 80), and the numerator should be 206, because a superseded
+sheet is not a second row of the library: it is a previous attempt at the same row, and counting it
+inflates completion by 1.9 points of the brief. For "what has ever been drawn", 218 is the number.
+
+**Rule that follows: a row is rebuildable only from the raw set matching its sheet version.** For
+doom_axe IDLE that means v03's sheet comes from `IDLE_v03_f01..06.png` and not from the v02 set
+sitting beside it, and the v01 and v02 sheets have no raw set of their own at all.
+
 ## What follows
 
 A raw-availability rule is cheap and it is not being applied: a row is not finished until its raws
