@@ -868,3 +868,37 @@ cannot fail on this instrument because the assembler pins the lowest pixel to th
 measure cannot tell a change of support foot from a slide. Neither was replaced by a second threshold.
 
 Totals after the rulings: 33 pass, 6 fail, 3 unjudged, 64 unmeasurable.
+
+## Known limitation, 2026-12-09: the slide measure cannot separate a change of support foot from a slide
+
+`foot_slide_px` takes one contact group per frame. It labels the bottom 2 percent of the figure into
+connected groups and keeps the lowest as the support reference, then carries that reference forward by
+nearest column. On a two-foot stance that holds fine, because both boots are in the band at the same
+height and the reference is one of them. It breaks the moment one boot sits higher than the other: only
+the lower boot is in the band, so the support reference is whichever boot happens to be down.
+
+When the support alternates, the reference alternates with it, and the number reported is the distance
+between the two boots rather than the travel of either. Nothing has slid, and the measure says a foot
+moved most of a cell width.
+
+shadow_blade BLOCK v02 is the case that names it. The row reported 736.8 px against a 20.0 px limit.
+The aligned reference sat at x 207.7, 874.7, 212.7 and 949.5 across the four cells, with exactly one
+boot on the ground line in each cell and the other lifted 21, 34, 24 and 57 px, the support going
+left, right, left, right. The reference was changing feet four times. The row was rejected by eye for
+that same shuffle, so the number and the eye agreed on the defect and disagreed on what it was.
+
+A second cause gives the same symptom and is not the one at work here: where a pose puts the weapon
+tip lower than the sole, the band picks the weapon up as the contact group. Main predicted that for
+BLOCK in advance. It did not happen on BLOCK, where the lowest pixel is a boot toe in all four cells,
+checked at full size. Both causes are live on other rows, and the measure cannot tell either of them
+from a slide.
+
+What follows from it:
+
+- The slide number is information on every row. It is not a verdict on its own, on any class, however
+  large it reads.
+- For a hold class the gate is the eye on the base crop: every cell at full size on a dark canvas,
+  cropped to the base rather than the whole figure, with the ground line drawn and the planted boot
+  marked. That crop is what rejected BLOCK v02, and the numbers above are what made the crop readable.
+- The measure was not tuned to this case, no second threshold was added, and no per-row flag was
+  invented for it. A threshold cannot separate the two things it cannot distinguish.
