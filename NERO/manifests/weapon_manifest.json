@@ -245,7 +245,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_RUN_8x1024_v01.png",
      "expected_width": 8192,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -254,7 +254,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png",
      "expected_width": 4096,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -263,7 +263,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_HIT_3x1024_v01.png",
      "expected_width": 3072,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -272,7 +272,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_ATTACK_1_6x1024_v01.png",
      "expected_width": 6144,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -281,7 +281,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_ATTACK_2_8x1024_v01.png",
      "expected_width": 8192,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -290,7 +290,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png",
      "expected_width": 10240,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -299,7 +299,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_JUMP_6x1024_v01.png",
      "expected_width": 6144,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -308,7 +308,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_FALL_4x1024_v01.png",
      "expected_width": 4096,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -317,7 +317,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_GET_UP_5x1024_v01.png",
      "expected_width": 5120,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -326,7 +326,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_DEATH_6x1024_v01.png",
      "expected_width": 6144,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -335,7 +335,7 @@
      "path": "anim/shadow_blade/anim_shadow_blade_VICTORY_6x1024_v01.png",
      "expected_width": 6144,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     }
    ],
@@ -548,7 +548,7 @@
      "path": "anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png",
      "expected_width": 6144,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -566,7 +566,7 @@
      "path": "anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png",
      "expected_width": 8192,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -575,7 +575,7 @@
      "path": "anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png",
      "expected_width": 4096,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -969,7 +969,7 @@
      "path": "anim/void_spear/anim_void_spear_ATTACK_2_8x1024_v01.png",
      "expected_width": 8192,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -978,7 +978,7 @@
      "path": "anim/void_spear/anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png",
      "expected_width": 10240,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
@@ -2031,7 +2031,7 @@
      "path": "anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
      "expected_width": 8192,
      "expected_height": 1024,
-     "status": "planned",
+     "status": "delivered",
      "measured": null
     },
     {
