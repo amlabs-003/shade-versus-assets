@@ -275,3 +275,45 @@ all of them 0.8% below white and invisible to the eye. Nothing below L = 245 com
 tool reports CLIPPED on compression noise from the glow, while the drawn ink is 103 px from the top and 77 px from
 the bottom. The raw is not clipped and the tool's ramp is the thing to look at; that is foundation's call, and this
 lane will not widen the floor to make its own sheet pass.
+
+## Region read: twinblade weapon master draw 2, from the 1,881-character prompt
+
+Raw `NERO/raws/twinblade/MASTER/paste_248ea815/01_raw.webp`, served **1920x1280**, 195,060 bytes, sha256
+`c5b91c1c5c6d86b7a7a635fec572261768f47026ca305c92f110feeaa52efdc2`. Prompt
+`NERO/prompts/masters/master_twinblade.txt` at 1881 characters raw and 1873 flattened, sha1 `248ea815`, the version
+after the violet conflict was settled in favour of the Never list: lilac cord over a dark core, a faint blue floral
+engraving, blue-white inner edge, blue tassels, no violet. Read back identical on a fresh page load, in-page SHA-1
+match, one click, page `https://www.meta.ai/prompt/bbdde3ed-b1fb-46e7-b3c2-80f92929304c`.
+
+Draw 1 (sha1 `32e91c7b`, the 1,487-character prompt) is superseded: it stood the pair face to face with the chain
+hanging between them because its composition clause said upright and centred on a square canvas. Its connectivity
+and frame numbers stand as the record of that sheet and are not a comparison for this one.
+
+1. **The frame is wide, as the clause asks.** The served image is 1920x1280 and the subject box is 1847 by 878 px,
+   aspect 2.10, so the object came back wider than tall for the first time in this pipeline. At prep's long edge of
+   1024 with a 24 px floor the canvas from this box would be 1024 by 512, aspect 2.0.
+2. **Connectivity first, and it holds.** 30 components in total, and one of them is 480,915 px with a box of
+   x 30-1876, y 246-1123: both blades, both lilac grips, both spiked star end weights, both tassels and the whole
+   chain are one object. The chain is continuous and interlocking from grip to grip, runs horizontally across the
+   gap, and is inside the frame along its whole length. The other 29 components are 16 px or smaller, all of them
+   single-pixel-to-4-pixel flecks at the frame border or stray specks in the white ground, none of them part of the
+   weapon.
+3. **Frame class TIGHT on the drawn ink, and the tool disagrees on one pixel.** Drawn ink box x 30-1876, y 246-1123:
+   margins 30 left, 43 right, 246 top, 76 bottom, nothing cut. `prep_weapon_master` still refuses, now for a single
+   border pixel: x = 0, y = 951, smallest channel 243. Two more sit at 244 in column 0, five at 244 in column 1 and
+   six at 244 in the last column, none of them on the weapon, which starts at x = 30. Under the new rule the ink floor
+   is `min channel < 245` with the alpha ramp 245-to-232 and `ALPHA_FLOOR = 24`, so a pixel at 243 counts as ink while
+   a pixel at 244 does not: one 0.8%-below-white pixel decides the whole sheet.
+4. **The parts match the new colour clause.** Two black crescent kama with a bright blue-white inner edge, a hooked
+   rear spur on each, a faint blue floral engraving on each upper flat, a short lilac cord grip over a dark core that
+   does not glow, a spiked star end weight with a small blue light in its centre and a blue tassel at each end, dark
+   interlocking links between the grips. No violet glow anywhere, no red, no gold, no figure, no second weapon.
+5. **One composition note, not a defect.** The chain is what joins the pair and it also carries the right-hand star
+   weight, so that end weight reads as threaded on the chain beyond the grip rather than set on the butt. It is
+   attached and inside the frame; whether the end weight belongs on the butt is a reading of the reference, not a
+   measurement.
+
+**The refusal is a one-pixel floor artefact, not a clipped sheet.** The drawn weapon is 30 px from the left edge and
+43 px from the right at its closest. I am not clamping the pixel, narrowing the ramp or re-drawing for it: the floor
+belongs to foundation, and a re-draw would be spending a sheet on the hope that the compression noise lands
+elsewhere, which is exactly what this lane has been punished for twice today.

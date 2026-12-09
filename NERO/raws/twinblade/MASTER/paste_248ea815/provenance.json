@@ -1,0 +1,15 @@
+{
+  "family": "twinblade",
+  "kind": "weapon-alone master draw, wide pair in motion, chain extended",
+  "page": "https://www.meta.ai/prompt/bbdde3ed-b1fb-46e7-b3c2-80f92929304c",
+  "prompt_file": "NERO/prompts/masters/master_twinblade.txt",
+  "prompt_chars_raw": 1881,
+  "prompt_chars_flat": 1873,
+  "prompt_sha1_flat": "248ea815ebf9cd45ecde16f0c47259cb1e01db56",
+  "composer_readback": "identical, 1873/1873, in-page SHA-1 match before one click, on a fresh page load",
+  "raw_webp_bytes": 195060,
+  "raw_sha256_webp": "c5b91c1c5c6d86b7a7a635fec572261768f47026ca305c92f110feeaa52efdc2",
+  "served_size": [1920, 1280],
+  "served_host": "scontent.xx.fbcdn.net",
+  "prep_weapon_master": "refused CLIPPED on one border pixel at x=0 y=951, smallest channel 243; drawn ink box x 30-1876, y 246-1123"
+}
