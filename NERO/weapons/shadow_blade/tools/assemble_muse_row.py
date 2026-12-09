@@ -21,6 +21,23 @@ written to NERO/weapons/<family>/raw/, which is where a row's raws live beside i
 
 Nothing here judges the artwork. It refuses to proceed when a measurement it depends on is missing,
 and it reports numbers for a person to read.
+
+Two measures are reported beside every row and neither is a pass line:
+
+- The body-centroid y reversal count, using band_motion.stats with the instrument's own deadband.
+  It is reported on every row and it is a flag for a person, not a pass line on any class, because
+  the whole-silhouette centroid is cruder and noisier than the instrument's band series. Measured on
+  the assembled rows: FALL 2 reversals over steps +48.1, -61.9, +17.4, which is the "variations on
+  one stance" failure stated as a number; GET_UP 0 reversals over steps -25.1, -17.7, -12.3, -1.0,
+  a body rising monotonically; and JUMP 4 reversals over +10.9, -45.6, +12.9, -17.3, +54.4, which is
+  a correct jump. That last number is why this cannot be scored here: a jump alternates by nature and
+  the raw centroid is jittery, so a limit on this series would fail a good row. The scored direction
+  check stays with the instrument's own band series.
+
+- NOT silhouette overlap. Adjacent-frame IoU was measured on 2026-12-09 and does not work as a
+  repetition proxy on this rig: the flagged FALL row has the lowest overlap in the family at 0.385
+  median while the breathing IDLE has the highest at 0.730, so an overlap test would clear the row
+  that fails and fail the row that is correct. Do not re-propose it without beating those numbers.
 """
 import argparse
 import glob
@@ -127,8 +144,19 @@ def main():
         heights.append(int(ys.max() - ys.min() + 1))
         if xs.min() < MARGIN or xs.max() > FRAME - 1 - MARGIN:
             clipped.append(c + 1)
+    cy = []
+    for c in range(im.width // FRAME):
+        alpha = np.array(im.crop((c * FRAME, 0, (c + 1) * FRAME, im.height)))[:, :, 3]
+        ys, _xs = np.nonzero(alpha > 24)
+        cy.append(round(float(ys.mean()), 1))
+    st = BM.stats(cy, loop=False)
     report.update(sheet=os.path.relpath(sheet, REPO), widest_cell_px=widest, budget_px=BUDGET,
-                  clipped_frames=clipped, cell_heights=heights)
+                  clipped_frames=clipped, cell_heights=heights,
+                  centroid_y=cy, vertical_travel_px=round(max(cy) - min(cy), 1),
+                  centroid_y_reversals=st["reversals"],
+                  centroid_y_steps=st["steps_px"],
+                  repetition_note="reversals are a scored check only where the class has a "
+                                  "direction requirement; elsewhere context, row unjudged")
     if clipped or widest > BUDGET:
         raise SystemExit("clip gate failed: widest %d against %d, clipped frames %s"
                          % (widest, BUDGET, clipped))
