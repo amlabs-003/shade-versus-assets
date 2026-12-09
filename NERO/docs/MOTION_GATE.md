@@ -902,3 +902,12 @@ What follows from it:
   marked. That crop is what rejected BLOCK v02, and the numbers above are what made the crop readable.
 - The measure was not tuned to this case, no second threshold was added, and no per-row flag was
   invented for it. A threshold cannot separate the two things it cannot distinguish.
+
+
+## 2026-12-09 06:14 - delivered records of redraw rows marked superseded, not deleted
+
+Rows on the six-row redraw queue that carried a delivered record in NERO/manifests/rows.jsonl dated 2026-12-08
+are now marked `superseded`, with the ruling date, the reason and a note that the frames are still in the repo.
+Nothing was deleted. A record of a delivery that was later rejected is worth keeping, and a record that silently
+disappears is how a later session concludes the row was never drawn. shadow_blade BLOCK has no delivered record
+in the file at all, so there was nothing to mark there.
