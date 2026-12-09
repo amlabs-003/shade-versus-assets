@@ -38,6 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import limb_spec
 import nero_data as D
+import weapon_model as WM
 
 OUT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "compact", "frames")
 FULL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prompts", "frames")
@@ -304,7 +305,10 @@ def read_full_values(fam_id, anim, i):
             for line in fh:
                 if line.startswith("LIMB SPEC"):
                     v = _parse_full(line)
-                    missing = [k for k in REQUIRED if v[k] is None]
+                    # a hand-mounted weapon has no haft angle in the full prompt, so it is not a missing
+                    # value there; requiring it would force the generator to state a haft it does not own
+                    req = REQUIRED if WM.has_haft(fam_id) else [k for k in REQUIRED if k != "haft"]
+                    missing = [k for k in req if v[k] is None]
                     if missing:
                         raise SystemExit(f"{rel}: LIMB SPEC line has no {', '.join(missing)}")
                     return v
@@ -362,18 +366,22 @@ def compact_prompt(fam_id, anim, frames, i, v, wx_row=None, prose=None):
     else:
         hands = f"lead hand {lx},{ly}, one hand only, rear hand free"
 
+    # a family with no haft states no haft angle; leaving the label in with a None would either raise or
+    # print one, and both are the template talking about an object the family does not own
+    haft_clause = (f"{ANGLE_LABEL.get(fam_id, 'haft')} {v['haft']:+.1f}deg; "
+                   if v.get("haft") is not None else "no haft; ")
     return (
         f"{head}\n"
         f"{fam_id} {anim} f{i + 1}/{frames} ({prose['pose']}): {intent_for(fam_id, anim)}. "
         f"{carry_for(fam_id, anim, i, wx_row or [])}\n"
         f"Limb (y is height above the ground line, x from the body centre): {hands}, "
-        f"{ANGLE_LABEL.get(fam_id, 'haft')} {v['haft']:+.1f}deg; shoulders "
+        f"{haft_clause}shoulders "
         f"+{v['sh']:.1f}/+{v['fsh']:.1f} elbows {v['el']:.1f}/{v['fel']:.1f}; "
         f"hip {v['hip']:.1f} knee {v['knee']:.1f} head {v['head']:+.1f}; "
         f"front foot {v['ff']}px back foot {v['fb']}px weight {v['weight']}; "
         f"{HEAD_LABEL.get(fam_id, 'weapon head')} x={v['wx']} y={v['wy']}, {travel}.\n"
         f"Weapon: {SHORT_WEAPON[fam_id]}; reach {prose['reach']} px, mass {prose['mass']}; "
-        f"glow {GLOW[fam_id]}. {WEAPON_MATCH[fam_id]}"
+        f"glow {WM.glow(fam_id)}. {WEAPON_MATCH[fam_id]}"
     )
 
 
