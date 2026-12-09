@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Shadow Blade JUMP, frame 5 of 6
-Limb spec a3dff2f9d7ac (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec cc0b8cd894ae (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block 5ec7c3bf4191 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
@@ -13,7 +13,7 @@ Animation context for JUMP: a jump: the crouch, the launch, the rise, the apex, 
 PROGRESSION, and the pose above is one step inside it. The row starts standing, knees loading for the launch. It ends landed and standing again: a jump returns to the ground it left. This frame is step 5 of 6, the "fall" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: fall.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=432 y=668, rear hand x=352 y=485, hands a forearm apart on the haft, haft +23.5 degrees from vertical; near arm: shoulder +77.4 raised forward, elbow 45.6 flexed; far arm: shoulder +77.4, elbow 45.6; hip 42.2 flexed, knee 59.5 flexed, head pitched +13.6; front foot 88 px ahead of the body centre line, back foot -88 px behind it, weight over the front foot; weapon head at x=460 px from the body centre line, y=732 px above that level, travelling +28 px horizontally and +23 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=432 y=668, one hand only on the haft, the rear hand free, haft +23.5 degrees from vertical; near arm: shoulder +77.4 raised forward, elbow 45.6 flexed; far arm: shoulder +77.4, elbow 45.6; hip 42.2 flexed, knee 59.5 flexed, head pitched +13.6; front foot 88 px ahead of the body centre line, back foot -88 px behind it, weight over the front foot; weapon head at x=460 px from the body centre line, y=732 px above that level, travelling +28 px horizontally and +23 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

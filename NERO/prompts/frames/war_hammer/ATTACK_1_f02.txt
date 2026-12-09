@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: War Hammer ATTACK_1, frame 2 of 6
-Limb spec 18aa82a22e7e (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 553ec5377a8b (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block 87a3d7f28c06 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.

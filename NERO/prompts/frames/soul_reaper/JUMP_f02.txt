@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Soul Reaper JUMP, frame 2 of 6
-Limb spec a3dff2f9d7ac (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 39f4d6c5282c (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block cc86acfd9a99 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.

@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Shadow Blade DEATH, frame 3 of 6
-Limb spec a3dff2f9d7ac (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec cc0b8cd894ae (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block 5ec7c3bf4191 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
@@ -13,7 +13,7 @@ Animation context for DEATH: going down: struck, the stagger, the knees giving w
 PROGRESSION, and the pose above is one step inside it. The row starts standing, the blow not yet landed. It ends on the ground, settled, and the row ends there. This frame is step 3 of 6, the "the knees give way" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The last frame is on the ground and the row does not return to standing: no frame after the body reaches the ground may be drawn standing, kneeling upright, rising, or back in the guard.
 
 POSE: the knees give way.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=309 y=452, rear hand x=329 y=253, hands a forearm apart on the haft, haft -5.6 degrees from vertical; near arm: shoulder +14.8 raised forward, elbow 84.4 flexed; far arm: shoulder +14.8, elbow 84.4; hip 25.0 flexed, knee 35.2 flexed, head pitched +2.2; front foot 52 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; weapon head at x=302 px from the body centre line, y=522 px above that level, travelling -13 px horizontally and -27 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=309 y=452, one hand only on the haft, the rear hand free, haft -5.6 degrees from vertical; near arm: shoulder +14.8 raised forward, elbow 84.4 flexed; far arm: shoulder +14.8, elbow 84.4; hip 25.0 flexed, knee 35.2 flexed, head pitched +2.2; front foot 52 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; weapon head at x=302 px from the body centre line, y=522 px above that level, travelling -13 px horizontally and -27 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

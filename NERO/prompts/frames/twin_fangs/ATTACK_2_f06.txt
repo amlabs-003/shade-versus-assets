@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Twin Fangs ATTACK_2, frame 6 of 8
-Limb spec a3dff2f9d7ac (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 39f4d6c5282c (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block 575dd51f0c0e (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
@@ -13,7 +13,7 @@ Animation context for ATTACK_2: flowing combination with changed footwork and cr
 PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon across the body. It ends recovered to the guard after the second arc. This frame is step 6 of 8, the "carry" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: carry.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=357 y=796, rear hand x=253 y=625, hands a forearm apart on the haft, haft +31.3 degrees from vertical; near arm: shoulder +105.1 raised forward, elbow 40.4 flexed; far arm: shoulder +105.1, elbow 40.4; hip 36.0 flexed, knee 47.8 flexed, head pitched +19.8; front foot 117 px ahead of the body centre line, back foot -108 px behind it, weight over the front foot; weapon head at x=393 px from the body centre line, y=856 px above that level, travelling +49 px horizontally and +24 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=357 y=796 on the first dagger's grip, rear hand x=253 y=625 on the second dagger's grip, one in each hand, the first dagger's haft +31.3 degrees from vertical; near arm: shoulder +105.1 raised forward, elbow 40.4 flexed; far arm: shoulder +105.1, elbow 40.4; hip 36.0 flexed, knee 47.8 flexed, head pitched +19.8; front foot 117 px ahead of the body centre line, back foot -108 px behind it, weight over the front foot; weapon head at x=393 px from the body centre line, y=856 px above that level, travelling +49 px horizontally and +24 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

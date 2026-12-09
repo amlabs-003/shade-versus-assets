@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Shadow Blade IDLE, frame 4 of 6
-Limb spec a3dff2f9d7ac (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec cc0b8cd894ae (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block 5ec7c3bf4191 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
@@ -13,7 +13,7 @@ Animation context for IDLE: balanced ready stance, blade at a readable diagonal 
 PROGRESSION, and the pose above is one step inside it. The row starts settled in the family's guard, weight even, weapon held. It ends the same pose it started in: the row is a loop and one breath goes out and comes back. This frame is step 4 of 6, the "breathe out" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The row is a loop, so the last step leads back into the first.
 
 POSE: breathe out.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=342 y=710, rear hand x=311 y=512, hands a forearm apart on the haft, haft +9.0 degrees from vertical; near arm: shoulder +25.4 raised forward, elbow 111.0 flexed; far arm: shoulder +25.4, elbow 111.0; hip 16.6 flexed, knee 23.4 flexed, head pitched +12.6; front foot 59 px ahead of the body centre line, back foot -59 px behind it, weight over the front foot; weapon head at x=353 px from the body centre line, y=779 px above that level, travelling +10 px horizontally and +9 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=342 y=710, one hand only on the haft, the rear hand free and held as a relaxed closed fist at the side, fingers not splayed, haft +9.0 degrees from vertical; near arm: shoulder +25.4 raised forward, elbow 111.0 flexed; far arm: shoulder +25.4, elbow 111.0; hip 16.6 flexed, knee 23.4 flexed, head pitched +12.6; front foot 59 px ahead of the body centre line, back foot -59 px behind it, weight over the front foot; weapon head at x=353 px from the body centre line, y=779 px above that level, travelling +10 px horizontally and +9 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
