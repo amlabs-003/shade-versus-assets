@@ -62,9 +62,7 @@ silhouette; a cap plate with a raised crest and four layered lames below it on e
 along each pauldron's outer edge, the right pauldron larger; matte black plate with thin gold fracture lines
 on the armour and never on the weapon; black plated gauntlets with no bare skin; a high dark collar with a red
 lining on the near side and a violet lining on the far side; a ragged waist wrap and a torn skirt. Red rim
-light falls on the armour on the near side and violet on the far side, and it stops at the weapon: it lights
-the plate, the pauldron and the gauntlet cuff, and the weapon's own cyan runs unbroken where it meets the arm.
-No other light on the figure. The hands stay closed on
+light on the near side and violet on the far side, and no other light on the figure. The hands stay closed on
 the haft and the figure carries the weapon's weight.
 
 Background and canvas: a plain pure white studio background, no gradient, no floor, no cast shadow, no
@@ -110,7 +108,9 @@ silhouette; a cap plate with a raised crest and four layered lames below it on e
 along each pauldron's outer edge, the right pauldron larger; matte black plate with thin gold fracture lines
 on the armour and never on the weapon; black plated gauntlets with no bare skin; a high dark collar with a red
 lining on the near side and a violet lining on the far side; a ragged waist wrap and a torn skirt. Red rim
-light on the near side and violet on the far side, and no other light on the figure.
+light falls on the armour on the near side and violet on the far side, and it stops at the weapon: it lights
+the plate, the pauldron and the gauntlet cuff, and the weapon's own cyan runs unbroken where it meets the arm.
+No other light on the figure.
 
 Background and canvas: a plain pure white studio background, no gradient, no floor, no cast shadow, no
 vignette, no grid, no text and no border. The subject is lit so its edges stay clean against white, ready for
@@ -133,7 +133,37 @@ def write(fam):
     return path, len(text)
 
 
+def check(fams=None):
+    """Builder output against the file on disk, family by family. Exit non-zero on any drift.
+
+    Written after a rim-light edit aimed at war_claws landed in the void_spear spec instead, because both
+    families carried the same character paragraph and the replace took the first match. void_spear's prompt
+    file was the record of a drawn and accepted master, and regenerating it would have rewritten that record
+    with a clause that had never been drawn. A builder and a file that disagree are a defect even when nothing
+    has regenerated yet: the next regeneration is the one that does the damage.
+    """
+    import re
+    fams = fams or sorted(FAMILIES)
+    bad = 0
+    for fam in fams:
+        path = out_path(fam)
+        if not os.path.exists(path):
+            print("%-12s NO FILE at %s" % (fam, path)); bad += 1; continue
+        on_disk = open(path, encoding="utf-8").read()
+        built = FAMILIES[fam]
+        if on_disk == built:
+            print("%-12s in sync, %d characters" % (fam, len(on_disk)))
+        else:
+            a = re.sub(r"\s+", " ", on_disk); b = re.sub(r"\s+", " ", built)
+            print("%-12s DRIFT: file %d chars, builder %d chars, text differs=%s"
+                  % (fam, len(on_disk), len(built), a != b))
+            bad += 1
+    return bad
+
+
 def main(argv):
+    if "--check" in argv:
+        return 1 if check([a for a in argv[1:] if not a.startswith("-")]) else 0
     fams = argv[1:] or ["void_spear"]
     if fams == ["--all"]:
         fams = sorted(FAMILIES)

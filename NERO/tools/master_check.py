@@ -131,7 +131,18 @@ def check_frame(rgb, alpha=None):
     # SECOND_OBJECT_PX is a second object and fails the frame, no exceptions. Below it the component is
     # an artefact: the clean path whitens it and the note records where it was and how big, so the
     # removal is visible rather than silent. The rule is an area, not a distance and not a count.
-    objects, artefacts = [], []
+    # A component that the drawing encloses is not a second object, it is a hole in the mask. The mask calls
+    # the white-hot core of a lit window ground, so the dark red between the lightning cracks comes out as a
+    # separate blob inside the weapon: on the accepted void_spear master that blob is 469 px and this tool
+    # failed the master for it. The test is containment, not size: label the ground, keep the labels that reach
+    # the border, and a component that does not touch that outside ground is inside the drawing.
+    outside_lab, on = _label(~mask)
+    border = set(np.unique(np.concatenate([outside_lab[0, :], outside_lab[-1, :],
+                                           outside_lab[:, 0], outside_lab[:, -1]])).tolist())
+    border.discard(0)
+    outside = np.isin(outside_lab, sorted(border))
+
+    objects, artefacts, internal = [], [], []
     for i in order:
         if int(i) + 1 == fig_i:
             continue          # the figure is the object; the rule is about what else is on the frame
@@ -140,7 +151,16 @@ def check_frame(rgb, alpha=None):
             continue
         ys, xs = np.where(lab == i + 1)
         box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+        comp = lab == i + 1
+        ring = ndimage.binary_dilation(comp, np.ones((3, 3))) & ~comp
+        if not (ring & outside).any():
+            internal.append((area, box))
+            continue
         (objects if area >= SECOND_OBJECT_PX else artefacts).append((area, box))
+    if internal:
+        detail = "; ".join("%d px at box %s" % (a, b) for a, b in internal)
+        notes.append("%d component(s) enclosed by the drawing, read as holes in the mask and not as second "
+                     "objects: %s" % (len(internal), detail))
     if objects:
         detail = "; ".join("%d px at box %s" % (a, b) for a, b in objects)
         reasons.append(
