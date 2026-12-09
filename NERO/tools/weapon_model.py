@@ -66,8 +66,9 @@ FAMILIES = {
         glow="red",
         grip="both hands on the haft, a forearm apart",
         finish=("a black scythe blade with red veining and a bright red cutting edge, about ten "
-                "backward-swept barbs spaced along the whole spine from the crown to near the tip and "
-                "shortening toward it, a jagged spiked crown with a red core whose long thin spikes "
+                "backward-swept barbs spaced along the whole spine from the crown to near the tip, "
+                "longest near the crown and shortening toward it, the spine clean between them and "
+                "never bare for half its length, a jagged spiked crown with a red core whose long thin spikes "
                 "radiate past the spine with two crescent counter-blades, two dark chains with a dagger "
                 "charm and a cross charm, torn crimson ribbons that begin at the crown and wrap the "
                 "haft, torn and still, a plain dark haft with no gold, bronze or cream veining or "
