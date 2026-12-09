@@ -30,7 +30,8 @@ N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 import limb_spec
 import nero_data as D
-import build_void_spear_prompts as BASE
+import weapon_model as WM
+import build_family_prompts as BFP
 
 FAMILY = "void_spear"
 MANIFEST = os.path.join(N, "manifests", "redraw_void_spear.json")
@@ -99,22 +100,26 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the {fam['name']}, {fam['construction']}. Grip: {fam['hands']}-handed, {fam['grip']}.
-The weapon's own glow is {BASE.GLOW}; it is the family's colour and never the same colour as the
+Weapon: the {fam['name']}, {WM.finish(FAMILY)}. Grip: {WM.grip_sentence(FAMILY)}
+The weapon's own glow is {WM.glow(FAMILY)}; it is the family's colour and never the same colour as the
 far-side rim light.
-The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
-lies on the ground, is never left standing beside him, and there is only one weapon in the image.
+{WM.stays_clause(FAMILY)}
 Reach is {fam['reach_px']} px, mass {fam['mass']}, balance {fam['balance']}; the pose must show that
 weight and leverage, not a generic sword swing.
 
-{BASE.IDENTITY}
+{WM.lock_paragraph(FAMILY)}
+
+{BFP.IDENTITY}
+{BFP.BUILD}
+
+{BFP.CHARACTER_LOCK}
 
 Framing: figure height {spec['figure_height_px']} px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,
 centred on x=512, the whole weapon inside the frame with margin.
 
-{BASE.STUDIO}
+{BFP.STUDIO}
 
-{BASE.CANVAS}"""
+{BFP.CANVAS}"""
             p = os.path.join(OUT_DIR, f"{anim}_f{i + 1:02d}.txt")
             with open(p, "w") as fh:
                 fh.write(textwrap.dedent(text).strip() + "\n")
