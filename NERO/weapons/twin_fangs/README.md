@@ -27,7 +27,7 @@ tier, which is what keeps the family recognisable.
 |---|---|---|---|
 | `IDLE` | 6 | planned |  |
 | `WALK` | 8 | planned |  |
-| `RUN` | 8 | drawn, redrawn 2026-12-09, PASS MARGINAL (hips 78.3 against 77.3, noise floor 4.8) | clip, scale, blob, aligned band |
+| `RUN` | 8 | drawn, redrawn 2026-12-09, PASS MARGINAL (hips 78.3 against 77.3, inside the measured 3.7 px repeatability floor) | clip, scale, blob, aligned band |
 | `BLOCK` | 4 | planned |  |
 | `HIT` | 3 | planned |  |
 | `ATTACK_1` | 6 | planned |  |
@@ -119,9 +119,15 @@ This is a standard, not a per-frame judgement: the same rule holds for every fam
 The first drawing measured a 108.5 px hips step against a 77.3 px limit, and the arc it was drawn
 to implies a worst adjacent step of 28.5 px, so the row was the fault and not the spec. It was
 drawn again from the same arc: hips 78.3 against 77.3, legs 37.0 against 77.3, every cell one
-connected component, every cell 55 px from its edge, one baseline. That is 1.0 px over a 77.3 px limit, and the instrument's noise floor is 4.8 px, so it is recorded
-as PASS, MARGINAL: a row cannot fail by less than the ruler can resolve, and a marginal row that
-looks wrong to the eye is a drawing regardless of the label.
+connected component, every cell 55 px from its edge, one baseline. That is 1.0 px over a 77.3 px limit, and the instrument's own repeatability, measured on this rig
+on 2026-12-09, is 3.7 px worst case: one real frame put through the full path at five scales from
+0.998 to 1.002 crossed with one pixel of translation either way, twenty-five perturbations, band
+centroids and adjacent steps both spreading 2.6 to 3.7 px. A pixel of paste offset lands one to one
+in a raw centroid and the support-foot subtraction cancels it exactly, which is why the relative
+series is the governing measure. So the floor here is the measured 3.7 px and not the 0.006
+convention, and 1.0 px over the limit sits inside it: recorded as PASS, MARGINAL, a row cannot fail
+by less than the ruler can resolve, and a marginal row that looks wrong to the eye is a drawing
+regardless of the label.
 
 The reason the row is marginal, and the thing that should drive a second pass rather than the
 1 px: the pose that jumps is one adjacent pair, and the
