@@ -409,6 +409,11 @@ blade mirrors onto itself at 0.969.
    reference sheet. The block's wording is correct for the reference and reads backwards for this master; whether the
    library wants weapon-up or reference-up is a convention call, not a drawing fault.
 
+> **Convention call, 2026-12-09.** Main took the orientation question in point 4: blade up, hilt down, like the other
+> four masters, because the library is a set of assets that sit on a figure and one member inverted against its own
+> reference is the worse outcome. The master stands as drawn. The block's hilt sentence was rewritten to describe this
+> master and to note that the reference sheet is point down.
+
 ## Region read: twinblade weapon master draw 3, the short slack chain
 
 Raw `NERO/raws/twinblade/MASTER/paste_c0cf7bb7/01_raw.webp`, served 1920x1280, 197,080 bytes, sha256

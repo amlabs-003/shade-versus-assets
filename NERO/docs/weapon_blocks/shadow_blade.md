@@ -8,7 +8,7 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `shadow_blade_ref_h
 
 Construction:
 
-> one greatsword, one hand on the hilt with the free hand balancing: one long broad straight blade tapering to a fine point, charcoal-violet steel with a black central fuller and glowing red through the blade body, no teeth or serration, the fuller ending near the tip in a small diamond shape; a broad shield-shaped openwork guard with side wings, black with violet-grey highlights, carrying above it two long horns curving up and inward with a dense crest of shorter curved spikes between them, of varying length and unevenly spaced, a red cross-shaped burst at its centre; a long slender near-black textured hilt rod rising straight from the top of the guard, about a fifth of the sword's total length, ending in a small spiked finial
+> one greatsword, one hand on the hilt with the free hand balancing: one long broad straight blade tapering to a fine point, charcoal-violet steel with a black central fuller and glowing red through the blade body, no teeth or serration, the fuller ending near the tip in a small diamond shape; a broad shield-shaped openwork guard with side wings, black with violet-grey highlights, carrying above it two long horns curving up and inward with a dense crest of shorter curved spikes between them, of varying length and unevenly spaced, a red cross-shaped burst at its centre; a long slender near-black textured hilt rod running straight down from the bottom of the guard, about a fifth of the sword's total length, ending in a small spiked finial at its lower end
 
 Colour and glow:
 
@@ -69,3 +69,25 @@ and a prohibition three paragraphs later that says "never a symmetric" is the on
 the opposite of the section above it. The word meant the crests must not be a matched pair; it read as a statement
 about the weapon's own symmetry. "Mirror-identical" says the crest fact exactly and cannot be read as a claim about the
 blade's axis.
+
+## Wording change: the hilt runs down, and the reference is point down
+
+The construction's hilt sentence used to read "a long slender near-black textured hilt rod rising straight from the top
+of the guard". It now reads "running straight down from the bottom of the guard ... ending in a small spiked finial at
+its lower end", in this block, in `NERO/tools/weapon_model.py` and in the regenerated prompt.
+
+This is a wording change, not a fix, and the reason is an orientation the reference and the master do not share.
+`w_shadow_blade.jpg` draws its three tiers **point down**: hilt rod at the top, blade below it, which is why the old
+sentence says the rod rises from the top of the guard. The delivered master is the other way up, blade up and hilt
+down, like the doom_axe, soul_reaper and void_spear masters, and main took that as the library's convention on
+2026-12-09: the library is a set of assets that sit on a figure, and one member inverted against its own reference is a
+worse outcome than a block sentence that reads backwards.
+
+The delivered sheet was drawn from the previous text, prompt sha1 `65958a93`, and the read in `MASTER_READS.md` cites
+that sha1, so the sheet's provenance is unchanged by this edit. The regenerated prompt carries the master's orientation
+and is what the next shadow_blade draw and its frames use.
+
+One thing this change does not reach: the master prompt's composition sentence still says the weapon is "composed the
+way its reference sheet is composed", which for this family pulls toward the reference's point-down arrangement. That
+sentence is generic across all eight families and changing it touches every master prompt, so it is a question for main
+rather than a lane edit.
