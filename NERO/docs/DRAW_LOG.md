@@ -255,7 +255,7 @@ attached.
 | --- | --- | --- |
 | JUMP | 6 of 6 | `NERO/raws/shadow_blade/JUMP/01_raw.webp` ... `06_raw.webp` |
 | FALL | 4 of 4 | `NERO/raws/shadow_blade/FALL/01_raw.webp` ... `04_raw.webp` |
-| GET_UP | 4 of 5 | `NERO/raws/shadow_blade/GET_UP/01_raw.webp` ... `04_raw.webp`; f05 next |
+| GET_UP | 5 of 5 | `NERO/raws/shadow_blade/GET_UP/01_raw.webp` ... `05_raw.webp` |
 | DEATH | 0 of 6 | |
 | VICTORY | 0 of 6 | |
 
@@ -279,6 +279,18 @@ twin_fangs rows. The browser lease was released at the stop; `/tmp/draw.sh ROW N
 `/tmp/grab.sh ROW NN` are the two helpers that did these eight frames, and the paste scripts for all 27 frames are in
 `/tmp/paste/`. A frame whose send lands but whose image has not appeared yet can show only a `blob:` image for a few
 seconds; the fetchable `t39.105495-1` url arrives after it, so poll twice before calling a frame lost.
+
+### GET_UP looked at as a strip, 2026-12-10 00:37
+
+Main flagged f04 from the contact sheet as reading like a lunge forward rather than a rise. On the five-frame strip f05
+clearly finishes the row standing, upright, blade across the chest, and f04 is the frame where both feet are planted
+and the hips are lifting, so the row does not stop in a lunge. What the strip does show is a long hold at the bottom:
+f01, f02 and f03 are all on one knee and the vertical change between them is small, which makes f03 the frame that
+repeats the pose rather than f04.
+
+A box measure cannot settle this and was not used to: the long blade reaches the top of the frame in every pose, so the
+ink box is 1406-1488 px tall in all five frames and measures the weapon, not the figure. The read above is a visual read
+of the strip at 400 px per frame, recorded as a read and not as a measurement.
 
 ### Resume point, 2026-12-10 00:34
 
