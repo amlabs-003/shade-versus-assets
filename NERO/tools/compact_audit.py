@@ -41,7 +41,10 @@ def numbered_channels(v, fam, angle_label, head_label):
         out["rear hand place"] = f"rear hand {v['rear'][0]},{v['rear'][1]}"
     else:
         out["one hand only"] = "one hand only"
-    out["haft angle"] = f"{angle} {v['haft']:+.1f}deg"
+    if v.get("haft") is not None:
+        out["haft angle"] = f"{angle} {v['haft']:+.1f}deg"
+    else:
+        out["haft angle"] = "no haft: the weapon mounts to the hand and forearm"
     out["shoulders"] = f"shoulders +{v['sh']:.1f}/+{v['fsh']:.1f}"
     out["elbows"] = f"elbows {v['el']:.1f}/{v['fel']:.1f}"
     out["hip knee head"] = f"hip {v['hip']:.1f} knee {v['knee']:.1f} head {v['head']:+.1f}"

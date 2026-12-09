@@ -369,7 +369,8 @@ def compact_prompt(fam_id, anim, frames, i, v, wx_row=None, prose=None):
     # a family with no haft states no haft angle; leaving the label in with a None would either raise or
     # print one, and both are the template talking about an object the family does not own
     haft_clause = (f"{ANGLE_LABEL.get(fam_id, 'haft')} {v['haft']:+.1f}deg; "
-                   if v.get("haft") is not None else "no haft; ")
+                   if v.get("haft") is not None
+                   else "no haft: the weapon mounts to the hand and forearm; ")
     return (
         f"{head}\n"
         f"{fam_id} {anim} f{i + 1}/{frames} ({prose['pose']}): {intent_for(fam_id, anim)}. "
