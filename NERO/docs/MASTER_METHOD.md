@@ -212,6 +212,21 @@ number inside it was not what did the work: the pose set the frame. Both clauses
 their characters, and the green one earned more, because the thing it prevents is a choice the model makes
 freely while the thing the margin prevents is a consequence of the pose it was already given.
 
+**When two rules compete, the character's wins: give the light a place to stop.** On the war_claws draw 2431
+red pixels landed on the weapon, along the tall horn's outer edge and in patches down the shell. Nothing in the
+prompt was wrong: the character block says the figure carries red rim light on the near side, the weapon block
+says the weapon's colour is cobalt and cyan with no red, and the character rule won. The fix is not a third
+prohibition, because a prohibition is what already lost. The fix is to say where the light goes and where it
+stops: the rim light falls on the armour, it lights the plate and the pauldron and the gauntlet cuff, and the
+weapon's own cyan runs unbroken where it meets the arm. That is the positive form again, applied to light
+rather than to a shape, and it is the third feature the positive form has been asked to fix.
+
+**A named prevention holds even when the reference contains the forbidden thing.** The war_claws reference
+carries grey ink smoke and a ground shadow behind the weapon. The prompt forbids both by name, and the draw
+came back on plain white. That is the first clean confirmation that a prevention naming a concrete thing works
+against a reference that is itself showing the thing, which is a stronger test than the green clause got: green
+was a choice the model made freely, this was a choice the reference was actively suggesting.
+
 ### A specific negative prevents and a vague one does not
 
 Two cases, side by side, because they are the two ends of one rule and either alone will mislead the next
@@ -283,6 +298,19 @@ So a stated margin is a floor under the clearance, not a compositional instructi
 to 80 will not buy 80 px on the tight axis: the pose decides that, and the next person who raises it will be
 disappointed and will not know why. If a draw needs more room on the tight axis, the pose or the frame has to
 change.
+
+**Third draw, same clause, worse result: 40 px asked and 0 to 1 px delivered on war_claws, with the near boot's
+sole cut by the bottom edge.** That is three draws and one useful reading of them: the clause is satisfied and
+then the pose overrides it, because the pose is a shape and a margin is a number, and a shape beats a number
+every time the two have competed on this project. It is the same finding as a long feature beating a length cap,
+with the same remedy: describe what occupies the space instead of setting a limit on it.
+
+**So the margin sentence is superseded as a fix, not deleted as a fact.** The replacement is a composition
+stated as a shape: the figure fills about four fifths of the canvas height and stands clear of the frame, with
+an empty white band above the crown and the raised horn and another below the soles. No pixel number. If that
+works, composition is the second feature the positive form has fixed and the method gets stronger; if it does
+not, composition is not promptable on this route, and the answer is to crop and accept the pose, which is a
+different decision and worth knowing either way.
 
 ### A proportion is a number or it is nothing
 

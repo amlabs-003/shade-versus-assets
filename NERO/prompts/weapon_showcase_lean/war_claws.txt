@@ -10,18 +10,20 @@ The weapon, one piece worn on one arm: an armoured forearm gauntlet running from
 knuckled hand, dark navy-black plate with a cobalt-blue scale texture. Long angular hexagonal outlines of
 glowing cyan seam run down the length of the shell, joined by thin branching cracks. At the elbow end two
 curved horns: a tall one at the upper right curving up and inward, and a smaller one at the upper left, both
-with glowing cyan edges. At the fingertip end, four claws of glowing cyan-white crystal: three long ones
-sweeping down from the left and middle fingers at different lengths, and one hooked claw on the right curving
-up and inward like a thumb. The far hand wears the same plain black plated gauntlet as the rest of the costume
-and carries no claw assembly.
+with glowing cyan edges. At the fingertip end, four claws of glowing cyan-white crystal. The clawed gauntlet is worn on the arm at
+the right of the image, and as the image is drawn the hooked claw is on the right of the claw row, the outer
+side away from the body, curving up and inward like a thumb, with the three long claws sweeping down on the
+left of the row at different lengths. The far hand wears the same plain black plated gauntlet as the rest of
+the costume and carries no claw assembly.
 
 Colour: deep cobalt and near-black navy plate, cyan to teal glow in the seams, in the horn edges and in the
 claw crystal, the blue scale reading as surface colour and not as glow. No gold anywhere on the weapon, no red,
 no violet, no white metal rim, no aura and no smoke.
 
-Margin, stated as a number: at least 40 px of clear canvas on every side, measured to the outermost pixel of
-the figure and of the weapon, which is the gate's own floor. The tallest point in this pose is the raised horn
-and the lowest is the soles, so those set the headroom and the floor line.
+The frame, stated as a shape: the figure fills about four fifths of the canvas height and stands clear of the
+frame on every side, with an empty white band above the crown and above the raised horn, and another empty
+white band below the soles, so the whole figure and the whole weapon sit inside the picture with white showing
+on all four sides.
 
 The character, the same NERO in every row: a bare head, no hood, helm, horn, visor or mask, the face in
 shadow with no readable features; spiky black hair with a violet underlayer that reads as spikes in
