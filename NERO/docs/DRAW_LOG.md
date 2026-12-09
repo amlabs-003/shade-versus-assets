@@ -254,7 +254,7 @@ attached.
 | row | frames drawn | raws |
 | --- | --- | --- |
 | JUMP | 6 of 6 | `NERO/raws/shadow_blade/JUMP/01_raw.webp` ... `06_raw.webp` |
-| FALL | 0 of 4 | next |
+| FALL | 2 of 4 | `NERO/raws/shadow_blade/FALL/01_raw.webp`, `02_raw.webp` |
 | GET_UP | 0 of 5 | |
 | DEATH | 0 of 6 | |
 | VICTORY | 0 of 6 | |
@@ -270,3 +270,12 @@ Two things the draws showed about the route, for the next run: the composer must
 about nine seconds to settle before the prompt is pasted, or the paste lands in a node the app replaces and the send is
 dropped (root url, empty composer, no image, which is a dropped submit and not a refusal); and the send is more
 reliable from the button's own rect read after the paste than from a coordinate cached before it.
+
+### Where this run stopped, 2026-12-10 00:25
+
+Drawn and pushed: JUMP 6 of 6 and FALL 2 of 4, all from the current prompt files, all 1600x1600 webp raws under
+`NERO/raws/shadow_blade/`. Still to draw: FALL f03-f04, GET_UP f01-f05, DEATH f01-f06, VICTORY f01-f06, then the
+twin_fangs rows. The browser lease was released at the stop; `/tmp/draw.sh ROW NN [/path/attach.png]` and
+`/tmp/grab.sh ROW NN` are the two helpers that did these eight frames, and the paste scripts for all 27 frames are in
+`/tmp/paste/`. A frame whose send lands but whose image has not appeared yet can show only a `blob:` image for a few
+seconds; the fetchable `t39.105495-1` url arrives after it, so poll twice before calling a frame lost.
