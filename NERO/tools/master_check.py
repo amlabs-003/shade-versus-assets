@@ -118,6 +118,14 @@ def check_frame(rgb, alpha=None):
         reasons.append(f"largest component is {fig_px} px, {fig_share:.2%} of the canvas, "
                        f"under the {FIGURE_SHARE:.1%} that makes it a figure")
     fig_mask = lab == fig_i
+    # subject box height as a fraction of the canvas height, beside the margins. Main's composition clause is
+    # stated as "the subject is about 85 percent of the canvas height with an empty band above and below", and
+    # an area share cannot check it: a narrow figure at any height satisfies an area share, which is exactly the
+    # frame that failed. The band is the top and bottom margin; this is the other half of the same measurement,
+    # so the clause can fail. Reported, not judged: this tool does not decide what the fraction should be.
+    fy = np.nonzero(fig_mask)[0]
+    fig_h = int(fy.max() - fy.min() + 1)
+    fig_h_share = fig_h / float(h)
 
     # one object: a master is the figure with the weapon in its hands. A second component at or above
     # SECOND_OBJECT_PX is a second object and fails the frame, no exceptions. Below it the component is
@@ -186,8 +194,11 @@ def check_frame(rgb, alpha=None):
                      f"largest {t['area']} px at box {t['box']}; check the frame by eye for text")
 
     notes.append(f"{n} component(s), figure {fig_px} px, {fig_share:.1%} of the canvas")
+    notes.append("subject box height %d px, %.1f%% of the canvas height, with %d px above it and %d px below"
+                 % (fig_h, 100.0 * fig_h_share, int(fy.min()), int(h - 1 - fy.max())))
     return dict(ok=not reasons, reasons=reasons, notes=notes, components=int(n),
-                figure_px=fig_px, figure_share=round(fig_share, 4), stray=stray[:10],
+                figure_px=fig_px, figure_share=round(fig_share, 4),
+                subject_height_px=fig_h, subject_height_fraction=round(fig_h_share, 4), stray=stray[:10],
                 textish=textish[:10], border_white=round(ring_white, 4), fig_mask=fig_mask, lab=lab)
 
 

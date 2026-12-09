@@ -100,10 +100,9 @@ Colour: deep cobalt and near-black navy plate, cyan to teal glow in the seams, i
 claw crystal, the blue scale reading as surface colour and not as glow. No gold anywhere on the weapon, no red,
 no violet, no white metal rim, no aura and no smoke.
 
-The frame, stated as a shape: the figure fills about four fifths of the canvas height and stands clear of the
-frame on every side, with an empty white band above the crown and above the raised horn, and another empty
-white band below the soles, so the whole figure and the whole weapon sit inside the picture with white showing
-on all four sides.
+The frame, stated as a shape: the subject's height, from the raised horn down to the soles, is about 85 percent
+of the canvas height, which leaves an empty white band above the horn and another below the soles, with white
+showing on all four sides and the whole weapon inside the picture.
 
 The character, the same NERO in every row: a bare head, no hood, helm, horn, visor or mask, the face in
 shadow with no readable features; spiky black hair with a violet underlayer that reads as spikes in
