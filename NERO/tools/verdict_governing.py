@@ -235,6 +235,44 @@ def apply_verdicts(rows):
                                   "silent on the thing that rejected the row; it is not the row's state."
                                   % (rec["decision"], rec["why"], row.get("result")))
 
+
+MODE_RECORD = os.path.join(ROOT, "NERO", "manifests", "drafts", "derived_rows.json")
+
+
+def record_disagreements(rows):
+    """Name the other measurement where it differs from this artifact's own, and leave both numbers.
+
+    The governing artifact is authoritative for the number it carries. Where another measurement of the same
+    row disagrees, the artifact keeps its own and names the other with its source and the fact that they
+    differ: a discrepancy is information, and a discrepancy resolved by picking the friendlier number is how
+    a record starts lying. Main's ruling 2026-12-09.
+    """
+    try:
+        modes = json.load(open(MODE_RECORD)).get("rows") or {}
+    except Exception:
+        return
+    for path, mode in modes.items():
+        key = os.path.basename(path)
+        row = rows.get(key)
+        if not row or not mode.get("verdict"):
+            continue
+        theirs, mine, out = mode["verdict"], row, {}
+        pairs = (("hips_step_px", (row.get("hips") or {}).get("worst_step_px")),
+                 ("legs_step_px", (row.get("legs") or {}).get("worst_step_px")),
+                 ("foot_slide_px", (row.get("foot") or {}).get("slide_px")))
+        for name, myval in pairs:
+            their = theirs.get(name)
+            if their is None or myval is None:
+                continue
+            if abs(float(their) - float(myval)) > 0.05:
+                out[name] = {"this_artifact": myval, "the_other_measurement": their,
+                             "source": os.path.relpath(MODE_RECORD, ROOT),
+                             "note": "two measurements of the same row in the same mode disagree; both are "
+                                     "kept, this artifact's number is the one it carries, and neither is "
+                                     "reconciled by preference"}
+        if out:
+            row["disagreements"] = out
+
 BRIEF = os.path.join(ROOT, "NERO", "docs", "NERO_modular_asset_prompts.md")
 
 
@@ -532,6 +570,7 @@ def main(families):
               f"slide {v['foot_slide_px']}/{v['foot_slide_limit_px']}", flush=True)
     apply_rulings(data["rows"])
     apply_verdicts(data["rows"])
+    record_disagreements(data["rows"])
     data["summary"] = summarise(data["rows"])
     json.dump(data, open(OUT, "w"), indent=1)
     print("rows in artifact:", len(data["rows"]), "| instrument", data["instrument_commit"])

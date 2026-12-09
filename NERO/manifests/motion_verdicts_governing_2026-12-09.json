@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the full silhouette with the weapon in it, on frames aligned by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked",
- "instrument_commit": "8e518cad",
+ "instrument_commit": "01ddb4ff",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -5817,6 +5817,20 @@
     "box_mode": "fixed",
     "weapon_mask": "row",
     "basis": "backfilled 2026-12-09 from NERO/manifests/drafts/derived_rows.json, which is the mode this row was judged in on this run"
+   },
+   "disagreements": {
+    "hips_step_px": {
+     "this_artifact": 0.3,
+     "the_other_measurement": 0.6,
+     "source": "NERO/manifests/drafts/derived_rows.json",
+     "note": "two measurements of the same row in the same mode disagree; both are kept, this artifact's number is the one it carries, and neither is reconciled by preference"
+    },
+    "legs_step_px": {
+     "this_artifact": 0.2,
+     "the_other_measurement": 0.3,
+     "source": "NERO/manifests/drafts/derived_rows.json",
+     "note": "two measurements of the same row in the same mode disagree; both are kept, this artifact's number is the one it carries, and neither is reconciled by preference"
+    }
    }
   },
   "anim_shadow_blade_BLOCK_4x1024_v01.png": {
