@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Twin Fangs SPECIAL_ATTACK, frame 6 of 10
-Limb spec 121c31128f88 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 2cdc14ea34d2 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -17,20 +17,14 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Twin Fangs, matched pair of compact daggers, curved single-edged blades, short wrapped grips, small round pommels. Grip: two-handed, one compact dagger in each hand, both hands and blades move independently.
-The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
+Weapon: the Twin Fangs, two mirrored single-edged flame blades, white-hot at the core with an orange flame edge, gilt scrollwork handles with a beast head at the top end, a deep blue cabochon in a round gold boss at the pommel. Grip: one dagger in each hand, each hand on its own grip.
+The weapon's own glow is orange flame; it is the family's colour and never the same colour as the
 far-side rim light.
-The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
-lies on the ground, is never left standing beside him, and there is only one weapon in the image.
+The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never lies on the ground, is never left standing beside him, and there is only one weapon in the image.
 Reach is 300 px, mass very light, balance tip-forward, fast recovery; the pose must show that
 weight and leverage, not a generic sword swing.
 
-WEAPON IDENTITY LOCK. The weapon is the one named above and it is the same object in every row
-of this family. Its material, finish and colour are fixed by the reference: dark metal and dark shaft
-with the thin bright edge the reference shows, and nothing else. It does not glow as a whole, it is not
-an energy blade, it is not translucent, it is not lit from inside, and its silhouette is never redrawn
-as a different object. No frame may render it in a different material, finish or colour from any other
-row of this family, and the only light on it is the rim light the identity block names.
+WEAPON IDENTITY LOCK. The weapon is the one named above and it is the same object in every row of this family. Its material, finish and colour are fixed by the reference: two mirrored single-edged flame blades, white-hot at the core with an orange flame edge, gilt scrollwork handles with a beast head at the top end, a deep blue cabochon in a round gold boss at the pommel. The family is two mirrored flame daggers with gilt scrollwork and a blue cabochon. Nothing else appears on it. Never add gold fracture veins or gold etching anywhere on the weapon (this family's gold is built filigree metal, not a glowing vein); red, violet or teal light; a third blade; wrapped cord grips. No frame may render it in a different material, finish or colour from any other row of this family, and the only light on it is its own, as named above.
 
 Character identity, fixed by the approved reference: spiky black hair with a violet edge,
 black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light

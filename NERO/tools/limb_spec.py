@@ -59,6 +59,7 @@ import os
 import sys
 
 import nero_data as D
+import weapon_model as WM
 
 # shape: how the drive value travels across the row
 # start/end pairs are (frame 1 value, extreme value); the arc is interpolated by the drive curve.
@@ -1034,7 +1035,16 @@ def limb_line(spec, i, frames, compact=False, family=None, anim=None):
         dx, dy = spec["travel"]
         travel = (f"travelling {dx:+d} px horizontally and {dy:+d} px vertically from the previous "
                   f"frame")
-    if spec["hands"] == 2:
+    # A family with no haft, or a chained pair, does not get haft phrasing: the clause comes from the
+    # weapon model, which knows what the object actually is. Defaulting the sentence is how a hand-mounted
+    # gauntlet was described as "hands a forearm apart on the haft".
+    # a chained pair still has a haft: two of them, one per blade, so the haft angle stays and describes the
+    # lead blade. Only a family with no haft at all loses the clause.
+    no_haft = not WM.has_haft(family)
+    if no_haft:
+        hands = WM.hands_clause(family, spec['lead_x'], spec['lead_y'],
+                                spec.get('rear_x'), spec.get('rear_y'))
+    elif spec["hands"] == 2:
         hands = (f"lead hand x={spec['lead_x']} y={spec['lead_y']}, rear hand x={spec['rear_x']} "
                  f"y={spec['rear_y']}, hands a forearm apart on the haft")
     elif anim == "IDLE" and (stance(family, "IDLE") or {}).get("values", {}).get("hands") == 1:
@@ -1043,9 +1053,13 @@ def limb_line(spec, i, frames, compact=False, family=None, anim=None):
     else:
         hands = (f"lead hand x={spec['lead_x']} y={spec['lead_y']}, one hand only on the haft, the "
                  f"rear hand free")
+    # a weapon with no haft has no haft angle to state: leaving the clause in describes an object the family
+    # does not own, which is the same defect as calling a gauntlet two-handed
+    haft_clause = "" if no_haft else f", haft {spec['haft']:+.1f} deg from vertical"
+    haft_clause_long = "" if no_haft else f", haft {spec['haft']:+.1f} degrees from vertical"
     if compact:
         return (
-            f"Limb: {hands}, haft {spec['haft']:+.1f} deg from vertical; "
+            f"Limb: {hands}{haft_clause}; "
             f"near shoulder +{spec['sh']:.1f} elbow {spec['el']:.1f}; "
             f"far shoulder +{spec['fsh']:.1f} elbow {spec['fel']:.1f}; "
             f"hip {spec['hip']:.1f} knee {spec['knee']:.1f} head {spec['head']:+.1f}; "
@@ -1055,7 +1069,7 @@ def limb_line(spec, i, frames, compact=False, family=None, anim=None):
         )
     return (
         "LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral "
-        f"joint, every y measured up from the ground line: {hands}, haft {spec['haft']:+.1f} degrees from vertical; near arm: shoulder "
+        f"joint, every y measured up from the ground line: {hands}{haft_clause_long}; near arm: shoulder "
         f"+{spec['sh']:.1f} raised forward, elbow {spec['el']:.1f} flexed; far arm: shoulder "
         f"+{spec['fsh']:.1f}, elbow {spec['fel']:.1f}; hip {spec['hip']:.1f} flexed, knee "
         f"{spec['knee']:.1f} flexed, head pitched {spec['head']:+.1f}; front foot {spec['ff']} px "

@@ -24,6 +24,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 import limb_spec as L
+import weapon_model as WM
 import nero_data as D
 import build_prompts_compact as BC
 
@@ -107,6 +108,9 @@ def check_all():
             for key, pat, cast, tol in PATTERNS:
                 if key in ("wx", "wy") and fam not in BUILDER_FAMILIES:
                     continue          # the weapons lane derives its head from the hand and the reach
+                if key == "haft" and not WM.has_haft(fam):
+                    continue          # a hand-mounted weapon has no haft angle, and demanding one is how
+                                      # the prompt came to describe a haft the family does not own
                 if key in ("lead_x", "lead_y") and fam not in BUILDER_FAMILIES:
                     continue          # same: the weapons lane derives the hand from the arm angles
                 mm = re.search(pat, line)
@@ -157,6 +161,11 @@ def check_compact():
             a = BC._parse_full(full_line)
             b = BC._parse_compact(comp_line)
             checked += 1
+            if not WM.has_haft(fam):
+                # a hand-mounted weapon has no haft angle in either file, so its absence on both sides is
+                # not a mismatch; the numbers that do exist still have to agree
+                a.pop("haft", None)
+                b.pop("haft", None)
             diff = {k: (a.get(k), b.get(k)) for k in b if a.get(k) != b.get(k)}
             if diff:
                 bad.append((fam, fn, "numbers", "compact vs full", str(diff)))

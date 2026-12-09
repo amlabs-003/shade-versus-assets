@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: War Claws ATTACK_1, frame 5 of 6
-Limb spec 121c31128f88 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 2cdc14ea34d2 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -11,26 +11,20 @@ Animation context for ATTACK_1: rapid rake with one hand then the other, with th
 PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon wound back. It ends recovered to the guard after the contact. This frame is step 5 of 6, the "follow through" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: follow through.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=248 y=736, rear hand x=131 y=574, hands a forearm apart on the haft, haft +35.7 degrees from vertical; near arm: shoulder +106.4 raised forward, elbow 27.5 flexed; far arm: shoulder +51.3, elbow 81.1; hip 33.9 flexed, knee 46.4 flexed, head pitched +19.4; front foot 109 px ahead of the body centre line, back foot -99 px behind it, weight over the front foot; weapon head at x=289 px from the body centre line, y=793 px above the ground line, travelling +33 px horizontally and +11 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=248 y=736 inside the gauntlet, rear hand x=131 y=574 free at the side, and no haft anywhere in the frame; near arm: shoulder +106.4 raised forward, elbow 27.5 flexed; far arm: shoulder +51.3, elbow 81.1; hip 33.9 flexed, knee 46.4 flexed, head pitched +19.4; front foot 109 px ahead of the body centre line, back foot -99 px behind it, weight over the front foot; weapon head at x=289 px from the body centre line, y=793 px above the ground line, travelling +33 px horizontally and +11 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the War Claws, matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers. Grip: two-handed, no handle: each assembly mounts to its hand and forearm, both hands move independently.
-The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
+Weapon: the War Claws, cobalt-blue overlapping scale plates over forearm and hand, a pincer of two crystal claws at the fingertip end, a long sweeping upper claw and a shorter lower hook closing toward each other, one swept horn at the elbow end, and jagged branching cyan seams. Grip: no handle: the gauntlet mounts over the near hand and forearm, and the far hand carries no claw assembly. There is no haft and no grip section anywhere on it.
+The weapon's own glow is cyan to teal; it is the family's colour and never the same colour as the
 far-side rim light.
-The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
-lies on the ground, is never left standing beside him, and there is only one weapon in the image.
+The gauntlet stays on the near arm in this frame: it never detaches, never floats free, never lies on the ground, is never left standing beside him, and the far hand carries no second assembly.
 Reach is 220 px, mass light, balance close-range, wrist-led; the pose must show that
 weight and leverage, not a generic sword swing.
 
-WEAPON IDENTITY LOCK. The weapon is the one named above and it is the same object in every row
-of this family. Its material, finish and colour are fixed by the reference: dark metal and dark shaft
-with the thin bright edge the reference shows, and nothing else. It does not glow as a whole, it is not
-an energy blade, it is not translucent, it is not lit from inside, and its silhouette is never redrawn
-as a different object. No frame may render it in a different material, finish or colour from any other
-row of this family, and the only light on it is the rim light the identity block names.
+WEAPON IDENTITY LOCK. The weapon is the one named above and it is the same object in every row of this family. Its material, finish and colour are fixed by the reference: cobalt-blue overlapping scale plates over forearm and hand, a pincer of two crystal claws at the fingertip end, a long sweeping upper claw and a shorter lower hook closing toward each other, one swept horn at the elbow end, and jagged branching cyan seams. The family is one forearm gauntlet carrying a two-claw pincer with an elbow horn. Nothing else appears on it. Never add gold fracture veins or gold etching anywhere on the weapon; red or violet light; steel claws; a row of three straight spikes; a matching second gauntlet; a haft or handle of any kind. No frame may render it in a different material, finish or colour from any other row of this family, and the only light on it is its own, as named above.
 
 Character identity, fixed by the approved reference: spiky black hair with a violet edge,
 black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light

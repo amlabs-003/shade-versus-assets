@@ -23,6 +23,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 import limb_spec
+import weapon_model as WM
 import nero_data as D
 
 BRIEF = os.path.join(N, "docs", "NERO_modular_asset_prompts.md")
@@ -234,15 +235,14 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the {fam['name']}, {fam['construction']}. Grip: {fam['hands']}-handed, {fam['grip']}.
-The weapon's own glow is {GLOW}; it is the family's colour and never the same colour as the
+Weapon: the {fam['name']}, {WM.finish(family)}. Grip: {WM.grip_sentence(family)}
+The weapon's own glow is {WM.glow(family)}; it is the family's colour and never the same colour as the
 far-side rim light.
-The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
-lies on the ground, is never left standing beside him, and there is only one weapon in the image.
+{WM.stays_clause(family)}
 Reach is {fam['reach_px']} px, mass {fam['mass']}, balance {fam['balance']}; the pose must show that
 weight and leverage, not a generic sword swing.
 
-{WEAPON_LOCK}
+{WM.lock_paragraph(family)}
 
 {IDENTITY}
 

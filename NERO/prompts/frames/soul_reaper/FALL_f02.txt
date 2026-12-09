@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Soul Reaper FALL, frame 2 of 4
-Limb spec 121c31128f88 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 2cdc14ea34d2 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -17,20 +17,14 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Soul Reaper, long-handled scythe with a clearly readable curved blade, straight dark shaft, two wrapped grip sections. Grip: two-handed, two-handed grip with proper hand spacing along the shaft.
-The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
+Weapon: the Soul Reaper, a black scythe blade with red veining and a bright red cutting edge, backward-swept spine barbs, a jagged spiked crown with a red core, two dark chains with a dagger charm and a cross charm, torn crimson ribbons along the haft, and a spiked star ferrule at the butt. Grip: both hands on the haft, a forearm apart.
+The weapon's own glow is red; it is the family's colour and never the same colour as the
 far-side rim light.
-The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
-lies on the ground, is never left standing beside him, and there is only one weapon in the image.
+The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never lies on the ground, is never left standing beside him, and there is only one weapon in the image.
 Reach is 780 px, mass heavy at the head, balance top-heavy, circular momentum; the pose must show that
 weight and leverage, not a generic sword swing.
 
-WEAPON IDENTITY LOCK. The weapon is the one named above and it is the same object in every row
-of this family. Its material, finish and colour are fixed by the reference: dark metal and dark shaft
-with the thin bright edge the reference shows, and nothing else. It does not glow as a whole, it is not
-an energy blade, it is not translucent, it is not lit from inside, and its silhouette is never redrawn
-as a different object. No frame may render it in a different material, finish or colour from any other
-row of this family, and the only light on it is the rim light the identity block names.
+WEAPON IDENTITY LOCK. The weapon is the one named above and it is the same object in every row of this family. Its material, finish and colour are fixed by the reference: a black scythe blade with red veining and a bright red cutting edge, backward-swept spine barbs, a jagged spiked crown with a red core, two dark chains with a dagger charm and a cross charm, torn crimson ribbons along the haft, and a spiked star ferrule at the butt. The family is one deep-curved scythe with a barbed spine, chains and crimson ribbons. Nothing else appears on it. Never add gold fracture veins or gold etching anywhere on the weapon; violet or purple light; a white metal rim; a hooked or double-curved blade. No frame may render it in a different material, finish or colour from any other row of this family, and the only light on it is its own, as named above.
 
 Character identity, fixed by the approved reference: spiky black hair with a violet edge,
 black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light
