@@ -1,0 +1,146 @@
+{
+ "family": "shadow_blade",
+ "anim": "BLOCK",
+ "derived_from": "NERO/raws/shadow_blade/BLOCK/base/01_base_raw.png",
+ "derived_from_sha256": "8e67bb375cda2085cf231829b51f54a055933ff60ac8a4a2c006ec5f51bf3015",
+ "keying": "distance key",
+ "frames": 4,
+ "method": "uniform whole-layer scale per BLOCK_DERIVATION.md",
+ "brace": [
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.9775,
+   1.015
+  ],
+  [
+   0.955,
+   1.03
+  ],
+  [
+   0.9775,
+   1.015
+  ]
+ ],
+ "params": {
+  "compress": 0.02,
+  "drop": 0.03,
+  "widen": 0.015,
+  "arc": [
+   0.0,
+   0.5,
+   1.0,
+   0.5
+  ],
+  "hip_fraction": 0.45,
+  "ankle_fraction": 0.08
+ },
+ "scale": 0.5591,
+ "scale_from": "target_figure_height 804.0 / base figure height 1438",
+ "family_scale": 0.6991,
+ "figure_height_px": 1438,
+ "content_box_source": [
+  209,
+  107,
+  1468,
+  1544
+ ],
+ "baseline_px": 968,
+ "cells": [
+  {
+   "cell": 1,
+   "arc": 0.0,
+   "brace": [
+    1.0,
+    1.0
+   ],
+   "drop_px": 0.0,
+   "compress_px": 0.0,
+   "widen_fraction": 0.0,
+   "drop_out_px": 0.0,
+   "compress_out_px": 0.0,
+   "content_px": [
+    704,
+    804
+   ],
+   "paste": [
+    160,
+    165,
+    864,
+    969
+   ]
+  },
+  {
+   "cell": 2,
+   "arc": 0.5,
+   "brace": [
+    0.9775,
+    1.015
+   ],
+   "drop_px": 21.57,
+   "compress_px": 14.38,
+   "widen_fraction": 0.015,
+   "drop_out_px": 12.06,
+   "compress_out_px": 8.04,
+   "content_px": [
+    715,
+    786
+   ],
+   "paste": [
+    155,
+    183,
+    870,
+    969
+   ]
+  },
+  {
+   "cell": 3,
+   "arc": 1.0,
+   "brace": [
+    0.955,
+    1.03
+   ],
+   "drop_px": 43.14,
+   "compress_px": 28.76,
+   "widen_fraction": 0.03,
+   "drop_out_px": 24.12,
+   "compress_out_px": 16.08,
+   "content_px": [
+    726,
+    768
+   ],
+   "paste": [
+    149,
+    201,
+    875,
+    969
+   ]
+  },
+  {
+   "cell": 4,
+   "arc": 0.5,
+   "brace": [
+    0.9775,
+    1.015
+   ],
+   "drop_px": 21.57,
+   "compress_px": 14.38,
+   "widen_fraction": 0.015,
+   "drop_out_px": 12.06,
+   "compress_out_px": 8.04,
+   "content_px": [
+    715,
+    786
+   ],
+   "paste": [
+    155,
+    183,
+    870,
+    969
+   ]
+  }
+ ],
+ "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run."
+}

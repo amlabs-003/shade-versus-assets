@@ -20,7 +20,7 @@ each one. It does not restate the 2026-12-08 delivery.
 | `FALL` | 4 | 2026-12-08 delivery, pack record in `rows.jsonl` |
 | `GET_UP` | 5 | 2026-12-08 delivery, pack record in `rows.jsonl` |
 | `DEATH` | 6 | 2026-12-08 delivery, pack record in `rows.jsonl` |
-| `VICTORY` | 6 | rebuilt 2026-12-09 from the stance-clause redraw at `a33e18f8`. See below |
+| `VICTORY` | 6 | rebuilt 2026-12-09 from the stance-clause redraw at `a33e18f8`, assembled and measured, then **REJECTED BY MAIN 2026-12-09 on the stance**: the base oscillates, boot separation 280, 282, 473, 313, 333, 466 px, so the figure bobs in and out rather than holding. A further redraw is coming and `rows.jsonl` is deliberately left untouched until it lands. See below |
 
 ## BLOCK, derived 2026-12-09
 
@@ -86,6 +86,14 @@ Assembled with `assemble_muse_row.py` at a per-row factor of 0.7665, widest cell
 gate zero, cells 804, 824, 770, 796, 816 and 801 px tall, sole at 968 in all six. Main accepted the draw
 on his read, and asked whether the assembled row matches the raws and whether the stance holds from frame
 2 through frame 6.
+
+**Status: rejected on the stance, 2026-12-09.** Main accepted the draw by eye and withdrew that
+acceptance the same session on the measurement below: the boot separation runs 280, 282, 473, 313, 333,
+466 px, which is wide-narrow-wide, so at six cells the figure bobs in and out instead of settling. Both
+statements are kept here on purpose, the acceptance as what he said at the time marked withdrawn and the
+rejection as what the measurement supports, so a later session sees a row passed by eye and then failed
+by measurement rather than a clean rejection. The row is being redrawn once more and `rows.jsonl` is
+deliberately not rewritten until that lands, so the record is not updated twice.
 
 **The assembly is faithful and the stance does not hold.** Every cell is its own raw frame, keyed, scaled
 and pasted, and the per-cell widths reproduce the raws to the pixel: sheet 739, 633, 726, 608, 648, 760
