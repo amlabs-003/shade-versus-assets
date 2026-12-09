@@ -229,6 +229,12 @@ the next person checks.** Every other rule in this document is enforced by a too
 next reader, which is why the state has to be a required field with two values rather than a sentence somebody may
 remember to write.
 
+**Confirm the tool's commit before reporting its behaviour.** Two reports in one afternoon were accurate about a file
+that no longer existed, and both causes were a fetch that predated the commit it needed: a lane reported the fit
+refusing a clean raw on an old keying ramp, and a lane pasted a 1,487-character master prompt after the 1,718-character
+version had replaced it. A finding is only about the tree the reader has, so the tree's commit goes with the finding.
+The same rule covers a tool's own output: a length, a hash or a refusal is a fact about a version.
+
 And a lesson from applying it: the fix is not "point the record at the nearest surviving sheet". The soul_reaper row
 pinned its source by sha, the pinned sheet was four replacements old, and the sheet preserved in the tree was a later
 one. A correct-looking pointer to the wrong sheet is the same failure as a stale pointer, one step harder to catch.

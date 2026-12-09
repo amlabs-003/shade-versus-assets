@@ -195,11 +195,12 @@ FAMILIES = {
                  dict(name="crescent kama", mount="haft", hands=1)],
         connector=dict(kind="chain", between=[0, 1],
                        rule="the chain touches both blades in every frame and never trails into empty space"),
-        glow="blue-white, with a glowing blue rune on each blade",
+        glow=("blue-white on the inner cutting edge, blue on the engraving and the tassels, and a small blue "
+              "light in the centre of each star head; no violet and no red anywhere on the weapon"),
         grip="one hand on each short grip, the chain running between the two blades",
-        finish=("two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a "
-                "glowing blue rune on each flat, purple-wrapped grips over a violet-blue core, spiked star "
-                "head end weights with blue tassels, and dark link chains between them"),
+        finish=("two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint "
+                "blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on "
+                "each blade, spiked star head end weights with blue tassels, and dark link chains between them"),
         identity="two black crescent kama joined by a chain",
         negatives=[GOLD_VEIN, "red or violet glow", "a straight blade", "a central grip or shaft",
                    "a detached blade", "a chain that trails into empty space"],

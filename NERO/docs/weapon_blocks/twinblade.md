@@ -267,3 +267,20 @@ Gold fracture veins are the armour's identity in this set: they are what makes a
 They are not the weapon's language, and a weapon's language comes from its own reference. So the armour
 block may require gold veins and this block forbids them on the weapon. That is two different objects with
 two different rules, not one fact stated twice.
+
+## The colour clause, settled 2026-12-09
+
+The positive clause asked for "purple-wrapped grips over a violet-blue core" while the negative list forbids "red or
+violet glow". A prompt that asks for a thing and forbids it in the same breath produces whichever line the model
+weights more, differently on every draw. Settled against the reference, which says it plainly: the grip is **lilac
+cord wrapped over a dark core**, the glow is **blue-white on the inner edge and blue on the engraving and the
+tassels**, and there is no violet on the weapon at all. The negative line was right and the positive clause was wrong
+in two places, both corrected in `weapon_model`:
+
+- the core is dark, not violet-blue, and it does not glow;
+- the engraving is a faint blue floral engraving, not a glowing rune, which also matches the reference read's "reads
+  as floral, not as a rune: UNSETTLED what it depicts".
+
+The glow line now states the colours and then states the exclusion, so the two cannot disagree again: blue-white on
+the inner edge, blue on the engraving and the tassels, a small blue light in each star head, no violet and no red.
+The draw lane found this by reading the two clauses against each other rather than drawing around it.
