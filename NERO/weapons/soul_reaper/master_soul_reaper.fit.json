@@ -46,7 +46,22 @@
     ],
     "raw_equivalent": "396 px at [786,412,817,445] of the 1600 raw, scaled by 0.62166",
     "weapon_component_pixels_changed": 0,
-    "visual_check": "looked at the 5x crop of the master and the 3x crop of the raw: a detached red-black sliver in white, joined to nothing, not part of the ribbon it resembles"
+    "visual_check": "two crops, both taken before the removal so the shard is visible in them: soul_shard_1_before_removal_prepped_5x.png is the prepped frame with the shard in place, soul_shard_3_on_raw_3x.png is the same region on the raw. soul_shard_2_delivered_prepped_5x.png is the same box on the delivered file and the shard is gone. It is a detached red-black sliver in white, joined to nothing, not part of the ribbon it resembles",
+    "delivered_box_check": {
+      "box": [
+        364,
+        270,
+        383,
+        290
+      ],
+      "ink_px_alpha_gt_24": 5,
+      "note": "the 5 px are the weapon component passing through the corner of that box, not a remnant: the delivered frame has exactly one component, 124732 px at [24,24,735,999]",
+      "pre_clean_same_box": {
+        "ink_px": 158,
+        "components": 2,
+        "largest_component": 153
+      }
+    }
   },
   "margins_after_clean": {
     "left": 24,

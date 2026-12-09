@@ -163,9 +163,16 @@ not withdrawn, per main's ruling.
 396 px at box [786,412,817,445] on the raw, joined to nothing. `clean_master_specks.py --weapon-alone` removes
 every component other than the weapon's main one and prints each removal; here that was one component, 153 px
 at [364,270,383,290] on the prepped frame, which is the same shard at the 0.62166 scale. Nothing inside the
-weapon's component changed: the diff is 153 px, all of them that component, all to alpha 0. Confirmed by eye
-before delivery on a 5x crop of the master and a 3x crop of the raw: a sliver floating in white, not part of
-the ribbon it resembles. The flag is a named exception for weapon-alone masters, not a rule, because a design
+weapon's component changed: the diff is 153 px, all of them that component, all to alpha 0.
+
+Confirmed by eye before delivery, and the crops are named for what they show rather than for the claim they
+support: `soul_shard_1_before_removal_prepped_5x.png` is the prepped frame with the shard still in place,
+`soul_shard_3_on_raw_3x.png` is the same region on the raw, and `soul_shard_2_delivered_prepped_5x.png` is the
+same box on the delivered file. A sliver floating in white, joined to nothing, not part of the ribbon it
+resembles. The delivered state, measured rather than asserted: inside box [364,270,383,290] the delivered frame
+carries 5 ink pixels, which are the weapon's own edge crossing the corner of that box, and the whole frame is one
+connected component of 124,732 px at [24,24,735,999]; the same box before the clean carried 158 ink px in two
+components, the larger 153. The flag is a named exception for weapon-alone masters, not a rule, because a design
 with an intentional floating element would lose it silently; the printed list and the look are what make it
 safe.
 
