@@ -35,7 +35,8 @@ composer length is read back and must be about 4900 characters, and only then is
 | shadow_blade | JUMP | 6 of 6 | `NERO/raws/shadow_blade/JUMP/01..06_raw.webp` and `.png` | drawn, not yet pasted or judged |
 | shadow_blade | FALL | 4 of 4 | `NERO/raws/shadow_blade/FALL/01..04_raw.webp` and `.png` | drawn, not yet pasted or judged |
 | shadow_blade | GET_UP | 5 of 5 | `NERO/raws/shadow_blade/GET_UP/01..05_raw.webp` and `.png` | drawn, not yet pasted or judged |
-| shadow_blade | DEATH | 6 of 6 | `NERO/raws/shadow_blade/DEATH/01..06_raw.webp` and `.png` | drawn, not yet pasted or judged |
+| shadow_blade | DEATH | 6 of 6 | `NERO/raws/shadow_blade/DEATH/01..06_raw.webp` and `.png` | drawn from the pre-PROGRESSION prompt; redraw queued |
+| shadow_blade | VICTORY | 6 of 6 | `NERO/raws/shadow_blade/VICTORY/01..06_raw.webp` and `.png` | drawn from the PROGRESSION prompts |
 
 Every frame came back 1600x1600, RGB, no alpha channel: the background is white and has to be keyed
 before the frame can be pasted into a strip.
