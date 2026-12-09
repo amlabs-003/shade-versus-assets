@@ -48,6 +48,52 @@ def header():
     }
 
 
+DEFECT_REASONS = ("body_box_above_head", "no_head_box", "figure_too_small", "will_not_fit",
+                  "no_figure", "figure_lost", "weapon_lost_on_unmap")
+METHOD_REASONS = ("no_fist", "no_haft", "no_body_span", "weapon_set_not_carried", "weapon_count_short",
+                  "no_weapon", "no_silhouette")
+
+
+def reason_code(exc):
+    """(code, why) for a refused row.
+
+    defect        the instrument or the pipeline cannot measure it yet, and the row is waiting on a fix
+    method_limit  the method genuinely cannot measure it, and the row is waiting on nothing
+    no_frames     the frames do not exist
+
+    The distinction is who is waiting. A defect row is not a result and is never counted as one; a
+    method limit is a result about the method, and the table shows both counts by reason so a reader can
+    see how many unmeasurable rows would come back if the instrument were finished.
+    """
+    why = str(exc)
+    reason = ""
+    for r in ("body_box_above_head", "no_head_box", "no_fist", "no_haft", "no_body_span",
+              "weapon_set_not_carried", "weapon_count_short", "no_weapon", "figure_too_small",
+              "will_not_fit", "no_figure", "figure_lost", "weapon_lost_on_unmap"):
+        if r in why:
+            reason = r
+            break
+    if reason in DEFECT_REASONS:
+        return "defect", why
+    if reason in METHOD_REASONS:
+        return "method_limit", why
+    return "defect", why or type(exc).__name__
+
+
+def summarise(rows):
+    by_result, by_reason = {}, {}
+    for v in rows.values():
+        res = v.get("result") or ("pass" if v.get("passes") else "fail")
+        by_result[res] = by_result.get(res, 0) + 1
+        if res == "unmeasurable":
+            c = v.get("reason_code") or "unknown"
+            by_reason[c] = by_reason.get(c, 0) + 1
+    return {"by_result": by_result, "by_reason": by_reason,
+            "rule": ("a defect row is not a result and is never counted as one; method_limit means the "
+                     "method cannot measure it and the row is waiting on nothing; no_frames means the "
+                     "frames do not exist")}
+
+
 def main(families):
     rows = {}
     for src in (OUT, CACHE):
@@ -73,11 +119,19 @@ def main(families):
         try:
             r = BM.judge(p, k, family=family)
         except Exception as e:
-            print("ERR", n, type(e).__name__, e, flush=True)
+            code, why = reason_code(e)
+            data["rows"][n] = {"family": family, "animation": anim, "frames": k,
+                               "result": "unmeasurable", "reason_code": code, "reason": why,
+                               "class": BM.row_class(anim), "passes": None,
+                               "unjudged_checks": ["row"]}
+            json.dump(data, open(OUT, "w"), indent=1)
+            json.dump({"rows": data["rows"]}, open(CACHE, "w"), indent=1)
+            print(f"{family:12s} {anim:14s} {k:2d}f UNMEASURABLE {code}: {why[:90]}", flush=True)
             continue
         v = r["verdict"]
         rep = r["report"]
         data["rows"][n] = {
+            "result": "pass" if v["passes"] else "fail",
             "family": family, "animation": anim, "frames": k,
             "class": v["class"], "passes": v["passes"],
             "unjudged_checks": v.get("unjudged_checks") or [],
@@ -98,7 +152,11 @@ def main(families):
         print(f"{family:12s} {anim:14s} {k:2d}f {'PASS' if v['passes'] else 'FAIL'} "
               f"hips {data['rows'][n]['hips']['worst_step_px']} legs {data['rows'][n]['legs']['worst_step_px']} "
               f"slide {v['foot_slide_px']}/{v['foot_slide_limit_px']}", flush=True)
+    data["summary"] = summarise(data["rows"])
+    json.dump(data, open(OUT, "w"), indent=1)
     print("rows in artifact:", len(data["rows"]), "| instrument", data["instrument_commit"])
+    print("by result:", data["summary"]["by_result"])
+    print("by reason:", data["summary"]["by_reason"])
 
 
 main(sys.argv[1:])
