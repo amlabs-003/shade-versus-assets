@@ -84,7 +84,8 @@ Identity test: one forearm gauntlet with two elbow horns and four crystal claws,
   went out with the arm clause, because the tall horn's place had been right in both of the draws that still
   carried it, so a sentence restating it only adds one that can contradict the rest. Both of the last two draws
   gave three horn points, so the count is the failing part. Recorded here the way the claw lengths are, so nobody
-  re-adds a placement sentence later thinking it fell out by accident.
+  re-adds a placement sentence later thinking it fell out by accident, and recorded in
+  `NERO/manifests/prompt_omissions.json` as well, which is the file `blockread.py` audits divergences against.
 - Frame: the prompt states only that the whole weapon is inside the picture with white on all four sides and
   nothing touching or crossing an edge. No fraction. Six draws delivered 99.94, 98.2, 96.9, 98.4, one clipped
   and 97.8 against asks of 85, 85, 85, 85, 85 and 65, so the offset grew when the number came down and the
@@ -92,6 +93,32 @@ Identity test: one forearm gauntlet with two elbow horns and four crystal claws,
 - Horns on the sixth draw: three horn points where the block asks for two, so the count and the shape deviate
   even though the tall horn's place is right. Noted, not fixed in that pass.
 - Far hand: carries no claw assembly. That is a ruling from main recorded below, not a fact read off the sheet, which shows one gauntlet on its own.
+
+## Frame language: the character paragraph now speaks image terms
+
+Done 2026-12-09, once the master was accepted, in one pass rather than a sentence at a time. The weapon paragraph
+and the light had been image-relative since `eff14d91`; two body-side phrases were left in the character paragraph,
+and a prompt that states one side in the frame's terms and another in the body's is a prompt with two languages in
+it, which is what the arm clause was doing when it fought the light.
+
+Before:
+
+> four long spikes along each pauldron's outer edge, the right pauldron larger
+
+After:
+
+> four long spikes along the edge of each pauldron away from the head, the pauldron at the left of the image the
+> larger
+
+Each phrase was converted by what it is a fact about, not by the word. "The right pauldron larger" is a fact about
+the character's body, and the base form is front-facing, so in the frame it is the pauldron on the left of the
+image: `canonical_base_form.png` carries the larger plate and the longer spikes on the image's left, plate edge at
+x 100 with spikes out to x 20-45, against x 275 and x 305-325 on the right. "Outer" was a body term doing an image
+job, since each pauldron's outer edge is the one away from the head, so it is now stated as that direction, which
+is true of both pauldrons and picks no side.
+
+The prompt went from 2913 to 2954 characters with the same five vague-size words, and `lean_prompt.py --check`
+reports both families in sync. The light sentence needed nothing: it was already left and right.
 
 ## The disagreement, and how it resolves
 

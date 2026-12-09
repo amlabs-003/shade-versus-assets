@@ -453,6 +453,20 @@ So the family has no arm convention. No block states an arm side unless its own 
 weapon-only reference supports only the weapon's side against the sheet, which is what the block may say.
 `handedness_check.py` refusing a weapon-only sheet with "no body axis" is the same rule seen from the tool side.
 
+### One prompt speaks one language about sides
+
+A block that states one side in the frame's terms and another in the body's is a prompt with two languages in it,
+and the two will eventually fight: the war_claws arm clause said "the right of the image" while the light clause
+said "near" and "far", and three side-facts pulled against each other until the arm clause came out.
+
+So a side-fact is stated in the terms of the thing it is a fact about, and where the block has a frame to speak
+about, it speaks in the frame's terms. The character paragraph was cleared in one pass after the war_claws master
+was accepted: "the right pauldron larger" became "the pauldron at the left of the image the larger", because the
+body's right is the image's left on a front-facing figure, and "each pauldron's outer edge" became "the edge of
+each pauldron away from the head", because outer is a body term doing an image job. One pass and not a sentence at
+a time, because the point is that the prompt ends up with one language in it, not that each sentence is defensible
+on its own.
+
 ### A declaration with no test behind it is a gap, and the gap has a name
 
 `doom_axe` declares its side right, and the tool refuses on its master because no lit edge reaches the 200 px

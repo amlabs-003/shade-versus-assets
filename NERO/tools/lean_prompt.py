@@ -97,16 +97,16 @@ no violet, no white metal rim, no aura and no smoke.
 The frame: the whole weapon inside the picture, with white showing on all four sides and nothing touching or
 crossing an edge.
 
-The character, the same NERO in every row: a bare head, no hood, helm, horn, visor or mask, the face in
-shadow with no readable features; spiky black hair with a violet underlayer that reads as spikes in
-silhouette; a cap plate with a raised crest and four layered lames below it on each shoulder, four long spikes
-along each pauldron's outer edge, the right pauldron larger; matte black plate with thin gold fracture lines
-on the armour and never on the weapon; black plated gauntlets with no bare skin; a high dark collar with a red
-lining on the left and a violet lining on the right; a ragged waist wrap and a torn skirt. Red rim light
-runs along the left edge of the armour and violet along the right edge, and the light stops at the weapon: it
-lights the plate, the pauldron and the gauntlet cuff, and the weapon's own cyan runs unbroken where it meets the
-arm.
-No other light on the figure.
+The character, the same NERO in every row: a bare head, no hood, helm, horn, visor or mask, the
+face in shadow with no readable features; spiky black hair with a violet underlayer that reads as
+spikes in silhouette; a cap plate with a raised crest and four layered lames below it on each
+shoulder, four long spikes along the edge of each pauldron away from the head, the pauldron at the
+left of the image the larger; matte black plate with thin gold fracture lines on the armour and
+never on the weapon; black plated gauntlets with no bare skin; a high dark collar with a red lining
+on the left and a violet lining on the right; a ragged waist wrap and a torn skirt. Red rim light
+runs along the left edge of the armour and violet along the right edge, and the light stops at the
+weapon: it lights the plate, the pauldron and the gauntlet cuff, and the weapon's own cyan runs
+unbroken where it meets the arm. No other light on the figure.
 
 Background and canvas: a plain pure white studio background, no gradient, no floor, no cast shadow, no
 vignette, no grid, no text and no border. The subject is lit so its edges stay clean against white, ready for
