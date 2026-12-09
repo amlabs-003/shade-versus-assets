@@ -92,11 +92,11 @@ FAMILIES = {
         glow="red",
         grip="both hands on the haft, a forearm apart",
         finish=("a black scythe blade with red veining and a bright red cutting edge along the inner curve, "
-                "a top edge carrying thin backward-swept barbs of varying length, a third to a half of the "
-                "blade's width at the station each one grows from, the longest near the blade root and "
-                "shorter toward the tip, unevenly spaced with smooth stretches of bare edge between them, "
-                "denser round the white specular star flash at mid-blade, every one of them continuous with "
-                "the blade's back edge and growing out of it, no barb growing out of the flash, with the "
+                "a solid crescent of black metal whose outer edge runs unbroken from socket to tip, a sparse "
+                "fringe of short thin backward-swept teeth standing along that edge with bare blade showing "
+                "between them, each tooth a third to a half of the blade's width at the station it grows "
+                "from, the longest near the blade root and shorter toward the tip, unevenly spaced, denser "
+                "round the white specular star flash at mid-blade, with the "
                 "white specular star flash lying on the blade surface "
                 "as a highlight, never a burst, a hub or a starburst, and never separating any part of the "
                 "blade from the blade, "

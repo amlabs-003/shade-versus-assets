@@ -10,6 +10,20 @@ From 2026-12-09, a commit that records a master says in its title which of the t
 
 Two ids per entry, never one. The **prompt commit** is the text that was drawn; the **draw commit** is the commit that added the raw and the read. They are different commits and a reader needs both. A raw directory is named for the prompt commit (`paste_<prompt commit>/`), which is a convention, not an identity: the drawing is the commit, not the directory.
 
+## A master is never accepted on an eye read of a feature that can be measured
+
+Ruled 2026-12-09, twice in one day, both times by the person who was sure. The reference's barbs were called
+short and measured at a third to a half of a blade width: the impression was wrong and the measurement was
+right. Then this master's barbs were called in proportion and measured at 1.5 to 2.1 blade widths: the
+impression was wrong again and the measurement was right.
+
+So the acceptance rule: if a feature has a number, the acceptance waits for the number, and the crop is taken
+before the verdict rather than after it. An acceptance made on an eye read is not an acceptance, it is a
+guess with a signature on it.
+
+The line that matters more than either the pass or the fail: the acceptance was withdrawn, not argued with,
+and the crop that withdrew it is in the same directory as the master.
+
 ## The drift test: two ratios, advisory, and why the other two went
 
 Ruled 2026-12-09, after the head was read at 3x and 4x on the war_hammer master and both soul_reaper
@@ -65,7 +79,11 @@ comparison is between unlike things and this file says so.
   rewritten, and this file is the correction.
 
 **`NERO/raws/soul_reaper/MASTER/paste_9b21ea3a/01_raw_rgba.png`, draw commit 5fa9dbd8, prompt commit
-9b21ea3a. ACCEPTED by main. Gate only on the cluster count; clean on everything measured here.**
+9b21ea3a. GATE ONLY, NOT CLEAN. Acceptance withdrawn.**
+
+> The acceptance was made on an eye read of the barbs and withdrawn when the back-edge crop was measured.
+> The file stays as the best draw of this family so far, nothing is reverted, and the deviation list now
+> carries the barbs as well as the clusters.
 
 - Passed: frame gate (1600x1600, edge margins 9/117/26/34 px, and the left margin of 9 px is one pixel above
   the 8 px floor, so this master sits at the edge of the framing rule rather than comfortably inside it),
@@ -83,9 +101,7 @@ comparison is between unlike things and this file says so.
 
   The reference stands at 0.33 to 0.55 of a blade width. These are streamers, the same defect as the
   aa39a3be draw, on the first master drawn from the prompt that deleted "long" and stated the proportion at
-  the front. So the deletion did not fix it on this draw either, and the acceptance was made on an eye read
-  that the measurement does not support. That is recorded here because the master was accepted on it, and
-  the next decision about this family rests on the number, not on the acceptance.
+  the front. So the deletion did not fix it on this draw either.
 - Clusters: four on the haft where the block states five. Recorded as the known deviation on an accepted
   master, not a defect to fix.
 
