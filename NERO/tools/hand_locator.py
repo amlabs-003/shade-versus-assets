@@ -122,6 +122,7 @@ def fit_rod(fig, D, box, hc, seed=0):
 def anatomy(a, name=None, prefer="compact", anim="IDLE"):
     """Rod, socket, grip and spans for one frame, or Refuse."""
     fig = figure_mask(a)
+    # one length scale for the whole finder, so every tolerance below is a fraction of the figure
     D = ndi.distance_transform_edt(fig)
     raw = head_box.find(a, prefer=prefer, anim=anim)
     box, hc = raw["box"], np.array(raw["head_centre"], float)
@@ -289,6 +290,9 @@ def weapon_component(a, name=None, extend=True):
     leaves behind is short.
     """
     fig = figure_mask(a)
+    # one length scale for the whole finder, so every tolerance below is a fraction of the figure
+    # rather than a pixel count that a 0.2 percent scale change can cross
+    scale_px = float(np.sqrt(fig.sum()))          # ~figure height, in the frame's own pixels
     D = ndi.distance_transform_edt(fig)
     core = body_core(fig)
     rest = fig & ~core
@@ -300,7 +304,7 @@ def weapon_component(a, name=None, extend=True):
     ctr = np.array([xs_c.mean(), ys_c.mean()]) if len(xs_c) else np.array([N / 2.0, N / 2.0])
     best = None
     for i in range(1, n + 1):
-        if sizes[i - 1] < 300:
+        if sizes[i - 1] < 0.0002 * fig.sum():
             continue
         m = lab == i
         ys, xs = np.where(m)
@@ -309,7 +313,7 @@ def weapon_component(a, name=None, extend=True):
         w_, v_ = np.linalg.eigh(np.cov((pts_ - c_).T))
         u_ = v_[:, int(np.argmax(w_))]
         L_ = float(np.percentile((pts_ - c_) @ u_, 99) - np.percentile((pts_ - c_) @ u_, 1))
-        if L_ < 200:
+        if L_ < 0.16 * scale_px:
             continue
         # length over thickness: a weapon is long and thin, a leg is long and thick, and the boot
         # fragment a body subtraction leaves behind is short. Ranking on length alone put a leg
@@ -340,18 +344,26 @@ def weapon_component(a, name=None, extend=True):
         shaft = 2.0 * float(np.percentile(D[W], 10))
         tW = (xs - c[0]) * u[0] + (ys - c[1]) * u[1]
         t0, t1 = float(tW.min()), float(tW.max())
+        # Every tolerance here is a fraction of the figure's own size, never a pixel count. On the
+        # void_spear IDLE pair, artwork identical but for a 0.2 percent scale change, a 2 px end
+        # tolerance decided whether the lower shaft joined the weapon, and the joined set ended at
+        # row 759 on one frame and row 470 on the other. The pixel count moved 1.4 percent, so a
+        # count-based check would have called that pair stable; the pixel set moved 290 rows.
+        tol = 0.004 * scale_px                        # end tolerance, ~5 px on a 1250 frame
+        min_part = 0.0004 * fig.sum()                 # smallest part that can be a weapon end
+        corridor = 2.0 * max(0.002 * scale_px, shaft)
         for i in range(1, n + 1):
             m = (lab == i) & ~W
-            if not m.any() or ndi.sum(m) < 100:
+            if not m.any() or ndi.sum(m) < min_part:
                 continue
             my, mx = np.where(m)
             mt = (mx - c[0]) * u[0] + (my - c[1]) * u[1]
             ms = (mx - c[0]) * n_[0] + (my - c[1]) * n_[1]
-            if float(np.abs(ms).min()) > 2.0 * max(2.0, shaft):
+            if float(np.abs(ms).min()) > corridor:
                 continue
             # the part must lie wholly beyond one end of the weapon, not beside it: an arm or a leg
             # shares the axis over a stretch and would otherwise be glued on.
-            if mt.min() > t1 + 2.0 or mt.max() < t0 - 2.0:
+            if mt.min() > t1 + tol or mt.max() < t0 - tol:
                 W |= m
     ys, xs = np.where(W)
     box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
