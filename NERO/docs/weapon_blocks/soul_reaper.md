@@ -24,8 +24,9 @@ Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper
   reading of this sheet put the barbs at two thirds of the blade; the crop at 3x shows them continuing
   nearly to the tip, and the block below carries the corrected span.
 - **Crown**: a jagged black spiked mass where the blade meets the haft, star-shaped, with a red core.
-- **Chains**: two thin dark chains hanging from the crown along the haft, carrying a four-point star
-  charm and a cross charm. They are attached at the crown and hang on the weapon; nothing is detached.
+- **Chains**: exactly two thin dark chains hanging from the crown along the haft, each carrying exactly
+  one charm, a dagger charm on one and a cross charm on the other, and no other chain, loop or hanging
+  link anywhere on the weapon. They are attached at the crown and hang on the weapon; nothing is detached.
 - **Ribbons**: torn crimson cloth that begins at the crown, hangs from it behind the blade, and runs
   along and across the haft. Tattered, not clean cloth, and hanging rather than streaming: the shards at
   the crown are the upper ends of these ribbons, not a separate flourish.
@@ -46,11 +47,13 @@ Construction:
 > each about a third as long as the blade is deep, with two crescent counter-blades, one sweeping back
 > over the haft and one along the blade; two thin dark chains hanging from the crown along the haft,
 > carrying exactly two charms and no more, a dagger charm on one chain and a cross charm on the other,
-> one charm per chain and nothing else hanging from them; torn crimson ribbons that begin at the crown and hang from
+> exactly two chains and no other chain, loop or hanging link, one charm per chain; torn crimson ribbons that begin at the crown and hang from
 > it behind the blade as well as running along and across the haft, torn and still, never streaming or
-> lifted as if in motion; a thin near-black haft with small red thorn nodes, no gold, bronze or cream
-> veining or etching anywhere on it, its only ornament the crimson wrap and the torn ribbons, and a
-> spiked star ferrule at the butt
+> lifted as if in motion; a near-black haft carrying spiked star clusters at intervals down its length,
+> each a small knot of short thorn spikes round a glowing red centre: one at the crown, then four below
+> the chains, spaced unevenly, one a little below the chains, one near the middle, one in the lower
+> third and the last at the butt as the spiked star ferrule, the crimson ribbons wrapping the haft
+> between them; no gold, bronze or cream veining or etching anywhere on it
 
 Colour and glow:
 
@@ -73,7 +76,7 @@ one scythe with the construction above, the same barb span, the same crown spike
 the same two chains, and the plainer wording at tier 1 describes that same weapon carrying less ornament,
 never a weapon with fewer parts:
 
-- **tier 1**: plain dark haft, black blade with a thin red edge, one chain with the dagger charm, short
+- **tier 1**: the same haft clusters in plain dark metal, black blade with a thin red edge, the same two chains, short
   ribbons, no sparkle.
 - **tier 2**: reinforced crown with a red core gem, barbs along the spine, two chains with the dagger and
   the cross charm, longer crimson ribbons.
@@ -104,3 +107,13 @@ They are not the weapon's language, and a weapon's language comes from its own r
 block may require gold veins and this block forbids them on the weapon. That is two different objects with
 two different rules, not one fact stated twice. The same paragraph belongs in the armour block so the next
 person does not "fix" one of them.
+
+## Haft clusters, counted from the reference (2026-12-09)
+
+Counted by eye on `NERO/reference/weapons/w_soul_reaper.jpg` at 2x and on a crop of its lower 55 percent
+(736x1065 source): one star cluster at the crown, then four on the haft below the chains, at about
+0.52, 0.63, 0.84 and 0.91 of the image height, the last being the ferrule at the butt. Each is a small
+knot of short thorn spikes round a glowing red centre. Earlier text here said the haft was plain with no
+barbs or hooks; that contradicted the reference and is withdrawn. The reference also shows more than two
+dangling chain strands at the crown; the block keeps main's ruling of exactly two chains and one charm
+each, and that ruling is not read off the picture.

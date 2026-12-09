@@ -70,12 +70,15 @@ FAMILIES = {
                 "spine from the crown to near the tip, "
                 "longest near the crown and shortening toward it, the spine clean between them and "
                 "never bare for half its length, a jagged spiked crown with a red core whose long thin "
-                "spikes radiate past the spine with two crescent counter-blades, two dark chains, exactly "
-                "two charms and no more, a dagger charm on one chain and a cross charm on the other, one "
-                "charm per chain and nothing else hanging from them, torn crimson ribbons that begin at "
-                "the crown and wrap the haft, torn and still, a plain dark haft that carries no barbs, hooks "
-                "or blades along its length, only the crimson wrap and the ribbons, with no gold, "
-                "bronze or cream veining or etching on it, and a spiked star ferrule at the butt"),
+                "spikes radiate past the spine with two crescent counter-blades, exactly two dark chains and no other "
+                "chain, loop or hanging link anywhere on the weapon, each chain carrying exactly one charm, a "
+                "dagger charm on one chain and a cross charm on the other, torn crimson ribbons that begin at "
+                "the crown and wrap the haft, torn and still, a dark haft that carries spiked star clusters "
+                "at intervals down its length, each a small knot of short thorn spikes round a glowing red "
+                "centre, one at the crown, then four below the chains spaced unevenly down the haft: one a "
+                "little below the chains, one near the middle, one in the lower third, and the last at the "
+                "butt as the spiked star ferrule, the crimson ribbons wrapping the haft between them, with "
+                "no gold, bronze or cream veining or etching on it"),
         identity="one deep-curved scythe with a barbed spine, chains and crimson ribbons",
         negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade"],
     ),
