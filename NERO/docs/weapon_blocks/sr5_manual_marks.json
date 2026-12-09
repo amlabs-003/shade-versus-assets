@@ -1,0 +1,9 @@
+{
+  "head_top": [530, 235],
+  "head_widest": [494, 305, 590],
+  "chin": [540, 332],
+  "shoulder": [560, 360],
+  "waist": [482, 542, 630],
+  "feet": [625, 960],
+  "note": "fifth soul_reaper master. Head top is the highest hair spike, not the mask bbox (the mask started at y252 and missed the thin spikes). Head widest is the hair mass at the fringe row, excluding the pauldron spikes. Shoulder line is where the collar meets the arms, below the jaw; the pauldron spikes rise above it to head height, which is what the automatic screen measured as head width. Waist is the sash row, silhouette edge to silhouette edge. Feet is the lower boot sole at bottom right. Read at 2x on crops sr5_head (380,230-780,420), sr5_torso (380,400-780,700) and sr5_legs (400,560-760,1000)."
+}
