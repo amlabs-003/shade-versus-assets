@@ -126,6 +126,23 @@ GROUND_RULE = ("The last frame is on the ground and the row does not return to s
                "the guard.")
 
 
+# A row whose frames have a direction of travel states that direction, not only its endpoints. A
+# progression block that names the start and the end still lets the model put an apex in the middle:
+# shadow_blade FALL came back rising into frame 3 before dropping, and shadow_blade VICTORY opened as a
+# raised blade and closed in a guard, which is two poses rather than one held. These blocks are keyed by
+# animation class so every family gets them and nobody has to remember to add them per family.
+DIRECTION = {
+    "FALL": ("DIRECTION OF TRAVEL. Frame 1 is the highest and most airborne frame of the row. Every "
+             "frame after frame 1 is lower than the frame before it. The figure never rises into an apex "
+             "at any point in the row. The last frame is the grounded crouch that absorbs the landing."),
+    "VICTORY": ("DIRECTION OF TRAVEL. The row builds to its peak pose by frame 3 or frame 4. That peak "
+                "is held through the final frame: the row does not move into a different pose at the "
+                "end. The last two frames must read as victory, not as a ready-guard and not as a "
+                "defensive stance, with no leaning back. The figure stays facing the camera and the "
+                "weapon stays up."),
+}
+
+
 WEAPON_LOCK = """WEAPON IDENTITY LOCK. The weapon is the one named above and it is the same object in every row
 of this family. Its material, finish and colour are fixed by the reference: dark metal and dark shaft
 with the thin bright edge the reference shows, and nothing else. It does not glow as a whole, it is not
@@ -145,6 +162,8 @@ def progression(anim, i, frames):
         text += " " + GROUND_RULE
     if kind == "loop":
         text += " The row is a loop, so the last step leads back into the first."
+    if anim in DIRECTION:
+        text += " " + DIRECTION[anim]
     if anim == "VICTORY":
         text += (" The weapon's height and angle change by a visible amount on every step: two adjacent "
                  "frames may not be the same silhouette with small changes, and the last frame is the "
