@@ -1056,6 +1056,13 @@ Two things this taught, both about where a threshold lives:
   holes. Applying the speck floor to every component regardless of position would have refused three sheets that pass
   today, including shadow_blade's delivered master, on a 5,334 px ground artefact that the resize and the clean path
   remove. The rule that means "another object" is the one measured outside the objects' box.
+- **Why colour was considered and rejected.** The lane measured the five artefacts on shadow_blade draw 3 at mean
+  RGB 242 to 243, which is the ink rule's own soft threshold on a near-white ground rather than a piece of anything, so
+  colour is the property they actually share and position and size are both proxies for it. Colour cannot be the
+  discriminator on its own, and the counterexample is the master placed on the same day: twin_fangs' blades are pale
+  cream, so a rule that calls near-white pixels ground eats a legitimate blade and passes the sheet with one dagger
+  missing. The explanation is recorded here so the next person does not have to find it again; the rule keeps position
+  as its scoping, and the ink rule keeps its threshold.
 - **The size is not load-bearing; the position is.** The two rules were live at once on 2026-12-09, one scoping the
   speck floor by position and one raising it to 6,000 px, and the coordinates settle it: on shadow_blade draw 3 the
   three artefacts measure 5,334 px at box x 240-352 y 1,001-1,231, 416 px and 380 px, against an objects' box of
