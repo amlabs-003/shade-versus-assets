@@ -185,3 +185,30 @@ The shape is the same as the fixed row frame measured in cell pixels and applied
 earlier today: a number that is right in one context, used in another. Both were caught by measuring the
 thing in front of the tool instead of trusting the constant, and the second one is now refused by
 `band_position_check` rather than caught by hand.
+
+## What a master costs and what it buys (2026-12-09)
+
+Main asked for the cost of a master as a number, so it can go in front of the queue rather than after it.
+
+**Cost: one pool frame.** One generation at 1024 square, one full-body character in a stance the hold
+classes can use, plus the review every frame gets: one figure component, identity and material at full
+size, the sole on the line. The review is not optional and the record says why: a defect on the master is
+copied into every frame of every row derived from it (`NERO/docs/generation_routes.md`), so the master is
+the one frame where a missed defect multiplies.
+
+**What it buys, from the record and not from theory:**
+
+| row | cells | pool frames with a master | pool frames drawing every frame |
+|---|---|---|---|
+| IDLE | 6 | 0 (proven: shadow_blade, accepted) | 6 |
+| BLOCK | 4 | 0 (proven: twin_fangs, accepted) | 4 |
+| VICTORY | 6 | 2 (master as frame 1, two drawings, peak held 4 to 6; main's shape, not yet built) | 6 |
+| total | 16 | 2 plus the master = 3 | 16 |
+
+So one master and two drawings close a family's three hold classes: 13 pool frames saved per family, and
+eleven of the sixteen are saved by the master alone. Against the platform cap of 210 images a day, five
+masters are 2.4 percent of one day's pool and they remove 55 frames of drawing, 26 percent of a day.
+
+The method already requires the approved master as reference image 2 for every other row in the family
+(`NERO/weapons/*/README.md`), so for a family that has no master yet the marginal cost of the master is
+zero: it has to exist before the first drawn row can be generated at all.

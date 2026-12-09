@@ -28,7 +28,7 @@ tier, which is what keeps the family recognisable.
 | `IDLE` | 6 | derived, ACCEPTED FINAL by main 2026-12-09 (sheet `anim_twin_fangs_IDLE_6x1024_v01.png`) | derived-row gate: aligned band on the fixed row frame, weapon mask from the row, foot slide |
 | `WALK` | 8 | planned |  |
 | `RUN` | 8 | drawn, redrawn 2026-12-09, PASS MARGINAL (hips 78.3 against 77.3, inside the measured 3.7 px repeatability floor, floor provisional pending the canonical grid) | clip, scale, blob, aligned band |
-| `BLOCK` | 4 | **derived** 2026-12-09 from the family master `master_twin_fangs.png` on the standard brace, awaiting main's look (`anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png`) | derived-row gate: fixed row frame, row weapon mask, foot slide |
+| `BLOCK` | 4 | **derived, ACCEPTED FINAL by main 2026-12-09** from the family master `master_twin_fangs.png` on the standard brace (`anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png`) | derived-row gate: fixed row frame, row weapon mask, foot slide |
 | `HIT` | 3 | planned |  |
 | `ATTACK_1` | 6 | planned |  |
 | `ATTACK_2` | 8 | planned |  |
@@ -37,7 +37,7 @@ tier, which is what keeps the family recognisable.
 | `FALL` | 4 | planned |  |
 | `GET_UP` | 5 | planned |  |
 | `DEATH` | 6 | planned |  |
-| `VICTORY` | 6 | planned |  |
+| `VICTORY` | 6 | planned as master frame 1 plus two drawings, peak held for cells 4 to 6: two pool frames, not three (main, 2026-12-09) | clip, scale, blob, aligned band |
 
 Delivered sheets live at `anim/twin_fangs/`, the path `asset_manifest.json` declares.
 Effects are defined in `twin_fangs_effects.json`, showcase poses in `twin_fangs_showcase.json`.
@@ -190,3 +190,18 @@ gold fractures, the tatters and the shadowed face intact, boots on the line, no 
 
 Main's ruling on strength carries over from shadow_blade: a derived BLOCK is a brace, not a drop, and the
 widening this method can express is capped by foot slide rather than by what a block should look like.
+
+### BLOCK accepted, and what the master bought (2026-12-09)
+
+Accepted final by main: four cells, the body sinking and the stance widening with both daggers in the same
+guard, hands and blades steady, the peak clean at full size. Foot slide at 82 percent of its limit is the
+same ceiling shadow_blade hit, and it is a property of the brace rather than of this row.
+
+This row cost zero pool frames. With the IDLE row that makes the family's first ten frames of hold class
+work free from one master drawing, and main's VICTORY shape adds the eleventh: the master is a guard, and a
+victory's first frame is a guard, so VICTORY is the master as frame 1, two drawings for the lift and the
+peak, and the peak held for cells 4 to 6. Two pool frames for six cells instead of three drawings.
+
+The rule that follows, recorded in the lane notes: a master pays for itself several times over. One drawing
+buys IDLE, BLOCK and the first frame of VICTORY, and the method already requires the master as reference
+image 2 for every other row in the family, so its marginal cost is zero where a master has to exist anyway.

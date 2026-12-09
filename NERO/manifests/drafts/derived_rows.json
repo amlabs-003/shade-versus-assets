@@ -106,7 +106,7 @@
     "base_figure_height_px": 901,
     "row_scale": 0.8923
    },
-   "accepted": "not yet: awaiting main's look"
+   "accepted": "main, 2026-12-09 (FINAL)"
   },
   "NERO/anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png": {
    "family": "shadow_blade",
@@ -163,7 +163,7 @@
     "base_figure_height_px": 901,
     "row_scale": 0.8923
    },
-   "accepted": "not yet: awaiting main's look"
+   "accepted": "main, 2026-12-09 (FINAL)"
   }
  },
  "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame. See method_properties: the gates do not measure size, identity or material, so those are review obligations carried beside the verdict.",
