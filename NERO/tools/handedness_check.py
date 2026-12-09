@@ -73,15 +73,29 @@ def glow_mask(a, fam=None):
                      "come off the block before this measure can read the blade's side." % fam)
 MIN_BLADE_EXTENT = 200   # along the band's own long axis, not its width: a vertical blade is narrow and tall
 MIN_FIG_H = 300
+INK_MAX_WHITE = 245   # on a white-ground sheet the object is anything below this on its darkest channel
 REACH_RATIO = 1.3
 
 
-def measure(path, fam=None):
+def measure(path, fam=None, sheet="full-figure"):
     rgba = imgload.open_rgba(path)
     a = rgba[:, :, :3]
     h, w = a.shape[:2]
-    opaque = rgba[:, :, 3] > 10
-    ink = (a.min(axis=2) < INK_MAX) & opaque
+    # The mask has to be the same object on every sheet kind. A draw from this route comes back as a flattened
+    # white-ground PNG (alpha all 255), and the lane's prep keys the white to alpha, so a flattened raw is the
+    # normal input rather than a defect. Masking a flattened sheet on alpha alone makes the figure the whole
+    # frame and puts the body axis on the frame centre, so a flattened sheet is masked on its white ground
+    # instead, exactly as the gate does, and the ground is checked first.
+    if rgba[:, :, 3].min() >= 250:
+        ring = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+        if ring.min(axis=1).mean() < 245:
+            return {"refused": "no silhouette and no white ground: the sheet is opaque and its border is not "
+                               "white, so the figure cannot be separated from the background"}
+        ink = a.min(axis=2) < INK_MAX_WHITE
+        mask_kind = "flattened white ground"
+    else:
+        ink = (a.min(axis=2) < INK_MAX) & (rgba[:, :, 3] > 10)
+        mask_kind = "transparent"
     lab, n = ndimage.label(ink)
     if n == 0:
         return {"refused": "no ink in the frame"}
@@ -92,6 +106,13 @@ def measure(path, fam=None):
     fig_h = y1 - y0
     if fig_h < MIN_FIG_H:
         return {"refused": "figure mask is %d px tall, under the %d px floor" % (fig_h, MIN_FIG_H)}
+    # A side needs a body to be a side of. This tool used to take the axis from whatever the frame's largest ink
+    # mass was, which on a weapon-only sheet is the weapon itself: it then judged the reference sheet on its own
+    # claws and the draw on the hook, one rule with two answers depending on how much body was in the frame.
+    # The caller says what the sheet is; a weapon-only sheet refuses rather than inventing an axis.
+    if sheet != "full-figure":
+        return {"refused": "no body axis: this sheet is %r, and the weapon's side is only defined against a "
+                           "body. Judge it on a full-figure sheet." % sheet}
     body = fig.copy()
     body[: y1 - int(0.55 * fig_h), :] = False
     body_axis = float(np.nonzero(body)[1].mean())
@@ -134,14 +155,15 @@ def measure(path, fam=None):
     return {
         "body_axis_x": round(body_axis, 1),
         "glow_x": "%d-%d" % (gx0, gx1),
-        "glow_w": glow_w,
-        "glow_h": glow_h,
+        "glow_w": int(glow_w),
+        "glow_h": int(glow_h),
         "glow_extent_axis": "vertical" if glow_h > glow_w else "horizontal",
-        "glow_px": size,
+        "glow_px": int(size),
         "left_reach": round(left_reach, 1),
         "right_reach": round(right_reach, 1),
-        "fig_h": fig_h,
-        "fig_w": fig_w,
+        "fig_h": int(fig_h),
+        "mask": mask_kind,
+        "fig_w": int(fig_w),
         "side": side,
         "refused": None if side else "blade glow reaches %.1f px left and %.1f px right of the body axis, under the %.1fx ratio" % (left_reach, right_reach, REACH_RATIO),
     }
@@ -223,11 +245,13 @@ def gate_all(quiet=False):
                                    % (nkey, nm["refused"], tail), "frames": frames, "newest": nkey})
         elif nm["side"] != declared:
             rows.append({"family": fam, "status": "MIRRORED", "declared": declared,
-                         "detail": "newest master %s puts the blade off the %s%s" % (nkey, declared, tail),
+                         "detail": "newest master %s measures on the %s and the declaration says the %s%s"
+                                   % (nkey, nm["side"], declared, tail),
                          "frames": frames, "newest": nkey})
         else:
             rows.append({"family": fam, "status": "PASS", "declared": declared,
-                         "detail": "newest master %s measures on the %s%s" % (nkey, declared, tail),
+                         "detail": "newest master %s measures on the %s, which is the declared side%s"
+                                   % (nkey, declared, tail),
                          "frames": frames, "newest": nkey})
     if not quiet:
         for r in rows:
@@ -254,7 +278,7 @@ def main(argv):
     if declared is None:
         print("family %s declares no side, so handedness cannot be tested" % fam)
         return 2
-    print("family %s: block declares the blade on the %s" % (fam, declared))
+    print("family %s: the declaration puts the weapon on the %s of the body axis" % (fam, declared))
     bad = 0
     for path in argv:
         m = measure(path, fam)

@@ -206,7 +206,14 @@ FAMILIES = {
 BLADE_SIDE = {
     "soul_reaper": "right",   # block: "a single deep curve sweeping right and down to a fine point"
     "doom_axe": "right",      # block: "opening to the right"
-    "war_claws": "right",     # block: "one hooked claw on the right curving up and inward like a thumb"
+    # war_claws: the side of the ARM that wears the gauntlet, which is a fact about the arm and not about the
+    # hook. Measured on the masters, lit edge against the body axis: soul_reaper right, reach 472 px against
+    # -286; void_spear right, 182 against -88; war_claws' own earlier draw right, 434 against -202; war_claws'
+    # draw of 0b4f8557 left, 524 against -225. Four measurements against one, so the family convention is real
+    # and the outlier is that draw. Ruled 2026-12-09: it is not exempt and it is not to be re-derived from the
+    # block line "one hooked claw on the right curving up and inward like a thumb", which is a statement about
+    # the hook's place in the claw row, not about which arm carries the gauntlet.
+    "war_claws": "right",
 }
 
 

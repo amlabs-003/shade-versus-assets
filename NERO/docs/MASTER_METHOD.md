@@ -16,6 +16,18 @@ what a flattened sheet looks like after conversion. If a tool refuses a file, re
 alpha channel instead of working around the refusal: a measurement taken through a flattening is not a
 measurement, and the number it produces is the one that gets pasted into a block.
 
+A draw from this route comes back as a flattened white-ground PNG: the alpha channel is present and every
+pixel is opaque, which is the state the warning above describes. That is the lane's normal input and not a
+defect, because `prep_master.py` keys the white to alpha on a luminance ramp and the row it writes is
+transparent. So the warning is not the stop, and the stop is a sheet with no alpha channel at all.
+
+What the flattening does break is any instrument that masks on alpha alone: on an opaque sheet the figure
+becomes the frame, and the body axis lands on the frame centre. `handedness_check.py` therefore masks a
+flattened sheet on its white ground, the same mask the gate uses, and a transparent one on its alpha, and it
+says which mask it used in its output (`mask`). On war_claws' draw of 0b4f8557 the white-ground mask puts
+the body axis at x 746.1 and the lit claws at x 259-559, left; the alpha mask would have put the axis at the
+frame centre, x 800, and called the same drawing something else.
+
 A master is the full-body showcase drawing a family's hold classes derive from, so a defect on a
 master is copied into every frame of every row derived from it.
 
@@ -329,3 +341,43 @@ Foundation's method needs no mask and is the one that works: tight crop of the r
 ### Two reads of the same crop are not two pieces of evidence
 
 On 9b21ea3a two people looked at the same 2x crop and both said the barbs were in proportion. They were 1.5, 1.9 and 2.1 blade widths. Agreement between two eyes on one image is one observation made twice, and it is worth nothing until a number exists.
+
+### A field states what it is a fact about, and anything derived says from which field
+
+Three defects in one afternoon, and they are one defect. The rim-light sentence was written for one family
+and landed in another family's block. The block line "one hooked claw on the right curving up and inward like
+a thumb" describes the hook's place in the claw row, and it was filed into `BLADE_SIDE`, whose slot the tool
+reads as which arm carries the weapon. And "inward" was written as a fact about a gauntlet whose reference
+sheet has no body in it, so there was nothing for it to be inward of.
+
+Each time, words about one thing were read as words about another, and each time the reading looked correct
+in isolation. Carefulness does not fix this, because there is nothing to be careful about at the moment of
+writing: the sentence is true of what it was written about.
+
+The rule: every field that carries a fact about the image states what that fact is about, and anything
+derived from another field says which field it came from. `BLADE_SIDE` now says of its `war_claws` entry that
+it is the side of the arm that wears the gauntlet, with the four measurements that establish it, and says
+explicitly that it is not to be derived from the hook's row position. A field that cannot say what it is
+about does not go in.
+
+### A side needs a body, and a weapon-only sheet refuses
+
+`handedness_check.py` takes the body axis from the frame's figure, so on a sheet that is the weapon alone the
+axis is the weapon's own mass: it judged the war_claws reference sheet on its claws and the draw on its hook,
+one rule with two answers depending on how much body was in the frame. The caller now says what the sheet is
+(`sheet="full-figure"` by default); a weapon-only sheet refuses with "no body axis", because a weapon's side
+is only defined against a body. The refusal is the honest output, not a gap to work around.
+
+### A declaration with no test behind it is a gap, and the gap has a name
+
+`doom_axe` declares its side right, and the tool refuses on its master because no lit edge reaches the 200 px
+floor. Measured: the block asks for "its outer convex edge a broad glowing cream-white-cyan band with teal-cyan
+flame tongues standing off it", and the master does not carry it. The head is dark steel with one short pale
+highlight, the largest pale run 53 px long and desaturated, 711 pale px and 257 cyan-rule px on a 1024 px
+sheet. So the threshold is not wrong for this weapon and the declaration is not wrong either: the master is
+missing a named feature, and the tool's refusal is the feature's absence showing up as a measurement.
+
+What the drawing does agree with, by mass rather than by glow: the head sits at x 530-605 with its centroid
+60 px right of the body axis (506.6) and the haft 7 px left of it. That is the fallback measure for a weapon
+whose edge is not lit, and it is recorded as UNMEASURED until a draw carries the edge band, rather than
+passed on the strength of an eye read.
