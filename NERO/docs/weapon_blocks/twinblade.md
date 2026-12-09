@@ -383,3 +383,44 @@ the delivered sheet's 0.71, sag 1.26 blade widths against 0.10, canvas 984x1024,
 99.99 percent of the ink. It is **not placed**: main owns the close, and the sheet's blades came back nested (boxes
 overlapping 0.10 blade widths, no tip crossing) where he asked for about one blade width of gap. Numbers and the
 correction to the section above: `CHAIN_CLAUSE_twinblade.md`.
+
+## SPECIAL_ATTACK, the chain spin: the clause the 7 m length is for (2026-12-09, Main's word)
+
+Main's reasoning, in his words: "SPECIAL_ATTACK's chain spin has to read as a real spin now, because that is the whole
+reason this length wins." So the row cannot keep the line it has, which was written for a short chain:
+
+> "signature chain spin, the far blade thrown out and reeled back, with readable acceleration and a final pose"
+
+On a short chain that is a blade doing the work and a length of chain following it. On 7 m the chain is the larger object
+in the frame and the thing the eye reads, so the row has to make the chain the arc of the spin. Two failures to design
+against, both of which would waste the length: the chain still hanging in a bundle while the body turns (that is the
+IDLE and WALK shape, and it reads as carrying a coil rather than swinging one), and the chain drawn as a clean ring or
+hoop around the figure, which is what a model does with "chain spinning round the body" when nobody forbids it.
+
+**How much wrap 7 m makes, so the number in the text is measured rather than picked.** A loop of 0.6 m radius round a
+2 m figure has a circumference of 3.77 m, so 7 m is 1.86 turns. The clause asks for about one and a half turns, which
+is 5.6 m of the 7 m thrown out on the arc with the rest in the last loop and the run back to the blades.
+
+**The still-frame clause, for a frame prompt:**
+
+> SPECIAL_ATTACK, the chain spin: the chain is caught mid-sweep, thrown out into the arc of the turn rather than hanging
+> in loops and rather than drawn as a ring. It runs as one continuous curve around the figure, about one and a half
+> turns, each loop a step behind the one ahead of it so the gaps between the loops widen toward the leading edge and
+> tighten toward the trailing end, with both blades leading at the outer end of the arc and the chain coming back round
+> to them. The blue tassels fly out along the arc. The whole chain inside the frame and the lowest loop clear of the
+> ground line.
+
+**The motion clause, for a video or motion prompt:**
+
+> the chain sweeps as the arc of the spin: the loops travel round the body a beat behind the blades, opening as they go
+> and closing again as the blades come back, so the chain reads as one continuous path through the air and never as a
+> bundle being carried.
+
+**What this changes in the tree, and who owns it.** `NERO/tools/nero_data.py` carries the old line in this family's
+`SPECIAL_ATTACK` choreography entry. That file is foundation's, so the draw lane hands the replacement over rather than
+editing it. The replacement line, ready to paste in place of the quote above:
+
+> "SPECIAL_ATTACK": "chain spin, the chain thrown out as the arc of the turn: about one and a half turns around the body, each loop a step behind the one ahead, the two blades leading at the outer end and the chain coming back round to them, the whole chain inside the frame and the lowest loop clear of the ground"
+
+Nothing else in that entry changes: the tier line, the grip line and the two-object route stay as they are. The clause
+holds whatever route the frames end up on, because it describes the shape and the motion rather than a drawing method.

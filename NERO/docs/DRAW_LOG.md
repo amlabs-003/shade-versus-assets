@@ -236,3 +236,10 @@ box, so there is no prepped frame and no family slot. The raw stays as drawn and
 | blades | boxes 489 and 507 px wide, 52 px of box overlap, no row where the tips cross |
 | colour | cord mean (155,141,162) left and (157,140,164) right, which is lilac with the green channel below both; gold 0 px, violet 0 px |
 | state | **not placed.** Main owns the close; the blades are nested tighter than the 0.6 m he chose |
+
+## The chain spin clause, handed to foundation (2026-12-09 23:10)
+
+Written into the twinblade block at Main's word, because the 7 m length is only worth having if SPECIAL_ATTACK reads as
+a real spin. The still-frame clause, the motion clause and the one-line replacement for this family's `SPECIAL_ATTACK`
+choreography entry in `NERO/tools/nero_data.py` are all in `NERO/docs/weapon_blocks/twinblade.md`, under "SPECIAL_ATTACK,
+the chain spin". The file is foundation's, so nothing in it was edited here.
