@@ -408,3 +408,34 @@ blade mirrors onto itself at 0.969.
    void_spear masters are all composed. So the sheet is consistent with the library and inverted against its own
    reference sheet. The block's wording is correct for the reference and reads backwards for this master; whether the
    library wants weapon-up or reference-up is a convention call, not a drawing fault.
+
+## Region read: twinblade weapon master draw 3, the short slack chain
+
+Raw `NERO/raws/twinblade/MASTER/paste_c0cf7bb7/01_raw.webp`, served 1920x1280, 197,080 bytes, sha256
+`4020cfd36d0767d1fff3ff47ea411f1d396bdde8836bdecb769e150ec3c0606c`. Prompt
+`NERO/prompts/masters/master_twinblade.txt` at 2146 characters raw and 2138 flattened, sha1 `c0cf7bb7`, the version
+that carries the chain-length proportion, read back identical with an in-page SHA-1 match before one click, page
+`https://www.meta.ai/prompt/8d7c3371-9daa-4ad0-962a-b935433c7f42`. This sheet supersedes `paste_248ea815`, which was
+replaced at the user's note that its chain was too long.
+
+1. **The change the clause asked for landed.** The two blades are close together with the chain falling in a slack U
+   between them, where the rejected sheet had them held apart with the chain taut across the gap. The frame followed:
+   1024 by 789 at prep, aspect 1.2978, against the rejected sheet's 1024 by 512 and aspect 2.0, so the canvas is back
+   toward the shape the other masters have.
+2. **Connectivity holds.** 625 components, and one of them is 378,230 px with a box of x 213-1692, y 100-1223, holding
+   both blades, both grips, both star weights, both tassels and the whole chain. Prep's own rule: subject 376,113 px,
+   99.8946% of all ink, with 254 other components totalling 397 px. That is more speckle than the rejected sheet's 30
+   components, and prep passes it.
+3. **Frame class TIGHT.** Subject box x 213-1692, y 100-1223, so the drawn weapon is 213 px from the left edge, 227
+   from the right, 100 from the top and 57 from the bottom. Prep delivers 1024 by 789, margins 24 on all four sides,
+   subject 976 by 741, scale 0.65946.
+4. **Two things for the close.** First, the blades now **overlap**: the left blade's tip crosses in front of the right
+   blade's body, so the gap between the two blade boxes is about zero and the pair reads as interlocked rather than
+   near. That is the far side of the correction and it is a judgement about the picture, not a measurement failure.
+   Second, the grip cord reads **pale blue-grey, not lilac**: mean RGB (99,124,145) over the left grip region and
+   (99,123,143) over the right, blue-dominant, where lilac is red and blue high with green lower. The clause asks for
+   lilac cord over a dark core and the draw did not deliver that colour.
+5. **Everything else is in place.** Two black crescent kama with a bright blue-white inner edge, a hooked rear spur on
+   each, a faint blue floral engraving on each upper flat, a spiked star end weight with a small blue light and a blue
+   tassel at each end, and dark interlocking links running from grip to grip. No violet glow, no red, no gold, no
+   figure, no second weapon, no stray piece off the object.

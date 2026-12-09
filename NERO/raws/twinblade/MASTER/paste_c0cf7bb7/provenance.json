@@ -1,0 +1,15 @@
+{
+  "family": "twinblade",
+  "kind": "weapon-alone master redraw, short slack chain",
+  "supersedes": "paste_248ea815 (chain 1.59 blade widths, blades 1.13 blade widths apart)",
+  "page": "https://www.meta.ai/prompt/8d7c3371-9daa-4ad0-962a-b935433c7f42",
+  "prompt_file": "NERO/prompts/masters/master_twinblade.txt",
+  "prompt_chars_raw": 2146,
+  "prompt_chars_flat": 2138,
+  "prompt_sha1_flat": "c0cf7bb7cc53dcbdd0f9595f55990a08b5291425",
+  "composer_readback": "identical, 2138/2138, in-page SHA-1 match before one click",
+  "raw_webp_bytes": 197080,
+  "raw_sha256_webp": "4020cfd36d0767d1fff3ff47ea411f1d396bdde8836bdecb769e150ec3c0606c",
+  "served_size": [1920, 1280],
+  "prep": "1024x789 canvas aspect 1.2978, margins 24 all round, subject 976x741, scale 0.65946; kept beside the raw, family slot restored to its commit"
+}
