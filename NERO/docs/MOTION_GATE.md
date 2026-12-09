@@ -1155,3 +1155,36 @@ set (640 full, 320 compact, 160 derived) and the frame:
 
 No master was modified and no limit was touched to reach these. The drawing lane can read a master as
 machine-cleared on these two gates; a row still needs its own frame judgement.
+
+## 09:58 - what a held row can and cannot express
+
+A hold class is not the prompt curve. `NERO/tools/derive_held_row.py` takes one drawn frame and
+produces the rest of the cells from those same pixels, by three bounded fractions along a per-cell
+arc: compress (the body above the hip line shortens, max 0.06), drop (the hip line descends, max
+0.08), widen (the stance widens about the body's own axis, max 0.04), with compress plus drop capped
+at 0.12. The remap is a three-segment vertical resample with a ramped horizontal widening, and the
+sole is pinned to the baseline on every cell.
+
+That is what the numbers on a derived IDLE are: the head bob is compress and drop; the body centroid
+moves 0.1 px because the widening is symmetric about the body's own axis and cannot move it; the blade
+spread is zero because the weapon is resampled with the same uniform scale as the body, so its angle
+relative to the body cannot change.
+
+Expressible: a squat, a stance widening, vertical breathing.
+Not expressible: any rotation (no torso counter-rotation, no shoulder roll), any lateral translation of
+the upper body independent of stance width, any change of limb angle (arms and weapon are carried as
+pixels), and any asymmetry.
+
+A weight shift is therefore two warps, not one parameter: a lateral shift of the upper segment ramped
+through the hip band (a shear, cheap, moves the centroid), and a torso rotation (needs a rotate step,
+softens edges at non-integer angles, changes figure height and head x, which the ground line and the
+centre line key on). Main's 2026-12-09 ruling recorded in that tool's docstring is that a warp variant
+is not delivered, so adding one is a decision about the delivered method, not a code cost. Not built:
+waiting on that decision.
+
+Gap found while reading the records: there is no `soul_reaper_IDLE_derived_params.json`. The records on
+disk are shadow_blade IDLE and BLOCK, twin_fangs IDLE and BLOCK, doom_axe IDLE, soul_reaper BLOCK. If
+the soul_reaper IDLE row was derived, its parameter record is missing, and the method is supposed to
+record the source, its hash, the three parameters, the arc and the applied pixel numbers beside the
+strip. Which method made that row is a question for the assembly lane, because a drawn row's numbers
+come from the prompt curve and not from the remap.
