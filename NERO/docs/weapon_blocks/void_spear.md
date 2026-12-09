@@ -8,7 +8,7 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `void_spear_ref_hea
 
 Construction:
 
-> one spear held in both hands on the haft at spaced positions with the full length visible: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, carrying a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, its edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade, with a glowing pink-red keyhole-shaped core at its upper centre and one curved claw-hook hanging at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black plumage with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, three close together near the top, one in the middle and one low near the butt; a small ornate spiked ferrule low on the haft inside the flame
+> one spear held in both hands on the haft at spaced positions with the full length visible: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, carrying a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, its edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade, with a glowing pink-red keyhole-shaped core at its upper centre and one curved claw-hook hanging at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black plumage with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft inside the flame
 
 Colour and glow:
 
@@ -38,10 +38,30 @@ Identity test: a narrow spire blade with a lit diamond window, a filigree collar
 - Claw hooks below the collar: two, one each side: read, "Crown or socket".
 - Ravens: two, one each side, facing inward, wings raised: read, "Crown or socket".
 - Silver ring sleeve at the haft top: one: read, "Haft".
-- Lotus-like blooms on the vine: five, three near the top, one in the middle, one low: read, "Haft".
+- Lotus-like blooms on the vine: **four**, two near the top, one at each side of the haft at the middle, one low
+  above the flame. The reference read gave five, three close together near the top, one in the middle and one low;
+  the delivered master carries four, and the block follows the master. Why, in the same terms as the other two
+  deviations: the count is decorative, the four are distributed along the haft's length rather than clustered
+  where the block asked for three, and a redraw would buy a number at the risk of the eleven elements that are
+  currently right. The block moved, the drawing did not fail it. Recorded 2026-12-09 on main's ruling.
 - Thorns on the vine: small and frequent, UNSETTLED how many: read, "Haft".
 - Flame coil loops: two or three, UNSETTLED which: read, "Ribbons".
 - Butt: hidden in the flame coil over the lowest ten percent of the sheet, UNSETTLED: read, "Ferrule or butt".
+
+## Stated deviations on the delivered master
+
+Stated deviation, not a defect to rediscover: the master carries **four** lotus-like blooms where the block's
+reference read counted five, distributed two near the top, one at each side of the haft at the middle, and one low
+above the flame. It is the one count on the sheet that differs from the block, and the block now states four.
+
+Why the block moved rather than the drawing: the count is decorative, the four are spread along the haft's length
+instead of clustered where the block asked for three near the top, and everything else on the eleven-element spec
+is present and correct, including the parts that are hard to get. A redraw would buy a number and risk eleven
+things that are currently right. So this is the block following the master, not the master failing the block.
+
+A reader who counts the blooms and finds four has found the deviation and should stop there. The general form is
+in `MASTER_METHOD.md`: where a block states a count of something decorative and the draw gives fewer, the block is
+the document that moves.
 
 ## Why gold on the armour is not a contradiction
 
@@ -106,3 +126,12 @@ A lane reading the prompt should not treat the missing sentence as an omission t
 would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
 these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
 about why.
+
+Measured on the reference itself, 2026-12-09, so the declaration is checkable rather than asserted: the haft's own
+rows fit an axis at x = 0.00062 y + 348.26 (55 shaft rows, median residual 1.26 px), the blade's centre sits +0.14
+px from that axis on average and never more than 2.55 px away over 301 rows, and its mass splits 7,175 px left
+to 7,647 px right, a ratio of 0.938. The collar band at its widest row is -152.5 px left and +165.5 px right of
+the same axis, a 13 px difference that is the raven and hook pair. The one clear notch on the upper left edge is
+3 px deep at rows 96-98 and the right edge has nothing over 1 px. Those numbers live in
+`NERO/manifests/void_spear_declaration_2026-12-09.json` and `NERO/tools/check_declaration.py` re-measures the
+reference against them, so a family that drifts from this declaration fails a check instead of costing a draw.

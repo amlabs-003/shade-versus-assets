@@ -860,6 +860,23 @@ The pre-draw test for the next family: a family with a part one each side has to
 ravens, two claw hooks and two blade-base flares are each a pair, and each is named with a position on both or the
 first draw invents one.
 
+## A decorative count follows the drawing, and a structural count does not
+
+Main's ruling of 2026-12-09, on the void_spear master: the block counted five lotus blooms on the haft's vine and
+the delivered sheet carries four, distributed along the haft's length rather than clustered where the block asked
+for three. The block was amended to four rather than the sheet being redrawn. The count is decorative, everything
+else on an eleven-element spec was right, and a redraw would buy a number at the risk of eleven correct things.
+
+That is not a licence to let any count drift. The test is whether the count is a structure or an ornament. A count
+that carries the weapon's identity is structural and the drawing is wrong when it misses: two ravens, one claw hook
+at each side, two flares, one grip per blade, five chain strands. A count of repeated decoration spread along a
+form is ornamental, and when the drawing distributes it plausibly and reads correctly, the block is the document
+that moves. The direction matters as much as the rule: the block follows the master and says so, in the same voice
+as any other stated deviation, so a reader who counts four and finds the block saying four knows why, and a reader
+who finds the block saying five knows something moved without being recorded.
+
+Where it applies it is written where the count lives, in the block's own count list, not only here.
+
 ## A rule that names its own exemptions and prints them every run cannot quietly grow a third one
 
 The same idea arrived twice in one afternoon from two different problems, so it is written once here.

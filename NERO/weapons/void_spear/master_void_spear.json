@@ -1,0 +1,81 @@
+{
+ "family": "void_spear",
+ "kind": "family_master",
+ "taken_at": "2026-12-09",
+ "master": {
+  "path": "NERO/weapons/void_spear/master_void_spear.png",
+  "sha256": "494ef0b543bb5d30801cbeb5710a9baf812d54b469155c1bc8f7881ae7deb6f2",
+  "size": [398, 1024],
+  "mode": "RGBA"
+ },
+ "source_raw": {
+  "path": "NERO/raws/void_spear/MASTER/paste_594ed3e8/01_raw.png",
+  "sha256_webp": "bf0eeaa5b02e7f20bbec07d51137f9c536f0fbfb8fa5fbf71ebf367b4bc06ca5",
+  "bytes": 145260,
+  "served_size": [1600, 1600],
+  "served_host": "scontent.xx.fbcdn.net"
+ },
+ "drawn_from": "NERO/prompts/masters/master_void_spear.txt, 2481 characters raw and 2473 flattened, sha1 594ed3e8, read back identical on a fresh page load with an in-page SHA-1 match before one click, page https://www.meta.ai/prompt/5063c834-90d5-4264-b89c-37ce50c9cdd9",
+ "why_this_draw": "the family's master draw on the weapon-alone route: one tall object, no figure, no side clause by design, drawn after the block's absent-side line was written so the lane was not reading an omission.",
+ "canvas": {
+  "size": [398, 1024],
+  "aspect": 0.38867,
+  "long_edge_px": 1024,
+  "scale": 0.620865,
+  "margins": {"left": 24, "right": 24, "top": 24, "bottom": 24},
+  "subject_px": [350, 976],
+  "subject_share_of_canvas_height": 0.953,
+  "raw_box": [519, 15, 1082, 1586],
+  "raw_box_aspect": 0.35878,
+  "raw_edge_gaps_px": {"left": 519, "top": 15, "right": 517, "bottom": 13},
+  "raw_tight": true,
+  "fit_record": "NERO/weapons/void_spear/master_void_spear.fit.json",
+  "note": "the raw is tight, not clipped: 15 px above the blade's tip and 13 px below the butt, so nothing was lost and the fit had only to rescale. The canvas aspect is 0.3887 against the raw box's 0.3588 because the 24 px margin is added to both sides of a narrow object"
+ },
+ "components": {
+  "on_the_raw": 6,
+  "weapon_px": 211401,
+  "ink_px": 211406,
+  "weapon_share_of_ink": 0.999976,
+  "debris_components": 5,
+  "debris_px": 5,
+  "debris_inside_subject_box_px": 5,
+  "on_the_prepped_frame": 2,
+  "note": "the weapon is one component: blade, collar, ravens, hooks, haft, vine, blooms and flame coil. The five debris components are 1 px each and none survives the resize, so no cleaning step was needed. The gate reads 2 components on the prepped frame, the weapon at 81785 px and 20.1 percent of the canvas"
+ },
+ "side": {
+  "declared_side": null,
+  "why": "the reference states no side for this weapon: the blade sits on the haft's own axis and the collar carries its parts one each side, so a mirrored drawing is the same drawing. BLADE_SIDE has no void_spear entry and handedness_clause returns empty, and the gate SKIPs the family with that reason.",
+  "measured_on_the_reference": {
+   "haft_axis": "x = 0.00062 y + 348.26 over 55 shaft rows, median residual 1.26 px",
+   "blade_centre_minus_axis_px": "mean +0.14, max |2.55| over 301 rows",
+   "blade_mass_about_axis_px": "7175 left / 7647 right, ratio 0.938",
+   "nicks": "one 3 px notch at rows 96-98 on the upper left edge and nothing over 1 px on the right edge"
+  },
+  "recorded": "NERO/manifests/void_spear_declaration_2026-12-09.json, checked by NERO/tools/check_declaration.py; NERO/docs/weapon_blocks/void_spear.md, 'Side: none, and the absence is the declaration'",
+  "why_the_measurement_exists": "main's order of 2026-12-09 was that this family's declaration should be checkable before the draw rather than after. The gate's 11,298 px carried-weapon figure is a measurement against a figure and cannot become a declaration; these numbers are the reference's own and can."
+ },
+ "stated_deviations": [
+  {
+   "what": "four lotus-like blooms on the vine where the block's reference read counted five",
+   "distribution": "two near the top, one at each side of the haft at the middle, one low above the flame",
+   "ruling": "main, 2026-12-09: the block follows the master. The count is decorative, the four are distributed along the haft's length rather than clustered where the block asked for three, and a redraw would buy a number at the risk of the eleven elements that are currently right",
+   "what_changed": "the block's count list and its construction quote now say four, with the reason beside the count; weapon_model's finish text says four with the same distribution, and all 80 void_spear frame prompts were rebuilt so the text and the master agree",
+   "recorded": "NERO/docs/weapon_blocks/void_spear.md, 'Stated deviations on the delivered master'; NERO/docs/MASTER_METHOD.md, 'A decorative count follows the drawing, and a structural count does not'"
+  }
+ ],
+ "checks": "NERO/tools/master_check.py --frame on the prepped frame: PASS. Edge margins 24/24/24/24 px, clear of the 8 px floor; 2 components, figure 81785 px at 20.1 percent of the canvas; subject box height 976 px at 95.3 percent of the canvas height, with 24 px above and below. Handedness: SKIP, no declared side. The prompt set gate passes with the twinblade set named as void by the register.",
+ "supersedes": {
+  "previous_master": "NERO/weapons/void_spear/master_void_spear_prev_lean2_83a47fd9.png",
+  "previous_sha256": "87b4e2df9d03ecbcdd94fe647369916e54aec27314d0633eff25c4958eb65c0c",
+  "previous_raw": "NERO/raws/void_spear/MASTER/paste_lean2_83a47fd9/01_raw.png",
+  "previous_fit": "NERO/weapons/void_spear/master_void_spear_prev_lean2_83a47fd9.fit.json",
+  "why": "main's order of 2026-12-09 4:35 pm: the family slot should hold this prepped frame rather than the one that was there. The previous master was accepted on 2026-12-09 13:39 from the lean-prompt comparison with two deviations recorded (blade 0.33 of the spear, two lotus blooms visible); it is kept in the tree under its raw's name rather than deleted, so the earlier acceptance stays auditable"
+ },
+ "open": [
+  "NERO/prompts/masters/master_void_spear.txt still carries the five-bloom sentence, because it is the text this master was drawn from and a record of what was sent. The generated prompt today would be 2520 characters against the file's 2481. It is not regenerated: the delivered sheet is the record of that send, and no further void_spear master draw is planned"
+ ],
+ "unverified": [
+  "the eleven-element spec is main's read of the sheet, not a measurement of mine. I gated the frame, counted the blooms at four, and looked at the frame at full size; I did not re-measure each element"
+ ]
+}

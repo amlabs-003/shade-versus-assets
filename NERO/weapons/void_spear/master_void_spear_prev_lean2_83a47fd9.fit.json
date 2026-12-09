@@ -1,0 +1,20 @@
+{
+  "family": "void_spear",
+  "raw": "NERO/raws/void_spear/MASTER/paste_lean2_83a47fd9/01_raw.png",
+  "master": "NERO/weapons/void_spear/master_void_spear.png",
+  "scale": 0.59918,
+  "body_height_px": 780,
+  "convention_body_height_px": 804,
+  "margin_required_px": 24,
+  "margins": {
+    "left": 339,
+    "right": 316,
+    "top": 25,
+    "bottom": 55
+  },
+  "fit": "scaled down from the 804 px convention (scale 0.61757) to body height 780 px to keep the whole weapon with 24 px margin",
+  "draw_commit": "030a8ef2",
+  "prompt_commit": "83a47fd9",
+  "prompt_sha1_file": "68e02613",
+  "accepted": "main, 2026-12-09 13:39, eleven of thirteen points, two deviations recorded (blade 0.33 of the spear, two lotus blooms visible)"
+}

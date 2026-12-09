@@ -78,9 +78,9 @@ FAMILIES = {
                 "upper centre and one curved claw hook at each lower side; two ravens perched on the "
                 "collar one each side, facing inward, wings raised and spread, purple-black with a violet "
                 "sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, "
-                "wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, "
-                "three near the top, one in the middle and one low; a small ornate spiked ferrule low on "
-                "the haft"),
+                "wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, "
+                "two near the top, one at each side of the haft at the middle and one low above the flame; "
+                "a small ornate spiked ferrule low on the haft"),
         identity="a violet spear with a lit diamond window in the blade, two ravens on a filigree collar and lotus blooms on a vine-wrapped haft",
         negatives=[GOLD_VEIN, "orange or red-orange flame", "teal light", "a plain flat butt cap",
                    "an openwork lattice blade", "a winged spearhead", "a crossguard",

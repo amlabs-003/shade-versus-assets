@@ -1,20 +1,51 @@
 {
   "family": "void_spear",
-  "raw": "NERO/raws/void_spear/MASTER/paste_lean2_83a47fd9/01_raw.png",
+  "raw": "NERO/raws/void_spear/MASTER/paste_594ed3e8/01_raw.png",
   "master": "NERO/weapons/void_spear/master_void_spear.png",
-  "scale": 0.59918,
-  "body_height_px": 780,
-  "convention_body_height_px": 804,
+  "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
+  "scale": 0.620865,
+  "canvas": [
+    398,
+    1024
+  ],
+  "canvas_aspect": 0.38867,
+  "raw_box_aspect": 0.35878,
+  "long_edge_px": 1024,
   "margin_required_px": 24,
   "margins": {
-    "left": 339,
-    "right": 316,
-    "top": 25,
-    "bottom": 55
+    "left": 24,
+    "right": 24,
+    "top": 24,
+    "bottom": 24
   },
-  "fit": "scaled down from the 804 px convention (scale 0.61757) to body height 780 px to keep the whole weapon with 24 px margin",
-  "draw_commit": "030a8ef2",
-  "prompt_commit": "83a47fd9",
-  "prompt_sha1_file": "68e02613",
-  "accepted": "main, 2026-12-09 13:39, eleven of thirteen points, two deviations recorded (blade 0.33 of the spear, two lotus blooms visible)"
+  "raw_box": [
+    519,
+    15,
+    1082,
+    1586
+  ],
+  "raw_size": [
+    1600,
+    1600
+  ],
+  "subject_measured": "largest connected component of the ink mask (alpha > 24), not every ink pixel",
+  "components": 6,
+  "subject_ink_px": 211401,
+  "subject_ink_share": 0.999976,
+  "ink_px": 211406,
+  "debris_components": 5,
+  "debris_px": 5,
+  "debris_inside_box_px": 5,
+  "subject_edge_gap_px": {
+    "left": 519,
+    "top": 15,
+    "right": 517,
+    "bottom": 13
+  },
+  "raw_tight": true,
+  "subject_share_floor": 0.9,
+  "subject_px": [
+    350,
+    976
+  ]
 }

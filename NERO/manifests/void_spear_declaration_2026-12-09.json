@@ -1,0 +1,156 @@
+{
+ "schema": "nero.family_declaration/v1",
+ "family": "void_spear",
+ "written": "2026-12-09",
+ "what_this_is": "The family's pre-draw declaration: every fact the prompt text states about sides and pairs, measured on the reference before any draw, so a check can be run on it before the sheet exists rather than after. Main's order of 2026-12-09: void_spear is the next family, and its declaration should be checkable before the draw.",
+ "why_it_is_here": "A declaration that is only tested by a drawing is a declaration nobody can check until a draw has been spent. This file holds the numbers, NERO/tools/check_declaration.py re-measures the reference against them, and the same check reads the code's own handedness state, so the text and the declaration cannot drift apart without a failure.",
+ "reference": {
+  "file": "NERO/reference/weapons/w_void_spear.jpg",
+  "size": [
+   736,
+   1308
+  ],
+  "ground": "near-black, border median RGB (9,1,0), with small violet sparkles in the air that are not weapon",
+  "segmentation": "mean of the three channels above 30, largest connected component: box x 196-517 y 0-1307, 117,508 px, 129 components at that threshold",
+  "clipping": "the blade's tip runs off the top edge of the sheet (ink on row 0), so the blade's height is a floor and never a measurement; recorded in NERO/docs/weapon_blocks/void_spear.md"
+ },
+ "handedness": {
+  "declared_side": null,
+  "why": "the reference states no side for this weapon. The blade sits on the haft's own axis, and the collar carries its parts one each side, so a mirrored drawing is the same drawing.",
+  "measure": {
+   "haft_axis": {
+    "fit": "x = 0.00062 y + 348.26",
+    "rows": 55,
+    "row_range": [
+     629,
+     1300
+    ],
+    "rule": "the shaft's own rows: extent width 50 px or less with the row's midpoint inside x 300-400, which excludes the collar, the ravens, the claw hooks and the flame coil",
+    "median_residual_px": 1.26,
+    "max_residual_px": 15.27,
+    "note": "the 15 px maximum is a row where a thorn or the flame coil joins the shaft's row, not a bend: the median is 1.26 px"
+   },
+   "blade": {
+    "rows": "0 to 300, above the collar band",
+    "width_px": {
+     "at_row_0": 17,
+     "at_row_300": 102
+    },
+    "centre_minus_axis_px": {
+     "mean": 0.14,
+     "median": 0.15,
+     "max_abs": 2.55
+    },
+    "mass_about_axis_px": {
+     "left": 7175,
+     "right": 7647,
+     "ratio_left_over_right": 0.938
+    },
+    "top_row": {
+     "left_x": 340,
+     "right_x": 357,
+     "centre_x": 348.5,
+     "axis_x": 348.3
+    }
+   }
+  },
+  "tolerances": {
+   "haft_slope_abs_max": 0.01,
+   "haft_median_residual_px_max": 3.0,
+   "blade_centre_offset_max_px": 4.0,
+   "blade_mass_ratio_range": [
+    0.85,
+    1.18
+   ]
+  },
+  "code_state_it_must_agree_with": {
+   "BLADE_SIDE": "no void_spear entry, so handedness_check.py skips it rather than testing a side the reference does not state",
+   "handedness_clause": "empty string, so no frame prompt tells the model its side is fixed"
+  }
+ },
+ "pairs": {
+  "rule": "a part that exists at both ends is named one each side with a position, which is the form NERO/docs/MASTER_METHOD.md now requires",
+  "ravens": {
+   "count": 2,
+   "placement": "one perched on the collar each side, facing inward, wings raised and spread",
+   "source": "NERO/docs/REFERENCE_READS.md, 'Crown or socket'"
+  },
+  "claw_hooks": {
+   "count": 2,
+   "placement": "one curved claw hook hanging at each lower side of the collar",
+   "source": "NERO/docs/REFERENCE_READS.md, 'Crown or socket'"
+  },
+  "blade_base_flares": {
+   "count": 2,
+   "placement": "one short pointed flare at each side of the blade base",
+   "source": "NERO/docs/REFERENCE_READS.md, 'Spine or edge'"
+  },
+  "collar_band_measured": {
+   "widest_row": 325,
+   "extent_px": {
+    "left_of_axis": -152.5,
+    "right_of_axis": 165.5
+   },
+   "difference_px": 13.0,
+   "note": "the band is within 13 px of symmetric about the haft axis, which is the raven and hook pair and not a side of the weapon",
+   "tolerances": {
+    "each_side_min_px": 140.0,
+    "side_difference_max_px": 40.0
+   }
+  }
+ },
+ "blade_edge_nicks": {
+  "where": "the upper left edge only",
+  "measured": "rows 0-300, the edge's inward rows grouped into runs. A clean taper has none: the left edge steps one pixel further left per row on its way down the sheet",
+  "left_edge_runs": [
+   {
+    "rows": "96-98",
+    "left_x": "330 to 333",
+    "depth_px": 3,
+    "note": "the notch the reference read calls a small nick"
+   },
+   {
+    "rows": "232",
+    "left_x": "315 to 316",
+    "depth_px": 1
+   },
+   {
+    "rows": "287",
+    "left_x": "304 to 305",
+    "depth_px": 1
+   },
+   {
+    "rows": "290",
+    "left_x": "302 to 303",
+    "depth_px": 1
+   }
+  ],
+  "right_edge_runs": "seven rows step in by 1 px (77, 79, 156, 256, 264, 273, 275) and none by more. So the nicks are left-edge only, and a draw that puts a notch of 2 px or more on the right edge is wrong",
+  "count": "none. The count is the defect, as the block says: the nicks are uneven in size and spacing and the text forbids a regular saw edge or a repeating notch",
+  "tolerances": {
+   "left_deepest_run_px_min": 2,
+   "right_deepest_run_px_max": 1
+  }
+ },
+ "haft_length": {
+  "haft_px": 946,
+  "basis": "measured on a delivered row sheet, the strongest basis in the tree for this family",
+  "recorded": "NERO/docs/GRIP_LENGTH_AUDIT.md; NERO/manifests/stance_manifest.json haft_px and haft_px_derivation"
+ },
+ "checks_before_a_draw": [
+  "check_declaration.py void_spear passes: the reference still measures what this file states, within the tolerances above",
+  "handedness_clause('void_spear') is still empty and BLADE_SIDE still has no entry, so the text does not assert a side the reference does not state",
+  "the block and the model text still name the three pairs one each side, and the nicks still on the upper left edge only",
+  "the canvas clause still asks for the whole weapon inside the frame: this sheet is clipped at the top, and a draw clipped the same way cannot be fitted"
+ ],
+ "delivered_master": {
+  "path": "NERO/weapons/void_spear/master_void_spear.png",
+  "sha256": "494ef0b543bb5d30801cbeb5710a9baf812d54b469155c1bc8f7881ae7deb6f2",
+  "size": [
+   398,
+   1024
+  ],
+  "record": "NERO/weapons/void_spear/master_void_spear.json",
+  "note": "the master that holds this declaration. The declaration was written from the reference before this draw landed, and the draw agrees with it: one object, no side, the pairs one each side, the nicks on the upper left edge only"
+ }
+}
