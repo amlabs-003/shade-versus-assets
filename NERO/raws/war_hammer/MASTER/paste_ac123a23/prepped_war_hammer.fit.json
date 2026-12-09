@@ -1,0 +1,51 @@
+{
+  "family": "war_hammer",
+  "raw": "NERO/raws/war_hammer/MASTER/paste_ac123a23/01_raw.webp",
+  "master": "NERO/raws/war_hammer/MASTER/paste_ac123a23/prepped_war_hammer.png",
+  "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
+  "scale": 0.635417,
+  "canvas": [
+    854,
+    1024
+  ],
+  "canvas_aspect": 0.83398,
+  "raw_box_aspect": 0.82552,
+  "long_edge_px": 1024,
+  "margin_required_px": 24,
+  "margins": {
+    "left": 24,
+    "right": 24,
+    "top": 24,
+    "bottom": 24
+  },
+  "raw_box": [
+    214,
+    42,
+    1481,
+    1577
+  ],
+  "raw_size": [
+    1600,
+    1600
+  ],
+  "subject_measured": "largest connected component of the ink mask (alpha > 24), not every ink pixel",
+  "components": 6,
+  "subject_ink_px": 485468,
+  "subject_ink_share": 0.99999,
+  "ink_px": 485473,
+  "debris_components": 5,
+  "debris_px": 5,
+  "debris_inside_box_px": 5,
+  "subject_edge_gap_px": {
+    "left": 214,
+    "top": 42,
+    "right": 118,
+    "bottom": 22
+  },
+  "raw_tight": true,
+  "subject_share_floor": 0.9,
+  "subject_px": [
+    806,
+    976
+  ]
+}

@@ -495,3 +495,46 @@ axis and a mirrored drawing of it is the same drawing.
    opposite sides and both of them horizontal. That is a wording change with the reference read as its reason rather
    than a fix, and the second sheet is a redraw rather than a repair, because nothing drawn here is wrong: the
    arrangement is the thing that differs. It is not drawn yet.
+
+## Region read: war_hammer weapon master draw 2, the head across the haft
+
+Raw `NERO/raws/war_hammer/MASTER/paste_ac123a23/01_raw.webp`, served 1600x1600, 221,790 bytes, sha256
+`eb6f504ef0b21138ca6f58721df624f202a771e602cb294b26a25841c8e69915`. Prompt
+`NERO/prompts/masters/master_war_hammer.txt` at 2699 characters raw and 2691 flattened, sha1 `ac123a23`, read back
+identical with an in-page SHA-1 match before one click, page `https://www.meta.ai/prompt/c6fc888a-9530-4d7d-a949-0bf3eb52d679`.
+This is the first sheet drawn after the arrangement sentence went into the block and the model, and after the generic
+composition sentence stopped asking for "its flame", which this family does not have. Draw 1's prompt is kept as
+`master_war_hammer_as_drawn.txt`.
+
+1. **The arrangement landed.** The head now lies across the top of the haft: cap at the left end, centre block over the
+   haft, striking plate at the right end, the cone spike projecting to the right from the end of the face. Measured, the
+   head's own box is y 72-609 by x 214-1481, 538 tall by 1268 wide, 2.36 wide per tall, where draw 1's head was 784 tall
+   by 479 wide and 1.64 tall per wide. The canvas followed: prep delivers 854 by 1024 at aspect 0.8340 against draw 1's
+   345 by 1024 at 0.33691. That is the crosswise hammer the reference draws, and the tower-mace reading of draw 1 is
+   gone.
+2. **One object.** Subject component 485,468 px, 99.9990 % of 485,473 ink px, box x 214-1481, y 42-1577; the other five
+   components total 5 px. No second weapon, no loose piece, no flying splinters.
+3. **Frame class TIGHT.** Margins 214 left, 118 right, 42 top, 22 bottom; subject 1268 by 1536. Prep delivers 854 by
+   1024, subject 806 by 976 at 24,24, margins 24 on all four sides, scale 0.63542. The prepped frame is kept beside the
+   raw as `prepped_war_hammer.png`. war_hammer's family slot already holds a master, `master_war_hammer.png` sha256
+   `67343831c3ca69ff2493079c8e0f55718d455b6d5e1deb4d481592ce107ede48`, drawn from
+   `NERO/prompts/weapon_showcase/war_hammer_t1.txt`, and its own record says the construction, the ornament and the glow
+   colour are all absent from it. That file was not touched: prep ran with `--out`, so nothing was written to the slot.
+4. **The notching arrived.** The outer edge of the striking plate is cut into a row of about ten square notches: a
+   column scan at x 1200 finds eleven white gaps between y 40 and 620, against draw 1's flanges reading smooth at 2x.
+   The curved flange stands behind the plate as the C-shaped form hooking up and left of it.
+5. **The one part of the head list that is not clearly separate: the second flared flange.** The block lists "a second
+   flared flange below it". On this sheet the plate's lower lobe flares a little at its bottom edge and then ends; there
+   is no second flange standing below the plate as a distinct element. Everything else in the head is present: four cap
+   spikes with one large pointing up and out, two small on top and one outward at the lower end, the carved block of
+   relief faces over the red-orange panel with one small spike on top, and the cone spike from the face.
+6. **The haft is the block's seven elements in the block's order.** The wide flared disc collar at the head, the band
+   with one red rectangular gem, a ring collar, the crimson cord wrap, a flared disc collar, the diamond-lattice shaft
+   with thin red lines, a ring collar and faceted conical block, and the faceted pommel with small spikes and one large
+   arrowhead point at the end. No chains, no ribbons, no pendants, no figure.
+7. **Colour is right.** The panel's hot core is red-orange, mean RGB (237,70,44) over 9,681 pixels and brightest
+   (255,139,137); the cord wrap's red-dominant pixels average (131,45,45), a deep crimson; no violet pixels and no teal
+   pixels anywhere on the sheet; 850 warm pixels pass a gold test and their mean is (249,118,79), which is the glow and
+   the rim lights rather than gold, the same false positive draw 1 produced.
+8. **Identity.** The test as it now reads is satisfied: the head lies across the top of the haft, the cap at one end, the
+   flat striking plate at the other, a red-glowing centre between them, and no stacked column above the plate.
