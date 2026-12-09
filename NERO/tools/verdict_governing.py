@@ -159,4 +159,5 @@ def main(families):
     print("by reason:", data["summary"]["by_reason"])
 
 
-main(sys.argv[1:])
+if __name__ == "__main__":
+    main(sys.argv[1:])
