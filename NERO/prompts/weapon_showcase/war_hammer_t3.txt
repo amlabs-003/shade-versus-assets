@@ -1,7 +1,18 @@
 NERO weapon showcase pose: War Hammer tier 3
 
 Front-facing, full-body showcase pose of NERO holding the War Hammer at tier 3, looking
-toward the viewer. Framing: the whole figure from the crown to the soles of both feet, and the whole weapon including its outermost point, inside the frame together, with clear margin on all four sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no blade tip, no chain pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe or a claw rig reaches higher or wider than the figure carrying it, so the frame is sized around the pair as one silhouette, not around the figure with the weapon overflowing it. Nothing is enlarged at the figure's expense: the figure keeps its build and its footing, and the weapon gets its headroom by the frame being sized around both. A drawing cropped at any edge has lost pixels that no fit can restore, so it is wrong however good the pose. 
+toward the viewer. Framing: the highest point of the whole content, weapon included, sits at least 20 px below the top
+edge of the 1024 canvas, the soles of both feet at y=968 with no line drawn at them, centred on
+x=512. A clear band of plain white about one twentieth of the canvas height, 51 px, runs the full
+width above the content and again below it. The whole figure from the crown to the soles of both
+feet, and the whole weapon including its outermost point, inside the frame together, with clear
+margin on all four sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no
+blade tip, no chain pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe
+or a claw rig reaches higher or wider than the figure carrying it, so the frame is sized around the
+pair as one silhouette, not around the figure with the weapon overflowing it. Nothing is enlarged at
+the figure's expense: the figure keeps its build and its footing, and the weapon gets its headroom
+by the frame being sized around both. A drawing cropped at any edge has lost pixels that no fit can
+restore, so it is wrong however good the pose. 
 Both hands on the haft with leverage-appropriate spacing. This is a shop and upgrade screen pose.
 
 Weapon: the War Hammer, a heavy dark plum-charcoal head lying across the top of the haft, its long axis at right angles to the haft, the haft meeting the head at the centre block and the cap and the striking plate pointing to opposite sides with both of them horizontal, with a red rim light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes, one large pointing up and out, two small close together on top and one pointing outward at the lower end; in the centre a carved block of dark relief faces and filigree over a glowing red-orange panel with one small spike on top; at the other end a large flat striking plate with a curved flange standing behind it, its outer edge cut into visible notches rather than drawn as surface lines, its lower lobe flaring a little at the bottom edge and then ending, and a large cone spike projecting from the end of the face; a haft with a wide flared disc collar at the head, a short dark band set with one red rectangular gem, a ring collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a dark diamond lattice with thin red lines, a ring collar and faceted conical block, and a faceted pommel carrying small spikes and one large arrowhead point at the very end.

@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Soul Reaper ATTACK_1, frame 5 of 6
-Limb spec cf138bf032e9 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec acdb7d5ec7d4 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block cc86acfd9a99 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
@@ -37,20 +37,20 @@ CHARACTER IDENTITY LOCK. It is the same character in every family and every row:
 Framing: the highest point of the whole content, weapon included, sits at least 20 px below the top
 edge of the 1024 canvas, the soles of both feet at y=968 with no line drawn at them, centred on
 x=512, the figure about 900 px from crown to soles. A clear band of plain white about one twentieth
-of the canvas height, 51 px, runs the full width above the content and again below the soles. The
-whole figure from the crown to the soles of both feet, and the whole weapon including its outermost
-point, inside the frame together, with clear margin on all four sides. Nothing touches or crosses an
-edge: no hair spike, no spike or claw, no blade tip, no chain pendant, no foot. The weapon is held
-as the grip sentence says. A scythe, an axe or a claw rig reaches higher or wider than the figure
-carrying it, so the frame is sized around the pair as one silhouette, not around the figure with the
-weapon overflowing it. Nothing is enlarged at the figure's expense: the figure keeps its build and
-its footing, and the weapon gets its headroom by the frame being sized around both. A drawing
-cropped at any edge has lost pixels that no fit can restore, so it is wrong however good the pose.
-Handedness, fixed for this family: with the haft upright and the head at the top, the blade lies to
-the right of the haft, and its point ends low and to the right of the socket while the two crescent
-counter-blades both sit on the left of the socket. Every drawing of this weapon has it on that side.
-The same weapon with it on the other side is a mirrored drawing and is wrong, so check the side
-before the pose.
+of the canvas height, 51 px, runs the full width above the content and again below it. The whole
+figure from the crown to the soles of both feet, and the whole weapon including its outermost point,
+inside the frame together, with clear margin on all four sides. Nothing touches or crosses an edge:
+no hair spike, no spike or claw, no blade tip, no chain pendant, no foot. The weapon is held as the
+grip sentence says. A scythe, an axe or a claw rig reaches higher or wider than the figure carrying
+it, so the frame is sized around the pair as one silhouette, not around the figure with the weapon
+overflowing it. Nothing is enlarged at the figure's expense: the figure keeps its build and its
+footing, and the weapon gets its headroom by the frame being sized around both. A drawing cropped at
+any edge has lost pixels that no fit can restore, so it is wrong however good the pose. Handedness,
+fixed for this family: with the haft upright and the head at the top, the blade lies to the right of
+the haft, and its point ends low and to the right of the socket while the two crescent counter-
+blades both sit on the left of the socket. Every drawing of this weapon has it on that side. The
+same weapon with it on the other side is a mirrored drawing and is wrong, so check the side before
+the pose.
 
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no

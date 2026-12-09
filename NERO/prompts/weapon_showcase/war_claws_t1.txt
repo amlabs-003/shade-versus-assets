@@ -1,7 +1,18 @@
 NERO weapon showcase pose: War Claws tier 1
 
 Front-facing, full-body showcase pose of NERO holding the War Claws at tier 1, looking
-toward the viewer. Framing: the whole figure from the crown to the soles of both feet, and the whole weapon including its outermost point, inside the frame together, with clear margin on all four sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no blade tip, no chain pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe or a claw rig reaches higher or wider than the figure carrying it, so the frame is sized around the pair as one silhouette, not around the figure with the weapon overflowing it. Nothing is enlarged at the figure's expense: the figure keeps its build and its footing, and the weapon gets its headroom by the frame being sized around both. A drawing cropped at any edge has lost pixels that no fit can restore, so it is wrong however good the pose. 
+toward the viewer. Framing: the highest point of the whole content, weapon included, sits at least 20 px below the top
+edge of the 1024 canvas, the soles of both feet at y=968 with no line drawn at them, centred on
+x=512. A clear band of plain white about one twentieth of the canvas height, 51 px, runs the full
+width above the content and again below it. The whole figure from the crown to the soles of both
+feet, and the whole weapon including its outermost point, inside the frame together, with clear
+margin on all four sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no
+blade tip, no chain pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe
+or a claw rig reaches higher or wider than the figure carrying it, so the frame is sized around the
+pair as one silhouette, not around the figure with the weapon overflowing it. Nothing is enlarged at
+the figure's expense: the figure keeps its build and its footing, and the weapon gets its headroom
+by the frame being sized around both. A drawing cropped at any edge has lost pixels that no fit can
+restore, so it is wrong however good the pose. 
 No handle: the gauntlet mounts over the near hand and forearm, and the far hand carries no claw assembly. There is no haft and no grip section anywhere on it. This is a shop and upgrade screen pose.
 
 Weapon: the War Claws, one armoured forearm gauntlet from elbow to a closed knuckled hand, worn on the arm at the right of the image, in dark navy-black plate with a cobalt-blue scale texture crossed by long angular hexagonal outlines of glowing cyan seam with thin branching cracks; two curved horns at the elbow end, a tall one at the upper right curving up and inward and a smaller one at the upper left, both with glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, three long ones sweeping down from the left and middle fingers at different lengths and one hooked claw on the right curving up and inward like a thumb.
