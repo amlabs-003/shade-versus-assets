@@ -150,3 +150,29 @@ carries its bands with it. The curve was not adjusted to satisfy it.
 **What the method can express.** One breath, at one amplitude, with the feet planted. It cannot express a
 weight shift, a head turn, a weapon settling or a change of stance, and it should not try: those are drawn
 rows, and a drawn idle is exactly the thing that came back with six stances.
+
+## What a derived row inherits, and the four things it must be reviewed on
+
+Lifted from the lane notes (`NERO/tools/assembly_lane_notes.md`) and `manifests/drafts/derived_rows.json`
+under `method_properties`, because the lesson belongs in the shared method document and not only in a lane's
+own notes. Main's ruling 2026-12-09.
+
+**A derived row changes one bounded parameter and nothing else.** That is what makes it reproducible, and it
+is also what the gates cannot see. The gates measure motion. They do not measure size, identity, material or
+tier, because on a drawn row those arrive with the drawing and the drawing is looked at by eye, while on a
+derived row the drawing is one input whose every property is inherited silently and at full strength.
+
+So a derived row carries four review obligations beside the verdict:
+
+1. **Row scale measured from the base's own figure height**, target over base, never taken from the family
+   constant.
+2. **Content heights recorded per cell**, so a cell that grew or shrank is visible without re-measuring.
+3. **The row's size compared against its own family's other rows** before it is called done.
+4. **A full-size look at the peak cell** for identity and material, recorded beside the verdict.
+
+**The shadow_blade scale is the evidence for obligation 1.** The family constant is 0.6991, which takes a
+1150 px drawn raw to the row's 804 px. The family master is not a raw: it stands 901 px with its sole
+already on row 968, so applying 0.6991 would have put the row at 630 px, visibly short of every other row in
+its own family, and **every gate would still have passed it**, because a hold class does not measure size.
+The scale for a derived row therefore comes from the master's own figure height, 804 / 901 = 0.8923, and the
+number is recorded on the row rather than inherited from the family.
