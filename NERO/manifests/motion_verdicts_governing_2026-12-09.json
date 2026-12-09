@@ -115,7 +115,13 @@
    },
    "unjudged": [
     "head"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_doom_axe_IDLE_v02.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png": {
    "result": "pass",
@@ -229,6 +235,12 @@
     "by": "main",
     "decision": "within noise, no redraw",
     "the_number": "legs 8.1 px against a 6.9 px limit, 1.2 px over, on a legs band whose noise floor is 0.63 px; every other check on the row passes, including the foot slide"
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_doom_axe_IDLE_v02.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
    }
   },
   "anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png": {
@@ -330,7 +342,13 @@
      "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_doom_axe_IDLE_v02.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_doom_axe_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -439,7 +457,13 @@
     "legs_travel",
     "contact_every_frame",
     "foot_slide"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_doom_axe_WALK_v01.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_shadow_blade_ATTACK_1_6x1024_v01.png": {
    "result": "pass",
@@ -510,7 +534,13 @@
      "source": "convention, as the hips band"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_ATTACK_2_8x1024_v01.png": {
    "result": "pass",
@@ -583,7 +613,13 @@
      "source": "convention, as the hips band"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_BLOCK_4x1024_v01.png": {
    "result": "fail",
@@ -670,7 +706,13 @@
      "source": "requirement of the animation: planted"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_HIT_3x1024_v01.png": {
    "result": "pass",
@@ -734,7 +776,13 @@
      "source": "requirement of the animation"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_IDLE_6x1024_v01.png": {
    "result": "fail",
@@ -835,7 +883,13 @@
      "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_RUN_8x1024_v01.png": {
    "result": "pass",
@@ -960,6 +1014,12 @@
     "ruled_result": "pass",
     "decision": "pass; the loop check cannot separate this row's defect from its own noise",
     "the_number": "wrap step 85.1 px against 81.4 px, 3.7 px over on an 814 px figure, which is inside the instrument's noise floor"
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png": {
@@ -1035,7 +1095,13 @@
      "source": "convention, as the hips band"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -1144,7 +1210,13 @@
     "legs_travel",
     "contact_every_frame",
     "foot_slide"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_ATTACK_1_6x1024_v01.png": {
    "result": "pass",
@@ -1215,7 +1287,13 @@
      "source": "convention, as the hips band"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_ATTACK_2_8x1024_v01.png": {
    "result": "pass",
@@ -1288,7 +1366,13 @@
      "source": "convention, as the hips band"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_BLOCK_4x1024_v01.png": {
    "result": "fail",
@@ -1375,7 +1459,13 @@
      "source": "requirement of the animation: planted"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_DEATH_6x1024_v01.png": {
    "result": "pass",
@@ -1438,7 +1528,13 @@
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_FALL_4x1024_v01.png": {
    "result": "pass",
@@ -1497,7 +1593,13 @@
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_GET_UP_5x1024_v01.png": {
    "result": "pass",
@@ -1558,7 +1660,13 @@
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_HIT_3x1024_v01.png": {
    "result": "pass",
@@ -1622,7 +1730,13 @@
      "source": "requirement of the animation"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_IDLE_6x1024_v01.png": {
    "result": "unjudged",
@@ -1742,6 +1856,12 @@
     "decision": "accepted, no redraw, reopenable",
     "the_number": "hips 11.1 px against a 6.8 px limit, a smooth two-sided sway of 2, 1, 3, 8 and 11 px rather than a displaced frame; a one percent sway in an idle was judged acceptable",
     "reopen_if": "the user ever says the idle looks dead"
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_soul_reaper_JUMP_6x1024_v01.png": {
@@ -1805,7 +1925,13 @@
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_RUN_8x1024_v01.png": {
    "result": "pass",
@@ -1921,6 +2047,12 @@
     "what_he_saw": "the RUN contact strip and the re-cut of f3 to f6 showing f4 out of pose",
     "decision": "accepted as drawn, no redraw",
     "source": "main relayed the user's own messages on his WhatsApp channel, same batch"
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png": {
@@ -1996,7 +2128,13 @@
      "source": "convention, as the hips band"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_VICTORY_6x1024_v01.png": {
    "result": "fail",
@@ -2090,7 +2228,13 @@
    },
    "unjudged": [
     "foot_slide"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_soul_reaper_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -2199,7 +2343,13 @@
     "legs_travel",
     "contact_every_frame",
     "foot_slide"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twin_fangs_RUN_8x1024_v01.png": {
    "result": "pass",
@@ -2324,6 +2474,12 @@
     "ruled_result": "pass",
     "decision": "pass; 1.19x the adjacent tolerance is inside the spread of a run cycle",
     "the_number": "wrap step 108.4 px against 91.1 px on a 911 px figure; the wrap is one stride among strides that already vary"
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_void_spear_ATTACK_1_6x1024_v01.png": {
@@ -2395,7 +2551,13 @@
      "source": "convention, as the hips band"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_ATTACK_1.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_ATTACK_2_8x1024_v01.png": {
    "result": "pass",
@@ -2468,7 +2630,13 @@
      "source": "convention, as the hips band"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_ATTACK_2.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_BLOCK_4x1024_v01.png": {
    "result": "unjudged",
@@ -2564,7 +2732,13 @@
      "source": "requirement of the animation: planted"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_BLOCK.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_DEATH_6x1024_v01.png": {
    "result": "pass",
@@ -2632,7 +2806,13 @@
    "class_limits": {},
    "unjudged": [
     "body_box"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_DEATH.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_FALL_4x1024_v01.png": {
    "result": "pass",
@@ -2696,7 +2876,13 @@
    "class_limits": {},
    "unjudged": [
     "body_box"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_FALL.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_GET_UP_5x1024_v01.png": {
    "result": "pass",
@@ -2770,7 +2956,13 @@
    "class_limits": {},
    "unjudged": [
     "body_box"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_GET_UP.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_HIT_3x1024_v01.png": {
    "result": "pass",
@@ -2834,7 +3026,13 @@
      "source": "requirement of the animation"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_HIT.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_IDLE_6x1024_v01.png": {
    "result": "unjudged",
@@ -2951,7 +3149,13 @@
    "unjudged": [
     "head",
     "shoulder"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_void_spear_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -3019,7 +3223,13 @@
    "class_limits": {},
    "unjudged": [
     "body_box"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_JUMP.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_RUN_8x1024_v01.png": {
    "result": "fail",
@@ -3135,6 +3345,12 @@
     "what_he_saw": "the RUN contact strip: legs -231.7 into f4 and +282.4 out of it",
     "decision": "accepted as drawn, no redraw",
     "source": "main relayed the user's own messages on his WhatsApp channel, same batch"
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_RUN.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
    }
   },
   "anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png": {
@@ -3210,7 +3426,13 @@
      "source": "convention, as the hips band"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_SPECIAL_ATTACK.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_VICTORY_6x1024_v01.png": {
    "result": "pass",
@@ -3304,7 +3526,13 @@
    },
    "unjudged": [
     "foot_slide"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_VICTORY.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_void_spear_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -3413,7 +3641,13 @@
     "legs_travel",
     "contact_every_frame",
     "foot_slide"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": "NERO/manifests/raw_boxes_void_spear_WALK.json",
+    "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
+   }
   },
   "anim_shadow_blade_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -3481,7 +3715,13 @@
    "class_limits": {},
    "unjudged": [
     "body_box"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_FALL_4x1024_v01.png": {
    "result": "pass",
@@ -3540,7 +3780,13 @@
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_GET_UP_5x1024_v01.png": {
    "result": "pass",
@@ -3606,7 +3852,13 @@
    "class_limits": {},
    "unjudged": [
     "body_box"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_DEATH_6x1024_v01.png": {
    "result": "pass",
@@ -3676,7 +3928,13 @@
    "class_limits": {},
    "unjudged": [
     "body_box"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_shadow_blade_VICTORY_6x1024_v01.png": {
    "result": "pass",
@@ -3772,7 +4030,13 @@
    },
    "unjudged": [
     "foot_slide"
-   ]
+   ],
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twin_fangs_IDLE_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -3798,6 +4062,12 @@
      "fraction": 0.006,
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twin_fangs_WALK_8x1024_v01.png": {
@@ -3824,6 +4094,12 @@
      "fraction": 0.06,
      "source": "gait kinematics, doubled for the silhouette"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twin_fangs_BLOCK_4x1024_v01.png": {
@@ -3850,6 +4126,12 @@
      "fraction": 0.03,
      "source": "requirement of the animation: planted"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twin_fangs_HIT_3x1024_v01.png": {
@@ -3876,6 +4158,12 @@
      "fraction": null,
      "source": "requirement of the animation"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twin_fangs_ATTACK_1_6x1024_v01.png": {
@@ -3902,6 +4190,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twin_fangs_ATTACK_2_8x1024_v01.png": {
@@ -3928,6 +4222,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twin_fangs_SPECIAL_ATTACK_10x1024_v01.png": {
@@ -3954,6 +4254,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twin_fangs_JUMP_6x1024_v01.png": {
@@ -3971,7 +4277,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twin_fangs_FALL_4x1024_v01.png": {
    "result": "unmeasurable",
@@ -3988,7 +4300,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twin_fangs_GET_UP_5x1024_v01.png": {
    "result": "unmeasurable",
@@ -4005,7 +4323,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twin_fangs_DEATH_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4022,7 +4346,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twin_fangs_VICTORY_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4048,6 +4378,12 @@
      "fraction": 0.08,
      "source": "requirement of the animation: planted, larger gesture"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_hammer_IDLE_6x1024_v01.png": {
@@ -4074,6 +4410,12 @@
      "fraction": 0.006,
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_hammer_WALK_8x1024_v01.png": {
@@ -4100,6 +4442,12 @@
      "fraction": 0.06,
      "source": "gait kinematics, doubled for the silhouette"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_hammer_RUN_8x1024_v01.png": {
@@ -4126,6 +4474,12 @@
      "fraction": 0.1,
      "source": "gait kinematics, doubled; provisional"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_hammer_BLOCK_4x1024_v01.png": {
@@ -4152,6 +4506,12 @@
      "fraction": 0.03,
      "source": "requirement of the animation: planted"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_hammer_HIT_3x1024_v01.png": {
@@ -4178,6 +4538,12 @@
      "fraction": null,
      "source": "requirement of the animation"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_hammer_ATTACK_1_6x1024_v01.png": {
@@ -4204,6 +4570,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_hammer_ATTACK_2_8x1024_v01.png": {
@@ -4230,6 +4602,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_hammer_SPECIAL_ATTACK_10x1024_v01.png": {
@@ -4256,6 +4634,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_hammer_JUMP_6x1024_v01.png": {
@@ -4273,7 +4657,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_war_hammer_FALL_4x1024_v01.png": {
    "result": "unmeasurable",
@@ -4290,7 +4680,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_war_hammer_GET_UP_5x1024_v01.png": {
    "result": "unmeasurable",
@@ -4307,7 +4703,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_war_hammer_DEATH_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4324,7 +4726,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_war_hammer_VICTORY_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4350,6 +4758,12 @@
      "fraction": 0.08,
      "source": "requirement of the animation: planted, larger gesture"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_doom_axe_RUN_8x1024_v01.png": {
@@ -4376,6 +4790,12 @@
      "fraction": 0.1,
      "source": "gait kinematics, doubled; provisional"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_doom_axe_BLOCK_4x1024_v01.png": {
@@ -4402,6 +4822,12 @@
      "fraction": 0.03,
      "source": "requirement of the animation: planted"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_doom_axe_HIT_3x1024_v01.png": {
@@ -4428,6 +4854,12 @@
      "fraction": null,
      "source": "requirement of the animation"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_doom_axe_ATTACK_1_6x1024_v01.png": {
@@ -4454,6 +4886,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_doom_axe_ATTACK_2_8x1024_v01.png": {
@@ -4480,6 +4918,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_doom_axe_SPECIAL_ATTACK_10x1024_v01.png": {
@@ -4506,6 +4950,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_doom_axe_JUMP_6x1024_v01.png": {
@@ -4523,7 +4973,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_doom_axe_FALL_4x1024_v01.png": {
    "result": "unmeasurable",
@@ -4540,7 +4996,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_doom_axe_GET_UP_5x1024_v01.png": {
    "result": "unmeasurable",
@@ -4557,7 +5019,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_doom_axe_DEATH_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4574,7 +5042,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_doom_axe_VICTORY_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4600,6 +5074,12 @@
      "fraction": 0.08,
      "source": "requirement of the animation: planted, larger gesture"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_claws_IDLE_6x1024_v01.png": {
@@ -4626,6 +5106,12 @@
      "fraction": 0.006,
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_claws_WALK_8x1024_v01.png": {
@@ -4652,6 +5138,12 @@
      "fraction": 0.06,
      "source": "gait kinematics, doubled for the silhouette"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_claws_RUN_8x1024_v01.png": {
@@ -4678,6 +5170,12 @@
      "fraction": 0.1,
      "source": "gait kinematics, doubled; provisional"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_claws_BLOCK_4x1024_v01.png": {
@@ -4704,6 +5202,12 @@
      "fraction": 0.03,
      "source": "requirement of the animation: planted"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_claws_HIT_3x1024_v01.png": {
@@ -4730,6 +5234,12 @@
      "fraction": null,
      "source": "requirement of the animation"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_claws_ATTACK_1_6x1024_v01.png": {
@@ -4756,6 +5266,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_claws_ATTACK_2_8x1024_v01.png": {
@@ -4782,6 +5298,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_claws_SPECIAL_ATTACK_10x1024_v01.png": {
@@ -4808,6 +5330,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_war_claws_JUMP_6x1024_v01.png": {
@@ -4825,7 +5353,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_war_claws_FALL_4x1024_v01.png": {
    "result": "unmeasurable",
@@ -4842,7 +5376,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_war_claws_GET_UP_5x1024_v01.png": {
    "result": "unmeasurable",
@@ -4859,7 +5399,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_war_claws_DEATH_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4876,7 +5422,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_war_claws_VICTORY_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4902,6 +5454,12 @@
      "fraction": 0.08,
      "source": "requirement of the animation: planted, larger gesture"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twinblade_IDLE_6x1024_v01.png": {
@@ -4928,6 +5486,12 @@
      "fraction": 0.006,
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twinblade_WALK_8x1024_v01.png": {
@@ -4954,6 +5518,12 @@
      "fraction": 0.06,
      "source": "gait kinematics, doubled for the silhouette"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twinblade_RUN_8x1024_v01.png": {
@@ -4980,6 +5550,12 @@
      "fraction": 0.1,
      "source": "gait kinematics, doubled; provisional"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twinblade_BLOCK_4x1024_v01.png": {
@@ -5006,6 +5582,12 @@
      "fraction": 0.03,
      "source": "requirement of the animation: planted"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twinblade_HIT_3x1024_v01.png": {
@@ -5032,6 +5614,12 @@
      "fraction": null,
      "source": "requirement of the animation"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twinblade_ATTACK_1_6x1024_v01.png": {
@@ -5058,6 +5646,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twinblade_ATTACK_2_8x1024_v01.png": {
@@ -5084,6 +5678,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twinblade_SPECIAL_ATTACK_10x1024_v01.png": {
@@ -5110,6 +5710,12 @@
      "fraction": 0.25,
      "source": "convention, as the hips band"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
   "anim_twinblade_JUMP_6x1024_v01.png": {
@@ -5127,7 +5733,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twinblade_FALL_4x1024_v01.png": {
    "result": "unmeasurable",
@@ -5144,7 +5756,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twinblade_GET_UP_5x1024_v01.png": {
    "result": "unmeasurable",
@@ -5161,7 +5779,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twinblade_DEATH_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -5178,7 +5802,13 @@
    "unjudged": [
     "row"
    ],
-   "class_limits": {}
+   "class_limits": {},
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
+   }
   },
   "anim_twinblade_VICTORY_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -5204,6 +5834,12 @@
      "fraction": 0.08,
      "source": "requirement of the animation: planted, larger gesture"
     }
+   },
+   "figure_box": {
+    "recorded": false,
+    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
+    "raw_box_file": null,
+    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   }
  },
@@ -5229,5 +5865,6 @@
   "display_rule": "no number appears without the limit it was compared against, the class it was judged under and whether it was judged at all: an attack row's limits are loose because an attack is supposed to move, and a recorded but unjudged number is not a verdict",
   "rule": "a defect row is not a result and is never counted as one; method_limit means the method cannot measure it and the row is waiting on nothing; no_frames means the frames do not exist"
  },
- "sheet_rename_note": "Renamed 2026-12-09: the entries naming anim_doom_axe_IDLE_6x1024_v0{1,2,3}_drawn*_comparison.png measured the drawn six-frame sheets, which are now comparison material. The row is the derived sheet at anim_doom_axe_IDLE_6x1024_v01.png, and these numbers do not describe it. Map: NERO/manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json"
+ "sheet_rename_note": "Renamed 2026-12-09: the entries naming anim_doom_axe_IDLE_6x1024_v0{1,2,3}_drawn*_comparison.png measured the drawn six-frame sheets, which are now comparison material. The row is the derived sheet at anim_doom_axe_IDLE_6x1024_v01.png, and these numbers do not describe it. Map: NERO/manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json",
+ "figure_box_rule": "every row states whether its figure box was measured or assumed, because the band-position check compares the band frame against the row's own box and so passes a wrong figure box. 106 rows: 16 have a raw box file and 90 have none; none of the 106 records the box mode, so every row is marked recorded: false rather than measured or assumed. The fix is to carry box_mode out of band_motion.judge() into this record at generation time, which verdict_governing.py does not do today."
 }
