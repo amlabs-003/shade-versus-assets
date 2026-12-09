@@ -264,9 +264,15 @@ def write_family(family, rows):
                     skipped += 1
                     continue
             if family in two_object.families():
-                # two objects joined by a connector: two grips, two heads and a chain, and no haft line
+                # Two objects joined by a connector: two grips, two heads and a chain, from the two-object
+                # route. The body numbers come from the same limb_spec every other family reads, and they
+                # were missing here: the prompt told the reader its pose came from limb spec numbers it did
+                # not carry, and the compact set could not be rebuilt from it because there was nothing to
+                # parse. Both lines are emitted now, and neither sentence was reworded.
                 spec = two_object.spec(anim, frames, family, i)
-                limb = two_object.line(spec, i, frames)
+                limb = (limb_spec.limb_line(limb_spec.frame_spec(anim, frames, family, i), i, frames,
+                                            family=family, anim=anim)
+                        + "\n" + two_object.line(spec, i, frames))
             else:
                 spec = limb_spec.frame_spec(anim, frames, family, i)
                 limb = limb_spec.limb_line(spec, i, frames, family=family, anim=anim)
