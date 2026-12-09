@@ -439,3 +439,54 @@ replaced at the user's note that its chain was too long.
    each, a faint blue floral engraving on each upper flat, a spiked star end weight with a small blue light and a blue
    tassel at each end, and dark interlocking links running from grip to grip. No violet glow, no red, no gold, no
    figure, no second weapon, no stray piece off the object.
+
+## Region read: war_hammer weapon master draw 1
+
+Raw `NERO/raws/war_hammer/MASTER/paste_e9ce87b4/01_raw.webp`, served 1600x1600, 129,460 bytes, sha256
+`d23d291e84d98c5168601f6b05b237f46af32436bc4d3225ba663e2c0c62483a`. Prompt
+`NERO/prompts/masters/master_war_hammer.txt` at 2281 characters raw and 2273 flattened, sha1 `e9ce87b4`, read back
+identical with an in-page SHA-1 match before one click, page `https://www.meta.ai/prompt/c3300ec1-41c0-4e92-ace9-9f90530be750`.
+No side clause, by design: `BLADE_SIDE` carries no war_hammer entry, because the head is symmetric about the body's own
+axis and a mirrored drawing of it is the same drawing.
+
+1. **One object.** Subject component 268,610 px, 99.9993 % of 268,612 ink px, box x 561-1038, y 16-1585; the other
+   two components total 2 px. No second weapon, no loose piece, and none of the reference sheet's flying red
+   splinters, which are effect and not weapon.
+2. **Frame class TIGHT.** Margins 561 left, 561 right, 16 top, 14 bottom; subject 478 by 1570, aspect 0.304. Prep
+   delivers 345 by 1024, aspect 0.33691, subject 297 by 976 at 24,24, margins 24 on all four sides, scale 0.621656.
+   The prepped frame is kept beside the raw as `prepped_war_hammer.png`. war_hammer has no family slot yet
+   (`NERO/weapons/war_hammer/` does not exist), so prep ran with `--out` and created none: there is nothing to
+   restore, and no master is delivered from this lane.
+3. **Every part in the block is present.** A stacked angular armoured cap carrying four spikes, one large pointing
+   up, two small, one pointing outward at the lower end; a carved centre block of dark relief faces and filigree over
+   a glowing red-orange panel, with one small spike on top; a large flat striking plate facing the viewer, the widest
+   thing on the sheet at 479 px; two curved flanges standing behind it; a flared bell below it; then all seven haft
+   elements in the block's order, the wide flared disc collar, the band with one red rectangular gem, a ring collar,
+   one crimson cord-wrapped grip, a flared disc collar, a diamond-lattice shaft with thin red lines, a ring collar and
+   faceted conical block, and a faceted pommel with small spikes and one large arrowhead point at the very end. No
+   chains, no ribbons, no pendants, no figure, no gold. The one ornament that did not arrive is the flange notching:
+   the flanges behind the plate are curved and segmented but their outer edges read smooth at 2x, where the block asks
+   for a notched outer edge.
+4. **The head is stacked along the haft instead of lying across it, and that is the structural difference.** The
+   block's first sentence puts the head across the top of the haft in three zones, and `w_war_hammer.jpg` draws it
+   that way: cap at one end, the centre block over the haft, the striking plate at the other end, so the head's long
+   axis runs at right angles to the haft. This draw keeps the three zones and turns them into a vertical column, cap
+   y 16-350, centre block y 350-500, plate y 650-800, with the haft leaving from under the plate. The head's own box
+   is 784 tall by 479 wide, 1.64 tall per wide, where a head lying across its haft is wider than tall. The object
+   still reads as a hammer and it passes the block's identity test as that test is written, but it reads as a tower
+   mace rather than the reference's crosswise hammer, and the canvas is the narrowest in the set because of it:
+   aspect 0.33691 against shadow_blade's 0.3652 and void_spear's 0.3887.
+5. **The cone spike hangs under the plate, pointing down the haft.** The block and the read put it projecting from
+   the end of the striking face. Here it sits on the axis below the bell at y 800-900 with its tip lit red: present,
+   the right size and shape, and its direction follows from point 4, because with the head stacked the end of the
+   face is the underside.
+6. **Colour is right.** The panel's hot core is red-orange, mean RGB (231,62,53) and brightest (255,135,137); the cord
+   wrap's red-dominant pixels average (122,69,65), a dark crimson and not the pale blue-grey the twinblade draw came
+   back with; there are no violet pixels and no teal pixels anywhere on the sheet; 221 warm pixels pass a gold test on
+   a first sweep and 219 of them sit inside the panel core at mean (250,116,82), which is the glow rather than gold.
+7. **What the arrangement costs, and the one change that would test it.** A wording change and one more draw: state
+   the arrangement geometrically in the block's first sentence instead of by the word "across", the head's long axis
+   at right angles to the haft, the haft meeting the head at the centre block, the cap and the plate pointing to
+   opposite sides and both of them horizontal. That is a wording change with the reference read as its reason rather
+   than a fix, and the second sheet is a redraw rather than a repair, because nothing drawn here is wrong: the
+   arrangement is the thing that differs. It is not drawn yet.
