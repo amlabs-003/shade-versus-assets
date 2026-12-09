@@ -214,3 +214,24 @@ Raw: `NERO/raws/soul_reaper/MASTER/paste_f560e3d2/01_raw.png`, 1600x1600 as serv
 10. **Glow.** Red cores, red edge along the inner curve, no second colour on the weapon. **Agrees.**
 
 What this draw is: the first soul_reaper master with the reference's count of teeth on the outer edge, and the first with the teeth in a row of one size. What it is not: the reference's distribution of two long among three short, the haft's clusters, or the chains' arrangement.
+
+### Deviation list for f560e3d2 against the corrected block (reference corrections of 3d2e54fe)
+
+The draw was made from f560e3d2, which predates these corrections, so it is judged here against the corrected block rather than against the one it was written to. Each line: what the reference now says, what this draw has.
+
+| feature | corrected block (3d2e54fe) | f560e3d2 draw | state |
+| --- | --- | --- | --- |
+| teeth count | five along the whole edge and no others | five | agrees |
+| teeth positions | 0.06, 0.39, 0.49, 0.56, 0.73 of the edge from the socket | 0.15, 0.24, 0.36, 0.48, 0.59 | deviation: one even row in the first 60 percent, no long bare run near the socket, nothing as far as 0.73 |
+| teeth heights | three about a tenth of the blade width, two a third to a half | 0.34, 0.20, 0.28, 0.23, 0.19 | deviation: five of one size, none small, none at a half |
+| smooth run | last quarter of the edge bare | bare from 0.59 to the tip | deviation in degree only, longer than the reference |
+| haft clusters | five, the first at the socket inside the collar spikes, four clear below, tightening toward the butt | none on the haft at all | deviation: absent, not short |
+| chain strands | five, cascading at five depths, one of them ending in a point with two small star ornaments and no pendant | chains hang from the socket and along the haft, nine star pendants counted on crops, no point-ended strand seen | deviation on count, on placement and on the point-ended strand |
+| ferrule | the lowest cluster, spiked star with a red core and a tapering point below it | the haft ends in a large crescent hook at the butt | deviation: no cluster, no ferrule |
+| counter-blades | one large hook below the socket and one smaller above it, both left | both present and correct, plus a third large crescent at the butt end | agrees at the socket, extra feature at the butt |
+| blade | unbroken crescent, red cutting edge on the inner curve | agrees | agrees |
+| crown | four-pointed star core, one long thin spike up and away, short spikes round it | agrees | agrees |
+| charms, ribbons, glow | star pendants only, torn crimson ribbons, red glow | agrees | agrees |
+| frame | whole figure and whole weapon inside the frame with margin | 1600x1600, margins 88/134/32/26 | agrees, square this draw |
+
+What the twelve draws come to, on the record rather than as a verdict: each attempt satisfied a different subset of a prompt that grew to 11762 characters, and this one traded the haft for the teeth. That is a prompt at capacity. The next family's prompt is expected to be much shorter, and the measure of it is whether it converges in one or two draws rather than twelve.
