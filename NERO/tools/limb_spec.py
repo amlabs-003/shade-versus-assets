@@ -176,6 +176,37 @@ def _stance_manifest():
 
 _STANCE = _stance_manifest()
 
+# The camera a frame is drawn in. One manifest, one paragraph per family, because a prompt that states
+# its camera in two places states it twice and the model picks one of them: a frame note naming the
+# rear three-quarter and a limb-spec line calling itself a side view three lines under it is how
+# void_spear DEATH f01 came out in the wrong camera with every number correct. The limb line now points
+# at the paragraph instead of naming a camera of its own.
+_CAMERA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "manifests",
+                            "camera_manifest.json")
+
+
+def _camera_manifest():
+    with open(_CAMERA_PATH) as fh:
+        return json.load(fh)
+
+
+_CAMERA = _camera_manifest()
+
+
+def camera(family):
+    """The family's camera record, falling back to the default gameplay side view."""
+    return _CAMERA["families"].get(family) or _CAMERA["default"]
+
+
+def camera_paragraph(family):
+    """The camera paragraph a frame prompt carries, or the default when the family is unknown."""
+    return camera(family)["paragraph"]
+
+
+def camera_limb_phrase(family):
+    """What the LIMB SPEC line says about the camera: a pointer, never a second camera."""
+    return camera(family)["limb_phrase"]
+
 
 def stance(family, anim):
     """The family's own recorded stance for this animation, or None when it has not been moved yet.
@@ -1084,7 +1115,7 @@ def limb_line(spec, i, frames, compact=False, family=None, anim=None):
             f"weapon head x={spec['wx']} y={spec['wy']}, {travel}."
         )
     return (
-        "LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral "
+        f"LIMB SPEC, for this frame only, {camera_limb_phrase(family)}, angles in degrees from the neutral "
         f"joint, every y measured up from the level of the soles of the feet, which is the bottom of the "
         f"figure and not a line to draw: {hands}{haft_clause_long}; near arm: shoulder "
         f"+{spec['sh']:.1f} raised forward, elbow {spec['el']:.1f} flexed; far arm: shoulder "

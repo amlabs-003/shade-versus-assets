@@ -84,8 +84,8 @@ This prompt belongs to the REDRAW of {anim}: it replaces a delivered row that fa
 sheet is not a reference for this pose.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
+pose anywhere in the image, no border or frame lines.
+{limb_spec.camera_paragraph(FAMILY)}
 
 Animation context for {anim}: {row['context']}
 

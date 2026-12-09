@@ -276,7 +276,7 @@ def write_family(family, rows):
                 spec = two_object.spec(anim, frames, family, i)
                 limb = (limb_spec.limb_line(limb_spec.frame_spec(anim, frames, family, i), i, frames,
                                             family=family, anim=anim)
-                        + "\n" + two_object.line(spec, i, frames))
+                        + "\n" + two_object.line(spec, i, frames, family))
             else:
                 spec = limb_spec.frame_spec(anim, frames, family, i)
                 limb = limb_spec.limb_line(spec, i, frames, family=family, anim=anim)
@@ -287,8 +287,8 @@ Weapon block {wstamp} (NERO/tools/weapon_model.py). A prompt whose weapon hash i
 block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
+pose anywhere in the image, no border or frame lines.
+{limb_spec.camera_paragraph(family)}
 
 Animation context for {anim}: {context(fam, anim)}
 

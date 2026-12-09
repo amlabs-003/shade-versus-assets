@@ -1,0 +1,16 @@
+{
+ "note": "The one place a frame prompt states its camera. Every family takes the default gameplay side view unless it has its own entry here, and the entry is the whole paragraph, not a fragment, so the paragraph that says it overrides other camera wording cannot be assembled from pieces that disagree. limb_phrase is what the LIMB SPEC line says about the camera: it points at the paragraph instead of naming a second camera, because a limb-spec line that calls itself a side view three lines under a frame note naming another camera is the defect this file closes (void_spear, 2026-12-10: the model obeyed the boilerplate and broke DEATH f01).",
+ "default": {
+  "kind": "gameplay_side",
+  "limb_phrase": "in the camera stated above",
+  "paragraph": "CAMERA, and it overrides any other camera wording anywhere in this prompt: the gameplay side view, the same camera the family master is drawn in. The viewer stands on NERO's right side, so his right limbs are the near limbs and his left are the far ones, and he faces screen right. Never a front view, never square to the viewer, never from behind, never the other profile. A frame drawn from the front, from behind or mirrored is a camera defect and breaks the row even if the pose is right.\nFull body in frame from head to feet."
+ },
+ "families": {
+  "void_spear": {
+   "kind": "rear_three_quarter",
+   "limb_phrase": "in the family's rear three-quarter camera and not a side view",
+   "paragraph": "CAMERA, and it overrides any other camera wording anywhere in this prompt: this family's camera is\nthe rear three-quarter the idle master is drawn in. The viewer is behind him and slightly to his left,\nso the back of the head faces the viewer, the spiked pauldrons read as a back silhouette, the spear is\non his right side, and the head is turned only far enough that the face stays in shadow and unreadable.\nNever a profile, never side-on, never square to the viewer, never facing the viewer. A frame drawn\nside-on or from the front is a camera defect and breaks the row even if the pose is right.\nFull body in frame from head to feet.",
+   "source": "hand-fixed by the void_spear lane in a268f87f; copied here verbatim so the builder reproduces their resolution instead of inventing a second one"
+  }
+ }
+}
