@@ -729,3 +729,28 @@ them and nobody can add a third without it appearing in the output.
 
 The pattern: a rule with a silent exception is a rule that will acquire exceptions nobody chose. Name the exemptions
 where the rule lives, and print them where the rule runs.
+
+## The margin floor is a property of the prepped frame, not the raw
+
+`NERO/tools/prep_master.py` re-pads every drawing: it keys the white ground to alpha, recentres the subject
+horizontally on its alpha columns, pastes it bottom-anchored at `968 - body_bottom` into a 1024x1024 transparent
+canvas, then scales down in 1.5% steps until every side has at least `MARGIN = 24` px of clear canvas. So the
+delivered margins are produced by the prep step, and the raw only has to contain the whole weapon.
+
+That splits the two things the gate's margin check has been reporting as one:
+
+- **tight** - the subject ends a few pixels inside the raw's edge with no ink on row 0 or the last row. The whole
+  weapon is in the picture, so prep can pad it and there is no defect. Draw 5: 4 px top, 8 px bottom, subject box
+  1587 px, nothing cut.
+- **clipped** - ink sits on row 0 or the last row of the raw, so part of the weapon is outside the picture and no
+  amount of padding brings it back. Draws 1 to 4: 0 px at the top with ink on row 0.
+
+A margin requirement measured on the raw therefore fails sheets that would deliver correctly, and it passes a raw
+that is clipped as long as the clip happens to leave a column of white somewhere else. It belongs on the prepped
+frame.
+
+Run on draw 5, `prep_master` pads and fits: prepped margins left 245, right 331, top 350, bottom 55, all above the
+24 px floor. It gets there by scaling down from the 804 px body-height convention to a body height of **503 px**,
+63% of the convention, because the weapon alone is tall and narrow against a square canvas. So the floor holds, and
+the cost is body height: a weapon-alone master comes out at 503 px of body height unless the canvas or the
+convention changes. That cost is foundation's call, not this lane's.
