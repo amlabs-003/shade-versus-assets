@@ -132,5 +132,10 @@
    "accepted": "main, 2026-12-09 (FINAL)"
   }
  },
- "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame."
+ "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame. See method_properties: the gates do not measure size, identity or material, so those are review obligations carried beside the verdict.",
+ "method_properties": [
+  "A derived row changes one bounded parameter and nothing else, so every property of its single input is inherited silently: size, identity, material and tier arrive unexamined by the gates, which measure motion only.",
+  "Size is not gated on a hold class: the row scale must be measured from the base's own figure height (target over base), never taken from the family constant, and the cells' content heights are recorded per cell.",
+  "A derived row is not finished on the verdict alone: the row's size is compared against its own family's other rows, and the peak cell is looked at full size for identity and material, with both recorded beside the verdict."
+ ]
 }

@@ -151,6 +151,28 @@ thighs while the report still named them head, shoulder, torso, hips and legs. O
 check refuses at 28.9 percent; on the converted box the two accepted IDLE rows read 0.61 and 1.06 percent,
 and shadow_blade VICTORY, whose frames run 903 to 1141 px, reads 6.7 percent.
 
+## Property of the method: a derived row can pass every gate and still be wrong (2026-12-09)
+
+Main's ruling, 2026-12-09, after shadow_blade IDLE: write this as a property of the method, not of that row.
+
+A derived row changes one bounded parameter and nothing else. That is what makes it reproducible and it is
+also what the gates cannot see. The gate set measures motion: band centroids, steps, reversals, foot slide,
+and the instrument's own self-checks. It does not measure size, identity or material, because on a drawn row
+those come in with the drawing and the drawing is reviewed by eye. On a derived row the drawing is one
+input, so every property of that input is inherited silently and at full strength:
+
+- **Size.** The six cells can breathe exactly as specified and still be short of the family, because a hold
+  class does not measure size. The row scale comes from the base's own figure height, target over base, not
+  from the family constant: shadow_blade's family scale is 0.6991 for a 1150 px raw, and applied to a 901 px
+  master it lands at 630 px with every gate still green.
+- **Identity and material.** The base is one sprite, so its face, its weapon, its material band and its tier
+  all arrive unexamined. A master from the wrong tier produces a row that passes and is the wrong weapon.
+
+So a derived row carries obligations the instrument does not check and cannot: the row scale measured from
+the base, the cells' content heights recorded per cell, the row's size compared against its own family's
+other rows before it is called done, and a full-size look at the peak cell for identity and material. Those
+are review steps, not thresholds, and the row is not finished until they are recorded beside the verdict.
+
 ## A scale is only right in its own context (2026-12-09)
 
 The family scale is the number that takes a *raw* to the row: for shadow_blade, 0.6991, because the drawn
