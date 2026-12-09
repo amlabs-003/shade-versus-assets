@@ -56,6 +56,7 @@ sys.path.insert(0, os.path.join(REPO, "NERO", "tools"))
 sys.path.insert(0, "/downloads/work")
 
 import band_motion as BM  # noqa: E402
+import build_anim_sheets as B  # noqa: E402
 
 FAMILY_SCALE = {"shadow_blade": 0.6991, "twin_fangs": 0.8138}
 
@@ -106,10 +107,11 @@ def main():
     ap.add_argument("--cells", default=None,
                     help="one 1-based source index per cell, comma separated, for a row that spends one "
                          "drawing on more than one cell; default one raw per cell")
-    ap.add_argument("--anchor", choices=("content", "sole"), default="content",
+    ap.add_argument("--anchor", choices=("content", "sole"), default=None,
                     help="horizontal placement handed to the builder. content centres the content box, "
                          "which lets a weapon that reaches further on one frame drag the character "
-                         "sideways; sole centres the feet")
+                         "sideways; sole centres the feet. Omitted, it resolves by class: sole for a "
+                         "grounded row, content for an airborne one, which has no stance to align on")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -123,6 +125,35 @@ def main():
     if a.family not in FAMILY_SCALE and not _fam.get("family_scale"):
         raise SystemExit("no family scale recorded for %r in stance_manifest and no override here; "
                          "add it rather than guessing one" % a.family)
+    if a.anchor is None:
+        # Main's ruling, 2026-12-09: every drawn row lands its figure somewhere different on the canvas,
+        # so the feet are the reference and centring the content box is the fallback, not the rule. A
+        # grounded row is anchored on the sole. An airborne row is not: its lowest mass is a dangling
+        # foot or a trailing limb rather than a plant, so it keeps the content box.
+        #
+        # The anchor changes the pixels, so it is resolved in a fixed order rather than from the class
+        # alone. A row whose conversion record carries an anchor re-runs at that anchor, which is what
+        # makes a delivered row reproducible. A row with no record and no sheet is new and takes the
+        # class rule. A row with a sheet but no recorded anchor was pasted before the anchor existed,
+        # which means content, and it refuses rather than re-pasting itself under a new rule: the
+        # operator says which one they want. The builder's own default stays content for the same
+        # reason, so a direct builder call on an old row still reproduces it.
+        _recp = os.path.join(REPO, "NERO", "manifests", "canvas_conversion_%s.json" % a.date)
+        _rec_anchor = None
+        if os.path.exists(_recp):
+            _rec_anchor = ((json.load(open(_recp)).get("rows") or {}).get(a.anim) or {}).get("anchor")
+        _sheet = os.path.join(REPO, "NERO", "anim", a.family,
+                              "anim_%s_%s_%dx1024_v01.png" % (a.family, a.anim, a.frames))
+        if _rec_anchor:
+            a.anchor = _rec_anchor
+        elif os.path.exists(_sheet):
+            raise SystemExit(
+                "%s %s already has a sheet and its conversion record carries no anchor, so it was pasted "
+                "by centring the content box. Re-pasting it would change its pixels. Pass --anchor content "
+                "to reproduce it or --anchor sole to re-align it on the feet, deliberately."
+                % (a.family, a.anim))
+        else:
+            a.anchor = "content" if a.anim in B.AIRBORNE_ANIMS else "sole"
     if a.target_body_height is None:
         a.target_body_height = family_target_height(a.family)
 
@@ -339,7 +370,9 @@ def main():
                    "arithmetic expected heights, and the cell heights measured on the assembled sheet "
                    "(alpha>24 bounding box, weapon included, so larger than body height by design).")
     rec.setdefault("rows", {})[a.anim] = dict(
-        frames=a.frames, factor=round(factor, 4), reference_frame=ref_note,
+        frames=a.frames, factor=round(factor, 4), anchor=a.anchor,
+        cell_map=dict(cells=cells, source_file=[os.path.basename(src[c - 1]) for c in cells]),
+        reference_frame=ref_note,
         body_height_before=report["body_height_before"],
         expected_body_height_after=dict(max=max(expected),
                                         median=round(float(np.median(expected)), 1),

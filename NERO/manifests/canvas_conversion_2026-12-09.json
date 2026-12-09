@@ -186,7 +186,26 @@
     805,
     805
    ],
-   "widest_cell_px": 791
+   "widest_cell_px": 791,
+   "anchor": "sole",
+   "cell_map": {
+    "cells": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "source_file": [
+     "01_raw.png",
+     "02_raw.png",
+     "03_raw.png",
+     "03_raw.png",
+     "03_raw.png",
+     "03_raw.png"
+    ]
+   }
   },
   "BLOCK": {
    "frames": 4,

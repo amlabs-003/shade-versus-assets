@@ -68,3 +68,20 @@ in the same place.
 `assemble_muse_row.py` gained `--cells` and `--src-dir` in the same change: a row may spend one drawing on
 more than one cell, and writing the same converted canvas into each of those cells is what makes a held
 peak pixel-identical instead of three near-copies.
+
+## The anchor default, and why it is resolved rather than fixed (2026-12-09)
+
+Main's ruling after the victory row: sole anchoring is the general case, because every drawn row lands its
+figure somewhere different on its canvas, and content is the fallback only where there are no feet to find.
+The assembler now resolves `--anchor` instead of holding one default:
+
+- A row whose conversion record carries an anchor re-runs at that anchor. That is what keeps a delivered
+  row reproducible, since the anchor changes the pixels.
+- A row with no record and no sheet is new and takes the class rule: `sole` for a grounded row, `content`
+  for an airborne one, whose lowest mass is a dangling foot or a trailing limb rather than a plant.
+- A row with a sheet but no recorded anchor was pasted before the anchor existed, which means content, and
+  the assembler refuses rather than re-pasting it under a new rule. The operator names the anchor.
+
+The builder's own default stays `content`, so a direct call on an old row still reproduces it. The reason
+the assembler does not simply default to `sole` everywhere is that the flag decides pixels: a default that
+silently re-pastes twenty delivered rows is worse than a default that asks.

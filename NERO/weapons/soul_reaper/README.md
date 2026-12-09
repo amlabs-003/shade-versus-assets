@@ -142,17 +142,27 @@ this row. What it does not say is that only one boot reaches the line in each ce
 the planted boot is the left in cells 1 and 2 and the right in cells 3 to 6, with the other boot 20, 8, 18,
 18, 18 and 18 px above it. That swap is the foot slide number, 495.3 px, and it is the same limitation
 `MOTION_GATE.md` records: one contact group per frame, and here the group moves from one boot to the other.
-It is not a foot travelling across the ground.
+It is not a foot travelling across the ground. Main's ruling, 2026-12-09: the swap is a property of the
+pose and not a defect. The left boot carries through the lift and the right boot through the peak, which is
+the character shifting weight as it comes up, and the slide number is that shift stated as a measurement.
 
-**Stance width, and the hump that is not there.** Main expected the middle drawing to be about 15 percent
-wider than the first and the third, a wind-up to be accepted rather than failed. Measured at 140 and 200 px
-above the sole, where the legs are separate runs of alpha, drawings 2 and 3 are the same width to within 2
-percent, 581.5 and 568.5 px at 140, and drawing 1's legs are not separable at those heights at all, so it
-gives no comparable number. On the delivered cells the bottom 12 percent extent runs 485, 448, 533, which
-makes the peak the widest and the middle the narrowest, but that measure picks up the haft end in drawings
-2 and 3 and the blade tip in drawing 1, so it is not a stance width and is recorded as unusable rather than
-passed. What the row actually does between cells 1 and 3 is the scythe coming up from a low diagonal hold
-and the body settling 96 px, hips 646.4, 578.4, 550.1, then holding flat. No hump, so nothing to waive.
+**Stance width: the hump was an artifact, and no waiver applies.** Main's brief said to expect the middle
+drawing about 15 percent wider than the first and the third, a wind-up to be accepted rather than failed.
+Measured at 140 and 200 px above the sole, where the legs are separate runs of alpha, drawings 2 and 3 are
+the same stance width to within 2 percent, 581.5 and 568.5 px at 140, and drawing 1's legs are not separable
+at those heights at all, so it gives no comparable number. The middle frame was never wider. The earlier
+reading came from a band that the weapon crosses, so the hump was the scythe moving through the measure and
+not the legs, and main has ruled it an artifact of that reading rather than a shape the row has.
+
+The record therefore carries two corrections, both his: there is no hump, and **no waiver applies** to a
+shape that does not exist. The earlier instruction to accept a hump is kept here as what was said at the
+time, marked superseded, so a later session does not find a waiver standing on its own with nothing under
+it. What the row actually does between cells 1 and 3 is the scythe coming up from a low diagonal hold and
+the body settling 96 px, hips 646.4, 578.4, 550.1, then holding flat.
+
+The bottom-12-percent width on the delivered cells, 485, 448 and 533, is recorded as unusable rather than
+passed: it picks up the haft end in drawings 2 and 3 and the blade tip in drawing 1, so it is not a stance
+width.
 
 **Identity and material.** Checked at full size on the peak cell: face in shadow with no readable features,
 hair spiking, the same armour with gold crackle and red rim light, the scythe solid dark with a violet edge
