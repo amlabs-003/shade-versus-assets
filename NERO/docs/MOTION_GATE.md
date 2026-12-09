@@ -1116,3 +1116,42 @@ usable frames a run measured on 2026-12-09 is about 100 usable frames a night. T
 00:02 and 00:28, which is what shows the cap is a daily balance rather than Muse's two-per-35-minute window:
 thirty-one calls passed in twenty-five minutes. What is unmeasured is the Shorts lane's share of the day, and
 there is no meter for it in reach, so the remaining balance is closed only by a test call.
+
+## 09:50 - master_check runs again, and the derived check was pointed at the writer
+
+`master_check.py` could not run at all tonight: its first check unpacked
+`check_prompt_numbers.check_all()` as two values and that function returns three
+`(checked, mismatches, skipped)`, so it raised before a single frame was checked, and a tool that dies
+before checking looks exactly like a tool that found nothing. It now unpacks three, turns a raise or a
+bad unpack into a named refusal, and refuses on a zero prompt population. Two injections prove it: a
+two-value return gives "no longer returns (checked, mismatches, skipped); it returned 'tuple' of length
+2. Refusing to run a frame check...", and a zero return gives "the prompt check read 0 frame prompts.
+That is not a pass". `build_prompts.py` refuses on a shape change and fails the build on a skipped
+prompt.
+
+**The derived check was checking against the wrong writer.** `check_derived()` re-derived the hand and
+the head with the weapons lane's `build_weapon_frame_prompts.family_row`. That function no longer writes
+these prompts: `NERO/tools/limb_spec.py` does, through `frame_spec(anim, frames, family, i)`. On
+shadow_blade IDLE frame 1 the old re-derivation returns hand (84, 750) and head (457, 254) against the
+file's (283, 623) and (264, 690), and it disagreed on all 160 frames of the two derived families. It also
+reported those 640 disagreements as "hand and head absent", which is 640 lines that look like
+measurements and are one broken pattern.
+
+The check now re-derives each frame with `limb_spec.frame_spec`, the writer itself, 0-based, and
+compares the stated hand, head and four joints to it: 160 frames of shadow_blade and twin_fangs, in the
+space the prompt states (x from the body centre line, y above the ground line). A pattern that matches
+nothing is reported once, as "not checked", and never as a row of findings. Fault injection on
+shadow_blade IDLE frame 1 (lead hand 283 to 284, head 264 to 265) is caught as `lead_x stated 284,
+derived 283` and `wx stated 265, derived 264`, and the clean file passes.
+
+**Masters machine-checked, first time tonight.** All three masters on main pass both gates, the prompt
+set (640 full, 320 compact, 160 derived) and the frame:
+
+| master | components | figure px | share of canvas | notes |
+| --- | --- | --- | --- | --- |
+| master_shadow_blade.png | 1 | 214725 | 20.5% | - |
+| master_twin_fangs.png | 5 | 197279 | 18.8% | 6 px speck outside the figure at [463, 644, 464, 646], whitened in the clean copy; a speck on a master returns in every frame of its row |
+| master_soul_reaper.png | 1 | 162343 | 15.5% | - |
+
+No master was modified and no limit was touched to reach these. The drawing lane can read a master as
+machine-cleared on these two gates; a row still needs its own frame judgement.

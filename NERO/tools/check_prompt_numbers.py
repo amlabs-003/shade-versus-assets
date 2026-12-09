@@ -193,96 +193,82 @@ def _num(pat, line):
 
 
 def check_derived():
-    """(frames checked, mismatches) for the numbers the weapons lane derives instead of reading.
+    """(frames checked, mismatches) for the numbers the prompt writer derives instead of reading.
 
-    The gripping hand and the blade head are not in limb_spec: build_weapon_frame_prompts derives
-    them from the joints, and the row-wide fit is part of that derivation. So a prompt could carry a
-    head that clipped the canvas while every compared joint still matched, which is exactly how the
-    blade head went unchecked. This re-derives a row from the joints parsed out of its own files,
-    with the generator's own function, and compares the result to what the file states. Two fault
-    injections that changed the stated hand and head did nothing before this existed.
+    The writer of these prompts is NERO/tools/limb_spec.py: frame_spec(anim, frames, family, i) takes
+    the row's own drive curve and returns the gripping-hand position, the blade head and the joints
+    for one frame. This re-derives the same frame with that same function and compares it to what the
+    file states, so a prompt that drifted from the writer (a hand-edited file, a prompt built before a
+    spec change) is caught. frame_spec is 0-based: file frame N is frame_spec(..., N-1).
+
+    Coordinate space, for both the stated values and frame_spec's: x in pixels from the body centre
+    line, positive toward the facing side; y in pixels above the ground line; joints in degrees from
+    the neutral joint.
+
+    It used to re-derive with the weapons lane's build_weapon_frame_prompts.family_row, which is a
+    second implementation that no longer writes these prompts. On shadow_blade IDLE frame 1 it
+    returns hand (84, 750) and head (457, 254) against the file's (283, 623) and (264, 690), and it
+    disagreed on all 160 frames of the two derived families: a check against a writer that is not
+    the writer reports two implementations disagreeing, not a fault in a row.
     """
-    lane_tools = os.path.join(N, "weapons", "shadow_blade", "tools")
-    if lane_tools not in sys.path:
-        sys.path.insert(0, lane_tools)
-    try:
-        import build_weapon_frame_prompts as G
-    except Exception as exc:
-        # The generator is the other lane's, and it is the only thing that can re-derive these
-        # numbers. A traceback here would land after the rest of the report and take the exit code
-        # with it; a silent skip would let the check pass without running. So it is a named failure.
-        return 0, [("derived", "-", "cannot run", f"import failed from {os.path.relpath(lane_tools)}",
-                    f"{type(exc).__name__}: {exc}")]
+    import limb_spec as L
 
+    lead_re = re.compile(r"lead hand x=(-?\d+) y=(-?\d+)")
+    head_re = re.compile(r"weapon head at x=(-?\d+) px from the body centre line, "
+                         r"y=(-?\d+) px above the ground line")
     bad = []
     checked = 0
-    nomatch = 0
+    unparsed = 0
     for fam in DERIVED_FAMILIES:
         d = os.path.join(FRAMES_DIR, fam)
         if not os.path.isdir(d):
             continue
         for anim, frames in ANIM_FRAMES.items():
-            joints, stated = [], []
-            complete = True
+            heads = []
             for idx in range(1, frames + 1):
                 fn = f"{anim}_f{idx:02d}.txt"
                 path = os.path.join(d, fn)
                 if not os.path.exists(path):
-                    complete = False
-                    break
+                    bad.append((fam, fn, "file", "missing", ""))
+                    continue
                 line = next((l for l in open(path).read().splitlines()
                              if l.startswith("LIMB SPEC")), None)
                 if line is None:
                     bad.append((fam, fn, "LIMB SPEC", "missing", ""))
-                    complete = False
-                    break
-                m = DERIVED_RE[fam].search(line)
-                if not m:
-                    # a pattern that matches nothing is a broken instrument, not a row of mismatches:
-                    # 640 "absent" lines read as 640 findings when the truth is that the check never
-                    # ran. Count them and report once, with the phrasing the pattern expects.
-                    nomatch += 1
-                    complete = False
-                    break
+                    continue
+                ml, mh = lead_re.search(line), head_re.search(line)
                 j = {k: _num(p, line) for k, p in JOINT_RES.items()}
-                if any(v is None for v in j.values()):
-                    bad.append((fam, fn, "joints", "absent", "cannot re-derive without them"))
-                    complete = False
-                    break
-                joints.append(j)
-                entry = {"head_r": (int(m.group(1)), int(m.group(2))),
-                         "hand_r": (int(m.group(3)), int(m.group(4)))}
-                if fam == "twin_fangs":
-                    ml = LEFT_RE.search(line)
-                    if not ml:
-                        bad.append((fam, fn, "left hand and head", "absent", ""))
-                        complete = False
-                        break
-                    entry["head_l"] = (int(ml.group(1)), int(ml.group(2)))
-                    entry["hand_l"] = (int(ml.group(3)), int(ml.group(4)))
-                stated.append(entry)
-            if not complete:
-                continue
-            geom = G.family_row(fam, joints, anim)
-            for idx, (want, got) in enumerate(zip(stated, geom), start=1):
-                fn = f"{anim}_f{idx:02d}.txt"
+                if not ml or not mh or any(v is None for v in j.values()):
+                    unparsed += 1
+                    continue
+                try:
+                    spec = L.frame_spec(anim, frames, fam, idx - 1)
+                except Exception as exc:
+                    bad.append((fam, fn, "frame_spec", "raised", f"{type(exc).__name__}: {exc}"))
+                    continue
                 checked += 1
-                for key in ("hand_r", "head_r", "hand_l", "head_l"):
-                    if key in want and want[key] != got[key]:
-                        bad.append((fam, fn, key, want[key], got[key]))
-            # a row whose derived head never moves is a still dressed as an animation, and reading
-            # the shared spec never saw it: three rows passed the old check that way
-            pts = [g["head_r"] for g in geom]
-            travel = sum(abs(b[0] - a[0]) + abs(b[1] - a[1]) for a, b in zip(pts, pts[1:]))
-            if len(set(pts)) == 1 or travel < 12:
-                bad.append((fam, f"{anim} (row)", "head travel", travel,
-                            "the row's derived blade head does not move"))
-    if nomatch:
-        bad.append(("derived", "(pattern)", "DERIVED_RE",
-                    "%d row(s) unparsed" % nomatch,
-                    "the LIMB SPEC line no longer carries the phrasing DERIVED_RE expects for this family, "
-                    "so the hand and the head were not checked at all; fix the pattern, do not read this as "
-                    "a pass"))
+                stated = {"lead_x": int(ml.group(1)), "lead_y": int(ml.group(2)),
+                          "wx": int(mh.group(1)), "wy": int(mh.group(2))}
+                derived = {k: int(round(spec[k])) for k in stated}
+                for key in stated:
+                    if stated[key] != derived[key]:
+                        bad.append((fam, fn, key, stated[key], derived[key]))
+                for key in ("sh", "el", "fsh", "fel"):
+                    if abs(float(spec[key]) - j[key]) > 0.05:
+                        bad.append((fam, fn, key, j[key], round(float(spec[key]), 2)))
+                heads.append(derived["wx"])
+            # a row whose derived head never moves is a still dressed as an animation, and reading the
+            # shared spec never saw it: three rows passed the old check that way
+            if len(heads) > 1:
+                travel = sum(abs(b - a) for a, b in zip(heads, heads[1:]))
+                if len(set(heads)) == 1 or travel < 12:
+                    bad.append((fam, f"{anim} (row)", "head travel", travel,
+                                "the row's derived blade head does not move"))
+    if unparsed:
+        bad.append(("derived", "(pattern)", "LIMB SPEC line",
+                    "%d frame(s) unparsed" % unparsed,
+                    "the line no longer carries the hand and head phrasing this check reads, so those "
+                    "frames were not checked at all; fix the pattern, do not read this as a pass"))
     return checked, bad
 
 
