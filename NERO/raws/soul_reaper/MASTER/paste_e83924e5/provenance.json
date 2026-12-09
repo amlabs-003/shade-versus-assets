@@ -1,0 +1,36 @@
+{
+  "row": "soul_reaper MASTER t1",
+  "route": "muse meta.ai config-h, paste instead of typing",
+  "prompt_commit": "e83924e5",
+  "prompt_file": "NERO/prompts/weapon_showcase/soul_reaper_t1.txt",
+  "prompt_chars_flattened": 9780,
+  "prompt_sha256_8": "6ca1da6e",
+  "blockread": "READY, 15/15 regions agree",
+  "entry_method": "synthetic paste event (ClipboardEvent with DataTransfer text/plain) dispatched on the composer; the editor's own paste handler consumed it (dispatchEvent returned false). No keyboard modifiers are available on this route, so a literal Ctrl+V was not used.",
+  "length_read_back": {
+    "expected": 9780,
+    "composer": 9780,
+    "identical": true,
+    "first_diff": 9780
+  },
+  "attachment": "none",
+  "session": "fresh page load, one send, no second attempt",
+  "sent_at": "2026-12-09T12:39:24+02:00",
+  "image": "1600x1600 webp from DOM src, saved 01_raw.webp",
+  "gate": "FAIL: second object, 5 components at the mid-blade star flash (2228, 2190, 2074, 1464, 1344 px), boxes x 1089-1309 y 581-903. The long thin barbs radiating round the specular flash are detached from the blade in the alpha mask: the white glare cuts them free. Also 1 artefact 172 px whitened by the clean path.",
+  "alpha_box": {
+    "margins_lrtb": [
+      18,
+      49,
+      13,
+      16
+    ],
+    "clipped": false,
+    "note": "clear of the 8 px floor but far inside the 102 px the prompt asks for"
+  },
+  "components": 10,
+  "figure_share": 0.285,
+  "handedness_check": "REFUSED on this draw: no red blade glow 200 px wide or wider above the figure's mid-height, because the red cutting edge runs from upper right down to the lower right and its largest component's centroid sits below mid-height. No verdict from the check on this geometry.",
+  "eye_only": "blade lies to the right of the figure with the red inner edge, matching the side the block now declares as right; not a check verdict",
+  "prep_master_note": "prep_master.py writes into NERO/weapons/soul_reaper/master_soul_reaper.png, so running it on a draw that failed the gate overwrote the tracked master slot. Both tracked files were restored with git checkout; nothing accepted changed."
+}
