@@ -25,7 +25,7 @@ still gets it.
 Nothing here replaces the full prompts. If the platform tool or another long-prompt surface is
 available, that is the route; this exists so a small-composer surface is usable instead of rejected.
 
-    python3 NERO/tools/build_prompts_compact.py            # write all 320 files
+    python3 NERO/tools/build_prompts_compact.py            # write the compact families
     python3 NERO/tools/build_prompts_compact.py --check     # character stats + four-row proof
 """
 
@@ -67,7 +67,12 @@ LIMIT = META_LIMIT
 HAND_PX = 160
 CARRY_FAMILIES = ("doom_axe", "war_hammer")
 
-FAMILIES = ["doom_axe", "war_hammer", "war_claws", "twinblade"]
+# Main's ruling, 2026-12-09: the compact channel carries only the families whose derived weapon text fits it
+# without losing a count, a colour or a part name. On the measured arithmetic that is twinblade alone; the
+# other three go to the longer route. Their compact files were hand-written text beside the model, they are
+# removed rather than left to look produced, and the provenance ledger records which route each family takes.
+FAMILIES = ["twinblade"]
+LONG_ROUTE = ["doom_axe", "war_hammer", "war_claws"]
 
 # fixed header: identity and surface rules in as few words as will hold. The grip and blade clauses
 # are the family's own, because a haft grip is wrong for the claws and for the staff.
@@ -559,8 +564,10 @@ def check():
     for s in stale[:10]:
         print("  " + s)
 
-    print("\nexample, doom_axe IDLE f1:")
-    example = compact_prompt("doom_axe", "IDLE", 6, 0, read_full_values("doom_axe", "IDLE", 0))
+    fam0 = FAMILIES[0]
+    anim0, frames0, *_ = D.ANIMATIONS[0]
+    print(f"\nexample, {fam0} {anim0} f1:")
+    example = compact_prompt(fam0, anim0, frames0, 0, read_full_values(fam0, anim0, 0))
     print(example)
     print(f"[{len(example)} chars]")
     return 1 if stale else 0
