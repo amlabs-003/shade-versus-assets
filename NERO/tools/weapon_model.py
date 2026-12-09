@@ -269,6 +269,27 @@ def blade_side(fam_id):
     return BLADE_SIDE.get(fam_id)
 
 
+# How many separate objects a master sheet of each family draws. One unless a family says otherwise.
+#
+# This is not len(objects). Twinblade declares two crescent kama, but they are joined by a chain that touches both in
+# every frame, so its sheet is one connected silhouette and one object as far as the sheet is concerned. Twin Fangs is
+# the family whose two daggers stand apart, one turned half a way round, and it is the only one. Both the prompt
+# builder and the prep tool read this table through sheet_objects(), so the two cannot disagree about how many objects
+# a family's sheet carries, which is the disagreement that had a correct pair refused as a fragmented sheet.
+SHEET_OBJECTS = {"twin_fangs": 2}
+
+
+def sheet_objects(fam_id):
+    """How many separate objects a master sheet of this family draws."""
+    n = SHEET_OBJECTS.get(fam_id, 1)
+    declared = len(entry(fam_id)["objects"])
+    if n > declared:
+        raise SystemExit("sheet_objects: %r says %d objects on its sheet but its model declares %d. A sheet cannot "
+                         "carry more objects than the weapon has, and a count the model does not support is the "
+                         "kind of quiet disagreement this table exists to stop." % (fam_id, n, declared))
+    return n
+
+
 def entry(fam_id):
     """The model entry for one family, refusing by name rather than defaulting to a template."""
     try:

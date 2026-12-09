@@ -94,6 +94,12 @@ def master_canvas(fam=None):
     """The canvas clause for one object, which is why it is not canvas_clause()."""
     if fam in CANVAS:
         return CANVAS[fam]
+    if fam in TWO_OBJECT:
+        return ("Canvas: 1024x1024, the weapon's two objects and nothing else. Every part of both objects, from "
+                "each one's outermost point on every side, is inside the frame with clear margin on all four sides: "
+                "nothing touches or crosses an edge, because a draw clipped at an edge has lost pixels that no fit "
+                "can restore. Nothing else in the image: each object complete with its own ends and no head shared "
+                "between the two, no third blade, no loose blade, no stray piece anywhere off the objects.")
     return ("Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is "
             "inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a "
             "draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the "
@@ -115,11 +121,27 @@ def master_canvas(fam=None):
 FLAME = {"doom_axe", "twin_fangs", "void_spear"}
 
 
+# The third sentence in the family that is true of most and false of one, after FLAME and POSE. "One object" and
+# "no second weapon" are true of seven families and false of Twin Fangs, whose sheet is two daggers standing apart.
+# Written into the twin_fangs draw 1 sheet: the model answered the two generic sentences by fusing the pair into a
+# single symmetrical ornament with one shared beast head, because they sat nearer the end of the prompt than the
+# finish text that asks for two daggers. The count comes from weapon_model.SHEET_OBJECTS through sheet_objects(),
+# which the prep tool reads too, so the prompt and the fit agree about how many objects the sheet carries.
+TWO_OBJECT = {f for f in WM.FAMILIES if WM.sheet_objects(f) > 1}
+
+
 def master_composition(fam=None):
     """The composition clause: what the sheet is, stated as a place rather than as a size."""
     if fam in POSE:
         return POSE[fam]
     flame = " and its flame" if fam in FLAME else ""
+    if fam in TWO_OBJECT:
+        flame2 = " and their flame" if fam in FLAME else ""
+        return ("Composition: the weapon alone on a clean pure white studio background, both of its objects whole%s "
+                "inside the frame, each standing clear of the other rather than joined into one piece, the second "
+                "turned half a way round from the first so it points the opposite way, and each object complete in "
+                "itself with its own ends and nothing shared between them. The sheet is the weapon by itself: white "
+                "ground on all four sides, and nothing else in the image." % flame2)
     return ("Composition: the weapon alone on a clean pure white studio background, upright and centred, with the "
             "whole weapon%s inside the frame. The sheet is the weapon by itself: one object, white ground on all "
             "four sides, and nothing else in the image." % flame)

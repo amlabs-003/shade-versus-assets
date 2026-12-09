@@ -4,9 +4,9 @@ Weapon: two S-shaped flame daggers with gilt crescent handles and a blue cabocho
 
 Glow and colour: orange flame.
 
-Composition: the weapon alone on a clean pure white studio background, upright and centred, with the whole weapon and its flame inside the frame. The sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the image.
+Composition: the weapon alone on a clean pure white studio background, both of its objects whole and their flame inside the frame, each standing clear of the other rather than joined into one piece, the second turned half a way round from the first so it points the opposite way, and each object complete in itself with its own ends and nothing shared between them. The sheet is the weapon by itself: white ground on all four sides, and nothing else in the image.
 
-Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object.
+Canvas: 1024x1024, the weapon's two objects and nothing else. Every part of both objects, from each one's outermost point on every side, is inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a draw clipped at an edge has lost pixels that no fit can restore. Nothing else in the image: each object complete with its own ends and no head shared between the two, no third blade, no loose blade, no stray piece anywhere off the objects.
 
 Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.
 
