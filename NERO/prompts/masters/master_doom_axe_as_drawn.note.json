@@ -1,0 +1,16 @@
+{
+ "what_this_is": "the exact prompt text the doom_axe weapon master was drawn from on 2026-12-09, kept as evidence and not as the live prompt",
+ "why_it_is_kept": "a regeneration of the builder replaces the live prompt file, and the read in NERO/docs/MASTER_READS.md cites this sha1. Without this copy the record would point at text that no longer exists in the tree",
+ "chars_raw": 3219,
+ "chars_flat": 3209,
+ "sha1_flat": "b5d42b2007d0b05a46ea8ea84496d2e624962d81",
+ "sha256": "5ffa7f238a483241e457870072523ab8c8f33fdecd6d39511fe33c01d0be8336",
+ "provenance": "NERO/raws/doom_axe/MASTER/paste_b5d42b20/01_raw.webp; read at NERO/docs/MASTER_READS.md, section \"## Region read: doom_axe weapon master draw 5, the first sheet drawn from the master prompt\"",
+ "what_it_produced": {
+  "path": "NERO/weapons/doom_axe/master_doom_axe.png",
+  "sha256": "a434a4ec2e527616d4bf05380714eaadb4092c2e1a74cd9b362aed7edc98e311",
+  "record": "NERO/weapons/doom_axe/master_doom_axe.json",
+  "read": "## Region read: doom_axe weapon master draw 5, the first sheet drawn from the master prompt"
+ },
+ "live_prompt": "NERO/prompts/masters/master_doom_axe.txt"
+}

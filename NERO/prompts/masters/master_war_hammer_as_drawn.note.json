@@ -1,0 +1,17 @@
+{
+ "what_this_is": "the exact prompt text the war_hammer weapon master was drawn from on 2026-12-09, kept as evidence and not as the live prompt",
+ "why_it_is_kept": "a regeneration of the builder replaces the live prompt file, and the read in NERO/docs/MASTER_READS.md cites this sha1. Without this copy the record would point at text that no longer exists in the tree",
+ "chars_raw": 2281,
+ "chars_flat": 2273,
+ "sha1_flat": "e9ce87b45a1a73b72917907d99cb356c4f0b98ed",
+ "sha256": "6c4d983fb1d71674a987ce76e634c512fd9582b07d48ad8670e705bbaaf8ce58",
+ "provenance": "NERO/raws/war_hammer/MASTER/paste_e9ce87b4/01_raw.webp; read at NERO/docs/MASTER_READS.md, section \"## Region read: war_hammer weapon master draw 1\"",
+ "what_it_produced": {
+  "path": null,
+  "sha256": null,
+  "record": null,
+  "read": "## Region read: war_hammer weapon master draw 1",
+  "note": "draw 1 was drawn from this prompt and did not become the family master: the committed slot NERO/weapons/war_hammer/master_war_hammer.png is an earlier artifact drawn from NERO/prompts/weapon_showcase/war_hammer_t1.txt, and its own record says the construction, the ornament and the glow colour are all absent from it"
+ },
+ "live_prompt": "NERO/prompts/masters/master_war_hammer.txt"
+}

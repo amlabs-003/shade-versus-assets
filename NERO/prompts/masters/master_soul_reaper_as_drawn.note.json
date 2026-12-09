@@ -1,0 +1,16 @@
+{
+ "what_this_is": "the exact prompt text the soul_reaper weapon master was drawn from on 2026-12-09, kept as evidence and not as the live prompt",
+ "why_it_is_kept": "a regeneration of the builder replaces the live prompt file, and the read in NERO/docs/MASTER_READS.md cites this sha1. Without this copy the record would point at text that no longer exists in the tree",
+ "chars_raw": 4391,
+ "chars_flat": 4382,
+ "sha1_flat": "637d6bc9b94beb71de18686ae6b1e144cc90e87b",
+ "sha256": "2414b021a68db171090ca116769b824a576f84912cfde3cc29ba9ab20a2d76de",
+ "provenance": "NERO/raws/soul_reaper/MASTER/paste_637d6bc9/01_raw.webp; read at NERO/docs/MASTER_READS.md, section \"## Region read: soul_reaper weapon master draw 1, from the master prompt\"",
+ "what_it_produced": {
+  "path": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+  "sha256": "4b423127fd5e70343652efff578c93cf9e0c2d21f16497528b0e69ed84dff7e6",
+  "record": "NERO/weapons/soul_reaper/master_soul_reaper.json",
+  "read": "## Region read: soul_reaper weapon master draw 1, from the master prompt"
+ },
+ "live_prompt": "NERO/prompts/masters/master_soul_reaper.txt"
+}

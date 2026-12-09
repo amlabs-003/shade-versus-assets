@@ -1,0 +1,16 @@
+{
+ "what_this_is": "the exact prompt text the twinblade weapon master was drawn from on 2026-12-09, kept as evidence and not as the live prompt",
+ "why_it_is_kept": "a regeneration of the builder replaces the live prompt file, and the read in NERO/docs/MASTER_READS.md cites this sha1. Without this copy the record would point at text that no longer exists in the tree",
+ "chars_raw": 2146,
+ "chars_flat": 2138,
+ "sha1_flat": "c0cf7bb7cc53dcbdd0f9595f55990a08b5291425",
+ "sha256": "0d1a2c12eda2f5564490698e9bfdf1e2c449de25a97a81371d14bf8f3033c7e4",
+ "provenance": "NERO/raws/twinblade/MASTER/paste_c0cf7bb7/01_raw.webp; read at NERO/docs/MASTER_READS.md, section \"## Region read: twinblade weapon master draw 3, the short slack chain\"",
+ "what_it_produced": {
+  "path": "NERO/weapons/twinblade/master_twinblade.png",
+  "sha256": "f3ce6770b76d828e9f486f06b2e318e0470b35e031c2a7bd538e50b3a5aef401",
+  "record": "NERO/weapons/twinblade/master_twinblade.json",
+  "read": "## Region read: twinblade weapon master draw 3, the short slack chain"
+ },
+ "live_prompt": "NERO/prompts/masters/master_twinblade.txt"
+}
