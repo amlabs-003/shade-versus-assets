@@ -64,6 +64,37 @@ side. 24 specks under the 200 px second-object floor sit outside the figure, lar
 whitens the specks, and the delivered sheet keeps them, so a speck here returns in every frame of the
 row. Cleaning the master is a change to the drawing and is not taken here.
 
+Cleaned, then delivered again. `NERO/tools/clean_master_specks.py` removes only whole connected
+components of the ink mask that are not the weapon's own component and are under the 200 px
+second-object floor. It does not edit the weapon's component at all, which is the difference between
+cleaning specks and changing the drawing: a general clean path that raises an alpha floor or nibbles
+faint haze would alter the sheet, and the gate's own clean copy does exactly that (it zeroes 151 px of
+alpha 25-41 on the weapon, including the 20 px enclosed region at [87,404,97,406]).
+
+The diff between the prepped frame and the delivered one is 267 px in 8 components, every one of them
+a separate component under the floor, and 0 px inside the weapon's component:
+
+| px | box |
+|---|---|
+| 84 | [24,387,35,413] |
+| 64 | [673,416,677,431] |
+| 34 | [666,392,675,396] |
+| 32 | [68,133,74,142] |
+| 24 | [39,418,46,422] |
+| 11 | [137,35,141,37] |
+| 9 | [723,657,725,660] |
+| 9 | [53,472,56,476] |
+
+Every removed pixel went from an alpha between 25 and 255 to 0 and to white. The enclosed 20 px region
+at [87,404,97,406] is unchanged, because it belongs to the weapon's component and is the drawing's own
+detail. Margins after cleaning are 26 / 24 / 24 / 24 and the subject is 704 x 976 px, the left margin
+having grown by 2 px because the removed speck was the leftmost ink; sha256 a434a4ec2e527616.
+
+Gate on the cleaned frame: still PASS, and it now reports 12 specks outside the figure where it
+reported 24, the 11 remaining being faint patches inside the weapon's footprint plus the enclosed
+region it also lists as a hole on the line above. That double listing is a fault in the gate's speck
+reading, not a fact about the sheet, and the clean path is not used on this master for that reason.
+
 Stated deviation, not a defect to rediscover: the flame's rise is 1.7 times the reference's
 proportional rise. It is the one feature on this sheet that differs from the reference by more than a
 few percent. Everything else the reference states, the sheet holds.

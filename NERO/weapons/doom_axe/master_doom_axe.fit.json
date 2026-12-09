@@ -31,5 +31,74 @@
   "subject_px": [
     706,
     976
-  ]
+  ],
+  "clean": {
+    "tool": "NERO/tools/clean_master_specks.py",
+    "floor_px": 200,
+    "removed_count": 8,
+    "removed_px": 267,
+    "removed_boxes": [
+      [
+        24,
+        387,
+        35,
+        413
+      ],
+      [
+        673,
+        416,
+        677,
+        431
+      ],
+      [
+        666,
+        392,
+        675,
+        396
+      ],
+      [
+        68,
+        133,
+        74,
+        142
+      ],
+      [
+        39,
+        418,
+        46,
+        422
+      ],
+      [
+        137,
+        35,
+        141,
+        37
+      ],
+      [
+        723,
+        657,
+        725,
+        660
+      ],
+      [
+        53,
+        472,
+        56,
+        476
+      ]
+    ],
+    "weapon_component_pixels_changed": 0,
+    "enclosed_hole_kept": "20 px at box [87,404,97,406], inside the drawing, untouched"
+  },
+  "margins_after_clean": {
+    "left": 26,
+    "right": 24,
+    "top": 24,
+    "bottom": 24
+  },
+  "subject_px_after_clean": [
+    704,
+    976
+  ],
+  "sha256_after_clean": "a434a4ec2e527616"
 }
