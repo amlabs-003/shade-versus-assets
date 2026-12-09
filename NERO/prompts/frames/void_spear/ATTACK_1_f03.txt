@@ -1,19 +1,25 @@
 NERO gameplay frame, one pose only: Void Spear ATTACK_1, frame 3 of 6
-Limb spec 46557a00e7ba (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 16c449b1309b (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block a4888fe346f8 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
+pose anywhere in the image, no border or frame lines.
+CAMERA, and it overrides any other camera wording anywhere in this prompt: this family's camera is
+the rear three-quarter the idle master is drawn in. The viewer is behind him and slightly to his left,
+so the back of the head faces the viewer, the spiked pauldrons read as a back silhouette, the spear is
+on his right side, and the head is turned only far enough that the face stays in shadow and unreadable.
+Never a profile, never side-on, never square to the viewer, never facing the viewer. A frame drawn
+side-on or from the front is a camera defect and breaks the row even if the pose is right.
+Full body in frame from head to feet.
 
 Animation context for ATTACK_1: direct thrust with full extension, contact and recovery, with the Void Spear (both hands on the shaft at spaced positions; the full length stays visible) kept in the hands through the whole row
 
 PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon wound back. It ends recovered to the guard after the contact. This frame is step 3 of 6, the "accelerate" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: accelerate.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=202 y=694, rear hand x=82 y=534, hands a forearm apart on the haft, haft +37.0 degrees from vertical; near arm: shoulder +67.2 raised forward, elbow 65.6 flexed; far arm: shoulder +67.2, elbow 65.6; hip 19.3 flexed, knee 28.3 flexed, head pitched +8.4; front foot 70 px ahead of the body centre line, back foot -66 px behind it, weight over the front foot; weapon head at x=244 px from the body centre line, y=750 px above that level, travelling +75 px horizontally and -20 px vertically from the previous frame.
+LIMB SPEC, for this frame only, in the family's rear three-quarter camera and not a side view, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=202 y=694, rear hand x=82 y=534, hands a forearm apart on the haft, haft +37.0 degrees from vertical; near arm: shoulder +67.2 raised forward, elbow 65.6 flexed; far arm: shoulder +67.2, elbow 65.6; hip 19.3 flexed, knee 28.3 flexed, head pitched +8.4; front foot 70 px ahead of the body centre line, back foot -66 px behind it, weight over the front foot; weapon head at x=244 px from the body centre line, y=750 px above that level, travelling +75 px horizontally and -20 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

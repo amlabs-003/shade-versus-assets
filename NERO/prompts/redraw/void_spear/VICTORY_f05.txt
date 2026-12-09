@@ -5,8 +5,14 @@ This prompt belongs to the REDRAW of VICTORY: it replaces a delivered row that f
 sheet is not a reference for this pose.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
+pose anywhere in the image, no border or frame lines.
+CAMERA, and it overrides any other camera wording anywhere in this prompt: this family's camera is
+the rear three-quarter the idle master is drawn in. The viewer is behind him and slightly to his left,
+so the back of the head faces the viewer, the spiked pauldrons read as a back silhouette, the spear is
+on his right side, and the head is turned only far enough that the face stays in shadow and unreadable.
+Never a profile, never side-on, never square to the viewer, never facing the viewer. A frame drawn
+side-on or from the front is a camera defect and breaks the row even if the pose is right.
+Full body in frame from head to feet.
 
 Animation context for VICTORY: six frames of a victory: the spear comes up and is displayed, the body opens to show the silhouette and the weapon, and the row settles into a held pose. It is a hold, not a gesture: the hips travel in one direction and settle once, and the feet stay planted.
 
@@ -16,7 +22,7 @@ below, which are the spec's, not a restatement of the requirement.
 
 POSE: settle.
 FRAME NOTE: No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the settle pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=425 y=868, rear hand x=322 y=697, hands a forearm apart on the haft, haft +31.0 degrees from vertical; near arm: shoulder +86.6 raised forward, elbow 45.8 flexed; far arm: shoulder +86.6, elbow 45.8; hip 17.4 flexed, knee 24.0 flexed, head pitched +15.4; front foot 60 px ahead of the body centre line, back foot -60 px behind it, weight over the front foot; weapon head at x=461 px from the body centre line, y=928 px above that level, travelling +19 px horizontally and +0 px vertically from the previous frame.
+LIMB SPEC, for this frame only, in the family's rear three-quarter camera and not a side view, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=425 y=868, rear hand x=322 y=697, hands a forearm apart on the haft, haft +31.0 degrees from vertical; near arm: shoulder +86.6 raised forward, elbow 45.8 flexed; far arm: shoulder +86.6, elbow 45.8; hip 17.4 flexed, knee 24.0 flexed, head pitched +15.4; front foot 60 px ahead of the body centre line, back foot -60 px behind it, weight over the front foot; weapon head at x=461 px from the body centre line, y=928 px above that level, travelling +19 px horizontally and +0 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

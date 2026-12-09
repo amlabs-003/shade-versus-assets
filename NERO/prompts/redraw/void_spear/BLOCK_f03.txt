@@ -5,8 +5,14 @@ This prompt belongs to the REDRAW of BLOCK: it replaces a delivered row that fai
 sheet is not a reference for this pose.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
+pose anywhere in the image, no border or frame lines.
+CAMERA, and it overrides any other camera wording anywhere in this prompt: this family's camera is
+the rear three-quarter the idle master is drawn in. The viewer is behind him and slightly to his left,
+so the back of the head faces the viewer, the spiked pauldrons read as a back silhouette, the spear is
+on his right side, and the head is turned only far enough that the face stays in shadow and unreadable.
+Never a profile, never side-on, never square to the viewer, never facing the viewer. A frame drawn
+side-on or from the front is a camera defect and breaks the row even if the pose is right.
+Full body in frame from head to feet.
 
 Animation context for BLOCK: a planted hold: the guard is entered and then held while a blow lands on it. The feet do not move from where they land on the first frame and the weight shifts inside the guard instead of travelling; the spear stays gripped two-handed across the body as a bar, never swung and never thrust. The amplitude is what makes it a block rather than an idle: a visible settle inside the guard, not a static frame and not a lunge.
 
@@ -15,7 +21,7 @@ The row is judged on that requirement once it is drawn. The frame itself is draw
 below, which are the spec's, not a restatement of the requirement.
 
 POSE: absorb.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=428 y=731, rear hand x=316 y=565, hands a forearm apart on the haft, haft +34.1 degrees from vertical; near arm: shoulder +61.3 raised forward, elbow 93.9 flexed; far arm: shoulder +61.3, elbow 93.9; hip 22.2 flexed, knee 34.3 flexed, head pitched +7.6; front foot 70 px ahead of the body centre line, back foot -70 px behind it, weight over the front foot; weapon head at x=467 px from the body centre line, y=789 px above that level, travelling +14 px horizontally and +29 px vertically from the previous frame.
+LIMB SPEC, for this frame only, in the family's rear three-quarter camera and not a side view, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=428 y=731, rear hand x=316 y=565, hands a forearm apart on the haft, haft +34.1 degrees from vertical; near arm: shoulder +61.3 raised forward, elbow 93.9 flexed; far arm: shoulder +61.3, elbow 93.9; hip 22.2 flexed, knee 34.3 flexed, head pitched +7.6; front foot 70 px ahead of the body centre line, back foot -70 px behind it, weight over the front foot; weapon head at x=467 px from the body centre line, y=789 px above that level, travelling +14 px horizontally and +29 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
