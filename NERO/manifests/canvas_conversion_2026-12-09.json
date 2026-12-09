@@ -154,45 +154,45 @@
   },
   "VICTORY": {
    "frames": 6,
-   "factor": 0.7424,
+   "factor": 0.7665,
    "reference_frame": {
     "frame": null,
     "full_silhouette_px": null,
     "measure": "per-row maximum of the weapon-removed body height; superseded where a reference frame is named"
    },
    "body_height_before": {
-    "max": 1549,
-    "median": 1513,
+    "max": 1533,
+    "median": 1478,
     "per_frame": [
-     1546,
-     1288,
-     1521,
-     1549,
-     1506,
-     1495
+     1533,
+     1483,
+     1467,
+     1398,
+     1474,
+     1527
     ]
    },
    "expected_body_height_after": {
-    "max": 1150.0,
-    "median": 1123.7,
+    "max": 1175.0,
+    "median": 1133.2,
     "per_frame": [
-     1147.8,
-     956.2,
-     1129.2,
-     1150.0,
-     1118.1,
-     1109.9
+     1175.0,
+     1136.7,
+     1124.4,
+     1071.5,
+     1129.8,
+     1170.4
     ]
    },
    "sheet_cell_heights": [
-    803,
-    807,
-    789,
-    805,
-    782,
-    777
+    804,
+    824,
+    770,
+    796,
+    816,
+    801
    ],
-   "widest_cell_px": 739
+   "widest_cell_px": 760
   },
   "BLOCK": {
    "frames": 4,

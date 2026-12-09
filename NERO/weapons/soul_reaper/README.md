@@ -20,7 +20,7 @@ each one. It does not restate the 2026-12-08 delivery.
 | `FALL` | 4 | 2026-12-08 delivery, pack record in `rows.jsonl` |
 | `GET_UP` | 5 | 2026-12-08 delivery, pack record in `rows.jsonl` |
 | `DEATH` | 6 | 2026-12-08 delivery, pack record in `rows.jsonl` |
-| `VICTORY` | 6 | 2026-12-08 delivery. The 2026-12-09 redraw at `c826e172` was rejected before assembly |
+| `VICTORY` | 6 | rebuilt 2026-12-09 from the stance-clause redraw at `a33e18f8`. See below |
 
 ## BLOCK, derived 2026-12-09
 
@@ -75,3 +75,40 @@ Two rulings that hold for every held row, not just this one:
 - **The numbers in `NERO/docs/BLOCK_DERIVATION.md` were a starting range, not a limit.** Main asked for a
   stronger peak the same day and chose it. The tool's own bounds exist to stop a load that no longer
   reads as the same drawing, and they are not a restatement of that document.
+
+## VICTORY, rebuilt 2026-12-09
+
+The 2026-12-08 delivery was marked superseded by foundation, and that mark stays: this build replaces
+the frames, not the mark. The redraw at `c826e172` was rejected before assembly. The raws built here are
+`a33e18f8`, six frames, replacing the rejected set at the same paths.
+
+Assembled with `assemble_muse_row.py` at a per-row factor of 0.7665, widest cell 760 against 984, clip
+gate zero, cells 804, 824, 770, 796, 816 and 801 px tall, sole at 968 in all six. Main accepted the draw
+on his read, and asked whether the assembled row matches the raws and whether the stance holds from frame
+2 through frame 6.
+
+**The assembly is faithful and the stance does not hold.** Every cell is its own raw frame, keyed, scaled
+and pasted, and the per-cell widths reproduce the raws to the pixel: sheet 739, 633, 726, 608, 648, 760
+against raw 1080, 925, 1076, 889, 947, 1110 times 0.6843. What the raws draw is not one stance held:
+
+- **The weapon moves in every frame.** Low across the body, then up, then overhead, then up-right, then
+  up-left, then diagonal across the body. Six positions, not one displayed weapon.
+- **The stance width changes by 70 percent.** Boot separation in the raws: 280, 282, 473, 313, 333 and
+  466 px. Frames 3 and 6 stand half again as wide as frames 1 and 2.
+- **One boot carries the weight in every frame and it alternates.** Sole height of the lower boot minus
+  the higher, in sheet pixels: 35, 41, 9, 34, 26 and 13. The lower boot is the left in frames 1 to 4 and
+  6, the right in frame 5.
+- **The figure is placed differently on the canvas each frame.** The raw figure box's left edge runs
+  234, 432, 275, 447, 408 and 245, a 213 px spread, so the reference method pinned the character but not
+  the framing.
+
+The instrument agrees with the eye: hips step 117.3 px against 83.8 (fail), hips reversals 2 against 1
+(fail), legs step 63.3 against 83.8 (pass). Sole series is 968 on all six cells, which it cannot fail on:
+the builder pins the lowest pixel of a grounded cell to the baseline, and on this row the lowest pixel is
+a boot toe in every frame, so the series is true and still says nothing about the stance. Foot slide reads
+404.7 px and is unjudged on this class; the per-step series 0.8, 49.6, 52.6, 404.7 and 129.9 is the
+contact reference jumping between the two boots, the same limitation `MOTION_GATE.md` records.
+
+So the stance clause did not do what it was added for. Three drawn BLOCK attempts failed the same way and
+the answer there was one frame plus a bounded brace; this row is the same shape of problem with a weapon
+that has six positions instead of one. Recorded, not argued.

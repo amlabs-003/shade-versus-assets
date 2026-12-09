@@ -104,8 +104,16 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
-    if a.family not in FAMILY_SCALE:
-        raise SystemExit("no family scale recorded for %r; add it rather than guessing one" % a.family)
+    # The gate is that the family has a recorded scale, not that this file holds a copy of it. It used
+    # to be a two-entry dict here, so soul_reaper's recorded 0.6843 was invisible to the assembler while
+    # the builder was already reading it from the manifest: the gate refused a family that had a number,
+    # and a second copy is how a family gets converted at two different sizes. The manifest is the one
+    # record; FAMILY_SCALE stays as an override for a family whose manifest entry is not written yet.
+    _fam = (json.load(open(os.path.join(REPO, "NERO", "manifests", "stance_manifest.json")))
+            .get("families", {}).get(a.family) or {})
+    if a.family not in FAMILY_SCALE and not _fam.get("family_scale"):
+        raise SystemExit("no family scale recorded for %r in stance_manifest and no override here; "
+                         "add it rather than guessing one" % a.family)
     if a.target_body_height is None:
         a.target_body_height = family_target_height(a.family)
 
