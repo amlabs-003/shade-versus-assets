@@ -55,7 +55,9 @@ MIRROR_FAR = True          # INFERRED: the far blade's head is the near head mir
 # 2.2 grip lengths. Head B: grip 50 to 55 px, chain eye not separable from the chain mass, so head A's
 # ratio is the one this module carries and head B is UNSETTLED. Sheet B has no grip at all, only a disc and
 # a chain from the hand, so it cannot supply a stem.
-STEM_RATIO_OF_GRIP = 2.2   # MEASURED, head A, as a ratio so it survives any drawing scale
+STEM_RATIO_OF_GRIP = 1.7   # MEASURED on sheet A, lower kama, 1:1: stem 146 px over a 86 px grip.
+#                            The earlier 2.2 was measured on a chain segment, not the grip, and is withdrawn.
+GRIP_MANIFEST = os.path.join(ROOT, "NERO", "manifests", "drawn_grip_lengths_2026-12-09.json")
 STEM_PX = 0                # the frame-side grip length is not a recorded quantity for this family
 #                            (no weapon_form, no hilt geometry, no drawn reach), so the ratio cannot be
 #                            converted into frame px yet. Until it can, the anchor sits at the grip point and
@@ -107,6 +109,43 @@ def spec(anim, frames, family, i):
     if problems:
         raise SystemExit("two_object: %s %s frame %d cannot be described: %s"
                          % (family, anim, i + 1, "; ".join(problems)))
+    return out
+
+
+def grip_record(family):
+    """The measured grip entry for a family, or None. Read, never defaulted."""
+    try:
+        d = json.load(open(GRIP_MANIFEST))
+    except (OSError, ValueError):
+        return None
+    return (d.get("families") or {}).get(family)
+
+
+def anchor_report(family, anim="IDLE", frames=6):
+    """What the measured grip would do to the chain anchors, and whether that is geometrically sane.
+
+    A stem longer than the distance between the hands puts each chain eye outside the pair, which cannot be
+    right for a weapon held in two hands. This reports the conflict instead of applying the number.
+    """
+    rec = grip_record(family)
+    if not rec:
+        return ["grip record: none for %s" % family]
+    s = spec(anim, frames, family, 0)
+    bx, by = s["body"]["lead_x"], s["body"]["lead_y"]
+    rx, ry = s["body"]["rear_x"], s["body"]["rear_y"]
+    hands = ((bx - rx) ** 2 + (by - ry) ** 2) ** 0.5
+    stem = rec["stem_per_grip"] * rec["grip_px_in_frame"]
+    out = ["grip record for %s: grip %d px on the sheet, stem %d px, %.1f grips, grip/body height %.2f"
+           % (family, rec["grip_px_on_sheet"], rec["stem_px_on_sheet"], rec["stem_per_grip"],
+              rec["grip_per_body_height"]),
+           "  if the frame's grip is %d px the chain eye sits %.0f px from the hand; the two hands are %.0f px apart"
+           % (rec["grip_px_in_frame"], stem, hands)]
+    if stem > hands:
+        out.append("  MISMATCH: the stem is longer than the hand separation, so applying it would put each "
+                   "chain eye outside the pair. Not applied; the frame-side drawn grip length is what has to "
+                   "be settled first.")
+    else:
+        out.append("  consistent: the stem fits inside the hand separation and can be applied")
     return out
 
 
@@ -192,7 +231,8 @@ def main(argv=None):
         import build_family_prompts as B
         rows = [(anim, frames) for fam, anim, frames in B.required_rows() if fam == a.family]
         lines, bad = check(a.family, rows)
-        print("constants: stem ratio of grip %.1f MEASURED (head A, 1:1 on the full-res sheet); "
+        print("\n".join(anchor_report(a.family, a.anim, a.frames)))
+        print("constants: stem ratio of grip %.1f MEASURED (sheet A, lower kama, 1:1); "
               "stem in frame px %d because the frame-side grip length is unrecorded; sag %.0f%% of the "
               "anchor separation, %d px floor, %d-frame lag, mirroring %s all INFERRED"
               % (STEM_RATIO_OF_GRIP, STEM_PX, 100 * SAG_FRACTION, SAG_FLOOR, LAG_FRAMES,

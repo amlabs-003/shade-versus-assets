@@ -1,0 +1,25 @@
+{
+  "what_this_is": "Grip lengths measured off the weapon reference sheets, recorded so the two-object route can place the chain eye without guessing.",
+  "method": "Read at 1:1 on the full-resolution sheet with a 10 px grid drawn on the crop, so every number is an original sheet pixel. Brightness raised for viewing only, which moves no pixel. No crop was scaled down before reading. Read precision about 3 px.",
+  "source_sheet": "NERO/reference/weapons/w_twinblade_chained_blades.jpg, sheet A, lower kama (the one whose star head sits at about 160,690)",
+  "frame_quantities_already_recorded": {
+    "body_height_px": 900,
+    "reach_px": 700,
+    "note": "both from the frame prompt's own framing and the family's weapon record"
+  },
+  "families": {
+    "twinblade": {
+      "applies_to": "reading R only: the two short wrapped grips. Under reading B the grip is the central shaft and this number does not apply.",
+      "grip_px_on_sheet": 86,
+      "stem_px_on_sheet": 146,
+      "blade_chord_px_on_sheet": 345,
+      "stem_per_grip": 1.7,
+      "grip_per_blade_chord": 0.25,
+      "grip_px_in_frame": 175,
+      "grip_per_body_height": 0.19,
+      "assumption": "that the family's declared reach_px of 700 is the drawn blade chord. If reach means the pair's whole span instead, the grip converts to a smaller number and this entry must be recomputed. The assumption is stated rather than hidden because the two readings differ by a factor of about 2.",
+      "open_question": "with grip 175 px and stem 1.7 grips, the chain eye lands 298 px from the hand, which is more than the 200 px between the two hands in the frame spec. Either the drawn grip is smaller than 175 px or the declared reach is not the blade chord. Nothing is drawn from this entry until that is settled.",
+      "withdrawn": "an earlier reading of a 44 px grip and a 96 px stem was measured on a chain segment rather than the wrapped grip, and is withdrawn; the corrected numbers are the ones above"
+    }
+  }
+}

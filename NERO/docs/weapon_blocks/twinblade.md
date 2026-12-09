@@ -165,41 +165,47 @@ chain leads the action rather than a rigid bar:
 
 ## Chain and stem: what is measured, what is inferred
 
-**Measured**, off the full-resolution sheet `w_twinblade_chained_blades.jpg` at 1:1 with a 10 px grid drawn
-on the crop, so every number is an original sheet pixel and not a resampled estimate. Brightness was raised
-for viewing only; that moves no pixel, and no crop was scaled down before reading. Read precision is about
-2 px.
+**A correction first.** The first stem measurement in this block gave a 44 px grip, a 96 px stem and a ratio
+of 2.2, and main accepted it. It was wrong: at that zoom the feature I read as the grip was a run of chain
+leading into the star head, not the wrapped grip. Read again on the whole kama at 1:1, the grip is a
+separate wrapped section on the other side of the star head and the ratio is 1.7. The 2.2 is withdrawn and
+the grids beside this block show why.
 
-| head | grip, collar to star head | grip centre | chain eye | stem | stem / grip |
-| --- | --- | --- | --- | --- | --- |
-| A, lower right of the sheet | 44 px | (140, 656) | (195, 735) | 96 px | 2.2 |
-| B, upper left of the sheet | 50 to 55 px | not separable | not separable from the chain mass | not measured | UNSETTLED |
+**Measured**, on the full-resolution sheet `w_twinblade_chained_blades.jpg`, sheet A, the lower kama, at 1:1
+with a 10 px grid drawn on the crop, so every number is an original sheet pixel. Brightness raised for
+viewing only, which moves no pixel; no crop was scaled down before reading; precision about 3 px.
 
-The stem is the distance from the middle of the grip, where the hand sits, to the eye where the last chain
-link meets the star head, expressed as a ratio of the grip length so it survives any drawing scale. Head A
-gives 2.2 and that is the number the route carries. Head B's chain eye could not be separated from the
-chain mass at this resolution, so it does not contradict head A and it does not confirm it either.
+| quantity | value | where |
+| --- | --- | --- |
+| wrapped grip, end to end | 86 px | (250, 615) to (320, 565) |
+| grip centre, where the hand sits | about (285, 590) | middle of the wrapped section |
+| chain eye, inside the star head mass | about (170, 680) | last link meets the star head |
+| stem, grip centre to chain eye | 146 px | the two above |
+| stem per grip | 1.7 | 146 / 86 |
+| blade chord, tip to tip | 345 px | (560, 510) to (380, 805) |
+| grip per blade chord | 0.25 | 86 / 345 |
 
-**Sheet B cannot supply a stem at all**: it shows a disc and a chain running from the hand, with no grip
-between them, so there is nothing to measure the offset against. That is one more reason it is a
-construction reference and not a design.
+The upper kama is UNSETTLED: its star head sits in a chain mass and the eye cannot be separated, so it
+neither confirms nor contradicts the lower one. Sheet B cannot supply a stem or a grip at all, since it
+shows a disc with a chain running straight from the hand.
 
-**What the draw uses:** the ratio 2.2, and the anchor placed at the grip point rather than at the chain eye,
-because the frame-side grip length is not a recorded quantity for this family: it has no `weapon_form`, no
-hilt geometry and no drawn reach in `limb_spec`. The ratio cannot be converted into frame pixels until one
-of those exists, and inventing the conversion is how a measured ratio becomes a guessed pixel count. The
-route prints that state on every run.
+**The frame-side number, with its assumption named.** Recorded in
+`NERO/manifests/drawn_grip_lengths_2026-12-09.json`: if the family's declared reach of 700 px is the drawn
+blade chord, then the grip draws at 0.25 x 700 = 175 px and the grip is 0.19 of the 900 px body height. That
+conversion rests on one assumption, that reach means the blade chord rather than the pair's whole span, and
+the two readings differ by roughly a factor of two. It is stated rather than buried.
 
-**Inferred, not measured**, and named as inference wherever the route uses it:
+**And it does not close the gap, which is worth knowing before a draw.** With a 175 px grip and a stem of
+1.7 grips, the chain eye would sit 298 px from the hand, while the frame spec puts the two hands 200 px
+apart. A chain eye outside the pair is not a weapon held in two hands, so one of the two numbers is wrong:
+either the drawn grip is smaller than 175 px, or the declared reach is not the blade chord. The route reads
+this entry and reports the mismatch rather than applying it, and the anchor stays at the grip point until the
+frame-side drawn size is settled. That is a manifest question, not a drawing one.
 
-- the chain sags 8 percent of the anchor separation,
-- with a 12 px floor, so a short span still reads as a chain and not as a straight bar,
-- the far blade trails the near blade by one frame of travel,
-- the far blade's head is the near head mirrored about the body centre line,
-- and the chain is refused if it comes within 30 px of the ground line.
-
-These are judgement, they are sensible defaults, and the refusals are what keep them visible: a frame where
-they produce something impossible is refused with the number, not silently drawn.
+**Inferred, not measured**, named as inference wherever the route uses it: the chain sags 8 percent of the
+anchor separation, with a 12 px floor; the far blade trails the near one by one frame of travel; the far
+blade's head is the near head mirrored about the body centre line; and the chain is refused if it comes
+within 30 px of the ground line. The refusals are what keep them visible.
 
 ## What has to change in the manifest
 
