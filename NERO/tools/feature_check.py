@@ -20,6 +20,17 @@ war_claws, measured: the claws' attachment at the knuckle.
     fist gives 0, so the line sits between two states and is not a fit to any draw.
     Draws on 2026-12-09, from the reads: the sixth at 47 percent and the eighth at 0, both recorded as the
     claws coming off the shell's rim; the seventh at 72 percent, which is the accepted master.
+
+doom_axe, measured: the glowing band along the blade's outer edge.
+    Station: the pale cream-white family in the frame, taken as its largest connected component, which on the
+    reference is the band itself.
+    Reference number, measured before any draw: one component of 13,069 px whose longest extent is 490 px on a
+    1308 px sheet, 0.374 of the frame height, 16 to 20 px thick depending on the saturation cut.
+    Floor: 0.19, which is half the reference's 0.374, rounded. The rule is "half the reference" and it was
+    written from the reference; the two states are an order of magnitude apart in any case, a band that runs
+    the whole outer arc against a highlight on a dark head.
+    The flame is deliberately not measured: it is one connected mass at this threshold, so its tongue count is
+    not separable, and the band's presence is what the master dropped.
 """
 import numpy as np
 from PIL import Image
@@ -86,7 +97,45 @@ def knuckle_attachment(rgb, alpha=None, min_overlap=0.50):
     return dict(ok=ok, number=frac, station=station, reason=reason)
 
 
-CHECKS = {"war_claws": [("claws at the knuckle", knuckle_attachment)]}
+def edge_band(rgb, alpha=None, min_extent=0.19, sat_lo=0.05, sat_hi=0.32):
+    """The glowing edge band, as the pale family's largest component. dict(ok, number, station, reason)."""
+    a = np.asarray(rgb).astype(np.int16)
+    hsv = np.asarray(Image.fromarray(np.asarray(rgb).astype(np.uint8)).convert("HSV")).astype(np.float32)
+    s = hsv[:, :, 1] / 255
+    v = hsv[:, :, 2] / 255
+    pale = (v > 0.86) & (s > sat_lo) & (s < sat_hi)
+    if alpha is not None:
+        pale &= np.asarray(alpha) > 0
+    H = pale.shape[0]
+    lab, n = ndimage.label(pale)
+    if n == 0:
+        return dict(ok=False, number=0.0, station="the pale cream-white family, whole frame",
+                    reason="no pale cream-white band anywhere in the frame (extent 0 px, floor %.0f%% of the frame height)"
+                           % (100 * min_extent))
+    sz = ndimage.sum(pale, lab, range(1, n + 1))
+    i = int(np.argmax(sz)) + 1
+    comp = (lab == i)
+    ys, xs = np.where(comp)
+    k = slice(None, None, max(1, len(xs) // 1500))
+    X = xs[k].astype(float); Y = ys[k].astype(float)
+    d = (X[:, None] - X[None, :]) ** 2 + (Y[:, None] - Y[None, :]) ** 2
+    ext = float(np.sqrt(d.max()))
+    frac = ext / float(H)
+    dt = ndimage.distance_transform_edt(comp)
+    thick = int(2 * dt.max())
+    station = ("the largest pale component, %d px, x %d-%d y %d-%d, %d px thick"
+               % (int(sz[i - 1]), xs.min(), xs.max(), ys.min(), ys.max(), thick))
+    ok = frac >= min_extent
+    if ok:
+        reason = ("the edge band runs %d px, %.0f%% of the frame height (floor %.0f%%)" % (ext, 100 * frac, 100 * min_extent))
+    else:
+        reason = ("the edge band runs only %d px, %.0f%% of the frame height (floor %.0f%%)"
+                  % (ext, 100 * frac, 100 * min_extent))
+    return dict(ok=ok, number=frac, station=station, reason=reason)
+
+
+CHECKS = {"war_claws": [("claws at the knuckle", knuckle_attachment)],
+          "doom_axe": [("the glowing band along the outer edge", edge_band)]}
 
 
 def check(family, rgb, alpha=None):

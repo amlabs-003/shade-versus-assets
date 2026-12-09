@@ -154,8 +154,10 @@ FAMILIES = {
         glow="teal-cyan",
         grip="both hands on the haft for leverage",
         finish=("a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer "
-                "convex edge a broad glowing cream-white-cyan band with teal-cyan flame tongues standing off "
-                "it and the upper tip running out into a long flame; the crescent set in a winged gothic dark "
+                "convex edge a glowing cream-white-cyan band running the whole outer arc from the head's lower "
+                "tip round the top to where the edge meets the winged head, and a single continuous sheet of "
+                "teal-cyan flame standing off that band along the same arc, touching it and reaching out about "
+                "half the head's height beyond it, the upper tip running out into a long flame; the crescent set in a winged gothic dark "
                 "blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the "
                 "centre, and on the right a pointed back wing carrying a pedestal with one skull and one "
                 "spiked finial on top, the back wing with its own teal flame curling off it; below the head "
