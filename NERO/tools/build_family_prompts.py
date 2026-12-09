@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Write the frame prompts for a weapon family, from the brief's own row list.
 
-build_prompts.py writes six families and build_void_spear_prompts.py wrote the three attack rows
-void_spear owed. This builder covers the rest: any family, any row, and it writes only the frames that
-are missing, so running it against a family that is already complete changes nothing.
+This is the one writer for a frame prompt. build_prompts.py writes six families and
+build_void_spear_prompts.py is now a thin entry point that hands void_spear to this builder; the
+weapons lane's builder mirrors what this writes instead of writing its own. It writes only the frames
+that are missing, so running it against a family that is already complete changes nothing, and
+--rewrite rebuilds every frame to prove the text is in step.
 
 Every number comes from limb_spec.frame_spec for that animation and frame count, stamped with
 limb_spec.fingerprint(family), so a prompt says which spec built it and a prompt with an old stamp is

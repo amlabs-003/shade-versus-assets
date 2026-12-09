@@ -1,7 +1,13 @@
 # Limb spec generator
 
-The code that produced the LIMB SPEC line in all 160 SHADOW BLADE and TWIN FANGS frame prompts,
-kept here so another lane can adopt the same scheme instead of re-deriving it.
+SUPERSEDED, kept as history. These three modules do not produce the LIMB SPEC line in the 160 SHADOW
+BLADE and TWIN FANGS frame prompts and did not produce the committed ones either: those come from
+`NERO/tools/limb_spec.py`, which is the one derivation for every family, with the prompt text from
+`NERO/tools/build_family_prompts.py`. This was the lane's own local copy of that derivation, written
+before the shared one existed; `limbspec.py`, `rowspec.py` and `gen_prompts.py` are not run by any
+builder any more.
+
+The one thing here that is still live is `build_weapon_frame_prompts.py`, described below.
 
 ## Files
 
@@ -12,18 +18,21 @@ kept here so another lane can adopt the same scheme instead of re-deriving it.
 - `rowspec.py` - the pose sentence per frame, and the frame count per animation. The sentence is
   the intent; the numbers are the instruction.
 - `gen_prompts.py` - writes the prompt files from the two above.
-- `build_weapon_frame_prompts.py` - the generator that actually wrote the committed 160 prompts, in
-  the house shape at the house path (`NERO/prompts/frames/<family>/`), on the shared
-  `NERO/tools/limb_spec.py` rather than the local copy above. Its last step runs
+- `build_weapon_frame_prompts.py` - the reach fit for the two families, and the mirror. It derives
+  each row's head positions from the joints and the row's carry, records the class, the factor and
+  the reason in `NERO/manifests/drafts/<family>_<ANIM>.json`, then calls
+  `NERO/tools/build_family_prompts.py` for the prompt files and copies them into
+  `NERO/weapons/<family>/prompts/`. It writes no prompt text of its own: it used to, and its copies
+  had drifted from the canonical sentences. The copy is a path for this lane, not a source; if the
+  two disagree, `NERO/prompts/frames/` is right. Its last step runs
   `NERO/tools/check_prompt_numbers.py` and exits non-zero if any prompt's numbers or spec hash
   disagree with what the spec computes, the same gate `build_prompts.py` ends with for the other
   four families, so a rebuild of these two families cannot ship a number nobody checked.
-- `family_row()` in that generator is the one derivation of the gripping hand and the blade head.
-  Neither number is in `limb_spec`, so the value check cannot compare them against the shared spec;
-  it re-derives a whole row from the joints it parsed out of the row's own files, with this
-  function, and compares the result to what each file states. The fit is row-wide, which is why the
-  check works a row at a time rather than a frame at a time. A stated head that drifted from the
-  joints now fails the build instead of reaching the canvas.
+- `family_row()` in that generator derives a row's gripping hand and blade head from the joints and
+  the row's carry, and it feeds the carry drafts. It is not what the prompts state and it is not what
+  the value check re-derives: the prompts and the check both go through `limb_spec.frame_spec`, and
+  `check_derived()` compares the numbers parsed out of each file against that. A stated head that
+  drifted from the spec fails the build instead of reaching the canvas.
 
 ## The model, in three layers
 
