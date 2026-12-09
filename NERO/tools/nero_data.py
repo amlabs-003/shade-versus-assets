@@ -450,11 +450,11 @@ WEAPONS = [
         "reach_px": 700, "mass": "medium", "balance": "each blade balanced at its own grip, the chain the link between them",
         # construction is derived below from weapon_model.finish(), the one authority.
         "choreography": {
-            "IDLE": "ready stance with one blade leading and the other trailing, the chain hanging in a loose curve between them",
-            "WALK": "blades carried low and apart, the chain swinging between them",
-            "RUN": "blades trailing back, the chain stretched behind the body",
-            "BLOCK": "guard made with the chain between the two blades, both blades forward",
-            "HIT": "chain broken taut, the far blade swinging wide",
+            "IDLE": "ready stance with one blade leading and the other trailing, the chain gathered in slack loops that hang below the pair, every loop closed",
+            "WALK": "blades carried low and apart, the chain gathered in loops that swing as he walks, every loop closed",
+            "RUN": "blades trailing back, the chain gathered in loops that trail behind the body, every loop closed",
+            "BLOCK": "guard made with the chain gathered in loops and held across the guard between the two blades, both blades forward, every loop closed",
+            "HIT": "the pose broken by the hit, the far blade driven wide, the chain still gathered in loops as it follows, every loop closed",
             "ATTACK_1": "the lead blade drives and the far blade follows on the chain",
             "ATTACK_2": "alternating-blade combination, the chain whipping between the strikes",
             "SPECIAL_ATTACK": "chain spin, the chain thrown out as the arc of the turn: about one and a half turns around the body, each loop a step behind the one ahead, the two blades leading at the outer end and the chain coming back round to them, the whole chain inside the frame and the lowest loop clear of the ground",
