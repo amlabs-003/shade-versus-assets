@@ -238,12 +238,13 @@ def framing_clause(fam_id):
 # handedness_check.py tests against; these are the words, taken from the block line each side is read off,
 # because a block that knows the answer and a prompt that does not ask is the one-authority leak.
 BLADE_SIDE_WORDS = {
-    "soul_reaper": ("the blade is a single deep curve sweeping right and down to a fine point, and the two "
-                    "crescent counter-blades both sit on the left of the socket"),
-    "doom_axe": ("the crescent opens to the right, its outer convex edge and the flame tongues off it on that "
-                 "side, and the pointed back wing with its pedestal and skull on the left"),
-    "war_claws": ("the claws are worn on the near hand, three long ones sweeping down from the left and middle "
-                  "fingers and one hooked claw on the right curving up and inward like a thumb"),
+    "soul_reaper": ("the blade is a single deep curve that sweeps right and down to a fine point, so in the "
+                    "frame the blade lies to the right of the figure and its point ends low and to the right "
+                    "of the socket, while the two crescent counter-blades both sit on the left of the socket"),
+    "doom_axe": ("the crescent opens to the right, so in the frame the crescent's broad glowing cutting edge "
+                 "faces right and the pointed back wing with its pedestal and skull sits to the left"),
+    "war_claws": ("three long claws sweep down from the left and middle fingers and one hooked claw curves up "
+                  "and inward on the right, so in the frame the hooked claw is the one on the right"),
 }
 
 
