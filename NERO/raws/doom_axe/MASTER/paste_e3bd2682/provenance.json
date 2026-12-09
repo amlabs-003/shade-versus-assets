@@ -1,0 +1,19 @@
+{
+  "family": "doom_axe",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "0c143faa",
+  "prompt_file": "NERO/prompts/weapon_showcase/doom_axe_t1.txt",
+  "prompt_file_chars": 8374,
+  "prompt_sha1_file": "e6c2d480",
+  "prompt_sha1_flattened": "e3bd2682",
+  "pasted_chars": 8364,
+  "composer_readback": "identical:true, 8364 of 8364 characters; the composer text hashed inside the page at sha1 e3bd2682c018d3e260b2d9d2fd3d63b3d4fec675 equals the sha1 of the flattened file, checked before the single click",
+  "route": "meta.ai Muse, config-h, fresh page load from the acquire, ClipboardEvent paste, one send, send clicked 15:34:28, image landed 15:35:06",
+  "raw": "01_raw.webp from the DOM image src (gallery/image_20261209_153506.webp), 1600x1600 image/webp, 256006 bytes, sha256 dbc3c9eeb9bce437; the prompt asks for 1024x1024 and the route serves 1600x1600",
+  "gate": "FAIL, two reasons: top margin 7 px against the 8 px floor (margins 244 left, 226 right, 7 top, 9 bottom), and a second object of 2999 px at box [244, 517, 364, 600], a teal flame wisp detached from the back wing. Nothing is clipped: the top 7 px is the outer flame's own upper tip at x 1319-1328 and the bottom 9 px is a boot sole at x 797-800",
+  "feature": "the glowing band along the outer edge: 0.634 of the frame height, largest pale component 54136 px running 1015 px, x 589-1310 y 60-1056, 52 px thick at its widest; reference 0.374, floor 0.19",
+  "flame": "the teal-cyan family resolves into 738 components; the largest is one continuous mass of 62858 px, x 711-1372 y 9-955, span 1154 px, reaching 259 px from the band against the reference's 256 px. The flame is a continuous sheet with tongues, not discrete spikes with white gaps",
+  "handedness": "PASS, measures on the right, which is the declared side",
+  "artefacts": "2 under the 200 px floor whitened by the clean path (9 px at [567, 1102, 570, 1104], 5 px at [502, 524, 503, 526]); 18 specks outside the figure in the gate note; 16 holes inside the drawing",
+  "verdict": "not a master as drawn, and the feature gap is closed: the band and the flame are in the frame for the first time. Both failures are composition-level, so the next move is a composition sentence and one more draw, not a re-measure and not a loosened gate"
+}

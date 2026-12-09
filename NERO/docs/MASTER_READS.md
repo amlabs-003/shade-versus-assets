@@ -1070,3 +1070,60 @@ same colour as the horn edges, so the components do not correspond to horns, and
 that comes out six where the reference has two is not a measure of the horns.
 
 So the instrument answers one question today, and the two it cannot answer are recorded rather than approximated.
+
+## Region read: doom_axe master draw, prompt commit 0c143faa, draw commit = the commit that adds `NERO/raws/doom_axe/MASTER/paste_e3bd2682/`
+
+Raw: `NERO/raws/doom_axe/MASTER/paste_e3bd2682/01_raw.png`, served 1600x1600 webp, 256006 bytes, from
+`gallery/image_20261209_153506.webp`. Prompt `NERO/prompts/weapon_showcase/doom_axe_t1.txt`, 8374 characters,
+sha1 `e6c2d480`; flattened 8364, sha1 `e3bd2682`, and the composer text hashed inside the page at
+`e3bd2682c018d3e260b2d9d2fd3d63b3d4fec675`, equal to the flattened file, before the single send. One send on a
+fresh page load, send clicked 15:34:28, image landed 15:35:06. **Gate FAIL, two reasons:** the top margin is 7 px
+against the 8 px floor (margins 244 left, 226 right, 7 top, 9 bottom), and there is a second object of 2999 px at
+box [244, 517, 364, 600].
+
+1. **The edge band is in the frame, and it runs the whole outer arc.** The pale cream-white family's largest
+   component is 54136 px, x 589-1310 by y 60-1056, running from the head's lower tip up round the top of the arc
+   to where the edge meets the winged head. The measure reads **0.634 of the frame height** against the
+   reference's 0.374 and a floor of 0.19, so it clears the floor by more than three times. This is the feature the
+   committed master does not carry, and this is the first doom_axe drawing where it is present.
+2. **The band number is the band plus a halo, so it says the band is there and not that it is a band.** Measured
+   across the arc the component is 15 px thick at x 700, 32 px at x 900, and 52 px at its widest, against a
+   reference band of 18 px on a 1308 px sheet, which scales to about 22 px here. The excess is a cream-white glow
+   that merges with the band on the inner side of the upper arc, the wedge visible in `mask_pale.png`. A later
+   draw whose band is right and whose halo is not would read lower without being worse, so the number is evidence
+   of presence and not of width.
+3. **The flame is one continuous sheet, and it reaches as far as the reference's does.** The teal-cyan family
+   resolves into 738 components, of which the largest is one connected mass of 62858 px, x 711-1372 by y 9-955,
+   span 1154 px, and its farthest point is **259 px from the band** against the reference's 256. It is a
+   continuous sheet with tongues and deep notches between them, not discrete spikes with white gaps. The 738 is
+   not a tongue count: the small components are edge pixels, the blade's own cyan rim and the butt gem, so the
+   tongue count stays a read, by the rule that sent the war_claws horn count back.
+4. **The back wing's flame came off the wing, and it is the second object.** The wing's flame is at x 328-485 by
+   y 578-786 and is attached, 10919 px. A separate wisp of 2722 px sits at x 245-363 by y 518-599 in white space,
+   in contact with nothing, and it is the gate's second object at 2999 px on the non-white mask. The block asks
+   for the back wing with its own flame curling off it, and the flame arrived in two pieces.
+5. **The frame: 7 px at the top is the flame's own tip, 9 px at the bottom is a boot.** The topmost pixels are
+   38 px at x 1319-1328, teal at mean RGB (141,185,179), so the outer flame's upper tip is what comes inside the
+   floor. The bottom 9 px is a boot sole at x 797-800. Nothing crosses an edge and nothing is cut, so this is the
+   margin failure of the same 1 px class as the war_claws eighth draw, not a clipped drawing.
+6. **Handedness: PASS.** The crescent opens to the right, its broad glowing edge on the right and the pointed back
+   wing with its pedestal and skull on the left, which is the declared side; `master_check.py` measures it on the
+   right.
+7. **Skulls, cut-outs, collar boss, wrap and butt.** Two skulls, one on the pedestal under the spiked finial at
+   the head's left above the blade's top edge and one in the spiked collar boss below the head at the centre. One
+   three-lobed cut-out on the blade side and one arched keyhole notch below the centre. Spiral wire wrap with
+   ribbed rings in the lower half of the shaft, and the winged butt cap with the bright cyan diamond gem pointing
+   down between the feet (cyan 1095 px at x 784-813 by y 1480-1549). Pale blue scrollwork fills the blade face.
+   All agree.
+8. **Colour and background.** No gold on the weapon: 31 gold pixels in the whole frame, 1 of them more than
+   150 px right of the body axis at 810, the rest on the armour where the character block puts them. Clean white
+   ground, R1 passed. 16 holes inside the drawing, 18 specks outside it, and 2 artefacts under the 200 px floor
+   whitened in the clean copy and logged in `ARTEFACT_LOG.md`.
+
+**The gap is closed and the draw is not a master.** The band and the flame are the two features the committed
+master lacks and this drawing carries both, the flame as one mass at the reference's reach, so the instrument that
+could not answer the doom_axe question now answers it. Two composition failures keep it from being a master: the
+outer flame's tip stands 7 px from the top edge, and the wing flame floats free of the wing as a second object.
+Both are answered by a sentence about the frame and about the flame staying attached, not by moving the floor. If a
+draw clips, it clips, and the answer is a composition sentence or another draw. Recommendation, not a close: do
+not take this as the master, write the two sentences and draw once more.
