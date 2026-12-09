@@ -1,0 +1,26 @@
+{
+ "row": "void_spear RUN",
+ "taken_at": "2026-12-09",
+ "cells": [
+  {
+   "cell": 1,
+   "figure_height_px": 1250,
+   "row_median_figure_height_px": 1367,
+   "row_median_over": [
+    1500,
+    1480,
+    1300,
+    1451,
+    1254,
+    1298,
+    1367
+   ],
+   "factor": 1.094,
+   "measure": "whole-figure bounding-box height on the raw 1600 canvas, weapon included",
+   "why": "cell 1 was the only cell drawn without a reference and came back framed smaller than the other seven; this is a framing difference, not a stride difference",
+   "apply": "scale cell 1 by the factor about the figure centre, keeping the sole line where it is, then check it on the strip",
+   "limits": "this is a recorded correction for this one cell, not a general per-cell normaliser: a run legitimately varies in height between a crouched push-off and a mid-stride extension, and normalising every cell would flatten that",
+   "measure_caveat": "this measure includes the weapon and is not the same measure as canvas_conversion_2026-12-09.json, which removes the weapon before measuring; do not compare a factor from one with a height from the other"
+  }
+ ]
+}

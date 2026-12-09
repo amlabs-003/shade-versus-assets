@@ -39,6 +39,7 @@ composer length is read back and must be about 4900 characters, and only then is
 | shadow_blade | VICTORY | 6 of 6 | `NERO/raws/shadow_blade/VICTORY/01..06_raw.webp` and `.png` | drawn from the PROGRESSION prompts |
 
 | soul_reaper | VICTORY | 3 drawn, peak held for 3 | `NERO/raws/soul_reaper/VICTORY/three_frame_attempt/01..03_raw.webp` and `.png` | **accepted final at dffdc396**; low guard, lift, peak; cells 4 to 6 are the peak held |
+| twin_fangs | IDLE | 6 of 6 | `NERO/raws/twin_fangs/IDLE/01..06_raw.webp` and `.png` | first row of a new family on the reference method; identity held, stance did not |
 | void_spear | RUN | 8 of 8 | `NERO/raws/void_spear/RUN/01..08_raw.webp` and `.png` | drawn on the reference method; the loop does not close |
 | shadow_blade | BLOCK | 1 drawn, 4 derived | `NERO/raws/shadow_blade/BLOCK/base/01_base_raw.webp` and `.png` | base frame only, drawn on the derived method; the four cells come from `BLOCK_DERIVATION.md` |
 | soul_reaper | BLOCK | 4 of 4 | `NERO/raws/soul_reaper/BLOCK/01..04_raw.webp` and `.png` | redrawn on the reference method, BLOCK prompts unchanged as the stance test |
@@ -56,6 +57,27 @@ the same shin. What it did not pin: the stance, which opened wider at frame 3 an
 at frame 4. The canvas held at 1600x1600 across all six, where prompt-only had wandered between square and
 tall portrait. Cost: about 2.2 minutes a frame against 1.5 prompt-only, because the first fill after an
 attachment comes back short (~1100 characters) and has to be cleared and refilled once.
+
+**Why the run seam stays, and the phase plan that would fix it.** The seam is a known defect in void_spear
+RUN and the record does not claim the loop closes. The reason is narrow: the reference pins everything except
+phase, and phase is exactly what a locomotion row needs. Two draws confirmed it, one against frame 2 and one
+against frame 1 asking for the step before it, and neither produced the phase asked for. The real fix is a
+phase plan, where each frame's pose is specified as a fraction of the stride so the closing frame is defined as
+one eighth before the first rather than as a picture the model improvises. That is a spec change to how
+locomotion rows are drawn and it is not done here.
+
+**One recorded scale correction, not a normaliser.** void_spear RUN cell 1 came back framed smaller than the
+other seven, so it is scaled once, by 1.094, in `NERO/manifests/void_spear_RUN_cell_corrections.json` beside the
+cell map. A run legitimately varies in height between a crouched push-off and a mid-stride extension, so this is
+a correction on one cell that was drawn without a reference, not a rule that every cell is normalised to one
+height. The file also warns that its measure includes the weapon and is not the measure
+`canvas_conversion_2026-12-09.json` uses, so a factor from one is never compared with a height from the other.
+
+**twin_fangs IDLE, the first new family on the reference method.** Six frames. What the reference pinned: the
+character, the armour, the twin daggers, their dark metal with the thin bright edge, the rim light, and the
+scale, with figure heights 1456 to 1540 px across the row. What it did not pin: the stance, which swings from
+upright to a wide crouch and back across the six. On an IDLE that is the same class of defect as the VICTORY
+oscillation, and the stance clause is the standing tool for it.
 
 **Two attempts at void_spear RUN, both recorded, neither promoted.** Frame 1 was redrawn with frame 2
 attached, because frame 1 was the only cell drawn without a reference and sat smaller in its canvas than the
