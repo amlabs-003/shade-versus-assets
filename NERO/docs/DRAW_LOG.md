@@ -39,6 +39,7 @@ composer length is read back and must be about 4900 characters, and only then is
 | shadow_blade | VICTORY | 6 of 6 | `NERO/raws/shadow_blade/VICTORY/01..06_raw.webp` and `.png` | drawn from the PROGRESSION prompts |
 
 | soul_reaper | VICTORY | 3 drawn, peak held for 3 | `NERO/raws/soul_reaper/VICTORY/three_frame_attempt/01..03_raw.webp` and `.png` | **accepted final at dffdc396**; low guard, lift, peak; cells 4 to 6 are the peak held |
+| void_spear | RUN | 8 of 8 | `NERO/raws/void_spear/RUN/01..08_raw.webp` and `.png` | drawn on the reference method; the loop does not close |
 | shadow_blade | BLOCK | 1 drawn, 4 derived | `NERO/raws/shadow_blade/BLOCK/base/01_base_raw.webp` and `.png` | base frame only, drawn on the derived method; the four cells come from `BLOCK_DERIVATION.md` |
 | soul_reaper | BLOCK | 4 of 4 | `NERO/raws/soul_reaper/BLOCK/01..04_raw.webp` and `.png` | redrawn on the reference method, BLOCK prompts unchanged as the stance test |
 | soul_reaper | VICTORY | 6 of 6 | `NERO/raws/soul_reaper/VICTORY/01..06_raw.webp` and `.png` | **accepted final at 8373355d**; redrawn on the reference method with the stance clause (v3); frame 01 prompt-only, 02..06 drawn with 01 attached; the v2 raws at these paths were replaced |
@@ -55,6 +56,13 @@ the same shin. What it did not pin: the stance, which opened wider at frame 3 an
 at frame 4. The canvas held at 1600x1600 across all six, where prompt-only had wandered between square and
 tall portrait. Cost: about 2.2 minutes a frame against 1.5 prompt-only, because the first fill after an
 attachment comes back short (~1100 characters) and has to be cleared and refilled once.
+
+**void_spear RUN does not close its loop.** Eight frames drawn on the reference method, frame 1 prompt-only
+and 2 to 8 with frame 1 attached. The rule for this row is that the last frame lands where the first sits, and
+it does not: frame 8 is a different phase of the run from frame 1, with the spear at a different angle and the
+legs the other way round. Frame 1 also sits smaller in its canvas than the referenced frames, since it was the
+only one drawn without a reference. Anyone assembling this row has to decide whether to accept it as a run
+cycle that does not loop or to draw the closing frame against frame 1 as its reference and frame 8's own pose.
 
 **The three-frame VICTORY, and the hump that is a wind-up.** soul_reaper VICTORY was accepted final at
 dffdc396 as three drawn frames, the low across-body guard, the lift, and the overhead peak, with the assembly
