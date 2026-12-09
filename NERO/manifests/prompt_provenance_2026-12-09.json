@@ -126,8 +126,8 @@
   "void_spear": {
    "rows_delivered": 10,
    "rows_prompt_version": "pre-rebuild",
-   "weapon_text_rebuilt_in": null,
-   "status": "weapon text not yet rebuilt from a read; every delivered row is pre-rebuild",
+   "weapon_text_rebuilt_in": "cfa736aa",
+   "status": "weapon text rebuilt; every delivered row predates it and is pre-rebuild",
    "rows": [
     "RUN_f01",
     "RUN_f01",
@@ -140,6 +140,13 @@
     "RUN_f08",
     "RUN_f08"
    ]
+  },
+  "war_claws": {
+   "rows_delivered": 0,
+   "rows_prompt_version": "pre-rebuild",
+   "rows": [],
+   "weapon_text_rebuilt_in": "cfa736aa",
+   "status": "weapon text rebuilt; no frame rows delivered, so nothing to redraw"
   }
  },
  "rule": "When a row is redrawn, its entry moves to a new list with the commit its prompt came from. A row not in such a list is pre-rebuild.",
