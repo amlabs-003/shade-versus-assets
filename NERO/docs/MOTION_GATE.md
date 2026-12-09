@@ -31,6 +31,11 @@ table below rather than in a new flag:
 | jump | the first and last cell, with every cell between left exactly as drawn | a jump starts and ends on the ground; pinning the middle is what flattened the lift |
 | grounded (idle, block, and the rest) | every cell | the feet are planted throughout |
 
+Each shape here was earned by a strip that showed the paste getting it wrong: FALL's last cell 22 px high,
+JUMP's first cell 19 px and its landing 34 px, both before their shape existed. A fourth shape gets the
+same treatment, and a row that none of the three describes is raised with main rather than given a new
+flag of its own.
+
 JUMP gates on shape, three clauses: the first and last cells sit on the ground line; at least one cell
 between them is clearly above it, 20 px, so a jump that never leaves the ground fails; and the sole
 series rises to a single peak and returns, with a 2 px deadband so a rounding step between two cells
