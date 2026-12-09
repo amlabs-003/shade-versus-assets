@@ -65,7 +65,7 @@ PHASES = {
                        "accelerate", "contact", "hold", "recover"],
     "JUMP": ["crouch", "launch", "rise", "apex", "fall", "land"],
     "FALL": ["off balance", "airborne", "dropping", "ground contact"],
-    "GET_UP": ["down", "push up", "knee under", "rise", "standing"],
+    "GET_UP": ["down", "push up", "middle of the rise", "rise", "standing"],
     "DEATH": ["struck", "stagger", "the knees give way", "goes down", "ground contact", "settle"],
     "VICTORY": ["settle", "lift", "present", "hold", "hold", "settle"],
 }
@@ -75,8 +75,10 @@ GENERIC = {
             "weapon carried so it never crosses the face or the legs",
     "FALL": "a fall: off balance, airborne, dropping and the ground contact, the weapon still held "
             "and never left standing on the ground",
-    "GET_UP": "rising from the ground: the push up, the knee under the body, the rise and the finish "
-              "standing in the family's guard",
+    "GET_UP": "rising from the ground: the push up, then the middle of the rise, the rise and the finish "
+              "standing in the family's guard. By the middle step the hips are up off the heel, the front "
+              "foot is planted and taking the weight, the back knee is low but no longer bearing, and the "
+              "torso is starting to come upright, so the row never holds on one knee for two steps running",
     "DEATH": "going down: struck, the stagger, the knees giving way, the body going to the ground and "
              "staying there, the weapon still in his hands",
 }

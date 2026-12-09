@@ -70,7 +70,7 @@ PHASES = {
     "RUN": ["push off", "first stride", "flight", "landing", "second stride", "flight", "landing",
             "recover"],
     "DEATH": ["struck", "stagger", "the knees give way", "goes down", "ground contact", "settle"],
-    "GET_UP": ["down", "push up", "knee under", "rise", "standing"],
+    "GET_UP": ["down", "push up", "middle of the rise", "rise", "standing"],
 }
 
 # A polearm's choreography, not the axe guard words build_prompts.py uses for its profiled families:
