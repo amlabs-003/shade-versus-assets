@@ -538,3 +538,39 @@ composition sentence stopped asking for "its flame", which this family does not 
    the rim lights rather than gold, the same false positive draw 1 produced.
 8. **Identity.** The test as it now reads is satisfied: the head lies across the top of the haft, the cap at one end, the
    flat striking plate at the other, a red-glowing centre between them, and no stacked column above the plate.
+
+## Region read: shadow_blade weapon master draw 2, the crown on the hilt side
+
+Raw `NERO/raws/shadow_blade/MASTER/paste_b70be616/01_raw.webp`, served 1600x1600, 142,262 bytes, sha256
+`9acb82f5a4654c2c23123eea1503b5e111671a58e62e16ac3fee0e02131e29ba`. Prompt
+`NERO/prompts/masters/master_shadow_blade.txt` at 2338 characters raw and 2330 flattened, sha1 `b70be616`, pulled at
+2,338 characters and confirmed before the paste, read back identical with an in-page SHA-1 match before one click, page
+`https://www.meta.ai/prompt/5d9eb2b3-bd8b-4fc1-b760-f6b3fc0c6828`. Drawn on its own lease, after the war_hammer draw and
+not sharing one with it.
+
+1. **The crown fix landed.** The two long horns are on the guard's hilt side, sweeping down along the hilt rod and
+   curving inward over it, with the dense crest of shorter curved spikes between them, and the rod passes between the
+   two horns while the blade leaves the guard on the opposite side. Draw 1 had the crown on the blade side.
+2. **One object.** Subject component 243,946 px, 99.9951 % of 243,958 ink px, box x 523-1075, y 39-1581; the other
+   eleven components total 12 px. No second blade, no stray piece, no figure.
+3. **Frame class TIGHT.** Margins 523 left, 524 right, 39 top, 18 bottom; subject 553 by 1543. Prep delivers 398 by
+   1024, aspect 0.3887, subject 350 by 976 at 24,24, margins 24 on all four sides, scale 0.63253. The prepped frame is
+   kept beside the raw as `prepped_shadow_blade.png`. The family slot holds the placed draw-1 master, sha256
+   `1c0822b8fe5790ccb96a902520473ab3c0d036d05ee5b4a60cf832e2b2ffa029`, and was not touched: prep ran with `--out`.
+4. **The blade has no point, and the prompt never asked for one.** The blade's top edge is a flat straight cut 118 px
+   wide at y 38 and the blade widens to 144 px where it meets the guard at y 700, so there is no taper anywhere on it.
+   Draw 1 tapered to 4 px of ink in its top row. The block's construction says "one long broad straight blade tapering
+   to a fine point ... the fuller ending near the tip in a small diamond shape", and the model's finish text carries
+   neither the taper nor the diamond: the generated prompt contains no "taper" at all. That is the prompt missing a part
+   the block states, not the drawing failing a sentence it was given, and it is the reason this sheet is a candidate and
+   not a master.
+5. **The hilt rod runs longer than the block's proportion.** From the guard's underside at y 1040 to the finial's top at
+   y 1440 is 400 px of the object's 1543, 0.26, against "about a fifth" in the block and 0.225 measured on the reference
+   (155 px of 690 on stage 1).
+6. **Everything else is in place.** A broad straight blade with no teeth, a black fuller channel with glowing red
+   fissures through the body, a shield-shaped openwork guard with side wings and pierced voids of irregular size and
+   shape, a red cross-shaped burst at the guard centre, and a small spiked finial at the rod's end. Colour: blade body
+   mean RGB (57,28,31), fissures mean (191,50,45), no violet-light pixels and no teal pixels anywhere, and 50 warm pixels
+   at (251,117,84) that are rim highlights rather than gold.
+7. **Not drawn a third time.** The two draws this family is allowed without asking are used, and point 4 is a wording
+   decision before it is a drawing one, so the third sheet waits on that.
