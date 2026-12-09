@@ -26,6 +26,40 @@ from key_and_validate import key_out, despill  # same keyer the stills use
 
 FRAME = 1024
 BASELINE = 968
+
+# Airborne is a property of the animation class, not of the row. It was a command-line flag, and on
+# 2026-12-09 two rows of the same class went in differently: soul_reaper FALL was assembled airborne and
+# shadow_blade FALL was assembled grounded, so one of them kept its vertical travel and the other had it
+# flattened onto the ground line by construction. No vertical judgement about a row is trustworthy while
+# the flag can differ between rows of a class.
+AIRBORNE_ANIMS = {"JUMP", "FALL"}
+GROUNDED_ANIMS = {"IDLE", "WALK", "RUN", "BLOCK", "HIT", "ATTACK_1", "ATTACK_2", "SPECIAL_ATTACK",
+                  "VICTORY", "DEATH", "GET_UP"}
+
+
+def airborne_for(anim, family=None, asked=False):
+    """Whether this row's feet leave the ground, from the animation class alone.
+
+    Refuses rather than defaulting: a row whose animation is not in the class table cannot be told
+    whether it is airborne, and a default is how a row picks up the wrong flag without anyone noticing.
+    An explicit --airborne that disagrees with the class is refused for the same reason.
+    """
+    a = (anim or "").upper()
+    if a in AIRBORNE_ANIMS:
+        derived = True
+    elif a in GROUNDED_ANIMS:
+        derived = False
+    else:
+        raise SystemExit(
+            f"refusing to assemble {family or ''} {anim}: the animation is not in the class table, so "
+            f"it cannot be told whether the row is airborne. Add it to AIRBORNE_ANIMS or GROUNDED_ANIMS "
+            f"in build_anim_sheets.py; there is no default.")
+    if asked and asked != derived:
+        raise SystemExit(
+            f"refusing to assemble {family or ''} {anim}: --airborne was asked for {asked} and the "
+            f"animation class says {derived}. Airborne is derived, not chosen per row.")
+    return derived
+
 CHAR_H = 900
 ALPHA_MIN = 24
 # The margin is headroom for the effects layer and it is also what keeps a frame off the
@@ -160,6 +194,7 @@ def main():
     ap.add_argument("--tier", default="t1")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    airborne = airborne_for(a.anim, a.family, asked=a.airborne or None)
 
     rows = []
     for spec in (a.raw or []):
@@ -259,7 +294,7 @@ def main():
         w = max(1, int(round(sub.width * scale)))
         h = max(1, int(round(sub.height * scale)))
         sub = sub.resize((w, h), Image.LANCZOS)
-        bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if a.airborne else 0)
+        bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if airborne else 0)
         left = FRAME // 2 - w // 2
         if bottom - h + 1 < MARGIN:
             # A frame this tall cannot sit above the baseline inside the margin. The old code clamped
@@ -306,7 +341,7 @@ def main():
                       "background": how, "split": method, "raws": [p for p, _ in rows],
                       "scales": sorted({r["scale"] for r in report}),
                       "family_scale": family_scale,
-                      "airborne": a.airborne, "out": out, "preview": prev,
+                      "airborne": airborne, "out": out, "preview": prev,
                       "written": not a.dry_run, "cells": report}, indent=1))
 
 

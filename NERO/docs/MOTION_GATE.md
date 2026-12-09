@@ -521,3 +521,28 @@ inside the normal spread. doom_axe and twin_fangs read 0.000 to 0.001 on every r
 On the redraw list from this measurement: shadow_blade IDLE, and void_spear IDLE less certainly. The row
 the user saw glowing, shadow_blade VICTORY, has no sheet in NERO/anim, so it stays unmeasurable in the
 table and cannot be checked until the sheet lands.
+
+## Airborne is derived from the animation class, and the centre-based reversal numbers on grounded rows are withdrawn, 2026-12-09 04:44
+
+Two rows of the same class were assembled differently: soul_reaper FALL went in airborne and shadow_blade
+FALL went in grounded. Airborne was a command-line flag, so the assembler planted every frame's lowest
+pixel on the ground line for one and kept the vertical travel for the other. That is a pipeline bug, not a
+measurement one, and it means no vertical judgement about any row was trustworthy while the flag could
+differ between rows of a class.
+
+Airborne is now derived from the animation class in build_anim_sheets.py. JUMP and FALL are airborne for
+every family; IDLE, WALK, RUN, BLOCK, HIT, ATTACK_1, ATTACK_2, SPECIAL_ATTACK, VICTORY, DEATH and GET_UP
+are grounded. An animation not in the table is refused rather than defaulted, and an explicit --airborne
+that disagrees with the class is refused too, so a row cannot pick up the wrong flag again.
+
+Withdrawn with it: the body-box centre reversal numbers on grounded rows. On a grounded row the assembler
+pins the feet to y=968 on every frame, so translation between frames is removed by construction and the
+centre cannot see a rise or a fall. The height series is the quantity that can, and it separates the rows
+cleanly: soul_reaper DEATH runs 898 down to 528, a figure going down; void_spear DEATH runs 941 to 937,
+which is not. Those centre numbers stay in the artifact as history and are not to be read as verdicts.
+
+Redraw list from this, in the order main set: shadow_blade FALL on height not trending down, void_spear
+DEATH on height not falling at all, shadow_blade JUMP because its bottom is pinned on every frame and so
+it never leaves the ground, then shadow_blade IDLE and void_spear IDLE for a weapon that glows when the
+rest of the family's does not. shadow_blade GET_UP is withdrawn from the list: its redraw rested on a
+centre number the assembler had flattened.
