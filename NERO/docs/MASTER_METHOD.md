@@ -951,6 +951,30 @@ and the commit says which files were rebuilt. The builder's final check (`check_
 makes that cheap: it refuses to finish while a frame prompt disagrees with its spec. It does not cover the effects and
 showcase prompts, which is why those are the two that drifted.
 
+## The class behind most redraws: a part the block states and the prompt never asks for
+
+Main's count on 2026-12-09, after six of the eight families had a placed master: the four drawings that took two or
+three tries are the four whose blocks had a sentence the prompt did not carry. Not four bad drawings. Four prompts that
+asked for less than their block described, so the sheet came back correct for what it was asked and wrong for what the
+family needed.
+
+It hides because it only goes one way. A prompt that carries a clause the drawing misses produces a visible defect; a
+prompt that drops a clause produces a confident sheet with no point, no tongues, no crest, and nobody looking at the
+picture can tell that anything was left out. The block still says the part is there, the record says the sheet passes,
+and the two are never compared.
+
+The sweep is mechanical and it is run before a family is drawn, not after a sheet comes back wrong. Take the block's
+construction sentence and check each noun a sheet can lose against that family's `finish` text in `weapon_model`:
+point, taper, tip, finial, spike, barb, tongue, notch, hook, diamond, gem, cord, ribbon, chain, cluster, pendant, fuller,
+window, collar, ferrule, pommel, grip, guard, blade, haft, hilt. Run it on all eight at once, because the same omission
+lands in different families and a pass that stops at the family in hand is how twin_fangs kept its missing point for a
+day while the same class was being fixed two files away.
+
+Two passes over that list on 2026-12-09 found different halves of it, which is the other reason to run it against the
+word list rather than from memory: the lane found twin_fangs' point and flame tongues, the foundation found twin_fangs'
+crest, war_claws' missing arm and its claw row's fingers, and war_hammer's flange, which was ruled a stated deviation
+rather than a lost part.
+
 ## A rule that names its own exemptions and prints them every run cannot quietly grow a third one
 
 The same idea arrived twice in one afternoon from two different problems, so it is written once here.

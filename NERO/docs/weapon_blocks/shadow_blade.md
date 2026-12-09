@@ -37,7 +37,8 @@ Identity test: one broad straight greatsword with an openwork winged guard, two 
   voids of varying size and shape, not four equal ovals. The one central diamond at the guard centre is a
   single object and stays..
 - Fuller diamond near the tip, one or two, UNSETTLED which.
-- Hilt rod: one, long and slender, about a quarter of the sword's total length. Measured 155 px of 690 on stage 1,
+- Hilt rod: one, long and slender, about a quarter of the sword's total length. The delivered master reads 0.13 bare and
+  0.19 with the finial, and that difference is a stated deviation, see the last section of this file. Measured 155 px of 690 on stage 1,
   0.225, and 400 px of 1543 on draw 2, 0.26, so a quarter, 0.25, sits inside both. Read, "Haft". The old block said "a short dark grip"; the measured rod is long and the old wording was wrong. A one-hand grip on that rod is the manifest's own holding rule, not read off the picture, and is UNMEASURED.
 - Diagonal red streaks in stage 3, UNSETTLED how many.
 
@@ -97,13 +98,19 @@ entry for shadow_blade that composes it point up, and the generic sentence no lo
 so no family is pulled toward its reference's orientation by default. The same sentence stopped asking for "its
 flame", which four of the eight families do not have: `FLAME` lists the three that do.
 
-**The crown is on a different side of the guard, and that is not orientation.** In the reference the crown sits on the
-**hilt** side, the rod rising up between the two horns. On this master the crown sits on the **blade** side, the blade
-rising between the horns, and the rod hangs clean below the guard. The block's horn sentence still describes the
-reference's arrangement ("carrying above it two long horns"), and it is left as written rather than moved to follow the
-drawing: which side the crown belongs on is a structural question, not a decorative count that follows the sheet, so it
-is main's to rule. Recorded as open in `NERO/weapons/shadow_blade/master_shadow_blade.json` and reported to main with
-the two crops read side by side.
+**The crown was on the wrong side of the guard on the first sheet, and the third sheet fixed it.** On draw 1 the crown
+sat on the **blade** side, the blade rising between the two horns and the rod hanging clean below the guard, where the
+reference puts the crown on the **hilt** side with the rod passing between the horns. The block's horn sentence still
+described the reference's arrangement, and it was left as written rather than moved to follow the drawing: which side the
+crown belongs on is a structural question, not a decorative count that follows the sheet, so it was main's to rule.
+
+Main ruled redraw, once, on 2026-12-09 at 4:47 pm: a master defines the family and this block generates eighty frame
+prompts and five effects, so a sheet the block contradicts would have every prompt fighting the drawing for good. A
+stated deviation is available when the sheet is the only place the difference lives; a difference that reaches the
+generated prompts is a redraw. The sentence was then written as geometry rather than as a direction on the page, the
+horns rise from the guard on the hilt side and the hilt rod passes between them and the blade leaves on the opposite
+side, and draw 3 carries exactly that. The delivered master is the first sheet of this family where the block, the
+model, the prompts and the drawing all say the same thing about the guard.
 
 ## Wording change: the blade's point, the fuller's diamond, and the rod's length
 
@@ -122,12 +129,47 @@ The rod's proportion changed in the same pass, from "about a fifth" to "about a 
 (155 px of 690 on stage 1), draw 2 measured 0.26 (400 px of 1543), and a quarter sits inside both, so the number the
 prompt carries is one the sheet can hit rather than one only the reference could.
 
+The delivered master does not hit it: see the deviation section below. The number stays a quarter, because a quarter is
+what the reference supports and a wording change does not move a drawing.
+
 The same class was checked across the other seven families on 2026-12-09, by comparing each block's construction quote
 against that family's finish text for the parts a sheet can lose: point, taper, tip, finial, spike, barb, tongue, notch,
 hook, diamond, gem, cord, ribbon, chain, cluster, pendant, fuller, window, collar, ferrule, pommel, grip, guard, blade,
-haft, hilt. twin_fangs had lost its blade's sharp point and its small flame tongues off the edge and the tip, and those
-were restored in the same pass. twinblade's model names neither the blade's point nor the pointed pommel its block
-carries; that is recorded here as a lower-confidence gap rather than changed, because its model text is a deliberate
-compression and its delivered master reads as the block describes. soul_reaper's "thin backward-swept barbs" are
-specified in the model as five measured teeth, which is the class ruling of 2026-12-09 and not a loss. doom_axe,
-void_spear, war_claws and war_hammer lost nothing.
+haft, hilt. Two passes ran that sweep and they found different halves of it.
+
+The lane's pass found twin_fangs' lost blade point and its small flame tongues off the edge and the tip, and restored
+them in the model, the block and the frame prompt. The foundation pass, run against the same word list, found four more:
+twin_fangs' beast head carried "a small crest" in the block and the model never asked for it; war_claws' gauntlet had no
+arm stated, so the prompt could not say which arm it is worn on, and its claw row did not say which fingers the three
+long claws leave; and war_hammer's second flared flange, which turned out to be a stated deviation rather than a lost
+part, ruled on the same afternoon. All four were in `weapon_model` and are in the rebuilt prompts.
+
+What the sweep leaves open is recorded rather than changed. twinblade's model names neither the blade's point nor the
+pointed pommel its block carries, and its model text is a deliberate compression whose delivered master reads as the
+block describes. soul_reaper's "thin backward-swept barbs" are specified in the model as five measured teeth, which is
+the class ruling of 2026-12-09 and not a loss, and the disagreement between the two is main's to settle. doom_axe and
+void_spear lost nothing.
+
+The class itself, why it hides, and the word list the sweep runs against are in `NERO/docs/MASTER_METHOD.md`, "The class
+behind most redraws: a part the block states and the prompt never asks for". Main's count of it, 2026-12-09: the four
+drawings that took two or three tries are the four whose blocks had a sentence the prompt did not carry.
+
+## Stated deviation on the delivered master: the rod is short of a quarter
+
+The block asks for a hilt rod of about a quarter of the sword's length. On the delivered master (`NERO/raws/shadow_blade/
+MASTER/paste_a7e5cf47/`) the bare rod below the crest runs 130 px of the object's 975, **0.13**, and the rod plus the
+spiked finial 193 px, **0.19**. Draw 2 read 0.09 and 0.18 by the same two measures, so the drawing did not move when the
+number in the text did.
+
+Main ruled on 2026-12-09 at 4:57 pm that the rod stays as a stated deviation: a wording change does not move the
+drawing, and the rod was not what the third draw was for. So nothing in the text changed for it. The block and
+`weapon_model` still ask for about a quarter, because a quarter is what the reference measures, 0.225, and the record
+carries the difference in the same voice as the void_spear blooms and the war_hammer flange.
+
+**The ground is not white, and prep is what makes that not matter.** The raw's corners read (248,248,248) with a faint
+texture across the sheet, where draws 1 and 2 came back on plain white, and it is the first non-white ground in this
+family. It arrived with 409 stray components against draw 1's 18 and draw 2's 11. None of it reached the delivered frame:
+measured there, 0 pixels above alpha 24 sit outside the subject box, the resize took 409 components to 30, and the clean
+path whitened the last four, all of them in the finial's shadow. Recorded because a later sheet in this family cannot
+assume the ground comes back white, and because a ground that keys cleanly is a fact about prep rather than about the
+drawing.

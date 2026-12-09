@@ -4,70 +4,80 @@
  "taken_at": "2026-12-09",
  "master": {
   "path": "NERO/weapons/shadow_blade/master_shadow_blade.png",
-  "sha256": "1c0822b8fe5790ccb96a902520473ab3c0d036d05ee5b4a60cf832e2b2ffa029",
+  "sha256": "0645fb7bb11b7b925950dd964083ed0664d626bc117c6fdcf48991eba2fccaca",
   "size": [
-   374,
+   343,
    1024
   ],
-  "mode": "RGBA"
+  "mode": "RGBA",
+  "note": "the clean copy: the prepped frame with four specks whitened, all four in the finial's shadow at the bottom of the sheet. The frame as prep delivered it is kept beside the raw as NERO/raws/shadow_blade/MASTER/paste_a7e5cf47/prepped_shadow_blade.png, and the gate passes on both"
  },
  "source_raw": {
-  "path": "NERO/raws/shadow_blade/MASTER/paste_65958a93/01_raw.png",
-  "sha256_webp": "2ead1c96b07e7c3d02fb14447f77677d0ddb3254b430f60b963cc4810e8f80c3",
-  "bytes": 147804,
+  "path": "NERO/raws/shadow_blade/MASTER/paste_a7e5cf47/01_raw.webp",
+  "sha256_webp": "7f0f2be79d614ef535035a924e94888ac056327c55b4126ad78f30675fc13d1d",
+  "bytes": 162190,
   "served_size": [
    1600,
    1600
+  ],
+  "kept_beside_it": [
+   "01_raw.png",
+   "01_raw_rgba.png",
+   "prepped_shadow_blade.png",
+   "prepped_shadow_blade.fit.json",
+   "preview900.png"
   ]
  },
- "drawn_from": "NERO/prompts/masters/master_shadow_blade_as_drawn.txt, 2097 characters raw and 2089 flattened, sha1 65958a93, read back identical on a fresh page load with an in-page SHA-1 match before one click, page https://www.meta.ai/prompt/6c26cee9-ee1b-4c15-8f95-ff1686e51367",
- "why_this_draw": "the family's master draw on the weapon-alone route, the first from the block with the crown counts withdrawn and the crests stated as mirror-identical rather than symmetric. No side clause by design: the blade mirrors onto itself at 0.969",
+ "drawn_from": "NERO/prompts/masters/master_shadow_blade.txt, 2452 characters raw and 2444 flattened, sha1 a7e5cf47, read back identical with an in-page SHA-1 match before one click, page https://www.meta.ai/prompt/391b0204-eec3-4f9b-8637-4eb442547dae. The prompt in the tree today still flattens to sha1 a7e5cf47, so the text that drew this sheet is the text the tree carries",
+ "why_this_draw": "the third sheet of the family, ordered by main after draw 1's crown and draw 2's missing point were read side by side. It is the first sheet drawn from the prompt that carries both the blade's taper and the fuller's diamond and the crown sentence as a relation between the weapon's parts",
  "canvas": {
   "size": [
-   374,
+   343,
    1024
   ],
-  "aspect": 0.36523,
+  "aspect": 0.33496,
   "long_edge_px": 1024,
-  "scale": 0.627249,
+  "scale": 0.616941,
   "margins": {
    "left": 24,
    "right": 24,
    "top": 24,
-   "bottom": 24
+   "bottom": 25
   },
   "subject_px": [
-   326,
-   976
+   295,
+   975
   ],
-  "subject_share_of_canvas_height": 0.953,
+  "subject_share_of_canvas_height": 0.9521,
   "raw_box": [
-   540,
-   23,
-   1059,
-   1578
+   564,
+   16,
+   1041,
+   1597
   ],
-  "raw_box_aspect": 0.33419,
+  "raw_box_aspect": 0.30215,
   "raw_edge_gaps_px": {
-   "left": 540,
-   "top": 23,
-   "right": 540,
-   "bottom": 21
+   "left": 564,
+   "top": 16,
+   "right": 558,
+   "bottom": 2
   },
   "raw_tight": true,
   "fit_record": "NERO/weapons/shadow_blade/master_shadow_blade.fit.json",
-  "note": "the raw is tight, not clipped: 23 px above the point and 21 px below the finial, so nothing was lost and the fit had only to rescale. The canvas aspect is 0.3652 against the raw box's 0.3342 because the 24 px margin is added to both sides of a narrow object"
+  "note": "the raw is tight at the bottom: 2 px between the finial's shadow and the sheet's edge, against 16 px above the point. Nothing is cut off, the finial and its shadow are whole, and the fit had only to rescale and add the 24 px floor. The canvas aspect is 0.3350 against the raw box's 0.3022 because the margin is added to both sides of a narrow object"
  },
  "components": {
-  "on_the_raw": 5,
-  "weapon_px": 253189,
-  "ink_px": 253195,
-  "weapon_share_of_ink": 0.999976,
-  "debris_components": 4,
-  "debris_px": 6,
-  "debris_inside_subject_box_px": 6,
-  "on_the_prepped_frame": 1,
-  "note": "the weapon is one component: blade, fuller, guard, crown, horns, crest spikes, hilt rod and finial. The four debris components total 6 px and none survives the resize, so no cleaning step was needed"
+  "on_the_raw": 410,
+  "weapon_px": 240202,
+  "ink_px": 251033,
+  "weapon_share_of_ink": 0.956854,
+  "debris_components": 409,
+  "debris_px": 10831,
+  "debris_inside_subject_box_px": 3937,
+  "on_the_prepped_frame": 30,
+  "on_the_delivered_frame": 1,
+  "figure_px": 90875,
+  "note": "409 debris components is the most this family has carried: draw 1 had 18 at 4 px, draw 2 had 11 at 12 px. They come from the ground, not from the drawing. Prep's resize took them from 409 to 30 and the clean path took the last four, so the delivered frame is one component"
  },
  "side": {
   "declared_side": null,
@@ -83,37 +93,49 @@
  },
  "stated_deviations": [
   {
-   "what": "the sheet in the slot carries the crown on the blade side of the guard, the blade passing between the two horns, where the reference and the block put the crown on the hilt side with the rod passing between them",
-   "ruling": "main, 2026-12-09 4:47 pm: redraw, once. Not a stated deviation, because a master defines the family and this block generates eighty frame prompts and five effects: a sheet the block contradicts would have every prompt fighting the drawing for good. A stated deviation is available when the sheet is the only place the difference lives",
-   "what_changed_in_the_text": "the block, weapon_model and the weapon manifest now state the arrangement as a relation between the weapon's parts rather than a direction on the page: the horns are on the guard's hilt side, the hilt rod passes between them, and the blade leaves the guard on the opposite side. The 80 frame prompts, the 5 effects prompts, the master prompt and the generated component breakdown were rebuilt from those words",
-   "fallback": "if the redraw returns the crown on the blade side again, main takes it as a stated deviation rather than spending a third draw, because at that point the sentence is not what is failing",
-   "recorded": "NERO/docs/weapon_blocks/shadow_blade.md, 'Wording change: the hilt's sentence, and a reference drawn point down'"
+   "what": "the hilt rod below the crown runs 130 px of the object's 975, 0.13 bare, and 193 px, 0.19 with the spiked finial, where the block asks for about a quarter and the reference measures 0.225 (155 px of 690 on stage 1). Draw 2 read 0.09 and 0.18 by the same two measures, so the sheet stayed where it was while the number in the text moved",
+   "ruling": "main, 2026-12-09 4:57 pm: the rod stays as a stated deviation. A wording change does not move the drawing, and this was not the thing the draw was for",
+   "what_changed": "nothing in the text. The block still asks for about a quarter and weapon_model still carries it, because the number the prompt asks for is the one the reference supports. This entry is the record of the difference, in the same voice as the void_spear blooms and the war_hammer flange",
+   "recorded": "NERO/docs/weapon_blocks/shadow_blade.md, 'Stated deviation on the delivered master: the rod is short of a quarter'"
+  },
+  {
+   "what": "the ground is not white. The raw's corners read (248,248,248) with a faint texture across the sheet, where draws 1 and 2 came back on plain white. It is the first non-white ground in this family and it arrived with 409 stray components",
+   "ruling": "recorded by main's order of 2026-12-09 4:57 pm. Not a defect in the master: nothing reached the delivered frame",
+   "what_it_cost": "prep is what makes it not matter. Measured on the delivered frame there are 0 pixels above alpha 24 outside the subject box, and the clean path whitened the four specks that survived the resize. The line is here because a later sheet in this family cannot assume the ground comes back white, and because a ground that keys cleanly is a fact about prep, not about the drawing",
+   "recorded": "NERO/docs/weapon_blocks/shadow_blade.md, the same section, last paragraph"
   }
  ],
- "checks": "NERO/tools/master_check.py --frame NERO/weapons/shadow_blade/master_shadow_blade.png: PASS. Edge margins 24/24/24/24 px, clear of the 8 px floor; 1 component, figure 100876 px at 26.3 percent of the canvas; subject box height 976 px at 95.3 percent of the canvas height, with 24 px above and below; border ring 100 percent white. Handedness: SKIP, no declared side. The prompt set gate passes: 560 frame prompts checked against their spec with 0 mismatches, 160 derived heads with 0 mismatches",
+ "checks": "NERO/tools/master_check.py --frame NERO/weapons/shadow_blade/master_shadow_blade.png: PASS. Edge margins 24/24/24/25 px, clear of the 8 px floor; 1 component, figure 90,875 px at 25.9 percent of the canvas; subject box height 975 px at 95.2 percent of the canvas height, with 24 px above it and 25 px below. The same gate on the prepped frame as prep delivered it also passes, at 30 components, with four specks under the 200 px second-object floor named and whitened in the clean copy. Handedness: SKIP, no declared side. The prompt set gate passes: 560 frame prompts checked against their spec with 0 mismatches, 160 derived heads with 0 mismatches",
  "supersedes": {
-  "previous_master": "NERO/weapons/shadow_blade/master_shadow_blade_prev_4af7c022.png",
-  "previous_sha256": "4af7c0220250b36a900c2bfe484c017e764eeaff8514a1febc0c69930528f08e",
-  "previous_origin": "the approved family master from commit 3b556bd3, with no raw in this tree: it was delivered before the weapon-alone master route existed, so there is no draw record to inherit",
-  "why": "main's order of 2026-12-09 4:42 pm: gate and place the prepped shadow_blade frame with the other three. The previous master is kept in the tree under its own hash rather than deleted, so the earlier state stays auditable"
+  "previous_master": "NERO/weapons/shadow_blade/master_shadow_blade_prev_1c0822b8.png",
+  "previous_sha256": "1c0822b8fe5790ccb96a902520473ab3c0d036d05ee5b4a60cf832e2b2ffa029",
+  "previous_record": "NERO/weapons/shadow_blade/master_shadow_blade_prev_1c0822b8.json",
+  "previous_was": "draw 1, which passed the fit, the gate and the prompt set and failed the block's crown sentence: it carried the crown on the blade side of the guard",
+  "why": "main's order of 2026-12-09 4:57 pm: gate and place draw 3 over draw 1, because it is both defects gone in one sheet. Draw 1 is kept under its own hash rather than deleted, so the earlier state stays auditable"
  },
  "unverified": [
-  "the parts read as present (broad straight blade, fuller with red fissures, openwork winged guard with a red cross burst, two horns with a crest of shorter spikes, long hilt rod with a spiked finial) is an eye read of the frame at full size, not a measurement. What was measured is the component count, the box, the margins and the gate",
-  "no measure separates this sheet's crown side from the reference's: that finding is an eye read of two crops and is recorded as such"
+  "the parts read as present (a broad straight blade tapering to a point, the diamond recess under the point with the fuller running down from it, the crown on the guard's hilt side with the rod passing between the horns, the shield-shaped openwork guard with side wings, the red cross-shaped burst at its centre, and the small spiked finial) is an eye read of four crops at 3x and 4x plus the lane's region read, not a measurement. What was measured is the blade's width by row, the component count, the box, the margins and the gate",
+  "no measure separates this sheet's crown side from the reference's: that finding is an eye read of crops and is recorded as such"
  ],
  "related": {
   "block": "NERO/docs/weapon_blocks/shadow_blade.md",
-  "read": "NERO/docs/MASTER_READS.md, 'Region read: shadow_blade weapon master draw 1'",
+  "read": "NERO/docs/MASTER_READS.md, 'Region read: shadow_blade weapon master draw 3, the blade with a point'",
   "fit_tool": "NERO/tools/prep_weapon_master.py",
   "gate_tool": "NERO/tools/master_check.py"
  },
- "redraw_owed": {
-  "ordered_by": "main, 2026-12-09 4:47 pm and 4:53 pm",
-  "how_many": "one more, and it is the third sheet of the family",
-  "what_it_must_show": "the crown on the guard's hilt side with the hilt rod passing between the horns and the blade leaving on the opposite side, which draw 2 delivered, and the blade tapering to a fine point with the fuller ending near the tip in a small diamond shape, which draw 2 lost",
-  "why_the_slot_stays_on_draw_1": "draw 1 has the better blade and the wrong crown, draw 2 the right crown and no point. Main's ruling of 2026-12-09 4:53 pm: the slot stays on the sheet with the better blade and the record says a third sheet is owed with both",
-  "prompt": "NERO/prompts/masters/master_shadow_blade.txt, rebuilt from build_master_prompts.py after the taper and the fuller's diamond went into weapon_model",
-  "then": "prep, gate with master_check, place as the family master, keep draw 1 under its raw's name"
+ "redraw_owed": null,
+ "redraw_owed_note": "none. Draw 3 delivered both the crown on the hilt side and the blade's point with the fuller's diamond, which is what the third sheet was owed, and it is in the slot",
+ "blade_width_by_row": {
+  "measured_on": "the delivered frame, ink above alpha 24",
+  "rows": {
+   "29": 8,
+   "44": 20,
+   "60": 32,
+   "84": 48,
+   "120": 66,
+   "200": 73
+  },
+  "note": "the point tapers from nothing to 8 px at row 29 and 48 px at row 84, where draw 2 began as a flat 118 px edge. The rows above 24 are the top margin and carry no ink"
  },
  "candidates": [
   {
@@ -121,13 +143,14 @@
    "prepped_frame": "NERO/raws/shadow_blade/MASTER/paste_b70be616/prepped_shadow_blade.png",
    "drawn_from": "NERO/prompts/masters/master_shadow_blade_as_drawn_b70be616.txt, 2338 characters, sha1 b70be616, page https://www.meta.ai/prompt/5d9eb2b3-bd8b-4fc1-b760-f6b3fc0c6828",
    "placed": false,
-   "ruling": "main, 2026-12-09 4:53 pm: do not place it. The slot stays on draw 1",
-   "what_it_fixed": "the crown moved to the guard's hilt side, the rod passing between the two horns and the blade leaving on the opposite side, so the sentence that was written the same afternoon landed on the first draw that carried it",
-   "what_it_lost": "the blade's point. The top edge is a flat straight cut 118 px wide at y 38, widening to 144 px where the blade meets the guard, so there is no taper anywhere on it. Draw 1 tapered to 4 px of ink in its top row. The block states 'tapering to a fine point ... the fuller ending near the tip in a small diamond shape' and the model carried neither, so the prompt never asked for the point: this is the clean demonstration of a prompt that dropped a part the block still had",
-   "second_difference": "the hilt rod runs 400 px of the object's 1543, 0.26, against 'about a fifth' in the block and 0.225 measured on the reference. Recorded, not treated as a defect: it is a proportion on a sheet that is not being placed",
-   "why_it_is_kept": "it is the evidence for the class, and it is the only sheet that shows the crown sentence landing",
+   "ruling": "main, 2026-12-09 4:53 pm: do not place it. The slot stays on draw 1, and then on draw 3",
+   "what_it_fixed": "the crown moved to the guard's hilt side, the rod passing between the two horns and the blade leaving on the opposite side, so the sentence written the same afternoon landed on the first draw that carried it",
+   "what_it_lost": "the blade's point. The top edge is a flat straight cut 118 px wide at y 38, widening to 144 px where the blade meets the guard, so there is no taper anywhere on it. Draw 1 tapered to 4 px of ink in its top row. The block states 'tapering to a fine point ... the fuller ending near the tip in a small diamond shape' and the model carried neither, so the prompt never asked for the point: the clean demonstration of a prompt that dropped a part the block still had",
+   "second_difference": "the hilt rod ran 400 px of the object's 1543, 0.26, against the quarter the block asks for and 0.225 on the reference. Recorded, not treated as a defect: it is a proportion on a sheet that is not being placed",
+   "what_draw_3_did": "kept the crown where draw 2 put it and brought the point back, so both differences this entry records are closed on the delivered sheet",
+   "why_it_is_kept": "it is the evidence for the class, and it is the only sheet that shows the crown sentence landing on its first draw",
    "read": "NERO/docs/MASTER_READS.md, 'Region read: shadow_blade weapon master draw 2, the crown on the hilt side'"
   }
  ],
- "state_of_the_slot": "the slot holds draw 1, which passes the fit, the gate and the prompt set and fails the block's crown sentence. It is the sheet with the better blade, kept by main's order rather than by a check"
+ "state_of_the_slot": "the slot holds draw 3, which passes the fit, the gate and the prompt set, carries the crown on the guard's hilt side with the rod passing between the horns, and carries the blade's point with the fuller's diamond under it. One stated deviation: the rod is 0.13 bare and 0.19 with the finial against the quarter the block asks for. The sheet before it, draw 1, is kept under its hash"
 }

@@ -1,51 +1,52 @@
 {
   "family": "shadow_blade",
-  "raw": "NERO/raws/shadow_blade/MASTER/paste_65958a93/01_raw.png",
+  "raw": "NERO/raws/shadow_blade/MASTER/paste_a7e5cf47/01_raw.webp",
   "master": "NERO/weapons/shadow_blade/master_shadow_blade.png",
   "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
-  "scale": 0.627249,
+  "scale": 0.616941,
   "canvas": [
-    374,
+    343,
     1024
   ],
-  "canvas_aspect": 0.36523,
-  "raw_box_aspect": 0.33419,
+  "canvas_aspect": 0.33496,
+  "raw_box_aspect": 0.30215,
   "long_edge_px": 1024,
   "margin_required_px": 24,
   "margins": {
     "left": 24,
     "right": 24,
     "top": 24,
-    "bottom": 24
+    "bottom": 25
   },
   "raw_box": [
-    540,
-    23,
-    1059,
-    1578
+    564,
+    16,
+    1041,
+    1597
   ],
   "raw_size": [
     1600,
     1600
   ],
   "subject_measured": "largest connected component of the ink mask (alpha > 24), not every ink pixel",
-  "components": 5,
-  "subject_ink_px": 253189,
-  "subject_ink_share": 0.999976,
-  "ink_px": 253195,
-  "debris_components": 4,
-  "debris_px": 6,
-  "debris_inside_box_px": 6,
+  "components": 410,
+  "subject_ink_px": 240202,
+  "subject_ink_share": 0.956854,
+  "ink_px": 251033,
+  "debris_components": 409,
+  "debris_px": 10831,
+  "debris_inside_box_px": 3937,
   "subject_edge_gap_px": {
-    "left": 540,
-    "top": 23,
-    "right": 540,
-    "bottom": 21
+    "left": 564,
+    "top": 16,
+    "right": 558,
+    "bottom": 2
   },
   "raw_tight": true,
   "subject_share_floor": 0.9,
   "subject_px": [
-    326,
-    976
-  ]
+    295,
+    975
+  ],
+  "clean_copy": "whitened with master_check --write-clean: four specks under the 200 px second-object floor, 12, 10, 8 and 7 px, all in the finial's shadow at the bottom of the sheet"
 }
