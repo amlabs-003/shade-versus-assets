@@ -79,3 +79,17 @@ every other shadow_blade row came back with the black blade.
 Held, not accepted: VICTORY, because the weapon came back as a glowing violet energy blade where every other
 shadow_blade row came back with the black blade and thin rim. It is redrawn only after the prompts carry a
 weapon identity lock, and it goes behind DEATH and FALL in the queue.
+
+## The drawing procedure from 2026-12-09, after the reference test
+
+Frame 1 of a row is drawn prompt-only. Every frame after it attaches the row's frame 1 to the send, so the
+model has the row's own first frame in front of it rather than a description of it. The test that settled
+this is in `NERO/manifests/reference_test_2026-12-09/`: the same request with and without the attachment,
+where the attachment carried the legs, the boots, the cloth and the rim light and the unattached send drew a
+different character on a different canvas.
+
+To attach a frame: click Add attachment in the composer, which opens an Add media and files dialog, and
+upload to the Click to browse target with the browser's upload-file action. The hidden file input is not in
+the accessibility tree, so the dialog's browse button is the target that works.
+
+The method applies forward from here and to the redraws. It does not license redrawing accepted rows.
