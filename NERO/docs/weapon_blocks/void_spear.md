@@ -46,7 +46,25 @@ Identity test: a narrow spire blade with a lit diamond window, a filigree collar
   currently right. The block moved, the drawing did not fail it. Recorded 2026-12-09 on main's ruling.
 - Thorns on the vine: small and frequent, UNSETTLED how many: read, "Haft".
 - Flame coil loops: two or three, UNSETTLED which: read, "Ribbons".
-- Butt: hidden in the flame coil over the lowest ten percent of the sheet, UNSETTLED: read, "Ferrule or butt".
+- Butt: the ferrule is not hidden on the delivered master. The flame coil's lowest loop ends just above the ferrule's collar and the whole ferrule sits in clear view below it. Measured, not read: see "The ferrule, measured from the master" below.
+
+## The ferrule, measured from the master
+
+The reference read left the butt UNSETTLED ("hidden in the flame coil over the lowest ten percent of the sheet"). On the delivered master it is not hidden. Measured on `raws/void_spear/MASTER/paste_std_c98e576b/01_raw.png`, read at 4x over the box 700,1380 to 1010,1600, in master pixels on the 1600 canvas, plus or minus 3 px:
+
+- **collar**: a banded silver-steel socket closing the haft's end, 40 px across and 15 px tall, so 1.8 times the haft's own width of 22 px. Two or three ring steps, the lowest wider than the haft.
+- **crown**: a ring of short straight spikes radiating outward and slightly downward from the collar, about a dozen of them, unevenly spaced and unevenly long. Overall 90 px across and 43 px tall: 4 times the haft's width and 2 times the collar's. The longest spikes reach about 30 px beyond the collar's edge.
+- **spire**: below the crown the ferrule continues as a tapering spike, banded at its base, 60 px from the crown's underside to the point and 20 px across at the base, ending in a fine point. It is the lowest point of the weapon.
+- **whole assembly**: 106 px from the top of the collar to the tip, about 7 per cent of the spear's length and 4.8 times the haft's width.
+- **material**: desaturated steel with the shadow side faintly violet. No gold, no violet enamel, no glow of its own.
+
+What a draw must meet, and these are the only rules that matter on this part:
+
+1. The ferrule is drawn at the haft's end in every frame, and the spire's point is the lowest point of the weapon. A plain flat butt cap is already forbidden above; a bare haft end is the same failure.
+2. All three parts are present or the frame has not drawn the ferrule: collar, crown of spikes, tapering spire. A cone with no crown is not this ferrule, and a crown with no spire is not either.
+3. Where the flame coil sits over the haft's lowest section, the coil stays translucent and the steel reads through it. The loops pass in front of the haft above the collar and never in front of the spire. A frame whose pose brings the coil down over the ferrule shows the crown and the spire through the coil's glow, not a violet blob where the ferrule should be.
+
+No frame has been checked against this description yet. It is the reference the frame check is ordered against, and it is written from the master rather than from the reference sheet because the master is the thing the frames are supposed to match.
 
 ## Stated deviations on the delivered master
 

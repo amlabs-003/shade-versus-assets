@@ -328,3 +328,27 @@ JUMP 6, FALL 4, GET_UP 5 including the f03 redraw.
 
 Parked, not cancelled, and owed whenever Main lifts the hold: the four hand redraws (JUMP f01 and f06, FALL f01 and f03,
 rear hand off the haft), then DEATH six, VICTORY six, then twin_fangs.
+
+### void_spear triage answered, and the ferrule described, 2026-12-10 01:50
+
+Main lifted the hold on a changed plan: normalise first, measure again, redraw only what is still wrong, and asked for a
+list before anything was touched. The list went back at 01:47. What it rests on:
+
+- **No raw frame in this family is clipped.** The clip gate's own 2 px rule run over all 87 raws in
+  `NERO/raws/void_spear/*/` returns zero clipped frames, and the committed sheets are clean at the same gate on all 13
+  rows. The clip failures recorded in `triage_void_spear.json` are stale: those rows were re-pasted after that record.
+- **Eleven rows are scale and ground-lock only** (WALK, VICTORY, FALL, JUMP, HIT, GET_UP, BLOCK, ATTACK_2,
+  SPECIAL_ATTACK, and ATTACK_1 and DEATH with a re-take first). IDLE is a master-derived build, not a redraw, and RUN
+  stays closed because he accepted the withdrawal.
+- **The weapon-extent normalisation is dropped on Main's ruling.** A foreshortened spear is genuinely shorter on screen,
+  so scaling each row to the master's weapon proportion would stretch the weapon against the hands holding it. The
+  pose-invariant reference is the figure's own scale. The extent measure stays as a report, not a gate.
+- **The ground line is not in dispute.** Every declaration in the tree is 968 (`animation_set_spec.md`,
+  `limb_spec.SOLE_Y`, `audit_row.BASELINE`, `hand_locator.BASELINE`), my instrument uses 968, and the committed sheets
+  read 966 to 968 at alpha thresholds from 16 to 240 on every row except JUMP's airborne apex and FALL f01 at 964. The
+  raws carry no ground line at all, their bottom margins run 37 to 183 px, so any feet finding taken on a raw is a
+  property of the paste that had not happened yet.
+
+The ferrule is now described in `NERO/docs/weapon_blocks/void_spear.md` from the delivered master, which settles the
+UNSETTLED butt line: the flame coil ends above the collar and the ferrule is in clear view, not hidden. Numbers and the
+three draw rules are there. No frame has been checked against it yet; that check follows the re-paste.
