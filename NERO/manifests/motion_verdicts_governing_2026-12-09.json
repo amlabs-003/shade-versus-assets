@@ -1,7 +1,7 @@
 {
- "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the body mask with the weapon removed, on frames aligned to the body silhouette by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
- "measure": "band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only",
- "instrument_commit": "e3d20afe",
+ "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the full silhouette with the weapon in it, on frames aligned by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
+ "measure": "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked",
+ "instrument_commit": "529bc438",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -19,43 +19,42 @@
    "class": "idle",
    "passes": false,
    "unjudged_checks": [
-    "head",
-    "shoulder"
+    "head"
    ],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 28.6,
-    "reversals": 1,
+    "worst_step_px": 27.2,
+    "reversals": 2,
     "figure_height_px": 1151,
     "unavailable_frames": [],
     "occluded_frames": []
    },
    "legs": {
-    "worst_step_px": 67.0,
-    "reversals": 3,
+    "worst_step_px": 66.0,
+    "reversals": 1,
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 150.3,
+    "slide_px": 152.3,
     "limit_px": 37.2,
     "length_px": 149,
     "length_from": "this row, frames with one contact group"
    },
    "align_shift_px": [
-    -19,
+    -18,
     19,
-    -31,
+    -29,
     0,
-    4,
-    1
+    6,
+    -1
    ],
    "checks": [
     {
      "band": "legs",
      "kind": "step",
-     "value_px": 67.0,
+     "value_px": 66.0,
      "max_px": 6.9,
      "fraction": 0.006,
      "figure_height_px": 1151,
@@ -65,7 +64,7 @@
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 28.6,
+     "value_px": 27.2,
      "max_px": 6.9,
      "fraction": 0.006,
      "figure_height_px": 1151,
@@ -85,17 +84,15 @@
     {
      "band": "shoulder",
      "kind": "reversals",
-     "unjudged": true,
-     "pass": null,
-     "contaminated_frames": [
-      2
-     ],
-     "reason": "the band's mass left the row median by more than 20 percent on frames 2, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "same as the head: the breath carries the shoulder with it"
     },
     {
      "band": "ground contact",
      "kind": "foot_slide",
-     "value_px": 150.3,
+     "value_px": 152.3,
      "max_px": 37.2,
      "foot_len_px": 149,
      "foot_len_from": "this row, frames with one contact group",
@@ -114,8 +111,7 @@
     }
    },
    "unjudged": [
-    "head",
-    "shoulder"
+    "head"
    ]
   },
   "anim_doom_axe_IDLE_6x1024_v02.png": {
@@ -126,43 +122,42 @@
    "class": "idle",
    "passes": false,
    "unjudged_checks": [
-    "head",
-    "shoulder"
+    "head"
    ],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 6.9,
+    "worst_step_px": 8.9,
     "reversals": 0,
     "figure_height_px": 1151,
     "unavailable_frames": [],
     "occluded_frames": []
    },
    "legs": {
-    "worst_step_px": 8.1,
+    "worst_step_px": 7.1,
     "reversals": 0,
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 10.9,
+    "slide_px": 12.9,
     "limit_px": 21.5,
     "length_px": 86,
     "length_from": "this row, frames with one contact group"
    },
    "align_shift_px": [
-    -8,
-    -6,
+    -12,
+    -7,
     0,
-    7,
+    5,
     11,
-    -8
+    -7
    ],
    "checks": [
     {
      "band": "legs",
      "kind": "step",
-     "value_px": 8.1,
+     "value_px": 7.1,
      "max_px": 6.9,
      "fraction": 0.006,
      "figure_height_px": 1151,
@@ -172,11 +167,11 @@
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 6.9,
+     "value_px": 8.9,
      "max_px": 6.9,
      "fraction": 0.006,
      "figure_height_px": 1151,
-     "pass": true,
+     "pass": false,
      "reason": "the body's weight does not shift in an idle"
     },
     {
@@ -186,25 +181,22 @@
      "pass": null,
      "contaminated_frames": [
       3,
-      4,
-      6
+      4
      ],
-     "reason": "the band's mass left the row median by more than 20 percent on frames 3, 4, 6, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
+     "reason": "the band's mass left the row median by more than 20 percent on frames 3, 4, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "shoulder",
      "kind": "reversals",
-     "unjudged": true,
-     "pass": null,
-     "contaminated_frames": [
-      6
-     ],
-     "reason": "the band's mass left the row median by more than 20 percent on frames 6, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "same as the head: the breath carries the shoulder with it"
     },
     {
      "band": "ground contact",
      "kind": "foot_slide",
-     "value_px": 10.9,
+     "value_px": 12.9,
      "max_px": 21.5,
      "foot_len_px": 86,
      "foot_len_from": "this row, frames with one contact group",
@@ -223,8 +215,7 @@
     }
    },
    "unjudged": [
-    "head",
-    "shoulder"
+    "head"
    ],
    "main_decision": {
     "on": "2026-12-09",
@@ -235,33 +226,30 @@
    }
   },
   "anim_doom_axe_IDLE_6x1024_v03.png": {
-   "result": "pass",
+   "result": "fail",
    "family": "doom_axe",
    "animation": "IDLE",
    "frames": 6,
    "class": "idle",
-   "passes": true,
-   "unjudged_checks": [
-    "head",
-    "shoulder"
-   ],
+   "passes": false,
+   "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 5.1,
+    "worst_step_px": 4.0,
     "reversals": 0,
     "figure_height_px": 1150,
     "unavailable_frames": [],
     "occluded_frames": []
    },
    "legs": {
-    "worst_step_px": 5.9,
+    "worst_step_px": 6.4,
     "reversals": 0,
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 7.3,
+    "slide_px": 6.3,
     "limit_px": 22.2,
     "length_px": 89,
     "length_from": "this row, frames with one contact group"
@@ -269,16 +257,16 @@
    "align_shift_px": [
     4,
     0,
-    -15,
-    2,
-    -10,
+    -14,
+    1,
+    -11,
     6
    ],
    "checks": [
     {
      "band": "legs",
      "kind": "step",
-     "value_px": 5.9,
+     "value_px": 6.4,
      "max_px": 6.9,
      "fraction": 0.006,
      "figure_height_px": 1150,
@@ -288,7 +276,7 @@
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 5.1,
+     "value_px": 4.0,
      "max_px": 6.9,
      "fraction": 0.006,
      "figure_height_px": 1150,
@@ -298,27 +286,23 @@
     {
      "band": "head",
      "kind": "reversals",
-     "unjudged": true,
-     "pass": null,
-     "contaminated_frames": [
-      5
-     ],
-     "reason": "the band's mass left the row median by more than 20 percent on frames 5, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "a breath goes out and comes back, which is one direction change"
     },
     {
      "band": "shoulder",
      "kind": "reversals",
-     "unjudged": true,
-     "pass": null,
-     "contaminated_frames": [
-      5
-     ],
-     "reason": "the band's mass left the row median by more than 20 percent on frames 5, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
+     "value": 4,
+     "max": 1,
+     "pass": false,
+     "reason": "same as the head: the breath carries the shoulder with it"
     },
     {
      "band": "ground contact",
      "kind": "foot_slide",
-     "value_px": 7.3,
+     "value_px": 6.3,
      "max_px": 22.2,
      "foot_len_px": 89,
      "foot_len_from": "this row, frames with one contact group",
@@ -336,10 +320,7 @@
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
    },
-   "unjudged": [
-    "head",
-    "shoulder"
-   ]
+   "unjudged": []
   },
   "anim_doom_axe_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -350,41 +331,41 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 8.5,
+    "worst_step_px": 16.5,
     "reversals": 0,
     "figure_height_px": 1151,
     "unavailable_frames": [],
     "occluded_frames": []
    },
    "legs": {
-    "worst_step_px": 9.6,
-    "reversals": 0,
+    "worst_step_px": 16.6,
+    "reversals": 3,
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 26.9,
+    "slide_px": 36.9,
     "limit_px": 22.5,
     "length_px": 90,
     "length_from": "family doom_axe median, borrowed: this row has no single-contact frame"
    },
    "align_shift_px": [
-    16,
-    17,
-    -1,
-    -12,
-    -10,
-    8,
+    7,
+    9,
+    1,
+    -17,
+    -5,
+    0,
     5,
-    0
+    -8
    ],
    "checks": [
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 8.5,
+     "value_px": 16.5,
      "max_px": 69.1,
      "fraction": 0.06,
      "figure_height_px": 1151,
@@ -394,7 +375,7 @@
     {
      "band": "legs",
      "kind": "step",
-     "value_px": 9.6,
+     "value_px": 16.6,
      "max_px": 69.1,
      "fraction": 0.06,
      "figure_height_px": 1151,
@@ -423,22 +404,22 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 78.7,
+    "worst_step_px": 75.3,
     "reversals": 3,
     "figure_height_px": 1016,
     "unavailable_frames": [],
     "occluded_frames": []
    },
    "legs": {
-    "worst_step_px": 55.4,
+    "worst_step_px": 65.3,
     "reversals": 1,
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 269.5,
+    "slide_px": 271.5,
     "limit_px": 19.0,
     "length_px": 76,
     "length_from": "this row, frames with one contact group"
@@ -448,14 +429,14 @@
     24,
     0,
     45,
-    -28,
+    -30,
     45
    ],
    "checks": [
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 78.7,
+     "value_px": 75.3,
      "max_px": 254.0,
      "fraction": 0.25,
      "figure_height_px": 1016,
@@ -465,7 +446,7 @@
     {
      "band": "legs",
      "kind": "step",
-     "value_px": 55.4,
+     "value_px": 65.3,
      "max_px": 254.0,
      "fraction": 0.25,
      "figure_height_px": 1016,
@@ -494,7 +475,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 93.4,
@@ -567,7 +548,7 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 51.9,
@@ -583,8 +564,8 @@
    },
    "foot": {
     "slide_px": 116.0,
-    "limit_px": 19.8,
-    "length_px": 79,
+    "limit_px": 22.2,
+    "length_px": 89,
     "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
    },
    "align_shift_px": [
@@ -626,8 +607,8 @@
      "band": "ground contact",
      "kind": "foot_slide",
      "value_px": 116.0,
-     "max_px": 19.8,
-     "foot_len_px": 79,
+     "max_px": 22.2,
+     "foot_len_px": 89,
      "foot_len_from": "family shadow_blade median, borrowed: this row has no single-contact frame",
      "pass": false,
      "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
@@ -654,7 +635,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 29.1,
@@ -670,8 +651,8 @@
    },
    "foot": {
     "slide_px": 27.5,
-    "limit_px": 19.8,
-    "length_px": 79,
+    "limit_px": 22.2,
+    "length_px": 89,
     "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
    },
    "align_shift_px": [
@@ -718,10 +699,10 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 32.7,
+    "worst_step_px": 26.6,
     "reversals": 2,
     "figure_height_px": 1130,
     "unavailable_frames": [],
@@ -733,15 +714,15 @@
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 24.9,
-    "limit_px": 19.8,
-    "length_px": 79,
+    "slide_px": 23.9,
+    "limit_px": 22.2,
+    "length_px": 89,
     "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
    },
    "align_shift_px": [
     16,
     -7,
-    -11,
+    -10,
     0,
     -19,
     -6
@@ -760,7 +741,7 @@
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 32.7,
+     "value_px": 26.6,
      "max_px": 6.8,
      "fraction": 0.006,
      "figure_height_px": 1130,
@@ -778,17 +759,17 @@
     {
      "band": "shoulder",
      "kind": "reversals",
-     "value": 3,
+     "value": 1,
      "max": 1,
-     "pass": false,
+     "pass": true,
      "reason": "same as the head: the breath carries the shoulder with it"
     },
     {
      "band": "ground contact",
      "kind": "foot_slide",
-     "value_px": 24.9,
-     "max_px": 19.8,
-     "foot_len_px": 79,
+     "value_px": 23.9,
+     "max_px": 22.2,
+     "foot_len_px": 89,
      "foot_len_from": "family shadow_blade median, borrowed: this row has no single-contact frame",
      "pass": false,
      "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
@@ -815,7 +796,7 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 179.1,
@@ -895,7 +876,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 111.2,
@@ -970,7 +951,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 33.0,
@@ -986,8 +967,8 @@
    },
    "foot": {
     "slide_px": 237.3,
-    "limit_px": 19.8,
-    "length_px": 79,
+    "limit_px": 22.2,
+    "length_px": 89,
     "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
    },
    "align_shift_px": [
@@ -1043,7 +1024,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 184.3,
@@ -1114,7 +1095,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 74.9,
@@ -1187,7 +1168,7 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 29.4,
@@ -1266,15 +1247,15 @@
    "unjudged": []
   },
   "anim_soul_reaper_DEATH_6x1024_v01.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "soul_reaper",
    "animation": "DEATH",
    "frames": 6,
    "class": "death",
-   "passes": false,
+   "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 107.4,
@@ -1306,22 +1287,22 @@
     {
      "band": "body box",
      "kind": "box_reversals",
-     "value": 3,
+     "value": 1,
      "max": 1,
-     "net_py": 109.5,
+     "net_py": 377.5,
      "steps_px": [
-      35.0,
-      37.0,
-      33.5,
-      -25.5,
-      29.5
+      38.0,
+      51.0,
+      10.5,
+      213.0,
+      65.0
      ],
-     "height_change_px": -215,
+     "height_change_px": -595,
      "frame_box_net_px": 183.0,
      "how": [
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
-     "pass": false,
+     "pass": true,
      "reason": "a death goes down and stays down: one settle, and no direction change after it"
     }
    ],
@@ -1329,15 +1310,15 @@
    "unjudged": []
   },
   "anim_soul_reaper_FALL_4x1024_v01.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "soul_reaper",
    "animation": "FALL",
    "frames": 4,
    "class": "fall",
-   "passes": false,
+   "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 98.8,
@@ -1367,20 +1348,20 @@
     {
      "band": "body box",
      "kind": "box_reversals",
-     "value": 2,
+     "value": 1,
      "max": 1,
-     "net_py": 42.5,
+     "net_py": 144.5,
      "steps_px": [
-      -78.5,
-      58.0,
-      63.0
+      38.0,
+      7.5,
+      99.0
      ],
-     "height_change_px": 25,
+     "height_change_px": -279,
      "frame_box_net_px": 177.0,
      "how": [
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
-     "pass": false,
+     "pass": true,
      "reason": "a fall is one direction down"
     }
    ],
@@ -1396,10 +1377,10 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 34.9,
+    "worst_step_px": 32.1,
     "reversals": 0,
     "figure_height_px": 1132,
     "unavailable_frames": [],
@@ -1429,17 +1410,17 @@
      "kind": "box_reversals",
      "value": 1,
      "max": 1,
-     "net_py": -135.0,
+     "net_py": -91.0,
      "steps_px": [
-      -28.0,
-      -32.5,
-      -48.0,
-      -26.5
+      -14.0,
+      -30.0,
+      -24.5,
+      -22.5
      ],
-     "height_change_px": 268,
+     "height_change_px": 180,
      "frame_box_net_px": -84.0,
      "how": [
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
      "pass": true,
      "reason": "a get-up is the mirror of a death: one direction up, one settle"
@@ -1457,7 +1438,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 97.7,
@@ -1523,7 +1504,7 @@
     "shoulder"
    ],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 11.1,
@@ -1633,7 +1614,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 59.8,
@@ -1667,19 +1648,18 @@
      "kind": "box_reversals",
      "value": 2,
      "max": 2,
-     "net_py": 27.0,
+     "net_py": 9.0,
      "steps_px": [
-      -112.5,
-      -36.5,
-      -24.5,
-      13.0,
-      187.5
+      -63.0,
+      -222.5,
+      -105.5,
+      131.0,
+      269.0
      ],
-     "height_change_px": -32,
+     "height_change_px": -82,
      "frame_box_net_px": 26.5,
      "how": [
-      "weapon finder refused (Refuse), the body box is the figure box",
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
      "pass": true,
      "reason": "up then down is one reversal; two allows the take-off and landing settle"
@@ -1697,7 +1677,7 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 179.5,
@@ -1777,7 +1757,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 259.1,
@@ -1854,7 +1834,7 @@
     "foot_slide"
    ],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 189.2,
@@ -1946,7 +1926,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 18.5,
@@ -2019,7 +1999,7 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 108.5,
@@ -2099,52 +2079,52 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 72.9,
-    "reversals": 2,
-    "figure_height_px": 895,
+    "worst_step_px": 33.1,
+    "reversals": 0,
+    "figure_height_px": 886,
     "unavailable_frames": [],
     "occluded_frames": []
    },
    "legs": {
-    "worst_step_px": 78.7,
-    "reversals": 1,
+    "worst_step_px": 68.4,
+    "reversals": 2,
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 926.5,
+    "slide_px": 116.8,
     "limit_px": 16.2,
     "length_px": 65,
     "length_from": "this row, frames with one contact group"
    },
    "align_shift_px": [
-    -160,
-    -20,
+    -101,
+    28,
+    58,
+    39,
     0,
-    -43,
-    -59,
-    -113
+    10
    ],
    "checks": [
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 72.9,
-     "max_px": 223.8,
+     "value_px": 33.1,
+     "max_px": 221.5,
      "fraction": 0.25,
-     "figure_height_px": 895,
+     "figure_height_px": 886,
      "pass": true,
      "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
     },
     {
      "band": "legs",
      "kind": "step",
-     "value_px": 78.7,
-     "max_px": 223.8,
+     "value_px": 68.4,
+     "max_px": 221.5,
      "fraction": 0.25,
-     "figure_height_px": 895,
+     "figure_height_px": 886,
      "pass": true,
      "reason": "same basis: the stance drives the swing"
     }
@@ -2170,10 +2150,10 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 166.4,
+    "worst_step_px": 183.0,
     "reversals": 3,
     "figure_height_px": 889,
     "unavailable_frames": [],
@@ -2196,15 +2176,15 @@
     0,
     49,
     74,
-    46,
+    45,
     115,
-    -25
+    -27
    ],
    "checks": [
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 166.4,
+     "value_px": 183.0,
      "max_px": 222.2,
      "fraction": 0.25,
      "figure_height_px": 889,
@@ -2243,7 +2223,7 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 29.8,
@@ -2330,33 +2310,33 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 44.4,
+    "worst_step_px": 50.2,
     "reversals": 1,
     "figure_height_px": 860,
     "unavailable_frames": [],
     "occluded_frames": []
    },
    "legs": {
-    "worst_step_px": 89.0,
-    "reversals": 3,
+    "worst_step_px": 88.3,
+    "reversals": 2,
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 151.6,
+    "slide_px": 137.6,
     "limit_px": 16.5,
     "length_px": 66,
     "length_from": "this row, frames with one contact group"
    },
    "align_shift_px": [
+    -46,
     0,
-    46,
-    -63,
-    -126,
-    -108,
-    -141
+    -70,
+    -156,
+    -124,
+    -119
    ],
    "checks": [
     {
@@ -2364,18 +2344,18 @@
      "kind": "box_reversals",
      "value": 2,
      "max": 1,
-     "net_py": 2.0,
+     "net_py": 35.0,
      "steps_px": [
-      5.0,
-      -7.5,
-      9.5,
-      -1.5,
-      -3.5
+      -35.5,
+      31.0,
+      63.5,
+      -26.5,
+      2.5
      ],
-     "height_change_px": -6,
+     "height_change_px": -46,
      "frame_box_net_px": 11.5,
      "how": [
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
      "pass": false,
      "reason": "a death goes down and stays down: one settle, and no direction change after it"
@@ -2385,15 +2365,15 @@
    "unjudged": []
   },
   "anim_void_spear_FALL_4x1024_v01.png": {
-   "result": "pass",
+   "result": "fail",
    "family": "void_spear",
    "animation": "FALL",
    "frames": 4,
    "class": "fall",
-   "passes": true,
+   "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 71.7,
@@ -2423,20 +2403,20 @@
     {
      "band": "body box",
      "kind": "box_reversals",
-     "value": 1,
+     "value": 2,
      "max": 1,
-     "net_py": -58.5,
+     "net_py": 20.0,
      "steps_px": [
-      -51.0,
-      -2.5,
-      -5.0
+      -23.0,
+      104.5,
+      -61.5
      ],
-     "height_change_px": 147,
+     "height_change_px": -40,
      "frame_box_net_px": -3.5,
      "how": [
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
-     "pass": true,
+     "pass": false,
      "reason": "a fall is one direction down"
     }
    ],
@@ -2452,7 +2432,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 88.7,
@@ -2483,19 +2463,19 @@
     {
      "band": "body box",
      "kind": "box_reversals",
-     "value": 0,
+     "value": 1,
      "max": 1,
-     "net_py": 4.0,
+     "net_py": -191.5,
      "steps_px": [
-      1.5,
-      1.5,
-      3.5,
-      -2.5
+      -92.0,
+      3.0,
+      -73.5,
+      -29.0
      ],
-     "height_change_px": 8,
+     "height_change_px": 359,
      "frame_box_net_px": -9.0,
      "how": [
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
      "pass": true,
      "reason": "a get-up is the mirror of a death: one direction up, one settle"
@@ -2513,7 +2493,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 82.0,
@@ -2580,7 +2560,7 @@
     "shoulder"
    ],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 8.6,
@@ -2678,15 +2658,15 @@
    ]
   },
   "anim_void_spear_JUMP_6x1024_v01.png": {
-   "result": "pass",
+   "result": "fail",
    "family": "void_spear",
    "animation": "JUMP",
    "frames": 6,
    "class": "jump",
-   "passes": true,
+   "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 113.6,
@@ -2718,22 +2698,22 @@
     {
      "band": "body box",
      "kind": "box_reversals",
-     "value": 2,
+     "value": 5,
      "max": 2,
-     "net_py": 14.0,
+     "net_py": -103.5,
      "steps_px": [
-      -14.0,
-      1.5,
-      -12.5,
-      9.5,
-      29.5
+      -37.0,
+      27.0,
+      -72.0,
+      20.5,
+      -42.0
      ],
-     "height_change_px": -44,
+     "height_change_px": 73,
      "frame_box_net_px": 5.5,
      "how": [
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
-     "pass": true,
+     "pass": false,
      "reason": "up then down is one reversal; two allows the take-off and landing settle"
     }
    ],
@@ -2749,41 +2729,41 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 122.3,
-    "reversals": 5,
+    "worst_step_px": 128.3,
+    "reversals": 6,
     "figure_height_px": 740,
     "unavailable_frames": [],
     "occluded_frames": []
    },
    "legs": {
-    "worst_step_px": 282.3,
+    "worst_step_px": 288.3,
     "reversals": 7,
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 718.4,
+    "slide_px": 739.2,
     "limit_px": 7.2,
     "length_px": 29,
     "length_from": "this row, frames with one contact group"
    },
    "align_shift_px": [
-    -26,
-    0,
+    -7,
     2,
-    25,
-    67,
-    -2,
-    20,
-    46
+    7,
+    10,
+    58,
+    0,
+    33,
+    28
    ],
    "checks": [
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 122.3,
+     "value_px": 128.3,
      "max_px": 74.0,
      "fraction": 0.1,
      "figure_height_px": 740,
@@ -2793,7 +2773,7 @@
     {
      "band": "legs",
      "kind": "step",
-     "value_px": 282.3,
+     "value_px": 288.3,
      "max_px": 74.0,
      "fraction": 0.1,
      "figure_height_px": 740,
@@ -2829,7 +2809,7 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 99.7,
@@ -2906,10 +2886,10 @@
     "foot_slide"
    ],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 6.7,
+    "worst_step_px": 7.7,
     "reversals": 0,
     "figure_height_px": 972,
     "unavailable_frames": [],
@@ -2917,7 +2897,7 @@
    },
    "legs": {
     "worst_step_px": 17.2,
-    "reversals": 0,
+    "reversals": 1,
     "unavailable_frames": []
    },
    "foot": {
@@ -2927,18 +2907,18 @@
     "length_from": "this row, frames with one contact group"
    },
    "align_shift_px": [
-    -43,
     0,
-    -3,
-    -13,
-    8,
-    -23
+    43,
+    39,
+    27,
+    50,
+    19
    ],
    "checks": [
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 6.7,
+     "value_px": 7.7,
      "max_px": 77.8,
      "fraction": 0.08,
      "figure_height_px": 972,
@@ -2998,41 +2978,41 @@
    "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
-    "worst_step_px": 34.2,
-    "reversals": 4,
+    "worst_step_px": 31.0,
+    "reversals": 3,
     "figure_height_px": 1032,
     "unavailable_frames": [],
     "occluded_frames": []
    },
    "legs": {
-    "worst_step_px": 60.2,
+    "worst_step_px": 55.2,
     "reversals": 4,
     "unavailable_frames": []
    },
    "foot": {
-    "slide_px": 50.1,
+    "slide_px": 45.1,
     "limit_px": 15.2,
     "length_px": 61,
     "length_from": "family void_spear median, borrowed: this row has no single-contact frame"
    },
    "align_shift_px": [
-    9,
-    -1,
-    49,
-    87,
-    81,
-    59,
-    31,
-    0
+    -26,
+    -34,
+    11,
+    52,
+    46,
+    25,
+    0,
+    -31
    ],
    "checks": [
     {
      "band": "hips",
      "kind": "step",
-     "value_px": 34.2,
+     "value_px": 31.0,
      "max_px": 61.9,
      "fraction": 0.06,
      "figure_height_px": 1032,
@@ -3042,7 +3022,7 @@
     {
      "band": "legs",
      "kind": "step",
-     "value_px": 60.2,
+     "value_px": 55.2,
      "max_px": 61.9,
      "fraction": 0.06,
      "figure_height_px": 1032,
@@ -3071,7 +3051,7 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 91.1,
@@ -3103,21 +3083,20 @@
     {
      "band": "body box",
      "kind": "box_reversals",
-     "value": 3,
+     "value": 5,
      "max": 2,
-     "net_py": 2.0,
+     "net_py": 12.0,
      "steps_px": [
-      51.0,
-      -64.5,
-      30.5,
-      -10.5,
-      -4.5
+      39.0,
+      -27.0,
+      5.0,
+      -24.0,
+      19.0
      ],
-     "height_change_px": -16,
+     "height_change_px": -32,
      "frame_box_net_px": 3.0,
      "how": [
-      "weapon finder refused (Refuse), the body box is the figure box",
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
      "pass": false,
      "reason": "up then down is one reversal; two allows the take-off and landing settle"
@@ -3127,15 +3106,15 @@
    "unjudged": []
   },
   "anim_shadow_blade_FALL_4x1024_v01.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "shadow_blade",
    "animation": "FALL",
    "frames": 4,
    "class": "fall",
-   "passes": false,
+   "passes": true,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 40.7,
@@ -3165,20 +3144,20 @@
     {
      "band": "body box",
      "kind": "box_reversals",
-     "value": 2,
+     "value": 1,
      "max": 1,
-     "net_py": -5.0,
+     "net_py": -10.0,
      "steps_px": [
-      33.5,
-      -34.0,
-      -4.5
+      -16.5,
+      -7.0,
+      13.5
      ],
-     "height_change_px": 10,
+     "height_change_px": 12,
      "frame_box_net_px": -2.5,
      "how": [
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
-     "pass": false,
+     "pass": true,
      "reason": "a fall is one direction down"
     }
    ],
@@ -3194,7 +3173,7 @@
    "passes": false,
    "unjudged_checks": [],
    "measure": [
-    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
    "hips": {
     "worst_step_px": 78.8,
@@ -3225,19 +3204,19 @@
     {
      "band": "body box",
      "kind": "box_reversals",
-     "value": 2,
+     "value": 3,
      "max": 1,
-     "net_py": -6.0,
+     "net_py": -76.0,
      "steps_px": [
-      2.0,
-      -10.0,
-      -2.5,
-      4.5
+      -57.5,
+      32.5,
+      -9.0,
+      -42.0
      ],
-     "height_change_px": 12,
+     "height_change_px": 24,
      "frame_box_net_px": -6.5,
      "how": [
-      "weapon removed"
+      "crown to sole on the figure axis"
      ],
      "pass": false,
      "reason": "a get-up is the mirror of a death: one direction up, one settle"
@@ -4731,7 +4710,7 @@
   "by_reason": {
    "no_frames": 64
   },
-  "passing_rows_with_an_unjudged_check": 2,
+  "passing_rows_with_an_unjudged_check": 1,
   "rows_accepted_by_user": 4,
   "accepted_by_user": [
    "anim_shadow_blade_RUN_8x1024_v01.png",
