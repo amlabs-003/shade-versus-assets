@@ -58,6 +58,18 @@ at frame 4. The canvas held at 1600x1600 across all six, where prompt-only had w
 tall portrait. Cost: about 2.2 minutes a frame against 1.5 prompt-only, because the first fill after an
 attachment comes back short (~1100 characters) and has to be cleared and refilled once.
 
+**The method's settled behaviour.** Four times now, a cell drawn without a reference has come back wrong in a
+way the referenced cells did not: the void_spear RUN frame 1 scale, the soul_reaper VICTORY frame 1 stance, and
+twice more before them. That is not a finding to rediscover per row, it is how the method behaves. Read it as
+settled: a new family costs nothing extra, because identity, armour, weapon material, rim light and scale all
+transfer from frame 1 to a family the reference has never seen, and the only cell that goes wrong is the one
+drawn without a reference.
+
+**IDLE rows are one drawing, not six.** twin_fangs IDLE was drawn as six frames and rejected, not for quality
+but for shape: the stance swung from upright to a wide crouch and back, and an idle is defined by not moving.
+An IDLE row is now one drawing with the cells derived by a small vertical scale anchored on the sole line, per
+`IDLE_DERIVATION.md`. The six-frame raws stay on disk as the comparison.
+
 **Why the run seam stays, and the phase plan that would fix it.** The seam is a known defect in void_spear
 RUN and the record does not claim the loop closes. The reason is narrow: the reference pins everything except
 phase, and phase is exactly what a locomotion row needs. Two draws confirmed it, one against frame 2 and one
