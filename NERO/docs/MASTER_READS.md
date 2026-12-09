@@ -918,3 +918,66 @@ black.
    draw with the legs stated as a number (the gap between the shins in pixels, as the limb specs do), or take
    draw 1's legs and draw 2's hair and cloth as the two things to hold, which is a sentence the builder can carry
    by moving the leg gap out of prose and into a figure. I have not drawn again.
+
+## Region read: NERO Base Form profile sheet, draw 3, the leg gap stated as a number and the legs still closed
+
+Raw: `NERO/raws/forms/base_side/paste_6fdefc17/01_raw.webp`, served 1600x1600, 104130 bytes, sha256
+`06df8a82d61fa91b9e4cbf12987158b60dd8788daf0d9a0818ba828b7b791831`. Prompt `NERO/prompts/forms/base_side.txt`
+from `NERO/tools/build_prompts.py` at `cff999c4`, file sha1 `131d68a4`, 8876 characters; as pasted, whitespace
+flattened, 8832 characters, sha1 `6fdefc176e3890550fef318ad8aac5501bde50cc`, composer read back identical, one
+paste and one send on a fresh page, page `https://www.meta.ai/prompt/3a9e1ee8-58f7-4a69-9a15-4d15c23a930d`.
+
+One sentence changed before this draw and nothing else: the legs bullet now states the separation as a floor of at
+least 5 percent of figure height of clear white at knee height and again at 90 percent of figure height, measured as
+separate ink runs across the figure. The hair and cloth bullets are byte-identical to draw 2's.
+
+1. **The legs did not separate.** Measured as separate ink runs across the figure at fixed fractions of figure
+   height, draw 3 is a single run at every height tested: 0.60 x 767 to 922, 0.65 x 771 to 899, 0.70 x 749 to 885,
+   0.75 x 716 to 865, 0.80 x 709 to 842, 0.85 x 726 to 832, 0.88 x 729 to 835, 0.92 x 713 to 861, 0.95 x 719 to
+   951. There is no white between the legs at either height the prompt names, where the floor asks for 78 px on this
+   1558 px figure. The far leg is drawn as far as the foot, since a second boot sits behind the near boot and its toe
+   is inside the 0.95 run, but the far shin is behind the near leg from the knee down. That is the welded case the
+   bullet exists to prevent, and it is the second draw in a row to do it.
+2. **The crown held.** Spiked in silhouette at the crown and along the fringe, with the violet underlayer on the
+   outer spikes and the tufts still separate with a gap to the shoulder. Nothing regressed against draw 2, which is
+   the thing this draw was not allowed to lose.
+3. **The cloth held.** The wrap and the skirt sample at (41,41,41) and (40,40,40) against the pauldron's (31,32,39):
+   the same near-black as the plate, no grey band, no pale top edge. Draw 1 sampled (59,59,59) against (37,35,33).
+4. **The gold fracture web is gone, and that is not one of the two things this draw was watching.** Warm pixels under
+   the rule that finds 4,476 of them on draw 2 and 973 on draw 1: zero on draw 3. The fracture lines are drawn, 649
+   pale pixels in the leg region alone, but they are neutral grey, a mean of (141.5,141.4,141.6) and a brightest of
+   (206,206,206), so they read as light grey lines on black rather than gold at the crack edge and warmer orange where
+   it crosses. The only warm pixels on the sheet are 844 in the collar lining at the back of the collar, bbox x 720 to
+   775 and y 236 to 256, sampled (101,21,25).
+5. **Nothing else moved the wrong way.** Margins left 456, right 610, top 20, bottom 21: the tightest top of the three
+   profile sheets and 12 px above the 8 px floor, nothing touching an edge. No baked rim: no warm pixel anywhere on
+   the figure's outer edge. No ground line: the lowest ink rows taper 221, 207, 118 and 9 columns and the widest dark
+   run within 25 rows of the lowest ink is the boots' own sole. Both hands empty and plated.
+6. **The instrument, checked against a known answer before its number is quoted.** Draw 1 is the only profile draw
+   that separated the legs, and the same instrument on its raw reproduces the two runs already on record: at 0.88, x
+   546 to 613 and x 754 to 828, gap 140 px, 8.99 percent; at 0.92, x 529 to 628 and x 750 to 836, gap 121 px, 7.77
+   percent. The 8.7 and 7.4 recorded for draw 1 came from those same two runs counted between outline edges rather
+   than between outermost ink pixels. At knee height draw 1 reads 57 px, 3.66 percent, and the row needs a note: at
+   0.70 it shows four dark runs because a gold fracture line splits each leg, so the leg-to-leg gap is the 57 px
+   between x 712 and x 770, not the first gap on the row.
+7. **What that means for the sentence, stated as evidence rather than as a guess.** The legs bullet has now been
+   written three ways. At `a95b45c1` and again unchanged at `5ecec863` it read "both legs complete and separated, both
+   shins visible, feet flat, legs apart". The unchanged sentence produced draw 1's separation and draw 2's merge. The
+   numbered sentence at `cff999c4` produced draw 3's merge. So the wording is not the variable, and a fourth
+   statement of the same requirement in the same form has nothing behind it. What draw 1 has, and draws 2 and 3 do
+   not, is a stance the picture can show: the far foot planted far enough behind the near one that the whole far leg
+   clears it. A sentence about how the drawing will be measured tells the model how the sheet will be checked, not
+   where to put the foot. Draw 1 also reads below the 5 percent floor at knee height, 3.66 against 5, so the floor at
+   that height sits above the best result this lane has produced; the 8.7 and 7.4 it was compared against are the 90
+   percent rows.
+8. **Verdict, as a recommendation.** Draw 3 fails the one thing it was drawn for and holds one of the two things it
+   had to hold. It is not a candidate for placement on the legs, and it is not a straight regression either: it is
+   draw 2 with a tighter top margin, plus a lost gold web. Two moves are open and both are the parent's. State the
+   stance as a distance between the two feet, the far foot a full boot length behind the near one with the far shin
+   clear of the near leg, which is a sentence about the picture and the only form that has ever produced separated
+   legs here; or settle the knee-height floor against the fact that the only separated draw reads 3.66 percent there.
+   The gold web is a third question and it is a sentence too: nothing in this draw's prompt changed the gold, and it
+   went anyway. I have not drawn again.
+
+The keyed copy beside the raw, `01_raw_rgba.png`, is my own white-to-alpha key for the matte check and not the gate's
+output; prep and the gate are foundation's files and I have not touched them.
