@@ -66,7 +66,7 @@
    "class": "jump",
    "frames": 6,
    "brief": "crouch, launch, rise",
-   "context": "up and down in one arc: he crouches, launches, rises, reaches an apex, descends and lands. This is the one class where large travel is correct, so the vertical travel is not limited; what is limited is that the arc turns round at most twice. The feet leave the ground line and come back to it by the last frame.",
+   "context": "up and down in one arc: he crouches, launches, rises, reaches an apex, descends and lands. This is the one class where large travel is correct, so the vertical travel is not limited; what is limited is that the arc turns round at most twice. The feet leave the sole level and come back to it by the last frame.",
    "phases": [
     "crouch",
     "launch",
@@ -83,10 +83,10 @@
    "frame_notes": {
     "1": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both feet are on the ground line in this frame.",
     "2": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. The feet have just left the ground line.",
-    "3": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. He is in the air: both feet are off the ground line and there is no contact shadow.",
-    "4": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Apex: both feet are off the ground line, no contact shadow.",
-    "5": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Descending: both feet are still off the ground line, no contact shadow.",
-    "6": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both feet are back on the ground line, and no dust or impact mark is drawn where he lands."
+    "3": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. He is in the air: both feet are clear of the sole level and there is no contact shadow.",
+    "4": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Apex: both feet are clear of the sole level, no contact shadow.",
+    "5": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Descending: both feet are still clear of the sole level, no contact shadow.",
+    "6": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both feet are back at the sole level, and no dust or impact mark is drawn where he lands."
    },
    "drawn": {
     "draws": 1,
@@ -204,13 +204,13 @@
    "class_target_px": {
     "box_reversals_max": 1
    },
-   "extra": " Every frame is airborne: the feet are off the ground line in all four.",
+   "extra": " Every frame is airborne: the feet are clear of the sole level in all four.",
    "class": "fall",
    "frame_notes": {
-    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are off the ground line in all four. This frame is the drop pose of the row.",
-    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are off the ground line in all four. This frame is the drift pose of the row.",
-    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are off the ground line in all four. This frame is the reach pose of the row.",
-    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are off the ground line in all four. This frame is the brace pose of the row."
+    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the drop pose of the row.",
+    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the drift pose of the row.",
+    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the reach pose of the row.",
+    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the brace pose of the row."
    },
    "status": "drawn and pasted",
    "drawn": {

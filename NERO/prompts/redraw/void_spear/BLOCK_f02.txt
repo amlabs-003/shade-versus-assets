@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Void Spear BLOCK, frame 2 of 4
-Limb spec a1baf72c84ec (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 16c449b1309b (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 This prompt belongs to the REDRAW of BLOCK: it replaces a delivered row that fails, and the delivered
 sheet is not a reference for this pose.
@@ -15,13 +15,13 @@ The row is judged on that requirement once it is drawn. The frame itself is draw
 below, which are the spec's, not a restatement of the requirement.
 
 POSE: settle.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=417 y=700, rear hand x=315 y=528, hands a forearm apart on the haft, haft +30.8 degrees from vertical; near arm: shoulder +56.6 raised forward, elbow 87.0 flexed; far arm: shoulder +56.6, elbow 87.0; hip 19.2 flexed, knee 29.6 flexed, head pitched +5.3; front foot 65 px ahead of the body centre line, back foot -65 px behind it, weight over the front foot; weapon head at x=453 px from the body centre line, y=760 px above the ground line, travelling +38 px horizontally and +80 px vertically from the previous frame.
+LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=417 y=700, rear hand x=315 y=528, hands a forearm apart on the haft, haft +30.8 degrees from vertical; near arm: shoulder +56.6 raised forward, elbow 87.0 flexed; far arm: shoulder +56.6, elbow 87.0; hip 19.2 flexed, knee 29.6 flexed, head pitched +5.3; front foot 65 px ahead of the body centre line, back foot -65 px behind it, weight over the front foot; weapon head at x=453 px from the body centre line, y=760 px above that level, travelling +38 px horizontally and +80 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Void Spear, a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, three near the top, one in the middle and one low; a small ornate spiked ferrule low on the haft. Grip: two-handed, both hands on the shaft at spaced positions; the full length stays visible.
+Weapon: the Void Spear, a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft. Grip: two-handed, both hands on the shaft at spaced positions; the full length stays visible.
 The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
@@ -39,7 +39,7 @@ anywhere: the figure is fully armoured and a bare hand breaks identity on every 
 The head is bare: no hood, no helm, no horn, no visor, no mask. The face stays in shadow under the
 fringe with no readable features. A helm, a horn or a lit face is identity drift, not a detail.
 
-Framing: figure height 900 px on the 1024 canvas, feet on the ground line at y=968,
+Framing: figure height 900 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,
 centred on x=512, the whole weapon inside the frame with margin.
 
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
