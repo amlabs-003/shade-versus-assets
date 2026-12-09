@@ -39,6 +39,7 @@ composer length is read back and must be about 4900 characters, and only then is
 | shadow_blade | VICTORY | 6 of 6 | `NERO/raws/shadow_blade/VICTORY/01..06_raw.webp` and `.png` | drawn from the PROGRESSION prompts |
 
 | soul_reaper | VICTORY | 3 drawn, peak held for 3 | `NERO/raws/soul_reaper/VICTORY/three_frame_attempt/01..03_raw.webp` and `.png` | **accepted final at dffdc396**; low guard, lift, peak; cells 4 to 6 are the peak held |
+| doom_axe | IDLE v01 | 1 drawn, 6 derived | `NERO/raws/doom_axe/IDLE_v01/base/01_base_raw.webp` and `.png` | base drawing only, on the derived IDLE method |
 | twin_fangs | IDLE | 6 of 6 | `NERO/raws/twin_fangs/IDLE/01..06_raw.webp` and `.png` | first row of a new family on the reference method; identity held, stance did not |
 | void_spear | RUN | 8 of 8 | `NERO/raws/void_spear/RUN/01..08_raw.webp` and `.png` | drawn on the reference method; the loop does not close |
 | shadow_blade | BLOCK | 1 drawn, 4 derived | `NERO/raws/shadow_blade/BLOCK/base/01_base_raw.webp` and `.png` | base frame only, drawn on the derived method; the four cells come from `BLOCK_DERIVATION.md` |
@@ -57,6 +58,11 @@ the same shin. What it did not pin: the stance, which opened wider at frame 3 an
 at frame 4. The canvas held at 1600x1600 across all six, where prompt-only had wandered between square and
 tall portrait. Cost: about 2.2 minutes a frame against 1.5 prompt-only, because the first fill after an
 attachment comes back short (~1100 characters) and has to be cleared and refilled once.
+
+**doom_axe IDLE v01, one drawing.** The axe is carried diagonally across the body with both hands on the
+shaft, the head low at the figure's left and the butt high at the right, feet planted and weight even. The
+weapon arm is a grip rather than a gesture, which is the failure v01 was rejected for, and under this method it
+cannot recur because the cells are the same pixels scaled.
 
 **The method's settled behaviour.** Four times now, a cell drawn without a reference has come back wrong in a
 way the referenced cells did not: the void_spear RUN frame 1 scale, the soul_reaper VICTORY frame 1 stance, and
