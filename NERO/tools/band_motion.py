@@ -849,7 +849,7 @@ def family_target_height(family):
         return None
 
 
-def fixed_row_box(boxes, family):
+def fixed_row_box(boxes, family, height_px=None):
     """One band frame of reference for the whole row, anchored on the sole line and the family height.
 
     Main's ruling, 2026-12-09. Bands taken as fractions of each frame's own body box measure the box as
@@ -860,7 +860,11 @@ def fixed_row_box(boxes, family):
 
     The sole line comes from the row's own median body-box bottom, which on every row in this library is
     the line the builder or the derivation pasted against. The height comes from the family's recorded
-    target_figure_height, the same number the conversion record uses.
+    target_figure_height, the same number the conversion record uses, converted out of cell pixels into
+    the canonical grid by the caller: the target is a height on the 1024 px sheet and these boxes are on
+    the canonical grid, where the figure's own height is CANON_HEIGHT by construction. Taking the target
+    unconverted put an 804 px box on a 1150 px figure, and the bands then sat on the chest, the abdomen
+    and the thighs while the report still called them head, shoulder, torso, hips and legs.
     """
     good = [b for b in boxes if b]
     if not good:
@@ -869,6 +873,10 @@ def fixed_row_box(boxes, family):
     sole = soles[len(soles) // 2]
     h = family_target_height(family)
     src = "family target_figure_height %s" % h
+    if height_px:
+        h = int(round(height_px))
+        src = "family target_figure_height %s on the cell, %d px on the canonical grid" % (
+            family_target_height(family), h)
     if not h:
         hs = sorted(int(b[3] - b[1] + 1) for b in good)
         h = hs[len(hs) // 2]
@@ -886,7 +894,17 @@ def strip_series_aligned(path, frames, family=None, box_mode="frame", weapon="fr
     can, so it is reported as its own quantity rather than folded into the bands.
     """
     a, w = _frames(path, frames)
-    raw = [canonical_frame(a[:, i * w:(i + 1) * w, :], path) for i in range(frames)]
+    cells = [a[:, i * w:(i + 1) * w, :] for i in range(frames)]
+    # the row's own figure height on the cell, for converting the family target into canonical px
+    h_cell = None
+    if box_mode == "fixed":
+        hs = []
+        for c in cells:
+            rows = np.where((c[:, :, 3] >= ALPHA_MIN).any(axis=1))[0]
+            if len(rows):
+                hs.append(int(rows.max() - rows.min() + 1))
+        h_cell = sorted(hs)[len(hs) // 2] if hs else None
+    raw = [canonical_frame(c, path) for c in cells]
     aligned, shifts, notes = align_frames(raw, family)
     pairs, boxes, groups, shares = [], [], [], []
     per_frame = []
@@ -894,7 +912,14 @@ def strip_series_aligned(path, frames, family=None, box_mode="frame", weapon="fr
         box, note = frame_body_box(fr, family)
         placement_defect(fr, box, family, name=path)
         per_frame.append(box)
-    rowbox, rownote = fixed_row_box(per_frame, family) if box_mode == "fixed" else (None, None)
+    if box_mode == "fixed":
+        _tfh = family_target_height(family)
+        _hpx = (_tfh * float(CANON_HEIGHT) / h_cell) if (_tfh and h_cell) else None
+        rowbox, rownote = fixed_row_box(per_frame, family, height_px=_hpx)
+        if rownote and h_cell:
+            rownote = "%s (cell figure height %d px)" % (rownote, h_cell)
+    else:
+        rowbox, rownote = None, None
     Wrow, wnote = (None, None)
     if weapon == "row":
         Wrow, wnote = row_weapon_mask(aligned, family)

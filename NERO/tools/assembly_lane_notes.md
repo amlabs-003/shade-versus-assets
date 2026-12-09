@@ -99,3 +99,32 @@ percent was one boot toe on drawing 1, both on 2, the other boot on 3, while the
 boots weighted by mass, so the support alternation alone moves the two numbers apart. Recorded here because
 the obvious later misreading is to treat a large gap as proof of a weapon in the band. It is a prompt to
 look, and on that row the look cleared it.
+
+## The weapon mask belongs to the row on a derived row (2026-12-09)
+
+`band_motion.judge(..., weapon="row")`. The weapon finder ranks components by area. On a derived row
+the cells are one drawing resampled at scales a percent or two apart, and the ranking then swaps two
+masses of nearly equal area: on twin_fangs IDLE cell 5 it picked the skirt tatters at the left hip
+instead of a dagger, the body mask lost left-hip mass, and the hips x-centroid moved 33 px on a drawing
+that is identical in every cell. That is what the 41.4 px hips failure was. The row mask is the mask
+most frames agree on (highest mean IoU against the others), applied to every cell, and the same row then
+reads 0.6 px. A weapon that is the same object in every cell cannot create motion, so its mask is a
+property of the row. Default stays `weapon="frame"`, so every earlier verdict reproduces.
+
+## The fixed row frame is in canonical pixels, not cell pixels (2026-12-09)
+
+`fixed_row_box` first took the family target height (804, a height on the 1024 px sheet) and used it as
+a height on the canonical grid, where the figure's own height is CANON_HEIGHT 1150. The box was 30
+percent short and the bands sat on the chest, the abdomen and the thighs while the report called them
+head, shoulder, torso, hips and legs. It now converts: target * CANON_HEIGHT / the row's own cell figure
+height, and records both numbers.
+
+## The fixed row frame is not a safe blanket switch for drawn rows (2026-12-09)
+
+Measured, not assumed. In the fixed frame of reference soul_reaper RUN still passes, and shadow_blade
+VICTORY flips from pass to fail: its per-frame body boxes run 903 to 1141 px, so one absolute band frame
+puts the band boundaries at different body landmarks on different frames, and the hips band then counts
+2 reversals against a limit of 1 where the per-frame box counts 0. The per-frame box is the measure those
+rows were accepted on. Recommendation: fixed frame for derived rows, where the box is constant by
+construction and the per-frame box is what a one percent scale change perturbs; per-frame box for drawn
+rows whose figure height changes between frames; and the mode recorded per row either way.

@@ -25,7 +25,7 @@ tier, which is what keeps the family recognisable.
 
 | animation | frames | status | gate set |
 |---|---|---|---|
-| `IDLE` | 6 | planned |  |
+| `IDLE` | 6 | derived, built 2026-12-09, awaiting acceptance (sheet `anim_twin_fangs_IDLE_6x1024_v01.png`) | derived-row gate: aligned band on the fixed row frame, weapon mask from the row, foot slide |
 | `WALK` | 8 | planned |  |
 | `RUN` | 8 | drawn, redrawn 2026-12-09, PASS MARGINAL (hips 78.3 against 77.3, inside the measured 3.7 px repeatability floor, floor provisional pending the canonical grid) | clip, scale, blob, aligned band |
 | `BLOCK` | 4 | planned |  |
@@ -137,3 +137,29 @@ The reason the row is marginal, and the thing that should drive a second pass ra
 1 px: the pose that jumps is one adjacent pair, and the
 alignment shifts for this row run 0, 33, 73, 17, 6, 50, 10, 38, so the frames drawn furthest
 from the row's own registration are the first place to look.
+
+### IDLE, derived (2026-12-09)
+
+One drawing, not six. Muse designated frame 1 of the rejected six (`af43da74`) as the row's single
+drawing, and the six cells are that drawing loaded by a vertical breathing curve about the sole line,
+horizontal unchanged. Family scale 0.5552 (target 804 over a base figure height of 1448).
+
+Curve, cells 1 to 6: 1.0000, 1.0065, 1.0130, 1.0090, 1.0010, 0.9970. It is the assembly lane's, and main
+accepted it over the drawing lane's 1.000, 1.007, 1.013, 1.010, 1.003, 0.997 on 2026-12-09.
+
+Cells: 629 wide, heights 804, 809, 815, 811, 805, 802. The sole measures 968 on all six cells and the
+crown rises 13 px at the peak. The foot region spans 55 px on every cell and the peak adds 0.7 px, so
+the boots do not visibly stretch at this amplitude.
+
+Gate: `judge(box_mode="fixed", weapon="row")` passes. Hips step 0.6 px against 13.8, legs 0.4 against
+13.8, foot slide 1.3 against 37.0, zero reversals in the head and shoulder bands.
+
+The first reading of this row was hips 41.4 against 13.8 and it was the instrument, not the row: the
+weapon finder ranks components by area, and on cell 5 it picked the skirt tatters at the left hip
+instead of a dagger, so the body mask lost left-hip mass and the hips x-centroid moved 33 px on a
+drawing that is identical in every cell. The plain silhouette, weapon included, reads 635.74, 635.34,
+635.59, 635.87, 635.64, 636.12 on the six cells: 0.78 px of spread, so nothing moved. The fix is
+`weapon="row"`: the mask the row's frames agree on (frame 6, mean IoU 0.70, 5 of 6 frames support it) is
+applied to every cell, and a weapon that is the same object in every cell cannot create motion.
+
+The six drawn raws `raws/twin_fangs/IDLE/01..06` are rejected and stay as comparison only.
