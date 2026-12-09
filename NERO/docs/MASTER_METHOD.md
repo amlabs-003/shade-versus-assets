@@ -58,3 +58,7 @@ at send time and that the prompt file is unchanged.
 6. Push each master as its own commit.
 7. Where a master replaces one already on disk, put the new one beside the old at matched scale and
    report the comparison before anything is replaced.
+
+## The gold-veins tell
+
+A weapon that comes out carrying gold fracture veins is the model copying the armour's texture onto it. It happened on soul_reaper with a reference attached and without one, so it is a missing sentence in the prompt block rather than a bad drawing. Every master drawn for this set records in its provenance whether the weapon came back with gold veins, so the block can be fixed rather than the image redrawn.

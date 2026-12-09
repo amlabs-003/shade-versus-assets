@@ -1,24 +1,26 @@
 {
-  "family": "soul_reaper",
-  "test": "does the attached reference change the result, or does the prompt text alone produce it",
-  "date": "2026-12-09",
-  "prompt": "NERO/prompts/weapon_showcase/soul_reaper_t1.txt, flattened to one line, with two clauses appended at send time: the head is bare with the face in deep shadow and no readable features; any chain stays attached to the hand or the weapon. The prompt file itself is unchanged.",
-  "runs": {
-    "with_reference": {
-      "attached": "NERO/reference/weapons/w_soul_reaper.jpg",
-      "raw_webp": "NERO/raws/soul_reaper/MASTER/ab_2026-12-09/with_reference_01_raw.webp",
-      "raw_png": "NERO/raws/soul_reaper/MASTER/ab_2026-12-09/with_reference_01_raw.png",
-      "prompt_thread": "https://www.meta.ai/prompt/3d9c4a7d-fb44-40be-94e9-dd819655d1d2"
-    },
-    "prompt_only": {
-      "attached": null,
-      "raw_webp": "NERO/raws/soul_reaper/MASTER/ab_2026-12-09/prompt_only_01_raw.webp",
-      "raw_png": "NERO/raws/soul_reaper/MASTER/ab_2026-12-09/prompt_only_01_raw.png",
-      "prompt_thread": "https://www.meta.ai/prompt/a7feb486-f240-46b4-8a3e-2511c889d2ec"
-    }
+ "family": "soul_reaper",
+ "test": "does the attached reference change the result, or does the prompt text alone produce it",
+ "date": "2026-12-09",
+ "prompt": "NERO/prompts/weapon_showcase/soul_reaper_t1.txt, flattened to one line, with two clauses appended at send time: the head is bare with the face in deep shadow and no readable features; any chain stays attached to the hand or the weapon. The prompt file itself is unchanged.",
+ "runs": {
+  "with_reference": {
+   "attached": "NERO/reference/weapons/w_soul_reaper.jpg",
+   "raw_webp": "NERO/raws/soul_reaper/MASTER/ab_2026-12-09/with_reference_01_raw.webp",
+   "raw_png": "NERO/raws/soul_reaper/MASTER/ab_2026-12-09/with_reference_01_raw.png",
+   "prompt_thread": "https://www.meta.ai/prompt/3d9c4a7d-fb44-40be-94e9-dd819655d1d2"
   },
-  "finding": "The attachment changed the framing and not the weapon. Both drawings carry the same plain dark blade with gold fracture veins, no red, no chains, no dagger and cross ornaments, no barbs and no ribbons on the haft, so neither follows the reference. What the attachment changed is composition: attached, the scythe is carried head up over the right shoulder with the haft across the body; prompt only, the blade is larger and carried at the upper left with a wider stance. Same character in both.",
-  "conclusion": "On this route the attached reference acts as a framing and shape prior. Palette and ornament come from the prompt block, so a block that describes the wrong weapon produces a wrong weapon with or without a reference. The gold fracture veins are the armour's texture being copied onto the weapon in both runs.",
-  "promoted": false,
-  "comparison_image": "/downloads/soul_reaper_master_AB.png"
+  "prompt_only": {
+   "attached": null,
+   "raw_webp": "NERO/raws/soul_reaper/MASTER/ab_2026-12-09/prompt_only_01_raw.webp",
+   "raw_png": "NERO/raws/soul_reaper/MASTER/ab_2026-12-09/prompt_only_01_raw.png",
+   "prompt_thread": "https://www.meta.ai/prompt/a7feb486-f240-46b4-8a3e-2511c889d2ec"
+  }
+ },
+ "finding": "The attachment changed the framing and not the weapon. Both drawings carry the same plain dark blade with gold fracture veins, no red, no chains, no dagger and cross ornaments, no barbs and no ribbons on the haft, so neither follows the reference. What the attachment changed is composition: attached, the scythe is carried head up over the right shoulder with the haft across the body; prompt only, the blade is larger and carried at the upper left with a wider stance. Same character in both.",
+ "conclusion": "On this route the attached reference acts as a framing and shape prior. Palette and ornament come from the prompt block, so a block that describes the wrong weapon produces a wrong weapon with or without a reference. The gold fracture veins are the armour's texture being copied onto the weapon in both runs.",
+ "promoted": false,
+ "comparison_image": "/downloads/soul_reaper_master_AB.png",
+ "role": "The BEFORE picture. Run the same A/B again on the same prompt once foundation's rewritten family block lands: the pair you get then is the proof the rewrite worked, and this pair is the baseline it is measured against. Keep both, do not overwrite these raws.",
+ "gold_veins": "Gold fracture veins appeared on the weapon in both runs, with and without a reference attached. That is the armour's texture being copied onto the weapon, and it is what the model does when the block does not forbid it explicitly. A weapon that comes out with gold veins means the block is missing the sentence, not that the drawing is bad."
 }
