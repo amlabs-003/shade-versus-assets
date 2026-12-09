@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the body mask with the weapon removed, on frames aligned to the body silhouette by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only",
- "instrument_commit": "5b39b72e",
+ "instrument_commit": "e3d20afe",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -3063,55 +3063,188 @@
    "unjudged": []
   },
   "anim_shadow_blade_JUMP_6x1024_v01.png": {
-   "result": "unmeasurable",
-   "reason_code": "no_frames",
-   "reason": "the brief requires this row and no sheet exists for it",
+   "result": "fail",
    "family": "shadow_blade",
    "animation": "JUMP",
    "frames": 6,
    "class": "jump",
-   "passes": null,
-   "unjudged_checks": [
-    "row"
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
    ],
-   "unjudged": [
-    "row"
+   "hips": {
+    "worst_step_px": 91.1,
+    "reversals": 4,
+    "figure_height_px": 1104,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 98.3,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 601.2,
+    "limit_px": 20.2,
+    "length_px": 81,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    0,
+    -25,
+    39,
+    58,
+    112,
+    46
    ],
-   "class_limits": {}
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 3,
+     "max": 2,
+     "net_py": 2.0,
+     "steps_px": [
+      51.0,
+      -64.5,
+      30.5,
+      -10.5,
+      -4.5
+     ],
+     "height_change_px": -16,
+     "frame_box_net_px": 3.0,
+     "how": [
+      "weapon finder refused (Refuse), the body box is the figure box",
+      "weapon removed"
+     ],
+     "pass": false,
+     "reason": "up then down is one reversal; two allows the take-off and landing settle"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
   },
   "anim_shadow_blade_FALL_4x1024_v01.png": {
-   "result": "unmeasurable",
-   "reason_code": "no_frames",
-   "reason": "the brief requires this row and no sheet exists for it",
+   "result": "fail",
    "family": "shadow_blade",
    "animation": "FALL",
    "frames": 4,
    "class": "fall",
-   "passes": null,
-   "unjudged_checks": [
-    "row"
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
    ],
-   "unjudged": [
-    "row"
+   "hips": {
+    "worst_step_px": 40.7,
+    "reversals": 2,
+    "figure_height_px": 1109,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 100.6,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 163.4,
+    "limit_px": 36.2,
+    "length_px": 145,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    18,
+    49,
+    0,
+    25
    ],
-   "class_limits": {}
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 2,
+     "max": 1,
+     "net_py": -5.0,
+     "steps_px": [
+      33.5,
+      -34.0,
+      -4.5
+     ],
+     "height_change_px": 10,
+     "frame_box_net_px": -2.5,
+     "how": [
+      "weapon removed"
+     ],
+     "pass": false,
+     "reason": "a fall is one direction down"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
   },
   "anim_shadow_blade_GET_UP_5x1024_v01.png": {
-   "result": "unmeasurable",
-   "reason_code": "no_frames",
-   "reason": "the brief requires this row and no sheet exists for it",
+   "result": "fail",
    "family": "shadow_blade",
    "animation": "GET_UP",
    "frames": 5,
    "class": "get_up",
-   "passes": null,
-   "unjudged_checks": [
-    "row"
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
    ],
-   "unjudged": [
-    "row"
+   "hips": {
+    "worst_step_px": 78.8,
+    "reversals": 1,
+    "figure_height_px": 1047,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 180.7,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 470.5,
+    "limit_px": 41.0,
+    "length_px": 164,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -23,
+    -59,
+    88,
+    81,
+    0
    ],
-   "class_limits": {}
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 2,
+     "max": 1,
+     "net_py": -6.0,
+     "steps_px": [
+      2.0,
+      -10.0,
+      -2.5,
+      4.5
+     ],
+     "height_change_px": 12,
+     "frame_box_net_px": -6.5,
+     "how": [
+      "weapon removed"
+     ],
+     "pass": false,
+     "reason": "a get-up is the mirror of a death: one direction up, one settle"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
   },
   "anim_shadow_blade_DEATH_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4591,12 +4724,12 @@
  },
  "summary": {
   "by_result": {
-   "fail": 16,
+   "fail": 19,
    "pass": 23,
-   "unmeasurable": 67
+   "unmeasurable": 64
   },
   "by_reason": {
-   "no_frames": 67
+   "no_frames": 64
   },
   "passing_rows_with_an_unjudged_check": 2,
   "rows_accepted_by_user": 4,
