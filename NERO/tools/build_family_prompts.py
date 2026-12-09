@@ -13,6 +13,7 @@ spear's verbs.
 
 Run from anywhere:  python3 NERO/tools/build_family_prompts.py soul_reaper void_spear
 """
+import hashlib
 import os
 import re
 import sys
@@ -202,9 +203,22 @@ def context(fam, anim):
     return GENERIC.get(anim, "%s with the %s held in both hands" % (anim.lower(), fam["name"]))
 
 
+def weapon_stamp(family):
+    """A hash of the weapon text this family's prompts carry.
+
+    The limb stamp covers the pose numbers only, so a change to the weapon block left every frame
+    prompt looking fresh while its weapon sentence was out of date. This hash is what makes a block
+    change invalidate the prompts that quote it.
+    """
+    parts = (WM.finish(family), WM.glow(family), WM.grip_sentence(family),
+             WM.stays_clause(family), WM.lock_paragraph(family))
+    return hashlib.sha256("".join(parts).encode()).hexdigest()[:12]
+
+
 def write_family(family, rows):
     fam = next(f for f in D.WEAPONS if f["id"] == family)
     stamp = limb_spec.fingerprint(family)
+    wstamp = weapon_stamp(family)
     written = skipped = 0
     for _, anim, frames in rows:
         phases = PHASES[anim]
@@ -212,13 +226,18 @@ def write_family(family, rows):
         for i in range(frames):
             p = os.path.join(PROMPTS, family, "%s_f%02d.txt" % (anim, i + 1))
             if os.path.exists(p) and "--rewrite" not in sys.argv:
-                skipped += 1
-                continue
+                with open(p) as fh:
+                    head = fh.read(600)
+                if ("Weapon block " + wstamp) in head:
+                    skipped += 1
+                    continue
             spec = limb_spec.frame_spec(anim, frames, family, i)
             limb = limb_spec.limb_line(spec, i, frames, family=family, anim=anim)
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
 Limb spec {stamp} (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
+Weapon block {wstamp} (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
+block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,

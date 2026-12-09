@@ -1,6 +1,8 @@
 NERO gameplay frame, one pose only: War Hammer JUMP, frame 1 of 6
 Limb spec d1abe35f10d3 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
+Weapon block 8da7f2066cce (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
+block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,

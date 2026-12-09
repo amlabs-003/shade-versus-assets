@@ -1,6 +1,8 @@
 NERO gameplay frame, one pose only: Shadow Blade BLOCK, frame 2 of 4
 Limb spec 2cdc14ea34d2 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
+Weapon block 6fa8338353f7 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
+block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,

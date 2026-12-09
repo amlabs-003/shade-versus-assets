@@ -7,20 +7,28 @@ weapon's own glow is violet and purple" on one line and "dark metal with the thi
 else" on the next, and the tier summaries ask for gold fracture lines and a violet void slit. The
 reference has no violet and no gold on the weapon at all.
 
-Status: draft for main's review. Not wired into `NERO/tools/nero_data.py` yet.
+Status: approved, and wired. The prompt text lives in `NERO/tools/weapon_model.py`, which is the only
+place a generated prompt takes a weapon fact from; `build_family_prompts.py`, `build_prompts.py` and
+`build_prompts_compact.py` all read it. This file is the specification: if the two disagree, this file
+wins and the model is corrected, never the other way round.
+
+Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper.md`.
 
 ## What the reference shows, read off the image
 
 - One scythe, whole, on a plain light ground, no figure and no aura.
 - **Blade**: a single deep curve sweeping right and down to a fine point, black at the spine with red
   veining across the face, and a bright red to crimson gradient along the cutting edge.
-- **Spine barbs**: a row of backward-swept angular barbs along the outer spine, from the crown to about
-  two thirds of the way along the blade, black with red edges.
+- **Spine barbs**: a row of backward-swept angular barbs along the outer spine, from the crown to within
+  a short distance of the tip and thinning toward it, about ten of them, black with red edges. The first
+  reading of this sheet put the barbs at two thirds of the blade; the crop at 3x shows them continuing
+  nearly to the tip, and the block below carries the corrected span.
 - **Crown**: a jagged black spiked mass where the blade meets the haft, star-shaped, with a red core.
 - **Chains**: two thin dark chains hanging from the crown along the haft, carrying a four-point star
   charm and a cross charm. They are attached at the crown and hang on the weapon; nothing is detached.
-- **Ribbons**: torn crimson cloth or energy streamers running along the haft, crossing it, trailing off
-  it. Tattered, not clean cloth.
+- **Ribbons**: torn crimson cloth that begins at the crown, hangs from it behind the blade, and runs
+  along and across the haft. Tattered, not clean cloth, and hanging rather than streaming: the shards at
+  the crown are the upper ends of these ribbons, not a separate flourish.
 - **Haft**: long, thin, near-black, with small red thorn nodes at intervals and a spiked star ferrule with
   a red core at the butt.
 - **Light**: two small white specular star sparkles, one at the crown and one on the blade face. There is
@@ -31,11 +39,17 @@ Status: draft for main's review. Not wired into `NERO/tools/nero_data.py` yet.
 Construction:
 
 > a long-handled scythe: one deep single-curved blade tapering to a fine point, black at the spine with
-> red veining across the face and a bright red cutting edge; a row of backward-swept barbs along the
-> spine from the crown to two thirds along the blade; a jagged black spiked crown at the head with a red
-> core; two thin dark chains hanging from the crown along the haft, carrying a dagger charm and
-> a cross charm; torn crimson ribbons streaming along and across the haft; a thin near-black haft with
-> small red thorn nodes and a spiked star ferrule at the butt
+> red veining across the face and a bright red cutting edge; about ten backward-swept barbs spaced along
+> the whole spine from the crown to within a short distance of the tip, longest near the crown and
+> shortening toward it, the spine clean between them and never bare for half its length; a jagged black
+> spiked crown at the head with a red core, its spikes long and thin, radiating past the blade's spine,
+> each about a third as long as the blade is deep, with two crescent counter-blades, one sweeping back
+> over the haft and one along the blade; two thin dark chains hanging from the crown along the haft,
+> carrying a dagger charm and a cross charm; torn crimson ribbons that begin at the crown and hang from
+> it behind the blade as well as running along and across the haft, torn and still, never streaming or
+> lifted as if in motion; a thin near-black haft with small red thorn nodes, no gold, bronze or cream
+> veining or etching anywhere on it, its only ornament the crimson wrap and the torn ribbons, and a
+> spiked star ferrule at the butt
 
 Colour and glow:
 
@@ -44,14 +58,19 @@ Colour and glow:
 > as small specular star sparkles on the blade face and the crown. There is no violet, no purple, no
 > gold, no white metal rim, no aura, no background and no cast light.
 
-Ornament vocabulary, allowed: backward-swept spine barbs, star-shaped gems at crown and butt, hanging
-chains with a dagger charm and a cross charm, torn crimson ribbons, small red thorn nodes along the haft.
+Ornament vocabulary, allowed: backward-swept spine barbs, long thin crown spikes, two crescent
+counter-blades at the crown, star-shaped gems at crown and butt, hanging chains with a dagger charm and a
+cross charm, torn crimson ribbons that begin at the crown and wrap the haft, small red thorn nodes along
+the haft.
 
 Ornament vocabulary, forbidden: gold fracture lines on the weapon, gold etching, violet light or void
 slits, gems other than the red star, clean symmetrical cloth, a second blade or a second weapon.
 
 Tier progression, on the `w_shadow_blade.jpg` model (same core construction, growing mass and detail,
-restrained effect escalation):
+restrained effect escalation). The ladder escalates finish and ornament density only: at every tier it is
+one scythe with the construction above, the same barb span, the same crown spikes and counter-blades and
+the same two chains, and the plainer wording at tier 1 describes that same weapon carrying less ornament,
+never a weapon with fewer parts:
 
 - **tier 1**: plain dark haft, black blade with a thin red edge, one chain with the dagger charm, short
   ribbons, no sparkle.
@@ -69,6 +88,10 @@ restrained effect escalation):
 - The reference is the whole weapon, so the blade's own curve is not redrawn: one deep curve, no hook, no
   double curve, no socket notch.
 - No aura, no background, no cast light. Effects belong to the effects blocks, not to the weapon block.
+- The shards hanging from the crown are the ribbons' upper ends: torn cloth, hanging still, carrying no
+  motion. They are in the block for that reason. Anything that would exist only to make a still image look
+  good, an aura, a backdrop, a cast light, or a ribbon lifted as if streaming, stays out of the block and
+  out of every frame.
 
 ## Why gold on the armour is not a contradiction
 

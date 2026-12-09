@@ -65,9 +65,13 @@ FAMILIES = {
         connector=None,
         glow="red",
         grip="both hands on the haft, a forearm apart",
-        finish=("a black scythe blade with red veining and a bright red cutting edge, backward-swept spine "
-                "barbs, a jagged spiked crown with a red core, two dark chains with a dagger charm and a "
-                "cross charm, torn crimson ribbons along the haft, and a spiked star ferrule at the butt"),
+        finish=("a black scythe blade with red veining and a bright red cutting edge, about ten "
+                "backward-swept barbs spaced along the whole spine from the crown to near the tip and "
+                "shortening toward it, a jagged spiked crown with a red core whose long thin spikes "
+                "radiate past the spine with two crescent counter-blades, two dark chains with a dagger "
+                "charm and a cross charm, torn crimson ribbons that begin at the crown and wrap the "
+                "haft, torn and still, a plain dark haft with no gold, bronze or cream veining or "
+                "etching on it, and a spiked star ferrule at the butt"),
         identity="one deep-curved scythe with a barbed spine, chains and crimson ribbons",
         negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade"],
     ),

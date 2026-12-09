@@ -1,6 +1,8 @@
 NERO gameplay frame, one pose only: Void Spear GET_UP, frame 4 of 5
 Limb spec a1baf72c84ec (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
+Weapon block d07bfed105ae (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
+block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
