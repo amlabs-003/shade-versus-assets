@@ -187,15 +187,11 @@ def intent_for(fam_id, anim):
 
 
 # family colour for the weapon glow, and a short weapon phrase
-GLOW = {
-    "doom_axe": "red and ember orange",
-    "war_hammer": "red and ember orange",
-    "war_claws": "red and ember orange",
-    "twinblade": "red and ember orange",
-}
+# GLOW removed: it held "red and ember orange" for doom_axe, which glows teal-cyan, and nothing read it;
+# the prompt takes the glow from weapon_model.glow(fam_id), the one authority.
 SHORT_WEAPON = {
-    "doom_axe": "one battle axe: single haft, crescent head one end, spike butt the far end of the same haft",
-    "war_hammer": "two-handed war hammer, block head",
+    "doom_axe": "one crescent axe: very large blue crescent with teal flame on its outer edge in a winged head with two skulls, long thin haft, winged butt cap with a cyan gem",
+    "war_hammer": "two-handed war hammer: spiked armoured cap at one end, flat striking plate with flanges at the other, red-glowing carved centre, crimson grip, spiked pommel",
     "war_claws": "paired wrist-mounted claws",
     "twinblade": "double-bladed staff, two-handed at the centre",
 }
@@ -203,13 +199,12 @@ SHORT_WEAPON = {
 # reference image carries the shape; this sentence tells the lane to use it rather than invent a
 # second head, a longer haft or a sword. Same lesson as the grip clause, same place.
 WEAPON_MATCH = {
-    "doom_axe": ("The weapon must match the attached reference exactly: one single axe head, the "
-                 "same long upper horn curving up and forward, the same deep crescent notch under "
-                 "it, the same blade mass and the same haft length. One head only, no second head, "
-                 "no extra blade, no sword."),
-    "war_hammer": ("The weapon must match the attached reference exactly: one single block head, "
-                   "the same face size and bevel, the same haft length and the same butt. One head "
-                   "only, no second head, no extra weapon."),
+    "doom_axe": ("The weapon must match the attached reference exactly: the same large crescent in "
+                 "the same winged head, the skull on the right wing, the same haft length and the "
+                 "same winged butt cap. One crescent only, no second blade, no sword."),
+    "war_hammer": ("The weapon must match the attached reference exactly: the same spiked cap, the "
+                   "same flat striking plate with its flanges, the same haft length and the same "
+                   "pommel. One head only, no second head, no extra weapon."),
     "war_claws": ("The weapon must match the attached reference exactly: three blades past the "
                   "fingers on each hand, the same plate shape and the same straps on both "
                   "forearms. Three blades per hand only, no extra blade, no fist, no separate "
