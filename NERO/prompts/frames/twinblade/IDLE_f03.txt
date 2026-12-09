@@ -8,7 +8,7 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for IDLE: ready stance with one blade leading and the other trailing, the chain hanging in a loose curve between them, with the Twinblade (one hand on each short grip, the chain running between the two blades) kept in the hands through the whole row
+Animation context for IDLE: ready stance with one blade leading and the other trailing, the chain gathered in slack loops that hang below the pair, every loop closed, with the Twinblade (one hand on each short grip, the chain running between the two blades) kept in the hands through the whole row
 
 PROGRESSION, and the pose above is one step inside it. The row starts settled in the family's guard, weight even, weapon held. It ends the same pose it started in: the row is a loop and one breath goes out and comes back. This frame is step 3 of 6, the "top of the breath" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The row is a loop, so the last step leads back into the first.
 

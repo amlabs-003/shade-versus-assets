@@ -8,7 +8,7 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for HIT: chain broken taut, the far blade swinging wide, with the Twinblade (one hand on each short grip, the chain running between the two blades) kept in the hands through the whole row
+Animation context for HIT: the pose broken by the hit, the far blade driven wide, the chain still gathered in loops as it follows, every loop closed, with the Twinblade (one hand on each short grip, the chain running between the two blades) kept in the hands through the whole row
 
 PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, untouched. It ends back in the guard after one displacement, settled. This frame is step 1 of 3, the "struck" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 

@@ -8,7 +8,7 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for WALK: blades carried low and apart, the chain swinging between them, with the Twinblade (one hand on each short grip, the chain running between the two blades) kept in the hands through the whole row
+Animation context for WALK: blades carried low and apart, the chain gathered in loops that swing as he walks, every loop closed, with the Twinblade (one hand on each short grip, the chain running between the two blades) kept in the hands through the whole row
 
 PROGRESSION, and the pose above is one step inside it. The row starts the front foot planted at contact, weight arriving over it. It ends the same contact pose one stride later: the row is a loop. This frame is step 2 of 8, the "down" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The row is a loop, so the last step leads back into the first.
 
