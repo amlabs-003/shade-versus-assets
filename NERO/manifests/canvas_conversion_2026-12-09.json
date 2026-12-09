@@ -193,6 +193,42 @@
     777
    ],
    "widest_cell_px": 739
+  },
+  "BLOCK": {
+   "frames": 4,
+   "factor": 0.7439,
+   "reference_frame": {
+    "frame": null,
+    "full_silhouette_px": null,
+    "measure": "per-row maximum of the weapon-removed body height; superseded where a reference frame is named"
+   },
+   "body_height_before": {
+    "max": 1546,
+    "median": 1429,
+    "per_frame": [
+     1546,
+     1401,
+     1012,
+     1458
+    ]
+   },
+   "expected_body_height_after": {
+    "max": 1150.0,
+    "median": 1063.3,
+    "per_frame": [
+     1150.0,
+     1042.1,
+     752.8,
+     1084.5
+    ]
+   },
+   "sheet_cell_heights": [
+    804,
+    731,
+    814,
+    759
+   ],
+   "widest_cell_px": 747
   }
  },
  "after_measure_note": "body_height_after is not recorded. Re-measuring the converted frames does not reconcile with before x factor, because the weapon-removal mask segments differently at the converted resolution: on VICTORY 2 of 6 frames matched and 4 did not (before 1321/1532/1386/1453/1499/1503 times 0.7507 against a re-measure of 676/1022/1090/1091/1125/1089). A column that cannot be reproduced is worse than no column, so each row carries the measured before heights, the one factor, the arithmetic expected heights, and the cell heights measured on the assembled sheet (alpha>24 bounding box, weapon included, so larger than body height by design)."
