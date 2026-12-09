@@ -53,6 +53,13 @@ MAX_COMPRESS = 0.06
 MAX_DROP = 0.08
 MAX_WIDEN = 0.04
 MAX_TOTAL = 0.12          # compress + drop, as a fraction of figure height
+# The hip shear, main's ruling 2026-12-09: a bounded shear IS a resample of the same pixels, so it is
+# allowed, where the knee-led variant was refused for reading as a different stance. Bounds so it cannot
+# quietly become a re-pose: it is a fraction of figure width like the others, it counts against the same
+# total cap, the sole stays pinned, and the head's x may not travel more than HEAD_X_TRAVEL_PX across the
+# row at 1024. The eye on the contact sheet is still the test.
+MAX_SHEAR = 0.02
+HEAD_X_TRAVEL_PX = 6.0
 
 
 def single_figure(rgba):
@@ -153,7 +160,7 @@ def remap(sub, drop_px, compress_px, widen_f, hip_f, ankle_f):
     return np.concatenate([np.clip(rgb, 0, 255), al], axis=2).astype(np.uint8)
 
 
-def remap_uniform(sub, s_v, s_h):
+def remap_uniform(sub, s_v, s_h, shear_px=0.0, hip_f=0.45, ankle_f=0.08, shear_top=0.25):
     """The same load as NERO/docs/BLOCK_DERIVATION.md specifies: one uniform scale per axis, applied to
     the whole layer, vertical anchored on the sole line and horizontal on the figure's centre.
 
@@ -167,7 +174,19 @@ def remap_uniform(sub, s_v, s_h):
     j = np.arange(new_h, dtype=np.float64)
     src_y = (h - 1) - (new_h - 1 - j) * (h - 1) / max(1.0, new_h - 1.0)
     xc_out, xc_src = (new_w - 1) / 2.0, (w - 1) / 2.0
-    src_x = xc_src + (np.arange(new_w, dtype=np.float64)[None, :] - xc_out) / s_h
+    # the hip shear: zero at and below the ankle, full at the hip and above, applied as a horizontal
+    # displacement of the sample position so the sole and the boot never move. Positive shear moves the
+    # upper body toward the facing side.
+    jj = np.arange(new_h, dtype=np.float64)
+    uu = ((new_h - 1 - jj) / max(1.0, new_h - 1.0) - ankle_f) / max(1e-6, 1.0 - ankle_f)
+    up = np.clip(uu / max(1e-6, hip_f - ankle_f), 0.0, 1.0)          # 0 at the ankle, 1 at the hip
+    # Above the hip the displacement tapers back to shear_top, so the hips travel and the head barely
+    # does. That taper is what makes this a weight shift rather than a lean: a full-strength shear to the
+    # top moved the head 17.2 px on the first run, past the 6 px bound, which is the bound doing its job.
+    above = np.clip((uu - hip_f) / max(1e-6, 1.0 - hip_f), 0.0, 1.0)
+    g = up * (1.0 - (1.0 - shear_top) * above)
+    src_x = (xc_src + (np.arange(new_w, dtype=np.float64)[None, :] - xc_out) / s_h
+             - (g * shear_px)[:, None])
     src_x = np.clip(src_x, 0.0, w - 1.0)
     src_y = np.clip(src_y, 0.0, h - 1.0)
     y0 = np.floor(src_y).astype(int); y1 = np.minimum(y0 + 1, h - 1)
@@ -205,6 +224,15 @@ def main():
     ap.add_argument("--compress", type=float, default=0.02)
     ap.add_argument("--drop", type=float, default=0.03)
     ap.add_argument("--widen", type=float, default=0.015)
+    ap.add_argument("--shear", type=float, default=0.0,
+                    help="hip shear, as a fraction of figure width: the upper body moves laterally over "
+                         "the planted feet, zero at the ankle and full at the hip. Max %.3f" % MAX_SHEAR)
+    ap.add_argument("--shear-top", type=float, default=0.25,
+                    help="how much of the hip displacement survives at the top of the figure: the head "
+                         "moves this fraction of the hip's travel. Keeps a weight shift from becoming a lean")
+    ap.add_argument("--shear-arc", default=None,
+                    help="per-cell signed fraction of the shear, for a weight shift that goes one way and "
+                         "comes back; defaults to the load arc")
     ap.add_argument("--arc", default="0,0.5,1,0.5",
                     help="per-cell fraction of the peak load, one number per cell")
     ap.add_argument("--hip-fraction", type=float, default=0.45,
@@ -233,9 +261,12 @@ def main():
         raise SystemExit("refusing: --drop %.4f is outside 0..%.2f" % (a.drop, MAX_DROP))
     if not (0 <= a.widen <= MAX_WIDEN):
         raise SystemExit("refusing: --widen %.4f is outside 0..%.2f" % (a.widen, MAX_WIDEN))
-    if a.compress + a.drop > MAX_TOTAL:
-        raise SystemExit("refusing: compress %.4f plus drop %.4f is %.4f, past the %.2f total"
-                         % (a.compress, a.drop, a.compress + a.drop, MAX_TOTAL))
+    if not (0.0 <= a.shear <= MAX_SHEAR):
+        raise SystemExit("refusing: --shear %.4f is outside 0..%.3f" % (a.shear, MAX_SHEAR))
+    if a.compress + a.drop + a.shear > MAX_TOTAL:
+        raise SystemExit("refusing: compress %.4f plus drop %.4f plus shear %.4f is %.4f, past the "
+                         "%.2f total" % (a.compress, a.drop, a.shear,
+                                         a.compress + a.drop + a.shear, MAX_TOTAL))
     brace = None
     if a.brace:
         brace = []
@@ -252,6 +283,11 @@ def main():
             raise SystemExit("refusing: vertical scales must be above 0 and at most %.2f for %s"
                              % (_limit, a.anim))
     arc = [float(x) for x in a.arc.split(",")]
+    shear_arc = [float(x) for x in a.shear_arc.split(",")] if a.shear_arc else list(arc)
+    if len(shear_arc) != a.frames:
+        raise SystemExit("refusing: %d shear-arc values for %d cells" % (len(shear_arc), a.frames))
+    if max(abs(x) for x in shear_arc) > 1.0:
+        raise SystemExit("refusing: shear-arc values are fractions of the shear, between -1 and 1")
     if len(arc) != a.frames:
         raise SystemExit("refusing: %d arc values for %d cells" % (len(arc), a.frames))
     if max(arc) > 1.0 or min(arc) < 0.0:
@@ -297,7 +333,10 @@ def main():
         if a.ramped:
             cell = remap(sub, drop_px, comp_px, wid, a.hip_fraction, a.ankle_fraction)
         else:
-            cell = remap_uniform(sub, s_v, s_h)
+            shear_px = a.shear * sub.shape[1] * shear_arc[i]
+            cell = remap_uniform(sub, s_v, s_h, shear_px=shear_px,
+                                 hip_f=a.hip_fraction, ankle_f=a.ankle_fraction,
+                                 shear_top=a.shear_top)
         cim = Image.fromarray(cell)
         w = max(1, int(round(cim.width * scale)))
         h = max(1, int(round(cim.height * scale)))
@@ -312,11 +351,41 @@ def main():
         top = BASELINE - h + 1
         sheet.paste(cim, (FRAME * i + left, top), cim)
         report.append({"cell": i + 1, "arc": f, "brace": [round(s_v, 4), round(s_h, 4)],
+                       "shear_fraction": round(shear_arc[i], 4),
+                       "shear_px": round(shear_px, 2),
+                       "shear_out_px": round(shear_px * scale, 2),
                        "drop_px": round(drop_px, 2), "compress_px": round(comp_px, 2),
                        "widen_fraction": round(wid, 4),
                        "drop_out_px": round(drop_px * scale, 2),
                        "compress_out_px": round(comp_px * scale, 2),
                        "content_px": [w, h], "paste": [left, top, left + w, top + h]})
+
+    # What the shear is for, recorded as a number rather than left to the eye: the alpha-weighted
+    # centroid of each cell (a weight shift moves it, a symmetric widening cannot) and the x of the top
+    # band of the cell (the head), whose travel across the row is the bound.
+    arr = np.asarray(sheet.convert("RGBA")).astype(np.float64)
+    for i, rec in enumerate(report):
+        cell = arr[:, i * FRAME:(i + 1) * FRAME]
+        al = cell[:, :, 3]
+        ys, xs = np.where(al > B.ALPHA_MIN)
+        if not len(xs):
+            rec["centroid_x"] = None
+            rec["head_x"] = None
+            continue
+        wsum = al[ys, xs].sum()
+        rec["centroid_x"] = round(float((xs * al[ys, xs]).sum() / max(1e-9, wsum)), 2)
+        top = ys.min()
+        band = ys <= top + max(4, int(0.08 * (ys.max() - top)))
+        rec["head_x"] = round(float((xs[band] * al[ys[band], xs[band]]).sum()
+                                    / max(1e-9, al[ys[band], xs[band]].sum())), 2)
+    heads = [r["head_x"] for r in report if r.get("head_x") is not None]
+    cents = [r["centroid_x"] for r in report if r.get("centroid_x") is not None]
+    head_travel = (max(heads) - min(heads)) if heads else None
+    centroid_travel = (max(cents) - min(cents)) if cents else None
+    if head_travel is not None and head_travel > HEAD_X_TRAVEL_PX:
+        raise SystemExit("refusing: the head's x travels %.1f px across the row at %d px, past the %.1f "
+                         "px bound: that is a lean, not a weight shift"
+                         % (head_travel, FRAME, HEAD_X_TRAVEL_PX))
 
     params = {"family": a.family, "anim": a.anim, "derived_from": a.base,
               "derived_from_sha256": hashlib.sha256(open(a.base, "rb").read()).hexdigest(),
@@ -329,8 +398,14 @@ def main():
                                else "uniform whole-layer scale per BLOCK_DERIVATION.md")),
               "brace": brace,
               "params": {"compress": a.compress, "drop": a.drop, "widen": a.widen,
-                         "arc": arc, "hip_fraction": a.hip_fraction,
+                         "shear": a.shear, "shear_top": a.shear_top, "arc": arc, "shear_arc": shear_arc,
+                         "hip_fraction": a.hip_fraction,
                          "ankle_fraction": a.ankle_fraction},
+              "measured": {"centroid_x_per_cell": [r.get("centroid_x") for r in report],
+                           "head_x_per_cell": [r.get("head_x") for r in report],
+                           "centroid_travel_px": None if centroid_travel is None else round(centroid_travel, 2),
+                           "head_x_travel_px": None if head_travel is None else round(head_travel, 2),
+                           "head_x_travel_bound_px": HEAD_X_TRAVEL_PX},
               "scale": round(scale, 4), "scale_from": scale_note,
               "family_scale": fam.get("family_scale"), "figure_height_px": H,
               "content_box_source": [x0, y0, x1, y1],
