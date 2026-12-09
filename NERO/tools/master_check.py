@@ -47,6 +47,7 @@ FIGURE_SHARE = 0.005 # px share of the canvas that makes a component a figure
 TEXT_MAX_H = 40      # px
 TEXT_MIN_ASPECT = 3.0
 EDGE_MIN = 8          # px; nothing may come closer than this to any canvas edge
+SECOND_OBJECT_PX = 200  # px of opaque area; a second component at or above this is a second object
 
 
 def _mask(rgb):
@@ -117,6 +118,32 @@ def check_frame(rgb, alpha=None):
                        f"under the {FIGURE_SHARE:.1%} that makes it a figure")
     fig_mask = lab == fig_i
 
+    # one object: a master is the figure with the weapon in its hands. A second component at or above
+    # SECOND_OBJECT_PX is a second object and fails the frame, no exceptions. Below it the component is
+    # an artefact: the clean path whitens it and the note records where it was and how big, so the
+    # removal is visible rather than silent. The rule is an area, not a distance and not a count.
+    objects, artefacts = [], []
+    for i in order:
+        if int(i) + 1 == fig_i:
+            continue          # the figure is the object; the rule is about what else is on the frame
+        area = int(sizes[i])
+        if area <= SPECK_FLOOR:
+            continue
+        ys, xs = np.where(lab == i + 1)
+        box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+        (objects if area >= SECOND_OBJECT_PX else artefacts).append((area, box))
+    if objects:
+        detail = "; ".join("%d px at box %s" % (a, b) for a, b in objects)
+        reasons.append(
+            "a second object on the frame, at or above the %d px floor (%s). A master is one object: the "
+            "figure with the weapon in its hands. A weapon drawn as its own object is the failure the "
+            "prompt forbids in as many words, and a master is not judged on a note"
+            % (SECOND_OBJECT_PX, detail))
+    if artefacts:
+        detail = "; ".join("%d px at box %s" % (a, b) for a, b in artefacts)
+        notes.append("%d artefact(s) under the %d px second-object floor, whitened by the clean path: %s"
+                     % (len(artefacts), SECOND_OBJECT_PX, detail))
+
     # specks: anything else above the floor
     stray = []
     for i in order[1:]:
@@ -135,10 +162,6 @@ def check_frame(rgb, alpha=None):
             notes.append(f"{len(small)} speck(s) outside the figure, largest {s_worst['area']} px at "
                          f"box {s_worst['box']}, whitened in the clean copy; a speck on the master "
                          f"is copied into the sheet and returns in every frame of the row")
-        if big:
-            reasons.append(f"{len(big)} component(s) outside the figure over {CLEAN_MAX} px, largest "
-                           f"{big[0]['area']} px at box {big[0]['box']}. That is not a speck; the "
-                           f"lane has to fix the frame at the source, not crop around it")
 
     # one figure
     big = [i for i in order[1:] if int(sizes[i]) >= FIGURE_SHARE * w * h]
@@ -217,8 +240,14 @@ def check_prompt_set():
                 problems=problems)
 
 
-def clean(rgb, lab, fig_i=1):
+def clean(rgb, alpha, lab, fig_i=1):
+    """Whiten the artefacts and keep the frame's alpha, so a cleaned master is still a master.
+
+    The first version of this returned a flattened RGB image, which turned a transparent ground into an
+    opaque white one; a cleaned master must keep its alpha channel and lose only the artefact.
+    """
     out = rgb.copy()
+    outa = alpha.copy()
     sizes = ndimage.sum(_mask(rgb), lab, index=range(1, lab.max() + 1))
     fig_i = int(np.argmax(sizes)) + 1
     kill = (lab != 0) & (lab != fig_i)
@@ -229,7 +258,8 @@ def clean(rgb, lab, fig_i=1):
         if int(sizes[i - 1]) <= CLEAN_MAX:
             kill |= lab == i
     out[kill] = 255
-    return out, int(kill.sum())
+    outa[kill] = 0
+    return out, outa, int(kill.sum())
 
 
 def main():
@@ -250,9 +280,11 @@ def main():
         lab = res.pop("lab", None)
         res["frame"] = path
         res["size"] = list(im.size)
-        if args.write_clean and lab is not None and res.get("stray"):
-            cleaned, killed = clean(rgb, lab)
-            Image.fromarray(cleaned).save(args.write_clean)
+        if args.write_clean and lab is not None and (res.get("stray") or res.get("artefacts")):
+            # clean the frame's own RGB, never the copy flattened onto white: writing flattened RGB back
+            # with the original alpha composites the edges twice and shrinks the figure
+            cleaned, cleaned_alpha, killed = clean(np.array(im.convert("RGB")), np.array(im.split()[3]), lab)
+            Image.fromarray(np.dstack([cleaned, cleaned_alpha]).astype(np.uint8), "RGBA").save(args.write_clean)
             res["cleaned"] = args.write_clean
             res["cleaned_px"] = killed
         results.append(res)

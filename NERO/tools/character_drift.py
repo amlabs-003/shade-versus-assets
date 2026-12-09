@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Measure the figure on a drawn frame and say whether it is the same build as the canonical character.
+
+Why this exists
+---------------
+The character was specified by a paragraph of adjectives, and on 2026-12-09 that paragraph produced three
+different builds across three block tests of one family. A paragraph cannot pin a build, so the build is
+measured: head width, head height, waist span and leg length, each as a ratio of body height, compared
+with the ratios measured on the canonical image.
+
+Coordinate space: every measurement is taken on the frame as drawn, in its own pixels, after the frame's
+alpha is read; the weapon is removed from the mask by band_motion.body_mask, which is the instrument that
+already owns that separation. Nothing here converts between frame sizes, and a frame of any size is
+measured in its own space and compared as ratios.
+
+What this measure can and cannot see
+------------------------------------
+Head width, head height, waist span and leg length separate a changed build from a changed pose only
+partly: a three-quarter turn narrows the shoulders and a raised arm moves the waist minimum. The ratios
+are therefore a screen, not a verdict, and the history file records every run so a tolerance that turns
+out to be too tight is visible rather than silent. A frame that fails this screen is worth looking at by
+eye; a frame that passes is not thereby certified.
+"""
+import argparse
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import band_motion as BM
+
+REPO = os.path.dirname(os.path.dirname(HERE))
+BASELINE = os.path.join(REPO, "NERO", "docs", "character_drift_baseline.json")
+HISTORY = os.path.join(REPO, "NERO", "docs", "character_drift_history.csv")
+
+KEYS = ("head_width", "head_height", "waist_span", "leg_length")
+
+
+def measure(path, family):
+    """The four ratios for one frame, in that frame's own pixel space."""
+    a = np.array(Image.open(path).convert("RGBA"))
+    mask, how = BM.body_mask(a, family=family)
+    ys, xs = np.where(mask)
+    if len(ys) == 0:
+        raise SystemExit("character_drift: empty body mask on %s" % path)
+    top, bot = int(ys.min()), int(ys.max())
+    h = bot - top
+    if h < 100:
+        raise SystemExit("character_drift: body is %d px tall on %s, too short to measure" % (h, path))
+
+    def widest_run(y):
+        best = cur = 0
+        for v in mask[y]:
+            if v:
+                cur += 1
+                if cur > best:
+                    best = cur
+            else:
+                cur = 0
+        return best
+
+    rows = [widest_run(y) for y in range(top, bot + 1)]
+    head_w = max(rows[: max(6, int(0.12 * h))])
+    shoulder_row = next((i for i, r in enumerate(rows) if i > int(0.06 * h) and r >= 1.6 * head_w),
+                        int(0.15 * h))
+    band = [(r, i) for i, r in enumerate(rows) if int(0.40 * h) <= i < int(0.52 * h) and r > 10]
+    waist, waist_row = min(band) if band else (0, int(0.46 * h))
+    return dict(head_width=round(head_w / h, 3),
+                head_height=round(shoulder_row / h, 3),
+                waist_span=round(waist / h, 3),
+                leg_length=round((bot - (top + waist_row)) / h, 3),
+                body_height_px=h, mask_how=how)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--frame", action="append", required=True, metavar="FAMILY:PATH")
+    ap.add_argument("--baseline", default=BASELINE)
+    ap.add_argument("--tolerance", type=float, default=None)
+    ap.add_argument("--record", action="store_true", help="append this run to the history csv")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    base = json.load(open(args.baseline))
+    tol = args.tolerance if args.tolerance is not None else base["tolerance"]
+    results, bad = [], 0
+    for spec in args.frame:
+        if ":" not in spec:
+            raise SystemExit("character_drift: --frame wants FAMILY:PATH, got %r" % spec)
+        family, path = spec.split(":", 1)
+        got = measure(path, family)
+        fails = []
+        for k in KEYS:
+            want = base["ratios"][k]
+            rel = (got[k] - want) / want
+            if abs(rel) > tol:
+                fails.append(dict(measure=k, want=want, got=got[k], rel=round(rel, 3)))
+        results.append(dict(frame=path, family=family, ratios=got, fails=fails))
+        if fails:
+            bad += 1
+
+    if args.record:
+        new = not os.path.exists(HISTORY)
+        with open(HISTORY, "a") as fh:
+            if new:
+                fh.write("frame,family,head_width,head_height,waist_span,leg_length,fails\n")
+            for r in results:
+                g = r["ratios"]
+                fh.write("%s,%s,%s,%s,%s,%s,%d\n" % (r["frame"], r["family"], g["head_width"],
+                                                     g["head_height"], g["waist_span"],
+                                                     g["leg_length"], len(r["fails"])))
+
+    if args.json:
+        print(json.dumps(dict(baseline=base, tolerance=tol, results=results), indent=2))
+    else:
+        print("baseline %s, tolerance %.0f%%" % (os.path.basename(args.baseline), tol * 100))
+        for r in results:
+            g = r["ratios"]
+            print("%-52s head w %.3f h %.3f waist %.3f leg %.3f  %s"
+                  % (os.path.basename(r["frame"]), g["head_width"], g["head_height"],
+                     g["waist_span"], g["leg_length"],
+                     "PASS" if not r["fails"] else "FAIL " + ", ".join(
+                         "%s %.3f vs %.3f" % (f["measure"], f["got"], f["want"]) for f in r["fails"])))
+    return 0 if bad == 0 else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

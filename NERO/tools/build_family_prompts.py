@@ -25,6 +25,7 @@ N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 import limb_spec
 import weapon_model as WM
+import character_model as CM
 import nero_data as D
 
 BRIEF = os.path.join(N, "docs", "NERO_modular_asset_prompts.md")
@@ -36,15 +37,9 @@ border. The subject is lit so its edges stay clean against white, ready for a st
 no green screen and no dark backdrop, because green turns the black plate black-on-black and a
 dark key eats the shadowed face and the torso."""
 
-IDENTITY = """Character identity, fixed by the approved reference: spiky black hair with a violet edge,
-black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light
-on the far side, torn skirt, spiked pauldrons and shins, and a head held in shadow with no readable
-facial features. Never invent a face, a glow inside the chest, or a flame where the reference has
-none. The reference image is the authority for construction, not this description.
-Hands are black plated gauntlets with gold fracture lines, fingers segmented in plate, no bare skin
-anywhere: the figure is fully armoured and a bare hand breaks identity on every frame.
-The head is bare: no hood, no helm, no horn, no visor, no mask. The face stays in shadow under the
-fringe with no readable features. A helm, a horn or a lit face is identity drift, not a detail."""
+IDENTITY = CM.identity_paragraph()
+BUILD = CM.build_paragraph()
+CHARACTER_LOCK = CM.lock_paragraph()
 
 CANVAS = """Canvas: 1024x1024, the subject fully inside it with generous margin, nothing touching the
 edge, one subject only, nothing from another pose or another variant anywhere in the image."""
@@ -211,7 +206,8 @@ def weapon_stamp(family):
     change invalidate the prompts that quote it.
     """
     parts = (WM.finish(family), WM.glow(family), WM.grip_sentence(family),
-             WM.stays_clause(family), WM.lock_paragraph(family), WM.framing_clause(family))
+             WM.stays_clause(family), WM.lock_paragraph(family), WM.framing_clause(family),
+             CM.identity_paragraph(), CM.build_paragraph(), CM.lock_paragraph())
     return hashlib.sha256("".join(parts).encode()).hexdigest()[:12]
 
 
@@ -264,6 +260,9 @@ weight and leverage, not a generic sword swing.
 {WM.lock_paragraph(family)}
 
 {IDENTITY}
+{BUILD}
+
+{CHARACTER_LOCK}
 
 Framing: figure height 900 px on the 1024 canvas, feet on the ground line at y=968, centred on
 x=512. {WM.framing_clause(family)}

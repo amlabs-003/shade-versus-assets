@@ -66,14 +66,16 @@ FAMILIES = {
         glow="red",
         grip="both hands on the haft, a forearm apart",
         finish=("a black scythe blade with red veining and a bright red cutting edge, about ten "
-                "backward-swept barbs spaced along the whole spine from the crown to near the tip, "
+                "backward-swept barbs on the blade's outer spine and nowhere else, spaced along the whole "
+                "spine from the crown to near the tip, "
                 "longest near the crown and shortening toward it, the spine clean between them and "
                 "never bare for half its length, a jagged spiked crown with a red core whose long thin "
                 "spikes radiate past the spine with two crescent counter-blades, two dark chains, exactly "
                 "two charms and no more, a dagger charm on one chain and a cross charm on the other, one "
                 "charm per chain and nothing else hanging from them, torn crimson ribbons that begin at "
-                "the crown and wrap the haft, torn and still, a plain dark haft with no gold, bronze or "
-                "cream veining or etching on it, and a spiked star ferrule at the butt"),
+                "the crown and wrap the haft, torn and still, a plain dark haft that carries no barbs, hooks "
+                "or blades along its length, only the crimson wrap and the ribbons, with no gold, "
+                "bronze or cream veining or etching on it, and a spiked star ferrule at the butt"),
         identity="one deep-curved scythe with a barbed spine, chains and crimson ribbons",
         negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade"],
     ),
@@ -148,10 +150,12 @@ def framing_clause(fam_id):
     for the figure inside the frame, so a crown or a claw rig could leave the canvas and still satisfy
     the words. This asks for the weapon, with headroom on both ends of it.
     """
-    return ("Framing: the whole weapon inside the frame, with clear space above the highest point of it "
-            "and below the ferrule or the lowest point of it. A scythe, an axe or a claw rig reaches "
-            "higher or wider than the figure holding it, so the figure alone inside the frame is not "
-            "the test.")
+    return ("Framing: the figure and the weapon inside the frame together, the weapon held as the grip "
+            "sentence says, the frame sized around the pair with clear space above the highest point of "
+            "the weapon and below the lowest point of the figure. A scythe, an axe or a claw rig reaches "
+            "higher or wider than the figure carrying it, so the pair fills the frame as one silhouette. "
+            "Nothing is enlarged at the figure's expense: the figure keeps its build and its footing, and "
+            "the weapon gets its headroom by the frame being sized around both.")
 
 
 def glow(fam_id):
@@ -235,7 +239,9 @@ def lock_paragraph(fam_id):
         f"this family. Its material, finish and colour are fixed by the reference: {e['finish']}. The family "
         f"is {e['identity']}. Nothing else appears on it. Never add {negs}. No frame may render it in a "
         "different material, finish or colour from any other row of this family, and the only light on it is "
-        "its own, as named above.")
+        "its own, as named above. It is in the hands in every row of this family: never detached, "
+        "never floating free, never lying on the ground, never standing beside him as a second object, "
+        "and the hands are closed on it.")
 
 
 if __name__ == "__main__":

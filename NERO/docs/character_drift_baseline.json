@@ -1,0 +1,15 @@
+{
+  "what_this_is": "The build of the NERO Base Form, measured on the canonical image, for character_drift.py to hold every drawn frame to.",
+  "source": "NERO/weapons/war_hammer/master_war_hammer.png",
+  "canonical_image": "NERO/reference/character/canonical_base_form.png",
+  "measured": "2026-12-09 by character_drift.measure on the canonical source, so the baseline and the instrument use one definition",
+  "body_height_px": 805,
+  "ratios": {
+    "head_width": 0.134,
+    "head_height": 0.175,
+    "waist_span": 0.189,
+    "leg_length": 0.578
+  },
+  "tolerance": 0.12,
+  "note": "Ratios are of body height in the frame's own pixels. Tolerance is relative, applied to each ratio separately. The three block tests of 2026-12-09 are recorded in character_drift_history.csv as the calibration set."
+}

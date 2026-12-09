@@ -1,0 +1,42 @@
+# What the master gate must fail on
+
+Written 2026-12-09 after the gate failed a clipped master and then failed to fail a detached weapon in
+the same morning. Both times the number it needed was already in its hand: it printed "2 components" and
+passed, and it printed an alpha box starting at y 0 and passed. So the rules are a list here, with the
+measurement each one uses, and this list is the thing to check against when a new failure mode appears.
+A gate added to one defect at a time will keep missing the next one.
+
+Every rule below is implemented in `NERO/tools/master_check.py` unless it names another file, and every
+one of them is a failure, not a note. A note is for something a human should look at; a failure is
+something the gate refuses.
+
+| # | The gate fails when | The measurement | Where |
+| --- | --- | --- | --- |
+| R1 | the ground is not clean white | share of the border ring with every channel at or above 245, and the four corner pixels; 99.5 % required | `master_check.check_frame` |
+| R2 | there is a second object on the frame | connected components of the non-ground mask with 8-connectivity; any component other than the figure with **200 px or more** of opaque area fails. Under 200 px it is an artefact: the clean path whitens it and the note records its box and area, and the removal goes in `ARTEFACT_LOG.md` | `master_check.check_frame`, `SECOND_OBJECT_PX` |
+| R3 | the drawing comes near a canvas edge | the object box from the frame's alpha (or from the non-white mask when the frame is opaque), margins to all four edges; **8 px minimum** on every side | `master_check.check_frame`, `EDGE_MIN` |
+| R4 | there is no figure | largest component as a share of the canvas; 0.5 % minimum | `master_check.check_frame` |
+| R5 | the prompt set disagrees with its sources | every frame prompt re-derived from `limb_spec` and the weapon and character models, and the compact set re-checked against the full set; any mismatch fails | `master_check.check_prompt_set` |
+| R6 | the character is a different build | head width, head height, waist span and leg length as ratios of body height against `character_drift_baseline.json`, 12 % relative tolerance | `character_drift.py` (screen, see below) |
+
+## Rules that are screens, not verdicts
+
+- **Text and watermark shapes.** Components whose shape is glyph-like are noted, never failed: the
+  measure is a shape heuristic and a strap end can look like a glyph. A human reads the note.
+- **Character drift, R6.** The four ratios separate a changed build from a changed pose only partly: a
+  three-quarter turn narrows the shoulders and a raised arm moves the waist minimum. As built it flags
+  all three 2026-12-09 block tests (head width 0.157, 0.197, 0.330 against the canonical 0.134) and it
+  also flags three delivered masters whose difference is pose, so it cannot yet be called a gate. It is
+  recorded in `character_drift_history.csv` and its tolerance must not be widened to make a delivered
+  master pass; the measure needs to become pose-aware first.
+
+## The two misses this list came from
+
+1. **A clipped master passed.** The crown's spikes left the top of the canvas and the alpha box started
+   at y 0. The gate checked ground, components, specks and text, and nothing about distance to an edge.
+   R3 is the rule that would have caught it, and it now does, with the margins printed on every pass so
+   the numbers are on the record rather than a bare PASS.
+2. **A detached weapon passed.** The weapon stood beside the figure, the hands held nothing, and the
+   gate printed "2 component(s)" and passed because the second component was a 4 px speck and the
+   figure-plus-weapon were one blob where the haft touched the arm. R2 now fails any second object at or
+   above 200 px, and the note about the speck is a note, not a pass.

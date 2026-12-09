@@ -1,0 +1,9 @@
+frame,family,head_width,head_height,waist_span,leg_length,fails
+NERO/weapons/soul_reaper/master_soul_reaper_blocktest1.png,soul_reaper,0.157,0.174,0.198,0.557,1
+NERO/weapons/soul_reaper/master_soul_reaper_blocktest2.png,soul_reaper,0.197,0.517,0.224,0.601,3
+NERO/weapons/soul_reaper/master_soul_reaper.png,soul_reaper,0.33,0.149,0.106,0.541,3
+NERO/weapons/soul_reaper/master_soul_reaper_prev_victory.png,soul_reaper,0.146,0.167,0.197,0.593,0
+NERO/weapons/war_hammer/master_war_hammer.png,war_hammer,0.134,0.175,0.189,0.578,0
+NERO/weapons/shadow_blade/master_shadow_blade.png,shadow_blade,0.156,0.224,0.166,0.58,3
+NERO/weapons/doom_axe/master_doom_axe.png,doom_axe,0.143,0.207,0.109,0.524,2
+NERO/weapons/twin_fangs/master_twin_fangs.png,twin_fangs,0.161,0.288,0.152,0.592,3
