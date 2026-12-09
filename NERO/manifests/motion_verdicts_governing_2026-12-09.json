@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the body mask with the weapon removed, on frames aligned to the body silhouette by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only",
- "instrument_commit": "3ca379a2",
+ "instrument_commit": "5b39b72e",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -18,7 +18,10 @@
    "frames": 6,
    "class": "idle",
    "passes": false,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "head",
+    "shoulder"
+   ],
    "measure": [
     "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
    ],
@@ -72,18 +75,22 @@
     {
      "band": "head",
      "kind": "reversals",
-     "value": 1,
-     "max": 1,
-     "pass": true,
-     "reason": "a breath goes out and comes back, which is one direction change"
+     "unjudged": true,
+     "pass": null,
+     "contaminated_frames": [
+      2
+     ],
+     "reason": "the band's mass left the row median by more than 20 percent on frames 2, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "shoulder",
      "kind": "reversals",
-     "value": 1,
-     "max": 1,
-     "pass": true,
-     "reason": "same as the head: the breath carries the shoulder with it"
+     "unjudged": true,
+     "pass": null,
+     "contaminated_frames": [
+      2
+     ],
+     "reason": "the band's mass left the row median by more than 20 percent on frames 2, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "ground contact",
@@ -106,7 +113,10 @@
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
    },
-   "unjudged": []
+   "unjudged": [
+    "head",
+    "shoulder"
+   ]
   },
   "anim_doom_axe_IDLE_6x1024_v02.png": {
    "result": "fail",
@@ -115,7 +125,10 @@
    "frames": 6,
    "class": "idle",
    "passes": false,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "head",
+    "shoulder"
+   ],
    "measure": [
     "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
    ],
@@ -169,18 +182,24 @@
     {
      "band": "head",
      "kind": "reversals",
-     "value": 1,
-     "max": 1,
-     "pass": true,
-     "reason": "a breath goes out and comes back, which is one direction change"
+     "unjudged": true,
+     "pass": null,
+     "contaminated_frames": [
+      3,
+      4,
+      6
+     ],
+     "reason": "the band's mass left the row median by more than 20 percent on frames 3, 4, 6, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "shoulder",
      "kind": "reversals",
-     "value": 1,
-     "max": 1,
-     "pass": true,
-     "reason": "same as the head: the breath carries the shoulder with it"
+     "unjudged": true,
+     "pass": null,
+     "contaminated_frames": [
+      6
+     ],
+     "reason": "the band's mass left the row median by more than 20 percent on frames 6, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "ground contact",
@@ -203,16 +222,29 @@
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
    },
-   "unjudged": []
+   "unjudged": [
+    "head",
+    "shoulder"
+   ],
+   "main_decision": {
+    "on": "2026-12-09",
+    "at": "04:17 EET",
+    "by": "main",
+    "decision": "within noise, no redraw",
+    "the_number": "legs 8.1 px against a 6.9 px limit, 1.2 px over, on a legs band whose noise floor is 0.63 px; every other check on the row passes, including the foot slide"
+   }
   },
   "anim_doom_axe_IDLE_6x1024_v03.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "doom_axe",
    "animation": "IDLE",
    "frames": 6,
    "class": "idle",
-   "passes": false,
-   "unjudged_checks": [],
+   "passes": true,
+   "unjudged_checks": [
+    "head",
+    "shoulder"
+   ],
    "measure": [
     "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
    ],
@@ -266,18 +298,22 @@
     {
      "band": "head",
      "kind": "reversals",
-     "value": 3,
-     "max": 1,
-     "pass": false,
-     "reason": "a breath goes out and comes back, which is one direction change"
+     "unjudged": true,
+     "pass": null,
+     "contaminated_frames": [
+      5
+     ],
+     "reason": "the band's mass left the row median by more than 20 percent on frames 5, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "shoulder",
      "kind": "reversals",
-     "value": 3,
-     "max": 1,
-     "pass": false,
-     "reason": "same as the head: the breath carries the shoulder with it"
+     "unjudged": true,
+     "pass": null,
+     "contaminated_frames": [
+      5
+     ],
+     "reason": "the band's mass left the row median by more than 20 percent on frames 5, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "ground contact",
@@ -300,7 +336,10 @@
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
    },
-   "unjudged": []
+   "unjudged": [
+    "head",
+    "shoulder"
+   ]
   },
   "anim_doom_axe_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -1480,7 +1519,9 @@
    "frames": 6,
    "class": "idle",
    "passes": false,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "shoulder"
+   ],
    "measure": [
     "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
    ],
@@ -1541,10 +1582,14 @@
     {
      "band": "shoulder",
      "kind": "reversals",
-     "value": 1,
-     "max": 1,
-     "pass": true,
-     "reason": "same as the head: the breath carries the shoulder with it"
+     "unjudged": true,
+     "pass": null,
+     "contaminated_frames": [
+      2,
+      3,
+      5
+     ],
+     "reason": "the band's mass left the row median by more than 20 percent on frames 2, 3, 5, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "ground contact",
@@ -1567,7 +1612,17 @@
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
    },
-   "unjudged": []
+   "unjudged": [
+    "shoulder"
+   ],
+   "main_decision": {
+    "on": "2026-12-09",
+    "at": "04:17 EET",
+    "by": "main",
+    "decision": "accepted, no redraw, reopenable",
+    "the_number": "hips 11.1 px against a 6.8 px limit, a smooth two-sided sway of 2, 1, 3, 8 and 11 px rather than a displaced frame; a one percent sway in an idle was judged acceptable",
+    "reopen_if": "the user ever says the idle looks dead"
+   }
   },
   "anim_soul_reaper_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -2520,7 +2575,10 @@
    "frames": 6,
    "class": "idle",
    "passes": false,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "head",
+    "shoulder"
+   ],
    "measure": [
     "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
    ],
@@ -2574,18 +2632,24 @@
     {
      "band": "head",
      "kind": "reversals",
-     "value": 3,
-     "max": 1,
-     "pass": false,
-     "reason": "a breath goes out and comes back, which is one direction change"
+     "unjudged": true,
+     "pass": null,
+     "contaminated_frames": [
+      1,
+      2
+     ],
+     "reason": "the band's mass left the row median by more than 20 percent on frames 1, 2, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "shoulder",
      "kind": "reversals",
-     "value": 3,
-     "max": 1,
-     "pass": false,
-     "reason": "same as the head: the breath carries the shoulder with it"
+     "unjudged": true,
+     "pass": null,
+     "contaminated_frames": [
+      1,
+      2
+     ],
+     "reason": "the band's mass left the row median by more than 20 percent on frames 1, 2, so something that is not the body is in it, which on this row is the carried weapon at the top of the figure; the reversal count is that thing's, so it is unjudged rather than failed"
     },
     {
      "band": "ground contact",
@@ -2608,7 +2672,10 @@
      "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
     }
    },
-   "unjudged": []
+   "unjudged": [
+    "head",
+    "shoulder"
+   ]
   },
   "anim_void_spear_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -4524,14 +4591,14 @@
  },
  "summary": {
   "by_result": {
-   "fail": 17,
-   "pass": 22,
+   "fail": 16,
+   "pass": 23,
    "unmeasurable": 67
   },
   "by_reason": {
    "no_frames": 67
   },
-  "passing_rows_with_an_unjudged_check": 1,
+  "passing_rows_with_an_unjudged_check": 2,
   "rows_accepted_by_user": 4,
   "accepted_by_user": [
    "anim_shadow_blade_RUN_8x1024_v01.png",

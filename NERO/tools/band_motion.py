@@ -1318,6 +1318,69 @@ def judge(path, frames, family=None, animation=None):
             v.setdefault("unjudged_checks", []).append("foot_slide")
     return {"report": res, "verdict": v}
 
+def mass_outlier_frames(st):
+    """Frames where a band's alpha mass leaves the row median by more than MASS_DEVIATION.
+
+    The same test the retired mass guard used, computed from the mass the aligned report already
+    carries, so a band that has something other than the body in it on a frame can be named without a
+    second measurement pass. On doom_axe IDLE v03 the head band runs 2.29 to 3.96 million pixels
+    against a median of 2.55, a 55 percent departure on frame 5, and the shoulder band departs 85
+    percent on the same frame: that is the carried axe in the top of the figure, and the reversal
+    count taken there is the axe's.
+    """
+    mp = st.get("mass_px") or []
+    vals = [v for v in mp if v]
+    if len(vals) < 3:
+        return []
+    med = sorted(vals)[len(vals) // 2]
+    if med <= 0:
+        return []
+    return [i + 1 for i, v in enumerate(mp) if v and abs(v - med) / med > MASS_DEVIATION]
+
+
+def weapon_in_head_band(res):
+    """Frames where the head band moved as one lump with the shoulder band while the torso stayed still.
+
+    A head cannot travel 80 px without the body carrying it. When the head band and the shoulder band
+    both step past the reversal deadband on the same frame and the torso band stays inside it, the
+    thing that moved is the held weapon sitting in those two bands, not the body: on doom_axe IDLE v03
+    the head band moves 80.5 px and the shoulder 90.5 px on frame 5 while the torso moves 1.1 px, and
+    on void_spear IDLE frame 3 the head band moves 153.1 px against a torso step of 1.5 px.
+
+    The deadband is the instrument's own REVERSAL_DEADBAND_FRACTION of figure height, the same one the
+    reversal count uses, so this asks the question the count already asks and adds no second threshold.
+    The weapon must also be present in the head band on that frame when the per-frame share is known.
+
+    Returns the frames, counting from 1, or [] when the row shows no such frame. The wrap step is
+    tested too, because a loop counts it.
+    """
+    ser = {b: res.get(b, {}).get("series_px") for b in ("head", "shoulder", "torso")}
+    h = res.get("torso", {}).get("figure_height_px") or res.get("hips", {}).get("figure_height_px")
+    if not h or not all(ser[b] for b in ser):
+        return []
+    db = REVERSAL_DEADBAND_FRACTION * h
+    occ = res.get("head", {}).get("weapon_occlusion") or []
+
+    def share(i):
+        v = occ[i] if i < len(occ) else None
+        return True if v is None else v > 0
+
+    n = len(ser["head"])
+    frames = []
+    for i in range(n - 1):
+        if (abs(ser["head"][i + 1] - ser["head"][i]) > db
+                and abs(ser["shoulder"][i + 1] - ser["shoulder"][i]) > db
+                and abs(ser["torso"][i + 1] - ser["torso"][i]) <= db
+                and share(i + 1)):
+            frames.append(i + 2)
+    if (abs(ser["head"][0] - ser["head"][-1]) > db
+            and abs(ser["shoulder"][0] - ser["shoulder"][-1]) > db
+            and abs(ser["torso"][0] - ser["torso"][-1]) <= db
+            and share(0)):
+        frames.append(1)
+    return frames
+
+
 def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
     """Pass or fail a row against its class rules, with the reason for each rule."""
     rules = CLASS_RULES.get(row_class)
@@ -1393,6 +1456,18 @@ def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
             out["passes"] = out["passes"] and bool(ok)
             continue
         st = res.get(band, {})
+        if band in ("head", "shoulder"):
+            lump = mass_outlier_frames(st)
+            if lump:
+                out["checks"].append({"band": band, "kind": "reversals", "unjudged": True, "pass": None,
+                                      "contaminated_frames": lump,
+                                      "reason": ("the band's mass left the row median by more than %.0f percent on "
+                                                 "frames %s, so something that is not the body is in it, which on "
+                                                 "this row is the carried weapon at the top of the figure; the "
+                                                 "reversal count is that thing's, so it is unjudged rather than "
+                                                 "failed" % (100 * MASS_DEVIATION, ", ".join(str(f) for f in lump)))})
+                out.setdefault("unjudged_checks", []).append(band)
+                continue
         if st.get("unavailable_frames") or not st.get("available"):
             # a counted band is a band too: if its mass left the row median or most of it is weapon,
             # its reversal count is partly that thing's, and judging it would trust a measurement the

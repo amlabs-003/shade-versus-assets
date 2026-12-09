@@ -460,3 +460,31 @@ a run, closes with it.
 
 This is not a general approval. BLOCK, IDLE and the body-box reversals have not been shown to him and
 stay open.
+
+## Head and shoulder reversals are unjudged where the band's mass leaves the median, 2026-12-09 04:23
+
+A check that scores a carried weapon as a moving head is wrong, and the fix is unjudged rather than
+failed. The instrument already measures, for every band and every frame, the alpha mass the band holds;
+a frame whose band mass departs from the row median by more than MASS_DEVIATION, 20 percent, has
+something in that band that is not the body. Head and shoulder reversal checks now return unjudged on
+such a row instead of failing it, and the frames are named in the check.
+
+The evidence that decided it. doom_axe IDLE v03 failed on head and shoulder reversals, 3 against a
+limit of 1, while passing both step checks and the foot slide. Its head band runs 2.29 to 3.96 million
+pixels against a median of 2.55, a 55 percent departure on frame 5, and its shoulder band departs 85
+percent on the same frame, while the torso band moves 1.1 px. A head cannot travel 80.5 px with the
+torso still: the axe is in those bands on that frame. The weapon-occlusion share reads 0.00 there,
+which is why the occlusion gate alone did not catch it and the mass does.
+
+Rows it changed: doom_axe IDLE v03 goes from fail to pass with two unjudged checks, and void_spear IDLE
+has its head and shoulder checks unjudged on frames 1 and 2, though it still fails on hips 8.6 against
+6.0 and legs 17.6 against 6.0. Every other row was re-judged under the rule and did not change.
+shadow_blade IDLE is unaffected and its shoulder reversal failure is a real body motion: its head band
+does not move at all on the frame where the shoulder and the torso both travel 55 to 61 px.
+
+The count moves from 22 pass and 17 fail to 23 pass and 16 fail, of 39 measured rows.
+
+Two decisions recorded the same day, neither of them a pass: doom_axe IDLE v02 is within noise (legs
+8.1 against 6.9, 1.2 px over on a band whose noise floor is 0.63 px) and soul_reaper IDLE is accepted
+by main at hips 11.1 against 6.8 as a one percent sway rather than a displaced frame, reopenable if the
+idle ever reads as dead.

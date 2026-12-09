@@ -145,6 +145,26 @@ USER_ACCEPTED = {
 }
 
 
+# Rows main has decided not to spend a redraw on, with the number that decided it. Distinct from
+# USER_ACCEPTED: the user has not seen these. They stay fails in the count unless the rule that failed
+# them has been changed, and the record says which of the two happened.
+MAIN_DECISIONS = {
+    "anim_doom_axe_IDLE_6x1024_v02.png": {
+        "on": "2026-12-09", "at": "04:17 EET", "by": "main",
+        "decision": "within noise, no redraw",
+        "the_number": "legs 8.1 px against a 6.9 px limit, 1.2 px over, on a legs band whose noise floor "
+                      "is 0.63 px; every other check on the row passes, including the foot slide",
+    },
+    "anim_soul_reaper_IDLE_6x1024_v01.png": {
+        "on": "2026-12-09", "at": "04:17 EET", "by": "main",
+        "decision": "accepted, no redraw, reopenable",
+        "the_number": "hips 11.1 px against a 6.8 px limit, a smooth two-sided sway of 2, 1, 3, 8 and 11 px "
+                      "rather than a displaced frame; a one percent sway in an idle was judged acceptable",
+        "reopen_if": "the user ever says the idle looks dead",
+    },
+}
+
+
 BRIEF = os.path.join(ROOT, "NERO", "docs", "NERO_modular_asset_prompts.md")
 
 
@@ -192,6 +212,9 @@ def main(families):
     for name, rec in USER_ACCEPTED.items():
         if name in rows:
             rows[name]["user_accepted"] = rec
+    for name, rec in MAIN_DECISIONS.items():
+        if name in rows:
+            rows[name]["main_decision"] = rec
     for v in rows.values():
         if v.get("class") and not v.get("class_limits"):
             v["class_limits"] = class_limits(v["class"])
@@ -207,6 +230,10 @@ def main(families):
         family, anim, k = m.group(1), m.group(2), int(m.group(3))
         if BM.row_class(anim) is None:
             continue
+        only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--only=")]
+        only = set(x for v in only for x in v.split(",")) if only else None
+        if only and n not in only:
+            continue      # re-judge exactly the rows a change touches, not the whole library
         if n in rows and "--force" not in sys.argv:
             continue      # the instrument is frozen; a row already measured stays measured
         try:
@@ -271,4 +298,4 @@ def main(families):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main([a for a in sys.argv[1:] if not a.startswith("-")])
