@@ -254,6 +254,18 @@
      "derived": "scythe vertical in front, both hands on the shaft, which is the pose of the promoted family master"
     },
     "who_rules": "main; the delivered sheet went out in a pack, so a fresher pipeline is not on its own a reason to replace it"
+   },
+   "identity_question_open_2026-12-09": {
+    "raised_by": "main at 09:54, holding the IDLE ruling until the drawing lane says which image the master was drawn from",
+    "his_read_of_my_comparison": "A and B are different characters: lean tattered coat against spiked armour, different build, head, armour and colour language",
+    "what_the_full_size_cells_show": "one character in all four. 12-08 IDLE, 12-08 ATTACK_1, 12-08 VICTORY cell 1 and the master-derived row all carry the identity the writer fixes: spiky black hair with a violet edge, black plate with thin gold fracture lines, red rim near side, violet rim far side, torn skirt, spiked pauldrons and shins, head in shadow",
+    "why_my_image_mislead": "the comparison sheet downsampled each cell to about 135 px wide to fit two rows on one page, which turns gold fracture lines into red and violet crackle and merges the torn skirt into a coat. Identity cannot be judged at that size. My error, not two designs",
+    "lineage_of_the_master": "master_soul_reaper.json records it drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with NERO/raws/soul_reaper/VICTORY/01_raw.png attached as the identity reference, so the master is a redraw of a pack frame and the chain pack to master to derived row is unbroken",
+    "real_differences_that_remain": {
+     "weapon_material_varies_inside_the_pack": "red share of ink, the red glow of the blade: ATTACK_1 6.85 percent, DEATH 8.86, IDLE 5.08, VICTORY 1.82, VICTORY raw 0.34, derived row 1.96. Visually the IDLE and ATTACK_1 blades glow red and carry hanging chains and dangling ornaments; the VICTORY blade is dark with a violet edge glow, and the derived row is dark metal with a thin bright edge. The family prompt carries the weapon identity lock that no frame may render the weapon in a different material, finish or colour from another row of this family, so the pack already breaks its own lock and there is no single pack finish to be consistent with",
+     "proportions": "the master is bulkier in the armour and reads with a larger head relative to body than the 12-08 IDLE, which is slimmer with a longer torn coat. Recorded as a visual fact only: the one numeric build measure tried, upper-band ink width over figure height, gives 0.311 for the derived row against 0.496 for the drawn one and is unusable because the scythe crosses that band in the drawn cell and stands beside the body in the derived one. A weapon-contaminated measure is recorded as unusable, not passed"
+    },
+    "no_action_taken": "neither file renamed or overwritten; main asked for a hold until the drawing lane answers"
    }
   }
  },

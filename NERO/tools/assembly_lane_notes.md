@@ -237,3 +237,19 @@ not master-check evidence. The distinction matters because the master check coul
 night of 2026-12-09 and the master state on disk changed twice inside an hour (soul_reaper landed at 09:50,
 doom_axe was promoted at cdb0f3c7), so any claim resting on a tool's current output has a shelf life of
 minutes while a claim resting on an accepted row does not.
+
+## Identity is not judgeable on a comparison sheet (2026-12-09)
+
+A two-row comparison at two rows on one page puts each cell at about 135 px wide, and at that size gold
+fracture lines read as red and violet crackle and a torn skirt reads as a long coat. Main read the two
+rows as two different characters off an image built that way, and the full-size cells show one character.
+The rule that already exists for material applies to identity too: a contact sheet is for motion and for
+layout, never for who the character is. Judge identity at full size, on a few cells rather than a whole
+row, or not at all.
+
+Second thing learned here: "consistency with the pack" is only a standard when the pack is consistent.
+The soul_reaper pack's weapon finish runs from a red-glowing blade with hanging chains in IDLE and
+ATTACK_1 to a dark blade with a violet edge in VICTORY, measured as the red share of ink, 5.08 and 6.85
+against 1.82 and 0.34 in VICTORY's own raw. Whichever way an identity question lands, check the pack
+against its own lock before treating it as the reference.
+
