@@ -838,3 +838,33 @@ THE REDRAW LIST, FIVE ROWS, as the main agent ruled:
 Rows that are failing and are NOT on that list, so the two lists are not confused: shadow_blade RUN,
 twin_fangs RUN and void_spear RUN fail the loop-closure check the ruling introduced, and none of the three is a
 drawing verdict yet because the loop tolerance has never been tested against a row the eye has approved.
+
+
+## 2026-12-09 05:34 - rulings on the loop check, and the redraw queue of six
+
+Main agent's rulings on the three RUN rows the loop-closure check failed:
+
+- shadow_blade RUN: PASS. Wrap step 85.1 px against 81.4, which is 3.7 px on an 814 px figure and inside
+  the instrument's noise floor. A measure that cannot separate a defect from its own noise does not get to
+  fail a row. Recorded as a main ruling on the row; the failing check stays beside it, marked overruled.
+- twin_fangs RUN: PASS. 108.4 px against 91.1 on a 911 px figure, 1.19x, which is inside the spread of a
+  run cycle where the wrap step is one stride among strides that already vary.
+- void_spear RUN: REDRAW. 152.8 px against 74.0, 2.07x. A run that does not close hitches once every cycle,
+  forever, and no amount of looking at the art fixes a loop that does not meet itself.
+
+THE REDRAW QUEUE, SIX ROWS
+1. doom_axe IDLE v01 - the weapon arm goes from raised to fully down and back across six frames. Hips 27.2 px
+   against the raised 13.8 px idle limit; the gesture, not the number, is the reason.
+2. shadow_blade BLOCK - foot slide 116.0 px against 22.2.
+3. shadow_blade IDLE - weapon identity: bright silver blade where the rest of its family carries black with a
+   thin rim; weapon arm drift 26.6 px against 13.6.
+4. soul_reaper BLOCK - foot slide 62.8 px against 6.8.
+5. soul_reaper VICTORY - already rejected by eye for turning into a guard stance; 189.2 px of hip travel
+   against 90.2 agrees.
+6. void_spear RUN - loop does not close: wrap step 152.8 px against 74.0, 2.07x.
+
+The two locomotion checks left unjudged stay unjudged, and the record keeps the reason: the contact check
+cannot fail on this instrument because the assembler pins the lowest pixel to the baseline, and the slide
+measure cannot tell a change of support foot from a slide. Neither was replaced by a second threshold.
+
+Totals after the rulings: 33 pass, 6 fail, 3 unjudged, 64 unmeasurable.

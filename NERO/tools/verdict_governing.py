@@ -168,6 +168,40 @@ MAIN_DECISIONS = {
 }
 
 
+# Rows the main agent has ruled on after a check failed them, where the ruling is that the check cannot
+# carry a verdict on this row. Distinct from MAIN_DECISIONS, which records a redraw not being spent: here
+# the row's result is changed, and the failing check stays on the row beside the ruling so a reader sees
+# both the number and the reason it does not stand.
+MAIN_RULINGS = {
+    "anim_shadow_blade_RUN_8x1024_v01.png": {
+        "on": "2026-12-09", "at": "05:33 EET", "by": "main", "ruled_result": "pass",
+        "decision": "pass; the loop check cannot separate this row's defect from its own noise",
+        "the_number": "wrap step 85.1 px against 81.4 px, 3.7 px over on an 814 px figure, which is inside "
+                      "the instrument's noise floor",
+    },
+    "anim_twin_fangs_RUN_8x1024_v01.png": {
+        "on": "2026-12-09", "at": "05:33 EET", "by": "main", "ruled_result": "pass",
+        "decision": "pass; 1.19x the adjacent tolerance is inside the spread of a run cycle",
+        "the_number": "wrap step 108.4 px against 91.1 px on a 911 px figure; the wrap is one stride among "
+                      "strides that already vary",
+    },
+}
+
+
+def apply_rulings(rows):
+    """Put the main agent's rulings on the rows, and mark the check each ruling overrules."""
+    for name, rec in MAIN_RULINGS.items():
+        row = rows.get(name)
+        if not row:
+            continue
+        row["result"] = rec["ruled_result"]
+        row["main_ruling"] = rec
+        for c in row.get("checks") or []:
+            if c.get("pass") is False:
+                c["overruled_by"] = ("main ruling 2026-12-09: %s. The number stays on the row; it is not a "
+                                     "verdict on this row" % rec["decision"])
+
+
 BRIEF = os.path.join(ROOT, "NERO", "docs", "NERO_modular_asset_prompts.md")
 
 
@@ -218,6 +252,7 @@ def main(families):
     for name, rec in MAIN_DECISIONS.items():
         if name in rows:
             rows[name]["main_decision"] = rec
+    apply_rulings(rows)
     for v in rows.values():
         if v.get("class") and not v.get("class_limits"):
             v["class_limits"] = class_limits(v["class"])
@@ -304,6 +339,7 @@ def main(families):
             "family": family, "animation": anim, "frames": k,
             "class": BM.row_class(anim), "passes": None, "unjudged_checks": ["row"], "unjudged": ["row"],
             "class_limits": class_limits(BM.row_class(anim))}
+    apply_rulings(data["rows"])
     data["summary"] = summarise(data["rows"])
     json.dump(data, open(OUT, "w"), indent=1)
     print("rows in artifact:", len(data["rows"]), "| instrument", data["instrument_commit"])
