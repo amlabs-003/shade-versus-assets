@@ -109,7 +109,12 @@ REACH_RATIO = 1.3
 # meaning anything. It is also the reason this measure is not the body axis in disguise: in this pose the
 # haft sits near the body axis, so the two measures agree by coincidence on one draw and say nothing.
 CRESCENT = {"doom_axe"}
-CHORD_MAX_TILT = 45.0
+# 25 degrees, not 45. The reference's own chord runs 18.8 degrees off vertical, so the chord's left and right
+# mean the reference's left and right within a few degrees of that and no further. At 45 the measure answered a
+# draw whose diagonal haft put the chord 31 degrees off vertical, inside the limit, and returned a confident
+# 268.5 px on the wrong axis. A refusal is visible and a confident wrong number is not, so the limit is the
+# reference's own angle plus a third of it, and a haft that is not upright is refused rather than answered.
+CHORD_MAX_TILT = 25.0
 MIN_BULGE_OFFSET = 8.0
 # A band is a stroke, and a mass is not. Measured on the two sheets where both masks can read: the painted
 # reference's band is 30 px thick over a 491 px chord, 0.061, and the draw's is 53 px over 1024 px, 0.052. A

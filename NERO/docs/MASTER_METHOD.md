@@ -666,3 +666,43 @@ sheet at all, because the ground and the weapon are one component there, so its 
 The rule both cases give: run the measure on the reference before it judges a draw, and make it say what it measured.
 A measure answering a question nobody asked reads exactly like a measure that is right until the reference is put in
 front of it.
+
+## A weapon master is the weapon alone on white ground, composed like its reference sheet
+
+Ruled 2026-12-09. Every weapon reference in the repo is the weapon alone on white, the band requirement and the
+chord and the bulge were all written and measured against a weapon alone, and until this ruling the family had no
+single target: war_claws' accepted master is a gauntlet alone, soul_reaper's is a figure holding the blade. That
+inconsistency is why four doom_axe draws failed four different ways, every one of them where the weapon meets the
+body.
+
+So a weapon master is the weapon alone on a clean white ground, composed the way its reference sheet is composed.
+No figure, no hands, no arm, no portrait with a weapon in it. A prompt that describes a figure for a weapon master
+is a prompt error, not a judgement call, and it is caught by reading the prompt back before the draw rather than by
+judging the frame afterwards.
+
+This also settles what a frame master is not. A gameplay frame carries the figure and the weapon together and is
+judged against its weapon master for the weapon and against its row master for the figure; the two jobs were being
+done by one sheet and neither was being done well.
+
+## Worked example: measure against the reference, never against the previous draw
+
+The colour comparison the draw lane ran on 2026-12-09 is the cleanest case in the library, and it is worth keeping
+in full because the wrong conclusion was one tolerance away.
+
+Band mean RGB, and the share of near-white pixels inside the band, on four sheets:
+
+| sheet | band mean RGB | near-white inside the band |
+| --- | --- | --- |
+| reference `w_doom_axe.jpg` | (189, 240, 218) | 0.0 % |
+| draw 2 | (220, 253, 234) | 0.3 % |
+| draw 3 | (219, 244, 229) | 1.0 % |
+
+And the gate's own pale predicate holds 91 percent of the reference's band in one piece against 57 percent of
+draw 3's. The fringe looked like it was fragmenting, which reads as a drawing defect, and a tolerance on component
+count would have excused it. The colour numbers say what is actually happening: the band is drifting pale and
+toward white, so the predicate keeps less of it and the remainder breaks into pieces. It is colour drift, measured
+against the reference, and a tolerance would have hidden it.
+
+The rule is the one already in this document, applied to colour: a check compares the drawing to the reference
+image, never to a ratio carried over from another drawing. A tolerance tuned to draw 2 would have made draw 3 pass
+and told nobody that the band had stopped being the reference's band.

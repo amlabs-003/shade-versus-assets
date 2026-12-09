@@ -135,3 +135,14 @@ path because they record what was measured and when, and history is not rewritte
 The family's master is whatever the draw lane lands next. It will carry a pale band because the block asks
 for one, so the pale-band chord reads it and the steel mask in `handedness_check.steel_mask` has nothing to
 do. That mask stays in the tree, validated and unused, with its numbers in its docstring.
+
+## What a master of this weapon is
+
+A weapon master is the weapon alone on a clean white ground, composed the way `w_doom_axe.jpg` is composed: the
+axe centred, the whole head and the whole haft and the flame inside the frame with clear margin, and no figure, no
+hands, no arm holding it. Ruled 2026-12-09 for every family, after four doom_axe draws failed four different ways
+and every one of them was where the weapon met the body.
+
+A prompt that describes a figure for this master is a prompt error, not a judgement call. The gameplay frames carry
+the figure and are judged against this master for the weapon, which is the only sheet where the weapon is the
+subject.
