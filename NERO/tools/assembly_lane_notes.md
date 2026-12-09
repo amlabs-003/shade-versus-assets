@@ -253,3 +253,18 @@ ATTACK_1 to a dark blade with a violet edge in VICTORY, measured as the red shar
 against 1.82 and 0.34 in VICTORY's own raw. Whichever way an identity question lands, check the pack
 against its own lock before treating it as the reference.
 
+
+## A lock must name the artifact that settles it, and be checked against every artifact (2026-12-09)
+
+Main's ruling on the soul_reaper weapon finish named six lines and one authority, the VICTORY raw. Before
+recording it as a lock I checked the family's other authorities, and the reference library disagrees with it
+on chains, ornaments and glow colour: the user-supplied w_soul_reaper.jpg carries a red glowing blade with
+hanging chains and dangling ornaments, which is the treatment main called drift. The tier sprites disagree
+with it too, a red edge at tier 1 and violet at tiers 2 and 3, with gold cracks on the blade in two of three.
+
+The lesson is the one main gave in the same message, taken one step further. A lock that names nothing let
+three scythes into one family. A lock that names lines but not the artifact that outranks the other artifacts
+would do it again, more quietly, because it reads as settled. So: name the artifact, list every artifact that
+claims authority for the same property, and if they disagree, say so in the record and ask before the lock is
+written in force. Recording a conflict costs one message. Recording a wrong lock costs a redraw per row and
+the user's trust in the reference library.

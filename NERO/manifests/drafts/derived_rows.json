@@ -280,5 +280,28 @@
   "twin_fangs": "NERO/weapons/twin_fangs/master_twin_fangs.png, machine checked on both gates as of 2026-12-09 09:50",
   "soul_reaper": "NERO/weapons/soul_reaper/master_soul_reaper.png, machine checked on both gates as of 2026-12-09 09:50",
   "doom_axe": "NERO/weapons/doom_axe master, PROMOTED at cdb0f3c7 and passing both gates (main, 2026-12-09 09:52); the earlier unpromoted-candidate note at 49f43b94 is superseded"
+ },
+ "weapon_finish": {
+  "soul_reaper": {
+   "stated_by_main_2026_12_09_0957": [
+    "dark near-black blade",
+    "violet glow along the curved edge",
+    "plain dark wrapped haft",
+    "no hanging chains",
+    "no dangling ornaments",
+    "no gold cracks on the blade"
+   ],
+   "authority_main_named": "NERO/raws/soul_reaper/VICTORY/01_raw.png, an accepted row of the family",
+   "open_conflict_before_this_can_be_recorded_as_the_lock": {
+    "what": "the user-supplied approved reference for this family shows the opposite treatment on two of the six lines",
+    "the_reference": "NERO/reference/weapons/w_soul_reaper.jpg, mapped to soul_reaper in NERO/reference/README.md, which says the images are the authority for construction, glow colour and ornament and that every file there was supplied by the user",
+    "what_it_shows": "a red glowing blade with red cracks through it, hanging chains carrying dangling dagger and cross ornaments, and red ribbons wound round the haft. Red share of ink 3.11 percent, violet 0.00",
+    "what_the_victory_raw_shows": "dark near-black blade with a violet glow along the edge, plain wrapped haft, no chains and no ornaments. Red share of ink 0.34 percent",
+    "the_conflict": "on chains, ornaments and glow colour the 12-08 IDLE and ATTACK_1 match the user's reference and the VICTORY raw does not. Main called that treatment drift; against the reference library it is the other way round. Both cannot be the authority and this lane does not get to pick",
+    "also": "the three tier sprites do not hold one finish either. t1 is a dark blade with a thin red-pink edge and a plain wrapped haft, red 5.70 violet 4.63. t2 is a violet edge with gold cracks on the blade and a violet gem, red 0.02 violet 16.21. t3 is a violet edge with gold cracks and violet runes up the haft, red 7.70 violet 19.40. So the edge colour changes from red at tier 1 to violet at tiers 2 and 3, and gold cracks on the blade, which the stated lock forbids, are present in two of the three sprites",
+    "asked_of_main": "which artifact settles the finish: the user-supplied reference, or the VICTORY raw as an accepted row. Recorded here as his stated finish and as an unresolved authority question, not as a lock in force"
+   },
+   "why_this_is_written_out": "main's reason for naming the lines: a lock that names nothing is what let three scythes into one family. A lock that names four lines and no artifact, checked against the family's own reference library, would do the same thing again"
+  }
  }
 }
