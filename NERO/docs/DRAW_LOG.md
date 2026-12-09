@@ -64,6 +64,12 @@ shaft, the head low at the figure's left and the butt high at the right, feet pl
 weapon arm is a grip rather than a gesture, which is the failure v01 was rejected for, and under this method it
 cannot recur because the cells are the same pixels scaled.
 
+**Clearance of the axe head from the sole line, measured rather than eyeballed.** The axe head's lowest pixel
+sits about 220 px above the figure's lowest row on the 1600 canvas: the head bottoms out near row 1347 in the
+left region, the right boot sole is at row 1567, and the bottom-most pixels of the whole figure are the boot
+sole. So the feet are unambiguously the lowest mass and the sole anchor has nothing to confuse it with. If the
+assembly lane's two-band anchor check disagrees on this row, the axe is not the cause.
+
 **The method's settled behaviour.** Four times now, a cell drawn without a reference has come back wrong in a
 way the referenced cells did not: the void_spear RUN frame 1 scale, the soul_reaper VICTORY frame 1 stance, and
 twice more before them. That is not a finding to rediscover per row, it is how the method behaves. Read it as
