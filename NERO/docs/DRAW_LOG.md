@@ -298,3 +298,18 @@ Drawn and pushed: JUMP 6 of 6, FALL 4 of 4, GET_UP 4 of 5. Next frame is GET_UP 
 twin_fangs. Each row's frame 1 is also written as a full-size PNG in /downloads for use as the attachment on that row's
 later frames (`jump_01_full.png`, `fall_01_full.png`, `getup_01_full.png`); if those are gone, regenerate one from the
 row's own `01_raw.webp`, because the attachment is what holds the row's identity.
+
+### GET_UP f03 redrawn as the middle of the rise, 2026-12-10 00:38
+
+Main's order: the row held on one knee for three of its five frames, so f03 becomes the middle of the rise rather than
+a third kneel. The pose is now stated in the builder (`build_family_prompts.py`, the GET_UP step table, `knee under`
+became `middle of the rise`) with the detail in the row context: hips up off the heel, front foot planted and taking
+the weight, back knee low but no longer bearing, torso coming upright. `--rewrite` rebuilt shadow_blade's 80 frame
+prompts; the diff was five files, the GET_UP row only, and `check_prompt_numbers.py` reports shadow_blade 0 mismatches.
+f03 was then redrawn with frame 1 attached, as the row procedure says.
+
+**A finding for foundation, not mine to fix:** `check_prompt_numbers.py` now reports 80 mismatches in total, all
+void_spear: its frame prompts carry limb_spec stamp `16c449b1309b` against the current `46557a00e7ba`. The first
+evidence of it is `build_prompts.py` refusing at 00:36 with the same 80 files, before any edit of mine touched the tree.
+`build_void_spear_prompts.py` carries its own copy of the GET_UP step table, which I kept in step with the one above,
+and that duplication is the same two-writers problem the repo has already recorded once.
