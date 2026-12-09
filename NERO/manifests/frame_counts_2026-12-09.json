@@ -1,0 +1,409 @@
+{
+ "taken_at": "2026-12-09",
+ "instrument_commit": "ccffd77f",
+ "measure": "band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only",
+ "limits": "docs/CLASS_LIMITS.md",
+ "counts": {
+  "brief_frames": 640,
+  "exists_rows": 34,
+  "exists_frames": 218,
+  "judged_rows": 34,
+  "judged_frames": 218,
+  "passing_rows": 19,
+  "passing_frames": 123,
+  "passing_frames_pct_of_judged": 56.4,
+  "passing_frames_pct_of_brief": 19.2,
+  "families_with_rows": [
+   "doom_axe",
+   "shadow_blade",
+   "soul_reaper",
+   "twin_fangs",
+   "void_spear"
+  ],
+  "families_without_rows": [
+   "twinblade",
+   "war_claws",
+   "war_hammer"
+  ]
+ },
+ "rows": {
+  "anim_doom_axe_IDLE_6x1024_v01.png": {
+   "family": "doom_axe",
+   "anim": "IDLE",
+   "frames": 6,
+   "passes": false,
+   "unjudged": [],
+   "hips": 17.4,
+   "legs": 55.7,
+   "hips_rev": 1,
+   "legs_rev": 3
+  },
+  "anim_doom_axe_IDLE_6x1024_v02.png": {
+   "family": "doom_axe",
+   "anim": "IDLE",
+   "frames": 6,
+   "passes": false,
+   "unjudged": [],
+   "hips": 11.7,
+   "legs": 4.8,
+   "hips_rev": 0,
+   "legs_rev": 0
+  },
+  "anim_doom_axe_IDLE_6x1024_v03.png": {
+   "family": "doom_axe",
+   "anim": "IDLE",
+   "frames": 6,
+   "passes": false,
+   "unjudged": [],
+   "hips": 4.3,
+   "legs": 5.8,
+   "hips_rev": 0,
+   "legs_rev": 0
+  },
+  "anim_doom_axe_WALK_8x1024_v01.png": {
+   "family": "doom_axe",
+   "anim": "WALK",
+   "frames": 8,
+   "passes": true,
+   "unjudged": [],
+   "hips": 8.4,
+   "legs": 13.9,
+   "hips_rev": 0,
+   "legs_rev": 0
+  },
+  "anim_shadow_blade_IDLE_6x1024_v01.png": {
+   "family": "shadow_blade",
+   "anim": "IDLE",
+   "frames": 6,
+   "passes": false,
+   "unjudged": [],
+   "hips": 42.0,
+   "legs": 109.3,
+   "hips_rev": 3,
+   "legs_rev": 3
+  },
+  "anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png": {
+   "family": "shadow_blade",
+   "anim": "SPECIAL_ATTACK",
+   "frames": 10,
+   "passes": false,
+   "unjudged": [],
+   "hips": 143.4,
+   "legs": 241.6,
+   "hips_rev": 5,
+   "legs_rev": 8
+  },
+  "anim_shadow_blade_WALK_8x1024_v01.png": {
+   "family": "shadow_blade",
+   "anim": "WALK",
+   "frames": 8,
+   "passes": false,
+   "unjudged": [],
+   "hips": 51.6,
+   "legs": 222.6,
+   "hips_rev": 4,
+   "legs_rev": 5
+  },
+  "anim_soul_reaper_ATTACK_1_6x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "ATTACK_1",
+   "frames": 6,
+   "passes": true,
+   "unjudged": [],
+   "hips": 79.3,
+   "legs": 130.8,
+   "hips_rev": 1,
+   "legs_rev": 2
+  },
+  "anim_soul_reaper_ATTACK_2_8x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "ATTACK_2",
+   "frames": 8,
+   "passes": true,
+   "unjudged": [],
+   "hips": 64.1,
+   "legs": 128.9,
+   "hips_rev": 3,
+   "legs_rev": 3
+  },
+  "anim_soul_reaper_BLOCK_4x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "BLOCK",
+   "frames": 4,
+   "passes": false,
+   "unjudged": [],
+   "hips": 32.0,
+   "legs": 53.3,
+   "hips_rev": 0,
+   "legs_rev": 2
+  },
+  "anim_soul_reaper_DEATH_6x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "DEATH",
+   "frames": 6,
+   "passes": true,
+   "unjudged": [],
+   "hips": 47.9,
+   "legs": 47.1,
+   "hips_rev": 2,
+   "legs_rev": 3
+  },
+  "anim_soul_reaper_FALL_4x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "FALL",
+   "frames": 4,
+   "passes": true,
+   "unjudged": [],
+   "hips": 43.5,
+   "legs": 117.5,
+   "hips_rev": 1,
+   "legs_rev": 2
+  },
+  "anim_soul_reaper_GET_UP_5x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "GET_UP",
+   "frames": 5,
+   "passes": true,
+   "unjudged": [],
+   "hips": 40.9,
+   "legs": 30.1,
+   "hips_rev": 1,
+   "legs_rev": 0
+  },
+  "anim_soul_reaper_HIT_3x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "HIT",
+   "frames": 3,
+   "passes": true,
+   "unjudged": [],
+   "hips": 9.2,
+   "legs": 26.3,
+   "hips_rev": 0,
+   "legs_rev": 0
+  },
+  "anim_soul_reaper_IDLE_6x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "IDLE",
+   "frames": 6,
+   "passes": false,
+   "unjudged": [],
+   "hips": 9.2,
+   "legs": 4.2,
+   "hips_rev": 1,
+   "legs_rev": 0
+  },
+  "anim_soul_reaper_JUMP_6x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "JUMP",
+   "frames": 6,
+   "passes": true,
+   "unjudged": [],
+   "hips": 146.3,
+   "legs": 100.6,
+   "hips_rev": 1,
+   "legs_rev": 1
+  },
+  "anim_soul_reaper_RUN_8x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "RUN",
+   "frames": 8,
+   "passes": true,
+   "unjudged": [],
+   "hips": 45.8,
+   "legs": 59.9,
+   "hips_rev": 2,
+   "legs_rev": 4
+  },
+  "anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "SPECIAL_ATTACK",
+   "frames": 10,
+   "passes": true,
+   "unjudged": [],
+   "hips": 72.6,
+   "legs": 65.3,
+   "hips_rev": 5,
+   "legs_rev": 3
+  },
+  "anim_soul_reaper_VICTORY_6x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "VICTORY",
+   "frames": 6,
+   "passes": true,
+   "unjudged": [
+    "foot_slide"
+   ],
+   "hips": 14.2,
+   "legs": 22.5,
+   "hips_rev": 0,
+   "legs_rev": 1
+  },
+  "anim_soul_reaper_WALK_8x1024_v01.png": {
+   "family": "soul_reaper",
+   "anim": "WALK",
+   "frames": 8,
+   "passes": true,
+   "unjudged": [],
+   "hips": 14.6,
+   "legs": 21.3,
+   "hips_rev": 4,
+   "legs_rev": 3
+  },
+  "anim_twin_fangs_RUN_8x1024_v01.png": {
+   "family": "twin_fangs",
+   "anim": "RUN",
+   "frames": 8,
+   "passes": false,
+   "unjudged": [],
+   "hips": 108.5,
+   "legs": 23.9,
+   "hips_rev": 5,
+   "legs_rev": 3
+  },
+  "anim_void_spear_ATTACK_1_6x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "ATTACK_1",
+   "frames": 6,
+   "passes": true,
+   "unjudged": [],
+   "hips": 46.7,
+   "legs": 21.5,
+   "hips_rev": 3,
+   "legs_rev": 2
+  },
+  "anim_void_spear_ATTACK_2_8x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "ATTACK_2",
+   "frames": 8,
+   "passes": true,
+   "unjudged": [],
+   "hips": 35.8,
+   "legs": 59.6,
+   "hips_rev": 3,
+   "legs_rev": 5
+  },
+  "anim_void_spear_BLOCK_4x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "BLOCK",
+   "frames": 4,
+   "passes": false,
+   "unjudged": [],
+   "hips": 10.9,
+   "legs": 30.7,
+   "hips_rev": 2,
+   "legs_rev": 1
+  },
+  "anim_void_spear_DEATH_6x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "DEATH",
+   "frames": 6,
+   "passes": false,
+   "unjudged": [],
+   "hips": 60.3,
+   "legs": 70.4,
+   "hips_rev": 2,
+   "legs_rev": 2
+  },
+  "anim_void_spear_FALL_4x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "FALL",
+   "frames": 4,
+   "passes": true,
+   "unjudged": [],
+   "hips": 47.9,
+   "legs": 62.9,
+   "hips_rev": 2,
+   "legs_rev": 1
+  },
+  "anim_void_spear_GET_UP_5x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "GET_UP",
+   "frames": 5,
+   "passes": false,
+   "unjudged": [],
+   "hips": 43.4,
+   "legs": 103.1,
+   "hips_rev": 2,
+   "legs_rev": 3
+  },
+  "anim_void_spear_HIT_3x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "HIT",
+   "frames": 3,
+   "passes": true,
+   "unjudged": [],
+   "hips": 34.5,
+   "legs": 56.4,
+   "hips_rev": 1,
+   "legs_rev": 0
+  },
+  "anim_void_spear_IDLE_6x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "IDLE",
+   "frames": 6,
+   "passes": false,
+   "unjudged": [],
+   "hips": 11.9,
+   "legs": 12.1,
+   "hips_rev": 1,
+   "legs_rev": 3
+  },
+  "anim_void_spear_JUMP_6x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "JUMP",
+   "frames": 6,
+   "passes": true,
+   "unjudged": [],
+   "hips": 101.0,
+   "legs": 50.2,
+   "hips_rev": 1,
+   "legs_rev": 3
+  },
+  "anim_void_spear_RUN_8x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "RUN",
+   "frames": 8,
+   "passes": false,
+   "unjudged": [],
+   "hips": 87.7,
+   "legs": 78.3,
+   "hips_rev": 4,
+   "legs_rev": 4
+  },
+  "anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "SPECIAL_ATTACK",
+   "frames": 10,
+   "passes": true,
+   "unjudged": [],
+   "hips": 68.8,
+   "legs": 60.2,
+   "hips_rev": 5,
+   "legs_rev": 3
+  },
+  "anim_void_spear_VICTORY_6x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "VICTORY",
+   "frames": 6,
+   "passes": false,
+   "unjudged": [
+    "foot_slide"
+   ],
+   "hips": 14.3,
+   "legs": 100.9,
+   "hips_rev": 2,
+   "legs_rev": 2
+  },
+  "anim_void_spear_WALK_8x1024_v01.png": {
+   "family": "void_spear",
+   "anim": "WALK",
+   "frames": 8,
+   "passes": true,
+   "unjudged": [],
+   "hips": 30.0,
+   "legs": 48.6,
+   "hips_rev": 5,
+   "legs_rev": 7
+  }
+ }
+}
