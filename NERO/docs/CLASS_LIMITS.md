@@ -29,6 +29,10 @@ Measure: band centroid on the body box of frames aligned to the body silhouette 
 
 Measured on the repaired instrument: 25 perturbations of one frame, five scales from 0.998 to 1.002 crossed with zero and one pixel of translation on each axis. Band centroid spread on the relative series, which is what the verdicts read: head 1.56 px, shoulder 0.92, torso 0.89, hips 0.78, legs 0.63. The reversal deadband is 0.006 of figure height, about 6.9 px on a 1150 px figure, which is roughly four times that floor, so the deadband catches genuine idle movement rather than covering for the ruler. The earlier 3.7 px floor was measured on the instrument before the canonical grid and the alpha weighting and is superseded.
 
+## Method limits
+
+The hand is not separable from the haft on the art shipped so far. On shadow_blade ATTACK_1 frame 1 the head is found in all three spaces, 163x147 on the 1254 raw, 132x119 resized to 1024 and 165x148 on a canonical frame, so the head path is space-free in practice. The fist stage finds no profile bump at all beyond the body span in any of those three spaces: zero runs of 11 to 20 px, not one at the wrong distance. The hand is drawn merged into the haft and the body, so the 30 to 140 px window is not what fails; there is nothing in it. Rows that depend on the fist stage are a method limit and not a defect, and the reason code says the hand is merged into the haft.
+
 ## Coordinate space, per function
 
 figure_head.find is space-free: it derives the axis, the sole and the crown from the frame it is given, so it accepts a 1254 raw, a sheet cell or a canonical frame. head_box.find is fixed-cell: BODY_X 512, BASELINE 968 and SHOULDER_Y 228 assume a 1024 cell, so it must be given a frame in that space, and on a canonical frame it answers nothing at all. Every measuring function states the space it expects in its own docstring and the caller converts. The two head finders should eventually be one; until then the fixed-cell one is the one that lies when it is handed the wrong frame.

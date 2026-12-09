@@ -1200,6 +1200,17 @@ def limits_markdown():
                "movement rather than covering for the ruler. The earlier 3.7 px floor was measured on the "
                "instrument before the canonical grid and the alpha weighting and is superseded.")
     out.append("")
+    out.append("## Method limits")
+    out.append("")
+    out.append("The hand is not separable from the haft on the art shipped so far. On shadow_blade ATTACK_1 "
+               "frame 1 the head is found in all three spaces, 163x147 on the 1254 raw, 132x119 resized to "
+               "1024 and 165x148 on a canonical frame, so the head path is space-free in practice. The fist "
+               "stage finds no profile bump at all beyond the body span in any of those three spaces: zero "
+               "runs of 11 to 20 px, not one at the wrong distance. The hand is drawn merged into the haft "
+               "and the body, so the 30 to 140 px window is not what fails; there is nothing in it. Rows that "
+               "depend on the fist stage are a method limit and not a defect, and the reason code says the "
+               "hand is merged into the haft.")
+    out.append("")
     out.append("## Coordinate space, per function")
     out.append("")
     out.append("figure_head.find is space-free: it derives the axis, the sole and the crown from the frame it "
