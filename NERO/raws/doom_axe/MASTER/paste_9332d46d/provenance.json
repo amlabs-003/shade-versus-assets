@@ -1,0 +1,32 @@
+{
+ "family": "doom_axe",
+ "kind": "master_draw_under_review",
+ "drawn_at": "2026-12-09T15:44 EET",
+ "route": "meta.ai Muse, config-h, fresh page load, one ClipboardEvent paste, in-page SHA-1 verified before one click on Send",
+ "page": "https://www.meta.ai/prompt/634544d5-e426-4833-9f46-36e53bcceabb",
+ "prompt": {
+  "path": "NERO/prompts/weapon_showcase/doom_axe_t1.txt",
+  "chars_flat": 8692,
+  "sha1_flat": "9332d46d0dd232550c2922c747b620bb16afeb7d",
+  "prompt_commit": "4fb96fd"
+ },
+ "raw": {
+  "file": "01_raw.webp",
+  "bytes": 206060,
+  "sha256": "0e7756c7f561d0bc1f3a347184f5b8402cb4ff1dfb7f01d20ee78c49273f0301",
+  "mime": "image/webp",
+  "size": [
+   1600,
+   1600
+  ]
+ },
+ "composer_readback": {
+  "expLen": 8692,
+  "gotLen": 8692,
+  "identical": true,
+  "gotSha1": "9332d46d0dd232550c2922c747b620bb16afeb7d",
+  "shaMatch": true,
+  "send_disabled": false
+ },
+ "alpha_key": "white-keyed at min channel >= 245, saved as 01_raw_rgba.png; 01_raw.png is the flattened sheet the gate reads"
+}

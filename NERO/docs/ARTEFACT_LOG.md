@@ -16,3 +16,5 @@ above 200 px is a second object and fails the frame; it is not logged here, it i
 Nine pixels in total, all of them outside the figure. The figure's own pixels are unchanged: the cleaned
 file differs from the delivered one at exactly those nine pixels, and its alpha channel is kept, so the
 ground is still transparent. The row is not retro-failed for an artefact.
+| 2026-12-09 | `NERO/raws/doom_axe/MASTER/paste_9332d46d/01_raw.png` (draw, not a master) | 169 px | 1081, 261, 1091, 282 | whitened by the clean path |
+| 2026-12-09 | `NERO/raws/doom_axe/MASTER/paste_9332d46d/01_raw.png` (draw, not a master) | 49 px | 813, 32, 816, 48 | whitened by the clean path |

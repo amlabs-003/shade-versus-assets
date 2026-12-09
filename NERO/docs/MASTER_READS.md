@@ -1151,3 +1151,55 @@ including the minimum head size derived from the band requirement.
 Also recorded here, from the same audit: the chord measure was validated twice on the painted reference that
 day, 203.9 px left at 18.8 degrees from the pale band and 201.5 px left at 20.7 degrees from an independent
 low-chroma mask. Two masks agreeing to 2.4 px and 1.9 degrees is the only cross-check the chord has.
+## Region read: doom_axe master draw 2, prompt commit 4fb96fd, draw commit = the commit that adds `NERO/raws/doom_axe/MASTER/paste_9332d46d/`
+
+Raw: `NERO/raws/doom_axe/MASTER/paste_9332d46d/01_raw.webp`, served 1600x1600, 206060 bytes, sha256
+`0e7756c7f561d0bc1f3a347184f5b8402cb4ff1dfb7f01d20ee78c49273f0301`. Prompt
+`NERO/prompts/weapon_showcase/doom_axe_t1.txt`, 8702 characters, flattened 8692, sha1 `9332d46d`; the composer
+text hashed inside the page at `9332d46d0dd232550c2922c747b620bb16afeb7d`, equal to the flattened file, before
+the single send. One send on a fresh page load, send clicked 15:44:30, image landed 15:44:53, page
+`https://www.meta.ai/prompt/634544d5-e426-4833-9f46-36e53bcceabb`. **Gate FAIL, two reasons:** the top margin is
+0 px against the 8 px floor (margins 485 left, 485 right, 0 top, 37 bottom), and there is a second object of
+294 px at box [1096, 288, 1109, 321].
+
+1. **The side is right, and it is the chord measure that says so.** Chord (792,57)-(602,791), 14.5 degrees off
+   vertical, bulge (488,423) **202.6 px left of the chord**, against the reference's 203.9 px left at 18.8
+   degrees. The two numbers sit 1.3 px apart. This is the first doom_axe draw the chord measure has been applied
+   to, and the distinction that matters all day is that it agrees with the reference and not only with the
+   declaration: the previous draw measured 476.1 px on the other side of the same instrument, so the instrument
+   separates the two drawings rather than passing whatever it is given.
+2. **The band is in the frame, and it comes apart in the middle.** The pale family's largest component is 17,743
+   px, x 516-833 by y 223-813 (the gate's own mask reads 17,242 px, 31 px thick). Across the arc it measures 42
+   px at y 300, 32 px at y 420, then **two runs, 10 px and 14 px, at y 500**, 12 and 9 at y 600, 9 and 13 at y
+   700, and 47 px again at y 780: the band's own edge and the cream halo beside it separate over the middle of
+   the arc. The floor is on the arc's length, so this does not move the reading, and it is worth recording that a
+   later draw could lose the band's middle and still clear the floor on its ends.
+3. **The flame is attached, and it is shorter than the reference's.** The teal-cyan family is 95 components, of
+   which the largest is 43,753 px, x 486-847 by y 1-828, span 827, **touching the band (0 px) and reaching 222
+   px off it**. The reference's reach is 256 px on a 1308 px sheet, which scales to about 313 px here, so this
+   flame is roughly 70% of the reference's proportional reach. It reads as a continuous sheet with tongues, not
+   as separate spikes.
+4. **The wing's flame came apart again, and this time the gate counts it.** The attached part is 14,312 px, x
+   1002-1111 by y 325-653. A detached fleck of 243 px sits at x 1096-1108 by y 290-321, in white space, and it
+   is the gate's second object at 294 px on the non-white mask. A third fleck of 49 px sits at x 813-816 by y
+   32-48 beside the top flame, under the 200 px floor and logged in `ARTEFACT_LOG.md`. The finish sentence asking
+   for one continuous attached plume with no free-floating wisp did not hold on this draw either.
+5. **The frame: the flame crosses the top edge.** Row 0 carries 7 ink px at x 798-804, mean RGB (143,236,228),
+   which is the outer flame's own tip arriving at the edge rather than stopping short of it. Subject box height
+   1563 px, 97.7% of the canvas. Two draws in a row have now landed at 7 px and at 0 px, so the headroom sentence
+   as written is not producing headroom, and the next answer is a sentence that puts a named gap above the tip,
+   not a third draw with the same words.
+6. **Colour, gem and ground.** No gold on the weapon: 5 gold pixels in the whole frame, all on the armour at
+   x 616-646 by y 1294-1503. The butt cap's cyan diamond is 315 px at x 785-814 by y 1436-1499. Border white
+   0.9989, ground clean.
+7. **What agrees by eye, against the reference.** The crescent's mass and its broad glowing edge lie left of the
+   haft with the crescent opening right; the winged gothic head carries the skull and the spiked finial on the
+   back wing; the collar boss skull sits below the head; the shaft has its spiral wire wrap and ribbed rings in
+   the lower half; the winged butt cap holds the cyan diamond; pale blue scrollwork fills the blade face.
+
+**The side is fixed and the draw is still not a master.** The chord measure puts it on the declared side, 1.3 px
+from the reference's own number, which is the first time this family has drawn on the right side. Two hard gates
+still refuse it: the outer flame's tip sits on the top edge at 0 px, and the wing's flame has a 294 px piece
+floating free of it in white space. Both are composition, both take a sentence, and neither takes a floor.
+Recommendation, not a close: do not take this as the master, put a named white gap above the flame's tip and say
+the wing's flame may only leave the wing where the wing ends, then draw once more.
