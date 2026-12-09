@@ -21,13 +21,16 @@ glowing pink-red core, two ravens perched at the head either side, thorned vines
 lotus-like blooms winding up the shaft, and a violet flame coil at the butt end. *Assembly line
 agrees on ravens and vines; the lotus blooms, the socket core and the flame coil are additions.*
 
-**soul_reaper** `w_soul_reaper.jpg`: scythe with a long barbed red crescent blade, chains hanging
-from the head carrying dagger and cross charms, red ribbons wound along the shaft, and spiked star
-clusters with glowing red centres mounted on the shaft at intervals down its whole length, five of
-them between the head and the butt with the ribbons streaming between them. *Assembly line agrees in
-full except on the clusters: the first read recorded the ribbons and not the clusters, and main found
-them at 2x on 2026-12-09. The haft is not plain, so a block that calls it plain contradicts the
-reference.*
+**soul_reaper** `w_soul_reaper.jpg`: scythe with a long barbed red crescent blade, red ribbons wound
+along the shaft, spiked star clusters with glowing red centres mounted on the shaft at intervals down
+its whole length, five of them between the head and the butt with the ribbons streaming between them,
+and five chain strands hanging from the head, every pendant a four-pointed spiked star with a long
+spike below it and a ring link above, two of them large on the left and centre and the rest small,
+with the right-hand strand carrying two small star ornaments and no large pendant. *Assembly line
+agrees in full except on the haft and the charms: the first read recorded the ribbons and stopped,
+and it recorded a dagger and a cross, which the reference does not show. Main found the clusters at
+2x and the charm correction is my own read at 4x, both on 2026-12-09. The haft is not plain and the
+charms are not a dagger and a cross, so a block that says either contradicts the reference.*
 
 **war_hammer** `w_war_hammer.jpg`: spiked head of a central block with two outward-flaring side
 flanges carrying spikes, a glowing red core in the head, a red grip section between ringed collars,
