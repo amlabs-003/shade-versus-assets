@@ -278,3 +278,44 @@ band's extent along its own long axis (`MIN_BLADE_EXTENT`, 200 px along either a
 which axis it used. Checked against the same run before the change: soul_reaper's verdict went from REFUSED to
 PASS, every older master still measures on the right and none of them was rebuilt, and doom_axe was already
 UNTESTABLE for the same reason before the change, so nothing was retro-failed and nothing was tuned to pass.
+
+## Region read: void_spear master, prompt commit 83a47fd9, draw commit 030a8ef2
+
+Raw: `NERO/raws/void_spear/MASTER/paste_lean2_83a47fd9/01_raw.png`, 1600x1600. Prompt 3148 characters, sha1
+`68e02613`; composer checked in the page against the file before the single send. Gate PASS, margins
+511/474/13/13 px, five components, figure 15.7 percent of the canvas. Handedness is not testable: this family
+declares no side. **Accepted by main on 2026-12-09 13:39, with the two deviations below recorded rather than
+redrawn.**
+
+1. **Blade.** A long narrow closed spire, pale lavender-pink, with a long diamond-shaped window down its centre
+   filled with glowing red-pink lightning cracks. The edges are mostly smooth with a few small nicks of uneven
+   size and spacing and no repeating notch. Agrees.
+2. **Blade height.** Measured, not a lower bound: the blade runs from y 14 to y 526, **512 px**. The figure runs
+   from the crown at y 283 to the soles at y 1586, **1303 px**, so the blade is **0.39 of the figure's height**.
+   The spear runs from y 13 to the ferrule at y 1542, **1529 px**, so the blade is **0.33 of the spear's
+   height**. **Deviation:** the prompt and the reference both state about a quarter, and this is a third. This
+   is the first void_spear draw whose tip sat inside the frame with margin, so it is the first honest number
+   for the feature; the three earlier draws clipped the tip and could only give lower bounds.
+3. **Flares.** Two short pointed flares where the blade meets the collar, one each side. Agrees.
+4. **Collar.** Dark violet openwork filigree of swirling vine-like curls with a glowing pink-red keyhole core at
+   its centre, and one curved claw hook at each side. Agrees.
+5. **Ravens.** Two, perched on the collar one each side, facing inward with their wings raised and spread,
+   purple-black with a violet sheen. Agrees.
+6. **Haft.** Thin straight mauve haft, capped at the top where it meets the collar, held in both gloved hands
+   at spaced positions. Agrees.
+7. **Vine.** A thorned vine wrapped the length of the haft, thorns visible down its run. Agrees.
+8. **Blooms.** Purple lotus blooms on the vine. **Deviation:** two counted, at (740,965) and (700,1085), against
+   five spread down the vine in the reference. The lean prompt left both the count and the placement free, so
+   the count is what went. The flame coil covers the lower third of the vine, so a third bloom could be behind
+   it, but two are what the drawing shows.
+9. **Flame coil.** Violet-pink flame coiling low round the haft, bright magenta at its core. Agrees.
+10. **Ferrule.** Small spiked ferrule at the butt, a short spiked star with a point below it. Agrees.
+11. **Frame.** Whole figure and whole weapon inside the frame: subject box x 511-1125, y 13-1586, so 511 and 474
+    px clear at the sides and 13 px clear at the top and bottom. The prompt asked for 40 px on every side and
+    got 13 vertically, which is the pose setting the frame rather than the clause; see the comparison doc.
+12. **Character.** Bare head with the face in shadow, spiky black hair with a violet underlayer, cap plate and
+    layered pauldrons with four long spikes, matte black plate with thin gold fracture lines, plated gauntlets,
+    high collar with red near and violet far lining, torn skirt, red near and violet far rim light. Agrees.
+
+Two deviations, both recorded above and neither redrawn: the blade's fraction (0.33 of the spear against about
+a quarter) and the bloom count (two against five).
