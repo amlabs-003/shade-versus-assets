@@ -255,7 +255,7 @@ attached.
 | --- | --- | --- |
 | JUMP | 6 of 6 | `NERO/raws/shadow_blade/JUMP/01_raw.webp` ... `06_raw.webp` |
 | FALL | 4 of 4 | `NERO/raws/shadow_blade/FALL/01_raw.webp` ... `04_raw.webp` |
-| GET_UP | 0 of 5 | |
+| GET_UP | 4 of 5 | `NERO/raws/shadow_blade/GET_UP/01_raw.webp` ... `04_raw.webp`; f05 next |
 | DEATH | 0 of 6 | |
 | VICTORY | 0 of 6 | |
 
@@ -279,3 +279,10 @@ twin_fangs rows. The browser lease was released at the stop; `/tmp/draw.sh ROW N
 `/tmp/grab.sh ROW NN` are the two helpers that did these eight frames, and the paste scripts for all 27 frames are in
 `/tmp/paste/`. A frame whose send lands but whose image has not appeared yet can show only a `blob:` image for a few
 seconds; the fetchable `t39.105495-1` url arrives after it, so poll twice before calling a frame lost.
+
+### Resume point, 2026-12-10 00:34
+
+Drawn and pushed: JUMP 6 of 6, FALL 4 of 4, GET_UP 4 of 5. Next frame is GET_UP f05, then DEATH 6 and VICTORY 6, then
+twin_fangs. Each row's frame 1 is also written as a full-size PNG in /downloads for use as the attachment on that row's
+later frames (`jump_01_full.png`, `fall_01_full.png`, `getup_01_full.png`); if those are gone, regenerate one from the
+row's own `01_raw.webp`, because the attachment is what holds the row's identity.
