@@ -938,6 +938,14 @@ the frames and stopped there; the twinblade colour clause settled the grip as li
 effects prompts went on saying "purple-wrapped grips over a violet-blue core". Both were live text a lane could have
 drawn from, and neither was a defect in any one file: it is a property of having two places where one fact lives.
 
+The same applies to the two generated documents, `NERO/manifests/weapon_manifest.json` and
+`NERO/docs/component_breakdown_weapons.md`: their construction text is generated from `nero_data`, which reads
+`weapon_model.finish`, so they cannot disagree with the model unless nobody ran `build_manifests.py` and `build_docs.py`
+after the last change. On 2026-12-09 they had gone stale for three families at once: war_hammer's manifest still
+described the stacked head, twinblade's still said "purple-wrapped grips over a violet-blue core" after the colour
+clause settled it, and soul_reaper's still counted eighteen to twenty teeth where the model names five stations. A
+generated file that is not regenerated is a hand-kept copy with extra steps.
+
 So a ruling that changes a weapon's words is not closed until the rebuild has run and its own value check has passed,
 and the commit says which files were rebuilt. The builder's final check (`check_prompt_numbers.check_all`) is what
 makes that cheap: it refuses to finish while a frame prompt disagrees with its spec. It does not cover the effects and

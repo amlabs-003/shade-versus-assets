@@ -7,7 +7,7 @@ additive blend, 8 frames, 1024x1024 canvas. The layer composites OVER the weapon
 never replace or hide the weapon geometry: keep the area where the shaft, haft or blade sits clear
 enough that the weapon still reads, and put the brightness beside it rather than on top of it.
 
-Weapon it belongs to: War Claws, one armoured forearm gauntlet from elbow to a closed knuckled hand, in dark navy-black plate with a cobalt-blue scale texture crossed by long angular hexagonal outlines of glowing cyan seam with thin branching cracks; two curved horns at the elbow end, a tall one at the upper right curving up and inward and a smaller one at the upper left, both with glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, three sweeping down at different lengths and one hooked claw on the right curving up and inward like a thumb
+Weapon it belongs to: War Claws, one armoured forearm gauntlet from elbow to a closed knuckled hand, worn on the arm at the right of the image, in dark navy-black plate with a cobalt-blue scale texture crossed by long angular hexagonal outlines of glowing cyan seam with thin branching cracks; two curved horns at the elbow end, a tall one at the upper right curving up and inward and a smaller one at the upper left, both with glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, three long ones sweeping down from the left and middle fingers at different lengths and one hooked claw on the right curving up and inward like a thumb
 
 Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
 Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.

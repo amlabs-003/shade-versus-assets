@@ -108,12 +108,26 @@
   "gate_tool": "NERO/tools/master_check.py"
  },
  "redraw_owed": {
-  "ordered_by": "main, 2026-12-09 4:47 pm",
-  "how_many": "one",
-  "why": "the crown's side is a structural difference from the reference and the block cannot follow the sheet on it",
-  "what_the_next_sheet_must_show": "the horns on the guard's hilt side with the hilt rod passing between them, the blade leaving the guard on the opposite side, stated in the block in those words",
-  "prompt": "NERO/prompts/masters/master_shadow_blade.txt, rebuilt from build_master_prompts.py after the geometric sentence went into weapon_model",
-  "then": "prep, gate with master_check, place as the family master, keep this sheet under its raw's name",
-  "state_of_the_slot": "this sheet stays in the slot until the redraw lands. It passes the fit, the gate and the prompt set, and it fails the block's new crown sentence, so the record says both"
- }
+  "ordered_by": "main, 2026-12-09 4:47 pm and 4:53 pm",
+  "how_many": "one more, and it is the third sheet of the family",
+  "what_it_must_show": "the crown on the guard's hilt side with the hilt rod passing between the horns and the blade leaving on the opposite side, which draw 2 delivered, and the blade tapering to a fine point with the fuller ending near the tip in a small diamond shape, which draw 2 lost",
+  "why_the_slot_stays_on_draw_1": "draw 1 has the better blade and the wrong crown, draw 2 the right crown and no point. Main's ruling of 2026-12-09 4:53 pm: the slot stays on the sheet with the better blade and the record says a third sheet is owed with both",
+  "prompt": "NERO/prompts/masters/master_shadow_blade.txt, rebuilt from build_master_prompts.py after the taper and the fuller's diamond went into weapon_model",
+  "then": "prep, gate with master_check, place as the family master, keep draw 1 under its raw's name"
+ },
+ "candidates": [
+  {
+   "raw": "NERO/raws/shadow_blade/MASTER/paste_b70be616/01_raw.png",
+   "prepped_frame": "NERO/raws/shadow_blade/MASTER/paste_b70be616/prepped_shadow_blade.png",
+   "drawn_from": "NERO/prompts/masters/master_shadow_blade_as_drawn_b70be616.txt, 2338 characters, sha1 b70be616, page https://www.meta.ai/prompt/5d9eb2b3-bd8b-4fc1-b760-f6b3fc0c6828",
+   "placed": false,
+   "ruling": "main, 2026-12-09 4:53 pm: do not place it. The slot stays on draw 1",
+   "what_it_fixed": "the crown moved to the guard's hilt side, the rod passing between the two horns and the blade leaving on the opposite side, so the sentence that was written the same afternoon landed on the first draw that carried it",
+   "what_it_lost": "the blade's point. The top edge is a flat straight cut 118 px wide at y 38, widening to 144 px where the blade meets the guard, so there is no taper anywhere on it. Draw 1 tapered to 4 px of ink in its top row. The block states 'tapering to a fine point ... the fuller ending near the tip in a small diamond shape' and the model carried neither, so the prompt never asked for the point: this is the clean demonstration of a prompt that dropped a part the block still had",
+   "second_difference": "the hilt rod runs 400 px of the object's 1543, 0.26, against 'about a fifth' in the block and 0.225 measured on the reference. Recorded, not treated as a defect: it is a proportion on a sheet that is not being placed",
+   "why_it_is_kept": "it is the evidence for the class, and it is the only sheet that shows the crown sentence landing",
+   "read": "NERO/docs/MASTER_READS.md, 'Region read: shadow_blade weapon master draw 2, the crown on the hilt side'"
+  }
+ ],
+ "state_of_the_slot": "the slot holds draw 1, which passes the fit, the gate and the prompt set and fails the block's crown sentence. It is the sheet with the better blade, kept by main's order rather than by a check"
 }

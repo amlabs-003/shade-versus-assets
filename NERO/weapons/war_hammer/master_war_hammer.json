@@ -2,44 +2,109 @@
  "family": "war_hammer",
  "kind": "family_master",
  "taken_at": "2026-12-09",
- "method": "Drawn against the family's weapon reference under NERO/reference/weapons/, never against an accepted row of the family, per NERO/docs/MASTER_METHOD.md.",
- "reference": "NERO/reference/weapons/w_war_hammer.jpg",
- "glow_colour": "red-orange, read from the reference and recorded in NERO/manifests/master_glow_colours.json; the aura itself is not in the master",
  "master": {
   "path": "NERO/weapons/war_hammer/master_war_hammer.png",
-  "sha256": "67343831c3ca69ff2493079c8e0f55718d455b6d5e1deb4d481592ce107ede48",
+  "sha256": "224ce0fefb3226872a7aaf44443a8bb6352a1614ac13ce9998d219850b9b71fd",
   "size": [
-   1024,
+   854,
    1024
   ],
   "mode": "RGBA"
  },
  "source_raw": {
-  "path": "NERO/raws/war_hammer/MASTER/01_raw.webp",
-  "sha256_webp": "b90a4464f44d4c77ec30710428e9b1a989accc78d6f7e79cf000ffec3c1bb92b",
-  "bytes": 253960
+  "path": "NERO/raws/war_hammer/MASTER/paste_ac123a23/01_raw.png",
+  "sha256_webp": "eb6f504ef0b21138ca6f58721df624f202a771e602cb294b26a25841c8e69915",
+  "bytes": 221790,
+  "served_size": [
+   1600,
+   1600
+  ]
  },
- "drawn_from": "NERO/prompts/weapon_showcase/war_hammer_t1.txt, flattened to one line, with the reference attached. Single draw: main stopped the A/B pairs at 10:36, so this family has one drawing and no prompt-only twin.",
- "appended_at_send_time": [
-  "the head is bare, the face in deep shadow with no readable features: no eyes, no nose, no mouth",
-  "any chain stays attached to the hand or the weapon"
- ],
- "prompt_file_unchanged": "NERO/prompts/weapon_showcase/war_hammer_t1.txt is as the writer generated it; the two clauses were appended to the sent text only.",
- "gold_veins": "yes. Gold fracture veins run across the hammer head, the armour texture copied onto the weapon. Per the gold-veins tell in NERO/docs/MASTER_METHOD.md that means the block is missing the sentence.",
- "reference_comparison": "The reference hammer is ornate: a spiked crown, a glowing red core in the head, jagged plate fins, a red wrapped grip and a spiked pommel. This drawing has a plain rectangular dark head with gold veins, no red core, no spikes on the head and no red grip. Construction, ornament and glow colour are all absent.",
- "checks": "NERO/tools/master_check.py --frame NERO/weapons/war_hammer/master_war_hammer.png: PASS prompt set (640 full, 320 compact, 160 derived, limb_spec per family); PASS frame 1024x1024, 1 component, figure 158979 px, 15.2% of the canvas. Inspected at full size by hand as well.",
- "placement": {
-  "body_height_px": 805,
-  "sole_row": 967,
-  "baseline": 968,
-  "centre_x": 512,
-  "alpha_box": {
-   "x0": 258,
-   "x1": 577,
-   "y0": 162,
-   "y1": 967
+ "drawn_from": "NERO/prompts/masters/master_war_hammer_as_drawn.txt, 2699 characters raw and 2691 flattened, sha1 ac123a23, read back identical on a fresh page load with an in-page SHA-1 match before one click, page https://www.meta.ai/prompt/c6fc888a-9530-4d7d-a949-0bf3eb52d679",
+ "why_this_draw": "the second sheet of the family and the first after the head arrangement was stated geometrically, with the cap and the striking plate to opposite sides of the haft. Draw 1 read as a tower mace: cap y 16-350, centre block y 350-500, plate y 650-800, haft leaving from under the plate, head box 784 tall by 479 wide",
+ "canvas": {
+  "size": [
+   854,
+   1024
+  ],
+  "aspect": 0.83398,
+  "long_edge_px": 1024,
+  "scale": 0.635417,
+  "margins": {
+   "left": 24,
+   "right": 24,
+   "top": 24,
+   "bottom": 24
   },
-  "note": "the hammer head rests on the ground at the feet, so the lowest pixel is the head and the butt spike, not the sole"
+  "subject_px": [
+   806,
+   976
+  ],
+  "subject_share_of_canvas_height": 0.953,
+  "raw_box": [
+   214,
+   42,
+   1481,
+   1577
+  ],
+  "raw_box_aspect": 0.82552,
+  "raw_edge_gaps_px": {
+   "left": 214,
+   "top": 42,
+   "right": 118,
+   "bottom": 22
+  },
+  "raw_tight": true,
+  "fit_record": "NERO/weapons/war_hammer/master_war_hammer.fit.json",
+  "note": "the canvas is the widest in the weapon set at 0.8340, where draw 1 delivered 0.33691 and the two other tall masters sit near 0.37 to 0.39. That is the arrangement showing in the frame: a head across its haft is wider than tall"
  },
- "prompt_thread": "https://www.meta.ai/prompt/a2708244-fe64-4beb-9a2e-1fa176d7cdb3"
+ "arrangement_measured": {
+  "head_box": "x 214-1481, y 72-609",
+  "head_ratio": "538 tall by 1268 wide, 2.36 wide per tall",
+  "draw_1_for_comparison": "784 tall by 479 wide, 1.64 tall per wide",
+  "notching": "a column scan at x 1200 finds eleven white gaps between y 40 and 620, so the plate's outer edge is cut into a row of about ten square notches; draw 1's flanges read smooth at 2x",
+  "cord_colour": "the cord wrap's red-dominant pixels average (131,45,45), a deep crimson",
+  "panel_colour": "the panel's hot core is red-orange, mean (237,70,44) over 9,681 px, brightest (255,139,137)",
+  "gold_test": "850 warm pixels pass a gold test, mean (249,118,79), which is the glow and the rim lights rather than gold, the same false positive draw 1 produced"
+ },
+ "components": {
+  "on_the_raw": 6,
+  "weapon_px": 485468,
+  "ink_px": 485473,
+  "weapon_share_of_ink": 0.99999,
+  "debris_components": 5,
+  "debris_px": 5,
+  "on_the_prepped_frame": 1,
+  "note": "the weapon is one component spanning head, haft, collars, cord wrap and pommel; the five debris components total 5 px and none survives the resize"
+ },
+ "side": {
+  "declared_side": null,
+  "why": "the head is symmetric about the body's own axis and a mirrored drawing of it is the same drawing, so BLADE_SIDE has no war_hammer entry and the gate SKIPs the family",
+  "recorded": "NERO/docs/weapon_blocks/war_hammer.md, 'Side: none, and the absence is the declaration'"
+ },
+ "stated_deviations": [
+  {
+   "what": "the block listed a second flared flange below the striking plate; the sheet has one flange, the plate's lower lobe flaring a little at its bottom edge and then ending",
+   "ruling": "main, 2026-12-09 4:53 pm: a stated deviation rather than a redraw, because the plate does flare and end. The block follows the sheet, in the same voice as the void_spear blooms",
+   "what_changed": "the construction in the block, weapon_model and the weapon manifest now describes the flare and the ending instead of a second flange, and the 80 frame prompts were rebuilt from those words",
+   "recorded": "NERO/docs/weapon_blocks/war_hammer.md, 'Stated deviation on the delivered master: one flange, not two'"
+  }
+ ],
+ "checks": "NERO/tools/master_check.py --frame NERO/weapons/war_hammer/master_war_hammer.png: PASS. Edge margins 24/24/24/24 px, clear of the 8 px floor; 1 component, figure 197,148 px at 22.5 percent of the canvas; subject box height 976 px at 95.3 percent of the canvas height, with 24 px above and below. Handedness: SKIP, no declared side. The prompt set gate passes: 560 frame prompts, 0 mismatches, 160 derived heads, 0 mismatches",
+ "supersedes": {
+  "previous_master": "NERO/weapons/war_hammer/master_war_hammer_prev_67343831.png",
+  "previous_sha256": "67343831c3ca69ff2493079c8e0f55718d455b6d5e1deb4d481592ce107ede48",
+  "previous_record": "NERO/weapons/war_hammer/master_war_hammer_prev_67343831.json",
+  "what_it_was": "a figure master drawn from the family's showcase prompt, 1024x1024 with the weapon in a body's hands, and its own record says the construction, the ornament and the glow colour are all absent from it: a plain rectangular dark head with gold veins, no red core, no spikes on the head and no red grip. It was the slot's artifact, not a weapon-alone master",
+  "why": "main's order of 2026-12-09 4:53 pm: war_hammer draw 2 is the master, gate it and place it. It is the first real weapon-alone master this family has had, and the showcase-route sheet is kept under its own hash rather than deleted so the earlier state stays auditable"
+ },
+ "unverified": [
+  "the parts list is an eye read of the sheet at full size, as the draw lane's read records it; what was measured here is the head box and ratio, the notch count by column scan, the cord and panel colours, the component count, the box, the margins and the gate"
+ ],
+ "related": {
+  "block": "NERO/docs/weapon_blocks/war_hammer.md",
+  "read": "NERO/docs/MASTER_READS.md, 'Region read: war_hammer weapon master draw 2, the head across the haft'",
+  "fit_tool": "NERO/tools/prep_weapon_master.py",
+  "gate_tool": "NERO/tools/master_check.py"
+ }
 }

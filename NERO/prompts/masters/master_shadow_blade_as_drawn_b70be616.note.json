@@ -1,0 +1,15 @@
+{
+ "what_this_is": "the exact prompt text the shadow_blade draw 2 was drawn from on 2026-12-09, kept as evidence and not as the live prompt",
+ "why_it_is_kept": "it carries the crown sentence but neither the taper nor the fuller's diamond, because the model did not carry them: the sheet came back with a flat cut across the blade's top edge and no point. The live prompt has since been rebuilt with both, so this file is what was actually sent",
+ "chars": 2338,
+ "sha1_flat": "b70be616",
+ "provenance": "NERO/docs/MASTER_READS.md, 'Region read: shadow_blade weapon master draw 2, the crown on the hilt side'; page https://www.meta.ai/prompt/5d9eb2b3-bd8b-4fc1-b760-f6b3fc0c6828",
+ "sheet_it_produced": {
+  "raw": "NERO/raws/shadow_blade/MASTER/paste_b70be616/01_raw.png",
+  "prepped": "NERO/raws/shadow_blade/MASTER/paste_b70be616/prepped_shadow_blade.png",
+  "placed": false,
+  "why_not_placed": "main, 2026-12-09 4:53 pm: the crown is fixed and the blade point is lost, so the slot stays on the sheet with the better blade",
+  "record": "NERO/weapons/shadow_blade/master_shadow_blade.json, candidates"
+ },
+ "live_prompt": "NERO/prompts/masters/master_shadow_blade.txt, rebuilt with the taper and the fuller's diamond"
+}

@@ -8,13 +8,13 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `war_hammer_ref_hea
 
 Construction:
 
-> one heavy two-handed hammer: a dark plum-charcoal head lying across the top of the haft, its long axis at right angles to the haft, the haft meeting the head at the centre block, and the cap and the striking plate pointing to opposite sides with both of them horizontal, with a red rim light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes (one large up and out, two small close together on top, one pointing outward at the lower end); in the centre a carved block of dark relief faces and filigree over a glowing red-orange panel, with one small spike on top; at the other end a large flat striking plate with a curved flange standing behind it, its outer edge cut into visible notches rather than drawn as surface lines, a second flared flange below it and a large cone spike projecting from the end of the face. The haft: a wide flared disc collar at the head, a short dark band set with one red rectangular gem, a ring collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a dark diamond lattice with thin red lines, a ring collar and a faceted conical block, and a faceted pommel carrying small spikes and one large arrowhead point at the very end
+> one heavy two-handed hammer: a dark plum-charcoal head lying across the top of the haft, its long axis at right angles to the haft, the haft meeting the head at the centre block, and the cap and the striking plate pointing to opposite sides with both of them horizontal, with a red rim light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes (one large up and out, two small close together on top, one pointing outward at the lower end); in the centre a carved block of dark relief faces and filigree over a glowing red-orange panel, with one small spike on top; at the other end a large flat striking plate with a curved flange standing behind it, its outer edge cut into visible notches rather than drawn as surface lines, its lower lobe flaring a little at the bottom edge and then ending, and a large cone spike projecting from the end of the face. The haft: a wide flared disc collar at the head, a short dark band set with one red rectangular gem, a ring collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a dark diamond lattice with thin red lines, a ring collar and a faceted conical block, and a faceted pommel carrying small spikes and one large arrowhead point at the very end
 
 Colour and glow:
 
 > Dark plum and charcoal metal, a crimson cord wrap, and red as the only glow: the red-orange panel in the centre of the head, the red rim light on every edge of the head and the red-lit cone spike. No gold, no violet, no teal, no white metal rim, no aura, no background, no flying red splinters and no cast light.
 
-Ornament vocabulary, allowed: cap spikes, carved relief centre block, red-orange panel, flat striking plate, notched flange, lower flange, cone spike from the face, disc collars, ring collars, red rectangular gem, crimson cord grip, diamond lattice shaft with thin red lines, faceted spiked pommel with an arrowhead point.
+Ornament vocabulary, allowed: cap spikes, carved relief centre block, red-orange panel, flat striking plate, notched flange, cone spike from the face, disc collars, ring collars, red rectangular gem, crimson cord grip, diamond lattice shaft with thin red lines, faceted spiked pommel with an arrowhead point.
 
 Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon**, violet or teal light, a second glow colour besides red, a smooth undecorated head, a plain cylindrical pommel, chains, ribbons, a second striking plate, flying red splinters as part of the weapon.
 
@@ -74,3 +74,22 @@ Neither is a fix to the reference read: it says "one heavy head lying across the
 standing behind it (notched on its outer edge)". Both are wording changes that put a sentence a lane can act on where
 the old wording left an inference, and both went into `NERO/tools/weapon_model.py` and the regenerated prompt in the
 same pass, so the block and the prompt say the same thing.
+
+## Stated deviation on the delivered master: one flange, not two
+
+The block listed "a second flared flange below it" under the striking plate. The delivered master
+(`NERO/raws/war_hammer/MASTER/paste_ac123a23/`) has one flange: the plate's lower lobe flares a little at its bottom
+edge and then ends, and there is no second flange standing below the plate as a distinct element. Everything else in
+the head is present, and the read of the sheet records the absence rather than passing over it.
+
+Main ruled on 2026-12-09 that this is a stated deviation and the block follows the sheet, in the same voice as the
+void_spear blooms: the plate does flare and end, the object reads as the reference's crosswise hammer, and a redraw
+would buy a flange at the risk of the arrangement, the notching and the crimson cord that all arrived on this sheet.
+So the construction above now describes the flare and the ending instead of a second flange, `weapon_model` carries the
+same words, and the 80 frame prompts were rebuilt from them.
+
+The one thing this is not: a licence to drop parts the sheet failed to draw. The flange is a piece of the plate's own
+silhouette, and the sheet has that silhouette; the difference is whether the flare is a second element or the plate's
+own lower edge. A part that is simply absent from the drawing is a redraw, which is the rule the shadow_blade crown
+was held to the same afternoon.
+

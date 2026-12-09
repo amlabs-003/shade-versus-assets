@@ -1,0 +1,45 @@
+{
+ "family": "war_hammer",
+ "kind": "family_master",
+ "taken_at": "2026-12-09",
+ "method": "Drawn against the family's weapon reference under NERO/reference/weapons/, never against an accepted row of the family, per NERO/docs/MASTER_METHOD.md.",
+ "reference": "NERO/reference/weapons/w_war_hammer.jpg",
+ "glow_colour": "red-orange, read from the reference and recorded in NERO/manifests/master_glow_colours.json; the aura itself is not in the master",
+ "master": {
+  "path": "NERO/weapons/war_hammer/master_war_hammer.png",
+  "sha256": "67343831c3ca69ff2493079c8e0f55718d455b6d5e1deb4d481592ce107ede48",
+  "size": [
+   1024,
+   1024
+  ],
+  "mode": "RGBA"
+ },
+ "source_raw": {
+  "path": "NERO/raws/war_hammer/MASTER/01_raw.webp",
+  "sha256_webp": "b90a4464f44d4c77ec30710428e9b1a989accc78d6f7e79cf000ffec3c1bb92b",
+  "bytes": 253960
+ },
+ "drawn_from": "NERO/prompts/weapon_showcase/war_hammer_t1.txt, flattened to one line, with the reference attached. Single draw: main stopped the A/B pairs at 10:36, so this family has one drawing and no prompt-only twin.",
+ "appended_at_send_time": [
+  "the head is bare, the face in deep shadow with no readable features: no eyes, no nose, no mouth",
+  "any chain stays attached to the hand or the weapon"
+ ],
+ "prompt_file_unchanged": "NERO/prompts/weapon_showcase/war_hammer_t1.txt is as the writer generated it; the two clauses were appended to the sent text only.",
+ "gold_veins": "yes. Gold fracture veins run across the hammer head, the armour texture copied onto the weapon. Per the gold-veins tell in NERO/docs/MASTER_METHOD.md that means the block is missing the sentence.",
+ "reference_comparison": "The reference hammer is ornate: a spiked crown, a glowing red core in the head, jagged plate fins, a red wrapped grip and a spiked pommel. This drawing has a plain rectangular dark head with gold veins, no red core, no spikes on the head and no red grip. Construction, ornament and glow colour are all absent.",
+ "checks": "NERO/tools/master_check.py --frame NERO/weapons/war_hammer/master_war_hammer.png: PASS prompt set (640 full, 320 compact, 160 derived, limb_spec per family); PASS frame 1024x1024, 1 component, figure 158979 px, 15.2% of the canvas. Inspected at full size by hand as well.",
+ "placement": {
+  "body_height_px": 805,
+  "sole_row": 967,
+  "baseline": 968,
+  "centre_x": 512,
+  "alpha_box": {
+   "x0": 258,
+   "x1": 577,
+   "y0": 162,
+   "y1": 967
+  },
+  "note": "the hammer head rests on the ground at the feet, so the lowest pixel is the head and the butt spike, not the sole"
+ },
+ "prompt_thread": "https://www.meta.ai/prompt/a2708244-fe64-4beb-9a2e-1fa176d7cdb3"
+}

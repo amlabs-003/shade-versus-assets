@@ -62,8 +62,8 @@ FAMILIES = {
                 "cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on "
                 "the blade base, a crescent-curved gold filigree handle set with small blue enamel inlays "
                 "of clearly varying size and shape scattered unevenly through the scrollwork with bare gold "
-                "between them, never a regular row of identical panels, and a gold beast or bird head with "
-                "one blue eye at the handle end"),
+                "between them, never a regular row of identical panels, and a gold beast or bird head with a "
+                "small crest and one blue eye at the handle end"),
         identity="two S-shaped flame daggers with gilt crescent handles and a blue cabochon at the blade base",
         negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a glowing vein)",
                    "red, violet or teal light", "a third blade", "wrapped cord grips",
@@ -147,7 +147,8 @@ FAMILIES = {
                 "the lower end; in the centre a carved block of dark relief faces and filigree over a "
                 "glowing red-orange panel with one small spike on top; at the other end a large flat "
                 "striking plate with a curved flange standing behind it, its outer edge cut into visible "
-                "notches rather than drawn as surface lines, a second flared flange below it and a large "
+                "notches rather than drawn as surface lines, its lower lobe flaring a little at the bottom edge "
+                "and then ending, and a large "
                 "cone spike projecting from the end of the face; a haft with a wide "
                 "flared disc collar at the head, a short dark band set with one red rectangular gem, a ring "
                 "collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a "
@@ -189,12 +190,13 @@ FAMILIES = {
         glow="cyan to teal",
         grip="no handle: the gauntlet mounts over the near hand and forearm, and the far hand carries no "
              "claw assembly",
-        finish=("one armoured forearm gauntlet from elbow to a closed knuckled hand, in dark navy-black plate "
+        finish=("one armoured forearm gauntlet from elbow to a closed knuckled hand, worn on the arm at the "
+                "right of the image, in dark navy-black plate "
                 "with a cobalt-blue scale texture crossed by long angular hexagonal outlines of glowing "
                 "cyan seam with thin branching cracks; two curved horns at the elbow end, a tall one at "
                 "the upper right curving up and inward and a smaller one at the upper left, both with "
                 "glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, "
-                "three sweeping down at different lengths and one hooked claw on the right curving up "
+                "three long ones sweeping down from the left and middle fingers at different lengths and one hooked claw on the right curving up "
                 "and inward like a thumb"),
         identity="one forearm gauntlet carrying two elbow horns and four crystal claws, one hooked like a thumb",
         negatives=[GOLD_VEIN, "red or violet light", "steel claws", "a pincer of two claws",
