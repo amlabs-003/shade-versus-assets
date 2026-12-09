@@ -24,9 +24,10 @@ Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper
   reading of this sheet put the barbs at two thirds of the blade; the crop at 3x shows them continuing
   nearly to the tip, and the block below carries the corrected span.
 - **Crown**: a jagged black spiked mass where the blade meets the haft, star-shaped, with a red core.
-- **Chains**: exactly two thin dark chains hanging from the crown along the haft, each carrying exactly
-  one charm, a dagger charm on one and a cross charm on the other, and no other chain, loop or hanging
-  link anywhere on the weapon. They are attached at the crown and hang on the weapon; nothing is detached.
+- **Chains**: five thin dark chain strands hanging from the crown and the upper haft, four of them each
+  ending in its own pendant (dagger-shaped and cross-shaped, with small spikes) and the fifth looping
+  down the left beside the red crown loop. All are attached at the crown or haft and hang on the weapon;
+  nothing is detached.
 - **Ribbons**: torn crimson cloth that begins at the crown, hangs from it behind the blade, and runs
   along and across the haft. Tattered, not clean cloth, and hanging rather than streaming: the shards at
   the crown are the upper ends of these ribbons, not a separate flourish.
@@ -45,9 +46,9 @@ Construction:
 > shortening toward it, the spine clean between them and never bare for half its length; a jagged black
 > spiked crown at the head with a red core, its spikes long and thin, radiating past the blade's spine,
 > each about a third as long as the blade is deep, with two crescent counter-blades, one sweeping back
-> over the haft and one along the blade; two thin dark chains hanging from the crown along the haft,
-> carrying exactly two charms and no more, a dagger charm on one chain and a cross charm on the other,
-> exactly two chains and no other chain, loop or hanging link, one charm per chain; torn crimson ribbons that begin at the crown and hang from
+> over the haft and one along the blade; five thin dark chain strands hanging from the crown and the upper haft,
+> four of them each ending in its own dagger-shaped or cross-shaped pendant, the fifth looping down the
+> left beside the red crown loop; torn crimson ribbons that begin at the crown and hang from
 > it behind the blade as well as running along and across the haft, torn and still, never streaming or
 > lifted as if in motion; a near-black haft carrying spiked star clusters at intervals down its length,
 > each a small knot of short thorn spikes round a glowing red centre: one at the crown, then four below
@@ -73,12 +74,12 @@ slits, gems other than the red star, clean symmetrical cloth, a second blade or 
 Tier progression, on the `w_shadow_blade.jpg` model (same core construction, growing mass and detail,
 restrained effect escalation). The ladder escalates finish and ornament density only: at every tier it is
 one scythe with the construction above, the same barb span, the same crown spikes and counter-blades and
-the same two chains, and the plainer wording at tier 1 describes that same weapon carrying less ornament,
+the same five chain strands, and the plainer wording at tier 1 describes that same weapon carrying less ornament,
 never a weapon with fewer parts:
 
-- **tier 1**: the same haft clusters in plain dark metal, black blade with a thin red edge, the same two chains, short
+- **tier 1**: the same haft clusters in plain dark metal, black blade with a thin red edge, the same five chain strands, short
   ribbons, no sparkle.
-- **tier 2**: reinforced crown with a red core gem, barbs along the spine, two chains with the dagger and
+- **tier 2**: reinforced crown with a red core gem, barbs along the spine, five chain strands with the pendants and
   the cross charm, longer crimson ribbons.
 - **tier 3**: heavy spiked crown, dense spine barbs, red veining across the blade face, ribbons wrapping
   the haft, spiked star ferrule, restrained red motes at the edge and no aura.
@@ -114,6 +115,15 @@ Counted by eye on `NERO/reference/weapons/w_soul_reaper.jpg` at 2x and on a crop
 (736x1065 source): one star cluster at the crown, then four on the haft below the chains, at about
 0.52, 0.63, 0.84 and 0.91 of the image height, the last being the ferrule at the butt. Each is a small
 knot of short thorn spikes round a glowing red centre. Earlier text here said the haft was plain with no
-barbs or hooks; that contradicted the reference and is withdrawn. The reference also shows more than two
-dangling chain strands at the crown; the block keeps main's ruling of exactly two chains and one charm
-each, and that ruling is not read off the picture.
+barbs or hooks; that contradicted the reference and is withdrawn.
+
+## Chain strands, counted from the reference (2026-12-09)
+
+Counted on a 3x crop of `NERO/reference/weapons/w_soul_reaper.jpg` (source x 80..420, y 60..520, saved
+for the count as chains_ref.png) and the full image: five strands hang from the crown and upper haft. Four
+end in a pendant: a small dagger-shaped one on the right, a large dagger-shaped one and a cross-shaped
+one on the left and centre, and a small cross or star shape on the lowest strand. The fifth strand loops
+down the left beside the red crown loop and ends in a thorn of that loop, not a pendant. Two of the
+strands run as a V that joins into one pendant, so a count of four to five strands is what I am
+confident in; five is the number I can defend. "Exactly two chains", ruled earlier, was not read off the
+picture and is withdrawn.
