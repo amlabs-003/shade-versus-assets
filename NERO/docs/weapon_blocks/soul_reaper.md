@@ -19,11 +19,17 @@ Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper
 - One scythe, whole, on a plain light ground, no figure and no aura.
 - **Blade**: a single deep curve sweeping right and down to a fine point, black at the spine with red
   veining across the face, and a bright red to crimson gradient along the cutting edge.
-- **Spine barbs**: a row of backward-swept angular barbs along the outer spine, from the crown to within
-  a short distance of the tip and thinning toward it, about ten of them, black with red edges. The first
-  reading of this sheet put the barbs at two thirds of the blade; the crop at 3x shows them continuing
-  nearly to the tip, and the block below carries the corrected span.
-- **Crown**: a jagged black spiked mass where the blade meets the haft, star-shaped, with a red core.
+- **Spine** (REFERENCE_READS.md 83022e54, "Spine"): a dense irregular row of small backward-swept teeth
+  along the whole top edge, about eighteen to twenty at 3x, with three or four longer spikes near the
+  blade root. The long ones are at the root and the small ones run on toward the tip. Count status: the
+  eighteen to twenty is the read's estimate at 3x and is approximate; I looked at the crop and it is
+  consistent with a dense row but I did not count teeth one by one. UNMEASURED beyond "dense, irregular,
+  more than ten, long ones at the root".
+- **Crown** (read, "Crown or socket"): a four-pointed bright red star core at the blade root, the same star
+  shape the pendants use; one very long thin spike sweeping up and away from it; two crescent
+  counter-blades, both on the left of the socket, one large hook below and one smaller above it;
+  several short spikes radiating around the core. Seen in the crop: the large lower hook is the red ring
+  curve on the left. Count status: "several" short spikes is not counted, UNMEASURED.
 - **Chains and pendants**: five thin dark chain strands hanging from the crown, left to right: a short
   strand from the left horn ending in a small spiked star; two long strands, left and centre, each
   ending in the large pendant; a right-hand strand carrying two small star ornaments along its length and
@@ -33,8 +39,8 @@ Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper
 - **Ribbons**: torn crimson cloth that begins at the crown, hangs from it behind the blade, and runs
   along and across the haft. Tattered, not clean cloth, and hanging rather than streaming: the shards at
   the crown are the upper ends of these ribbons, not a separate flourish.
-- **Haft**: long, near-black, carrying spiked star clusters with glowing red centres: one at the crown and
-  four below the chains (the last just above the spiked ferrule point at the butt), counted below.
+- **Haft** (read, "Haft" and "Ferrule"): long, near-black, five spiked star clusters with glowing red
+  cores roughly a hand apart, the lowest at the butt as the ferrule with a tapering point below it.
 - **Light**: two small white specular star sparkles, one at the crown and one on the blade face. There is
   no rim light, no aura, no cast light and no background.
 
@@ -43,19 +49,25 @@ Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper
 Construction:
 
 > a long-handled scythe: one deep single-curved blade tapering to a fine point, black at the spine with
-> red veining across the face and a bright red cutting edge; about ten backward-swept barbs spaced along
-> the whole spine from the crown to within a short distance of the tip, longest near the crown and
-> shortening toward it, the spine clean between them and never bare for half its length; a jagged black
-> spiked crown at the head with a red core, its spikes long and thin, radiating past the blade's spine,
-> each about a third as long as the blade is deep, with two crescent counter-blades, one sweeping back
-> over the haft and one along the blade; five thin dark chain strands hanging from the crown, every pendant a four-pointed spiked star with a
-> ring link above and a long tapering spike below, no dagger and no cross; torn crimson ribbons that begin at the crown and hang from
-> it behind the blade as well as running along and across the haft, torn and still, never streaming or
-> lifted as if in motion; a near-black haft carrying spiked star clusters at intervals down its length,
-> each a small knot of short thorn spikes round a glowing red centre: one at the crown, then four below
-> the chains, spaced unevenly, one a little below the chains, one near the middle, one in the lower
-> third and the last at the butt as the spiked star ferrule, the crimson ribbons wrapping the haft
-> between them; no gold, bronze or cream veining or etching anywhere on it
+> red veining across the face and a bright red cutting edge along the inner curve; a dense irregular row
+> of small backward-swept teeth along the whole top edge, about eighteen to twenty, with three or four
+> longer spikes near the blade root, the long ones at the root and the small ones running on toward the
+> tip; at the blade root a four-pointed bright red star core, the same star the pendants use, with one very
+> long thin spike sweeping up and away from it, several short spikes round the core, and two crescent
+> counter-blades both on the left of the socket, one large hook below and one smaller hook above it; five
+> thin dark chain strands hanging from the crown, every pendant a four-pointed spiked star with a ring
+> link above and a long tapering spike below, no dagger and no cross; torn crimson ribbons that begin at
+> the crown and hang from it behind the blade as well as running along and across the haft, torn and
+> still, never streaming or lifted as if in motion; a near-black haft carrying five spiked star clusters
+> with glowing red cores spaced roughly a hand apart down its length, the lowest at the butt with a
+> tapering point below it as the ferrule, the crimson ribbons wrapping the haft between them; no gold,
+> bronze or cream veining or etching anywhere on it
+
+Provenance, each count to its line in REFERENCE_READS.md (83022e54): teeth and longer spikes, "Spine";
+star core, long spike, crescents, short spikes, "Crown or socket"; five clusters and the lowest as ferrule,
+"Haft" and "Ferrule"; five strands, "Chains"; star pendants, two large, no dagger or cross, "Charms and
+pendants"; ribbons, "Ribbons". Soft: the tooth count, the number of short crown spikes, the cluster count
+(four to five below the crown by my own count, five by the read) and the strand count by one.
 
 Colour and glow:
 
