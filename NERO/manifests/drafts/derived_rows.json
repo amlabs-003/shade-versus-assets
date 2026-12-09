@@ -266,6 +266,15 @@
      "proportions": "the master is bulkier in the armour and reads with a larger head relative to body than the 12-08 IDLE, which is slimmer with a longer torn coat. Recorded as a visual fact only: the one numeric build measure tried, upper-band ink width over figure height, gives 0.311 for the derived row against 0.496 for the drawn one and is unusable because the scythe crosses that band in the drawn cell and stands beside the body in the derived one. A weapon-contaminated measure is recorded as unusable, not passed"
     },
     "no_action_taken": "neither file renamed or overwritten; main asked for a hold until the drawing lane answers"
+   },
+   "reproduction": {
+    "why": "main asked which method made this row after foundation could not find its parameter record. The record was there (NERO/manifests/drafts/soul_reaper_IDLE_derived_params.json, added in c719bde5); the row is derived, not drawn",
+    "command": "python3 NERO/tools/derive_held_row.py --family soul_reaper --anim IDLE --base NERO/weapons/soul_reaper/master_soul_reaper.png --frames 6 --brace 1.000:1.000,1.0065:1.000,1.013:1.000,1.009:1.000,1.001:1.000,0.997:1.000 --compress 0.02 --drop 0.03 --widen 0.015 --arc 0,0.5,1,0.69,0.08,0 --hip-fraction 0.45 --ankle-fraction 0.08 --scale 0.9054",
+    "sha256_rebuilt": "8b77c48f84ccb22064d1a9d9e9ea37fbda7727deb57bbf462c6c51d053a13db6",
+    "sha256_committed": "8b77c48f84ccb22064d1a9d9e9ea37fbda7727deb57bbf462c6c51d053a13db6",
+    "byte_identical": true,
+    "params_brace_cells_identical": true,
+    "checked": "2026-12-09 09:59 by the assembly lane"
    }
   }
  },

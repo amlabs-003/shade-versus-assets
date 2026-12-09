@@ -268,3 +268,16 @@ would do it again, more quietly, because it reads as settled. So: name the artif
 claims authority for the same property, and if they disagree, say so in the record and ask before the lock is
 written in force. Recording a conflict costs one message. Recording a wrong lock costs a redraw per row and
 the user's trust in the reference library.
+
+## A derived row carries a reproduction hash, not just a parameter record (2026-12-09)
+
+A parameter record can be written after the fact and still be wrong, so the check that settles provenance is
+re-running the tool from the record and comparing the output byte for byte. soul_reaper IDLE was checked that
+way at 09:59: rebuilt sheet sha256 8b77c48f84ccb22064d1a9d9e9ea37fbda7727deb57bbf462c6c51d053a13db6, identical
+to the committed cell sheet, params, brace and per-cell numbers equal. The record is in derived_rows.json under
+the row's reproduction key, so the next person can repeat it in one command instead of asking.
+
+Foundation could not find the params file at 09:58 although it was on origin/main from c719bde5. Two reasons
+worth remembering: this checkout is sparse, so a plain directory listing misses files, and the file landed
+about six minutes before the question was asked. Neither is a reason to answer "it is not there" from a
+listing; `git ls-tree origin/main <dir>` is the check that does not depend on what is checked out.
