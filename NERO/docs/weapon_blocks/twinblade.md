@@ -374,3 +374,12 @@ kept beside the live one as `NERO/prompts/masters/master_twinblade_as_drawn_shor
 choice in metres and chose about 1.0 m of chain with the blades about 0.7 m apart, which is the delivered slot file's
 own proportion. The candidate stays unplaced and will not be placed; the two defects above are recorded against it and
 do not exist on the delivered sheet. The full record is in `CHAIN_CLAUSE_twinblade.md`.
+
+**2026-12-09, 23:00: he changed his mind again, to the long slack chain, and the master is redrawn on it.** At least 7 m
+of chain hanging in loops, blades about 0.6 m apart, accepted with the cost named: the figure sits smaller in frame and
+the loops have to be redrawn consistently in every drawing. The redraw is `paste_2f5c213f`, and it is the first sheet of
+this family whose chain measures like the reference: 12.1 blade widths of path against the reference's 11.0 floor and
+the delivered sheet's 0.71, sag 1.26 blade widths against 0.10, canvas 984x1024, margins 24/24/24/24, one component at
+99.99 percent of the ink. It is **not placed**: main owns the close, and the sheet's blades came back nested (boxes
+overlapping 0.10 blade widths, no tip crossing) where he asked for about one blade width of gap. Numbers and the
+correction to the section above: `CHAIN_CLAUSE_twinblade.md`.

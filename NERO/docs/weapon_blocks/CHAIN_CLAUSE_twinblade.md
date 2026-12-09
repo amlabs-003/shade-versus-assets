@@ -104,3 +104,41 @@ The clause text this supports, handed to foundation rather than written here, be
 > the chain touches both blades in every frame and never trails into empty space, and it hangs as a short arc rather
 > than a taut span or a coil: the two blade boxes stand about 0.7 m apart on the rig scale, and the chain's path from
 > grip to grip, taken through its lowest point, is about 1.0 m, so the arc is about 1.4 times the gap
+
+## Correction, 2026-12-09 late: he changed his mind and picked the long slack chain
+
+The section above was written twenty minutes before this one and it is wrong about the outcome. Main came back with a
+correction that overrode his own previous message: the user moved from the medium chain to the third option, the long
+slack one, the length the reference itself measures. What he chose, in Main's words: at least 7 m of chain hanging in
+loops, blades about 0.6 m apart, reading as slack that can be thrown and reeled back. Main named the cost (the figure
+sits smaller in frame, the loops have to be redrawn consistently in every drawing) and he took it. Two conditions came
+with it: the loops stay inside every drawing even if the figure has to shrink, and SPECIAL_ATTACK's chain spin has to
+read as a real spin, because that is why this length wins.
+
+So the paragraph above stands as the record of what was believed at 22:59 and not as the decision. The decision is C.
+
+**What C is in the block's own units.** A blade width is 0.62 m on this family (the delivered sheet's 1.13 blade widths
+of gap was called 0.7 m). 7 m is therefore 11.3 blade widths of chain path, which lands on the reference's own floor of
+11.0 blade lengths, and 0.6 m of gap is about one blade width where the delivered sheet had 1.13.
+
+**The draw that answered it.** `paste_2f5c213f`, drawn 23:02 on the same route, prompt at
+`NERO/prompts/masters/master_twinblade.txt` sha1 `2f5c213f`. It is the first sheet of this family that hangs the chain
+in loops rather than spanning a gap, and it is the only one whose numbers are close to the reference:
+
+| quantity | delivered sheet | reference | this draw |
+| --- | --- | --- | --- |
+| chain path, in blade widths | 0.71 | 11.0 floor | **12.1** |
+| sag below the attachment line, in blade widths | 0.10 (0.28 of its chord) | 1.24 of its chord | **1.26** |
+| gap between the blade boxes, in blade widths | 1.13 | 0.90 chord | **-0.10** (nested, no crossing) |
+| canvas | 1024x512, wider than tall | n/a | **984x1024, taller than wide** |
+
+The chain is measured by counting link eyes: 198 eyes of median 181 px, nearest-neighbour pitch 30.5 px, so about
+6,040 px of chain, which is 12.1 blade widths and 7.5 m on the same 0.62 m conversion. The method and its limit are in
+the draw's provenance file; the block's own path measure is a walk over link centroids and cannot be run on a tangle
+that crosses itself, which is why this one is counted instead of walked.
+
+**What the draw gets wrong, stated rather than smoothed over.** The blades came back nested, their boxes overlapping by
+0.10 blade widths, where he asked for about one blade width of gap. No row has the two blades' tips crossing, so the
+nesting reads as deliberate and the pair reads as one linked emblem rather than as a collision; it is still tighter
+than the number he chose. The prompt said "near each other in the air" because "held up and close together" tripped the
+builder's body-word check on "held", and that is where the tightness came from.

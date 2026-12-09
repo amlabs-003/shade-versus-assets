@@ -222,3 +222,17 @@ box, so there is no prepped frame and no family slot. The raw stays as drawn and
 | --- | --- | --- | --- | --- |
 | base | profile | `NERO/raws/forms/base_side/paste_e32e10b6/01_raw.webp` | `base_side.txt` at `5ecec863` | **placed as the side form, Main's ruling 2026-12-09**; draw 2 of 3; draws 1 and 3 not placed |
 | base | front | `NERO/raws/forms/base/paste_c1e0121a/01_raw.webp` | `base.txt` at `09a80060` | **placed as the front form, Main's ruling 2026-12-09**; draw 4 of 4; carries two recorded differences beside it, not defects: fan 0.572 of body height, kept as drawn because no approved front sheet carries shorter spikes, and a rendered finish where the side sheet is flat, deliberate and unresolved |
+
+## Twinblade master, the long slack chain (2026-12-09 23:02)
+
+| what | value |
+| --- | --- |
+| raw | `NERO/raws/twinblade/MASTER/paste_2f5c213f/01_raw.webp`, 1600x1600 RGB webp, 266730 bytes, sha256 `1b8a402d` |
+| prompt | `NERO/prompts/masters/master_twinblade.txt`, 2614 chars raw / 2605 flat, sha1 `2f5c213f` |
+| page | https://www.meta.ai/prompt/c4347ff7-685a-46ef-94ad-b64c936c6a99 |
+| prep (test output, not the slot) | canvas 984x1024, subject 936x976, margins 24/24/24/24, one object 487771 px = 99.9867% of ink, 56 specks totalling 65 px |
+| chain | 198 link eyes, pitch 30.5 px, path about 6042 px = 12.1 blade widths = 7.5 m at 0.62 m per blade width |
+| sag | lowest point y 1519 against an attachment line at about y 890, so 629 px = 1.26 blade widths |
+| blades | boxes 489 and 507 px wide, 52 px of box overlap, no row where the tips cross |
+| colour | cord mean (155,141,162) left and (157,140,164) right, which is lilac with the green channel below both; gold 0 px, violet 0 px |
+| state | **not placed.** Main owns the close; the blades are nested tighter than the 0.6 m he chose |

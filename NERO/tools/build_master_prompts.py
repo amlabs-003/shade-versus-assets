@@ -63,14 +63,23 @@ def figure_words(text):
 # the user ruled on 2026-12-09 that its master is a dynamic pose with the chain extended, and a chain extended
 # sideways makes the canvas wider than it is tall, which prep_weapon_master derives from the object's own box.
 POSE = {
-    # The chain-length clause is held, not settled: the user called the chain too long, the reference measures
-    # it long and slack, and main asked him which he means, so this pose asks for neither. The numeric version
-    # (gap under half a blade width, arc 0.8 to 1.2) stood here from 16:39 to 16:5x on 2026-12-09 and is kept
-    # in the block and the record, not in the live text.
+    # The chain length is settled on the user's word of 2026-12-09, late: he was offered three lengths in metres on
+    # the rig scale and picked the long slack one, about 7 m of chain with the blades about 0.6 m apart, the length
+    # the reference itself measures (path floor 11 blade lengths, sag 1.24 of the chord). The sentences below state
+    # it as a ratio the model can compose to, because a model has no metre: eleven times the gap is 7 m against
+    # 0.62 m of blade width, and the drop is the reference's own sag against that gap. The earlier "chain extended
+    # between them" pulled against loops and is gone, as is the numeric clause (gap under half a blade width, arc
+    # 0.8 to 1.2) that stood here from 16:39, which described a short chain.
     "twinblade": ("Composition: the weapon alone on a clean pure white studio background, caught in motion: the two "
-                  "crescent blades out in the air and the chain extended between them, the whole pair and the entire "
-                  "chain inside the frame. The sheet is the weapon by itself: one object made of two blades and the "
-                  "chain that joins them, white ground on all four sides, and nothing else in the image."),
+                  "crescent blades near each other in the air with the chain hanging slack below them in loops. The "
+                  "chain is far longer than the space between the two blades, about eleven times that gap, so it "
+                  "cannot run straight across: it falls into several overlapping loops that hang below the pair by "
+                  "about the length of one blade, the way a long chain hangs when it is gathered to be thrown and "
+                  "reeled back. It is a chain hanging in loops, never a taut span between the blades and never a "
+                  "short chain that only crosses the gap. Every loop is closed and the chain is one continuous "
+                  "strand joined to both blades, the whole pair and the entire chain inside the frame. The sheet is "
+                  "the weapon by itself: one object made of two blades and the chain that joins them, white ground "
+                  "on all four sides, and nothing else in the image."),
     # shadow_blade's reference sheet draws the sword point down, and every other master in the library is
     # point up, so this family states its pose rather than inheriting "the way its reference sheet is
     # composed". Main's convention call, 2026-12-09: blade up, hilt down, matching the other four masters.
@@ -81,12 +90,16 @@ POSE = {
                      "sides, and nothing else in the image."),
 }
 CANVAS = {
-    "twinblade": ("Canvas: the frame follows the object, so it is wider than it is tall. The whole weapon, from its "
-                  "outermost point on every side, is inside the frame with clear margin on all four sides: nothing "
-                  "touches or crosses an edge, and the chain runs its full length inside the frame rather than off "
-                  "it, because a draw clipped at an edge has lost pixels that no fit can restore. One weapon and "
-                  "nothing else in the image: no second weapon, no duplicate blade, no loose blade, no stray piece "
-                  "anywhere off the object, and the chain attached to both blades at both ends."),
+    # A chain hanging in loops makes the object taller than it is wide, where the extended chain made it wider than
+    # tall, so the canvas clause no longer predicts a shape: prep derives the canvas from the object's own box and
+    # the prompt says so rather than arguing with it.
+    "twinblade": ("Canvas: the frame follows the object, whatever shape the object takes, so the sheet may be square, "
+                  "wider than it is tall or taller than wide. The whole weapon, from its outermost point on every "
+                  "side, is inside the frame with clear margin on all four sides: nothing touches or crosses an "
+                  "edge, and every loop of the chain is inside the frame rather than off it, because a draw clipped "
+                  "at an edge has lost pixels that no fit can restore. One weapon and nothing else in the image: no "
+                  "second weapon, no duplicate blade, no loose blade, no stray piece anywhere off the object, and "
+                  "the chain attached to both blades at both ends."),
 }
 
 

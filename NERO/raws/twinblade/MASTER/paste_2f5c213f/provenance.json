@@ -1,0 +1,59 @@
+{
+  "family": "twinblade",
+  "kind": "weapon-alone master draw, long slack chain hanging in loops (the user's third option, chosen late on 2026-12-09)",
+  "page": "https://www.meta.ai/prompt/c4347ff7-685a-46ef-94ad-b64c936c6a99",
+  "prompt_file": "NERO/prompts/masters/master_twinblade.txt",
+  "prompt_chars_raw": 2614,
+  "prompt_chars_flat": 2605,
+  "prompt_sha1_flat": "2f5c213f6973f00364ad6117dd0cc6758afcd590",
+  "composer_readback": "innerText 2615 characters against the prompt's 2614: identical but for one trailing newline the composer adds, head and tail compared. Filled by a ClipboardEvent paste into the composer on a fresh page load",
+  "raw_webp_bytes": 266730,
+  "raw_sha256_webp": "1b8a402d8eeeaf2c811cd9b8c36a7c104401d23d521f7318de9a3cb0fff37dd0",
+  "served_size": [
+    1600,
+    1600
+  ],
+  "served_host": "scontent.xx.fbcdn.net",
+  "served_path": "t39.105495-1",
+  "route_note": "config-h; the saving browser was held by another task, so this lease saved nothing and needed no sign-in",
+  "prep_weapon_master": "one subject object 487771 px (99.9867% of 487836 ink px), 56 other components totalling 65 px; canvas 984x1024, aspect 0.9609, subject 936x976 at 24,24, margins 24/24/24/24",
+  "measured": {
+    "blade_boxes_px": {
+      "left": [
+        374,
+        862
+      ],
+      "right": [
+        810,
+        1316
+      ],
+      "mean_blade_width": 498
+    },
+    "gap_between_blade_boxes_px": -52,
+    "gap_in_blade_widths": -0.1,
+    "rows_where_the_two_blades_cross": 0,
+    "chain_link_eyes_counted": 198,
+    "chain_link_pitch_median_px": 30.5,
+    "chain_path_px": 6042,
+    "chain_path_in_blade_widths": 12.1,
+    "chain_path_metres_at_0_62_m_per_blade_width": 7.52,
+    "chain_lowest_y": 1519,
+    "chain_attachment_line_y": 890,
+    "sag_px": 629,
+    "sag_in_blade_widths": 1.26,
+    "cord_mean_rgb": {
+      "left": [
+        155,
+        141,
+        162
+      ],
+      "right": [
+        157,
+        140,
+        164
+      ]
+    },
+    "gold_px": 0,
+    "violet_px": 0
+  }
+}
