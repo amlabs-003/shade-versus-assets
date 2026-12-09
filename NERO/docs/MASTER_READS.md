@@ -968,10 +968,11 @@ named `_REJECTED` so nobody runs it again by mistake.
 This section answers the ruling directly above: the prep swap it assumes was attempted and it does not
 come out clean, so the corrected light the ruling expects is not available from this raw.
 
-The ruling carries the flipped pair as red 1014, violet 648. Measured again on `01_raw.png` with the same
-recipe the pair is red 977.4, violet 748.1, and a value floor on the family moves it only as far as 994/661,
-so the earlier pair came from a variant of the recipe or from another frame. The direction, and therefore the
-deviation, is the same either way.
+The ruling carries the flipped pair as red 1014, violet 648, and that pair came from a variant of the recipe.
+Measured again on the untouched raw with the recipe used on every draw, the pair is red 977.4, violet 748.1, and
+a value floor on the family moves it only as far as 994/661, so 1014/648 is not reproducible from this raw with
+the recipe as written. The direction, and therefore the deviation, is the same either way, and the pair used
+from here on is red 977.4, violet 748.1.
 
 
 Method, tool `NERO/tools/swap_rim_lights.py`: masks from the same recipe every draw is measured with (red
