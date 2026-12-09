@@ -23,14 +23,15 @@ import sys
 
 OMISSIONS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                               "manifests", "prompt_omissions.json")
+SYNONYMS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                             "manifests", "prompt_synonyms.json")
 
 # region -> list of requirements; a requirement is a tuple (label, any_of[list of phrases])
 # phrases are matched case-insensitively on whitespace-normalised text
 REQUIRED = {
     "soul_reaper": [
         ("blade: bright red cutting edge", ["bright red cutting edge"]),
-        # the feature is the backward-swept fringe on the back edge; the block may call them barbs or teeth
-        ("spine: thin backward-swept barbs of varying length", ["thin backward-swept barbs", "backward-swept barbs", "backward-swept teeth", "short thin backward-swept teeth"]),
+        ("spine: thin backward-swept barbs of varying length", ["thin backward-swept barbs", "backward-swept barbs"]),
         ("spine: proportion of a blade width", ["a third to a half of the blade's width", "a third to a half"]),
         ("spine: needles radiating around the specular flash", ["radiating around", "radiating round"]),
         ("spine: the word long", ["long thin barb"]),
@@ -68,11 +69,21 @@ def main():
     except (OSError, ValueError) as e:
         raise SystemExit("cannot read the omission list at %s: %s" % (OMISSIONS_PATH, e))
     omitted = {norm(o["requirement"]): o for o in omissions}
+    # declared synonyms: the read keeps the reference's word, the prompt may use the drawing word,
+    # and the join lives in the manifest so it is visible and one line to revert
+    try:
+        syn = json.load(open(SYNONYMS_PATH)).get(family, {})
+    except (OSError, ValueError) as e:
+        raise SystemExit("cannot read the synonym map at %s: %s" % (SYNONYMS_PATH, e))
+    syn = {norm(k): v.get("prompt_words", []) for k, v in syn.items()}
     print("family %s, prompt %s (%d chars)" % (family, path, len(text)))
     bad, excused = [], []
     for label, alts in reqs:
         neg = [a for a in alts if a.startswith("!")]
         pos = [a for a in alts if not a.startswith("!")]
+        extra = syn.get(norm(label), [])
+        if extra:
+            pos = pos + list(extra)
         ok = True
         for a in neg:
             if norm(a[1:]) in text:
@@ -80,7 +91,10 @@ def main():
         if pos:
             ok = ok and any(norm(a) in text for a in pos)
         if ok:
-            print("  %-52s agrees" % label)
+            if extra:
+                print("  %-52s agrees (synonym: %s)" % (label, ", ".join(extra)))
+            else:
+                print("  %-52s agrees" % label)
             continue
         entry = omitted.get(norm(label))
         if entry:

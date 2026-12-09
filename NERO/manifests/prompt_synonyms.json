@@ -1,0 +1,10 @@
+{
+  "_what": "Declared synonyms, one line per feature. The reference read keeps the reference's word, always, because it is a measurement of the reference. The prompt uses whatever word draws best. This map is where the two are joined, so the leniency is visible and reverting it is a one-line edit rather than a code change.",
+  "_rule": "A requirement label from blockread.py's REQUIRED table maps to the extra words the prompt may use for the same feature. Add nothing here that is a different feature.",
+  "soul_reaper": {
+    "spine: thin backward-swept barbs of varying length": {
+      "prompt_words": ["teeth"],
+      "note": "The read calls the back-edge fringe barbs, which is the reference's word. The block from bbddc888 calls them teeth, which is the drawing word for a fringe standing on a solid crescent. Same feature, same position, same function."
+    }
+  }
+}

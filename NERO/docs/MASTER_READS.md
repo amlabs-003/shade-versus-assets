@@ -178,3 +178,20 @@ Gate PASS, handedness PASS (blade right, block declares right). Drawn past a blo
 7. **Charms.** Star pendants only, no dagger, no cross. Agrees.
 8. **Ribbons.** Wound at the socket, hanging in torn ends, running between the clusters down the haft. Agrees.
 9. **Glow.** Red cores on the clusters and the crown, red edge along the inner curve. Agrees.
+
+## Region read: soul_reaper master attempt, prompt commit bbddc888, draw commit 12c68062
+
+Raw: `NERO/raws/soul_reaper/MASTER/paste_bbddc888/01_raw.png`. Gate PASS, handedness PASS. **Not accepted. Structure landed, proportion did not.** The positive-form spine was written to fix one defect and it fixed that defect and nothing else; the two halves are kept separate here so a reader can see which half of the sentence did which half of the work.
+
+1. **Blade.** A solid crescent of black metal with red veining and a bright red cutting edge along the inner curve; the outer edge runs unbroken from socket to tip. **Agrees**, and this is what the rewrite was for: two draws before it, the back edge dissolved into detached streamers with the flash acting as a hub.
+2. **Spine, structure.** A fringe stands along the outer edge with bare blade showing between the teeth, longest near the root, shorter toward the tip, every one continuous with the edge, nothing detached, the flash a highlight on the blade surface. **Agrees.**
+3. **Spine, proportion and density.** **Fails.** Measured on a 1:1 gridded crop, crown excluded, tooth tip and root per station, blade width read at the same station from the back edge to the leftmost red cutting edge: y550 81/60 = 1.35, y650 58/81 = 0.72, y750 41/83 = 0.49, y850 25/136 = 0.18, y950 15/116 = 0.13, y1050 14/94 = 0.15, y1150 16/79 = 0.20. Median tooth height between y700 and y1000 is 13 px over 184 teeth. The target is a third to a half of the blade width; the drawing runs over it near the root and collapses to a fine saw at a seventh of the blade width along the lower two thirds. The reference has a sparse fringe, not 184 teeth. The withdrawn master measured 1.5, 1.9 and 2.1 at three stations, so the direction changed and the target is still missed from the other side.
+4. **Crown / socket.** Four-pointed red star core, one long thin spike up and away, short spikes round the core, two crescent counter-blades both on the left of the socket. Agrees.
+5. **Haft.** Four spiked star clusters with glowing red cores, counted on the 2x haft crop: one at the head end under the upper hand, two at mid-haft, one at the butt. The block asks for five. Same deviation as the two draws before it. Count is a visual count on the crop, not a measurement.
+6. **Ferrule.** Tapering point below the lowest cluster. Agrees.
+7. **Chains.** Four strands hanging with rings and four-pointed star pendants; the block asks for five. Counted visually on the chain crop. Recorded as a deviation.
+8. **Charms.** Star pendants only, no dagger, no cross. Agrees.
+9. **Ribbons.** Wound at the socket, torn ends hanging, a ribbon running between the clusters. Agrees.
+10. **Glow.** Red cores on the clusters and the crown, red edge along the inner curve. Agrees.
+
+What the draw is good for: it is the first draw where the blade's outline is whole and the fringe is part of the blade, so it is the better of the two soul_reaper masters on structure. What it is not: the proportion, the density, the fifth cluster and the fifth chain.
