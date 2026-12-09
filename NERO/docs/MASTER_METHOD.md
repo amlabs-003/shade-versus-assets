@@ -223,6 +223,16 @@ The concrete instance and the exact fields are in `MASTER_READS`, "A derived row
 The general point is the one that keeps arriving: a record is evidence about the world, and a record that cannot say
 "this has changed" is evidence about the past wearing the present's clothes.
 
+Main's sentence, 2026-12-09, and the reason this rule is the one that matters most of the six: **a measurement that
+lies is caught by another measurement eventually; a record that lies is caught by nobody, because the record is what
+the next person checks.** Every other rule in this document is enforced by a tool. This one is enforced only by the
+next reader, which is why the state has to be a required field with two values rather than a sentence somebody may
+remember to write.
+
+And a lesson from applying it: the fix is not "point the record at the nearest surviving sheet". The soul_reaper row
+pinned its source by sha, the pinned sheet was four replacements old, and the sheet preserved in the tree was a later
+one. A correct-looking pointer to the wrong sheet is the same failure as a stale pointer, one step harder to catch.
+
 ## A crop is named for the state it shows, because the name is read as evidence
 
 Said once, 2026-12-09, after it nearly cost a delivery. Two crops went out supporting a removal: one of the prepped

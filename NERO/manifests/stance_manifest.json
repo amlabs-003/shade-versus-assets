@@ -1,660 +1,675 @@
 {
- "schema": "nero.stance/1",
- "rule": "Stance and grip are a property of the weapon family, decided once here. The animation supplies motion shape only. A shared per-animation stance table is the bug this file exists to fix: it gave every family the same stance with a special case for the axes, which is how eighteen low carries and five shoulder rests came out of one wording change.",
- "status_values": {
-  "own": "the family has its own recorded stance, and this file is what the prompts read",
-  "inherited": "the family still uses another family's recorded stance; it is written down as inherited rather than decided, so the debt is visible",
-  "shared": "the family still uses the per-animation stance; not moved yet"
- },
- "families": {
-  "doom_axe": {
-   "family_scale": 0.6895,
-   "target_figure_height": 804.0,
-   "family_figure_height": 1166,
-   "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
-   "row_scale_spread": "0.0%, one row group",
-   "scale_provisional": true,
-   "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
-   "status": "own",
-   "reason": "the shoulder rest from the reference the user sent: both hands on the haft, the lead hand under the head at chest height in front of the shoulder and the rear hand further down the haft toward the butt, head laid back behind the shoulder above the shoulder line, butt forward and low. Attack rows open in the combat guard so the arc has somewhere to go. The idle is two-handed: PROMPT 08 of the brief calls the axe family two-handed, both hands gripping the handle for leverage, and a one-hand idle made a two-handed weapon read as one-handed on a still frame. The rear hand sits further down the haft toward the butt.",
-   "animations": {
-    "IDLE": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       -34.0,
-       -26.0
-      ],
-      "wx": [
-       -160.0,
-       -135.0
-      ],
-      "wy": [
-       777.0,
-       797.0
-      ],
-      "floor": 740,
-      "boost": 1.0,
-      "grip": {
-       "along_px": 297.0,
-       "below_horizontal_deg": 19.0
-      }
-     }
-    },
-    "WALK": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       12.0,
-       26.0
-      ],
-      "wx": [
-       -164.0,
-       -138.0
-      ],
-      "wy": [
-       764.0,
-       778.0
-      ],
-      "floor": 660,
-      "grip": {
-       "along_px": 297.0,
-       "below_horizontal_deg": 19.0
-      }
-     }
-    },
-    "RUN": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       16.0,
-       30.0
-      ],
-      "wx": [
-       170.0,
-       360.0
-      ],
-      "wy": [
-       680.0,
-       790.0
-      ],
-      "floor": 660
-     }
-    },
-    "BLOCK": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       22.0,
-       34.0
-      ],
-      "wx": [
-       190.0,
-       280.0
-      ],
-      "wy": [
-       720.0,
-       810.0
-      ],
-      "floor": 680
-     }
-    },
-    "HIT": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       -4.0,
-       22.0
-      ],
-      "wx": [
-       120.0,
-       300.0
-      ],
-      "wy": [
-       620.0,
-       750.0
-      ],
-      "floor": 600
-     }
-    },
-    "ATTACK_1": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       -18.0,
-       40.0
-      ],
-      "wx": [
-       140.0,
-       660.0
-      ],
-      "wy": [
-       740.0,
-       910.0
-      ],
-      "floor": 740
-     },
-     "haft_keys": [
-      [
-       0.0,
-       32.0
-      ],
-      [
-       0.28,
-       -18.0
-      ],
-      [
-       0.6,
-       42.0
-      ],
-      [
-       1.0,
-       30.0
-      ]
-     ]
-    },
-    "ATTACK_2": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       -22.0,
-       42.0
-      ],
-      "wx": [
-       120.0,
-       720.0
-      ],
-      "wy": [
-       740.0,
-       930.0
-      ],
-      "floor": 740
-     },
-     "haft_keys": [
-      [
-       0.0,
-       34.0
-      ],
-      [
-       0.3,
-       -22.0
-      ],
-      [
-       0.65,
-       44.0
-      ],
-      [
-       1.0,
-       32.0
-      ]
-     ]
-    },
-    "SPECIAL_ATTACK": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       -26.0,
-       44.0
-      ],
-      "wx": [
-       100.0,
-       780.0
-      ],
-      "wy": [
-       760.0,
-       950.0
-      ],
-      "floor": 760
-     },
-     "haft_keys": [
-      [
-       0.0,
-       33.0
-      ],
-      [
-       0.35,
-       -26.0
-      ],
-      [
-       0.75,
-       44.0
-      ],
-      [
-       1.0,
-       34.0
-      ]
-     ]
-    },
-    "JUMP": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       -8.0,
-       26.0
-      ],
-      "wx": [
-       140.0,
-       400.0
-      ],
-      "wy": [
-       620.0,
-       810.0
-      ],
-      "floor": 620
-     }
-    },
-    "FALL": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       0.0,
-       22.0
-      ],
-      "wx": [
-       160.0,
-       360.0
-      ],
-      "wy": [
-       600.0,
-       770.0
-      ],
-      "floor": 600
-     }
-    },
-    "GET_UP": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       -10.0,
-       20.0
-      ],
-      "wx": [
-       120.0,
-       340.0
-      ],
-      "wy": [
-       500.0,
-       730.0
-      ],
-      "floor": 500
-     }
-    },
-    "DEATH": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       -16.0,
-       12.0
-      ],
-      "wx": [
-       120.0,
-       320.0
-      ],
-      "wy": [
-       440.0,
-       640.0
-      ],
-      "floor": 440
-     }
-    },
-    "VICTORY": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       8.0,
-       34.0
-      ],
-      "wx": [
-       170.0,
-       500.0
-      ],
-      "wy": [
-       700.0,
-       890.0
-      ],
-      "floor": 700
-     }
-    }
-   },
-   "haft_px": 528.0,
-   "haft_px_basis": "master, measured at 1:1 with a grid",
-   "haft_px_provisional": true,
-   "haft_px_supersedes": {
-    "value": 412.0,
-    "reason": "the 412 has no derivation recorded anywhere in the tree, and the 528 has a stated basis, a grid and the pixel run it came from. Main ruled on 2026-12-09 that an untraceable number does not outrank a traceable one because it came first."
-   },
-   "haft_px_rows_note": "doom_axe rows built before this change were derived from the 412 and are not retro-failed by it. They need re-validation the next time this family is built, and until then they are marked as derived from a superseded number rather than as checked against the current one.",
-   "haft_px_measured_master": 528.0,
-   "haft_px_measured_derivation": "measured off the family master at 1:1 on 2026-12-09, on NERO/weapons/doom_axe/master_doom_axe.png with a 10 px grid on the crop: the shaft runs from the underside of the axe head at y 430 down the figure's centre line to the butt spike tip at x 505, y 903, a 473 px haft, vertical. The master's standing body is 806 px (figure bbox y 162 to y 968, crown to soles), so the frame value is 473 x 900/806 = 528 px. PROVISIONAL, master basis.",
-   "haft_px_dispute_history": "Recorded 2026-12-09 as a dispute while both numbers were live: 412 recorded, 528 measured, no derivation for the 412. Main ruled the measured 528 governs and the 412 is superseded, which is the state above."
+  "schema": "nero.stance/1",
+  "rule": "Stance and grip are a property of the weapon family, decided once here. The animation supplies motion shape only. A shared per-animation stance table is the bug this file exists to fix: it gave every family the same stance with a special case for the axes, which is how eighteen low carries and five shoulder rests came out of one wording change.",
+  "status_values": {
+    "own": "the family has its own recorded stance, and this file is what the prompts read",
+    "inherited": "the family still uses another family's recorded stance; it is written down as inherited rather than decided, so the debt is visible",
+    "shared": "the family still uses the per-animation stance; not moved yet"
   },
-  "war_hammer": {
-   "haft_px": 509.0,
-   "haft_px_basis": "master, not a delivered row sheet",
-   "haft_px_provisional": true,
-   "haft_px_known_marginal": "the family's IDLE frames fail hand containment with the rear hand 5 px past the end of this 509 px haft. Main ruled on 2026-12-09 that this stays as a recorded marginal case rather than being closed by re-deriving the carry: 5 px on a haft scaled from a master read with about 3 px precision is inside the error of the measurement, and re-deriving a whole carry class to close it is the mask mistake in another form. The test is what a drawn frame looks like; if the hand lands off the shaft in a drawing, it is fixed then with the picture in front of us.",
-   "haft_px_derivation": "measured off the family master at 1:1, on NERO/weapons/war_hammer/master_war_hammer.png: the shaft runs from the pommel spike tip at x 400, y 400 straight down to the collar where it enters the head at x 400, y 855, a 455 px haft with no tilt. The master's standing body is 805 px, so the frame value is 455 x 900/805 = 508.7, written 509. The 900 is the rig contract (rig_manifest: 900 px from crown to sole inside a 1024 px frame), not the library fit target of 804. PROVISIONAL: the basis is a master rather than a delivered row sheet, so a delivered sheet supersedes this number.",
-   "status": "own",
-   "reason": "a hammer is not an axe. Its own manifest says two hands, very heavy, reach 560, and the idle is a grounded heavy stance with the head resting low and both hands set. The head therefore sits below the hands, which puts the haft past 90 degrees from vertical by construction: hands at waist height, haft running down and forward, head block near the ground in front of the lead foot. Derived from that geometry and not yet validated by a generated row; the first war_hammer row tests it, the way the first doom_axe row tested the shoulder rest.",
-   "animations": {
-    "IDLE": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       156.0,
-       163.0
-      ],
-      "wx": [
-       110.0,
-       176.0
-      ],
-      "wy": [
-       72.0,
-       117.0
-      ],
-      "floor": 30,
-      "lead_offset": 314.0,
-      "lead_anchor": {
-       "x": [
-        48.0,
-        18.0
-       ],
-       "y": [
-        404.0,
-        372.0
-       ]
+  "families": {
+    "doom_axe": {
+      "family_scale": 0.6895,
+      "target_figure_height": 804.0,
+      "family_figure_height": 1166,
+      "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+      "row_scale_spread": "0.0%, one row group",
+      "scale_provisional": true,
+      "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
+      "status": "own",
+      "reason": "the shoulder rest from the reference the user sent: both hands on the haft, the lead hand under the head at chest height in front of the shoulder and the rear hand further down the haft toward the butt, head laid back behind the shoulder above the shoulder line, butt forward and low. Attack rows open in the combat guard so the arc has somewhere to go. The idle is two-handed: PROMPT 08 of the brief calls the axe family two-handed, both hands gripping the handle for leverage, and a one-hand idle made a two-handed weapon read as one-handed on a still frame. The rear hand sits further down the haft toward the butt.",
+      "animations": {
+        "IDLE": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -34.0,
+              -26.0
+            ],
+            "wx": [
+              -160.0,
+              -135.0
+            ],
+            "wy": [
+              777.0,
+              797.0
+            ],
+            "floor": 740,
+            "boost": 1.0,
+            "grip": {
+              "along_px": 297.0,
+              "below_horizontal_deg": 19.0
+            }
+          }
+        },
+        "WALK": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              12.0,
+              26.0
+            ],
+            "wx": [
+              -164.0,
+              -138.0
+            ],
+            "wy": [
+              764.0,
+              778.0
+            ],
+            "floor": 660,
+            "grip": {
+              "along_px": 297.0,
+              "below_horizontal_deg": 19.0
+            }
+          }
+        },
+        "RUN": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              16.0,
+              30.0
+            ],
+            "wx": [
+              170.0,
+              360.0
+            ],
+            "wy": [
+              680.0,
+              790.0
+            ],
+            "floor": 660
+          }
+        },
+        "BLOCK": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              22.0,
+              34.0
+            ],
+            "wx": [
+              190.0,
+              280.0
+            ],
+            "wy": [
+              720.0,
+              810.0
+            ],
+            "floor": 680
+          }
+        },
+        "HIT": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -4.0,
+              22.0
+            ],
+            "wx": [
+              120.0,
+              300.0
+            ],
+            "wy": [
+              620.0,
+              750.0
+            ],
+            "floor": 600
+          }
+        },
+        "ATTACK_1": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -18.0,
+              40.0
+            ],
+            "wx": [
+              140.0,
+              660.0
+            ],
+            "wy": [
+              740.0,
+              910.0
+            ],
+            "floor": 740
+          },
+          "haft_keys": [
+            [
+              0.0,
+              32.0
+            ],
+            [
+              0.28,
+              -18.0
+            ],
+            [
+              0.6,
+              42.0
+            ],
+            [
+              1.0,
+              30.0
+            ]
+          ]
+        },
+        "ATTACK_2": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -22.0,
+              42.0
+            ],
+            "wx": [
+              120.0,
+              720.0
+            ],
+            "wy": [
+              740.0,
+              930.0
+            ],
+            "floor": 740
+          },
+          "haft_keys": [
+            [
+              0.0,
+              34.0
+            ],
+            [
+              0.3,
+              -22.0
+            ],
+            [
+              0.65,
+              44.0
+            ],
+            [
+              1.0,
+              32.0
+            ]
+          ]
+        },
+        "SPECIAL_ATTACK": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -26.0,
+              44.0
+            ],
+            "wx": [
+              100.0,
+              780.0
+            ],
+            "wy": [
+              760.0,
+              950.0
+            ],
+            "floor": 760
+          },
+          "haft_keys": [
+            [
+              0.0,
+              33.0
+            ],
+            [
+              0.35,
+              -26.0
+            ],
+            [
+              0.75,
+              44.0
+            ],
+            [
+              1.0,
+              34.0
+            ]
+          ]
+        },
+        "JUMP": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -8.0,
+              26.0
+            ],
+            "wx": [
+              140.0,
+              400.0
+            ],
+            "wy": [
+              620.0,
+              810.0
+            ],
+            "floor": 620
+          }
+        },
+        "FALL": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              0.0,
+              22.0
+            ],
+            "wx": [
+              160.0,
+              360.0
+            ],
+            "wy": [
+              600.0,
+              770.0
+            ],
+            "floor": 600
+          }
+        },
+        "GET_UP": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -10.0,
+              20.0
+            ],
+            "wx": [
+              120.0,
+              340.0
+            ],
+            "wy": [
+              500.0,
+              730.0
+            ],
+            "floor": 500
+          }
+        },
+        "DEATH": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              -16.0,
+              12.0
+            ],
+            "wx": [
+              120.0,
+              320.0
+            ],
+            "wy": [
+              440.0,
+              640.0
+            ],
+            "floor": 440
+          }
+        },
+        "VICTORY": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              8.0,
+              34.0
+            ],
+            "wx": [
+              170.0,
+              500.0
+            ],
+            "wy": [
+              700.0,
+              890.0
+            ],
+            "floor": 700
+          }
+        }
       },
-      "wy_min": 30,
-      "carry_class": "head_below_hands"
-     },
-     "reason": "The head hangs below the grip, so the haft is past 90 degrees by construction and the distance-from-vertical limit does not describe this pose. Gated on the head-below-hands measure instead: head below both hands, rear hand to head inside the 560 px reach, head above the ground line. The tuple puts the head at x 110-176, y 72-117 px, in front of the lead foot at +38 and low enough to read as rested, with the haft at 156 to 163 degrees. The floor and wy_min come down with it because the head is now below 120 px, which is the pose the words describe and the old tuple contradicted."
+      "haft_px": 528.0,
+      "haft_px_basis": "master, measured at 1:1 with a grid",
+      "haft_px_provisional": true,
+      "haft_px_supersedes": {
+        "value": 412.0,
+        "reason": "the 412 has no derivation recorded anywhere in the tree, and the 528 has a stated basis, a grid and the pixel run it came from. Main ruled on 2026-12-09 that an untraceable number does not outrank a traceable one because it came first."
+      },
+      "haft_px_rows_note": "doom_axe rows built before this change were derived from the 412 and are not retro-failed by it. They need re-validation the next time this family is built, and until then they are marked as derived from a superseded number rather than as checked against the current one.",
+      "haft_px_measured_master": 528.0,
+      "haft_px_measured_derivation": "measured off the family master at 1:1 on 2026-12-09, on NERO/weapons/doom_axe/master_doom_axe.png with a 10 px grid on the crop: the shaft runs from the underside of the axe head at y 430 down the figure's centre line to the butt spike tip at x 505, y 903, a 473 px haft, vertical. The master's standing body is 806 px (figure bbox y 162 to y 968, crown to soles), so the frame value is 473 x 900/806 = 528 px. PROVISIONAL, master basis.",
+      "haft_px_dispute_history": "Recorded 2026-12-09 as a dispute while both numbers were live: 412 recorded, 528 measured, no derivation for the 412. Main ruled the measured 528 governs and the 412 is superseded, which is the state above.",
+      "haft_px_derivation_source_state": {
+        "source_state": "superseded",
+        "superseded_by": "NERO/weapons/doom_axe/master_doom_axe.png",
+        "note": "the note above measured the character portrait, which is now NERO/weapons/doom_axe/withdrawn_master_doom_axe.png; the path it names, master_doom_axe.png, is the weapon-alone sheet delivered at 16:03. The 473 px haft was measured on the portrait and its 806 px body basis belongs to it."
+      }
     },
-    "WALK": {
-     "inherits": "doom_axe",
-     "grip_unverified": "inherits doom_axe's measured grip line, 297 px along the haft to the lower hand and 115 px on to the butt spike on a 412 px haft, and nothing has measured the hammer's own haft: the hammer's reach is 560 against the axe's, its head is a different mass, and if its haft is shorter the inherited pair can put a hand off the end exactly as the axe's did. This is an unverified inheritance, not a measurement, and the row must not be drawn as if it were measured. It stops being an inheritance the moment war_hammer records its own haft_px, and the containment gate then tests the pair against that length and fails it if the hands are off."
+    "war_hammer": {
+      "haft_px": 509.0,
+      "haft_px_basis": "master, not a delivered row sheet",
+      "haft_px_provisional": true,
+      "haft_px_known_marginal": "the family's IDLE frames fail hand containment with the rear hand 5 px past the end of this 509 px haft. Main ruled on 2026-12-09 that this stays as a recorded marginal case rather than being closed by re-deriving the carry: 5 px on a haft scaled from a master read with about 3 px precision is inside the error of the measurement, and re-deriving a whole carry class to close it is the mask mistake in another form. The test is what a drawn frame looks like; if the hand lands off the shaft in a drawing, it is fixed then with the picture in front of us.",
+      "haft_px_derivation": "measured off the family master at 1:1, on NERO/weapons/war_hammer/master_war_hammer.png: the shaft runs from the pommel spike tip at x 400, y 400 straight down to the collar where it enters the head at x 400, y 855, a 455 px haft with no tilt. The master's standing body is 805 px, so the frame value is 455 x 900/805 = 508.7, written 509. The 900 is the rig contract (rig_manifest: 900 px from crown to sole inside a 1024 px frame), not the library fit target of 804. PROVISIONAL: the basis is a master rather than a delivered row sheet, so a delivered sheet supersedes this number.",
+      "status": "own",
+      "reason": "a hammer is not an axe. Its own manifest says two hands, very heavy, reach 560, and the idle is a grounded heavy stance with the head resting low and both hands set. The head therefore sits below the hands, which puts the haft past 90 degrees from vertical by construction: hands at waist height, haft running down and forward, head block near the ground in front of the lead foot. Derived from that geometry and not yet validated by a generated row; the first war_hammer row tests it, the way the first doom_axe row tested the shoulder rest.",
+      "animations": {
+        "IDLE": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              156.0,
+              163.0
+            ],
+            "wx": [
+              110.0,
+              176.0
+            ],
+            "wy": [
+              72.0,
+              117.0
+            ],
+            "floor": 30,
+            "lead_offset": 314.0,
+            "lead_anchor": {
+              "x": [
+                48.0,
+                18.0
+              ],
+              "y": [
+                404.0,
+                372.0
+              ]
+            },
+            "wy_min": 30,
+            "carry_class": "head_below_hands"
+          },
+          "reason": "The head hangs below the grip, so the haft is past 90 degrees by construction and the distance-from-vertical limit does not describe this pose. Gated on the head-below-hands measure instead: head below both hands, rear hand to head inside the 560 px reach, head above the ground line. The tuple puts the head at x 110-176, y 72-117 px, in front of the lead foot at +38 and low enough to read as rested, with the haft at 156 to 163 degrees. The floor and wy_min come down with it because the head is now below 120 px, which is the pose the words describe and the old tuple contradicted."
+        },
+        "WALK": {
+          "inherits": "doom_axe",
+          "grip_unverified": "inherits doom_axe's measured grip line, 297 px along the haft to the lower hand and 115 px on to the butt spike on a 412 px haft, and nothing has measured the hammer's own haft: the hammer's reach is 560 against the axe's, its head is a different mass, and if its haft is shorter the inherited pair can put a hand off the end exactly as the axe's did. This is an unverified inheritance, not a measurement, and the row must not be drawn as if it were measured. It stops being an inheritance the moment war_hammer records its own haft_px, and the containment gate then tests the pair against that length and fails it if the hands are off."
+        },
+        "RUN": {
+          "inherits": "doom_axe"
+        },
+        "BLOCK": {
+          "inherits": "doom_axe"
+        },
+        "HIT": {
+          "inherits": "doom_axe"
+        },
+        "ATTACK_1": {
+          "inherits": "doom_axe"
+        },
+        "ATTACK_2": {
+          "inherits": "doom_axe"
+        },
+        "SPECIAL_ATTACK": {
+          "inherits": "doom_axe"
+        },
+        "JUMP": {
+          "inherits": "doom_axe"
+        },
+        "FALL": {
+          "inherits": "doom_axe"
+        },
+        "GET_UP": {
+          "inherits": "doom_axe"
+        },
+        "DEATH": {
+          "inherits": "doom_axe"
+        },
+        "VICTORY": {
+          "inherits": "doom_axe"
+        }
+      },
+      "haft_px_derivation_source_state": {
+        "source_state": "current",
+        "superseded_by": "",
+        "note": "master_war_hammer.png is still the family master"
+      }
     },
-    "RUN": {
-     "inherits": "doom_axe"
+    "shadow_blade": {
+      "family_scale": 0.6991,
+      "target_figure_height": 804.0,
+      "family_figure_height": 1150,
+      "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+      "row_scale_spread": "0.0%, one row group",
+      "scale_provisional": true,
+      "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
     },
-    "BLOCK": {
-     "inherits": "doom_axe"
+    "twin_fangs": {
+      "family_scale": 0.8138,
+      "target_figure_height": 804.0,
+      "family_figure_height": 988,
+      "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+      "row_scale_spread": "0.0%, one row",
+      "scale_provisional": true,
+      "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py",
+      "conversion_reference": {
+        "frame": "RUN_07",
+        "source": "the published keyed twin_fangs RUN frames, 1254 canvas, the only twin_fangs frames on disk",
+        "full_silhouette_px": 949,
+        "measure": "full silhouette, alpha>=24, on the frame as delivered, weapons included",
+        "factor_to_family_height": 1.0411,
+        "chosen_because": "the most upright of the eight with both daggers held at chest height and no blade above the crown; frames 3, 6 and 8 carry a blade above the crown and would measure the weapon instead of the figure",
+        "caveat": "no Muse original exists for twin_fangs yet: these frames are already at the recorded family scale 0.8138, so the factor applies within the published frame space and must be re-measured on a delivered raw before it is applied to one",
+        "status": "provisional_unused",
+        "usable": false,
+        "used": false,
+        "reason_not_used": "measured in published frame space, on the already-scaled keyed frames; the raw-space factor is unmeasured and the two differ by the family scale 0.8138. Nothing is blocked by waiting because there are no twin_fangs raws to assemble, so the only thing a provisional factor could do is put a wrong number in the record and a wrongly sized row in the library.",
+        "rule": "when the first delivered twin_fangs raw exists, measure the factor on that raw and use it; if the two disagree the raw wins and this value is marked withdrawn."
+      }
     },
-    "HIT": {
-     "inherits": "doom_axe"
+    "void_spear": {
+      "family_scale": 0.8,
+      "target_figure_height": 804.0,
+      "family_figure_height": 1005,
+      "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+      "row_scale_spread": "5.4% across 3 rows",
+      "scale_provisional": true,
+      "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
+      "status": "own",
+      "haft_px": 946.0,
+      "haft_px_derivation": "measured, not assumed: on the delivered IDLE sheet frame 1 the weapon's ink runs from the butt at x -279, y 10 to the tip at x 278, y 877, 1030 px end to end in rig pixels. The stance head for that frame sits at x 252, y 793, so the head to butt run is hypot(252 + 279, 793 - 10) = 946 px and the head to tip run is the remaining 84 px. The rod is measured off the committed sheet so the number can be re-checked from the same file; the split at the head comes from the stance entry's own head position for that frame.",
+      "head_px": 84.0,
+      "rod_px": 1030.0,
+      "haft_limit": 60.0,
+      "haft_limit_reason": "a polearm's thrust is close to horizontal and this family's own delivered carry is already past the 45 degree default: VOID_SPEAR RUN frame 2 has the tip at wx +461, wy 648 and the butt at wx -364, wy 17, a shaft 52.6 degrees from vertical (atan 825/631). 60 leaves that honest pose inside the limit with margin, and the recorded attack rows stay at or below 54 so the lead hand keeps its 40 to 120 px gap under the head.",
+      "known_departures": [
+        {
+          "what": "a small pointed blade at the far end of the shaft, below the rear hand, where the master has none",
+          "master": "NERO/reference/weapons/w_void_spear.jpg: one head at the top with the two birds, the shaft running down through vines and lotus flowers and dissolving into violet void glow at the far end, no blade there. The master is an image and carries no text, so this is a reading of the file rather than a quotation; the entry's own reference line calls it a nine-hundred-pixel polearm held in both hands on a diagonal.",
+          "family": "the delivered rows reproduce a butt point instead: IDLE frame 1, WALK frame 1, RUN frame 1 and ATTACK_1 frame 1 each end in a short pointed violet blade with the flower cluster above it, none of them fading. The two rows drawn on 2026-12-09, ATTACK_2 and SPECIAL_ATTACK, do the same in every frame. BLOCK, DEATH, FALL, GET_UP, HIT, JUMP and VICTORY were not individually inspected for this.",
+          "status": "seen and accepted, not missed",
+          "decided": "2026-12-09, by the spear lane with main: the family is internally consistent across the six rows checked, so this is a departure from the master only and not drift inside the family. It applies to the whole family, not just the two rows drawn tonight, and it goes in front of the user with the first void_spear sheet rather than as a blocking question."
+        }
+      ],
+      "reason": "the reference the user sent is a nine-hundred-pixel polearm held in both hands on a diagonal, and the shared ARCS were written for a blade: with reach 900 the shared row is scaled 1.5x, hits the canvas limits and reads as the weapon raised overhead rather than as a thrust. Read from the delivered VOID_SPEAR sheets and the weapon master, not from the shared arc. Landmark: the blade tip is the upper-right extreme of the frame's alpha silhouette (max of x minus y) and the butt is the lower-left extreme (min of x minus y). IDLE: tip at wx +278 constant, wy 857 to 898; butt at wx -226 to -279, wy 6 to 13. That is a shaft 33.2 degrees from vertical (atan 557/851), the guard the attack rows open from. RUN: tip at wx +458 to +461, wy 648 to 733 on frames 2 to 8, which is the family's own full reach, at chest height, on a shaft about 52.6 degrees from vertical. BLOCK and HIT were not read: their tips sit on the canvas edge at wx +511, so a stance derived from them would bake the clip in. Every tuple is pre-reach-ratio, because limb_spec multiplies a family's wx and wy by reach_px/600, which is 1.5 for this weapon: tuple times 1.5 is the pixel target. ATTACK_1 is a thrust: head drawn back to 150 px at 780 up, driving to 460 px at 710 up, so it travels forward through contact instead of climbing the canvas, with the shaft flattening from 34 to 52 degrees as the arms go out. ATTACK_2 is thrust to sweep: 120 px at 750 up out to 460 px at 630 up, the head dropping to waist height as the arc carries and the shaft reaching 54 degrees. SPECIAL_ATTACK is the charged thrust: 60 px at 840 up cocked back, out to 470 px at 660 up at impact, shaft 24 to 54 degrees.",
+      "limitation": {
+        "name": "polearm reach against the 1024 canvas",
+        "what": "the rig normalises the character to 900 px on a 1024 canvas and this family's spear is 900 px long, so at full thrust the tip leaves the frame. Delivered ATTACK_1 (b147ccf) passes the structural audit on the figure and fails only at the frame edge, for exactly this reason. Scaling a row to fit was rejected: a row at a different scale from its family pops when the animation plays, and a clipped tip is at least honest about the canvas it was drawn in.",
+        "options": [
+          "a larger canvas for the polearm rows, which changes every delivered polearm sheet and the pack's stated format",
+          "a reduced reach for the thrust, which changes what the weapon is and how far it strikes"
+        ],
+        "decision": "the owner's, not a lane's: both options change what the pack is, so neither is taken on a lane's judgement. Until he decides, polearm rows keep the family scale and a clipped tip is reported as a named exception rather than quietly shrunk.",
+        "chosen": "B, a reduced reach for the strike rows: the forward extension of ATTACK_1, ATTACK_2 and SPECIAL_ATTACK is shortened so the tip lands inside the 40 px margin at 1024, and the delivered ATTACK_1 is redrawn to match. Chosen on 2026-12-09 after all three paths were priced. C was rejected on the read rather than the cost: the rotation it needs is 20 to 35 degrees, which turns a forward drive at chest height into an upward thrust at head height and leaves the carry-down with nowhere to go.",
+        "paths_priced": {
+          "A_larger_canvas": "about 98 frames: all thirteen void_spear rows move to one canvas, 80 of them already delivered, the pack becomes size-by-family and every later polearm family inherits the exception",
+          "B_reduced_reach": "24 frames: the 18 owed plus ATTACK_1's six redrawn. One canvas, one family scale, and the spear's 900 px length is true of the carry rows and false of the strike rows",
+          "C_angled_thrust": "24 frames and the full length is kept, but it costs 20 to 35 degrees of rotation, drops the haft from about 40 degrees above horizontal to 60 to 75, lands the tip at head height, and leaves the tip exactly on the margin line with no clearance for drawing variance"
+        },
+        "reversible": "B is the reversible one: if the owner later wants the full 900 px reach in the strike rows, these 24 frames are the only ones that get redrawn and nothing else in the pack moves",
+        "factors": {
+          "ATTACK_1": 0.8665,
+          "ATTACK_2": 0.8665,
+          "SPECIAL_ATTACK": 0.8568,
+          "note": "applied to the row's wx range only, so the strike keeps its height and its declared haft angle; each factor is solved so the spec tip lands at canvas x 978, six px inside the 984 margin line, on that row's furthest frame. The delivered ATTACK_1 render overshoots this model (its f03 and f04 ink reaches the 1023 edge), so the first drawn frame is measured before the rest are drawn and the factor is tightened if the render still clips."
+        },
+        "recorded": "2026-12-08, after ATTACK_1 landed and the frame edge was the only failure it had"
+      },
+      "unrecorded_animations": [
+        "WALK",
+        "RUN",
+        "BLOCK",
+        "HIT",
+        "JUMP",
+        "FALL",
+        "GET_UP",
+        "DEATH",
+        "VICTORY"
+      ],
+      "unrecorded_note": "these nine still fall through to the shared ARCS. Their sheets are delivered and are not being regenerated, so the debt is recorded here rather than guessed at. Note that void_spear BLOCK already fails the too-still gate on the shared arc, travel 177 px against a floor of 180, and that failure predates this entry.",
+      "animations": {
+        "IDLE": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              30.0,
+              36.0
+            ],
+            "wx": [
+              180.0,
+              190.0
+            ],
+            "wy": [
+              571.0,
+              599.0
+            ],
+            "floor": 690
+          }
+        },
+        "ATTACK_1": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              28.0,
+              52.0
+            ],
+            "wx": [
+              86.6,
+              266.0
+            ],
+            "wy": [
+              520.0,
+              473.0
+            ],
+            "floor": 690
+          },
+          "haft_keys": [
+            [
+              0.0,
+              34.0
+            ],
+            [
+              0.28,
+              28.0
+            ],
+            [
+              0.6,
+              52.0
+            ],
+            [
+              1.0,
+              50.0
+            ]
+          ]
+        },
+        "ATTACK_2": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              26.0,
+              54.0
+            ],
+            "wx": [
+              69.3,
+              266.0
+            ],
+            "wy": [
+              500.0,
+              420.0
+            ],
+            "floor": 600
+          },
+          "haft_keys": [
+            [
+              0.0,
+              34.0
+            ],
+            [
+              0.3,
+              26.0
+            ],
+            [
+              0.65,
+              54.0
+            ],
+            [
+              1.0,
+              50.0
+            ]
+          ]
+        },
+        "SPECIAL_ATTACK": {
+          "values": {
+            "hands": 2,
+            "haft": [
+              24.0,
+              54.0
+            ],
+            "wx": [
+              34.3,
+              268.2
+            ],
+            "wy": [
+              560.0,
+              440.0
+            ],
+            "floor": 620
+          },
+          "haft_keys": [
+            [
+              0.0,
+              33.0
+            ],
+            [
+              0.35,
+              24.0
+            ],
+            [
+              0.75,
+              54.0
+            ],
+            [
+              1.0,
+              46.0
+            ]
+          ]
+        }
+      }
     },
-    "ATTACK_1": {
-     "inherits": "doom_axe"
+    "soul_reaper": {
+      "haft_px": 999.0,
+      "haft_px_basis": "master, not a delivered row sheet; the master itself is not accepted",
+      "haft_px_provisional": true,
+      "haft_px_derivation": "measured off the fifth master at 1:1, on NERO/weapons/soul_reaper/master_soul_reaper_blocktest5.png: the haft runs from the socket at the blade's star core, x 357, y 180, down and right to the butt spike tip at x 756, y 879, hypot(399, 699) = 805 px. The master's standing body is 725 px, so the frame value is 805 x 900/725 = 999.3, written 999. PROVISIONAL TWICE OVER: the basis is a master rather than a delivered row sheet, and this master (a133b8b7) is not accepted, so both the body height and the haft read can still move.",
+      "family_scale": 0.6843,
+      "target_figure_height": 804.0,
+      "family_figure_height": 1175,
+      "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
+      "row_scale_spread": "13.5% across 8 measurable rows (5 rows have no upright frame: block, death, hit, idle, jump, run)",
+      "scale_provisional": true,
+      "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py",
+      "haft_px_derivation_source_state": {
+        "source_state": "superseded",
+        "superseded_by": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+        "note": "measured on master_soul_reaper_blocktest5.png, an unaccepted test sheet; the family master is now the weapon-alone sheet, so the 805 px haft and the 725 px body basis are both superseded and the number stays provisional"
+      }
     },
-    "ATTACK_2": {
-     "inherits": "doom_axe"
+    "war_claws": {
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
     },
-    "SPECIAL_ATTACK": {
-     "inherits": "doom_axe"
-    },
-    "JUMP": {
-     "inherits": "doom_axe"
-    },
-    "FALL": {
-     "inherits": "doom_axe"
-    },
-    "GET_UP": {
-     "inherits": "doom_axe"
-    },
-    "DEATH": {
-     "inherits": "doom_axe"
-    },
-    "VICTORY": {
-     "inherits": "doom_axe"
+    "twinblade": {
+      "status": "shared",
+      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
     }
-   }
-  },
-  "shadow_blade": {
-   "family_scale": 0.6991,
-   "target_figure_height": 804.0,
-   "family_figure_height": 1150,
-   "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
-   "row_scale_spread": "0.0%, one row group",
-   "scale_provisional": true,
-   "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
-   "status": "shared",
-   "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
-  },
-  "twin_fangs": {
-   "family_scale": 0.8138,
-   "target_figure_height": 804.0,
-   "family_figure_height": 988,
-   "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
-   "row_scale_spread": "0.0%, one row",
-   "scale_provisional": true,
-   "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
-   "status": "shared",
-   "reason": "not moved yet; uses the per-animation stance in limb_spec.py",
-   "conversion_reference": {
-    "frame": "RUN_07",
-    "source": "the published keyed twin_fangs RUN frames, 1254 canvas, the only twin_fangs frames on disk",
-    "full_silhouette_px": 949,
-    "measure": "full silhouette, alpha>=24, on the frame as delivered, weapons included",
-    "factor_to_family_height": 1.0411,
-    "chosen_because": "the most upright of the eight with both daggers held at chest height and no blade above the crown; frames 3, 6 and 8 carry a blade above the crown and would measure the weapon instead of the figure",
-    "caveat": "no Muse original exists for twin_fangs yet: these frames are already at the recorded family scale 0.8138, so the factor applies within the published frame space and must be re-measured on a delivered raw before it is applied to one",
-    "status": "provisional_unused",
-    "usable": false,
-    "used": false,
-    "reason_not_used": "measured in published frame space, on the already-scaled keyed frames; the raw-space factor is unmeasured and the two differ by the family scale 0.8138. Nothing is blocked by waiting because there are no twin_fangs raws to assemble, so the only thing a provisional factor could do is put a wrong number in the record and a wrongly sized row in the library.",
-    "rule": "when the first delivered twin_fangs raw exists, measure the factor on that raw and use it; if the two disagree the raw wins and this value is marked withdrawn."
-   }
-  },
-  "void_spear": {
-   "family_scale": 0.8,
-   "target_figure_height": 804.0,
-   "family_figure_height": 1005,
-   "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
-   "row_scale_spread": "5.4% across 3 rows",
-   "scale_provisional": true,
-   "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
-   "status": "own",
-   "haft_px": 946.0,
-   "haft_px_derivation": "measured, not assumed: on the delivered IDLE sheet frame 1 the weapon's ink runs from the butt at x -279, y 10 to the tip at x 278, y 877, 1030 px end to end in rig pixels. The stance head for that frame sits at x 252, y 793, so the head to butt run is hypot(252 + 279, 793 - 10) = 946 px and the head to tip run is the remaining 84 px. The rod is measured off the committed sheet so the number can be re-checked from the same file; the split at the head comes from the stance entry's own head position for that frame.",
-   "head_px": 84.0,
-   "rod_px": 1030.0,
-   "haft_limit": 60.0,
-   "haft_limit_reason": "a polearm's thrust is close to horizontal and this family's own delivered carry is already past the 45 degree default: VOID_SPEAR RUN frame 2 has the tip at wx +461, wy 648 and the butt at wx -364, wy 17, a shaft 52.6 degrees from vertical (atan 825/631). 60 leaves that honest pose inside the limit with margin, and the recorded attack rows stay at or below 54 so the lead hand keeps its 40 to 120 px gap under the head.",
-   "known_departures": [
-    {
-     "what": "a small pointed blade at the far end of the shaft, below the rear hand, where the master has none",
-     "master": "NERO/reference/weapons/w_void_spear.jpg: one head at the top with the two birds, the shaft running down through vines and lotus flowers and dissolving into violet void glow at the far end, no blade there. The master is an image and carries no text, so this is a reading of the file rather than a quotation; the entry's own reference line calls it a nine-hundred-pixel polearm held in both hands on a diagonal.",
-     "family": "the delivered rows reproduce a butt point instead: IDLE frame 1, WALK frame 1, RUN frame 1 and ATTACK_1 frame 1 each end in a short pointed violet blade with the flower cluster above it, none of them fading. The two rows drawn on 2026-12-09, ATTACK_2 and SPECIAL_ATTACK, do the same in every frame. BLOCK, DEATH, FALL, GET_UP, HIT, JUMP and VICTORY were not individually inspected for this.",
-     "status": "seen and accepted, not missed",
-     "decided": "2026-12-09, by the spear lane with main: the family is internally consistent across the six rows checked, so this is a departure from the master only and not drift inside the family. It applies to the whole family, not just the two rows drawn tonight, and it goes in front of the user with the first void_spear sheet rather than as a blocking question."
-    }
-   ],
-   "reason": "the reference the user sent is a nine-hundred-pixel polearm held in both hands on a diagonal, and the shared ARCS were written for a blade: with reach 900 the shared row is scaled 1.5x, hits the canvas limits and reads as the weapon raised overhead rather than as a thrust. Read from the delivered VOID_SPEAR sheets and the weapon master, not from the shared arc. Landmark: the blade tip is the upper-right extreme of the frame's alpha silhouette (max of x minus y) and the butt is the lower-left extreme (min of x minus y). IDLE: tip at wx +278 constant, wy 857 to 898; butt at wx -226 to -279, wy 6 to 13. That is a shaft 33.2 degrees from vertical (atan 557/851), the guard the attack rows open from. RUN: tip at wx +458 to +461, wy 648 to 733 on frames 2 to 8, which is the family's own full reach, at chest height, on a shaft about 52.6 degrees from vertical. BLOCK and HIT were not read: their tips sit on the canvas edge at wx +511, so a stance derived from them would bake the clip in. Every tuple is pre-reach-ratio, because limb_spec multiplies a family's wx and wy by reach_px/600, which is 1.5 for this weapon: tuple times 1.5 is the pixel target. ATTACK_1 is a thrust: head drawn back to 150 px at 780 up, driving to 460 px at 710 up, so it travels forward through contact instead of climbing the canvas, with the shaft flattening from 34 to 52 degrees as the arms go out. ATTACK_2 is thrust to sweep: 120 px at 750 up out to 460 px at 630 up, the head dropping to waist height as the arc carries and the shaft reaching 54 degrees. SPECIAL_ATTACK is the charged thrust: 60 px at 840 up cocked back, out to 470 px at 660 up at impact, shaft 24 to 54 degrees.",
-   "limitation": {
-    "name": "polearm reach against the 1024 canvas",
-    "what": "the rig normalises the character to 900 px on a 1024 canvas and this family's spear is 900 px long, so at full thrust the tip leaves the frame. Delivered ATTACK_1 (b147ccf) passes the structural audit on the figure and fails only at the frame edge, for exactly this reason. Scaling a row to fit was rejected: a row at a different scale from its family pops when the animation plays, and a clipped tip is at least honest about the canvas it was drawn in.",
-    "options": [
-     "a larger canvas for the polearm rows, which changes every delivered polearm sheet and the pack's stated format",
-     "a reduced reach for the thrust, which changes what the weapon is and how far it strikes"
-    ],
-    "decision": "the owner's, not a lane's: both options change what the pack is, so neither is taken on a lane's judgement. Until he decides, polearm rows keep the family scale and a clipped tip is reported as a named exception rather than quietly shrunk.",
-    "chosen": "B, a reduced reach for the strike rows: the forward extension of ATTACK_1, ATTACK_2 and SPECIAL_ATTACK is shortened so the tip lands inside the 40 px margin at 1024, and the delivered ATTACK_1 is redrawn to match. Chosen on 2026-12-09 after all three paths were priced. C was rejected on the read rather than the cost: the rotation it needs is 20 to 35 degrees, which turns a forward drive at chest height into an upward thrust at head height and leaves the carry-down with nowhere to go.",
-    "paths_priced": {
-     "A_larger_canvas": "about 98 frames: all thirteen void_spear rows move to one canvas, 80 of them already delivered, the pack becomes size-by-family and every later polearm family inherits the exception",
-     "B_reduced_reach": "24 frames: the 18 owed plus ATTACK_1's six redrawn. One canvas, one family scale, and the spear's 900 px length is true of the carry rows and false of the strike rows",
-     "C_angled_thrust": "24 frames and the full length is kept, but it costs 20 to 35 degrees of rotation, drops the haft from about 40 degrees above horizontal to 60 to 75, lands the tip at head height, and leaves the tip exactly on the margin line with no clearance for drawing variance"
-    },
-    "reversible": "B is the reversible one: if the owner later wants the full 900 px reach in the strike rows, these 24 frames are the only ones that get redrawn and nothing else in the pack moves",
-    "factors": {
-     "ATTACK_1": 0.8665,
-     "ATTACK_2": 0.8665,
-     "SPECIAL_ATTACK": 0.8568,
-     "note": "applied to the row's wx range only, so the strike keeps its height and its declared haft angle; each factor is solved so the spec tip lands at canvas x 978, six px inside the 984 margin line, on that row's furthest frame. The delivered ATTACK_1 render overshoots this model (its f03 and f04 ink reaches the 1023 edge), so the first drawn frame is measured before the rest are drawn and the factor is tightened if the render still clips."
-    },
-    "recorded": "2026-12-08, after ATTACK_1 landed and the frame edge was the only failure it had"
-   },
-   "unrecorded_animations": [
-    "WALK",
-    "RUN",
-    "BLOCK",
-    "HIT",
-    "JUMP",
-    "FALL",
-    "GET_UP",
-    "DEATH",
-    "VICTORY"
-   ],
-   "unrecorded_note": "these nine still fall through to the shared ARCS. Their sheets are delivered and are not being regenerated, so the debt is recorded here rather than guessed at. Note that void_spear BLOCK already fails the too-still gate on the shared arc, travel 177 px against a floor of 180, and that failure predates this entry.",
-   "animations": {
-    "IDLE": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       30.0,
-       36.0
-      ],
-      "wx": [
-       180.0,
-       190.0
-      ],
-      "wy": [
-       571.0,
-       599.0
-      ],
-      "floor": 690
-     }
-    },
-    "ATTACK_1": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       28.0,
-       52.0
-      ],
-      "wx": [
-       86.6,
-       266.0
-      ],
-      "wy": [
-       520.0,
-       473.0
-      ],
-      "floor": 690
-     },
-     "haft_keys": [
-      [
-       0.0,
-       34.0
-      ],
-      [
-       0.28,
-       28.0
-      ],
-      [
-       0.6,
-       52.0
-      ],
-      [
-       1.0,
-       50.0
-      ]
-     ]
-    },
-    "ATTACK_2": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       26.0,
-       54.0
-      ],
-      "wx": [
-       69.3,
-       266.0
-      ],
-      "wy": [
-       500.0,
-       420.0
-      ],
-      "floor": 600
-     },
-     "haft_keys": [
-      [
-       0.0,
-       34.0
-      ],
-      [
-       0.3,
-       26.0
-      ],
-      [
-       0.65,
-       54.0
-      ],
-      [
-       1.0,
-       50.0
-      ]
-     ]
-    },
-    "SPECIAL_ATTACK": {
-     "values": {
-      "hands": 2,
-      "haft": [
-       24.0,
-       54.0
-      ],
-      "wx": [
-       34.3,
-       268.2
-      ],
-      "wy": [
-       560.0,
-       440.0
-      ],
-      "floor": 620
-     },
-     "haft_keys": [
-      [
-       0.0,
-       33.0
-      ],
-      [
-       0.35,
-       24.0
-      ],
-      [
-       0.75,
-       54.0
-      ],
-      [
-       1.0,
-       46.0
-      ]
-     ]
-    }
-   }
-  },
-  "soul_reaper": {
-   "haft_px": 999.0,
-   "haft_px_basis": "master, not a delivered row sheet; the master itself is not accepted",
-   "haft_px_provisional": true,
-   "haft_px_derivation": "measured off the fifth master at 1:1, on NERO/weapons/soul_reaper/master_soul_reaper_blocktest5.png: the haft runs from the socket at the blade's star core, x 357, y 180, down and right to the butt spike tip at x 756, y 879, hypot(399, 699) = 805 px. The master's standing body is 725 px, so the frame value is 805 x 900/725 = 999.3, written 999. PROVISIONAL TWICE OVER: the basis is a master rather than a delivered row sheet, and this master (a133b8b7) is not accepted, so both the body height and the haft read can still move.",
-   "family_scale": 0.6843,
-   "target_figure_height": 804.0,
-   "family_figure_height": 1175,
-   "family_figure_height_measure": "figure_box standing body height from the raws, weapon above the crown excluded",
-   "row_scale_spread": "13.5% across 8 measurable rows (5 rows have no upright frame: block, death, hit, idle, jump, run)",
-   "scale_provisional": true,
-   "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
-   "status": "shared",
-   "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
-  },
-  "war_claws": {
-   "status": "shared",
-   "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
-  },
-  "twinblade": {
-   "status": "shared",
-   "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
   }
- }
 }

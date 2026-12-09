@@ -1,202 +1,205 @@
 {
- "family": "soul_reaper",
- "anim": "IDLE",
- "derived_from": "NERO/weapons/soul_reaper/master_soul_reaper.png",
- "derived_from_sha256": "c6fbdd9c53ecfd6b727bdb55734262da35b2f4041dc0be1e40e831ddd6349758",
- "keying": "source alpha, not re-keyed",
- "frames": 6,
- "method": "vertical scale about the sole line on a breathing curve, horizontal unchanged, per the IDLE section of BLOCK_DERIVATION.md",
- "brace": [
-  [
-   1.0,
-   1.0
+  "family": "soul_reaper",
+  "anim": "IDLE",
+  "derived_from": "git:945c064c:NERO/weapons/soul_reaper/master_soul_reaper.png",
+  "derived_from_sha256": "c6fbdd9c53ecfd6b727bdb55734262da35b2f4041dc0be1e40e831ddd6349758",
+  "keying": "source alpha, not re-keyed",
+  "frames": 6,
+  "method": "vertical scale about the sole line on a breathing curve, horizontal unchanged, per the IDLE section of BLOCK_DERIVATION.md",
+  "brace": [
+    [
+      1.0,
+      1.0
+    ],
+    [
+      1.0065,
+      1.0
+    ],
+    [
+      1.013,
+      1.0
+    ],
+    [
+      1.009,
+      1.0
+    ],
+    [
+      1.001,
+      1.0
+    ],
+    [
+      0.997,
+      1.0
+    ]
   ],
-  [
-   1.0065,
-   1.0
-  ],
-  [
-   1.013,
-   1.0
-  ],
-  [
-   1.009,
-   1.0
-  ],
-  [
-   1.001,
-   1.0
-  ],
-  [
-   0.997,
-   1.0
-  ]
- ],
- "params": {
-  "compress": 0.02,
-  "drop": 0.03,
-  "widen": 0.015,
-  "arc": [
-   0.0,
-   0.5,
-   1.0,
-   0.69,
-   0.08,
-   0.0
-  ],
-  "hip_fraction": 0.45,
-  "ankle_fraction": 0.08
- },
- "scale": 0.9054,
- "scale_from": "target_figure_height 804.0 / base figure height 888",
- "family_scale": 0.6843,
- "figure_height_px": 888,
- "content_box_source": [
-  339,
-  80,
-  794,
-  967
- ],
- "baseline_px": 968,
- "cells": [
-  {
-   "cell": 1,
-   "arc": 0.0,
-   "brace": [
-    1.0,
-    1.0
-   ],
-   "drop_px": 0.0,
-   "compress_px": 0.0,
-   "widen_fraction": 0.0,
-   "drop_out_px": 0.0,
-   "compress_out_px": 0.0,
-   "content_px": [
-    413,
-    804
-   ],
-   "paste": [
-    306,
-    165,
-    719,
-    969
-   ]
+  "params": {
+    "compress": 0.02,
+    "drop": 0.03,
+    "widen": 0.015,
+    "arc": [
+      0.0,
+      0.5,
+      1.0,
+      0.69,
+      0.08,
+      0.0
+    ],
+    "hip_fraction": 0.45,
+    "ankle_fraction": 0.08
   },
-  {
-   "cell": 2,
-   "arc": 0.5,
-   "brace": [
-    1.0065,
-    1.0
-   ],
-   "drop_px": 13.32,
-   "compress_px": 8.88,
-   "widen_fraction": 0.0,
-   "drop_out_px": 12.06,
-   "compress_out_px": 8.04,
-   "content_px": [
-    413,
-    809
-   ],
-   "paste": [
-    306,
-    160,
-    719,
-    969
-   ]
-  },
-  {
-   "cell": 3,
-   "arc": 1.0,
-   "brace": [
-    1.013,
-    1.0
-   ],
-   "drop_px": 26.64,
-   "compress_px": 17.76,
-   "widen_fraction": 0.0,
-   "drop_out_px": 24.12,
-   "compress_out_px": 16.08,
-   "content_px": [
-    413,
-    815
-   ],
-   "paste": [
-    306,
-    154,
-    719,
-    969
-   ]
-  },
-  {
-   "cell": 4,
-   "arc": 0.69,
-   "brace": [
-    1.009,
-    1.0
-   ],
-   "drop_px": 18.38,
-   "compress_px": 12.25,
-   "widen_fraction": 0.0,
-   "drop_out_px": 16.64,
-   "compress_out_px": 11.1,
-   "content_px": [
-    413,
-    811
-   ],
-   "paste": [
-    306,
-    158,
-    719,
-    969
-   ]
-  },
-  {
-   "cell": 5,
-   "arc": 0.08,
-   "brace": [
-    1.001,
-    1.0
-   ],
-   "drop_px": 2.13,
-   "compress_px": 1.42,
-   "widen_fraction": 0.0,
-   "drop_out_px": 1.93,
-   "compress_out_px": 1.29,
-   "content_px": [
-    413,
-    805
-   ],
-   "paste": [
-    306,
-    164,
-    719,
-    969
-   ]
-  },
-  {
-   "cell": 6,
-   "arc": 0.0,
-   "brace": [
-    0.997,
-    1.0
-   ],
-   "drop_px": 0.0,
-   "compress_px": 0.0,
-   "widen_fraction": 0.0,
-   "drop_out_px": 0.0,
-   "compress_out_px": 0.0,
-   "content_px": [
-    413,
-    801
-   ],
-   "paste": [
-    306,
-    168,
-    719,
-    969
-   ]
-  }
- ],
- "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run."
+  "scale": 0.9054,
+  "scale_from": "target_figure_height 804.0 / base figure height 888",
+  "family_scale": 0.6843,
+  "figure_height_px": 888,
+  "content_box_source": [
+    339,
+    80,
+    794,
+    967
+  ],
+  "baseline_px": 968,
+  "cells": [
+    {
+      "cell": 1,
+      "arc": 0.0,
+      "brace": [
+        1.0,
+        1.0
+      ],
+      "drop_px": 0.0,
+      "compress_px": 0.0,
+      "widen_fraction": 0.0,
+      "drop_out_px": 0.0,
+      "compress_out_px": 0.0,
+      "content_px": [
+        413,
+        804
+      ],
+      "paste": [
+        306,
+        165,
+        719,
+        969
+      ]
+    },
+    {
+      "cell": 2,
+      "arc": 0.5,
+      "brace": [
+        1.0065,
+        1.0
+      ],
+      "drop_px": 13.32,
+      "compress_px": 8.88,
+      "widen_fraction": 0.0,
+      "drop_out_px": 12.06,
+      "compress_out_px": 8.04,
+      "content_px": [
+        413,
+        809
+      ],
+      "paste": [
+        306,
+        160,
+        719,
+        969
+      ]
+    },
+    {
+      "cell": 3,
+      "arc": 1.0,
+      "brace": [
+        1.013,
+        1.0
+      ],
+      "drop_px": 26.64,
+      "compress_px": 17.76,
+      "widen_fraction": 0.0,
+      "drop_out_px": 24.12,
+      "compress_out_px": 16.08,
+      "content_px": [
+        413,
+        815
+      ],
+      "paste": [
+        306,
+        154,
+        719,
+        969
+      ]
+    },
+    {
+      "cell": 4,
+      "arc": 0.69,
+      "brace": [
+        1.009,
+        1.0
+      ],
+      "drop_px": 18.38,
+      "compress_px": 12.25,
+      "widen_fraction": 0.0,
+      "drop_out_px": 16.64,
+      "compress_out_px": 11.1,
+      "content_px": [
+        413,
+        811
+      ],
+      "paste": [
+        306,
+        158,
+        719,
+        969
+      ]
+    },
+    {
+      "cell": 5,
+      "arc": 0.08,
+      "brace": [
+        1.001,
+        1.0
+      ],
+      "drop_px": 2.13,
+      "compress_px": 1.42,
+      "widen_fraction": 0.0,
+      "drop_out_px": 1.93,
+      "compress_out_px": 1.29,
+      "content_px": [
+        413,
+        805
+      ],
+      "paste": [
+        306,
+        164,
+        719,
+        969
+      ]
+    },
+    {
+      "cell": 6,
+      "arc": 0.0,
+      "brace": [
+        0.997,
+        1.0
+      ],
+      "drop_px": 0.0,
+      "compress_px": 0.0,
+      "widen_fraction": 0.0,
+      "drop_out_px": 0.0,
+      "compress_out_px": 0.0,
+      "content_px": [
+        413,
+        801
+      ],
+      "paste": [
+        306,
+        168,
+        719,
+        969
+      ]
+    }
+  ],
+  "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run.",
+  "derived_from_note": "sha256 c6fbdd9c53ecfd6b727bdb55, the master as committed at 945c064c; no path in the tree holds it now",
+  "source_state": "superseded",
+  "superseded_by": "NERO/weapons/soul_reaper/master_soul_reaper.png"
 }

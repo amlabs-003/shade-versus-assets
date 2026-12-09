@@ -209,20 +209,28 @@ delivered at 16:12, so the record names a file whose contents have changed under
 not retro-failed: it was built from the portrait and its numbers describe the portrait's derivation (hips 0.5, legs
 0.5, slide 1.1 against 13.8, 13.8, 12.5).
 
-The correction the record needs, in that file, which is the assembly lane's to make:
+Correction applied, and the premise changed while it was being applied. The params record pins the sheet it used with
+`derived_from_sha256 = c6fbdd9c53ecfd6b727bdb55`. That hash is the master as committed at `945c064c`, and it is not the
+figure portrait: the portrait preserved at `master_soul_reaper_figure_2026-12-09.png` is `39cdd3a8`, a later sheet
+committed at 12:32. The family master was replaced four times after the candidate was built, so the sheet this row was
+actually derived from exists only in history, at `945c064c`, and no path in the tree holds it.
 
-- `derived_from` -> `NERO/weapons/soul_reaper/master_soul_reaper_figure_2026-12-09.png`, the sheet it was actually
-  built from, preserved in the tree for exactly this.
-- a statement on the row that its source is superseded, so nobody builds on it: the row already has a free-text
-  `status` field, and its value should carry the fact, for example `status: candidate derived from a superseded
-  master (the figure portrait); the family's master is now the weapon-alone sheet
-  NERO/weapons/soul_reaper/master_soul_reaper.png, so this row needs re-deriving against it before anything is
-  judged by it`.
+So the record now says that, rather than pointing at the nearest surviving sheet:
 
-What the format cannot say, and this is the part that will keep producing it: `derived_from` is a bare path. There is
-no field anywhere in the row schema for whether that source is still the one in use, so a correct path and a stale
-path look identical, and the only place the fact can live is the free-text `status`. A pointer that cannot carry its
-own currency will be read as currency.
+- `derived_from`: `git:945c064c:NERO/weapons/soul_reaper/master_soul_reaper.png`, with `derived_from_note` carrying the
+  sha and the four replacements. Pointing it at the portrait would have been a correct-looking pointer to the wrong
+  sheet, which is the failure this section is about.
+- `source_state`: `superseded`, `superseded_by`: `NERO/weapons/soul_reaper/master_soul_reaper.png`.
+- `status` carries the supersession in words, so nobody builds on the row.
+
+The format fix, applied rather than described: `manifests/drafts/derived_rows.json` now has a `row_schema` block
+declaring `source_state` (`current` or `superseded`) and `superseded_by` (a path, or empty) as required on every row,
+and all six rows carry the pair, the five current ones included so the field is exercised rather than only appearing
+when something breaks. `manifests/drafts/soul_reaper_IDLE_derived_params.json` carries the same pair. In
+`manifests/stance_manifest.json`, whose haft numbers are free-text derivations rather than rows, each family that has
+one now carries `haft_px_derivation_source_state`: doom_axe `superseded` (its 473 px haft and 806 px body basis were
+measured on the portrait, which is now `withdrawn_master_doom_axe.png`, while the path its note names is the
+weapon-alone sheet), soul_reaper `superseded` (measured on an unaccepted block test), war_hammer `current`.
 
 Class check, same day, on the other five rows in that file: twin_fangs IDLE names a raw (`NERO/raws/twin_fangs/IDLE/`)
 rather than a master, and the three rows naming `master_shadow_blade.png` and `master_twin_fangs.png` name masters

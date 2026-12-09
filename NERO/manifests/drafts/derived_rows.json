@@ -1,316 +1,333 @@
 {
- "what": "Every derived row and the instrument mode it is judged in. The governing artifact measures with band_motion.judge() defaults, which are the per-frame body box and the per-frame weapon mask; a derived row is neither, so the mode has to travel with the row rather than being assumed. Main's ruling 2026-12-09: fixed row frame for derived rows, per-frame box for drawn rows whose figure height changes between frames, mode recorded per row either way.",
- "date": "2026-12-09",
- "written_by": "the assembly lane, from the row notes; not a measurement itself",
- "modes": {
-  "box_mode": {
-   "frame": "one band frame per frame, the historical measure",
-   "fixed": "one band frame for the row, anchored on the sole line and the family target height converted to canonical pixels"
+  "what": "Every derived row and the instrument mode it is judged in. The governing artifact measures with band_motion.judge() defaults, which are the per-frame body box and the per-frame weapon mask; a derived row is neither, so the mode has to travel with the row rather than being assumed. Main's ruling 2026-12-09: fixed row frame for derived rows, per-frame box for drawn rows whose figure height changes between frames, mode recorded per row either way.",
+  "date": "2026-12-09",
+  "written_by": "the assembly lane, from the row notes; not a measurement itself",
+  "modes": {
+    "box_mode": {
+      "frame": "one band frame per frame, the historical measure",
+      "fixed": "one band frame for the row, anchored on the sole line and the family target height converted to canonical pixels"
+    },
+    "weapon_mask": {
+      "frame": "the weapon finder's pick on each frame",
+      "row": "the mask the row's frames agree on, applied to every cell; needed where the finder's component ranking swaps on a rescaled cell"
+    }
   },
-  "weapon_mask": {
-   "frame": "the weapon finder's pick on each frame",
-   "row": "the mask the row's frames agree on, applied to every cell; needed where the finder's component ranking swaps on a rescaled cell"
+  "rows": {
+    "NERO/anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png": {
+      "family": "twin_fangs",
+      "animation": "IDLE",
+      "frames": 6,
+      "derived": true,
+      "derived_from": "NERO/raws/twin_fangs/IDLE/01_raw.png",
+      "params": "NERO/manifests/drafts/twin_fangs_IDLE_derived_params.json",
+      "box_mode": "fixed",
+      "weapon_mask": "row",
+      "why_weapon_row": "on cell 5 the finder picked the skirt tatters at the left hip instead of a dagger and the hips x-centroid moved 33.2 px on a drawing that is identical in every cell; the plain silhouette spreads 0.78 px across the six cells",
+      "verdict": {
+        "passes": true,
+        "hips_step_px": 0.6,
+        "legs_step_px": 0.4,
+        "foot_slide_px": 1.3,
+        "limits": {
+          "hips_step_px": 13.8,
+          "legs_step_px": 13.8,
+          "foot_slide_px": 37.0
+        }
+      },
+      "band_frame": {
+        "box_height_px": 1143,
+        "row_median_body_height_px": 1150,
+        "delta_pct": -0.61
+      },
+      "accepted": "main, 2026-12-09",
+      "source_state": "current",
+      "superseded_by": ""
+    },
+    "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png": {
+      "family": "doom_axe",
+      "animation": "IDLE",
+      "frames": 6,
+      "derived": true,
+      "derived_from": "NERO/raws/doom_axe/IDLE_v01/base/01_base_raw.webp",
+      "params": "NERO/manifests/drafts/doom_axe_IDLE_derived_params.json",
+      "box_mode": "fixed",
+      "weapon_mask": "row",
+      "why_weapon_row": "same class as twin_fangs: one drawing resampled at a percent or two, so the finder's ranking is not a stable per-frame signal; the row mask came from frame 5 with mean IoU 0.90 and 6 of 6 frames supporting it",
+      "verdict": {
+        "passes": true,
+        "hips_step_px": 0.6,
+        "legs_step_px": 0.3,
+        "foot_slide_px": 2.7,
+        "limits": {
+          "hips_step_px": 13.6,
+          "legs_step_px": 13.6,
+          "foot_slide_px": 39.0
+        }
+      },
+      "band_frame": {
+        "box_height_px": 1143,
+        "row_median_body_height_px": 1131,
+        "delta_pct": 1.06
+      },
+      "anchor_two_band": {
+        "sole_band_5pct_x_raw": 1005.5,
+        "sole_band_2pct_x_raw": 1026.7,
+        "gap_raw_px": 21.2,
+        "gap_row_px": 11.1
+      },
+      "accepted": "main, 2026-12-09",
+      "source_state": "current",
+      "superseded_by": ""
+    },
+    "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png": {
+      "family": "shadow_blade",
+      "animation": "IDLE",
+      "frames": 6,
+      "derived": true,
+      "derived_from": "NERO/weapons/shadow_blade/master_shadow_blade.png",
+      "params": "NERO/manifests/drafts/shadow_blade_IDLE_derived_params.json",
+      "box_mode": "fixed",
+      "weapon_mask": "row",
+      "why_weapon_row": "the row is one drawing resampled at a percent or two, so a per-frame finder pick is not a stable signal; the row mask came from frame 2 with mean IoU 0.89 and 6 of 6 frames supporting it",
+      "verdict": {
+        "passes": true,
+        "hips_step_px": 1.4,
+        "legs_step_px": 1.1,
+        "foot_slide_px": 3.5,
+        "limits": {
+          "hips_step_px": 13.5,
+          "legs_step_px": 13.5,
+          "foot_slide_px": 20.8
+        }
+      },
+      "band_frame": {
+        "box_height_px": 1143,
+        "row_median_body_height_px": 1125,
+        "delta_pct": 1.6
+      },
+      "scale": {
+        "family_target_figure_height": 804.0,
+        "base_figure_height_px": 901,
+        "row_scale": 0.8923
+      },
+      "accepted": "main, 2026-12-09 (FINAL)",
+      "source_state": "current",
+      "superseded_by": ""
+    },
+    "NERO/anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png": {
+      "family": "shadow_blade",
+      "animation": "BLOCK",
+      "frames": 4,
+      "derived": true,
+      "derived_from": "NERO/raws/shadow_blade/BLOCK/base/01_base_raw.png",
+      "params": "NERO/manifests/drafts/shadow_blade_BLOCK_derived_params.json",
+      "box_mode": "frame",
+      "weapon_mask": "frame",
+      "why_frame_box": "built and accepted on 2026-12-09 before the fixed row frame existed; main's ruling is that an accepted row keeps the measure it was accepted on and is not re-judged onto a new instrument",
+      "verdict": {
+        "passes": true,
+        "hips_step_px": 4.4,
+        "legs_step_px": 12.0,
+        "foot_slide_px": 19.5,
+        "limits": {
+          "hips_step_px": 31.1,
+          "legs_step_px": 31.1,
+          "foot_slide_px": 20.8
+        }
+      },
+      "accepted": "main, 2026-12-09 (FINAL)",
+      "source_state": "current",
+      "superseded_by": ""
+    },
+    "NERO/anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png": {
+      "family": "twin_fangs",
+      "animation": "BLOCK",
+      "frames": 4,
+      "derived": true,
+      "derived_from": "NERO/weapons/twin_fangs/master_twin_fangs.png",
+      "params": "NERO/manifests/drafts/twin_fangs_BLOCK_derived_params.json",
+      "box_mode": "fixed",
+      "weapon_mask": "row",
+      "why_weapon_row": "one drawing resampled on the brace, so the finder's per-frame pick is not a stable signal; the row mask came from frame 2 with mean IoU 0.68 and 4 of 4 frames supporting it",
+      "verdict": {
+        "passes": true,
+        "hips_step_px": 3.3,
+        "legs_step_px": 6.0,
+        "foot_slide_px": 14.3,
+        "limits": {
+          "hips_step_px": 33.4,
+          "legs_step_px": 33.4,
+          "foot_slide_px": 17.5
+        },
+        "watch": "foot slide at 82 percent of its limit, the same brace cost shadow_blade 94 percent"
+      },
+      "band_frame": {
+        "box_height_px": 1178,
+        "row_median_body_height_px": 1114,
+        "delta_pct": 5.75
+      },
+      "scale": {
+        "family_target_figure_height": 804.0,
+        "base_figure_height_px": 901,
+        "row_scale": 0.8923
+      },
+      "accepted": "main, 2026-12-09 (FINAL)",
+      "source_state": "current",
+      "superseded_by": ""
+    },
+    "NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v02_derived_candidate.png": {
+      "family": "soul_reaper",
+      "animation": "IDLE",
+      "frames": 6,
+      "derived": true,
+      "derived_from": "git:945c064c:NERO/weapons/soul_reaper/master_soul_reaper.png",
+      "params": "NERO/manifests/drafts/soul_reaper_IDLE_derived_params.json",
+      "box_mode": "fixed",
+      "weapon_mask": "row",
+      "why_weapon_row": "one drawing resampled at a percent or two; the row mask came from frame 2 with mean IoU 0.96 and 6 of 6 frames supporting it",
+      "verdict": {
+        "passes": true,
+        "hips_step_px": 0.5,
+        "legs_step_px": 0.5,
+        "foot_slide_px": 1.1,
+        "limits": {
+          "hips_step_px": 13.8,
+          "legs_step_px": 13.8,
+          "foot_slide_px": 12.5
+        }
+      },
+      "band_frame": {
+        "box_height_px": 1144,
+        "row_median_body_height_px": 1152,
+        "delta_pct": -0.69
+      },
+      "scale": {
+        "family_target_figure_height": 804.0,
+        "base_figure_height_px": 888,
+        "row_scale": 0.9054
+      },
+      "status": "candidate derived from a superseded master; the family master is now the weapon-alone sheet NERO/weapons/soul_reaper/master_soul_reaper.png, so this row needs re-deriving against it before anything is judged by it. The 12-08 drawn six-frame delivery is untouched and is still the delivered sheet until main rules",
+      "accepted": "not yet",
+      "consistency_against_the_delivered_row": {
+        "what": "the same three measures on the 12-08 drawn sheet and on this candidate, so the choice between them is a number and not a preference",
+        "blade_tip_x_spread_px": {
+          "drawn_12_08": 19.5,
+          "derived": 0.0
+        },
+        "top_row_spread_px": {
+          "drawn_12_08": 49,
+          "derived": 14,
+          "note": "the derived 14 is the breathing curve; the drawn 49 is the scythe head at a different height in each cell"
+        },
+        "mid_band_centroid_x_spread_px": {
+          "drawn_12_08": 28.4,
+          "derived": 0.1
+        },
+        "figure_height_px": {
+          "drawn_12_08": [
+            863,
+            874,
+            894,
+            859,
+            854,
+            846
+          ],
+          "derived": [
+            803,
+            808,
+            814,
+            810,
+            804,
+            800
+          ]
+        },
+        "soles": {
+          "drawn_12_08": [
+            968,
+            966,
+            966,
+            966,
+            968,
+            968
+          ],
+          "derived": [
+            968,
+            968,
+            968,
+            968,
+            968,
+            968
+          ]
+        },
+        "pose": {
+          "drawn_12_08": "scythe shouldered, shaft diagonal, one hand high on the shaft",
+          "derived": "scythe vertical in front, both hands on the shaft, which is the pose of the promoted family master"
+        },
+        "who_rules": "main; the delivered sheet went out in a pack, so a fresher pipeline is not on its own a reason to replace it"
+      },
+      "identity_question_open_2026-12-09": {
+        "raised_by": "main at 09:54, holding the IDLE ruling until the drawing lane says which image the master was drawn from",
+        "his_read_of_my_comparison": "A and B are different characters: lean tattered coat against spiked armour, different build, head, armour and colour language",
+        "what_the_full_size_cells_show": "one character in all four. 12-08 IDLE, 12-08 ATTACK_1, 12-08 VICTORY cell 1 and the master-derived row all carry the identity the writer fixes: spiky black hair with a violet edge, black plate with thin gold fracture lines, red rim near side, violet rim far side, torn skirt, spiked pauldrons and shins, head in shadow",
+        "why_my_image_mislead": "the comparison sheet downsampled each cell to about 135 px wide to fit two rows on one page, which turns gold fracture lines into red and violet crackle and merges the torn skirt into a coat. Identity cannot be judged at that size. My error, not two designs",
+        "lineage_of_the_master": "master_soul_reaper.json records it drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with NERO/raws/soul_reaper/VICTORY/01_raw.png attached as the identity reference, so the master is a redraw of a pack frame and the chain pack to master to derived row is unbroken",
+        "real_differences_that_remain": {
+          "weapon_material_varies_inside_the_pack": "red share of ink, the red glow of the blade: ATTACK_1 6.85 percent, DEATH 8.86, IDLE 5.08, VICTORY 1.82, VICTORY raw 0.34, derived row 1.96. Visually the IDLE and ATTACK_1 blades glow red and carry hanging chains and dangling ornaments; the VICTORY blade is dark with a violet edge glow, and the derived row is dark metal with a thin bright edge. The family prompt carries the weapon identity lock that no frame may render the weapon in a different material, finish or colour from another row of this family, so the pack already breaks its own lock and there is no single pack finish to be consistent with",
+          "proportions": "the master is bulkier in the armour and reads with a larger head relative to body than the 12-08 IDLE, which is slimmer with a longer torn coat. Recorded as a visual fact only: the one numeric build measure tried, upper-band ink width over figure height, gives 0.311 for the derived row against 0.496 for the drawn one and is unusable because the scythe crosses that band in the drawn cell and stands beside the body in the derived one. A weapon-contaminated measure is recorded as unusable, not passed"
+        },
+        "no_action_taken": "neither file renamed or overwritten; main asked for a hold until the drawing lane answers"
+      },
+      "reproduction": {
+        "why": "main asked which method made this row after foundation could not find its parameter record. The record was there (NERO/manifests/drafts/soul_reaper_IDLE_derived_params.json, added in c719bde5); the row is derived, not drawn",
+        "command": "python3 NERO/tools/derive_held_row.py --family soul_reaper --anim IDLE --base NERO/weapons/soul_reaper/master_soul_reaper.png --frames 6 --brace 1.000:1.000,1.0065:1.000,1.013:1.000,1.009:1.000,1.001:1.000,0.997:1.000 --compress 0.02 --drop 0.03 --widen 0.015 --arc 0,0.5,1,0.69,0.08,0 --hip-fraction 0.45 --ankle-fraction 0.08 --scale 0.9054",
+        "sha256_rebuilt": "8b77c48f84ccb22064d1a9d9e9ea37fbda7727deb57bbf462c6c51d053a13db6",
+        "sha256_committed": "8b77c48f84ccb22064d1a9d9e9ea37fbda7727deb57bbf462c6c51d053a13db6",
+        "byte_identical": true,
+        "params_brace_cells_identical": true,
+        "checked": "2026-12-09 09:59 by the assembly lane"
+      },
+      "derived_from_note": "the sheet this row was actually built from is the master blob at commit 945c064c, sha256 c6fbdd9c53ecfd6b727bdb55, which is what derived_from_sha256 in the params record pins. It is not at any path in the tree any more: the family master was replaced by block tests at 11:40 and 12:01, by the figure portrait at 12:32 (preserved as master_soul_reaper_figure_2026-12-09.png, sha256 39cdd3a8, a different sheet) and by the weapon-alone sheet at 16:12. The portrait is NOT the source of this row.",
+      "source_state": "superseded",
+      "superseded_by": "NERO/weapons/soul_reaper/master_soul_reaper.png"
+    }
+  },
+  "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame. See method_properties: the gates do not measure size, identity or material, so those are review obligations carried beside the verdict.",
+  "method_properties": [
+    "A derived row changes one bounded parameter and nothing else, so every property of its single input is inherited silently: size, identity, material and tier arrive unexamined by the gates, which measure motion only.",
+    "Size is not gated on a hold class: the row scale must be measured from the base's own figure height (target over base), never taken from the family constant, and the cells' content heights are recorded per cell.",
+    "A derived row is not finished on the verdict alone: the row's size is compared against its own family's other rows, and the peak cell is looked at full size for identity and material, with both recorded beside the verdict."
+  ],
+  "masters": {
+    "shadow_blade": "NERO/weapons/shadow_blade/master_shadow_blade.png, machine checked on both gates as of 2026-12-09 09:50",
+    "twin_fangs": "NERO/weapons/twin_fangs/master_twin_fangs.png, machine checked on both gates as of 2026-12-09 09:50",
+    "soul_reaper": "NERO/weapons/soul_reaper/master_soul_reaper.png, machine checked on both gates as of 2026-12-09 09:50",
+    "doom_axe": "NERO/weapons/doom_axe master, PROMOTED at cdb0f3c7 and passing both gates (main, 2026-12-09 09:52); the earlier unpromoted-candidate note at 49f43b94 is superseded"
+  },
+  "weapon_finish": {
+    "soul_reaper": {
+      "stated_by_main_2026_12_09_0957": [
+        "dark near-black blade",
+        "violet glow along the curved edge",
+        "plain dark wrapped haft",
+        "no hanging chains",
+        "no dangling ornaments",
+        "no gold cracks on the blade"
+      ],
+      "authority_main_named": "NERO/raws/soul_reaper/VICTORY/01_raw.png, an accepted row of the family",
+      "open_conflict_before_this_can_be_recorded_as_the_lock": {
+        "what": "the user-supplied approved reference for this family shows the opposite treatment on two of the six lines",
+        "the_reference": "NERO/reference/weapons/w_soul_reaper.jpg, mapped to soul_reaper in NERO/reference/README.md, which says the images are the authority for construction, glow colour and ornament and that every file there was supplied by the user",
+        "what_it_shows": "a red glowing blade with red cracks through it, hanging chains carrying dangling dagger and cross ornaments, and red ribbons wound round the haft. Red share of ink 3.11 percent, violet 0.00",
+        "what_the_victory_raw_shows": "dark near-black blade with a violet glow along the edge, plain wrapped haft, no chains and no ornaments. Red share of ink 0.34 percent",
+        "the_conflict": "on chains, ornaments and glow colour the 12-08 IDLE and ATTACK_1 match the user's reference and the VICTORY raw does not. Main called that treatment drift; against the reference library it is the other way round. Both cannot be the authority and this lane does not get to pick",
+        "also": "the three tier sprites do not hold one finish either. t1 is a dark blade with a thin red-pink edge and a plain wrapped haft, red 5.70 violet 4.63. t2 is a violet edge with gold cracks on the blade and a violet gem, red 0.02 violet 16.21. t3 is a violet edge with gold cracks and violet runes up the haft, red 7.70 violet 19.40. So the edge colour changes from red at tier 1 to violet at tiers 2 and 3, and gold cracks on the blade, which the stated lock forbids, are present in two of the three sprites",
+        "asked_of_main": "which artifact settles the finish: the user-supplied reference, or the VICTORY raw as an accepted row. Recorded here as his stated finish and as an unresolved authority question, not as a lock in force"
+      },
+      "why_this_is_written_out": "main's reason for naming the lines: a lock that names nothing is what let three scythes into one family. A lock that names four lines and no artifact, checked against the family's own reference library, would do the same thing again"
+    }
+  },
+  "row_schema": {
+    "source_state": "required on every row. current when derived_from is the sheet the family uses now, superseded when it is not. A path alone cannot carry this: master_soul_reaper.png was the figure portrait when the soul_reaper IDLE row was built and is the weapon-alone sheet now, and nothing in the row could say so (main ruling 2026-12-09).",
+    "superseded_by": "required on every row. The sheet that replaced the source, empty string when source_state is current. The pair is written on every row, including the current ones, so the field is exercised rather than only appearing when something breaks."
   }
- },
- "rows": {
-  "NERO/anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png": {
-   "family": "twin_fangs",
-   "animation": "IDLE",
-   "frames": 6,
-   "derived": true,
-   "derived_from": "NERO/raws/twin_fangs/IDLE/01_raw.png",
-   "params": "NERO/manifests/drafts/twin_fangs_IDLE_derived_params.json",
-   "box_mode": "fixed",
-   "weapon_mask": "row",
-   "why_weapon_row": "on cell 5 the finder picked the skirt tatters at the left hip instead of a dagger and the hips x-centroid moved 33.2 px on a drawing that is identical in every cell; the plain silhouette spreads 0.78 px across the six cells",
-   "verdict": {
-    "passes": true,
-    "hips_step_px": 0.6,
-    "legs_step_px": 0.4,
-    "foot_slide_px": 1.3,
-    "limits": {
-     "hips_step_px": 13.8,
-     "legs_step_px": 13.8,
-     "foot_slide_px": 37.0
-    }
-   },
-   "band_frame": {
-    "box_height_px": 1143,
-    "row_median_body_height_px": 1150,
-    "delta_pct": -0.61
-   },
-   "accepted": "main, 2026-12-09"
-  },
-  "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png": {
-   "family": "doom_axe",
-   "animation": "IDLE",
-   "frames": 6,
-   "derived": true,
-   "derived_from": "NERO/raws/doom_axe/IDLE_v01/base/01_base_raw.webp",
-   "params": "NERO/manifests/drafts/doom_axe_IDLE_derived_params.json",
-   "box_mode": "fixed",
-   "weapon_mask": "row",
-   "why_weapon_row": "same class as twin_fangs: one drawing resampled at a percent or two, so the finder's ranking is not a stable per-frame signal; the row mask came from frame 5 with mean IoU 0.90 and 6 of 6 frames supporting it",
-   "verdict": {
-    "passes": true,
-    "hips_step_px": 0.6,
-    "legs_step_px": 0.3,
-    "foot_slide_px": 2.7,
-    "limits": {
-     "hips_step_px": 13.6,
-     "legs_step_px": 13.6,
-     "foot_slide_px": 39.0
-    }
-   },
-   "band_frame": {
-    "box_height_px": 1143,
-    "row_median_body_height_px": 1131,
-    "delta_pct": 1.06
-   },
-   "anchor_two_band": {
-    "sole_band_5pct_x_raw": 1005.5,
-    "sole_band_2pct_x_raw": 1026.7,
-    "gap_raw_px": 21.2,
-    "gap_row_px": 11.1
-   },
-   "accepted": "main, 2026-12-09"
-  },
-  "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png": {
-   "family": "shadow_blade",
-   "animation": "IDLE",
-   "frames": 6,
-   "derived": true,
-   "derived_from": "NERO/weapons/shadow_blade/master_shadow_blade.png",
-   "params": "NERO/manifests/drafts/shadow_blade_IDLE_derived_params.json",
-   "box_mode": "fixed",
-   "weapon_mask": "row",
-   "why_weapon_row": "the row is one drawing resampled at a percent or two, so a per-frame finder pick is not a stable signal; the row mask came from frame 2 with mean IoU 0.89 and 6 of 6 frames supporting it",
-   "verdict": {
-    "passes": true,
-    "hips_step_px": 1.4,
-    "legs_step_px": 1.1,
-    "foot_slide_px": 3.5,
-    "limits": {
-     "hips_step_px": 13.5,
-     "legs_step_px": 13.5,
-     "foot_slide_px": 20.8
-    }
-   },
-   "band_frame": {
-    "box_height_px": 1143,
-    "row_median_body_height_px": 1125,
-    "delta_pct": 1.6
-   },
-   "scale": {
-    "family_target_figure_height": 804.0,
-    "base_figure_height_px": 901,
-    "row_scale": 0.8923
-   },
-   "accepted": "main, 2026-12-09 (FINAL)"
-  },
-  "NERO/anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png": {
-   "family": "shadow_blade",
-   "animation": "BLOCK",
-   "frames": 4,
-   "derived": true,
-   "derived_from": "NERO/raws/shadow_blade/BLOCK/base/01_base_raw.png",
-   "params": "NERO/manifests/drafts/shadow_blade_BLOCK_derived_params.json",
-   "box_mode": "frame",
-   "weapon_mask": "frame",
-   "why_frame_box": "built and accepted on 2026-12-09 before the fixed row frame existed; main's ruling is that an accepted row keeps the measure it was accepted on and is not re-judged onto a new instrument",
-   "verdict": {
-    "passes": true,
-    "hips_step_px": 4.4,
-    "legs_step_px": 12.0,
-    "foot_slide_px": 19.5,
-    "limits": {
-     "hips_step_px": 31.1,
-     "legs_step_px": 31.1,
-     "foot_slide_px": 20.8
-    }
-   },
-   "accepted": "main, 2026-12-09 (FINAL)"
-  },
-  "NERO/anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png": {
-   "family": "twin_fangs",
-   "animation": "BLOCK",
-   "frames": 4,
-   "derived": true,
-   "derived_from": "NERO/weapons/twin_fangs/master_twin_fangs.png",
-   "params": "NERO/manifests/drafts/twin_fangs_BLOCK_derived_params.json",
-   "box_mode": "fixed",
-   "weapon_mask": "row",
-   "why_weapon_row": "one drawing resampled on the brace, so the finder's per-frame pick is not a stable signal; the row mask came from frame 2 with mean IoU 0.68 and 4 of 4 frames supporting it",
-   "verdict": {
-    "passes": true,
-    "hips_step_px": 3.3,
-    "legs_step_px": 6.0,
-    "foot_slide_px": 14.3,
-    "limits": {
-     "hips_step_px": 33.4,
-     "legs_step_px": 33.4,
-     "foot_slide_px": 17.5
-    },
-    "watch": "foot slide at 82 percent of its limit, the same brace cost shadow_blade 94 percent"
-   },
-   "band_frame": {
-    "box_height_px": 1178,
-    "row_median_body_height_px": 1114,
-    "delta_pct": 5.75
-   },
-   "scale": {
-    "family_target_figure_height": 804.0,
-    "base_figure_height_px": 901,
-    "row_scale": 0.8923
-   },
-   "accepted": "main, 2026-12-09 (FINAL)"
-  },
-  "NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v02_derived_candidate.png": {
-   "family": "soul_reaper",
-   "animation": "IDLE",
-   "frames": 6,
-   "derived": true,
-   "derived_from": "NERO/weapons/soul_reaper/master_soul_reaper.png",
-   "params": "NERO/manifests/drafts/soul_reaper_IDLE_derived_params.json",
-   "box_mode": "fixed",
-   "weapon_mask": "row",
-   "why_weapon_row": "one drawing resampled at a percent or two; the row mask came from frame 2 with mean IoU 0.96 and 6 of 6 frames supporting it",
-   "verdict": {
-    "passes": true,
-    "hips_step_px": 0.5,
-    "legs_step_px": 0.5,
-    "foot_slide_px": 1.1,
-    "limits": {
-     "hips_step_px": 13.8,
-     "legs_step_px": 13.8,
-     "foot_slide_px": 12.5
-    }
-   },
-   "band_frame": {
-    "box_height_px": 1144,
-    "row_median_body_height_px": 1152,
-    "delta_pct": -0.69
-   },
-   "scale": {
-    "family_target_figure_height": 804.0,
-    "base_figure_height_px": 888,
-    "row_scale": 0.9054
-   },
-   "status": "candidate: the 12-08 drawn six-frame delivery is untouched and is still the delivered sheet until main rules",
-   "accepted": "not yet",
-   "consistency_against_the_delivered_row": {
-    "what": "the same three measures on the 12-08 drawn sheet and on this candidate, so the choice between them is a number and not a preference",
-    "blade_tip_x_spread_px": {
-     "drawn_12_08": 19.5,
-     "derived": 0.0
-    },
-    "top_row_spread_px": {
-     "drawn_12_08": 49,
-     "derived": 14,
-     "note": "the derived 14 is the breathing curve; the drawn 49 is the scythe head at a different height in each cell"
-    },
-    "mid_band_centroid_x_spread_px": {
-     "drawn_12_08": 28.4,
-     "derived": 0.1
-    },
-    "figure_height_px": {
-     "drawn_12_08": [
-      863,
-      874,
-      894,
-      859,
-      854,
-      846
-     ],
-     "derived": [
-      803,
-      808,
-      814,
-      810,
-      804,
-      800
-     ]
-    },
-    "soles": {
-     "drawn_12_08": [
-      968,
-      966,
-      966,
-      966,
-      968,
-      968
-     ],
-     "derived": [
-      968,
-      968,
-      968,
-      968,
-      968,
-      968
-     ]
-    },
-    "pose": {
-     "drawn_12_08": "scythe shouldered, shaft diagonal, one hand high on the shaft",
-     "derived": "scythe vertical in front, both hands on the shaft, which is the pose of the promoted family master"
-    },
-    "who_rules": "main; the delivered sheet went out in a pack, so a fresher pipeline is not on its own a reason to replace it"
-   },
-   "identity_question_open_2026-12-09": {
-    "raised_by": "main at 09:54, holding the IDLE ruling until the drawing lane says which image the master was drawn from",
-    "his_read_of_my_comparison": "A and B are different characters: lean tattered coat against spiked armour, different build, head, armour and colour language",
-    "what_the_full_size_cells_show": "one character in all four. 12-08 IDLE, 12-08 ATTACK_1, 12-08 VICTORY cell 1 and the master-derived row all carry the identity the writer fixes: spiky black hair with a violet edge, black plate with thin gold fracture lines, red rim near side, violet rim far side, torn skirt, spiked pauldrons and shins, head in shadow",
-    "why_my_image_mislead": "the comparison sheet downsampled each cell to about 135 px wide to fit two rows on one page, which turns gold fracture lines into red and violet crackle and merges the torn skirt into a coat. Identity cannot be judged at that size. My error, not two designs",
-    "lineage_of_the_master": "master_soul_reaper.json records it drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with NERO/raws/soul_reaper/VICTORY/01_raw.png attached as the identity reference, so the master is a redraw of a pack frame and the chain pack to master to derived row is unbroken",
-    "real_differences_that_remain": {
-     "weapon_material_varies_inside_the_pack": "red share of ink, the red glow of the blade: ATTACK_1 6.85 percent, DEATH 8.86, IDLE 5.08, VICTORY 1.82, VICTORY raw 0.34, derived row 1.96. Visually the IDLE and ATTACK_1 blades glow red and carry hanging chains and dangling ornaments; the VICTORY blade is dark with a violet edge glow, and the derived row is dark metal with a thin bright edge. The family prompt carries the weapon identity lock that no frame may render the weapon in a different material, finish or colour from another row of this family, so the pack already breaks its own lock and there is no single pack finish to be consistent with",
-     "proportions": "the master is bulkier in the armour and reads with a larger head relative to body than the 12-08 IDLE, which is slimmer with a longer torn coat. Recorded as a visual fact only: the one numeric build measure tried, upper-band ink width over figure height, gives 0.311 for the derived row against 0.496 for the drawn one and is unusable because the scythe crosses that band in the drawn cell and stands beside the body in the derived one. A weapon-contaminated measure is recorded as unusable, not passed"
-    },
-    "no_action_taken": "neither file renamed or overwritten; main asked for a hold until the drawing lane answers"
-   },
-   "reproduction": {
-    "why": "main asked which method made this row after foundation could not find its parameter record. The record was there (NERO/manifests/drafts/soul_reaper_IDLE_derived_params.json, added in c719bde5); the row is derived, not drawn",
-    "command": "python3 NERO/tools/derive_held_row.py --family soul_reaper --anim IDLE --base NERO/weapons/soul_reaper/master_soul_reaper.png --frames 6 --brace 1.000:1.000,1.0065:1.000,1.013:1.000,1.009:1.000,1.001:1.000,0.997:1.000 --compress 0.02 --drop 0.03 --widen 0.015 --arc 0,0.5,1,0.69,0.08,0 --hip-fraction 0.45 --ankle-fraction 0.08 --scale 0.9054",
-    "sha256_rebuilt": "8b77c48f84ccb22064d1a9d9e9ea37fbda7727deb57bbf462c6c51d053a13db6",
-    "sha256_committed": "8b77c48f84ccb22064d1a9d9e9ea37fbda7727deb57bbf462c6c51d053a13db6",
-    "byte_identical": true,
-    "params_brace_cells_identical": true,
-    "checked": "2026-12-09 09:59 by the assembly lane"
-   }
-  }
- },
- "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame. See method_properties: the gates do not measure size, identity or material, so those are review obligations carried beside the verdict.",
- "method_properties": [
-  "A derived row changes one bounded parameter and nothing else, so every property of its single input is inherited silently: size, identity, material and tier arrive unexamined by the gates, which measure motion only.",
-  "Size is not gated on a hold class: the row scale must be measured from the base's own figure height (target over base), never taken from the family constant, and the cells' content heights are recorded per cell.",
-  "A derived row is not finished on the verdict alone: the row's size is compared against its own family's other rows, and the peak cell is looked at full size for identity and material, with both recorded beside the verdict."
- ],
- "masters": {
-  "shadow_blade": "NERO/weapons/shadow_blade/master_shadow_blade.png, machine checked on both gates as of 2026-12-09 09:50",
-  "twin_fangs": "NERO/weapons/twin_fangs/master_twin_fangs.png, machine checked on both gates as of 2026-12-09 09:50",
-  "soul_reaper": "NERO/weapons/soul_reaper/master_soul_reaper.png, machine checked on both gates as of 2026-12-09 09:50",
-  "doom_axe": "NERO/weapons/doom_axe master, PROMOTED at cdb0f3c7 and passing both gates (main, 2026-12-09 09:52); the earlier unpromoted-candidate note at 49f43b94 is superseded"
- },
- "weapon_finish": {
-  "soul_reaper": {
-   "stated_by_main_2026_12_09_0957": [
-    "dark near-black blade",
-    "violet glow along the curved edge",
-    "plain dark wrapped haft",
-    "no hanging chains",
-    "no dangling ornaments",
-    "no gold cracks on the blade"
-   ],
-   "authority_main_named": "NERO/raws/soul_reaper/VICTORY/01_raw.png, an accepted row of the family",
-   "open_conflict_before_this_can_be_recorded_as_the_lock": {
-    "what": "the user-supplied approved reference for this family shows the opposite treatment on two of the six lines",
-    "the_reference": "NERO/reference/weapons/w_soul_reaper.jpg, mapped to soul_reaper in NERO/reference/README.md, which says the images are the authority for construction, glow colour and ornament and that every file there was supplied by the user",
-    "what_it_shows": "a red glowing blade with red cracks through it, hanging chains carrying dangling dagger and cross ornaments, and red ribbons wound round the haft. Red share of ink 3.11 percent, violet 0.00",
-    "what_the_victory_raw_shows": "dark near-black blade with a violet glow along the edge, plain wrapped haft, no chains and no ornaments. Red share of ink 0.34 percent",
-    "the_conflict": "on chains, ornaments and glow colour the 12-08 IDLE and ATTACK_1 match the user's reference and the VICTORY raw does not. Main called that treatment drift; against the reference library it is the other way round. Both cannot be the authority and this lane does not get to pick",
-    "also": "the three tier sprites do not hold one finish either. t1 is a dark blade with a thin red-pink edge and a plain wrapped haft, red 5.70 violet 4.63. t2 is a violet edge with gold cracks on the blade and a violet gem, red 0.02 violet 16.21. t3 is a violet edge with gold cracks and violet runes up the haft, red 7.70 violet 19.40. So the edge colour changes from red at tier 1 to violet at tiers 2 and 3, and gold cracks on the blade, which the stated lock forbids, are present in two of the three sprites",
-    "asked_of_main": "which artifact settles the finish: the user-supplied reference, or the VICTORY raw as an accepted row. Recorded here as his stated finish and as an unresolved authority question, not as a lock in force"
-   },
-   "why_this_is_written_out": "main's reason for naming the lines: a lock that names nothing is what let three scythes into one family. A lock that names four lines and no artifact, checked against the family's own reference library, would do the same thing again"
-  }
- }
 }
