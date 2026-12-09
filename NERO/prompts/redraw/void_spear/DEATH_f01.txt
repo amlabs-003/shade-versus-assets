@@ -44,8 +44,8 @@ CHARACTER IDENTITY LOCK. It is the same character in every family and every row:
 
 SCALE AND MARGIN, and it overrides any other size wording in this prompt: draw the figure slightly smaller
 than a full-height frame so the spear has room. The whole content of the image, from the highest point of
-the spear tip down to the lowest point of the boots, must keep at least 60 px of plain white above it and
-at least 60 px of plain white below it. Nothing may touch or come near an edge.
+the spear tip down to the lowest point of the boots, must keep at least 25 px of plain white above it and
+at least 25 px of plain white below it. Nothing may touch or come near an edge.
 Framing: the figure stands about 830 px tall measured head to feet, the soles of both feet on one level and
 no line drawn at them, centred on x=512, the whole weapon inside the frame with margin.
 

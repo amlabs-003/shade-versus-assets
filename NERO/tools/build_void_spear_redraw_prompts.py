@@ -21,6 +21,7 @@ Run:  python3 NERO/tools/build_void_spear_redraw_prompts.py
 """
 import json
 import os
+import re
 import sys
 import textwrap
 
@@ -62,6 +63,33 @@ def preflight(spec):
         raise SystemExit("refusing to write any redraw prompt: " + "; ".join(problems))
 
 
+CANVAS_PX = 1024
+
+
+def check_sizing(anim, frame_no, row, block):
+    """A frame's own height and the plain white it asks for are checked against the canvas before the frame is
+    written, so a margin the row's scale cannot pay for is a refusal and never a prompt. The margin is a floor,
+    and the number lives once: the frame_block may state it, but it has to agree with min_margin_px."""
+    margin = (row.get("min_margin_px") or {}).get(str(frame_no))
+    if margin is None:
+        return
+    stated = {int(x) for x in re.findall(r"at\s+least\s+(\d+)\s+px", block or "")}
+    if stated and stated != {margin}:
+        raise SystemExit(
+            f"refusing to write {anim} frame {frame_no}: the frame_block asks for {sorted(stated)} px of plain "
+            f"white and min_margin_px says {margin} px. One of the two is wrong.")
+    height = (row.get("frame_height_px") or {}).get(str(frame_no))
+    if height is None:
+        raise SystemExit(
+            f"refusing to write {anim} frame {frame_no}: min_margin_px is {margin} px but the frame declares no "
+            f"frame_height_px, so the margin cannot be checked against the canvas.")
+    if height + 2 * margin > CANVAS_PX:
+        raise SystemExit(
+            f"refusing to write {anim} frame {frame_no}: a {height} px frame with {margin} px of plain white above "
+            f"and below needs {height + 2 * margin} px and the canvas is {CANVAS_PX} px. Lower the frame height or "
+            f"the margin; the builder does not emit a frame the canvas cannot pay for.")
+
+
 def main():
     spec = json.load(open(MANIFEST))
     preflight(spec)
@@ -79,6 +107,7 @@ def main():
             # is not standing at full height. Both come from the manifest so a rebuild reproduces them: these
             # were hand edits in the prompt files once, and a rebuild silently dropped them.
             block = (row.get("frame_block") or {}).get(str(i + 1))
+            check_sizing(anim, i + 1, row, block)
             block = block + "\n" if block else ""
             framing = (row.get("frame_framing") or {}).get(str(i + 1)) or (
                 f"Framing: figure height {spec['figure_height_px']} px on the 1024 canvas, the soles of both "

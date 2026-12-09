@@ -1,376 +1,391 @@
 {
- "family": "void_spear",
- "status": "ready, unfired. Nothing here has been drawn and nothing is authorised; main decides when these three rows are drawn.",
- "why": "Three rows fail and none of them can be repaired by pasting again: BLOCK, HIT and JUMP have no published raws, so their clips are unclassified, and BLOCK and HIT also fail their own animation class on motion. Minimum cost is 13 frames: BLOCK 4, HIT 3, JUMP 6.",
- "derived_from": [
-  "NERO/docs/animation_set_spec.md: frame counts, the row's one-line purpose, and the no-crop rule",
-  "NERO/tools/band_motion.py CLASS_RULES: the motion requirement each row must meet on the sheet",
-  "the delivered sheets are not a source: they are the defect these prompts replace"
- ],
- "figure_height_px": 900,
- "rows": {
-  "BLOCK": {
-   "class": "block",
-   "frames": 4,
-   "brief": "guard pose entered, held, and absorbing a hit",
-   "context": "a planted hold: the guard is entered and then held while a blow lands on it. The feet do not move from where they land on the first frame and the weight shifts inside the guard instead of travelling; the spear stays gripped two-handed across the body as a bar, never swung and never thrust. The amplitude is what makes it a block rather than an idle: a visible settle inside the guard, not a static frame and not a lunge.",
-   "phases": [
-    "brace",
-    "settle",
-    "absorb",
-    "hold"
-   ],
-   "class_requirement": "hips and legs each move no more than 0.03 of figure height between adjacent frames, which is 27 px on a 900 px figure, and the hips reverse direction at most once. An idle allows 5 px; a block is allowed this much and no more.",
-   "class_target_px": {
-    "hips_step_max": 27,
-    "legs_step_max": 27,
-    "hips_reversals_max": 1
-   },
-   "drawn": {
-    "draws": 2,
-    "retries": 1,
-    "frames_drawn": 9,
-    "frames_pasted": 4,
-    "outcome": "pasted from the second draw",
-    "note": "failed twice on registration, not on drawing"
-   }
-  },
-  "HIT": {
-   "class": "hit",
-   "frames": 3,
-   "brief": "impact, recoil, partial recovery",
-   "context": "one displacement and a return: the blow lands, the body is driven back along one line, and he recovers partway toward his stance. Exactly one direction change in the body and no oscillation, because a second reversal reads as a shake rather than a hit. The spear stays gripped two-handed through the whole displacement.",
-   "phases": [
-    "impact",
-    "recoil",
-    "recover"
-   ],
-   "class_requirement": "the hips reverse direction exactly once and no more; travel size is not gated on a hit, so the displacement may be large and the return is what makes it a hit",
-   "class_target_px": {
-    "hips_reversals_max": 1
-   },
-   "frame_notes": {
-    "1": "NO EFFECT of any kind in this frame: no impact burst, no sparks, no shards, no glow flash, no motion streaks, nothing detached from the weapon. The hit is shown by the body alone, the arm and the torso taking the blow. Everything in the image is the character and the weapon he is holding.",
-    "2": "Keep the row's own camera, which is the family master's: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The recoil is the torso leaning back along the line of the blow, not the body rotating toward the camera. Two hands stay on the shaft."
-   },
-   "resend_log": [
-    {
-     "frames": "1 and 2",
-     "status": "drawn and pasted; row passes",
-     "reason": "frame 1 carried a baked-in impact burst, eleven detached shards, the largest 666 px, gaps 17 to 19 px and two beyond 99, past the 10 px line; frame 2 rotated the torso toward the camera, which breaks the row's side view. Frame 3 was clean and is kept",
-     "outcome": "frame 1 came back with no effect at all: one connected component in every cell, no fragment past the 10 px line. frame 2 came back in the master's rear three-quarter, the same camera as frames 1 and 3, with the torso leaning back and both hands on the shaft. The note as first written asked for a profile facing right, which is not this family's camera; the draws came back in the master's camera anyway and the note is corrected here so a future re-cut is not pointed at a profile"
+  "family": "void_spear",
+  "status": "ready, unfired. Nothing here has been drawn and nothing is authorised; main decides when these three rows are drawn.",
+  "why": "Three rows fail and none of them can be repaired by pasting again: BLOCK, HIT and JUMP have no published raws, so their clips are unclassified, and BLOCK and HIT also fail their own animation class on motion. Minimum cost is 13 frames: BLOCK 4, HIT 3, JUMP 6.",
+  "derived_from": [
+    "NERO/docs/animation_set_spec.md: frame counts, the row's one-line purpose, and the no-crop rule",
+    "NERO/tools/band_motion.py CLASS_RULES: the motion requirement each row must meet on the sheet",
+    "the delivered sheets are not a source: they are the defect these prompts replace"
+  ],
+  "figure_height_px": 900,
+  "rows": {
+    "BLOCK": {
+      "class": "block",
+      "frames": 4,
+      "brief": "guard pose entered, held, and absorbing a hit",
+      "context": "a planted hold: the guard is entered and then held while a blow lands on it. The feet do not move from where they land on the first frame and the weight shifts inside the guard instead of travelling; the spear stays gripped two-handed across the body as a bar, never swung and never thrust. The amplitude is what makes it a block rather than an idle: a visible settle inside the guard, not a static frame and not a lunge.",
+      "phases": [
+        "brace",
+        "settle",
+        "absorb",
+        "hold"
+      ],
+      "class_requirement": "hips and legs each move no more than 0.03 of figure height between adjacent frames, which is 27 px on a 900 px figure, and the hips reverse direction at most once. An idle allows 5 px; a block is allowed this much and no more.",
+      "class_target_px": {
+        "hips_step_max": 27,
+        "legs_step_max": 27,
+        "hips_reversals_max": 1
+      },
+      "drawn": {
+        "draws": 2,
+        "retries": 1,
+        "frames_drawn": 9,
+        "frames_pasted": 4,
+        "outcome": "pasted from the second draw",
+        "note": "failed twice on registration, not on drawing"
+      }
+    },
+    "HIT": {
+      "class": "hit",
+      "frames": 3,
+      "brief": "impact, recoil, partial recovery",
+      "context": "one displacement and a return: the blow lands, the body is driven back along one line, and he recovers partway toward his stance. Exactly one direction change in the body and no oscillation, because a second reversal reads as a shake rather than a hit. The spear stays gripped two-handed through the whole displacement.",
+      "phases": [
+        "impact",
+        "recoil",
+        "recover"
+      ],
+      "class_requirement": "the hips reverse direction exactly once and no more; travel size is not gated on a hit, so the displacement may be large and the return is what makes it a hit",
+      "class_target_px": {
+        "hips_reversals_max": 1
+      },
+      "frame_notes": {
+        "1": "NO EFFECT of any kind in this frame: no impact burst, no sparks, no shards, no glow flash, no motion streaks, nothing detached from the weapon. The hit is shown by the body alone, the arm and the torso taking the blow. Everything in the image is the character and the weapon he is holding.",
+        "2": "Keep the row's own camera, which is the family master's: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The recoil is the torso leaning back along the line of the blow, not the body rotating toward the camera. Two hands stay on the shaft."
+      },
+      "resend_log": [
+        {
+          "frames": "1 and 2",
+          "status": "drawn and pasted; row passes",
+          "reason": "frame 1 carried a baked-in impact burst, eleven detached shards, the largest 666 px, gaps 17 to 19 px and two beyond 99, past the 10 px line; frame 2 rotated the torso toward the camera, which breaks the row's side view. Frame 3 was clean and is kept",
+          "outcome": "frame 1 came back with no effect at all: one connected component in every cell, no fragment past the 10 px line. frame 2 came back in the master's rear three-quarter, the same camera as frames 1 and 3, with the torso leaning back and both hands on the shaft. The note as first written asked for a profile facing right, which is not this family's camera; the draws came back in the master's camera anyway and the note is corrected here so a future re-cut is not pointed at a profile"
+        }
+      ]
+    },
+    "JUMP": {
+      "class": "jump",
+      "frames": 6,
+      "brief": "crouch, launch, rise",
+      "context": "up and down in one arc: he crouches, launches, rises, reaches an apex, descends and lands. This is the one class where large travel is correct, so the vertical travel is not limited; what is limited is that the arc turns round at most twice. The feet leave the sole level and come back to it by the last frame.",
+      "phases": [
+        "crouch",
+        "launch",
+        "rise",
+        "apex",
+        "descend",
+        "land"
+      ],
+      "class_requirement": "the hips and legs each reverse direction at most twice: up, then down, with one settle allowed at the take-off or the landing. Travel is not gated.",
+      "class_target_px": {
+        "hips_reversals_max": 2,
+        "legs_reversals_max": 2
+      },
+      "frame_notes": {
+        "1": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both soles are on the y=968 level in this frame, with no line drawn at them.",
+        "2": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. The soles have just left the y=968 level, with no line drawn at them.",
+        "3": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. He is in the air: both feet are clear of the sole level and there is no contact shadow.",
+        "4": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Apex: both feet are clear of the sole level, no contact shadow.",
+        "5": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Descending: both feet are still clear of the sole level, no contact shadow.",
+        "6": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both feet are back at the sole level, and no dust or impact mark is drawn where he lands."
+      },
+      "drawn": {
+        "draws": 1,
+        "frames": 6,
+        "outcome": "pasted",
+        "placement": "authored vertical arc, see raw_boxes_void_spear_JUMP.json"
+      },
+      "known_departures": [
+        {
+          "what": "vertical travel",
+          "this_row_px": 50,
+          "delivered_reference": {
+            "row": "soul_reaper JUMP",
+            "apex_lift_px": 268,
+            "apex_content_h_px": 692
+          },
+          "cause": "the crouch frame holds the spear diagonally and its content is 954 px tall at family scale, so with the 20 px margin the lowest sole pixel cannot sit above 974 px and the apex frame's lowest pixel at 904 px cannot sit below 924 px. Fifty px is the ceiling for these six drawings",
+          "brief": "NERO/docs/animation_set_spec.md line 47: JUMP, 6 frames, one-shot, crouch launch rise. band_motion.CLASS_RULES jump: travel is not gated",
+          "reading": "the brief asks for a launch and a rise and says nothing about height, so the row is not in breach; it is a hop where the delivered jump row is a leap, and closing the gap is six fresh draws with the crouch and airborne frames holding the weapon compact, not a paste change"
+        }
+      ]
+    },
+    "WALK": {
+      "class": "walk",
+      "frames": 8,
+      "brief": "grounded stride with contact, down, pass and up poses per step",
+      "context": "a grounded stride in eight frames, two steps of four poses: contact, down, pass, up. The feet alternate, the weight settles on each down pose, and the spear is carried so that it clears the legs and never crosses them. The row is a loop, so frame 8 has to lead back into frame 1.",
+      "phases": [
+        "contact",
+        "down",
+        "pass",
+        "up",
+        "contact",
+        "down",
+        "pass",
+        "up"
+      ],
+      "class_requirement": "the hips and legs each move at most 0.06 of the figure height between adjacent frames, and the row is a loop so the wrap step from frame 8 to frame 1 counts as a step",
+      "class_target_px": {
+        "hips_step_fraction_max": 0.06,
+        "legs_step_fraction_max": 0.06
+      },
+      "frame_notes": {
+        "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the contact pose of step 1; the row loops, so the last frame must lead back into the first.",
+        "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the down pose of step 1; the row loops, so the last frame must lead back into the first.",
+        "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the pass pose of step 1; the row loops, so the last frame must lead back into the first.",
+        "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the up pose of step 1; the row loops, so the last frame must lead back into the first.",
+        "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the contact pose of step 2; the row loops, so the last frame must lead back into the first.",
+        "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the down pose of step 2; the row loops, so the last frame must lead back into the first.",
+        "7": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the pass pose of step 2; the row loops, so the last frame must lead back into the first.",
+        "8": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the up pose of step 2; the row loops, so the last frame must lead back into the first."
+      },
+      "status": "drawn and pasted",
+      "drawn": {
+        "draws": 1,
+        "frames": 8,
+        "outcome": "pasted"
+      }
+    },
+    "RUN": {
+      "class": "run",
+      "frames": 8,
+      "brief": "committed sprint, torso pitched forward, weapon carried to clear the legs",
+      "context": "a committed sprint in eight frames, two strides of four poses: contact, down, push and flight. The torso is pitched forward through the whole row, the stride is longer than the walk's, and the spear is carried angled back and out so it clears the legs on both sides. The row is a loop, so frame 8 has to lead back into frame 1.",
+      "phases": [
+        "contact",
+        "down",
+        "push",
+        "flight",
+        "contact",
+        "down",
+        "push",
+        "flight"
+      ],
+      "class_requirement": "the hips and legs each move at most 0.10 of the figure height between adjacent frames, and the row is a loop so the wrap step from frame 8 to frame 1 counts",
+      "class_target_px": {
+        "hips_step_fraction_max": 0.1,
+        "legs_step_fraction_max": 0.1
+      },
+      "frame_notes": {
+        "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the contact pose of stride 1; the row loops, so the last frame must lead back into the first.",
+        "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the down pose of stride 1; the row loops, so the last frame must lead back into the first.",
+        "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the push pose of stride 1; the row loops, so the last frame must lead back into the first.",
+        "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the flight pose of stride 1; the row loops, so the last frame must lead back into the first.",
+        "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the contact pose of stride 2; the row loops, so the last frame must lead back into the first.",
+        "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the down pose of stride 2; the row loops, so the last frame must lead back into the first.",
+        "7": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the push pose of stride 2; the row loops, so the last frame must lead back into the first.",
+        "8": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the flight pose of stride 2; the row loops, so the last frame must lead back into the first."
+      },
+      "status": "withdrawn_user_accepted",
+      "drawn": {
+        "draws": 1,
+        "frames": 8,
+        "outcome": "pasted",
+        "gate": "unjudged, bands unavailable on 2 frames"
+      },
+      "withdrawn": {
+        "on": "2026-12-09",
+        "at": "04:14 EET",
+        "why": "the user saw the RUN strip and the frames and accepted the row as drawn",
+        "not_moved": "no limit moved, no frame redrawn, the governing table still fails this row"
+      },
+      "frame_block": {
+        "1": "SCALE AND MARGIN, and it overrides any other size wording in this prompt: draw the figure slightly smaller\nthan a full-height frame so the weapon has room. The whole content of the image, from the highest point of\nthe weapon down to the lowest point of the boots, must keep at least 25 px of plain white above it and at\nleast 25 px of plain white below it. Nothing may touch or come near an edge."
+      },
+      "frame_framing": {
+        "1": "Framing: figure height about 890 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,\ncentred on x=512, the whole weapon inside the frame with margin."
+      },
+      "frame_height_px": {
+        "1": 890
+      },
+      "min_margin_px": {
+        "1": 25
+      }
+    },
+    "FALL": {
+      "frames": 4,
+      "brief": "airborne descent",
+      "context": "four frames of a descent: the body drops in one direction, the legs reach for the ground and the spear is carried so it does not catch on the legs. Every frame is airborne, and the row is a loop.",
+      "phases": [
+        "drop",
+        "drift",
+        "reach",
+        "brace"
+      ],
+      "class_requirement": "one direction down, feet off the ground; the figure box reverses direction at most once and the band centroids are not applicable",
+      "class_target_px": {
+        "box_reversals_max": 1
+      },
+      "extra": " Every frame is airborne: the feet are clear of the sole level in all four.",
+      "class": "fall",
+      "frame_notes": {
+        "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the drop pose of the row.",
+        "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the drift pose of the row.",
+        "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the reach pose of the row.",
+        "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the brace pose of the row."
+      },
+      "status": "drawn and pasted",
+      "drawn": {
+        "draws": 1,
+        "frames": 4,
+        "outcome": "pasted",
+        "gate": "pass on box reversals; feet-off-ground not met"
+      }
+    },
+    "GET_UP": {
+      "frames": 5,
+      "brief": "from the ground to standing",
+      "context": "five frames from the ground to standing: he pushes off the ground, gathers a knee under him, rises and settles into the stance. One direction upward, one settle at the end.",
+      "phases": [
+        "push",
+        "gather",
+        "knee",
+        "rise",
+        "settle"
+      ],
+      "class_requirement": "one direction upward, one settle; the figure box reverses at most once and the band centroids are not applicable",
+      "class_target_px": {
+        "box_reversals_max": 1
+      },
+      "extra": " Frame 1 starts on the ground with the body low and the spear still gripped.",
+      "class": "get_up",
+      "frame_notes": {
+        "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the push pose of the row.",
+        "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the gather pose of the row.",
+        "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the knee pose of the row.",
+        "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the rise pose of the row.",
+        "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the settle pose of the row."
+      },
+      "status": "drawn and pasted, unjudged",
+      "drawn": {
+        "draws": 1,
+        "frames": 5,
+        "outcome": "pasted",
+        "gate": "not judged, instrument changed mid-row"
+      }
+    },
+    "DEATH": {
+      "frames": 6,
+      "brief": "stagger, collapse, settle",
+      "context": "six frames of a death: the stagger, the knees giving, the collapse and the settle on the ground. One direction down, and no direction change after the settle.",
+      "phases": [
+        "stagger",
+        "give",
+        "drop",
+        "collapse",
+        "land",
+        "settle"
+      ],
+      "class_requirement": "one direction down and then still; the figure box reverses at most once and the band centroids are not applicable",
+      "class_target_px": {
+        "box_reversals_max": 1
+      },
+      "extra": " The spear stays in his hands through the collapse; nothing is thrown.",
+      "class": "death",
+      "frame_notes": {
+        "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the stagger pose of the row.",
+        "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the give pose of the row.",
+        "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the drop pose of the row.",
+        "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the collapse pose of the row.",
+        "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the land pose of the row.",
+        "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the settle pose of the row."
+      },
+      "status": "drawn and pasted, unjudged",
+      "drawn": {
+        "draws": 1,
+        "frames": 6,
+        "outcome": "pasted",
+        "gate": "not judged, measure mid-change"
+      },
+      "row_criterion": "A death row must actually go down. The brief asks for a death that goes down and stays down; a row whose body box neither descends nor changes height across the row is not a death at all, whatever its step and reversal numbers say. This is stated as direction of travel, not as a new pixel threshold, because the library has exactly two death rows and they are an order of magnitude apart in both quantities: soul_reaper DEATH, six frames, body box net 109.5 px down with the box height shrinking 215 px, which reads as a figure going down; void_spear DEATH, six frames, net 2.0 px and a height change of 6 px on an 860 px figure, which reads as a standing frame with a wobble. The settle must also not rise again: soul_reaper DEATH goes down 35.0, 37.0 and 33.5 px and then rises 25.5 px before dropping 29.5 px again, and that bounce inside the settle is a defect whatever the reversal limit says.",
+      "redraw_reason": "the row does not go down: body box net 2.0 px and height change 6 px on an 860 px figure. The reversal check is the wrong question for this row and it is the one that fired: its steps are 5.0, -7.5, 9.5, -1.5 and -3.5 px against a 5.2 px deadband.",
+      "frame_block": {
+        "1": "SCALE AND MARGIN, and it overrides any other size wording in this prompt: draw the figure slightly smaller\nthan a full-height frame so the spear has room. The whole content of the image, from the highest point of\nthe spear tip down to the lowest point of the boots, must keep at least 25 px of plain white above it and\nat least 25 px of plain white below it. Nothing may touch or come near an edge.",
+        "6": "DOWN, NOT KNEELING, and this is the whole point of this frame: the row ends with him on the ground.\nThe hips are 40 degrees flexed and the knee 61 flexed, so the body is folded down onto the floor and the\ntorso is not propped up. The shoulder and the head sit low, close to the level of the ground, the upper\nbody slumped forward and down over the folded leg, the weight taken by the ground and not held up on a\nknee. Nothing stands him up: no upright back, no lifted chest, no head held high, no knee planted under\nhim with the torso vertical above it, no sitting back on the heels. He occupies about half the height in\nthe canvas that the standing frames of this row occupy, because he is down."
+      },
+      "frame_framing": {
+        "1": "Framing: the figure stands about 830 px tall measured head to feet, the soles of both feet on one level and\nno line drawn at them, centred on x=512, the whole weapon inside the frame with margin.",
+        "6": "Framing: the figure is down, so he is drawn about 430 to 480 px tall on the 1024 canvas, not the 890 px of a\nstanding frame; the lowest part of his body, not the soles, sits at y=968 and no line is drawn at it,\ncentred on x=512, the whole weapon inside the frame with margin."
+      },
+      "frame_height_px": {
+        "1": 830,
+        "6": 480
+      },
+      "min_margin_px": {
+        "1": 25
+      }
+    },
+    "VICTORY": {
+      "class": "victory",
+      "frames": 6,
+      "brief": "weapon displayed, identity readable",
+      "context": "six frames of a victory: the spear comes up and is displayed, the body opens to show the silhouette and the weapon, and the row settles into a held pose. It is a hold, not a gesture: the hips travel in one direction and settle once, and the feet stay planted.",
+      "phases": [
+        "raise",
+        "present",
+        "display",
+        "display high",
+        "settle",
+        "hold"
+      ],
+      "class_requirement": "the hips and legs each move at most 0.08 of the figure height between adjacent frames, the hips reverse direction at most once, and the feet slide at most a quarter of the row's foot length",
+      "class_target_px": {
+        "hips_step_fraction_max": 0.08,
+        "legs_step_fraction_max": 0.08,
+        "hips_reversals_max": 1,
+        "foot_slide_fraction_of_foot_length_max": 0.25
+      },
+      "frame_notes": {
+        "1": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the raise pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+        "2": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the present pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+        "3": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the display pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+        "4": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the display high pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+        "5": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the settle pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+        "6": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the hold pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste."
+      },
+      "status": "drawn and pasted",
+      "fit_note": "first draw refused at paste: five of six frames were 6 to 24 raw px over the 1186 raw px that the 949 pasted px allowance permits, so the note now asks for the weapon angled and five percent margin top and bottom",
+      "resend_log": [
+        {
+          "frames": "1,2,3,4,5",
+          "status": "drawn and pasted; row passes",
+          "reason": "content 1210, 1202, 1192, 1210, 1202 raw px against a 1186 px allowance; frame 6 at 1183 fits and is kept"
+        }
+      ],
+      "drawn": {
+        "draws": 2,
+        "frames": 6,
+        "outcome": "pasted",
+        "gate": "pass on the governing aligned measure"
+      }
     }
-   ]
   },
-  "JUMP": {
-   "class": "jump",
-   "frames": 6,
-   "brief": "crouch, launch, rise",
-   "context": "up and down in one arc: he crouches, launches, rises, reaches an apex, descends and lands. This is the one class where large travel is correct, so the vertical travel is not limited; what is limited is that the arc turns round at most twice. The feet leave the sole level and come back to it by the last frame.",
-   "phases": [
-    "crouch",
-    "launch",
-    "rise",
-    "apex",
-    "descend",
-    "land"
-   ],
-   "class_requirement": "the hips and legs each reverse direction at most twice: up, then down, with one settle allowed at the take-off or the landing. Travel is not gated.",
-   "class_target_px": {
-    "hips_reversals_max": 2,
-    "legs_reversals_max": 2
-   },
-   "frame_notes": {
-    "1": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both soles are on the y=968 level in this frame, with no line drawn at them.",
-    "2": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. The soles have just left the y=968 level, with no line drawn at them.",
-    "3": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. He is in the air: both feet are clear of the sole level and there is no contact shadow.",
-    "4": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Apex: both feet are clear of the sole level, no contact shadow.",
-    "5": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Descending: both feet are still clear of the sole level, no contact shadow.",
-    "6": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both feet are back at the sole level, and no dust or impact mark is drawn where he lands."
-   },
-   "drawn": {
-    "draws": 1,
-    "frames": 6,
-    "outcome": "pasted",
-    "placement": "authored vertical arc, see raw_boxes_void_spear_JUMP.json"
-   },
-   "known_departures": [
+  "verification": "after drawing: band_motion.report + verdict on the strip against the row's class, the clip gate at zero cells with the 2 px margin, exactly one spear gripped in both hands on every frame, and figure height against the family target. A pass obtained by re-scaling a clipped cell does not count (docs/motion_and_identity_spec.md section 14).",
+  "prompts_dir": "NERO/prompts/frames/void_spear_redraw",
+  "family_known_departures": [
     {
-     "what": "vertical travel",
-     "this_row_px": 50,
-     "delivered_reference": {
-      "row": "soul_reaper JUMP",
-      "apex_lift_px": 268,
-      "apex_content_h_px": 692
-     },
-     "cause": "the crouch frame holds the spear diagonally and its content is 954 px tall at family scale, so with the 20 px margin the lowest sole pixel cannot sit above 974 px and the apex frame's lowest pixel at 904 px cannot sit below 924 px. Fifty px is the ceiling for these six drawings",
-     "brief": "NERO/docs/animation_set_spec.md line 47: JUMP, 6 frames, one-shot, crouch launch rise. band_motion.CLASS_RULES jump: travel is not gated",
-     "reading": "the brief asks for a launch and a rise and says nothing about height, so the row is not in breach; it is a hop where the delivered jump row is a leap, and closing the gap is six fresh draws with the crouch and airborne frames holding the weapon compact, not a paste change"
-    }
-   ]
-  },
-  "WALK": {
-   "class": "walk",
-   "frames": 8,
-   "brief": "grounded stride with contact, down, pass and up poses per step",
-   "context": "a grounded stride in eight frames, two steps of four poses: contact, down, pass, up. The feet alternate, the weight settles on each down pose, and the spear is carried so that it clears the legs and never crosses them. The row is a loop, so frame 8 has to lead back into frame 1.",
-   "phases": [
-    "contact",
-    "down",
-    "pass",
-    "up",
-    "contact",
-    "down",
-    "pass",
-    "up"
-   ],
-   "class_requirement": "the hips and legs each move at most 0.06 of the figure height between adjacent frames, and the row is a loop so the wrap step from frame 8 to frame 1 counts as a step",
-   "class_target_px": {
-    "hips_step_fraction_max": 0.06,
-    "legs_step_fraction_max": 0.06
-   },
-   "frame_notes": {
-    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the contact pose of step 1; the row loops, so the last frame must lead back into the first.",
-    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the down pose of step 1; the row loops, so the last frame must lead back into the first.",
-    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the pass pose of step 1; the row loops, so the last frame must lead back into the first.",
-    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the up pose of step 1; the row loops, so the last frame must lead back into the first.",
-    "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the contact pose of step 2; the row loops, so the last frame must lead back into the first.",
-    "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the down pose of step 2; the row loops, so the last frame must lead back into the first.",
-    "7": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the pass pose of step 2; the row loops, so the last frame must lead back into the first.",
-    "8": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed and clear of the legs. This frame is the up pose of step 2; the row loops, so the last frame must lead back into the first."
-   },
-   "status": "drawn and pasted",
-   "drawn": {
-    "draws": 1,
-    "frames": 8,
-    "outcome": "pasted"
-   }
-  },
-  "RUN": {
-   "class": "run",
-   "frames": 8,
-   "brief": "committed sprint, torso pitched forward, weapon carried to clear the legs",
-   "context": "a committed sprint in eight frames, two strides of four poses: contact, down, push and flight. The torso is pitched forward through the whole row, the stride is longer than the walk's, and the spear is carried angled back and out so it clears the legs on both sides. The row is a loop, so frame 8 has to lead back into frame 1.",
-   "phases": [
-    "contact",
-    "down",
-    "push",
-    "flight",
-    "contact",
-    "down",
-    "push",
-    "flight"
-   ],
-   "class_requirement": "the hips and legs each move at most 0.10 of the figure height between adjacent frames, and the row is a loop so the wrap step from frame 8 to frame 1 counts",
-   "class_target_px": {
-    "hips_step_fraction_max": 0.1,
-    "legs_step_fraction_max": 0.1
-   },
-   "frame_notes": {
-    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the contact pose of stride 1; the row loops, so the last frame must lead back into the first.",
-    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the down pose of stride 1; the row loops, so the last frame must lead back into the first.",
-    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the push pose of stride 1; the row loops, so the last frame must lead back into the first.",
-    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the flight pose of stride 1; the row loops, so the last frame must lead back into the first.",
-    "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the contact pose of stride 2; the row loops, so the last frame must lead back into the first.",
-    "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the down pose of stride 2; the row loops, so the last frame must lead back into the first.",
-    "7": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the push pose of stride 2; the row loops, so the last frame must lead back into the first.",
-    "8": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the flight pose of stride 2; the row loops, so the last frame must lead back into the first."
-   },
-   "status": "withdrawn_user_accepted",
-   "drawn": {
-    "draws": 1,
-    "frames": 8,
-    "outcome": "pasted",
-    "gate": "unjudged, bands unavailable on 2 frames"
-   },
-   "withdrawn": {
-    "on": "2026-12-09",
-    "at": "04:14 EET",
-    "why": "the user saw the RUN strip and the frames and accepted the row as drawn",
-    "not_moved": "no limit moved, no frame redrawn, the governing table still fails this row"
-   },
-   "frame_block": {
-    "1": "SCALE AND MARGIN, and it overrides any other size wording in this prompt: draw the figure slightly smaller\nthan a full-height frame so the weapon has room. The whole content of the image, from the highest point of\nthe weapon down to the lowest point of the boots, must keep at least 25 px of plain white above it and at\nleast 25 px of plain white below it. Nothing may touch or come near an edge."
-   },
-   "frame_framing": {
-    "1": "Framing: figure height about 890 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,\ncentred on x=512, the whole weapon inside the frame with margin."
-   }
-  },
-  "FALL": {
-   "frames": 4,
-   "brief": "airborne descent",
-   "context": "four frames of a descent: the body drops in one direction, the legs reach for the ground and the spear is carried so it does not catch on the legs. Every frame is airborne, and the row is a loop.",
-   "phases": [
-    "drop",
-    "drift",
-    "reach",
-    "brace"
-   ],
-   "class_requirement": "one direction down, feet off the ground; the figure box reverses direction at most once and the band centroids are not applicable",
-   "class_target_px": {
-    "box_reversals_max": 1
-   },
-   "extra": " Every frame is airborne: the feet are clear of the sole level in all four.",
-   "class": "fall",
-   "frame_notes": {
-    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the drop pose of the row.",
-    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the drift pose of the row.",
-    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the reach pose of the row.",
-    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Every frame is airborne: the feet are clear of the sole level in all four. This frame is the brace pose of the row."
-   },
-   "status": "drawn and pasted",
-   "drawn": {
-    "draws": 1,
-    "frames": 4,
-    "outcome": "pasted",
-    "gate": "pass on box reversals; feet-off-ground not met"
-   }
-  },
-  "GET_UP": {
-   "frames": 5,
-   "brief": "from the ground to standing",
-   "context": "five frames from the ground to standing: he pushes off the ground, gathers a knee under him, rises and settles into the stance. One direction upward, one settle at the end.",
-   "phases": [
-    "push",
-    "gather",
-    "knee",
-    "rise",
-    "settle"
-   ],
-   "class_requirement": "one direction upward, one settle; the figure box reverses at most once and the band centroids are not applicable",
-   "class_target_px": {
-    "box_reversals_max": 1
-   },
-   "extra": " Frame 1 starts on the ground with the body low and the spear still gripped.",
-   "class": "get_up",
-   "frame_notes": {
-    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the push pose of the row.",
-    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the gather pose of the row.",
-    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the knee pose of the row.",
-    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the rise pose of the row.",
-    "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. Frame 1 starts on the ground with the body low and the spear still gripped. This frame is the settle pose of the row."
-   },
-   "status": "drawn and pasted, unjudged",
-   "drawn": {
-    "draws": 1,
-    "frames": 5,
-    "outcome": "pasted",
-    "gate": "not judged, instrument changed mid-row"
-   }
-  },
-  "DEATH": {
-   "frames": 6,
-   "brief": "stagger, collapse, settle",
-   "context": "six frames of a death: the stagger, the knees giving, the collapse and the settle on the ground. One direction down, and no direction change after the settle.",
-   "phases": [
-    "stagger",
-    "give",
-    "drop",
-    "collapse",
-    "land",
-    "settle"
-   ],
-   "class_requirement": "one direction down and then still; the figure box reverses at most once and the band centroids are not applicable",
-   "class_target_px": {
-    "box_reversals_max": 1
-   },
-   "extra": " The spear stays in his hands through the collapse; nothing is thrown.",
-   "class": "death",
-   "frame_notes": {
-    "1": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the stagger pose of the row.",
-    "2": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the give pose of the row.",
-    "3": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the drop pose of the row.",
-    "4": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the collapse pose of the row.",
-    "5": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the land pose of the row.",
-    "6": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the settle pose of the row."
-   },
-   "status": "drawn and pasted, unjudged",
-   "drawn": {
-    "draws": 1,
-    "frames": 6,
-    "outcome": "pasted",
-    "gate": "not judged, measure mid-change"
-   },
-   "row_criterion": "A death row must actually go down. The brief asks for a death that goes down and stays down; a row whose body box neither descends nor changes height across the row is not a death at all, whatever its step and reversal numbers say. This is stated as direction of travel, not as a new pixel threshold, because the library has exactly two death rows and they are an order of magnitude apart in both quantities: soul_reaper DEATH, six frames, body box net 109.5 px down with the box height shrinking 215 px, which reads as a figure going down; void_spear DEATH, six frames, net 2.0 px and a height change of 6 px on an 860 px figure, which reads as a standing frame with a wobble. The settle must also not rise again: soul_reaper DEATH goes down 35.0, 37.0 and 33.5 px and then rises 25.5 px before dropping 29.5 px again, and that bounce inside the settle is a defect whatever the reversal limit says.",
-   "redraw_reason": "the row does not go down: body box net 2.0 px and height change 6 px on an 860 px figure. The reversal check is the wrong question for this row and it is the one that fired: its steps are 5.0, -7.5, 9.5, -1.5 and -3.5 px against a 5.2 px deadband.",
-   "frame_block": {
-    "1": "SCALE AND MARGIN, and it overrides any other size wording in this prompt: draw the figure slightly smaller\nthan a full-height frame so the spear has room. The whole content of the image, from the highest point of\nthe spear tip down to the lowest point of the boots, must keep at least 60 px of plain white above it and\nat least 60 px of plain white below it. Nothing may touch or come near an edge.",
-    "6": "DOWN, NOT KNEELING, and this is the whole point of this frame: the row ends with him on the ground.\nThe hips are 40 degrees flexed and the knee 61 flexed, so the body is folded down onto the floor and the\ntorso is not propped up. The shoulder and the head sit low, close to the level of the ground, the upper\nbody slumped forward and down over the folded leg, the weight taken by the ground and not held up on a\nknee. Nothing stands him up: no upright back, no lifted chest, no head held high, no knee planted under\nhim with the torso vertical above it, no sitting back on the heels. He occupies about half the height in\nthe canvas that the standing frames of this row occupy, because he is down."
-   },
-   "frame_framing": {
-    "1": "Framing: the figure stands about 830 px tall measured head to feet, the soles of both feet on one level and\nno line drawn at them, centred on x=512, the whole weapon inside the frame with margin.",
-    "6": "Framing: the figure is down, so he is drawn about 430 to 480 px tall on the 1024 canvas, not the 900 px of a\nstanding frame; the lowest part of his body, not the soles, sits at y=968 and no line is drawn at it,\ncentred on x=512, the whole weapon inside the frame with margin."
-   }
-  },
-  "VICTORY": {
-   "class": "victory",
-   "frames": 6,
-   "brief": "weapon displayed, identity readable",
-   "context": "six frames of a victory: the spear comes up and is displayed, the body opens to show the silhouette and the weapon, and the row settles into a held pose. It is a hold, not a gesture: the hips travel in one direction and settle once, and the feet stay planted.",
-   "phases": [
-    "raise",
-    "present",
-    "display",
-    "display high",
-    "settle",
-    "hold"
-   ],
-   "class_requirement": "the hips and legs each move at most 0.08 of the figure height between adjacent frames, the hips reverse direction at most once, and the feet slide at most a quarter of the row's foot length",
-   "class_target_px": {
-    "hips_step_fraction_max": 0.08,
-    "legs_step_fraction_max": 0.08,
-    "hips_reversals_max": 1,
-    "foot_slide_fraction_of_foot_length_max": 0.25
-   },
-   "frame_notes": {
-    "1": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the raise pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
-    "2": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the present pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
-    "3": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the display pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
-    "4": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the display high pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
-    "5": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the settle pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
-    "6": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the hold pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste."
-   },
-   "status": "drawn and pasted",
-   "fit_note": "first draw refused at paste: five of six frames were 6 to 24 raw px over the 1186 raw px that the 949 pasted px allowance permits, so the note now asks for the weapon angled and five percent margin top and bottom",
-   "resend_log": [
+      "what": "airborne rows cannot lift their soles clear of the y=968 level at family scale",
+      "applies_to": [
+        "JUMP",
+        "FALL",
+        "GET_UP"
+      ],
+      "numbers": "a frame whose content is 960 to 985 px tall cannot sit above the 968 px baseline without its crown crossing the 2 px clip gate, because the builder clamps the top to its 20 px margin and pushes the bottom past the baseline. Measured: JUMP apex content 904 px and the crouch 954 px cap the arc at 50 px; FALL frames 2 and 3 sit 16 and 12 px below the baseline; GET_UP frames 4 and 5 sit 17 and 12 px below it",
+      "cause": "the spear is held long and near-vertical, so the content box is 60 to 120 px taller than the figure",
+      "fix": "the airborne and crouch frames need the weapon held compact, which is a drawing change and not a paste change",
+      "status": "recorded; the compact-weapon redraw of JUMP is queued behind VICTORY"
+    },
     {
-     "frames": "1,2,3,4,5",
-     "status": "drawn and pasted; row passes",
-     "reason": "content 1210, 1202, 1192, 1210, 1202 raw px against a 1186 px allowance; frame 6 at 1183 fits and is kept"
+      "row": "DEATH",
+      "on": "2026-12-09",
+      "what": "a death row that does not descend is a redraw, not a reversal count",
+      "evidence": "see rows.DEATH.row_criterion"
     }
-   ],
-   "drawn": {
-    "draws": 2,
-    "frames": 6,
-    "outcome": "pasted",
-    "gate": "pass on the governing aligned measure"
-   }
+  ],
+  "note_fields": {
+    "frame_block": "A per-frame paragraph the builder emits verbatim above the framing line. It carries an instruction the row needs and the shared template cannot state: DEATH f01 and RUN f01 hold a size and margin rule (60 px and 25 px of plain white above and below), and DEATH f06 holds the body instruction that keeps the last frame on the floor instead of propped on a knee. It lives here rather than in the prompt file because a lane that edits a generated prompt loses the edit to the next rebuild: these three were written by hand in the prompt files and were overwritten exactly that way on 2026-12-10. The text is lifted verbatim from the files as committed at c1f5e325, where they were written.",
+    "frame_framing": "A per-frame replacement for the default framing line, for a frame whose figure is not standing at full height: DEATH f01 is drawn smaller than a full-height frame, RUN f01 about 890 px, and DEATH f06 is on the ground, so 'figure height 900 px' is false for all three. Same provenance as frame_block.",
+    "min_margin_px": "Per frame, the plain white floor the frame_block asks for above and below the whole content. It is a floor, not a target: the builder refuses to emit a frame whose declared frame_height_px plus this margin on both sides exceeds the 1024 canvas, and refuses when the frame_block's own stated number disagrees with this field, so the two cannot drift apart. 25 px is the lane's value. DEATH f01 carried 60 and that was too aggressive: RUN f01 came back at 881 against neighbours of 914 to 949 and had to be redrawn. At 25 px the pastes land at 938, 924 and 936 for DEATH f01, RUN f01 and FALL f01.",
+    "frame_height_px": "Per frame, the height the frame's own Framing line states, as a number the builder can check against the canvas. DEATH f01 is 830 rather than the standing-frame height because the spear tip sits above the head and the whole content has to fit; DEATH f06 is 480 because he is down."
   }
- },
- "verification": "after drawing: band_motion.report + verdict on the strip against the row's class, the clip gate at zero cells with the 2 px margin, exactly one spear gripped in both hands on every frame, and figure height against the family target. A pass obtained by re-scaling a clipped cell does not count (docs/motion_and_identity_spec.md section 14).",
- "prompts_dir": "NERO/prompts/frames/void_spear_redraw",
- "family_known_departures": [
-  {
-   "what": "airborne rows cannot lift their soles clear of the y=968 level at family scale",
-   "applies_to": [
-    "JUMP",
-    "FALL",
-    "GET_UP"
-   ],
-   "numbers": "a frame whose content is 960 to 985 px tall cannot sit above the 968 px baseline without its crown crossing the 2 px clip gate, because the builder clamps the top to its 20 px margin and pushes the bottom past the baseline. Measured: JUMP apex content 904 px and the crouch 954 px cap the arc at 50 px; FALL frames 2 and 3 sit 16 and 12 px below the baseline; GET_UP frames 4 and 5 sit 17 and 12 px below it",
-   "cause": "the spear is held long and near-vertical, so the content box is 60 to 120 px taller than the figure",
-   "fix": "the airborne and crouch frames need the weapon held compact, which is a drawing change and not a paste change",
-   "status": "recorded; the compact-weapon redraw of JUMP is queued behind VICTORY"
-  },
-  {
-   "row": "DEATH",
-   "on": "2026-12-09",
-   "what": "a death row that does not descend is a redraw, not a reversal count",
-   "evidence": "see rows.DEATH.row_criterion"
-  }
- ],
- "note_fields": {
-  "frame_block": "A per-frame paragraph the builder emits verbatim above the framing line. It carries an instruction the row needs and the shared template cannot state: DEATH f01 and RUN f01 hold a size and margin rule (60 px and 25 px of plain white above and below), and DEATH f06 holds the body instruction that keeps the last frame on the floor instead of propped on a knee. It lives here rather than in the prompt file because a lane that edits a generated prompt loses the edit to the next rebuild: these three were written by hand in the prompt files and were overwritten exactly that way on 2026-12-10. The text is lifted verbatim from the files as committed at c1f5e325, where they were written.",
-  "frame_framing": "A per-frame replacement for the default framing line, for a frame whose figure is not standing at full height: DEATH f01 is drawn smaller than a full-height frame, RUN f01 about 890 px, and DEATH f06 is on the ground, so 'figure height 900 px' is false for all three. Same provenance as frame_block."
- }
 }

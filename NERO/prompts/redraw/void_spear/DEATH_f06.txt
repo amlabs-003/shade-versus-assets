@@ -49,7 +49,7 @@ body slumped forward and down over the folded leg, the weight taken by the groun
 knee. Nothing stands him up: no upright back, no lifted chest, no head held high, no knee planted under
 him with the torso vertical above it, no sitting back on the heels. He occupies about half the height in
 the canvas that the standing frames of this row occupy, because he is down.
-Framing: the figure is down, so he is drawn about 430 to 480 px tall on the 1024 canvas, not the 900 px of a
+Framing: the figure is down, so he is drawn about 430 to 480 px tall on the 1024 canvas, not the 890 px of a
 standing frame; the lowest part of his body, not the soles, sits at y=968 and no line is drawn at it,
 centred on x=512, the whole weapon inside the frame with margin.
 
