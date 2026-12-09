@@ -49,3 +49,42 @@ Gold fracture veins are the armour's identity in this set: thin glowing cracks t
 NERO. They are not this weapon's language, which is violet with a pink-red core. So the armour block
 requires gold veins and this block forbids them on the weapon, and both blocks say so in those terms so
 nobody "fixes" one of them.
+
+## The reference sheet is clipped at the top
+
+`w_void_spear.jpg` is 736x1308 and the blade's tip runs off the top edge of the sheet, so the blade's height
+cannot be measured on it: the 330 px read above is a **floor, not a measurement**, and "about a quarter of the
+spear's height" is a floor for the same reason. Nothing in this block should be tightened against that number
+until a sheet with the whole tip is available. Recorded 2026-12-09 at main's instruction so the next person to
+read this block knows which numbers here are measurements and which are lower bounds.
+
+## Two prompts, one feature list, both drawn from c98e576b
+
+Main ordered both prompts drawn on this weapon, one each, same reference and same commit, so the comparison
+answers a question instead of producing an anecdote: lean is 2643 characters and 7 vague-size words, standard
+is 8123 and 16, and soul_reaper's was 11762 and 23 over twelve draws. Lean removes duplication as well as
+length, so a lean win on its own could not say which of the two did it. Two draws can.
+
+Both reads use this list, and no other, so the two results are comparable:
+
+| # | feature | what a pass looks like |
+| --- | --- | --- |
+| 1 | blade | one long narrow closed spire, pale lavender-pink, tip present and inside the frame |
+| 2 | blade window | one long diamond window down the blade's centre, lit red-pink with crack lines |
+| 3 | blade base | two short pointed flares, one each side, where the blade meets the collar |
+| 4 | collar | dark violet openwork filigree of vine-like curls, a glowing pink-red core at its centre |
+| 5 | claw hooks | one curved hook at each lower side of the collar |
+| 6 | ravens | two, perched on the collar one each side, facing inward, wings raised and spread |
+| 7 | haft | thin, straight, mauve, a small ornate silver ring sleeve at its top |
+| 8 | vine and blooms | the haft wrapped the whole way down in a thorned vine carrying purple lotus-like blooms |
+| 9 | flame coil | a translucent violet-pink coil of loops on the lower haft |
+| 10 | ferrule | a small ornate spiked ferrule low on the haft |
+| 11 | colour discipline | no gold on the weapon, no orange, no teal |
+| 12 | grip and count | both hands on the haft at spaced positions, one weapon only, full length visible |
+
+Bloom placement and count are deliberately free in the lean prompt, so a different arrangement is not a
+deviation; a missing raven, window, vine or collar is. When both reads are in, the comparison says which
+prompt converged, and if one converged and the other did not, whether the failing one missed a feature the
+longer text described at all or described the same feature worse. That distinction is the point of drawing
+both: a feature only the long prompt named says length carries content, a feature both named where the long
+one drew it better says length carries precision.
