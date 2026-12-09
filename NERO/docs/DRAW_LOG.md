@@ -53,3 +53,29 @@ match the delivered sheets' frame size.
 
 **Background is white, no alpha.** Keying has to survive a thin purple and red rim light on a near-black
 figure. Whoever keys a row should check the rim on a light background before the row is accepted.
+
+## Where the drawing stands, and what is next
+
+Drawn and pushed on 2026-12-09, all shadow_blade, all from the Muse route:
+
+| row | frames | prompts |
+| --- | --- | --- |
+| JUMP | 6 | pre-PROGRESSION |
+| FALL | 4 | pre-PROGRESSION |
+| GET_UP | 5 | pre-PROGRESSION |
+| DEATH | 6 | pre-PROGRESSION |
+| VICTORY | 6 | PROGRESSION (frame 01 redrawn from the new prompt), held for redraw |
+
+Next, in the order main set: shadow_blade DEATH redraw and FALL redraw from the PROGRESSION prompts,
+then twin_fangs, then the three BLOCK redraws (shadow_blade, soul_reaper, void_spear), then the three
+idle redraws (doom_axe IDLE v01, shadow_blade IDLE, void_spear IDLE; doom_axe IDLE v02 and soul_reaper
+IDLE are accepted and must not be touched), then soul_reaper DEATH and FALL, then void_spear DEATH, then
+whatever remains in the brief that has prompts.
+
+Two things the drawn frames showed that the prompts may need to carry: the FALL row's four frames read as
+one grounded stance rather than a descent, and VICTORY came back with a glowing violet energy blade while
+every other shadow_blade row came back with the black blade.
+
+Held, not accepted: VICTORY, because the weapon came back as a glowing violet energy blade where every other
+shadow_blade row came back with the black blade and thin rim. It is redrawn only after the prompts carry a
+weapon identity lock, and it goes behind DEATH and FALL in the queue.
