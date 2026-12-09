@@ -27,7 +27,7 @@ tier, which is what keeps the family recognisable.
 |---|---|---|---|
 | `IDLE` | 6 | planned |  |
 | `WALK` | 8 | planned |  |
-| `RUN` | 8 | drawn, redrawn 2026-12-09, PASS MARGINAL (hips 78.3 against 77.3, inside the measured 3.7 px repeatability floor) | clip, scale, blob, aligned band |
+| `RUN` | 8 | drawn, redrawn 2026-12-09, PASS MARGINAL (hips 78.3 against 77.3, inside the measured 3.7 px repeatability floor, floor provisional pending the canonical grid) | clip, scale, blob, aligned band |
 | `BLOCK` | 4 | planned |  |
 | `HIT` | 3 | planned |  |
 | `ATTACK_1` | 6 | planned |  |
@@ -125,7 +125,11 @@ on 2026-12-09, is 3.7 px worst case: one real frame put through the full path at
 centroids and adjacent steps both spreading 2.6 to 3.7 px. A pixel of paste offset lands one to one
 in a raw centroid and the support-foot subtraction cancels it exactly, which is why the relative
 series is the governing measure. So the floor here is the measured 3.7 px and not the 0.006
-convention, and 1.0 px over the limit sits inside it: recorded as PASS, MARGINAL, a row cannot fail
+convention, and 1.0 px over the limit sits inside it. The 3.7 px is provisional: it was measured on
+the instrument as it stands, which erodes the figure by an integer 22 px radius before it labels
+anything, so artwork free to land anywhere on a sub-pixel grid reshapes that core by a whole pixel
+under a 0.2 percent scale change. It will be re-measured once frames are canonicalised to a single
+pixel grid before any morphology, and a lower floor only moves this verdict further inside it: recorded as PASS, MARGINAL, a row cannot fail
 by less than the ruler can resolve, and a marginal row that looks wrong to the eye is a drawing
 regardless of the label.
 
