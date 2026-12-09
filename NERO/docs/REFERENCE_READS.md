@@ -100,6 +100,20 @@ in, so that every count a block states for this family can be traced to a region
   width and only the two long ones a third to a half, so the earlier blanket "a third to a half" was wrong
   for the short ones: it described the two long teeth as if they were all of them. A drawing made to the
   blanket figure came back with 184 teeth, which is what an adjective with no count and no position produces.
+- **Clusters and chains, counted 2026-12-09.** Two different features, two different counts, read at 1:1 and
+  again at 4x on a 40 px grid, crops kept beside this file's method as ref_head_4x.png, ref_haft_3x.png and
+  ref_full_50grid.png in the read folder. **Chains: five strands.** Withdrawn
+  correction: a first pass over this crop counted four strands and that was a count of **pendants**, at
+  x 255/y 285, x 200/y 340, x 265/y 425 and x 290/y 505. The fifth strand carries two small star ornaments
+  along its length and ends in a point, so it has no pendant and cannot appear in a pendant count. Five
+  strands, each a run of small links, hanging at five different depths and cascading rather than standing in
+  a row. The block doc's own measured read of the same day already had five, which is the check that caught
+  it. **Haft clusters: five**, on a haft running y 540 to the butt at
+  1065: y 555 (0.04, sitting inside the collar spikes at the socket), y 670 (0.24), y 810 (0.51), y 895
+  (0.69), y 975 (0.83). The block doc's earlier read of four skipped the 0.51 one. Uneven spacing, tightening toward the butt. The socket cluster is buried in the
+  collar's own spikes, so a count of five down a haft with four clear stations is a count with nowhere to
+  put the fifth: the first one has to be named as being in the collar. A drawing asked for five clusters and
+  five strands came back with four of each, which is what an unfitted count produces.
 - **Haft, top to bottom.** Dark red-black shaft carrying five spiked star clusters with glowing red
   cores, spaced roughly a hand apart down its length, one of them at the butt end.
 - **Ferrule.** The lowest cluster: a spiked star with a red core and a tapering point below it.

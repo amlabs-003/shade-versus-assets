@@ -176,7 +176,26 @@ Second clean case on a drawing, alongside the removal rule. The bare count of fi
 
 So a count on a regular feature is worth stating once, and it needs a second, structural sentence that puts the feature in a relation the drawing has to satisfy. The count alone asks the model to keep a tally; the structure gives it something to build, and the tally follows. A negative ("five, not four") is the last resort, not the first.
 
-(The count itself still came back short in the accepted master: four clusters. The structure held and the number did not. Recorded as a known deviation rather than drawn again.)
+(The count itself still came back short in the accepted master: four clusters. The structure held and the number did not. Recorded as a known deviation rather than drawn again. Measured against the reference afterwards, the number was unfitted rather than wrong: five clusters exist, but the first is inside the collar, so there were only four stations a drawing could find. See the rule below.)
+
+### A count that cannot fit is a count that will be dropped
+
+General, and the third case of the same shape. Five clusters written down a haft that has four clear stations
+between the collar and the butt is a number the drawing cannot satisfy, so the drawing satisfies four. The
+reference itself has five, but the fifth sits inside the collar spikes at the socket, where a model counting
+free-standing features will never see it. Name the placement and the count follows; name only the count and
+the model finds a number it can fit. Two draws came back with four clusters and four chain strands against a
+block asking five of each, and the chains were the block being wrong outright: the reference has four, at four
+staggered depths.
+
+The same fault, from the other side, in the teeth. The block said "each tooth a third to a half of the blade's
+width", which was written from the two long teeth and applied to all five. A serration is exactly the figure
+that satisfies that sentence, so two draws failed from opposite sides of the same error, one with streamers
+and one with 184 teeth, before anyone measured the reference: five teeth at 0.06, 0.39, 0.49, 0.56 and 0.73 of
+the edge, 8, 7, 25, 7 and 39 px proud, which is a tenth of the blade's width for most of them and a third to a
+half for the two long ones. A count or a proportion that was written from the two examples that stood out is a
+description of those two, not of the feature, and the model will generalise it to the whole feature and give
+you the thing the sentence literally describes.
 
 ### A proportion is a number or it is nothing
 

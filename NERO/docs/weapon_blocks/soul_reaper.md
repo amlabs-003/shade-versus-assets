@@ -185,6 +185,14 @@ Counted by eye on `NERO/reference/weapons/w_soul_reaper.jpg` at 2x and on a crop
 knot of short thorn spikes round a glowing red centre. Earlier text here said the haft was plain with no
 barbs or hooks; that contradicted the reference and is withdrawn.
 
+Correction, same day, after a row-by-row glow profile over x 270-540 on the full sheet: the four-item list
+above missed one. There are **five** clusters on the haft, at y 555, 670, 810, 895 and 975 of 1065, which
+is 0.52, 0.63, 0.76, 0.84 and 0.92 of the image height. The read that found four skipped 0.76. The first
+of the five sits at the socket where the haft meets the blade, in among the collar spikes, and the four
+below it are clear of the collar, so a count of five written without that placement is a count with only
+four stations a drawing can find. The block now states the placement. Crops: `NERO/docs/reference_crops/
+ref_haft_3x.png` and `ref_full_50grid.png`.
+
 ## Chain strands and pendants, counted from the reference (2026-12-09)
 
 Method: 3x crops of `w_soul_reaper.jpg` (the crown-to-upper-haft crop is saved beside this file as
@@ -197,3 +205,9 @@ star with a ring link above and a long tapering spike below, red and black. The 
 named in earlier versions of this block do not exist; they were how the two large pendants read at a
 distance. Where two chain strands run as a V into one pendant the strand count is soft by one; five is
 the number the crops support.
+
+Confirmed the same day from the other side, which is the useful part. A second count at 4x over x 95-325,
+y 235-530 found four **pendants** at x 255/y 285, x 200/y 340, x 265/y 425 and x 290/y 505, and read that
+as four strands. It is not: the fifth strand carries two small star ornaments and ends in a point, so it
+has no pendant to count, and a count of pendants is one short of a count of strands by construction. The
+crops support five strands. Crop: `NERO/docs/reference_crops/ref_head_4x.png`.
