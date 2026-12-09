@@ -426,8 +426,75 @@
       "row_scale_spread": "0.0%, one row group",
       "scale_provisional": true,
       "scale_derivation": "target_figure_height 804 is computed, not chosen: it is the largest height at which every frame in every family fits a 1024 cell inside a 20 px margin, and the frame that sets it is void_spear's widest, content 1229 against a standing body of 1005, which gives 804. This replaces 872, which was published and reverted: 872 used void_spear's tallest body of 1116, but all eight of that family's tallest bodies are attack extensions, so it was the tallest extended body rather than the tallest standing one, and at 872 void_spear's characters came out quietly smaller than the library while every gate passed. The corrected curve shows the knee at 804: void_spear costs nothing up to it and 20 frames at 850, while soul_reaper's bill falls slowly below it (21 at 804, 11 at 700). family_figure_height is the family's tallest standing body height, head to feet, weapon above the head excluded, measured with figure_box, a row-mass measure whose content-above-crown gap runs from 72 px on doom_axe to 279 on soul_reaper. Not the alpha box, not a mean, not the median. The fit is absolute and not a ratio: content extent in raw pixels times the family scale against 984, never a per-frame ratio over that frame's own body height. Dead end recorded: a head-width normaliser was built and refined once and abandoned. Max row count in the top tenth gave spreads of 97 to 138 percent; the refined version (widest contiguous run not touching the image edge, with a square-box check) gave width/height ratios of 1.63 to 2.04 on the tidiest family, which is shoulders and hair rather than a skull. The per-row scale spread is reported and does not gate. A separate check by the spear lane, bottom-aligning all 24 void_spear raws on a sole line at 900 raw px, shows the spear and head constant across frames with only the crowns moving, so the body spread is crouch and leg spread rather than rescaling. Provisional until the first family is re-cut and measured.",
-      "status": "shared",
-      "reason": "not moved yet; uses the per-animation stance in limb_spec.py"
+      "status": "own",
+      "reason": "the brief is one-handed and the reference does not contradict it: PROMPT 09 of the brief says one hand grips the handle with the free hand balancing and defending, and the region read of w_shadow_blade.jpg says the hilt rod is long enough to be held in one or two hands rather than a short grip. Two hands is therefore allowed by the reference and required by nothing, and one hand is required by the brief, so the family is one-handed. Only hands=1 is recorded here: haft, weapon-head path and floor still come from the shared per-animation table, and the far arm still runs the near arm's shoulder and elbow curves, which is the remaining debt in this entry rather than a decision. The free hand is described as free in the limb line and is not given its own position.",
+      "animations": {
+        "IDLE": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "WALK": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "RUN": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "BLOCK": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "HIT": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "ATTACK_1": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "ATTACK_2": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "SPECIAL_ATTACK": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "JUMP": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "FALL": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "GET_UP": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "DEATH": {
+          "values": {
+            "hands": 1
+          }
+        },
+        "VICTORY": {
+          "values": {
+            "hands": 1
+          }
+        }
+      }
     },
     "twin_fangs": {
       "family_scale": 0.8138,
