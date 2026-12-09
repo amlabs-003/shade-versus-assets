@@ -95,6 +95,11 @@ the brief's 640 frames (8 families x 80), and the numerator should be 206, becau
 sheet is not a second row of the library: it is a previous attempt at the same row, and counting it
 inflates completion by 1.9 points of the brief. For "what has ever been drawn", 218 is the number.
 
+Confirmed by row name, which is what the earlier inference was missing. The 29 shadow_blade raw
+files that belong to no shipped row are five animations with no sheet at all: ATTACK_1 6, ATTACK_2 8,
+RUN 8, HIT 3, BLOCK 4. They contribute nothing to either total. The whole 12 frame gap is the two
+doom_axe IDLE sheets above.
+
 **Rule that follows: a row is rebuildable only from the raw set matching its sheet version.** For
 doom_axe IDLE that means v03's sheet comes from `IDLE_v03_f01..06.png` and not from the v02 set
 sitting beside it, and the v01 and v02 sheets have no raw set of their own at all.

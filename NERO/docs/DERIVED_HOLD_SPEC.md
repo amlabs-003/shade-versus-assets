@@ -38,32 +38,12 @@ Two parameters, one per row, both derived from the master rather than chosen:
   mask, weapon excluded. If the clamp to `[0.003, 0.006]` binds, report it and stop: a travel
   outside 2 to 4 px is not shipped silently.
 
-The crown measure is not the alpha box, and this master shows why. On `master_shadow_blade.png` the
-alpha box runs y 68 to 968, so its top is 900 px above the baseline, but that top is the blade, not
-the crown: an amplitude taken from it, `3 / 900 = 0.00333`, would move the head less than the blade
-and understate the travel. The crown has to come from the same weapon-removed body mask the row
-bands are measured on, and that function currently raises on this master
-(`band_motion.body_mask` fails with a ragged-array ValueError). So the builder is blocked on that
-one function rather than free to substitute the alpha box for it. Nothing here is a workaround: the
-crown is either measured on the body or the row waits.
-
-Per frame `i` of `N`, with phase `p = (i - 1) / (N - 1)` for `i = 1..N`:
-
-    s(i)  = 1 + a * (1 - cos(2*pi*p)) / 2
-    dy(i) = 0
-
-Each cell is the master scaled by `s(i)` **about the support point**, that is about
-`(x_sole, 968)` where `x_sole` is the x centroid of the sole contact band, with `dy` fixed at zero.
-Scaling about the sole rather than translating the figure is what keeps the feet planted while the
-crown rises: a translation would slide the ground contact off the baseline and the pivots check
-would be right to flag it.
-
-Consequences of that choice, all of them wanted: the sole row stays at 968 on every frame; the
-crown travel is exactly `a * (968 - crown_y)`, maximum at `p = 0.5`; there is one direction change
-across the row; and the horizontal spread is `a * width`, under 0.6 percent, which is below the
-measured repeatability floor and does not move a band centroid materially.
-
-One resample per cell, from the master. Never resample a resampled cell.
+The crown is measured on the weapon-removed body mask, `band_motion.body_mask(a, family=...)`, which
+returns a `(mask, note)` pair rather than a bare array: read element 0. On `master_shadow_blade.png`
+it gives crown y 68 and sole y 968, so the crown is 900 px above the baseline and the amplitude for a
+3 px travel is `3 / 900 = 0.00333`, inside the 0.3 to 0.6 percent band. On this master the body crown
+and the alpha top coincide at 68, which is a fact about the pose, not a rule: a family whose weapon
+rises above the crown will differ, and the body mask is what settles it.
 
 ## 4. The endpoints
 
@@ -111,8 +91,9 @@ Proposed `NERO/tools/derive_hold.py`, and it writes, never draws:
 ## 7. Known failure modes
 
 A wrong master, which a derived row cannot reveal. A crown taken off the alpha box instead of the
-body, which silently under-moves the head. `band_motion.body_mask` raising on a real master, which
-blocks the build rather than being routed around. A master whose weapon is not the family's, which
+body, which silently under-moves the head on a family whose weapon rises above the crown. Reading
+`body_mask`'s return value as an array when it is a `(mask, note)` pair, which raises inside whatever
+consumes it rather than in `body_mask` itself. A master whose weapon is not the family's, which
 makes the row weapon-generic while every number passes. A clamp that binds and is not reported. And
 provenance that is claimed but absent: `void_spear` IDLE is the one derived row in the tree today and
 it has no `.provenance.json` sidecar at all, so nothing in the repository records which master it
