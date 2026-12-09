@@ -56,3 +56,21 @@ whether it can carry a specific weapon on its own.
   approach needs rethinking before eight blocks are written.
 
 No master is promoted from this test. It tests the block, not the drawing.
+
+## The reporting order, fixed
+
+Every report on a weapon goes through it in this order and says a line for each, so a part cannot be
+skipped without the omission being visible in the report itself:
+
+1. blade or head
+2. spine
+3. crown or socket
+4. haft, top to bottom
+5. ferrule
+6. chains
+7. charms
+8. ribbons
+9. glow
+
+The two soul_reaper misses that led to this both sat in step 4, because the read covered the part named in the
+question and not the whole object.
