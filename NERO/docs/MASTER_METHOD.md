@@ -178,6 +178,23 @@ So a count on a regular feature is worth stating once, and it needs a second, st
 
 (The count itself still came back short in the accepted master: four clusters. The structure held and the number did not. Recorded as a known deviation rather than drawn again. Measured against the reference afterwards, the number was unfitted rather than wrong: five clusters exist, but the first is inside the collar, so there were only four stations a drawing could find. See the rule below.)
 
+### A prompt that gets one feature right at the cost of another is full
+
+The first conclusion on this project that is about a whole prompt rather than about a sentence in it. Four
+soul_reaper draws in order, as main read them: streamers coming off the blade; then a serration; then five
+teeth in the wrong places with the haft intact; then five teeth in the wrong places with the haft gone.
+
+Each draw satisfies a different subset. That is not four bad clauses, it is a prompt at its capacity: a model
+holds a certain number of simultaneous structural constraints, and this prompt now carries more than that, so
+every fix displaces something else. The haft did not get worse because the haft clause got worse. It got worse
+because the teeth clause got stronger and something had to give. The star motif even survived the loss: five
+clusters went off the shaft and nine pendants appeared on the chains, so the model kept the motif and moved it.
+
+So the fix for a full prompt is fewer clauses, not better ones. When a draw trades one feature for another,
+adding the next structural sentence buys that feature at the price of whichever one is weakest, and the
+weakest one is now the haft you have just stopped watching. The move is to cut the prompt back to the features
+that make the weapon identifiable, state those as structure, and leave secondary placement free.
+
 ### A count that cannot fit is a count that will be dropped
 
 General, and the third case of the same shape. Five clusters written down a haft that has four clear stations

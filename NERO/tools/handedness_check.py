@@ -71,7 +71,7 @@ def glow_mask(a, fam=None):
         return (B >= 170) & (G >= 140) & (B >= R - 20) & ((a.max(axis=2) - a.min(axis=2)) >= 30)
     raise SystemExit("handedness_check: no glow colour recorded for family %r. Its lit edge colour has to "
                      "come off the block before this measure can read the blade's side." % fam)
-MIN_BLADE_W = 200
+MIN_BLADE_EXTENT = 200   # along the band's own long axis, not its width: a vertical blade is narrow and tall
 MIN_FIG_H = 300
 REACH_RATIO = 1.3
 
@@ -106,18 +106,25 @@ def measure(path, fam=None):
         if sl is None:
             continue
         bw = sl[1].stop - sl[1].start
-        if bw < MIN_BLADE_W:
+        bh = sl[0].stop - sl[0].start
+        # The floor is on the band's extent along its OWN long axis, not on its width. A blade held vertically
+        # has a lit edge 137 px wide and 634 px tall, and a width floor refused it while the reaches were
+        # unambiguous: the floor was measuring the wrong dimension, not finding a bad drawing. A band's
+        # length is what says it is a blade; its width says only which way the blade happens to point.
+        extent = max(bw, bh)
+        if extent < MIN_BLADE_EXTENT:
             continue
         comp = rlab[sl] == i
         size = int(comp.sum())
-        # Widest wins, not largest: the blade's lit edge is the widest lit feature on the sheet, and on a
-        # draw whose sweep runs from the upper right down past the mid-line its centroid sits below
-        # mid-height, so a vertical band rejected exactly the blade it was meant to find.
-        if best is None or bw > best[4]:
-            best = (size, sl[1].start, sl[1].stop, bw, bw)
+        # Longest extent wins, not largest: the blade's lit edge is the longest lit feature on the sheet, and
+        # on a draw whose sweep runs from the upper right down past the mid-line its centroid sits below
+        # mid-height, so a horizontal test rejected exactly the blade it was meant to find.
+        if best is None or extent > best[4]:
+            best = (size, sl[1].start, sl[1].stop, bw, extent, bw, bh)
     if best is None:
-        return {"refused": "no lit blade edge %d px wide or wider in this frame" % MIN_BLADE_W}
-    size, gx0, gx1, glow_w = best[0], best[1], best[2], best[3]
+        return {"refused": "no lit blade edge with an extent of %d px or more along either axis in this frame" % MIN_BLADE_EXTENT}
+    size, gx0, gx1, glow_w, extent = best[0], best[1], best[2], best[3], best[4]
+    glow_h = best[6]
     left_reach = body_axis - gx0
     right_reach = gx1 - body_axis
     fig_w = xs.max() - xs.min()
@@ -128,6 +135,8 @@ def measure(path, fam=None):
         "body_axis_x": round(body_axis, 1),
         "glow_x": "%d-%d" % (gx0, gx1),
         "glow_w": glow_w,
+        "glow_h": glow_h,
+        "glow_extent_axis": "vertical" if glow_h > glow_w else "horizontal",
         "glow_px": size,
         "left_reach": round(left_reach, 1),
         "right_reach": round(right_reach, 1),

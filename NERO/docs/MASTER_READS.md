@@ -235,3 +235,46 @@ The draw was made from f560e3d2, which predates these corrections, so it is judg
 | frame | whole figure and whole weapon inside the frame with margin | 1600x1600, margins 88/134/32/26 | agrees, square this draw |
 
 What the twelve draws come to, on the record rather than as a verdict: each attempt satisfied a different subset of a prompt that grew to 11762 characters, and this one traded the haft for the teeth. That is a prompt at capacity. The next family's prompt is expected to be much shorter, and the measure of it is whether it converges in one or two draws rather than twelve.
+
+## Accepted master: soul_reaper, draw c6704d9d, prompt commit f560e3d2
+
+**Accepted by main 2026-12-09 13:24. Gate only, not clean.** The acceptance is for the weapon's identity, which
+this draw has and no earlier one did: a solid crescent whose outer edge runs unbroken from socket to tip, with
+five teeth standing on that edge and no serration. Drawing on this family stops here.
+
+Raw: `NERO/raws/soul_reaper/MASTER/paste_f560e3d2/01_raw.png`. Gate PASS, margins 88/134/32/26 px, 3
+components, one 33 px speck at [299,913,306,920] whitened in the clean copy. Handedness PASS, blade right,
+which is the declared side.
+
+The deviations, in full and not as a summary:
+
+1. **Teeth, distribution.** Five teeth, which is the reference's count, and the count is not the deviation.
+   Positions 0.15, 0.24, 0.36, 0.48 and 0.59 of the edge, against the reference's 0.06, 0.39, 0.49, 0.56 and
+   0.73. Heights 0.34, 0.20, 0.28, 0.23 and 0.19 of the blade width at each station, against a reference of two
+   about half a blade width and three about a tenth. So this is one evenly spaced row of five similar backward
+   hooks sitting in the first 59 percent of the edge, where the reference is two long teeth among three short
+   ones, unevenly spaced, out to 0.73 with the last quarter of the edge smooth.
+2. **Haft clusters: none.** Zero spiked star clusters anywhere on the haft, against the block's five. The haft
+   is a plain black shaft with crimson ribbon wrapped along it.
+3. **Counter-blade crescent at the butt, not at the socket.** The large crescent that the block puts left of the
+   socket appears at the butt end as a hook opening down and right. The ferrule is that crescent, not a
+   tapering point below the lowest cluster.
+4. **Chains hang from the socket and from strands along the haft, not from the crown.** Pendant shape agrees:
+   a four-pointed spiked star with a ring link above and one long tapering spike below.
+5. **Nine star pendants**, against the block's five strands, four of which end in a pendant and one in a point.
+   The pendant count is a visual count on gridded crops, not a measurement.
+
+In one line, because it is the shape of the whole failure: **the star motif migrated from the shaft onto the
+chains.** The haft lost its five clusters and the chains gained nine pendants, so the weapon still reads as
+starred, just in the wrong place. That is what a full prompt does: it keeps the motif and moves it.
+
+### Handedness on this draw: the floor was wrong, the drawing was not
+
+The tool refused this master before acceptance: the widest lit-edge component is 137 px wide against a 200 px
+floor. The band is 137 px wide and 634 px tall, and the reaches were unambiguous (axis x 807, glow x
+1204-1341, left reach -397, right reach 534, blade right of the axis). A width floor is a horizontal test, so
+it refuses any blade held vertically, and the fix is not a retune of the number: the floor now reads the
+band's extent along its own long axis (`MIN_BLADE_EXTENT`, 200 px along either axis), and the tool records
+which axis it used. Checked against the same run before the change: soul_reaper's verdict went from REFUSED to
+PASS, every older master still measures on the right and none of them was rebuilt, and doom_axe was already
+UNTESTABLE for the same reason before the change, so nothing was retro-failed and nothing was tuned to pass.
