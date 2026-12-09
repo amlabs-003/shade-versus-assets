@@ -38,6 +38,7 @@ composer length is read back and must be about 4900 characters, and only then is
 | shadow_blade | DEATH | 6 of 6 | `NERO/raws/shadow_blade/DEATH/01..06_raw.webp` and `.png` | redrawn from the PROGRESSION prompt with the weapon lock; the earlier raws at these paths were replaced |
 | shadow_blade | VICTORY | 6 of 6 | `NERO/raws/shadow_blade/VICTORY/01..06_raw.webp` and `.png` | drawn from the PROGRESSION prompts |
 
+| soul_reaper | BLOCK | 4 of 4 | `NERO/raws/soul_reaper/BLOCK/01..04_raw.webp` and `.png` | redrawn on the reference method, BLOCK prompts unchanged as the stance test |
 | soul_reaper | VICTORY | 6 of 6 | `NERO/raws/soul_reaper/VICTORY/01..06_raw.webp` and `.png` | redrawn on the reference method; frame 01 prompt-only, 02..06 drawn with 01 attached |
 
 Every frame came back 1600x1600, RGB, no alpha channel: the background is white and has to be keyed
