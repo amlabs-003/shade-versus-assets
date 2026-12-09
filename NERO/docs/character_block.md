@@ -108,20 +108,30 @@ correction. It cannot yet, and the reason is the definition rather than the draw
 What is not in doubt is the direction: the spec's 0.134 comes from one master, and the form sheet's
 head is visibly wider than that. The figure is what is in doubt.
 
-Second observation, 2026-12-09: the profile draw 2 build screen
-(`NERO/docs/MASTER_READS.md`, `NERO/raws/forms/base_side/paste_e32e10b6`) reads head_width 0.165 against
-this file's 0.134, +23.1 percent, and head_height 0.150 against 0.175, -14.3 percent, on a full-body
-1600 px frame. It was taken by `character_drift.py`, so it uses the definitions above and it does read a
-head on a full-body frame; the 521 px result recorded above was a hand implementation of the same
-definition over a body mask, and the difference between them is the mask, not the definition.
+Five sheets of one character, one instrument, 2026-12-09. `character_drift.py` on every front and
+profile sheet drawn so far, each reading the same two definitions above:
 
-The two width observations agree: 0.165 from the profile draw, 0.166 from the crop read of the front
-form sheet. Two independent measurements that agree with each other and disagree with the baseline are
-the case this file already names as the one that makes the baseline the outlier. It has not been acted
-on, because main ruled on 2026-12-09 that the baseline stays until the head is measured properly, and a
-build screen is not that measurement. The heights do not agree with each other in the same way: 0.150
-from the build screen is head plus neck, 0.142 from the crop is top of hair to jaw, and neither is
-comparable to 0.175 without one definition being chosen first.
+| sheet | head width | head height |
+| --- | --- | --- |
+| front draw 1 `paste_1cd86986` | 0.166 | 0.198 |
+| front draw 4 `paste_c1e0121a`, the placed front sheet | 0.131 | 0.184 |
+| profile draw 1 `paste_992c7a28` | 0.165 | 0.150 |
+| profile draw 2 `paste_e32e10b6`, the placed side form | 0.239 | 0.150 |
+| profile draw 3 `paste_6fdefc17` | 0.160 | 0.226 |
+| this file's baseline | 0.134 | 0.175 |
+
+That is the answer to the question this section opened with, and it is not the answer I first wrote here.
+The head width reads 0.131 to 0.239 on one character with one instrument, a spread of 1.8 times, so it
+is not measuring the build: it is the widest row inside the top 12 percent of body height, which is a
+silhouette band, and in profile the hair mass fills that band. The two readings that agree, 0.165 and
+0.166, are one profile sheet and one front sheet, and with the other three at 0.131, 0.160 and 0.239
+that agreement is coincidence. A measure that agrees with the number you already have is not evidence,
+and I recorded it as evidence before running the other three. Head height has the same problem over a
+smaller range, 0.150 to 0.226.
+
+So the baseline is not shown to be the outlier and the head stays open for the plainer reason: neither
+head definition is a build measure across views, so no number from them can be a spec. Nothing here
+changes the baseline, and no prompt asks for a different head.
 
 To close it: give the head one definition that works on a full-body frame, with the hair bulge
 rejected, then measure the form sheet and the war_hammer master with that one definition and record
