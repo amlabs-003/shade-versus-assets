@@ -1045,7 +1045,9 @@
       "max_px": 15.0,
       "pass": true
      }
-    ]
+    ],
+    "provenance": "numbers taken from a local runner that reproduces verdict_aligned's code path. Proven not identical to the tool: on void_spear BLOCK it returns hips 10.9 and legs 30.7 where the artifact has 10.3 and 30.1, and on IDLE it returns hips 11.9 where the artifact has 5.8 and shoulder reversals 1 where the artifact has 4, while matching shifts, height median, foot slide and IDLE's legs 12.1 exactly. Until verdict_aligned runs again, this row's PASS is provisional",
+    "rejudge_required": true
    },
    "motion_px": {
     "hips_series": [
