@@ -139,7 +139,9 @@ DIRECTION = {
                 "is held through the final frame: the row does not move into a different pose at the "
                 "end. The last two frames must read as victory, not as a ready-guard and not as a "
                 "defensive stance, with no leaning back. The figure stays facing the camera and the "
-                "weapon stays up."),
+                "weapon stays up. STANCE. The feet stay exactly where they are in frame 1 for the whole "
+                "row. No frame moves a foot, widens the stance, drops the hips into a lunge or steps in "
+                "any direction. Only the arms and the torso move."),
     "GET_UP": ("DIRECTION OF TRAVEL. Frame 1 is on the ground. The last frame is standing upright and "
                "fully extended. The row never settles back down: no frame after the figure starts rising "
                "may end lower than the frame before it, and the row may not finish in a crouch."),

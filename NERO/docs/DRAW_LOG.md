@@ -53,6 +53,17 @@ at frame 4. The canvas held at 1600x1600 across all six, where prompt-only had w
 tall portrait. Cost: about 2.2 minutes a frame against 1.5 prompt-only, because the first fill after an
 attachment comes back short (~1100 characters) and has to be cleared and refilled once.
 
+**The reference and the prompt do different jobs.** The A/B test showed the attached reference holds who
+the character is. This row showed it does not hold where the feet are: with a big change of pose the
+stance opened up and by frame 4 the row had dropped into a wide low lunge between two upright frames,
+which is the opposite of a peak reached and held. So the division of labour is now the rule: the reference
+carries identity, armour, weapon material and rim light; the prompt has to carry where the feet are. Every
+direction block that describes a row's travel now states its stance explicitly, and the VICTORY block
+carries the same stance clause across all eight families: the feet stay where they are in frame 1 for the
+whole row and only the arms and torso move. BLOCK keeps its own existing wording (feet do not move), which
+makes it the test of whether a stance clause can hold a stance. soul_reaper VICTORY was redrawn with the
+stance clause in place.
+
 ## Deviations from the brief, recorded so the assembly lane is not surprised
 
 **Canvas is 1600x1600, not 1376x1824.** Every frame this route has returned on 2026-12-09 came back
