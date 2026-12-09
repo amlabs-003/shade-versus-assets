@@ -22,7 +22,13 @@ Everything is recorded next to the strip: the source file and its hash, the thre
 and the applied pixel numbers per cell. Change a number and re-run; nothing is redrawn.
 
 The sole is pinned to the baseline on every cell, so the feet cannot float, and each cell is centred on
-its own content box, so the widening happens about the same axis in every cell. The clip gate is the
+its own content box, so the widening happens about the same axis in every cell.
+
+Main's ruling, 2026-12-09: a delivered held row is the uniform method. A knee-led variant that shortens
+the shin more than the torso was measured on the same frame and passes the gate, and it is a warp, so it
+is not delivered: every cell of a delivered row is a resample of the same pixels. The numbers in
+NERO/docs/BLOCK_DERIVATION.md are Muse's starting range, not a limit; main asked for a stronger peak on
+2026-12-09 and got one. The clip gate is the
 builder's: the widest cell must fit 1024 minus two margins, and content may not touch a cell edge.
 """
 import argparse
@@ -206,10 +212,14 @@ def main():
     ap.add_argument("--params-out", default=None)
     ap.add_argument("--scale", type=float, default=None,
                     help="override the family scale recorded in the stance manifest")
-    ap.add_argument("--uniform", action="store_true",
-                    help="the BLOCK_DERIVATION.md method: one uniform scale per axis over the whole "
+    ap.add_argument("--uniform", action="store_true", default=True,
+                    help="the delivered method (default): one uniform scale per axis over the whole "
                          "layer, vertical anchored on the sole, horizontal on the figure centre, with "
                          "compress + drop taken as the single vertical amount")
+    ap.add_argument("--ramped", action="store_true",
+                    help="the knee-led warp: measured, and ruled out by main on 2026-12-09. Every cell "
+                         "of a delivered held row must be a resample of the same pixels, and this mode "
+                         "warps them. Kept only so the comparison can be reproduced; do not deliver it")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -257,10 +267,10 @@ def main():
         drop_px = a.drop * H * f
         comp_px = a.compress * H * f
         wid = a.widen * f
-        if a.uniform:
-            cell = remap_uniform(sub, drop_px + comp_px, wid)
-        else:
+        if a.ramped:
             cell = remap(sub, drop_px, comp_px, wid, a.hip_fraction, a.ankle_fraction)
+        else:
+            cell = remap_uniform(sub, drop_px + comp_px, wid)
         cim = Image.fromarray(cell)
         w = max(1, int(round(cim.width * scale)))
         h = max(1, int(round(cim.height * scale)))
@@ -284,8 +294,9 @@ def main():
     params = {"family": a.family, "anim": a.anim, "derived_from": a.base,
               "derived_from_sha256": hashlib.sha256(open(a.base, "rb").read()).hexdigest(),
               "keying": how, "frames": a.frames,
-              "method": ("uniform whole-layer scale per BLOCK_DERIVATION.md" if a.uniform
-                         else "three-segment vertical with the foot carried through, ramped widening"),
+              "method": ("three-segment vertical with the foot carried through, ramped widening "
+                         "(RULED OUT by main 2026-12-09, do not deliver)" if a.ramped
+                         else "uniform whole-layer scale per BLOCK_DERIVATION.md"),
               "params": {"compress": a.compress, "drop": a.drop, "widen": a.widen,
                          "arc": arc, "hip_fraction": a.hip_fraction,
                          "ankle_fraction": a.ankle_fraction},
