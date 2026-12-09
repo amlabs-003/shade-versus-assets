@@ -235,6 +235,33 @@ def class_limits(cls):
     return out
 
 
+def _missing_paths(data):
+    """Rows whose key names a sheet that is not in the tree and that do not declare the absence."""
+    bad = []
+    for key, rec in data.get("rows", {}).items():
+        fam = rec.get("family") or ""
+        if os.path.exists(os.path.join(ROOT, "NERO/anim", fam, key)):
+            continue
+        if rec.get("reason_code") == "no_frames" or rec.get("sheet_absent"):
+            continue
+        bad.append(key)
+    return bad
+
+
+def _write(data):
+    """Write the governing artifact, refusing any record that disagrees with the tree.
+
+    Dropping a stale key fixes one case; this fixes the class, because whatever the cache holds, the
+    artifact cannot name a path that is not there unless the row says the absence out loud.
+    """
+    bad = _missing_paths(data)
+    if bad:
+        raise SystemExit("refusing to write %s: %d row(s) name a sheet that does not exist in the tree and "
+                         "do not declare it absent: %s" % (OUT, len(bad), ", ".join(sorted(bad)[:8])))
+    json.dump(data, open(OUT, "w"), indent=1)
+    json.dump({"rows": data["rows"]}, open(CACHE, "w"), indent=1)
+
+
 def main(families):
     rows = {}
     for src in (OUT, CACHE):
@@ -245,6 +272,19 @@ def main(families):
                 got = None
             if isinstance(got, dict):
                 rows.update(got)
+    # a key whose sheet is no longer in the tree is retired here rather than carried, so a regeneration
+    # cannot restore a path that is gone. The record of what it scored is kept under retired_paths.
+    retired = {}
+    for key in list(rows):
+        rec = rows[key]
+        fam = rec.get("family") or ""
+        if rec.get("reason_code") == "no_frames":
+            continue
+        if not os.path.exists(os.path.join(ROOT, "NERO/anim", fam, key)):
+            retired[key] = {"was_result": rec.get("result"),
+                            "why": "the sheet this key names is not in the tree; dropped on regeneration"}
+            del rows[key]
+            print("retired %s (%s): sheet not in the tree" % (key, rec.get("result")), flush=True)
     # rows measured before the display fields existed keep their numbers and gain the fields here, so a
     # resumed regeneration does not leave half the artifact without the class limits a reader needs
     for name, rec in USER_ACCEPTED.items():
@@ -261,6 +301,8 @@ def main(families):
             v["unjudged"] = v.get("unjudged_checks") or []
     data = header()
     data["rows"] = rows
+    if retired:
+        data["retired_paths"] = retired
     for p in sorted(glob.glob(os.path.join(ROOT, "NERO/anim/*/anim_*.png"))):
         n = os.path.basename(p)
         m = re.search(r"anim_([a-z_]+)_([A-Z_0-9]+)_(\d+)x1024_v(\d+)\.png", n)
@@ -286,8 +328,7 @@ def main(families):
                                "result": "unmeasurable", "reason_code": code, "reason": why,
                                "class": BM.row_class(anim), "passes": None,
                                "unjudged_checks": ["row"]}
-            json.dump(data, open(OUT, "w"), indent=1)
-            json.dump({"rows": data["rows"]}, open(CACHE, "w"), indent=1)
+            _write(data)
             print(f"{family:12s} {anim:14s} {k:2d}f UNMEASURABLE {code}: {why[:90]}", flush=True)
             continue
         v = r["verdict"]
@@ -327,9 +368,16 @@ def main(families):
             # a check that exists is judged; anything recorded but not judged is named here so a large
             # number on a passing row is visibly not a verdict on that number
             "unjudged": v.get("unjudged_checks") or [],
+            # the box the bands were measured against, carried out of judge() so a reader can tell a
+            # measured figure box from an assumed one: the band-position check compares the band frame
+            # against the row's own box, so a wrong box passes it and this is the input it cannot verify
+            "box_mode": v.get("box_mode"),
+            "figure_box": {"recorded": v.get("box_mode") is not None,
+                           "source": ("box_mode carried out of band_motion.judge(): " + str(v.get("box_mode"))
+                                      if v.get("box_mode") else
+                                      "not recorded by this generation: judge() returned no box_mode")},
         }
-        json.dump(data, open(OUT, "w"), indent=1)
-        json.dump({"rows": data["rows"]}, open(CACHE, "w"), indent=1)
+        _write(data)
         print(f"{family:12s} {anim:14s} {k:2d}f {result.upper() if result != 'fail' else 'FAIL'} "
               f"hips {data['rows'][n]['hips']['worst_step_px']} legs {data['rows'][n]['legs']['worst_step_px']} "
               f"slide {v['foot_slide_px']}/{v['foot_slide_limit_px']}", flush=True)
