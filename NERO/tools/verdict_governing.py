@@ -17,8 +17,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import band_motion as BM
 
-OUT = os.path.join(ROOT, "NERO", "manifests", "motion_verdicts_2026-12-09_aligned.json")
-CACHE = "/tmp/governing_rows.json"
+OUT = os.path.join(ROOT, "NERO", "manifests", "motion_verdicts_governing_2026-12-09.json")
+CACHE = "/tmp/governing_rows_v2.json"
 
 
 def commit():
