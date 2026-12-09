@@ -189,18 +189,10 @@
         "why": "the user saw the RUN strip and the frames and accepted the row as drawn",
         "not_moved": "no limit moved, no frame redrawn, the governing table still fails this row"
       },
-      "frame_block": {
-        "1": "SCALE AND MARGIN, and it overrides any other size wording in this prompt: draw the figure slightly smaller\nthan a full-height frame so the weapon has room. The whole content of the image, from the highest point of\nthe weapon down to the lowest point of the boots, must keep at least 25 px of plain white above it and at\nleast 25 px of plain white below it. Nothing may touch or come near an edge."
-      },
-      "frame_framing": {
-        "1": "Framing: figure height about 890 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,\ncentred on x=512, the whole weapon inside the frame with margin."
-      },
-      "frame_height_px": {
-        "1": 890
-      },
-      "min_margin_px": {
-        "1": 25
-      }
+      "frame_block": {},
+      "frame_framing": {},
+      "frame_height_px": {},
+      "min_margin_px": {}
     },
     "FALL": {
       "frames": 4,
@@ -300,20 +292,13 @@
       "row_criterion": "A death row must actually go down. The brief asks for a death that goes down and stays down; a row whose body box neither descends nor changes height across the row is not a death at all, whatever its step and reversal numbers say. This is stated as direction of travel, not as a new pixel threshold, because the library has exactly two death rows and they are an order of magnitude apart in both quantities: soul_reaper DEATH, six frames, body box net 109.5 px down with the box height shrinking 215 px, which reads as a figure going down; void_spear DEATH, six frames, net 2.0 px and a height change of 6 px on an 860 px figure, which reads as a standing frame with a wobble. The settle must also not rise again: soul_reaper DEATH goes down 35.0, 37.0 and 33.5 px and then rises 25.5 px before dropping 29.5 px again, and that bounce inside the settle is a defect whatever the reversal limit says.",
       "redraw_reason": "the row does not go down: body box net 2.0 px and height change 6 px on an 860 px figure. The reversal check is the wrong question for this row and it is the one that fired: its steps are 5.0, -7.5, 9.5, -1.5 and -3.5 px against a 5.2 px deadband.",
       "frame_block": {
-        "1": "SCALE AND MARGIN, and it overrides any other size wording in this prompt: draw the figure slightly smaller\nthan a full-height frame so the spear has room. The whole content of the image, from the highest point of\nthe spear tip down to the lowest point of the boots, must keep at least 25 px of plain white above it and\nat least 25 px of plain white below it. Nothing may touch or come near an edge.",
         "6": "DOWN, NOT KNEELING, and this is the whole point of this frame: the row ends with him on the ground.\nThe hips are 40 degrees flexed and the knee 61 flexed, so the body is folded down onto the floor and the\ntorso is not propped up. The shoulder and the head sit low, close to the level of the ground, the upper\nbody slumped forward and down over the folded leg, the weight taken by the ground and not held up on a\nknee. Nothing stands him up: no upright back, no lifted chest, no head held high, no knee planted under\nhim with the torso vertical above it, no sitting back on the heels. He occupies about half the height in\nthe canvas that the standing frames of this row occupy, because he is down."
       },
       "frame_framing": {
-        "1": "Framing: the figure stands about 830 px tall measured head to feet, the soles of both feet on one level and\nno line drawn at them, centred on x=512, the whole weapon inside the frame with margin.",
-        "6": "Framing: the figure is down, so he is drawn about 430 to 480 px tall on the 1024 canvas, not the 890 px of a\nstanding frame; the lowest part of his body, not the soles, sits at y=968 and no line is drawn at it,\ncentred on x=512, the whole weapon inside the frame with margin."
+        "6": "Framing: the figure is down, so the share applies along his own length rather than to a standing height: the body and the weapon together fill about 70 percent of the canvas across their longest axis, which is about half the height a standing frame of this row occupies. The lowest part of his body, not the soles, sits at the level the standing frames put their soles, y=968, with no line drawn at it, centred on x=512, and the highest point of the content sits at least 20 px below the top edge of the 1024 canvas."
       },
-      "frame_height_px": {
-        "1": 830,
-        "6": 480
-      },
-      "min_margin_px": {
-        "1": 25
-      }
+      "frame_height_px": {},
+      "min_margin_px": {}
     },
     "VICTORY": {
       "class": "victory",
@@ -383,8 +368,8 @@
     }
   ],
   "note_fields": {
-    "frame_block": "A per-frame paragraph the builder emits verbatim above the framing line. It carries an instruction the row needs and the shared template cannot state: DEATH f01 and RUN f01 hold a size and margin rule (60 px and 25 px of plain white above and below), and DEATH f06 holds the body instruction that keeps the last frame on the floor instead of propped on a knee. It lives here rather than in the prompt file because a lane that edits a generated prompt loses the edit to the next rebuild: these three were written by hand in the prompt files and were overwritten exactly that way on 2026-12-10. The text is lifted verbatim from the files as committed at c1f5e325, where they were written.",
-    "frame_framing": "A per-frame replacement for the default framing line, for a frame whose figure is not standing at full height: DEATH f01 is drawn smaller than a full-height frame, RUN f01 about 890 px, and DEATH f06 is on the ground, so 'figure height 900 px' is false for all three. Same provenance as frame_block.",
+    "frame_block": "Per frame, a body or margin instruction that the standard paragraph does not carry. Only DEATH frame 6 uses it now, the DOWN, NOT KNEELING paragraph, kept verbatim. DEATH f01 and RUN f01 held a SCALE AND MARGIN block whose two jobs are now done by the standard SIZE paragraph (the figure at 70 percent of the canvas, which is the room the spear needs) and the ceiling line (at least 20 px of plain white below the top edge); both blocks were removed on 2026-12-10 rather than left arguing with the rule in the same prompt. Their verbatim text is still in git at c1f5e325, where it was written.",
+    "frame_framing": "Per frame, the whole Framing paragraph for a frame whose sizing is genuinely its own. Only DEATH frame 6 uses it now: a body on the floor is not a standing figure, so its share is stated along the body's own length and its lowest part, not its soles, sits at the baseline. Every other frame takes the standard SIZE paragraph and Framing paragraph from limb_spec.",
     "min_margin_px": "Per frame, the plain white floor the frame_block asks for above and below the whole content. It is a floor, not a target: the builder refuses to emit a frame whose declared frame_height_px plus this margin on both sides exceeds the 1024 canvas, and refuses when the frame_block's own stated number disagrees with this field, so the two cannot drift apart. 25 px is the lane's value. DEATH f01 carried 60 and that was too aggressive: RUN f01 came back at 881 against neighbours of 914 to 949 and had to be redrawn. At 25 px the pastes land at 938, 924 and 936 for DEATH f01, RUN f01 and FALL f01.",
     "frame_height_px": "Per frame, the height the frame's own Framing line states, as a number the builder can check against the canvas. DEATH f01 is 830 rather than the standing-frame height because the spear tip sits above the head and the whole content has to fit; DEATH f06 is 480 because he is down."
   }
