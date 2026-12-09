@@ -90,22 +90,36 @@ about 10,050. The read-back check is what catches a truncated paste, so it must 
 
 ## How the five are judged
 
-Per frame, with instruments that already exist:
+The build screen is not available for these frames, and the plan has to say so rather than quote a number it cannot
+stand behind.
 
-- `character_drift.py --frame twin_fangs:<raw>`: head width against 0.134, head height against 0.175, leg length
-  against 0.578, inside the block's 12 percent. The waist row is not quoted; it is known not to be the thing it claims
-  to be on these figures.
-- `head_box.py`: the head box in pixels against figure height, so a head that grows or shrinks across the five is a
-  number rather than an impression.
+- `character_drift.py` refuses a weapon frame as of `d9d7d6a9`. The weapon finder leaves a mask that is not the body:
+  on `NERO/raws/shadow_blade/JUMP/01_raw.png` it reported "weapon removed" and what it had removed was the head, while
+  keeping the figure's full height. No weapon frame gets a drift number until a finder mask is shown to be the body on
+  a weapon frame, recorded as evidence beside the frame.
+- Head width and head height are not build measures across views as of `30fb2f4e`: one character, one instrument, five
+  sheets read 0.131 to 0.239 in head width, because the definition is the widest row inside the top 12 percent of body
+  height and in profile the hair mass fills that band. So no head number from a frame is a spec and none is quoted here.
+- `head_box.py` is not a character instrument at all. It finds the weapon's head in a frame for the reference template
+  and the weapon gate. Naming it here as a head measure would have been a wrong instrument, which is the kind of thing
+  that reads as a number and is not one.
+
+What is left, and is enough to carry the question:
+
+- Rim consistency: the leftmost and rightmost ink edge colours of the figure, counted as rows. All five must agree with
+  each other. This is the measure that caught the mirrored rim between front draws 1 and 3, and it is the one number
+  here that has been validated against known answers on four sheets.
+- Palette, as populations rather than ratios: mean colour of the plate region, warm pixels for the gold fracture web,
+  violet pixels in the hair, and the two collar lining colours. These are counts of coloured pixels, so they compare
+  across poses where a silhouette ratio does not.
 - Identity tokens, counted per frame: gold fracture web present (warm pixels above zero), violet hair underlayer,
   collar lining red on one side and violet on the other, no bare skin, both hands on a grip, one weapon and no second
-  one, no ground line, no baked rim on the outer edge beyond the two rim colours.
-- Rim consistency: the leftmost and rightmost ink edge colours of the figure, as row counts. All five must agree with
-  each other. This is the measure that caught the mirrored rim between front draws 1 and 3.
+  one, no ground line, nothing touching an edge, and the ink component count so a floating fragment is a number.
 
-Across the five: the spread of head width, head height and leg length is the answer to "the same person five times".
-Five frames inside 12 percent of the block but with a head that varies 30 percent between frames is not the same person
-five times, even though every frame passes alone.
+The question the five frames answer is a recognition question, and after the two rulings above the honest position is
+that it is carried by the token counts, the palette populations, the rim edges and then the eye. The way to strengthen
+it is a body mask that is shown to be the body on a weapon frame, which is the stated condition for lifting the drift
+gate; until that exists, a build ratio across five weapon frames would be a number the instrument cannot back.
 
 The last call is not a number. Main takes the five to the user as a strip and his eye decides, because the question he
 asked was whether it reads as one character.
@@ -114,6 +128,9 @@ asked was whether it reads as one character.
 
 - All five hold: the route can produce a row frame by frame, and 744 frames is a budget question, not a feasibility
   question. Next step is a full row of six, then a row that loops.
+- All five hold except one: read the odd frame out before concluding anything. A single frame that swaps the rim or
+  drops the gold web is a sentence problem, and the five are cheap to repeat with one line changed; a single frame that
+  is a different character is the route failing.
 - Identity holds and the weapon drifts: a weapon lock question, not a character question, and it is answered in the
   block rather than by more draws.
 - Identity drifts: the route cannot do rows by independent sends, and the answer is a single sheet per row (a strip
