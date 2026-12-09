@@ -59,16 +59,39 @@ def figure_words(text):
     return sorted({m.group(1).lower() for m in re.finditer(BODY_WORDS, _strip_class_words(text), re.I)})
 
 
-def master_canvas():
+# A family whose master is not a single upright object states its own pose and canvas. twinblade is the first:
+# the user ruled on 2026-12-09 that its master is a dynamic pose with the chain extended, and a chain extended
+# sideways makes the canvas wider than it is tall, which prep_weapon_master derives from the object's own box.
+POSE = {
+    "twinblade": ("Composition: the weapon alone on a clean pure white studio background, caught in motion: the two "
+                  "crescent blades out in the air and the chain extended between them, the whole pair and the entire "
+                  "chain inside the frame. The sheet is the weapon by itself: one object made of two blades and the "
+                  "chain that joins them, white ground on all four sides, and nothing else in the image."),
+}
+CANVAS = {
+    "twinblade": ("Canvas: the frame follows the object, so it is wider than it is tall. The whole weapon, from its "
+                  "outermost point on every side, is inside the frame with clear margin on all four sides: nothing "
+                  "touches or crosses an edge, and the chain runs its full length inside the frame rather than off "
+                  "it, because a draw clipped at an edge has lost pixels that no fit can restore. One weapon and "
+                  "nothing else in the image: no second weapon, no duplicate blade, no loose blade, no stray piece "
+                  "anywhere off the object, and the chain attached to both blades at both ends."),
+}
+
+
+def master_canvas(fam=None):
     """The canvas clause for one object, which is why it is not canvas_clause()."""
+    if fam in CANVAS:
+        return CANVAS[fam]
     return ("Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is "
             "inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a "
             "draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the "
             "image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object.")
 
 
-def master_composition():
+def master_composition(fam=None):
     """The composition clause: what the sheet is, stated as a place rather than as a size."""
+    if fam in POSE:
+        return POSE[fam]
     return ("Composition: the weapon alone on a clean pure white studio background, upright and centred, composed "
             "the way its reference sheet is composed, with the whole weapon and its flame inside the frame. The "
             "sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the "
@@ -105,14 +128,14 @@ def render(fam):
     # The check reads the positive rendering clauses only. The object's own description and the "Never:" lists
     # are exempt as a class, because a prohibition names the words it forbids and a weapon's own material can be
     # described in body words ("wrapped cord grips", a gauntlet's closed knuckled hand) without asking for a body.
-    clauses = [master_composition(), master_canvas(), side]
+    clauses = [master_composition(fam), master_canvas(fam), side]
     text = "\n\n".join(x for x in [
         "NERO weapon master, one weapon only: %s" % WM.identity(fam),
         obj,
         glow,
         BAND_COLOUR.get(fam, ""),
-        master_composition(),
-        master_canvas(),
+        master_composition(fam),
+        master_canvas(fam),
         master_prohibition(),
         ("Side: %s" % side) if side else "",
         neg,

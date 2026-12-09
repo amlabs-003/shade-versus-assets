@@ -20,14 +20,13 @@
         }
       ],
       "decided_by": "the user, 2026-12-09, in his own words to main: two chained blades, one grip each, one blade in each hand, joined by a chain. He sent two pictures showing the construction and how the pair is held; both agree with w_twinblade_chained_blades.jpg. The brief's one-object construction was the deviation and the brief was corrected to the reference, not the drawing to the brief.",
-      "prompt_state": "no twinblade prompt is current: the 80 frame prompts and the 80 compact prompts were written under the brief's one-object reading and are void in void_rows_2026-12-09.json. Deciding the conflict does not make them current: they have to be regenerated from the corrected block, and nero_data.py still carries the brief's one-object grip and choreography strings until the two-object route is built.",
+      "prompt_state": "the 80 frame prompts and 80 compact prompts written under the brief's one-object reading are void in void_rows_2026-12-09.json and are being regenerated from the corrected block. The two-object route already exists and did not need building: weapon_model carries two objects on haft mounts joined by a connector with its own rule, grip_sentence states one hand on each short grip, and build_family_prompts routes twinblade through two_object.py, which writes two grips, two heads and no haft line. What was stale was nero_data's grip, class, tier and choreography strings and the master prompt's upright 1024x1024 composition clause, both corrected on 2026-12-09.",
       "decision": {
         "reading": "reference",
         "recorded": "2026-12-09, by main on the user's word; brief corrected in NERO/docs/NERO_modular_asset_prompts.md PROMPT 10, block updated in NERO/docs/weapon_blocks/twinblade.md",
         "consequence": "the family builds from w_twinblade_chained_blades.jpg as two chained blades; sheet B stays a chain-and-ring reading reference only"
       },
-      "master_requirement": "the pair plus the chain is one object in one frame, weapon alone on white ground; it must read as one connected component because the chain joins the two blades, and a chain broken into separate pieces fails the sheet the way a detached shard does. No draw lane starts before main looks at the first sheet.",
-      "generation_state": "BLOCKED until the two-object route is built: nero_data.py still carries the brief's one-object grip, class and choreography strings, so generating now would write 80 frame prompts and 80 compact prompts for the wrong weapon. Clear this when nero_data and the prompt text say two chained blades, then regenerate."
+      "master_requirement": "the pair plus the chain is one object in one frame, weapon alone on white ground; it must read as one connected component because the chain joins the two blades, and a chain broken into separate pieces fails the sheet the way a detached shard does. No draw lane starts before main looks at the first sheet."
     }
   ]
 }
