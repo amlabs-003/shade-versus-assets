@@ -193,3 +193,38 @@ a master will always look more generous at the edges than its reference, and tha
 **Style departure, stated and not fixed.** The blade is deeper, with scalloped inner hooks, against the
 reference's slimmer barbed sweep. This sits beside doom_axe's flame rise of 1.7 times the reference's
 proportional rise as a departure the next reader should not rediscover.
+
+## A derived row that names a superseded master: soul_reaper IDLE v02 candidate
+
+Found 2026-12-09 while delivering the weapon-alone master. The assembly lane's derived candidate
+`NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v02_derived_candidate.png` is recorded in
+`manifests/drafts/derived_rows.json` with:
+
+```
+"derived_from": "NERO/weapons/soul_reaper/master_soul_reaper.png"
+```
+
+That path was the figure portrait when the candidate was derived at 09:52. It is now the weapon-alone sheet
+delivered at 16:12, so the record names a file whose contents have changed under it. The row is not wrong and it is
+not retro-failed: it was built from the portrait and its numbers describe the portrait's derivation (hips 0.5, legs
+0.5, slide 1.1 against 13.8, 13.8, 12.5).
+
+The correction the record needs, in that file, which is the assembly lane's to make:
+
+- `derived_from` -> `NERO/weapons/soul_reaper/master_soul_reaper_figure_2026-12-09.png`, the sheet it was actually
+  built from, preserved in the tree for exactly this.
+- a statement on the row that its source is superseded, so nobody builds on it: the row already has a free-text
+  `status` field, and its value should carry the fact, for example `status: candidate derived from a superseded
+  master (the figure portrait); the family's master is now the weapon-alone sheet
+  NERO/weapons/soul_reaper/master_soul_reaper.png, so this row needs re-deriving against it before anything is
+  judged by it`.
+
+What the format cannot say, and this is the part that will keep producing it: `derived_from` is a bare path. There is
+no field anywhere in the row schema for whether that source is still the one in use, so a correct path and a stale
+path look identical, and the only place the fact can live is the free-text `status`. A pointer that cannot carry its
+own currency will be read as currency.
+
+Class check, same day, on the other five rows in that file: twin_fangs IDLE names a raw (`NERO/raws/twin_fangs/IDLE/`)
+rather than a master, and the three rows naming `master_shadow_blade.png` and `master_twin_fangs.png` name masters
+that are still the family's masters. doom_axe IDLE names a raw, not the withdrawn doom_axe master. soul_reaper's is
+the only instance in the tree.

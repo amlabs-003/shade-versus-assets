@@ -46,6 +46,11 @@ makes the rule stick and the sections are long.
    "Never:" lists as a class, and prints every exempt body word on every run, so the exemption list is visible at the
    moment it is used. (Section: "A rule that names its own exemptions and prints them every run cannot quietly grow a
    third one".)
+6. **A record that names a source must also record whether that source is still the one in use.** A derived row
+   pointed at `master_soul_reaper.png`, which was the figure portrait when the row was built and is the weapon-alone
+   sheet now: the pointer was accurate about its own contents and wrong about the world, the same shape as the
+   declaration whose citation was true and the crop named for the wrong state. (Section: "A record that names a
+   source must record whether that source is still in use".)
 
 ## Read this first: a master is a transparent PNG, and measuring it flattened gives a wrong answer that looks like a number
 
@@ -199,6 +204,24 @@ happened to the hook's side, right on the reference by 4 px, and to the horn cou
 counts two horns. And the result goes into the same verdict as the geometry and the background rather than beside
 it: a frame with clean margins and the wrong hook is a failing frame, and every failure names the station it was
 measured in and the number it failed on, the way the margin failures already did.
+
+## A record that names a source must record whether that source is still in use
+
+The third instance in one afternoon of a record that was accurate about its own contents and wrong about the world,
+after the declaration whose citation was true and the crop named for the wrong state. A derived row in
+`manifests/drafts/derived_rows.json` names its source as `NERO/weapons/soul_reaper/master_soul_reaper.png`. When the
+row was built that path was the figure portrait; when it was read, that path was the weapon-alone master. The pointer
+was not wrong, it had stopped being true, and nothing in the record could say so.
+
+`derived_from` is a bare path. Nothing in the row schema records whether that source is current, so a live path and a
+superseded one look identical, and the only place the fact can sit is free text. The rule: a record that names a
+source records its state as well, and the state is checked against the tree when the record is read rather than
+trusted from when it was written. For a row that means the path, the source's state, and what superseded it if
+anything did.
+
+The concrete instance and the exact fields are in `MASTER_READS`, "A derived row that names a superseded master".
+The general point is the one that keeps arriving: a record is evidence about the world, and a record that cannot say
+"this has changed" is evidence about the past wearing the present's clothes.
 
 ## A crop is named for the state it shows, because the name is read as evidence
 
