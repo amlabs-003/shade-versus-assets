@@ -17,5 +17,20 @@
   "claws": "the hooked claw is x 520-610, y 845-975, springing from the fist's inner side and curving down and inward, and the three long claws are at x 365-465 with tips at y 1104, y 1114 and y 1114. So the hook is the innermost claw and the three long ones are outboard of it, which is the reference's arrangement mirrored and against the single sentence's 'the hooked claw on the outer side away from the body and the three long claws on the inner side'. The claw lengths are within 10 px of each other, against 68 px on the sixth draw and 24 on the fifth: this prompt no longer carries the sentence 'the three long claws are of different lengths', which was dropped with the presentation clause, so the near-equal lengths are a recorded omission rather than a failure. The knuckle-end half of the sentence did hold: the three long claws grow out of the fist's outer-lower edge at x 365-485, and the closed fist sits at x 490-590 by y 780-900",
   "horns": "two curved horns at the elbow end plus a small barb. The tall one at x 430-520 with its tip at y 330, on the outer side, which is upper left in frame terms; a second curved one at x 415-470 with its tip at y 500 below it; and a small barb at x 545-580, y 540-600 on the inner side. Against 'a tall one at the upper right curving up and inward, and a smaller one at the upper left', so the pair is mirrored in frame terms as it was on the third draw",
   "colour": "weapon station x 365-630 by y 320-1120, the gauntlet's own column clear of the body whose left edge is x 641 at y 800: red 0 px, violet 2585 px, gold 0 px. The violet is on the shell because the lighting itself flipped this draw, and the claw region x 360-470 by y 830-1120 carries 0 red and 96 violet. Across seven draws the red count has run 2431, 499, 907, 0, 1976, 1712, 0 and the violet on the weapon 0, 22, 0, 39, 0, 0, 2585: the two track which side the weapon is on and which way the light falls, not the colour clause",
-  "background": "clean pure white. 0 near-neutral pixels between 140 and 245 luminance in the left band, 2 in the right band, 0 in the top and bottom bands; no grey smoke and no cast shadow. Eighth draw running where the smoke and ground-shadow clause held against a reference that carries both"
+  "background": "clean pure white. 0 near-neutral pixels between 140 and 245 luminance in the left band, 2 in the right band, 0 in the top and bottom bands; no grey smoke and no cast shadow. Eighth draw running where the smoke and ground-shadow clause held against a reference that carries both",
+  "prep_lights_swap": {
+    "attempted": true,
+    "outcome": "rejected",
+    "date": "2026-12-09",
+    "tool": "NERO/tools/swap_rim_lights.py",
+    "record": "prep_lights_swap/, MASTER_READS.md section 'Draw seven, the prep light swap'",
+    "why": "violet light core (H~245) is indistinguishable from the character's violet ambient shadow; widening the band repaints 39,579 px of armour shadow and takes gold 1->267 px; hair violet underlayer is design and would repaint red",
+    "light_recorded_as_deviation": {
+      "red_centroid_x": 977.4,
+      "violet_centroid_x": 748.1,
+      "axis_x": 777.2,
+      "canonical_direction": "red left of axis, violet right"
+    },
+    "raw_sha256_unchanged": "77b3446acb9771397608f16b1ec04fe5066a24f9301311caab4782fd1b9e04a3"
+  }
 }

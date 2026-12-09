@@ -940,3 +940,52 @@ Three things are recorded with this ruling so they are not rebuilt later: the ro
 frame the reference supports, the knuckle-end anchor is a coin flip and not a fix, and the horns' placement
 sentence is a deliberate omission alongside the claw lengths. The rows are in the known-gaps table above; the
 instances are in `NERO/docs/weapon_blocks/war_claws.md`.
+
+
+## Draw seven, the prep light swap: attempted, measured, rejected
+
+Draw seven carries the row the right way round image-relative and the edge light the wrong way round, so the
+plan was to swap the light in prep rather than draw again. It was attempted on the untouched raw and it does not
+come out clean. The attempt, its numbers and its crops are kept under
+`NERO/raws/war_claws/MASTER/paste_lean7_6b9122c3/prep_lights_swap/`, and the frame it produced is kept there
+named `_REJECTED` so nobody runs it again by mistake.
+
+This section answers the ruling directly above: the prep swap it assumes was attempted and it does not
+come out clean, so the corrected light the ruling expects is not available from this raw.
+
+The ruling carries the flipped pair as red 1014, violet 648. Measured again on `01_raw.png` with the same
+recipe the pair is red 977.4, violet 748.1, and a value floor on the family moves it only as far as 994/661,
+so the earlier pair came from a variant of the recipe or from another frame. The direction, and therefore the
+deviation, is the same either way.
+
+
+Method, tool `NERO/tools/swap_rim_lights.py`: masks from the same recipe every draw is measured with (red
+`S>0.35` and `H<25` or `H>340`; violet `S>0.35` and `250<H<310`, PIL uint8 HSV), then one rotation by the
+median-hue difference between the families, red 355.8 degrees and violet 259.8 degrees, delta -96 degrees,
+applied in float HSV so saturation and value are carried through unchanged. Measured on the output: 0 px
+changed outside the two masks, max change in S 0.0, max change in V 0.0, raw untouched at
+sha256 `77b3446a`.
+
+What the swap does get right. Red centroid x 977.4 (50,595 px) to 729.8, violet centroid x 748.1 (58,584 px) to
+945.2, against an axis at 777.2, so red lands left of the axis and violet right, the way the canonical base form
+and both masters show it. Cyan 9,391 px before and after, 9,386 of it in the weapon station box both times.
+Gold 1 px before, 4 px after. Subject box, margins 365/418/14/21 and the border ring (25,536 px) identical to
+the raw. The shoulder rim shows no banding or posterising at 3x.
+
+Why it is rejected, two reasons.
+
+The violet light and the character's violet shadow are the same colour. The light's own core runs to hue 245,
+below the family's 250 edge, so the core stays unrotated and comes out as a navy blotch inside the new red rim,
+which the 6x crop shows plainly. Widening the band to 235 does catch the core, and it also catches 39,579 px of
+armour shadow, taking the violet family from 58,584 to 98,163 px and the gold count from 1 to 267: that is a
+repaint of the armour, not a light swap. There is no hue or saturation cut that separates the light from the
+shadow, and the light's dim falloff cannot be told apart from shadow at all, so the residue is not a threshold
+to tune, it is the frame.
+
+The hair's violet underlayer is design, not light: the canonical base form carries it violet on both sides of
+the head. A literal family rotation repaints it red. Excluding it, 11,233 px lying above the collar line, keeps
+the hair right, and that exclusion is itself a spatial edit rather than a colour operation.
+
+So draw seven keeps its flipped light and the light is recorded here as a deviation: red centroid x 977.4 on the
+right of the axis and violet x 748.1 on the left, against the canonical's red left, violet right. It is not a
+master. The row on this draw is unaffected and stays as read above.
