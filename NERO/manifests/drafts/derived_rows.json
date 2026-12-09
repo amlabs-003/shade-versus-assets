@@ -74,6 +74,62 @@
     "gap_row_px": 11.1
    },
    "accepted": "main, 2026-12-09"
+  },
+  "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png": {
+   "family": "shadow_blade",
+   "animation": "IDLE",
+   "frames": 6,
+   "derived": true,
+   "derived_from": "NERO/weapons/shadow_blade/master_shadow_blade.png",
+   "params": "NERO/manifests/drafts/shadow_blade_IDLE_derived_params.json",
+   "box_mode": "fixed",
+   "weapon_mask": "row",
+   "why_weapon_row": "the row is one drawing resampled at a percent or two, so a per-frame finder pick is not a stable signal; the row mask came from frame 2 with mean IoU 0.89 and 6 of 6 frames supporting it",
+   "verdict": {
+    "passes": true,
+    "hips_step_px": 1.4,
+    "legs_step_px": 1.1,
+    "foot_slide_px": 3.5,
+    "limits": {
+     "hips_step_px": 13.5,
+     "legs_step_px": 13.5,
+     "foot_slide_px": 20.8
+    }
+   },
+   "band_frame": {
+    "box_height_px": 1143,
+    "row_median_body_height_px": 1125,
+    "delta_pct": 1.6
+   },
+   "scale": {
+    "family_target_figure_height": 804.0,
+    "base_figure_height_px": 901,
+    "row_scale": 0.8923
+   },
+   "accepted": "not yet: awaiting main's look"
+  },
+  "NERO/anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png": {
+   "family": "shadow_blade",
+   "animation": "BLOCK",
+   "frames": 4,
+   "derived": true,
+   "derived_from": "NERO/raws/shadow_blade/BLOCK/base/01_base_raw.png",
+   "params": "NERO/manifests/drafts/shadow_blade_BLOCK_derived_params.json",
+   "box_mode": "frame",
+   "weapon_mask": "frame",
+   "why_frame_box": "built and accepted on 2026-12-09 before the fixed row frame existed; main's ruling is that an accepted row keeps the measure it was accepted on and is not re-judged onto a new instrument",
+   "verdict": {
+    "passes": true,
+    "hips_step_px": 4.4,
+    "legs_step_px": 12.0,
+    "foot_slide_px": 19.5,
+    "limits": {
+     "hips_step_px": 31.1,
+     "legs_step_px": 31.1,
+     "foot_slide_px": 20.8
+    }
+   },
+   "accepted": "main, 2026-12-09 (FINAL)"
   }
  },
  "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame."

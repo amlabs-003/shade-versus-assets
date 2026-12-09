@@ -25,7 +25,7 @@ tier, which is what keeps the family recognisable.
 
 | animation | frames | status | gate set |
 |---|---|---|---|
-| `IDLE` | 6 | drawn 2026-12-09, PROVISIONAL FAIL at hips 21.7 against a 4.82 limit | clip, scale, blob, aligned band |
+| `IDLE` | 6 | **derived** 2026-12-09 from the family master `master_shadow_blade.png` by `derive_held_row.py` on the breathing curve, at the canonical path `anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png`; the drawn six-frame sheet is kept beside it as `_v01_drawn_rejected_comparison.png` | derived-row gate: aligned band on the fixed row frame, weapon mask from the row, foot slide |
 | `WALK` | 8 | re-pasted from its raws 2026-12-09: the shipped paste was clipped at the left edge, widest cell now 771 against the 984 budget, clip gate zero. The stride reads contained rather than expansive across the eight frames, 1 and 2 close together, 3 and 4 likewise, widest separation around 5 and 6, which is plausible for a heavy blade and a cape; unjudged for repetition, since a step measure cannot tell a contained walk from a repetitive one | clip, scale, blob, aligned band |
 | `RUN` | 8 | sheet built 2026-12-09 from raws drawn earlier, widest cell 825, clip gate zero, unjudged on the instrument and unjudged for repetition | clip, scale, blob |
 | `BLOCK` | 4 | v03 **derived** 2026-12-09 from the single drawn base frame at `f786a5c4` (`NERO/raws/shadow_blade/BLOCK/base/01_base_raw.png`), by `NERO/tools/derive_held_row.py` on the standard brace 1.000:1.000, 0.9775:1.015, 0.955:1.030, 0.9775:1.015 at family scale 0.6991. Cells 704x804, 715x786, 726x768, 715x786 px, widest 726 against 984, clip gate zero, content x 149..874 so nothing is inside the 20 px margin, sole 968 on all four cells, centroid 511.5, 512.0, 511.5, 512.0, spread 0.5 px. Instrument verdict PASS on all four checks: hips step 4.4 against 31.1, legs step 12.0 against 31.1, hips reversals 0 against 1, foot slide 19.5 against a 20.8 limit borrowed from the family median foot length of 83 px because no cell has a single contact group. That slide is 94 percent of its limit and the number to watch: the 1.5 percent widening moves each boot about 10 px, so the pass is narrow rather than comfortable. Only the front boot reaches the ground line; the rear boot sits 11, 10, 10 and 10 px above it, constant to 1 px across the cells, so it is the drawing's own rear-heel-raised brace and not drift. Peak cell checked at full size and at 2x on the head and blade crossing: the head sits under the blade line with background between hair and blade edge, the crossguard and hands come down with the body without clipping the forearm, and the blade reads as dark steel with a violet highlight edge and red rim, the same material band as the other rows. **FINAL, accepted by main 2026-12-09** after a full-size look at the strip, the peak cell and a 2x zoom on the head and blade crossing: no clipping, the head clear of the blade with background between the hair and the edge, the hands and crossguard coming down with the body without cutting the forearm or the spikes, and the material band matching the other rows. Delivered at the canonical path `anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png`, the file `asset_manifest.json` declares; the rejected drawn v02 is kept beside it as `anim_shadow_blade_BLOCK_4x1024_v02_rejected_comparison.png` rather than deleted. Main's ruling on strength, recorded here: **a derived BLOCK is a brace, not a drop.** The widening this method can express is capped by foot slide at about 1.6 percent, since 1.5 percent already spends 19.5 of a 20.8 px limit, so the standard brace is the amount the method can express and not the amount a block should be; a heavier block is a drawn row where the knees bend and the feet are redrawn. The borrowed slide limit is the family's median foot length, so the same brace costs a wide-stanced family more than a narrow one: information, not a per-family gate, unless a real row blows it. History: v02 was a drawn redraw assembled 2026-12-09 at factor 0.7439, widest 747, clip zero, cells 803, 731, 814, 759, and **REJECTED BY MAIN 2026-12-09** because the stance is different in all four frames, one boot on the line per cell with the other lifted 21, 34, 24 and 57 px and the support alternating L R L R; instrument FAIL on hips 65.6 and legs 33.7 with no weapon contamination, and its 736.8 px slide was the contact reference swapping boots rather than a foot travelling. That rejection is why BLOCK stopped being a drawn row and became one drawing plus a bounded load, and this row is the first to arrive that way. Repetition unjudged | clip, scale, blob, aligned band |
@@ -135,3 +135,31 @@ Two conditions on that method. The figure's vertical travel must still land insi
 row that passes the step limit by having no motion at all has been made static, not passed. And it
 applies to IDLE rows only. Attacks, run cycles and anything with a real pose change are drawn, not
 derived from a base, because there the pose change is the work.
+
+### IDLE, derived from the master (2026-12-09)
+
+Foundation's ruling at 08:07: shadow_blade IDLE and BLOCK cost zero drawings, because the family master
+already sits at `NERO/weapons/shadow_blade/master_shadow_blade.png`. The master is 1024 square, RGBA from
+source alpha and not re-keyed, one figure component of 214,493 px, crown at row 68 and the content bottom
+on row 968, so its figure is 901 px tall and the row scale is 804 / 901 = 0.8923. Cells come out 646 wide
+and 804, 809, 815, 811, 805, 801 tall.
+
+Curve, cells 1 to 6: 1.0000, 1.0065, 1.0130, 1.0090, 1.0010, 0.9970, vertical only about the sole line,
+horizontal unchanged, arc 0, 0.5, 1, 0.69, 0.08, 0. Sole 968 on all six cells. The crown runs 165, 160,
+154, 158, 164, 168, so the head rises 14 px at the peak. The deepest 8 percent of each cell is 520 px wide
+on every cell and 64 to 65 px tall, so the feet do not stretch at all in width and by one pixel in height.
+
+Gate, `judge(box_mode="fixed", weapon="row")`: PASS. Hips step 1.4 px against 13.5, legs 1.1 against 13.5,
+foot slide 3.5 against 20.8, zero reversals in the head and shoulder bands. The row weapon mask came from
+frame 2 with mean IoU 0.89 and 6 of 6 frames supporting it. The band frame is 1143 px against the row's
+own 1125 px, 1.60 percent, so the band-position check passes. The per-frame-box measure also passes this
+row (hips 1.3, legs 1.2), so the two frames of reference agree here as they did on doom_axe.
+
+Looked at twice: the contact sheet reads as one pose breathing, with the sword angle, the stance and the
+tatters identical across the cells and no drift in the hands; cell 3 at full size on white shows the dark
+steel blade with its violet highlight and red rim, the gold fracture lines on the armour, the tattered
+cloth and the shadowed face intact, with clean edges and no interior damage.
+
+The drawn six-frame sheet it replaces was a PROVISIONAL FAIL at hips 21.7 against a 4.82 limit, and under
+the derived rule for a hold class a multi-frame IDLE cannot be the row whatever its numbers, so it is kept
+as `anim_shadow_blade_IDLE_6x1024_v01_drawn_rejected_comparison.png` rather than deleted.

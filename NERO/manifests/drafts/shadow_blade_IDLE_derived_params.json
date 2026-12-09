@@ -1,0 +1,202 @@
+{
+ "family": "shadow_blade",
+ "anim": "IDLE",
+ "derived_from": "NERO/weapons/shadow_blade/master_shadow_blade.png",
+ "derived_from_sha256": "4af7c0220250b36a900c2bfe484c017e764eeaff8514a1febc0c69930528f08e",
+ "keying": "source alpha, not re-keyed",
+ "frames": 6,
+ "method": "vertical scale about the sole line on a breathing curve, horizontal unchanged, per the IDLE section of BLOCK_DERIVATION.md",
+ "brace": [
+  [
+   1.0,
+   1.0
+  ],
+  [
+   1.0065,
+   1.0
+  ],
+  [
+   1.013,
+   1.0
+  ],
+  [
+   1.009,
+   1.0
+  ],
+  [
+   1.001,
+   1.0
+  ],
+  [
+   0.997,
+   1.0
+  ]
+ ],
+ "params": {
+  "compress": 0.02,
+  "drop": 0.03,
+  "widen": 0.015,
+  "arc": [
+   0.0,
+   0.5,
+   1.0,
+   0.69,
+   0.08,
+   0.0
+  ],
+  "hip_fraction": 0.45,
+  "ankle_fraction": 0.08
+ },
+ "scale": 0.8923,
+ "scale_from": "target_figure_height 804.0 / base figure height 901",
+ "family_scale": 0.6991,
+ "figure_height_px": 901,
+ "content_box_source": [
+  200,
+  68,
+  923,
+  968
+ ],
+ "baseline_px": 968,
+ "cells": [
+  {
+   "cell": 1,
+   "arc": 0.0,
+   "brace": [
+    1.0,
+    1.0
+   ],
+   "drop_px": 0.0,
+   "compress_px": 0.0,
+   "widen_fraction": 0.0,
+   "drop_out_px": 0.0,
+   "compress_out_px": 0.0,
+   "content_px": [
+    646,
+    804
+   ],
+   "paste": [
+    189,
+    165,
+    835,
+    969
+   ]
+  },
+  {
+   "cell": 2,
+   "arc": 0.5,
+   "brace": [
+    1.0065,
+    1.0
+   ],
+   "drop_px": 13.51,
+   "compress_px": 9.01,
+   "widen_fraction": 0.0,
+   "drop_out_px": 12.06,
+   "compress_out_px": 8.04,
+   "content_px": [
+    646,
+    809
+   ],
+   "paste": [
+    189,
+    160,
+    835,
+    969
+   ]
+  },
+  {
+   "cell": 3,
+   "arc": 1.0,
+   "brace": [
+    1.013,
+    1.0
+   ],
+   "drop_px": 27.03,
+   "compress_px": 18.02,
+   "widen_fraction": 0.0,
+   "drop_out_px": 24.12,
+   "compress_out_px": 16.08,
+   "content_px": [
+    646,
+    815
+   ],
+   "paste": [
+    189,
+    154,
+    835,
+    969
+   ]
+  },
+  {
+   "cell": 4,
+   "arc": 0.69,
+   "brace": [
+    1.009,
+    1.0
+   ],
+   "drop_px": 18.65,
+   "compress_px": 12.43,
+   "widen_fraction": 0.0,
+   "drop_out_px": 16.64,
+   "compress_out_px": 11.1,
+   "content_px": [
+    646,
+    811
+   ],
+   "paste": [
+    189,
+    158,
+    835,
+    969
+   ]
+  },
+  {
+   "cell": 5,
+   "arc": 0.08,
+   "brace": [
+    1.001,
+    1.0
+   ],
+   "drop_px": 2.16,
+   "compress_px": 1.44,
+   "widen_fraction": 0.0,
+   "drop_out_px": 1.93,
+   "compress_out_px": 1.29,
+   "content_px": [
+    646,
+    805
+   ],
+   "paste": [
+    189,
+    164,
+    835,
+    969
+   ]
+  },
+  {
+   "cell": 6,
+   "arc": 0.0,
+   "brace": [
+    0.997,
+    1.0
+   ],
+   "drop_px": 0.0,
+   "compress_px": 0.0,
+   "widen_fraction": 0.0,
+   "drop_out_px": 0.0,
+   "compress_out_px": 0.0,
+   "content_px": [
+    646,
+    801
+   ],
+   "paste": [
+    189,
+    168,
+    835,
+    969
+   ]
+  }
+ ],
+ "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run."
+}
