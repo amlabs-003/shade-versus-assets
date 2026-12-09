@@ -1,0 +1,80 @@
+{
+ "what": "Every derived row and the instrument mode it is judged in. The governing artifact measures with band_motion.judge() defaults, which are the per-frame body box and the per-frame weapon mask; a derived row is neither, so the mode has to travel with the row rather than being assumed. Main's ruling 2026-12-09: fixed row frame for derived rows, per-frame box for drawn rows whose figure height changes between frames, mode recorded per row either way.",
+ "date": "2026-12-09",
+ "written_by": "the assembly lane, from the row notes; not a measurement itself",
+ "modes": {
+  "box_mode": {
+   "frame": "one band frame per frame, the historical measure",
+   "fixed": "one band frame for the row, anchored on the sole line and the family target height converted to canonical pixels"
+  },
+  "weapon_mask": {
+   "frame": "the weapon finder's pick on each frame",
+   "row": "the mask the row's frames agree on, applied to every cell; needed where the finder's component ranking swaps on a rescaled cell"
+  }
+ },
+ "rows": {
+  "NERO/anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png": {
+   "family": "twin_fangs",
+   "animation": "IDLE",
+   "frames": 6,
+   "derived": true,
+   "derived_from": "NERO/raws/twin_fangs/IDLE/01_raw.png",
+   "params": "NERO/manifests/drafts/twin_fangs_IDLE_derived_params.json",
+   "box_mode": "fixed",
+   "weapon_mask": "row",
+   "why_weapon_row": "on cell 5 the finder picked the skirt tatters at the left hip instead of a dagger and the hips x-centroid moved 33.2 px on a drawing that is identical in every cell; the plain silhouette spreads 0.78 px across the six cells",
+   "verdict": {
+    "passes": true,
+    "hips_step_px": 0.6,
+    "legs_step_px": 0.4,
+    "foot_slide_px": 1.3,
+    "limits": {
+     "hips_step_px": 13.8,
+     "legs_step_px": 13.8,
+     "foot_slide_px": 37.0
+    }
+   },
+   "band_frame": {
+    "box_height_px": 1143,
+    "row_median_body_height_px": 1150,
+    "delta_pct": -0.61
+   },
+   "accepted": "main, 2026-12-09"
+  },
+  "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png": {
+   "family": "doom_axe",
+   "animation": "IDLE",
+   "frames": 6,
+   "derived": true,
+   "derived_from": "NERO/raws/doom_axe/IDLE_v01/base/01_base_raw.webp",
+   "params": "NERO/manifests/drafts/doom_axe_IDLE_derived_params.json",
+   "box_mode": "fixed",
+   "weapon_mask": "row",
+   "why_weapon_row": "same class as twin_fangs: one drawing resampled at a percent or two, so the finder's ranking is not a stable per-frame signal; the row mask came from frame 5 with mean IoU 0.90 and 6 of 6 frames supporting it",
+   "verdict": {
+    "passes": true,
+    "hips_step_px": 0.6,
+    "legs_step_px": 0.3,
+    "foot_slide_px": 2.7,
+    "limits": {
+     "hips_step_px": 13.6,
+     "legs_step_px": 13.6,
+     "foot_slide_px": 39.0
+    }
+   },
+   "band_frame": {
+    "box_height_px": 1143,
+    "row_median_body_height_px": 1131,
+    "delta_pct": 1.06
+   },
+   "anchor_two_band": {
+    "sole_band_5pct_x_raw": 1005.5,
+    "sole_band_2pct_x_raw": 1026.7,
+    "gap_raw_px": 21.2,
+    "gap_row_px": 11.1
+   },
+   "accepted": "main, 2026-12-09"
+  }
+ },
+ "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame."
+}
