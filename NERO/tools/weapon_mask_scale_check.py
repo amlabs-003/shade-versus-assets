@@ -159,7 +159,10 @@ def band_centroids(frame, family):
     out = {}
     for name, lo, hi in BM.BAND_FRACTIONS:
         r0, r1 = BM.band_rows(box, (lo, hi))
-        out[name] = round(BM.centroid_x(mask[r0:r1, :]), 1)
+        cx = BM.centroid_x(mask[r0:r1, :])
+        if cx is None:
+            continue
+        out[name] = round(cx, 1)
     return out
 
 
@@ -208,7 +211,8 @@ def _case_inner(frame, ref_mask, ref_px, ref_weapon, ref_bands, scale, family, a
         bands = band_centroids(f, family)
         row["band_centroids"] = bands
         row["band_delta_px"] = {b: (round(abs(bands[b] - ref_bands[b]), 1)
-                                    if b in bands and b in ref_bands else None) for b in bands}
+                                if bands.get(b) is not None and ref_bands.get(b) is not None else None)
+                            for b in set(list(bands) + list(ref_bands))}
     row["same_position_and_mass"] = (row["centroid_delta_px"] is not None
                                      and row["centroid_delta_px"] <= args.centroid_tolerance
                                      and row["area_delta_share"] is not None
