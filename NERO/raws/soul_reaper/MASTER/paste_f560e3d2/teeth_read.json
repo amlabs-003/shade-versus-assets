@@ -1,0 +1,20 @@
+{
+  "what": "Teeth on the outer edge of the blade, prompt commit f560e3d2. Geometry: contour of the blade's own ink component, edge path from the back edge at the crown end to the blade tip, arc length 1879 px. Tooth height is the perpendicular distance from the tip to the chord joining its two neighbouring notches. Blade width is measured horizontally at the root row from the back edge to the inner cutting edge, which is the same station geometry foundation used on the withdrawn master.",
+  "edge_length_px": 1879,
+  "count": 5,
+  "teeth": [
+    {"n": 1, "tip_xy": [1375, 408], "edge_frac": 0.15, "height_px": 57, "root_row": 487, "width_px": 169, "height_over_width": 0.34},
+    {"n": 2, "tip_xy": [1414, 478], "edge_frac": 0.24, "height_px": 42, "root_row": 553, "width_px": 205, "height_over_width": 0.20},
+    {"n": 3, "tip_xy": [1441, 553], "edge_frac": 0.36, "height_px": 49, "root_row": 645, "width_px": 172, "height_over_width": 0.28},
+    {"n": 4, "tip_xy": [1461, 673], "edge_frac": 0.48, "height_px": 33, "root_row": 748, "width_px": 142, "height_over_width": 0.23},
+    {"n": 5, "tip_xy": [1462, 798], "edge_frac": 0.59, "height_px": 28, "root_row": 818, "width_px": 146, "height_over_width": 0.19}
+  ],
+  "smooth_run": "from the fifth tooth at 0.59 of the edge to the tip at 1.00 the back edge is smooth, so the last 41 percent carries no teeth",
+  "reference": {
+    "count": 5,
+    "positions": [0.06, 0.39, 0.49, 0.56, 0.73],
+    "heights": "the two at 0.49 and 0.73 about half a blade width, the other three about a tenth",
+    "smooth": "the last quarter of the edge to the tip",
+    "source": "main, 13:15, from foundation's count of the reference"
+  }
+}

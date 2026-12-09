@@ -32,10 +32,17 @@ REQUIRED = {
     "soul_reaper": [
         ("blade: bright red cutting edge", ["bright red cutting edge"]),
         ("spine: thin backward-swept barbs of varying length", ["thin backward-swept barbs", "backward-swept barbs"]),
-        ("spine: proportion of a blade width", ["a third to a half of the blade's width", "a third to a half"]),
+        # The blanket proportion ("each tooth a third to a half of the blade's width") was retired at
+        # f560e3d2: it described the two long teeth as if they were all of them, and a serration satisfies
+        # that sentence exactly. The read that replaces it is positional, from the reference: five teeth at
+        # roughly 0.06, 0.39, 0.49, 0.56 and 0.73 of the edge from the socket, the ones at 0.49 and 0.73 the
+        # long ones at about half a blade width, the rest about a tenth, last quarter smooth to the tip.
+        ("spine: per-tooth height as a fraction of blade width", ["half a blade's width", "a tenth of the blade's width"]),
+        ("spine: five teeth and no others", ["five teeth along the whole edge and no others"]),
+        ("spine: last quarter of the edge smooth to the tip", ["last quarter of the edge is smooth"]),
         ("spine: needles radiating around the specular flash", ["radiating around", "radiating round"]),
         ("spine: the word long", ["long thin barb"]),
-        ("spine: unevenly spaced with bare edge between", ["unevenly spaced", "smooth stretches"]),
+        ("spine: unevenly spaced with bare edge between", ["unevenly spaced", "smooth stretches", "bare edge again", "bare edge for the first third"]),
         ("spine: largest near the root", ["near the blade root", "near the root"]),
         ("spine: no count in the line", ["!eighteen", "!about ten", "!twenty"]),
         ("spine: forbids the even comb", ["even comb of evenly spaced teeth"]),

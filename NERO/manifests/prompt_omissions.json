@@ -12,9 +12,16 @@
     {
       "requirement": "spine: the word long",
       "feature": "the read calls the edge barbs long thin",
-      "dropped_because": "the word long beat every later cap and produced hair-like streamers (aa39a3be). The prompt states the measured proportion instead: a third to a half of the blade's width at the station each grows from.",
+      "dropped_because": "the word long beat every later cap and produced hair-like streamers (aa39a3be). The prompt states each tooth's own height as a fraction of the blade's width at its station, in position order down the edge, and never uses the word.",
       "recorded": "2026-12-09",
       "authority": "main, 12:58"
+    },
+    {
+      "requirement": "spine: largest near the root",
+      "feature": "the read's old ordering, the longest teeth near the blade root and shorter toward the tip",
+      "dropped_because": "the reference's own tooth distribution contradicts it: the two long teeth sit at about 0.49 and 0.73 of the edge from the socket, and the tooth near the root is a tenth of a blade width. The ordering was inferred from the blanket proportion, which is retired. The prompt states the measured positions instead, so the longest tooth is at three quarters of the way along, not at the root.",
+      "recorded": "2026-12-09",
+      "authority": "main, 13:15 (the block was wrong as well as the prompt)"
     }
   ]
 }

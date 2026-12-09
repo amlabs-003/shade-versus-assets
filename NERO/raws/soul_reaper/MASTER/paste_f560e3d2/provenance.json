@@ -1,0 +1,17 @@
+{
+  "family": "soul_reaper",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "f560e3d2",
+  "prompt_file": "NERO/prompts/weapon_showcase/soul_reaper_t1.txt",
+  "prompt_file_chars": 11264,
+  "pasted_chars": 11254,
+  "prompt_sha_flattened": "5d9983c2",
+  "route": "meta.ai Muse, config-h, fresh page load, ClipboardEvent paste, composer read back identical before send",
+  "sends": 1,
+  "composer_readback": "identical:true expLen 11254 gotLen 11254 firstDiff 11254",
+  "raw": "01_raw.webp from the DOM image src, 1600x1600 image/webp, 274210 bytes",
+  "note_frame_size": "this draw came back 1600x1600 square, not the 1376x1824 the earlier soul_reaper draws were served at; the raw is stored as served, no rescale",
+  "gate": "PASS, margins 88/134/32/26 px, 3 components, 1 speck 33 px at [299,913,306,920] whitened in the clean copy",
+  "handedness": "tool REFUSED (widest lit-edge component 186 px against a 200 px floor); by the same reaches the blade is right of the axis (axis 807, glow x 1096-1341)",
+  "teeth_read": "teeth_read.json"
+}
