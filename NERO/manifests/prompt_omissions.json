@@ -26,14 +26,14 @@
   ],
   "war_claws": [
     {
-      "requirement": "claws: the three long claws are of different lengths",
+      "requirement": "claw row: the three long claws of different lengths",
       "feature": "the reference's three long claws step visibly: tips at y 1076, y 1128 and y 1165 at x 200, 250 and 300 of the 736x1196 sheet, 89 px across the three",
       "dropped_because": "at pack scale the claw row is 54 by 67 px when the 1600 px frame is shown at 256 px, so a 10 px spread is under a pixel there and even the 68 px spread the sixth draw delivered is about 5 px. A length sentence buys nothing visible at the size the row is seen at, and the prompt stopped asking so the drawing stopped doing it. If the fan is ever chased it has to be stated as where the tips end, with stations, and not as how long the claws are.",
       "recorded": "2026-12-09",
       "authority": "main, ruling on the seventh draw; the block's decision section carries the same reason"
     },
     {
-      "requirement": "horns: the tall horn at the upper right curving up and inward, the smaller at the upper left",
+      "requirement": "elbow end: the tall horn's place",
       "feature": "the placement of the two elbow horns in image terms: the tall one at the upper right of the gauntlet curving up and inward, the smaller one at the upper left",
       "dropped_because": "the placement sentence went out with the arm clause on the seventh draw, because the tall horn's place had been right in both draws that still carried it, so restating where it goes adds a sentence that can contradict the rest. What remains is the count and the cyan edges, and both are checkable: two curved horns with glowing cyan edges.",
       "recorded": "2026-12-09",

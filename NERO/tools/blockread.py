@@ -56,6 +56,27 @@ REQUIRED = {
         ("ferrule: spiked point at the butt", ["ferrule"]),
         ("ribbons: crimson, torn, between the clusters", ["ribbons"]),
     ],
+    # war_claws, written 2026-12-09 from the region read of w_war_claws.jpg. Every label carries the
+    # station it is checked against: the claw row at the fingertip end, the knuckle end where the claws
+    # meet the fist, the elbow end where the horns sit, the forearm shell, the far hand, the background.
+    # A requirement with no station is the same class of defect as a prompt sentence with no place, so
+    # the features the reference read records and the prompt drops on purpose keep the station in their
+    # label and are excused through prompt_omissions.json rather than left out here.
+    "war_claws": [
+        ("claw row: the three long claws left, the hooked claw right", ["three long claws occupy the left of the claw row and the hooked claw the right"]),
+        ("claw row: the hook's tip curves back toward the long claws", ["tip curving back toward them"]),
+        ("claw row: four claws, three long and one hooked like a thumb", ["four claws of glowing cyan-white crystal"]),
+        ("claw row: the three long claws of different lengths", ["different lengths"]),
+        ("knuckle end: the claws emerge at the knuckle", ["at its knuckle end four claws"]),
+        ("elbow end: two curved horns with glowing cyan edges", ["two curved horns with glowing cyan edges"]),
+        ("elbow end: the tall horn's place", ["upper right curving up and inward", "at the upper right"]),
+        ("forearm shell: long angular hexagonal cyan seam outlines", ["hexagonal"]),
+        ("forearm shell: thin branching cracks off the seams", ["branching cracks"]),
+        ("forearm shell: the cobalt scale reads as surface, not glow", ["cobalt-blue scale texture", "scale reading as surface colour and not as glow"]),
+        ("far hand: the plain gauntlet, no claw assembly", ["the other hand wears the same plain black plated gauntlet", "carries no claw assembly"]),
+        ("weapon colour: no gold anywhere on the weapon", ["no gold anywhere on the weapon"]),
+        ("background: pure white, no smoke and no cast shadow", ["plain pure white studio background", "no cast shadow"]),
+    ],
 }
 
 
