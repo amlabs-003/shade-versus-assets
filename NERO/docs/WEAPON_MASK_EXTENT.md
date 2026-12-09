@@ -90,17 +90,77 @@ The judging pass on 10 December 2026 measured the void_spear spear at about 140 
 about 270 px in DEATH. That is a factor of 1.9 on the same weapon in the same family, and it is a
 fail at any tolerance worth setting.
 
-Proposed gate for the replacement route, since nothing in the repo enforces extent today:
+**Extent is a report, not a gate, and it cannot be a gate.** Main's ruling of 2026-12-10, after the
+draw lane showed why: a spear pointing toward the camera is genuinely shorter on screen than the same
+spear held upright, so a row normalised to the master's weapon extent stretches the weapon against
+the hands that are holding it. Foreshortening is the pose, not an error. The pose-invariant reference
+for scale is the figure's own height, and `cell_normalise` already works on figure height.
 
-1. Measure extent on the artwork that will ship, never on a rescaled or re-rendered copy. A
-   measure taken through a second resample is the failure this whole file is about.
-2. Per family, take the median extent over every frame of every row, and require each row's median
-   within 10 percent of it.
-3. Within a row, require each frame's extent within 5 percent of that row's median. A row where
-   the weapon grows or shrinks across frames is a different animation problem, not a scale one,
-   and it should read as a fail rather than as motion.
-4. Report the extents per row beside the gate result, so a row that passes at 9 percent is visible
-   and a row at 40 percent is unmistakable.
+So the numbers below are printed comparisons. Nothing in the tree passes or fails on an extent, and
+nothing should be built that does:
+
+1. Measure extent on the artwork that will ship, never on a rescaled or re-rendered copy. A measure
+   taken through a second resample is the failure this whole file is about.
+2. Per family, print the median extent over every frame of every row, and each row's median beside
+   it, with the 10 percent figure as the comparison.
+3. Within a row, print each frame's extent beside that row's median, with the 5 percent figure as
+   the comparison. A row where the weapon grows across frames is a different animation problem, and
+   a foreshortened row is not that problem, which is exactly why this cannot decide anything.
+4. The 1.7 to 1.9 times spread the judging pass reported between void_spear IDLE and DEATH has no
+   instrument attached yet. The draw lane can stand behind 30 percent on its own fit and no more, and
+   IDLE against DEATH is also upright against a downed body, so that number is a lead, not a finding.
+
+## The ground line is 968 in the instrument, and the raws have none
+
+Measured by the draw lane on 2026-12-10: the instrument constant is 968 and every declaration in the
+tree agrees, 968, and the alpha threshold moves it by 2 px at most. But the raws carry no ground line
+at all, with bottom margins from 37 to 183 px. So a feet measure taken on a raw against row 968
+reports a pose-dependent height that has nothing to do with the paste, which is where the judging
+pass's 11 to 30 px of floating feet came from. Those feet findings are stale by construction, and the
+rest of that pass's numbers are to be treated the same way until each one has an instrument attached
+that names the artwork it measured. A number without its instrument is a lead.
+
+## The finder question: answered 2026-12-10, and it is the map back, not the finder
+
+The open question above was whether the finder regressed since the fixture was pinned, or the fixture
+was pinned against a different call path. Neither, exactly. Measured on frame 1 of the reference case:
+
+| call | weapon px | rows | cols | share of it lying on the artwork's ink |
+|---|---|---|---|---|
+| `hand_locator` at 2ee60c68 | 56,929 | 108 to 763 | 505 to 1011 | 3.0 percent |
+| `hand_locator` at 36775ef0 | 56,929 | 108 to 763 | 505 to 1011 | 3.0 percent |
+| `hand_locator` at 3b5c4a54 | 1,700 | 271 to 763 | 505 to 759 | 100 percent |
+| `hand_locator` today | 1,700 | 271 to 763 | 505 to 759 | 100 percent |
+
+The fixture reproduces exactly at 2ee60c68 and at 36775ef0, and breaks at 3b5c4a54. But the pinned
+mask it reproduces is not a mask of the drawing: 97 percent of its 56,929 px sit on fully transparent
+canvas, and its own columns run to 1011 while the frame's ink stops at 791. The fixture pins an
+off-artwork mask, and the revision that broke it was the one that intersected the mask with the frame's
+own alpha, which left the 1,700 px sliver of that mask that happened to land on ink.
+
+The cause is in `_unmap`. `_canon` maps the frame onto the 1400 grid by `sc = CANON_HEIGHT / figure
+height`, so a canonical coordinate comes back as `x_frame = (x_canon - 700) / sc + centre`. `_unmap`
+resizes the canonical mask by `sc` and pastes it at `centre - 700 * sc`, which computes
+`x_frame = (x_canon - 700) * sc + centre`: it multiplies where it must divide. At the reference case's
+`sc` of 1.3357 that is a displacement of tens to hundreds of pixels, growing with distance from the
+centre, which is why the mask lands beside the weapon rather than on it.
+
+Measured both ways on the same canonical component, the blade and head that the finder selects:
+
+- through the current `_unmap`: 55,995 px, 1.4 percent of it on the artwork's ink;
+- through a mapping that divides by `sc`: 17,938 px, 96.8 percent on ink, sitting on the blade.
+
+So the finder's component choice is right and its map back is wrong, and the fixture records the wrong
+map. Evidence: `NERO/docs/evidence/2026-12-10_hand_locator_unmap_offset.png`, five panels, the frame,
+the pinned mask, today's output, the selected component through each mapping.
+
+The fix is one expression in `_unmap`, and it is not made here, because it moves every mask that every
+caller sees: the band centroids, the motion measure, the drift gate and the scale sweep all read it.
+It is owed as its own commit with this proof: the corrected map lands the selected component on the
+artwork (96.8 percent on ink against 1.4), the fixture is re-pinned from the corrected map with the
+reference case's own numbers re-taken, and the sweep then reads the same weapon at 0.9980 and at
+0.9994. Until that is done the centroid and area gates are untrustworthy for the reason the fixture
+was always going to hide: a mask that is displaced from the drawing agrees with itself at every scale.
 
 ## State at b1a5cf9
 
