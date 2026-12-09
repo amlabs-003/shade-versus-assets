@@ -45,6 +45,23 @@ Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper
 - **Light**: two small white specular star sparkles, one at the crown and one on the blade face. There is
   no rim light, no aura, no cast light and no background.
 
+## What a count in a block needs behind it (learned on the clusters, 2026-12-09)
+
+Count the regular, describe the irregular is still the rule, and this family sharpened it. A count on its
+own is a suggestion. Five clusters were counted in this block and the drawing that cleared the gate came
+back with four, while five chain strands came back as five. The difference is that the strands are five
+because five pendants hang from them: the number is tied to a structure the drawing has to satisfy, and a
+structure can be drawn wrong in a way a number cannot. The cluster count had nothing hanging off it.
+
+So the fix is not a bigger number and not yet a negative. It is a structural anchor in the same breath as
+the count: one torn crimson ribbon running between each pair of clusters down the whole shaft, so the
+clusters are strung on that ribbon and five is what the ribbon has to make room for. Keep the count, add
+the anchor. A negative ("five, not four") is the reserve for when the anchor has already been stated and
+has not held.
+
+Wording note: the anchor says running, not streaming, because this block already forbids the ribbons
+"streaming or lifted as if in motion" and the two words would argue in the same prompt.
+
 ## The block
 
 Construction:
@@ -62,8 +79,9 @@ Construction:
 > the crown and hang from it behind the blade as well as running along and across the haft, torn and
 > still, never streaming or lifted as if in motion; a near-black haft carrying five spiked star clusters
 > with glowing red cores spaced roughly a hand apart down its length, the lowest at the butt with a
-> tapering point below it as the ferrule, the crimson ribbons wrapping the haft between them; no gold,
-> bronze or cream veining or etching anywhere on it
+> tapering point below it as the ferrule, one torn crimson ribbon running between each pair of
+> clusters down the whole shaft, so the five clusters are strung on that one ribbon and it shows in
+> every gap between them; no gold, bronze or cream veining or etching anywhere on it
 
 Provenance, each count to its line in REFERENCE_READS.md (83022e54): barbs (no count, irregular),
 "soul_reaper spine, corrected 2026-12-09";

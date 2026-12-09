@@ -75,6 +75,17 @@ in, so that every count a block states for this family can be traced to a region
   the pendants use; one very long thin spike sweeping up and away from it; two crescent counter-blades
   on the left, one large hook below and one smaller above; several short spikes radiating around the
   core.
+- **Spine, measured 2026-12-09 on the same sheet** (`w_soul_reaper.jpg`, 736x1065, read at 1:1 with a
+  10 px grid and zoomed to 4x for the structure, coordinates in source px, precision about 3 px). Blade
+  width, back edge to cutting edge: 70 px at x=400, 70 px at x=500, 80 px at x=550. Barb tips and the
+  back edge at each one's root: (315,34) from about (330,60); (437,20) from (444,59); (476,37) from
+  (469,63); (562,69) from (538,107). So the barbs stand 26 to 39 px proud of the back edge on a blade 70
+  to 80 px wide, which is 0.33 to 0.55 of the blade's width, and the two longest needles (the one leaving
+  the crown and the one at (562,69)) read up to about one blade width in the 4x view. They are spread
+  along the whole back edge from the crown to past the star flash, unevenly, with bare stretches between
+  them, the largest near the root and a group round the flash. This measurement does not support calling
+  them short: long is the right word for them, and what a drawing can get wrong is the proportion and
+  where they sit, not the word.
 - **Haft, top to bottom.** Dark red-black shaft carrying five spiked star clusters with glowing red
   cores, spaced roughly a hand apart down its length, one of them at the butt end.
 - **Ferrule.** The lowest cluster: a spiked star with a red core and a tapering point below it.

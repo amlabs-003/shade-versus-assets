@@ -335,3 +335,6 @@ if _bad:
         print("  ", row[0], row[1], row[2], "file", row[3], "spec", row[4])
     raise SystemExit(1)
 print(f"value check: {_checked} frame prompts match their family's limb_spec stamp")
+_vn = check_prompt_numbers.void_note()
+if _vn:
+    print(_vn)

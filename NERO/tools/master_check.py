@@ -235,6 +235,7 @@ def check_prompt_set():
     problems += [f"frame prompt {f[0]}/{f[1]}: skipped, {f[2]}" for f in skipped[:10]]
     return dict(ok=not (bad or compact_bad or derived_bad or skipped),
                 spec_hash="per family",
+                void_note=prompts_lint.void_note(),
                 frames_checked=checked, frame_mismatches=len(bad), frames_skipped=len(skipped),
                 compact_checked=compact_checked, compact_mismatches=len(compact_bad),
                 derived_checked=derived_checked, derived_mismatches=len(derived_bad),
@@ -304,6 +305,8 @@ def main():
               f"{prompt_res['derived_checked']} derived, limb_spec {prompt_res['spec_hash']})")
         for problem in prompt_res["problems"]:
             print(f"  fail: {problem}")
+        if prompt_res.get("void_note"):
+            print(f"  note: {prompt_res['void_note']}")
         for r in hand_res:
             print(f"{r['status']} handedness {r['family']}: {r['detail']}")
         for r in results:

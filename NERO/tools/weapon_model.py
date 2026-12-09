@@ -112,8 +112,10 @@ FAMILIES = {
                 "chain attached to the weapon, torn crimson ribbons that begin at the crown and wrap the "
                 "haft, torn and still, a dark haft carrying five spiked star clusters with glowing red "
                 "cores spaced roughly a hand apart down its length, the lowest at the butt with a "
-                "tapering point below it as the ferrule, the crimson ribbons wrapping the haft between "
-                "them, with no gold, bronze or cream veining or etching on it"),
+                "tapering point below it as the ferrule, one torn crimson ribbon running between each "
+                "pair of clusters down the whole shaft, so the five clusters are strung on that one "
+                "ribbon and it shows in every gap between them, with no gold, bronze or cream veining "
+                "or etching on it"),
         identity="one deep-curved scythe with a barbed spine, chains and crimson ribbons",
         negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade",
                    "an even comb of evenly spaced teeth of similar size", "a dense row of small teeth",

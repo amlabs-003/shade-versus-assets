@@ -17,7 +17,7 @@ failure as a spec and a prompt that disagree, one level up. It cost two commits 
 
 Run from the repo root:  python3 NERO/tools/check_prompt_numbers.py
 """
-import os, re, sys
+import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -30,6 +30,44 @@ import build_prompts_compact as BC
 
 FRAMES_DIR = os.path.join(N, "prompts", "frames")
 COMPACT_DIR = os.path.join(N, "prompts", "compact", "frames")
+
+# The void register is the authority for which prompt sets are stale on purpose. A void row stays on
+# disk so the correction can be audited against what was actually used, which means its spec stamp no
+# longer matches the module and never will: that is the state the register records, not a defect. Read
+# from the register itself rather than a list kept here, so a family voided later is picked up without
+# this file being edited, and a family un-voided is checked again without anyone remembering to.
+VOID_REGISTER = os.path.join(N, "manifests", "void_rows_2026-12-09.json")
+
+
+def void_families():
+    """{family: register entry} for prompt sets marked void, read from the void register.
+
+    Empty dict when the register is absent, which is a different thing from nothing being void: the
+    caller that prints void_note() prints nothing either way, so a missing register is checked for in
+    the tests rather than assumed here.
+    """
+    if not os.path.exists(VOID_REGISTER):
+        return {}
+    reg = json.load(open(VOID_REGISTER, encoding="utf-8"))
+    return {e["family"]: e for e in reg.get("void", []) if e.get("state") == "void"}
+
+
+def void_note():
+    """One line naming every prompt set left out because the register marks it void, or "" if none.
+
+    An exclusion nobody states is indistinguishable from a family that was checked and passed, so every
+    caller prints this beside its own verdict. It names the counts, the commit the text came from and
+    the reason recorded in the register, so a reader can see what the verdict does not cover.
+    """
+    void = void_families()
+    if not void:
+        return ""
+    parts = []
+    for fam, e in sorted(void.items()):
+        parts.append("%s (%s frame + %s compact prompts, text from %s, voided because: %s)"
+                     % (fam, e.get("frame_prompts", "?"), e.get("compact_prompts", "?"),
+                        e.get("text_commit", "?"), e.get("why", "no reason recorded in the register")))
+    return ("NOT CHECKED, void by manifests/void_rows_2026-12-09.json: " + "; ".join(parts))
 ANIM_FRAMES = {a[0]: a[1] for a in D.ANIMATIONS}
 # families whose prompt text is written by build_prompts.py and carries the spec's own weapon head
 BUILDER_FAMILIES = {"doom_axe", "war_hammer", "war_claws", "twinblade", "void_spear"}
@@ -70,9 +108,15 @@ def check_all():
     skipped = []
     bad = []
     checked = 0
+    void = void_families()
     for fam in sorted(os.listdir(FRAMES_DIR)):
         d = os.path.join(FRAMES_DIR, fam)
         if not os.path.isdir(d):
+            continue
+        if fam in void:
+            # stale by design and recorded as void: its stamp is expected to disagree, so counting it
+            # as a mismatch would put a permanent red line on a gate people have to trust. Left out of
+            # both the checked and the bad counts, and named by void_note() at every call site.
             continue
         for fn in sorted(os.listdir(d)):
             m = re.match(r"([A-Z_0-9]+)_f(\d\d)\.txt$", fn)
@@ -138,9 +182,12 @@ def check_compact():
     checked = 0
     if not os.path.isdir(COMPACT_DIR):
         return checked, bad
+    void = void_families()
     for fam in sorted(os.listdir(COMPACT_DIR)):
         d = os.path.join(COMPACT_DIR, fam)
         if not os.path.isdir(d):
+            continue
+        if fam in void:
             continue
         for fn in sorted(os.listdir(d)):
             if not fn.endswith(".txt"):
@@ -296,6 +343,9 @@ if __name__ == "__main__":
     checked, bad, skipped = check_all()
     stamps = {f: L.fingerprint(f) for f in sorted(os.listdir(FRAMES_DIR))
               if os.path.isdir(os.path.join(FRAMES_DIR, f))}
+    _void = void_families()
+    if _void:
+        print(void_note())
     print(f"frame prompts checked: {checked} against per-family limb_spec stamps "
           f"({len(set(stamps.values()))} distinct across {len(stamps)} families)")
     print(f"mismatches: {len(bad)}")
@@ -309,6 +359,9 @@ if __name__ == "__main__":
     for fam, fn, key, found, want in bad:
         per_fam[fam] = per_fam.get(fam, 0) + 1
     for fam, n in family_counts().items():
+        if fam in _void:
+            print(f"  {fam:14s} {n:3d} prompts  VOID, not held to a stamp and not counted above")
+            continue
         own = "stance entry" if L.has_stance(fam) else "no stance entry, module hash only"
         print(f"  {fam:14s} {n:3d} prompts  stamp {stamps[fam]}  {own}  "
               f"mismatches {per_fam.get(fam, 0)}")
@@ -316,6 +369,11 @@ if __name__ == "__main__":
         print("  ", row[0], row[1], row[2], "file", row[3], "spec", row[4])
     compact_checked, compact_bad = check_compact()
     print(f"compact prompts checked: {compact_checked}")
+    if compact_checked == 0:
+        # zero is only a pass if there is nothing to check. Here the only compact files on disk belong to
+        # the void family, so this line says which state it is instead of printing a clean 0.
+        print("  no non-void compact prompt exists on disk yet: the only compact set is the void twinblade "
+              "one, so 0 checked is an empty population and not a pass")
     print(f"compact mismatches: {len(compact_bad)}")
     for row in compact_bad[:40]:
         print("  ", row[0], row[1], row[2], row[3], row[4])
