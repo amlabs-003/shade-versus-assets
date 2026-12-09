@@ -177,3 +177,11 @@ Second clean case on a drawing, alongside the removal rule. The bare count of fi
 So a count on a regular feature is worth stating once, and it needs a second, structural sentence that puts the feature in a relation the drawing has to satisfy. The count alone asks the model to keep a tally; the structure gives it something to build, and the tally follows. A negative ("five, not four") is the last resort, not the first.
 
 (The count itself still came back short in the accepted master: four clusters. The structure held and the number did not. Recorded as a known deviation rather than drawn again.)
+
+### A proportion is a number or it is nothing
+
+Two people looked at the 9b21ea3a blade at 2x and both said the barbs were in proportion. Measured on the masked back-edge crop they were 1.5, 1.9 and 2.1 blade widths against 0.33 to 0.55 in the reference. The eye reads a stout barb at low zoom because the crop scales the spike and the blade together and the mind compares the spike to the frame rather than to the blade.
+
+So: before any claim about size or proportion, crop the region, take each feature's tip and root in pixels, measure the blade's width at that same station, and write the ratio down. The verdict follows the number. If there is no number, there is no verdict, and "in proportion" is not a thing anyone is allowed to write.
+
+The measuring mask has to separate the feature from the body it sits on. A plain morphological opening is not enough on a scythe: the blade's own crescent is as thin as the barbs, so the opening eats the blade and the widths come back as 0 and 1 px. That is what happened when I tried to reproduce foundation's numbers with a quick script, and the honest outcome was to drop my number and keep theirs, not to publish a measure the mask could not support.

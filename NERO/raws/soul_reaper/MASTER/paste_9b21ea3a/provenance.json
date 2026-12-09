@@ -18,7 +18,7 @@
   "image": "1600x1600 webp from DOM src",
   "gate": "PASS. 2 components, no second object above the floor, no specks listed. Edge margins 9/117/26/34 px (l/r/t/b): left is tight against the 8 px floor but nothing is clipped.",
   "handedness_check": "PASS. body axis x 730.3, blade glow x 1113-1356 (243 px wide), reach left -382.7 right 679.6 -> blade right; block declares right.",
-  "barbs": "in proportion: short stout spikes held close to the back edge, longest near the root, shorter toward the tip, every one continuous with the blade, the flash a highlight on the blade surface and not a hub. The proportion clause held once the word long was gone.",
+  "barbs": "WRONG AS FIRST RECORDED. The first provenance said the barbs were in proportion. Measured on the masked back-edge crop afterwards they are 1.5, 1.9 and 2.1 blade widths at three stations against 0.33 to 0.55 in the reference: long thin curved spikes standing clear of a narrow blade. Class and continuity are right, proportion is not.",
   "known_deviation": "four spiked star clusters on the haft, not five: one just below the lower hand, two at mid-haft, one at the butt with the tapering ferrule below it. No cluster sits between the upper hand and the socket. Ribbons run in every gap between them.",
   "agrees": [
     "blade one component",
@@ -31,5 +31,6 @@
     "red cores glowing"
   ],
   "draw_commit": "5fa9dbd8",
-  "draw_commit_note": "prompt_commit is the text that was drawn; draw_commit is the commit that added this raw and this file. The directory name follows the prompt commit by convention."
+  "draw_commit_note": "prompt_commit is the text that was drawn; draw_commit is the commit that added this raw and this file. The directory name follows the prompt commit by convention.",
+  "acceptance": "Accepted 2026-12-09 13:04, WITHDRAWN 13:08 after the measurement. This draw is gate only, not clean."
 }

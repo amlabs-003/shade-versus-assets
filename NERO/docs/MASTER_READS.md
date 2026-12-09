@@ -157,12 +157,20 @@ different hand with conventions nobody has checked.
 
 ## Region read: soul_reaper master, prompt commit 9b21ea3a, draw commit 5fa9dbd8
 
-Raw: `NERO/raws/soul_reaper/MASTER/paste_9b21ea3a/01_raw.png`. Accepted by main 2026-12-09 13:04.
+Raw: `NERO/raws/soul_reaper/MASTER/paste_9b21ea3a/01_raw.png`.
+
+**Gate only, not clean. Acceptance withdrawn 2026-12-09 13:08.**
+
+Main accepted this draw at 13:04 on the strength of a read that said the barbs were in proportion, then withdrew the acceptance at 13:08 after foundation measured the masked back-edge crop: the barbs are 1.5, 1.9 and 2.1 blade widths at three stations, against 0.33 to 0.55 in the reference. They are streamers, the same defect as the draw before it.
+
+The error was mine, in item 2 below. I wrote "a third to a half of the blade's width" because that is what the prompt says, not because I had measured anything, and I called it "in proportion" from a 2x crop where the barbs read as stout. Main's eye agreed with mine and was wrong the same way. A proportion is a number or it is nothing: crop, measure the tip and root of each barb, measure the blade width at that station, and only then say whether it matches. I tried to reproduce the measure afterwards with a quick script and it was unusable (the mask bled into the blade's own thin crescent and returned blade widths of 0 and 1 px), so foundation's numbers stand and mine do not exist.
+
+What the draw still did, and why it stays as the best soul_reaper master we have: handedness on the declared side for the fourth draw running, the flash as a highlight rather than a hub, the ribbon showing in every gap between the clusters, the barbs continuous with the back edge rather than detached, and everything else in the read below.
 
 Gate PASS, handedness PASS (blade right, block declares right). Drawn past a blockread STOP on main's explicit authority; the stop was a false positive, recorded in the provenance file.
 
 1. **Blade.** One component, deep curve to a fine point, black with red veining and a red cutting edge along the inner curve. Agrees.
-2. **Spine.** Barbs in proportion: short stout spikes held close to the back edge, a third to a half of the blade's width at the station each grows from, the longest near the root and shorter toward the tip, unevenly spaced with bare stretches between, every one continuous with the blade. The flash is a highlight on the blade surface, not a hub. Agrees. This is the first draw where the proportion held, and it held after the word long was deleted rather than capped.
+2. **Spine.** **Wrong as first written, corrected here.** The first version of this line said the barbs were in proportion at a third to a half of a blade width. Measured afterwards on the masked crop they are 1.5, 1.9 and 2.1 blade widths: long thin curved spikes standing clear of a narrow blade. What is right about the region is the class and the continuity: sparse, unevenly spaced, varying length, longest near the root, bare stretches between, every one continuous with the back edge, and the flash a highlight on the blade rather than a hub with needles round it. The proportion is the failure.
 3. **Crown / socket.** Four-pointed red star core, long spike up and away, short spikes round the core, two crescents both on the left of the socket. Agrees.
 4. **Haft.** **Known deviation: four spiked star clusters, not five.** One just below the lower hand, two at mid-haft, one at the butt with the tapering ferrule below it; nothing between the upper hand and the socket. Ribbons run in every gap between them, so the ribbon clause landed where the count did not. Recorded rather than drawn again, per main's ruling.
 5. **Ferrule.** Tapering point below the lowest cluster. Agrees.
