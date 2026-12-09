@@ -4,6 +4,11 @@ Operational notes for whoever builds a row from delivered raws. This lane assemb
 
 ## Raws not to build
 
+- **soul_reaper BLOCK, raw commit `e52d15fc`.** Rejected by main on 2026-12-09 and not to be
+  assembled. The weapon alternates between up behind the shoulder in frames 1 and 3 and across the body
+  low in frames 2 and 4, so it is two different blocks alternating rather than one held. BLOCK stops
+  being a drawn row: one frame is handed over and the other three are derived from it by
+  `NERO/tools/derive_held_row.py`.
 - **soul_reaper VICTORY, raw commit `c826e172`.** Rejected by main on 2026-12-09 before assembly, so it
   was never built and there is no strip to withdraw. Frame 4 drops into a wide low lunge and frames 5
   and 6 come back up, so the row reaches its low point in the middle instead of building to a peak and
@@ -25,3 +30,23 @@ Two consequences here:
   an odd canvas is now a real signal about the row rather than an artifact of the draw.
 - The identity drift this lane has been flagging should disappear from new rows. Do not go back over
   accepted rows looking for it.
+
+## Held rows are derived, not drawn
+
+A hold class (IDLE, BLOCK, VICTORY) is a pose that is held. Drawing each of its frames as a new
+generation is what failed BLOCK three times in a row: the model returns four different stances and the
+row becomes two or more blocks alternating. So a held row is built from one delivered frame by
+`NERO/tools/derive_held_row.py`, which loads that same drawing by a bounded parameter:
+
+    --compress   how much the body above the hip shortens, as a fraction of figure height
+    --drop       how far the hip line descends, as a fraction of figure height
+    --widen      how much the body widens, as a fraction of figure width, above the ankle
+    --arc        how much of the peak each cell carries, default 0,0.5,1,0.5: the drawing, half the
+                 load, the peak, and the way back, which also loops cleanly
+
+The foot below the ankle is carried through unchanged, so the feet cannot float, cannot change shape
+and cannot move: the contact band measured 167.1, 167.0, 166.8 and 167.0 px across the four cells of
+the first build. Everything is recorded beside the strip in
+`NERO/manifests/drafts/<family>_<anim>_derived_params.json`, including the source frame's hash, so a
+row can always be traced to the one drawing it came from. Change a number and re-run; nothing is
+redrawn.
