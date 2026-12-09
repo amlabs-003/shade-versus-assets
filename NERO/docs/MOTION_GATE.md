@@ -400,6 +400,27 @@ changing rather than a decision wobbling:
 
 So the row is a fail, recorded as reversed with both numbers and both reasons.
 
+## shadow_blade WALK: four measures, four verdicts, and the fourth blocked
+
+Recorded as a sequence of measures rather than a decision wobbling, because three verdicts on one row in
+one night is what a record has to explain:
+
+- **Frame box, 54.5 against 54.0.** Failed on the legs rule by half a pixel, 6.06 percent against the 6
+  percent allowance. That is a frame-box figure and is context only: on a tall-weapon row the frame box top
+  is the weapon tip, so a band taken as a fraction of it is not measuring the legs.
+- **Overruled on that margin.** A redraw spent on one hundredth of a percentage point would have been
+  spent on the doubled judgement in the walk allowance, not on the row.
+- **Body box, 91.0 against 54.0.** The overrule was reversed the same night: a ruling made on a margin does
+  not survive the margin disappearing, and the body-placed hips band is the measurement the row should be
+  judged on.
+- **Aligned measure, 28.0 and 35.2 against 54.0.** Registration was most of the 91.0: the row's alignment
+  shifts run -19, -47, -9, -25, 0, -90, -15, -39, so a paste that re-centred each frame on a content box
+  including the blade was being read as motion.
+- **Fourth reading, blocked.** On the merged instrument every band on the row reports 4 to 5 reversals,
+  which is not a pose. Frames 6 and 8 have body boxes starting at x=0 and x=19: they are pasted partly off
+  the left edge of the canvas, and the legs step of 222.6 px is that clip. The row is held out until it is
+  re-pasted, and the edge-refusal rule in the paste gate now catches this instead of an eye.
+
 ## The lesson this gate exists to carry
 
 A gate calibrated only on accepted rows will pass whatever the accepted rows happened to be.
