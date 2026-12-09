@@ -284,7 +284,9 @@
     "frames": 6,
     "outcome": "pasted",
     "gate": "not judged, measure mid-change"
-   }
+   },
+   "row_criterion": "A death row must actually go down. The brief asks for a death that goes down and stays down; a row whose body box neither descends nor changes height across the row is not a death at all, whatever its step and reversal numbers say. This is stated as direction of travel, not as a new pixel threshold, because the library has exactly two death rows and they are an order of magnitude apart in both quantities: soul_reaper DEATH, six frames, body box net 109.5 px down with the box height shrinking 215 px, which reads as a figure going down; void_spear DEATH, six frames, net 2.0 px and a height change of 6 px on an 860 px figure, which reads as a standing frame with a wobble. The settle must also not rise again: soul_reaper DEATH goes down 35.0, 37.0 and 33.5 px and then rises 25.5 px before dropping 29.5 px again, and that bounce inside the settle is a defect whatever the reversal limit says.",
+   "redraw_reason": "the row does not go down: body box net 2.0 px and height change 6 px on an 860 px figure. The reversal check is the wrong question for this row and it is the one that fired: its steps are 5.0, -7.5, 9.5, -1.5 and -3.5 px against a 5.2 px deadband."
   },
   "VICTORY": {
    "class": "victory",
@@ -345,6 +347,12 @@
    "cause": "the spear is held long and near-vertical, so the content box is 60 to 120 px taller than the figure",
    "fix": "the airborne and crouch frames need the weapon held compact, which is a drawing change and not a paste change",
    "status": "recorded; the compact-weapon redraw of JUMP is queued behind VICTORY"
+  },
+  {
+   "row": "DEATH",
+   "on": "2026-12-09",
+   "what": "a death row that does not descend is a redraw, not a reversal count",
+   "evidence": "see rows.DEATH.row_criterion"
   }
  ]
 }

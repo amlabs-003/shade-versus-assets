@@ -488,3 +488,14 @@ Two decisions recorded the same day, neither of them a pass: doom_axe IDLE v02 i
 8.1 against 6.9, 1.2 px over on a band whose noise floor is 0.63 px) and soul_reaper IDLE is accepted
 by main at hips 11.1 against 6.8 as a one percent sway rather than a displaced frame, reopenable if the
 idle ever reads as dead.
+
+## A death row must go down, 2026-12-09 04:27
+
+void_spear DEATH fails the reversal rule with steps of 5.0, -7.5, 9.5, -1.5 and -3.5 px against a 5.2 px
+deadband, a body box that travels 2.0 px net, and a box height that changes 6 px on an 860 px figure.
+The reversal check is the wrong question for that row: the row is a standing frame with a wobble, and no
+reversal count can say so. The criterion for a death row is therefore stated in prose in the row's
+manifest entry: it must actually go down, and its settle must not rise again. The comparison the library
+has is soul_reaper DEATH, net 109.5 px down with the box height shrinking 215 px, against void_spear
+DEATH's 2.0 px and 6 px, an order of magnitude apart in both quantities, which is why the criterion is
+direction of travel and not a new threshold.
