@@ -69,3 +69,11 @@ restrained effect escalation):
 - The reference is the whole weapon, so the blade's own curve is not redrawn: one deep curve, no hook, no
   double curve, no socket notch.
 - No aura, no background, no cast light. Effects belong to the effects blocks, not to the weapon block.
+
+## Why gold on the armour is not a contradiction
+
+Gold fracture veins are the armour's identity in this set: they are what makes a NERO suit read as NERO.
+They are not the weapon's language, and a weapon's language comes from its own reference. So the armour
+block may require gold veins and this block forbids them on the weapon. That is two different objects with
+two different rules, not one fact stated twice. The same paragraph belongs in the armour block so the next
+person does not "fix" one of them.
