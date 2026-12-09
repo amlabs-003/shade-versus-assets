@@ -43,8 +43,10 @@ import argparse
 import glob
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 
 import numpy as np
 from PIL import Image
@@ -125,10 +127,16 @@ def main():
         print(json.dumps(report, indent=1))
         return
 
+    # the builder takes every png in the directory it is given, so hand it a directory holding this
+    # row and nothing else: the family raw dir carries every row's frames
+    row_dir = tempfile.mkdtemp(prefix="assemble_%s_" % a.anim)
+    for p in glob.glob(os.path.join(out_dir, "%s_%s_*.png" % (a.family, a.anim))):
+        shutil.copy2(p, row_dir)
     sub = subprocess.run([sys.executable, os.path.join(REPO, "NERO", "tools", "build_anim_sheets.py"),
                           "--family", a.family, "--anim", a.anim, "--frames", str(a.frames),
-                          "--frames-dir", out_dir, "--tier", "t1"],
+                          "--frames-dir", row_dir, "--tier", "t1"],
                          capture_output=True, text=True)
+    shutil.rmtree(row_dir, ignore_errors=True)
     if sub.returncode != 0:
         raise SystemExit("builder refused: %s" % (sub.stderr.strip() or sub.stdout.strip()))
 

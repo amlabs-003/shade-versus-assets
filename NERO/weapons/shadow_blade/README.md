@@ -34,9 +34,9 @@ tier, which is what keeps the family recognisable.
 | `ATTACK_2` | 8 | sheet built 2026-12-09 from raws drawn earlier, widest cell 839, clip gate zero, unjudged on the instrument and unjudged for repetition. The eight frames read closer to each other on the strip than ATTACK_1's six, and a step measure cannot detect that: repetition is the one failure no limit here catches | clip, scale, blob |
 | `SPECIAL_ATTACK` | 10 | sheet built 2026-12-09, f06 and f08 rebuilt from their unkeyed renders, verdict provisional pending the re-paste | clip, scale, blob, aligned band |
 | `JUMP` | 6 | assembled 2026-12-09 from Muse raws, canvas converted by 0.7381 to the family's 1150 body height, widest cell 785 against 984, clip gate zero, unjudged on the instrument | clip, scale, blob |
-| `FALL` | 4 | assembled 2026-12-09 from Muse raws, canvas converted by 0.7812, widest cell 812 against 984, clip gate zero, unjudged on the instrument. Repetition flag: the four frames read as variations on one grounded stance rather than a descent, which a step measure cannot detect | clip, scale, blob |
+| `FALL` | 4 | v02 assembled 2026-12-09 from the redrawn PROGRESSION raws, canvas converted by 0.7790, widest cell 698 against 984, clip gate zero, unjudged on the instrument. Still does not descend: body centroid 591.5, 542.0, 493.8, 565.5, so it rises 98 px before dropping and ends 26 px above where it started, and by eye it reads as a rise then a landing. Frame 3 is the apex, frames 2 and 4 are the reversal pair | clip, scale, blob |
 | `GET_UP` | 5 | assembled 2026-12-09 from Muse raws, canvas converted by 0.7703, widest cell 798 against 984, clip gate zero, unjudged on the instrument. Reads as a real progression, kneeling to standing | clip, scale, blob |
-| `DEATH` | 6 | planned |  |
+| `DEATH` | 6 | v02 assembled 2026-12-09 from the redrawn PROGRESSION raws, canvas converted by 0.7420, widest cell 770 against 984, clip gate zero, unjudged on the instrument. Reads as a real collapse, standing, kneeling, down. Centroid 560.8, 572.3, 588.3, 560.5, 622.3, 645.0: the step from frame 3 to frame 4 rises 27.8 px before the row continues down, which is 2 reversals on a class that allows one | clip, scale, blob |
 | `VICTORY` | 6 | planned |  |
 
 Delivered sheets live at `anim/shadow_blade/`, the path `asset_manifest.json` declares.

@@ -34,27 +34,28 @@
   },
   "FALL": {
    "frames": 4,
-   "factor": 0.7812,
+   "factor": 0.8031,
    "body_height_before": {
-    "max": 1472,
-    "median": 1454,
+    "max": 1432,
+    "median": 1338,
     "per_frame": [
-     1454,
-     1331,
-     1454,
-     1472
+     1301,
+     1013,
+     1432,
+     1375
     ]
    },
    "body_height_after": {
-    "max": 1137,
-    "median": 1049,
+    "max": 1150,
+    "median": 1075,
     "per_frame": [
-     1039,
+     1046,
      1040,
-     1137,
-     1058
+     1150,
+     1105
     ]
-   }
+   },
+   "widest_cell_px": 698
   },
   "GET_UP": {
    "frames": 5,
@@ -81,6 +82,35 @@
      1082
     ]
    }
+  },
+  "DEATH": {
+   "frames": 6,
+   "factor": 0.7718,
+   "body_height_before": {
+    "max": 1490,
+    "median": 1348,
+    "per_frame": [
+     1490,
+     1319,
+     1377,
+     1433,
+     887,
+     1193
+    ]
+   },
+   "body_height_after": {
+    "max": 1150,
+    "median": 1050,
+    "per_frame": [
+     1150,
+     1035,
+     1063,
+     1106,
+     990,
+     1038
+    ]
+   },
+   "widest_cell_px": 770
   }
  }
 }
