@@ -705,3 +705,23 @@ The vertical judgement on a row is main's eye on the contact strip. The numbers 
   IDLE.
 
 That is the division of labour, and no instrument is to be built to replace the head measure.
+
+
+## 2026-12-09 05:19 - the head locator does not hold on the raw frames, so the vertical question is not measured
+
+Found by the main agent on twin_fangs RUN and confirmed on shadow_blade GET_UP and shadow_blade RUN, in two
+families, single weapon and paired: `figure_head.find` works on the rig canvas and does not work on the Muse
+raws. The crown it returns on a raw is not the figure's crown.
+
+Consequences recorded here so nobody re-derives them:
+
+- Crown-to-sole is not a measure that can go into the record on raw input. No replacement instrument is being
+  built for vertical motion: the gate on a row is the eye on the strip.
+- The box reversal check, `box_reversals`, is UNJUDGED on every row from this commit on, not passed and not
+  failed. The count is still recorded as information. Unjudged is not a pass and the record does not blur them.
+- The head and shoulder reversal counts are recorded as information and do not gate a row. The gate documents
+  both bands as reported, not gated; a verdict that rests on one of them is not a verdict.
+- What the deleted weapon-removed box cost the vertical questions: the weapon silhouette, entirely. Extent,
+  travel and the rise-or-fall direction rode that box, and on the crown-to-sole series they lose it.
+- The checks that still decide a row: band motion on hips and legs over the full silhouette with the weapon
+  in it, the clip and scale gates, foot slide where the brief plants the feet, and the identity check.

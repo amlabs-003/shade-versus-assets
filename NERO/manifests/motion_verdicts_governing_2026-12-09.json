@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the full silhouette with the weapon in it, on frames aligned by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked",
- "instrument_commit": "529bc438",
+ "instrument_commit": "1087c469",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -226,12 +226,12 @@
    }
   },
   "anim_doom_axe_IDLE_6x1024_v03.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "doom_axe",
    "animation": "IDLE",
    "frames": 6,
    "class": "idle",
-   "passes": false,
+   "passes": true,
    "unjudged_checks": [],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
@@ -289,6 +289,7 @@
      "value": 0,
      "max": 1,
      "pass": true,
+     "gating": false,
      "reason": "a breath goes out and comes back, which is one direction change"
     },
     {
@@ -297,6 +298,7 @@
      "value": 4,
      "max": 1,
      "pass": false,
+     "gating": false,
      "reason": "same as the head: the breath carries the shoulder with it"
     },
     {
@@ -2302,13 +2304,15 @@
    "unjudged": []
   },
   "anim_void_spear_DEATH_6x1024_v01.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "void_spear",
    "animation": "DEATH",
    "frames": 6,
    "class": "death",
-   "passes": false,
-   "unjudged_checks": [],
+   "passes": true,
+   "unjudged_checks": [
+    "body_box"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -2342,6 +2346,8 @@
     {
      "band": "body box",
      "kind": "box_reversals",
+     "unjudged": true,
+     "pass": null,
      "value": 2,
      "max": 1,
      "net_py": 35.0,
@@ -2357,21 +2363,24 @@
      "how": [
       "crown to sole on the figure axis"
      ],
-     "pass": false,
-     "reason": "a death goes down and stays down: one settle, and no direction change after it"
+     "reason": "the crown-and-sole series is not a measure that holds on the raw frames, so this count is recorded and not judged; unjudged is not a pass"
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [
+    "body_box"
+   ]
   },
   "anim_void_spear_FALL_4x1024_v01.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "void_spear",
    "animation": "FALL",
    "frames": 4,
    "class": "fall",
-   "passes": false,
-   "unjudged_checks": [],
+   "passes": true,
+   "unjudged_checks": [
+    "body_box"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -2403,6 +2412,8 @@
     {
      "band": "body box",
      "kind": "box_reversals",
+     "unjudged": true,
+     "pass": null,
      "value": 2,
      "max": 1,
      "net_py": 20.0,
@@ -2416,12 +2427,13 @@
      "how": [
       "crown to sole on the figure axis"
      ],
-     "pass": false,
-     "reason": "a fall is one direction down"
+     "reason": "the crown-and-sole series is not a measure that holds on the raw frames, so this count is recorded and not judged; unjudged is not a pass"
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [
+    "body_box"
+   ]
   },
   "anim_void_spear_GET_UP_5x1024_v01.png": {
    "result": "pass",
@@ -2658,13 +2670,15 @@
    ]
   },
   "anim_void_spear_JUMP_6x1024_v01.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "void_spear",
    "animation": "JUMP",
    "frames": 6,
    "class": "jump",
-   "passes": false,
-   "unjudged_checks": [],
+   "passes": true,
+   "unjudged_checks": [
+    "body_box"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -2698,6 +2712,8 @@
     {
      "band": "body box",
      "kind": "box_reversals",
+     "unjudged": true,
+     "pass": null,
      "value": 5,
      "max": 2,
      "net_py": -103.5,
@@ -2713,12 +2729,13 @@
      "how": [
       "crown to sole on the figure axis"
      ],
-     "pass": false,
-     "reason": "up then down is one reversal; two allows the take-off and landing settle"
+     "reason": "the crown-and-sole series is not a measure that holds on the raw frames, so this count is recorded and not judged; unjudged is not a pass"
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [
+    "body_box"
+   ]
   },
   "anim_void_spear_RUN_8x1024_v01.png": {
    "result": "fail",
@@ -3043,13 +3060,15 @@
    "unjudged": []
   },
   "anim_shadow_blade_JUMP_6x1024_v01.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "shadow_blade",
    "animation": "JUMP",
    "frames": 6,
    "class": "jump",
-   "passes": false,
-   "unjudged_checks": [],
+   "passes": true,
+   "unjudged_checks": [
+    "body_box"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -3083,6 +3102,8 @@
     {
      "band": "body box",
      "kind": "box_reversals",
+     "unjudged": true,
+     "pass": null,
      "value": 5,
      "max": 2,
      "net_py": 12.0,
@@ -3098,12 +3119,13 @@
      "how": [
       "crown to sole on the figure axis"
      ],
-     "pass": false,
-     "reason": "up then down is one reversal; two allows the take-off and landing settle"
+     "reason": "the crown-and-sole series is not a measure that holds on the raw frames, so this count is recorded and not judged; unjudged is not a pass"
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [
+    "body_box"
+   ]
   },
   "anim_shadow_blade_FALL_4x1024_v01.png": {
    "result": "pass",
@@ -3165,13 +3187,15 @@
    "unjudged": []
   },
   "anim_shadow_blade_GET_UP_5x1024_v01.png": {
-   "result": "fail",
+   "result": "pass",
    "family": "shadow_blade",
    "animation": "GET_UP",
    "frames": 5,
    "class": "get_up",
-   "passes": false,
-   "unjudged_checks": [],
+   "passes": true,
+   "unjudged_checks": [
+    "body_box"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -3204,6 +3228,8 @@
     {
      "band": "body box",
      "kind": "box_reversals",
+     "unjudged": true,
+     "pass": null,
      "value": 3,
      "max": 1,
      "net_py": -76.0,
@@ -3218,12 +3244,13 @@
      "how": [
       "crown to sole on the figure axis"
      ],
-     "pass": false,
-     "reason": "a get-up is the mirror of a death: one direction up, one settle"
+     "reason": "the crown-and-sole series is not a measure that holds on the raw frames, so this count is recorded and not judged; unjudged is not a pass"
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [
+    "body_box"
+   ]
   },
   "anim_shadow_blade_DEATH_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -4703,14 +4730,14 @@
  },
  "summary": {
   "by_result": {
-   "fail": 19,
-   "pass": 23,
+   "fail": 13,
+   "pass": 29,
    "unmeasurable": 64
   },
   "by_reason": {
    "no_frames": 64
   },
-  "passing_rows_with_an_unjudged_check": 1,
+  "passing_rows_with_an_unjudged_check": 6,
   "rows_accepted_by_user": 4,
   "accepted_by_user": [
    "anim_shadow_blade_RUN_8x1024_v01.png",

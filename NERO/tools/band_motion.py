@@ -1406,15 +1406,19 @@ def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
     if rules.get("box"):
         st = body_stats(path, frames, family)
         rule = rules["box"]
-        ok = st.get("available") and st["reversals"] <= rule["max_reversals"]
-        out["checks"].append({"band": "body box", "kind": "box_reversals",
+        # UNJUDGED, by the main agent's ruling of 2026-12-09: the crown-to-sole series comes from
+        # figure_head, which holds on the rig canvas and not on the Muse raws (found on twin_fangs RUN,
+        # confirmed on shadow_blade GET_UP and RUN). A reversal count taken from it cannot retire a row.
+        # The count is still recorded as information, and it is never a pass.
+        out["checks"].append({"band": "body box", "kind": "box_reversals", "unjudged": True, "pass": None,
                               "value": st.get("reversals"), "max": rule["max_reversals"],
                               "net_py": st.get("net_px"), "steps_px": st.get("steps_px"),
                               "height_change_px": st.get("height_change_px"),
                               "frame_box_net_px": st.get("frame_box_net_px"),
                               "how": st.get("how"),
-                              "pass": bool(ok), "reason": rule["reason"]})
-        out["passes"] = out["passes"] and bool(ok)
+                              "reason": ("the crown-and-sole series is not a measure that holds on the raw "
+                                         "frames, so this count is recorded and not judged; unjudged is not a pass")})
+        out.setdefault("unjudged_checks", []).append("body_box")
         out["band_centroids"] = rules.get("band_centroids")
     for band, rule in rules.get("counted", {}).items():
         if band == "head" and res.get("head_box", {}).get("available"):
@@ -1424,9 +1428,9 @@ def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
                                   "value": hb["reversals"], "max": rule["max_reversals"],
                                   "worst_step_px": hb.get("worst_step_px"),
                                   "wrap_step_px": hb.get("wrap_step_px"),
-                                  "pass": bool(ok), "reason": rule["reason"],
-                                  "why": "judged on the figure's own head box with the weapon excluded, because a head band on this row is mostly weapon"})
-            out["passes"] = out["passes"] and bool(ok)
+                                  "pass": bool(ok), "gating": False, "reason": rule["reason"],
+                                  "why": "recorded on the figure's own head box with the weapon excluded, and not gated: the head finder holds on the rig canvas and not on the raw frames, and the gate documents the head band as reported, not gated"})
+            out.setdefault("unjudged_checks", []).append("head_box")
             continue
         st = res.get(band, {})
         if band in ("head", "shoulder"):
@@ -1451,6 +1455,13 @@ def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
             continue
         val = st.get("reversals")
         ok = st.get("available") and val is not None and val <= rule["max_reversals"]
+        if band in ("head", "shoulder"):
+            # recorded as information and not gated: the gate documents both bands as reported, not gated,
+            # so a row cannot be retired on one of them
+            out["checks"].append({"band": band, "kind": "reversals", "value": val,
+                                  "max": rule["max_reversals"], "pass": bool(ok), "gating": False,
+                                  "reason": rule["reason"]})
+            continue
         out["checks"].append({"band": band, "kind": "reversals", "value": val,
                               "max": rule["max_reversals"], "pass": bool(ok), "reason": rule["reason"]})
         out["passes"] = out["passes"] and bool(ok)
