@@ -90,7 +90,7 @@ def check_frame(rgb, alpha=None, family=None):
     family = _family_of(family or "", family) if not family else family
     n_objects = 1
     if weapon_model is not None and family in getattr(weapon_model, "FAMILIES", {}):
-        n_objects = len(weapon_model.entry(family)["objects"])
+        n_objects = weapon_model.sheet_objects(family)
 
     # edge margin: a master is the whole weapon, so nothing may run off the canvas
     if alpha is not None and int(alpha.min()) < 250:

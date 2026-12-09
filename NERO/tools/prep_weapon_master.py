@@ -112,10 +112,11 @@ sizes = ndimage.sum(ink, lab, index=np.arange(1, n_comp + 1))
 order = np.argsort(sizes)[::-1]
 ink_px = int(ink.sum())
 
-# How many objects this family is: declared in the family table, not passed as a flag and not
-# excepted by name, so a family cannot be fitted against a count that disagrees with the words its
-# prompts are built from.
-n_objects = len(weapon_model.entry(fam)["objects"])
+# How many objects this family's sheet draws: read from the same function the prompt builders read, not passed
+# as a flag and not excepted by name, so a sheet cannot be fitted against a count that disagrees with the words its
+# prompts are built from. It is the sheet count and not the weapon count: twinblade is two blades joined by a chain
+# and its sheet is one connected object, while twin_fangs is two daggers and its sheet is two.
+n_objects = weapon_model.sheet_objects(fam)
 n_take = min(n_objects, len(order))
 subject_ids = [int(order[i]) + 1 for i in range(n_take)]
 subject_px = int(sum(int(sizes[order[i]]) for i in range(n_take)))
