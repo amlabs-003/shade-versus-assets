@@ -598,3 +598,49 @@ the scythe into the figure where they touch.
 Next step, and it is not another condition in extend: the weapon has to be separated where it crosses the
 plate, which means the component selection itself. Until then band-based scoring stays frozen and the
 table is not re-run.
+
+
+## 2026-12-09 05:09 - the weapon-removed body box is deleted, not switched off
+
+Removed from `NERO/tools/band_motion.py`: `body_stats` is rewritten to read the figure's
+crown and sole from `figure_head`, and `body_box_series` is gone from the file. Nothing calls it,
+nothing is left behind behind a flag.
+
+Why it went, both reasons measured:
+
+1. It kept only the largest connected component of the weapon-removed mask. On ten of the 42
+   sheets that fragment is not the body. All ten are soul_reaper, worst JUMP at 67.6 percent of
+   the mask lost and GET_UP at 75.3 percent.
+2. Inside a single row it was computed two ways. Where the weapon finder returned something the
+   frame got the weapon-removed box, where it refused the frame got the plain figure box. One
+   series therefore mixed two definitions, and a step between a frame of one kind and a frame of
+   the other is a step between definitions, not a step in the pose.
+3. The finder that feeds it still over-claims where the scythe crosses the dark plate: on
+   soul_reaper JUMP the mask is 185,330 px in a frame holding 122,957 px of ink. There is no
+   version of a weapon-removed box that is worth keeping on top of that.
+
+What it cost. The vertical questions lose the weapon silhouette: extent, travel and the
+rise-or-fall direction now come from the crown-to-sole height series only, which is the same
+measure the placement rule uses, so the weapon is excluded by construction instead of by
+segmentation. The box-reversal check that used to fire on the weapon-removed series no longer
+fires on the crown-to-sole series, and that check is reported as unjudged on those rows rather
+than as a pass.
+
+What replaced it:
+
+- Vertical extent and travel: `figure_head` crown and sole, per frame, canonical grid.
+- Band motion: the full silhouette with the weapon in it, bands as fractions of the alpha figure
+  box, which is what the player actually sees. The alpha mass guard marks a band whose mass
+  leaves the row median unjudged by name; no mask is built to compensate.
+- The alpha bounding box is kept for the vertical questions that decided tonight's redraws.
+- The weapon glow share is kept for continuity.
+
+Planted weapons. There is no per-row "planted" determination any more: the geometry that would
+have said "planted" was the box that was deleted. A row whose gated band (hips, legs) holds the
+weapon is named unjudged through the contamination share instead, with the band and the share in
+the reason string. Rows that came out that way in this re-run: none so far.
+
+Re-run state. The manifest is being re-judged on the new instrument. 27 of 42 measured rows are
+done; 15 still carry the old box and are listed in `rejudge_state.remaining` in the manifest
+header. The manifest must not be pushed until that list is empty: a row judged on the old box is
+a row judged with a different instrument, and the two do not belong in one table.

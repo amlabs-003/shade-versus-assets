@@ -74,8 +74,9 @@ BAND_FRACTIONS = (
 REVERSAL_DEADBAND_FRACTION = 0.006
 MAX_ALIGN_PX = 160
 # The one measure every limit in this file is written against.
-MEASURE = ("band centroid on the body box of frames aligned to the body silhouette by translation only, "
-           "figure height as the denominator, adjacent frames only")
+MEASURE = ("band centroid on the full silhouette, weapon included, bands as fractions of the figure box, "
+           "frames aligned by translation only, figure height as the denominator, adjacent frames only. "
+           "Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked")
 PRIMARY = "hips"
 GATED_BANDS = ("hips", "legs")
 MASS_DEVIATION = 0.20
@@ -493,64 +494,37 @@ def _largest(m):
     return lab == (1 + int(np.argmax(sizes)))
 
 
-def body_box_series(path, frames, family=None, grow=6):
-    """The body box: the figure with the weapon taken out.
-
-    The frame's alpha box is not the body. A planted weapon is the tallest thing in the frame and
-    holds the top of the box still while the body moves underneath it, which is what made
-    void_spear GET_UP read as no motion. The weapon is found with the one finder the library
-    already has (hand_locator.weapon_component, the same one the weapon gate uses), grown a few
-    px so the hand and the haft corridor go with it, and what is left is the body.
-    """
-    from scipy import ndimage as ndi
-    try:
-        import hand_locator as HL
-    except Exception:
-        HL = None
-    a, w = _frames(path, frames)
-    out, how = [], []
-    for i in range(frames):
-        fr = a[:, i * w:(i + 1) * w, :]
-        fig = fr[:, :, 3] >= ALPHA_MIN
-        body = fig
-        note = 'no weapon found, the body box is the figure box'
-        if HL is not None:
-            try:
-                geo = HL.weapon_component(fr, name=family)
-                W = ndi.binary_dilation(geo['W'], iterations=grow)
-                cand = fig & ~W
-                if cand.sum() > 0.05 * fig.sum():
-                    body = _largest(cand)
-                    note = 'weapon removed'
-                else:
-                    note = 'weapon removal left too little, the body box is the figure box'
-            except Exception as e:
-                note = 'weapon finder refused (%s), the body box is the figure box' % type(e).__name__
-        ys, xs = np.where(body)
-        if not len(ys):
-            out.append(None)
-        else:
-            out.append((float((xs.min() + xs.max()) / 2.0), float((ys.min() + ys.max()) / 2.0),
-                        int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)))
-        how.append(note)
-    return out, how
-
-
 def body_stats(path, frames, family=None):
-    """Direction, reversal count and travel of the body box, plus the frame box for reference."""
-    ser, how = body_box_series(path, frames, family)
-    good = [b for b in ser if b]
+    """Direction, reversal count and travel of the figure's crown-to-sole box.
+
+    Vertical extent is figure_head's crown and sole, the same measure the placement rule uses, so the
+    weapon is excluded by construction and nothing has to be segmented out of the figure.
+
+    The weapon-removed body box that used to stand here was deleted on 2026-12-09. Two reasons, both
+    measured. It kept only the largest connected component, so on ten soul_reaper sheets it was a
+    fragment rather than a body. And within a single row it was computed with the weapon removed on some
+    frames and as the plain figure box on the frames where the weapon finder refused, so one series
+    mixed two definitions and could manufacture steps between them. The finder still over-claims where
+    the scythe crosses the dark plate, so there is no version of that box worth keeping.
+    """
+    a, w = _frames(path, frames)
+    boxes, how = [], []
+    for i in range(frames):
+        b, note = frame_body_box(a[:, i * w:(i + 1) * w, :], family)
+        boxes.append(b)
+        how.append(note)
+    good = [b for b in boxes if b]
     fb = [b for b in box_series(path, frames) if b]
     if len(good) < 2:
-        return {'available': False, 'how': how}
-    cy = [round(b[1], 1) for b in good]
-    hs = [b[3] for b in good]
-    steps = [round(b - a, 1) for a, b in zip(cy, cy[1:])]
+        return {'available': False, 'how': sorted(set(how))}
+    cy = [round((b[1] + b[3]) / 2.0, 1) for b in good]
+    hs = [b[3] - b[1] + 1 for b in good]
+    steps = [round(b - a_, 1) for a_, b in zip(cy, cy[1:])]
     wrap = round(cy[0] - cy[-1], 1)
-    fh = sorted([b[3] - b[1] + 1 for b in ser])[len(ser) // 2] if ser else None
+    fh = sorted(hs)[len(hs) // 2] if hs else None
     db = max(0.5, REVERSAL_DEADBAND_FRACTION * fh) if fh else 0.5
     signs = [(1 if v > db else -1 if v < -db else 0) for v in steps + [wrap]]
-    reversals = sum(1 for a, b in zip(signs, signs[1:]) if a and b and a != b)
+    reversals = sum(1 for p_, q in zip(signs, signs[1:]) if p_ and q and p_ != q)
     return {
         'available': True,
         'centre_y_px': cy,
@@ -920,8 +894,7 @@ def report_aligned(path, frames, family=None, loop=True):
                if sh and sh.get(name) is not None and sh[name] >= WEAPON_OCCLUSION_MAX]
         st["occluded_frames"] = occ
         st["unavailable_frames"] = sorted(set(st["unavailable_frames"]) | set(occ))
-        st["measure"] = ("band centroid on the body mask, weapon removed, on frames aligned to the "
-                         "body silhouette by translation only")
+        st["measure"] = MEASURE
         out[name] = st
     foot = [v for v in slides if v is not None]
     flen, ffrom = foot_length(path, frames, family)

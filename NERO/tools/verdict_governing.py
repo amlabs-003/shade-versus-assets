@@ -31,8 +31,8 @@ def commit():
 def header():
     return {
         "what": ("The governing motion verdicts. Regenerated from band_motion.judge() at the instrument "
-                 "commit below: band centroid on the body mask with the weapon removed, on frames "
-                 "aligned to the body silhouette by translation only, limits from docs/CLASS_LIMITS.md, "
+                 "commit below: band centroid on the full silhouette with the weapon in it, on frames "
+                 "aligned by translation only, limits from docs/CLASS_LIMITS.md, "
                  "reversal deadband at 0.006 of figure height, foot slide judged only where the brief "
                  "plants the feet. Supersedes every earlier verdict artifact: same rows, current build."),
         "measure": BM.MEASURE,
