@@ -1,0 +1,37 @@
+NERO weapon showcase pose: War Claws, tier 1.
+
+Front-facing, full-body showcase pose of NERO wearing the War Claws on the near hand and forearm, looking
+toward the viewer. The whole figure from the crown to both soles, and the whole weapon including the elbow
+horns and the claw tips, are inside the frame together with clear margin on all four sides; nothing touches or
+crosses an edge. The armoured forearm is held forward with the hand closed into a fist so the claws read in
+silhouette. This is a shop and upgrade screen pose.
+
+The weapon, one piece worn on one arm: an armoured forearm gauntlet running from the elbow to a closed
+knuckled hand, dark navy-black plate with a cobalt-blue scale texture. Long angular hexagonal outlines of
+glowing cyan seam run down the length of the shell, joined by thin branching cracks. At the elbow end two
+curved horns: a tall one at the upper right curving up and inward, and a smaller one at the upper left, both
+with glowing cyan edges. At the fingertip end, four claws of glowing cyan-white crystal: three long ones
+sweeping down from the left and middle fingers at different lengths, and one hooked claw on the right curving
+up and inward like a thumb. The far hand wears the same plain black plated gauntlet as the rest of the costume
+and carries no claw assembly.
+
+Colour: deep cobalt and near-black navy plate, cyan to teal glow in the seams, in the horn edges and in the
+claw crystal, the blue scale reading as surface colour and not as glow. No gold anywhere on the weapon, no red,
+no violet, no white metal rim, no aura and no smoke.
+
+Margin, stated as a number: at least 40 px of clear canvas on every side, measured to the outermost pixel of
+the figure and of the weapon, which is the gate's own floor. The tallest point in this pose is the raised horn
+and the lowest is the soles, so those set the headroom and the floor line.
+
+The character, the same NERO in every row: a bare head, no hood, helm, horn, visor or mask, the face in
+shadow with no readable features; spiky black hair with a violet underlayer that reads as spikes in
+silhouette; a cap plate with a raised crest and four layered lames below it on each shoulder, four long spikes
+along each pauldron's outer edge, the right pauldron larger; matte black plate with thin gold fracture lines
+on the armour and never on the weapon; black plated gauntlets with no bare skin; a high dark collar with a red
+lining on the near side and a violet lining on the far side; a ragged waist wrap and a torn skirt. Red rim
+light on the near side and violet on the far side, and no other light on the figure.
+
+Background and canvas: a plain pure white studio background, no gradient, no floor, no cast shadow, no
+vignette, no grid, no text and no border. The subject is lit so its edges stay clean against white, ready for
+a straight alpha key: no green screen and no dark backdrop, because green turns the black plate black-on-black
+and a dark key eats the shadowed face and the torso. 1024x1024, one subject only.

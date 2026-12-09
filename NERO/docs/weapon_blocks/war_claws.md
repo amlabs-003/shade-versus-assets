@@ -37,15 +37,25 @@ Identity test: one forearm gauntlet with two elbow horns and four crystal claws,
 
 ## The disagreement, and how it resolves
 
-Corrected 2026-12-09 from the drawing lane's read: the claw end is a **pincer of two claws**, a long
-sweeping upper claw and a shorter lower hook closing toward each other, plus a horn at the elbow end. That
-is a silhouette difference, not a finish difference, so it is written into the construction, the ornament
-list and the identity test rather than left to the word "claws", which would draw three straight spikes.
+**Withdrawn 2026-12-09.** This section used to say the claw end is "a pincer of two claws, a long sweeping
+upper claw and a shorter lower hook closing toward each other, plus a horn at the elbow end", and it was wrong.
+It contradicted the construction, the ornament list, the identity test and the counts three lines above it,
+which all say four claws with one hooked like a thumb, and it contradicted the reference. It is kept here,
+marked withdrawn, because a block that quietly loses a paragraph leaves the next reader unable to tell whether
+the question was settled or never asked.
 
-The manifest and the reference describe different objects. `NERO/tools/nero_data.py` has
-`"hands": "two"`, `"construction": "matched pair of hand-mounted claw assemblies"`, `"grip": "no handle:
-each assembly mounts to its hand and forearm, both hands move independently"`, and tier summaries that
-count blades "per assembly" and "per hand". The reference shows **one** gauntlet: a single forearm shell
+What the reference shows, re-read at 1:1 with a 50 px grid on `w_war_claws.jpg` (736x1196): at the fingertip
+end, three long crystal claws sweeping down from the left and middle fingers at different lengths, and one
+hooked claw on the right curving up and inward like a thumb. Four claws, and the hook is a claw, not a second
+jaw of a pincer. The class of defect was a stale paragraph surviving a correction elsewhere in the same file;
+the correction had been applied to the construction, the counts and the identity test and not to this section.
+Checked for the same class across the other blocks: this was the only block whose sections disagreed about the
+same feature.
+
+The manifest disagreement is separate and still stands as recorded below: `NERO/tools/nero_data.py` has
+`"hands": "two"` and `"construction": "matched pair of hand-mounted claw assemblies"` with a grip of
+"no handle: each assembly mounts to its hand and forearm, both hands move independently", and tier summaries
+that count blades "per assembly" and "per hand". The reference shows **one** gauntlet: a single forearm shell
 ending in a clawed hand, drawn on its own, with no second piece anywhere in the image.
 
 Main's ruling, 2026-12-09: the reference wins. It is a single forearm gauntlet, and the manifest's pair
