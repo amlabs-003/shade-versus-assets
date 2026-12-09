@@ -142,5 +142,62 @@
    ]
   }
  ],
- "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run."
+ "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run.",
+ "delivered_as": "NERO/anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png",
+ "status": "FINAL, accepted by main 2026-12-09",
+ "accepted_numbers": {
+  "widest_px": 726,
+  "budget_px": 984,
+  "clip": 0,
+  "cells": [
+   [
+    704,
+    804
+   ],
+   [
+    715,
+    786
+   ],
+   [
+    726,
+    768
+   ],
+   [
+    715,
+    786
+   ]
+  ],
+  "sole_px": [
+   968,
+   968,
+   968,
+   968
+  ],
+  "centroid_px": [
+   511.5,
+   512.0,
+   511.5,
+   512.0
+  ],
+  "instrument": {
+   "hips_step": [
+    4.4,
+    31.1
+   ],
+   "legs_step": [
+    12.0,
+    31.1
+   ],
+   "hips_reversals": [
+    0,
+    1
+   ],
+   "foot_slide": [
+    19.5,
+    20.8
+   ],
+   "slide_limit_from": "family median foot length 83 px, borrowed: no single-contact frame"
+  }
+ },
+ "ruling": "a derived BLOCK is a brace, not a drop; the widening this method can express is capped by foot slide at about 1.6 percent; a heavier block is a drawn row where the knees bend and the feet are redrawn. Rejected v02 kept as anim_shadow_blade_BLOCK_4x1024_v02_rejected_comparison.png"
 }

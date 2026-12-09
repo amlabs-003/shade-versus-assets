@@ -61,8 +61,9 @@ Rules the assembler must hold to:
   non-uniform scale between the two axes is what makes a figure look squashed rather than braced.
 - **Bounds.** The 3 percent shorter and 2 percent wider written here first were a starting range, not a
   limit: main asked for a stronger peak on 2026-12-09 and the chosen standard is 4.5 percent shorter and
-  3 percent wider. Past that it starts to read as a bounce or a squat, not a brace. If a row needs to read
-  stronger, the fix is the parameter, not more cells.
+  3 percent wider. Past that it starts to read as a bounce or a squat, not a brace. The real ceiling is not
+  this number but foot slide: see "What the method can express" below. If a row needs to read stronger than
+  that, it is a drawn row, not a bigger parameter.
 - **One parameter to change.** `brace_scale = [(1.000, 1.000), (0.9775, 1.015), (0.955, 1.030),
   (0.9775, 1.015)]`. The amounts live there and nowhere else, so a judgement on how strong the brace should
   be costs one edit rather than a redraw.
@@ -78,3 +79,23 @@ the cells as above. No drawn multi-frame BLOCK row. That is what makes the row c
 The four-frame drawn BLOCK rows are superseded. For soul_reaper the drawn row at
 `NERO/raws/soul_reaper/BLOCK/01..04_raw.*` is kept only as the record of what went wrong; the cells to
 assemble come from `base/01_base_raw.*` and the spec above.
+
+## What the method can express
+
+Main's ruling, 2026-12-09, after the first shadow_blade row built this way:
+
+- **A derived BLOCK is a brace, not a drop.** The character absorbs a hit on the weapon and braces behind it.
+  A dramatic drop is a different animation, and the drawing would have to carry it.
+- **The widening is capped by foot slide at about 1.6 percent.** On shadow_blade, 1.5 percent widening spends
+  19.5 px of a 20.8 px slide limit, so there is roughly a tenth of a percent left before the boots visibly
+  slide. The standard brace is therefore the amount this method can express, not the amount a block should be.
+- **A heavier block is a drawn row**, where the knees actually bend and the feet are redrawn. It does not come
+  from a bigger number here.
+- **The borrowed slide limit is information, not a per-family gate.** The limit is the family's median foot
+  length whenever a row has no single-contact frame, so the same brace costs a wide-stanced family more than a
+  narrow one. Keep it as a number to read; do not turn it into a per-family gate unless a real row blows it.
+
+Two further properties recorded from the same row, neither of them defects: a base whose rear heel is raised
+leaves the rear boot above the ground line in every cell, and that gap is constant to about a pixel across the
+cells, so it is the drawing's own brace rather than drift; and the sole series of a derived row cannot fail,
+because every cell pins the same lowest pixel to the baseline.
