@@ -19,18 +19,26 @@
      1474
     ]
    },
-   "body_height_after": {
-    "max": 1093,
-    "median": 1076,
+   "expected_body_height_after": {
+    "max": 1150.0,
+    "median": 1088.7,
     "per_frame": [
-     1093,
-     966,
-     1063,
-     1043,
-     1090,
-     1089
+     1112.3,
+     965.4,
+     1150.0,
+     1042.2,
+     1089.4,
+     1088.0
     ]
-   }
+   },
+   "sheet_cell_heights": [
+    778,
+    675,
+    805,
+    729,
+    763,
+    767
+   ]
   },
   "FALL": {
    "frames": 4,
@@ -45,17 +53,43 @@
      1375
     ]
    },
-   "body_height_after": {
-    "max": 1150,
-    "median": 1075,
+   "widest_cell_px": 698,
+   "expected_body_height_after": {
+    "max": 1150.0,
+    "median": 1074.5,
     "per_frame": [
-     1046,
-     1040,
-     1150,
-     1105
+     1044.8,
+     813.5,
+     1150.0,
+     1104.3
     ]
    },
-   "widest_cell_px": 698
+   "sheet_cell_heights": [
+    731,
+    769,
+    813,
+    773
+   ],
+   "class_direction_gate": {
+    "name": "airborne_fall_direction",
+    "frame1_is_highest_cell": false,
+    "feet_non_decreasing": false,
+    "last_cell_grounded": false,
+    "top_y": [
+     237,
+     149,
+     156,
+     161
+    ],
+    "feet_y": [
+     967,
+     917,
+     968,
+     933
+    ],
+    "ground_line": 968,
+    "verdict": "FAIL"
+   }
   },
   "GET_UP": {
    "frames": 5,
@@ -71,17 +105,24 @@
      1477
     ]
    },
-   "body_height_after": {
-    "max": 1121,
-    "median": 1113,
+   "expected_body_height_after": {
+    "max": 1150.1,
+    "median": 1120.8,
     "per_frame": [
-     1121,
-     1116,
-     1010,
-     1113,
-     1082
+     1120.8,
+     1116.2,
+     1104.6,
+     1150.1,
+     1137.7
     ]
-   }
+   },
+   "sheet_cell_heights": [
+    784,
+    780,
+    773,
+    803,
+    796
+   ]
   },
   "DEATH": {
    "frames": 6,
@@ -98,19 +139,27 @@
      1193
     ]
    },
-   "body_height_after": {
-    "max": 1150,
-    "median": 1050,
+   "widest_cell_px": 770,
+   "expected_body_height_after": {
+    "max": 1150.0,
+    "median": 1040.4,
     "per_frame": [
-     1150,
-     1035,
-     1063,
-     1106,
-     990,
-     1038
+     1150.0,
+     1018.0,
+     1062.8,
+     1106.0,
+     684.6,
+     920.8
     ]
    },
-   "widest_cell_px": 770
+   "sheet_cell_heights": [
+    804,
+    768,
+    744,
+    774,
+    695,
+    726
+   ]
   },
   "VICTORY": {
    "frames": 6,
@@ -127,19 +176,28 @@
      1503
     ]
    },
-   "body_height_after": {
-    "max": 1125,
-    "median": 1089,
+   "widest_cell_px": 649,
+   "expected_body_height_after": {
+    "max": 1150.1,
+    "median": 1108.0,
     "per_frame": [
-     676,
-     1022,
-     1090,
-     1091,
-     1125,
-     1089
+     991.7,
+     1150.1,
+     1040.5,
+     1090.8,
+     1125.3,
+     1128.3
     ]
    },
-   "widest_cell_px": 649
+   "sheet_cell_heights": [
+    789,
+    804,
+    779,
+    763,
+    786,
+    788
+   ]
   }
- }
+ },
+ "after_measure_note": "body_height_after is not recorded. Re-measuring the converted frames does not reconcile with before x factor, because the weapon-removal mask segments differently at the converted resolution: on VICTORY 2 of 6 frames matched and 4 did not (before 1321/1532/1386/1453/1499/1503 times 0.7507 against a re-measure of 676/1022/1090/1091/1125/1089). A column that cannot be reproduced is worse than no column, so each row carries the measured before heights, the one factor, the arithmetic expected heights, and the cell heights measured on the assembled sheet (alpha>24 bounding box, weapon included, so larger than body height by design)."
 }

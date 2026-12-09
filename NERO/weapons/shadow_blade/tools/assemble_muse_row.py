@@ -58,7 +58,21 @@ sys.path.insert(0, "/downloads/work")
 import band_motion as BM  # noqa: E402
 
 FAMILY_SCALE = {"shadow_blade": 0.6991, "twin_fangs": 0.8138}
-TARGET_BODY_HEIGHT = 1150.0   # stance_manifest family_figure_height for shadow_blade
+
+
+def family_target_height(family):
+    """The family's own figure height from stance_manifest, so no family inherits another's.
+
+    This was a hardcoded 1150 with a comment saying it was shadow_blade's. twin_fangs measures 988,
+    and a constant like that is how a row gets converted to the wrong size while every number in the
+    record still looks right.
+    """
+    p = os.path.join(REPO, "NERO", "manifests", "stance_manifest.json")
+    fam = json.load(open(p)).get("families", {}).get(family, {})
+    h = fam.get("family_figure_height")
+    if not h:
+        raise SystemExit("stance_manifest records no family_figure_height for %r; refusing to guess one" % family)
+    return float(h)
 FRAME = 1024
 BASELINE = 968
 MARGIN = 20
@@ -79,13 +93,15 @@ def main():
     ap.add_argument("--family", default="shadow_blade")
     ap.add_argument("--anim", required=True)
     ap.add_argument("--frames", type=int, required=True)
-    ap.add_argument("--target-body-height", type=float, default=TARGET_BODY_HEIGHT)
+    ap.add_argument("--target-body-height", type=float, default=None)
     ap.add_argument("--date", default="2026-12-09")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
     if a.family not in FAMILY_SCALE:
         raise SystemExit("no family scale recorded for %r; add it rather than guessing one" % a.family)
+    if a.target_body_height is None:
+        a.target_body_height = family_target_height(a.family)
 
     src = sorted(glob.glob(os.path.join(REPO, "NERO", "raws", a.family, a.anim, "*_raw.png")))
     if len(src) != a.frames:
@@ -143,13 +159,15 @@ def main():
     sheet = os.path.join(REPO, "NERO", "anim", a.family,
                          "anim_%s_%s_%dx1024_v01.png" % (a.family, a.anim, a.frames))
     im = Image.open(sheet)
-    widest, clipped, heights = 0, [], []
+    widest, clipped, heights, tops, feet = 0, [], [], [], []
     for c in range(im.width // FRAME):
         alpha = np.array(im.crop((c * FRAME, 0, (c + 1) * FRAME, im.height)))[:, :, 3]
         ys, xs = np.nonzero(alpha > 24)
         w = int(xs.max() - xs.min() + 1)
         widest = max(widest, w)
         heights.append(int(ys.max() - ys.min() + 1))
+        tops.append(int(ys.min()))
+        feet.append(int(ys.max()))
         if xs.min() < MARGIN or xs.max() > FRAME - 1 - MARGIN:
             clipped.append(c + 1)
     cy = []
@@ -160,11 +178,29 @@ def main():
     st = BM.stats(cy, loop=False)
     report.update(sheet=os.path.relpath(sheet, REPO), widest_cell_px=widest, budget_px=BUDGET,
                   clipped_frames=clipped, cell_heights=heights,
+                  body_height_after_remeasured_diagnostic=report.pop("body_height_after", None),
                   centroid_y=cy, vertical_travel_px=round(max(cy) - min(cy), 1),
                   centroid_y_reversals=st["reversals"],
                   centroid_y_steps=st["steps_px"],
                   repetition_note="reversals are a scored check only where the class has a "
                                   "direction requirement; elsewhere context, row unjudged")
+    # A fall row is judged on direction and class, not on the centroid series: frame 1 is the highest
+    # cell in the row, every following cell sits lower, and the last cell is grounded. The centroid
+    # column stays in the report as information for a person.
+    fall_gate = None
+    if a.anim.upper() == "FALL":
+        first_highest = tops[0] == min(tops)
+        descending = all(feet[i] <= feet[i + 1] for i in range(len(feet) - 1))
+        grounded = feet[-1] >= BASELINE - 6
+        fall_gate = dict(name="airborne_fall_direction",
+                         frame1_is_highest_cell=bool(first_highest),
+                         feet_non_decreasing=bool(descending),
+                         last_cell_grounded=bool(grounded),
+                         top_y=tops, feet_y=feet, ground_line=BASELINE,
+                         verdict="PASS" if (first_highest and descending and grounded) else "FAIL")
+    report["class_direction_gate"] = fall_gate
+    report["centroid_role"] = "information for a person on every row; a scored check only where a class has a direction requirement"
+
     if clipped or widest > BUDGET:
         raise SystemExit("clip gate failed: widest %d against %d, clipped frames %s"
                          % (widest, BUDGET, clipped))
@@ -179,10 +215,23 @@ def main():
     rec.setdefault("method", "one factor per row from the row's tallest body height, applied to every "
                              "frame of that row, LANCZOS, figure kept centred on its canvas; Muse "
                              "originals untouched at NERO/raws/<family>/<ANIM>/")
-    rec.setdefault("rows", {})[a.anim] = dict(frames=a.frames, factor=round(factor, 4),
-                                              body_height_before=report["body_height_before"],
-                                              body_height_after=report["body_height_after"],
-                                              widest_cell_px=widest)
+    expected = [round(v * factor, 1) for v in before]
+    rec.setdefault("after_measure_note",
+                   "body_height_after is not recorded. Re-measuring the converted frames does not "
+                   "reconcile with before x factor, because the weapon-removal mask segments differently "
+                   "at the converted resolution: on VICTORY 2 of 6 frames matched and 4 did not "
+                   "(before 1321/1532/1386/1453/1499/1503 times 0.7507 against a re-measure of "
+                   "676/1022/1090/1091/1125/1089). A column that cannot be reproduced is worse than no "
+                   "column, so the record carries the measured before heights, the one factor, the "
+                   "arithmetic expected heights, and the cell heights measured on the assembled sheet "
+                   "(alpha>24 bounding box, weapon included, so larger than body height by design).")
+    rec.setdefault("rows", {})[a.anim] = dict(
+        frames=a.frames, factor=round(factor, 4),
+        body_height_before=report["body_height_before"],
+        expected_body_height_after=dict(max=max(expected),
+                                        median=round(float(np.median(expected)), 1),
+                                        per_frame=expected),
+        sheet_cell_heights=heights, widest_cell_px=widest)
     json.dump(rec, open(rec_path, "w"), indent=1)
     print(json.dumps(report, indent=1))
 
