@@ -10,6 +10,11 @@
   {
    "at": "2026-12-10, after d10b5bf6",
    "what": "void_spear FALL was redrawn to the new ceiling at d10b5bf6, all four cells, and re-measured here: 932, 937, 934 and 936 px with the content top at rows 32 to 35 and the soles at 964 to 968, so nothing is clamped any more. Both 949s left the at-the-line list with it. The bill is one cell: JUMP cell 1 at 955 px, still clamped with its top pinned at row 21 and its bottom at 975, 7 px below the baseline."
+  },
+  {
+   "at": "2026-12-10, after 6300e75f and ff8ddb2a",
+   "what": "void_spear JUMP was redrawn at 6300e75f and its recorded numbers corrected at ff8ddb2a, and re-measured here: 929, 928, 910, 936, 923 and 942 px, with the content top at rows 20 to 40 and the soles at 929 to 968, so nothing is clamped. The bill is zero: no delivered cell is over the ceiling. One cell sits at the line, void_spear RUN cell 4 at 948 px, which is the ceiling exactly and not over it.",
+   "agreement": "The lane's own figures for these rows are FALL 934, 938, 934, 938; HIT 939, 918, 933; JUMP 929, 929, 910, 937, 924, 942. Mine are FALL 932, 937, 934, 936; HIT 939, 918, 932; JUMP 929, 928, 910, 936, 923, 942. Two independent measurements agreeing within one to two px is the instrument's known offset against the raw records, not a disagreement about the drawing."
   }
  ],
  "ceiling_px": 948,
@@ -25,25 +30,10 @@
  "summary": {
   "sheets": 44,
   "cells_measured": 272,
-  "cells_over": 1,
+  "cells_over": 0,
   "cells_at_the_line": 1,
-  "rows_in_the_bill": [
-   "anim_void_spear_JUMP_6x1024_v01.png"
-  ],
-  "bill": [
-   {
-    "sheet": "anim_void_spear_JUMP_6x1024_v01.png",
-    "cell": 1,
-    "height_px": 955,
-    "over_by_px": 7,
-    "box": [
-     179,
-     21,
-     845,
-     975
-    ]
-   }
-  ],
+  "rows_in_the_bill": [],
+  "bill": [],
   "at_the_line": [
    {
     "sheet": "anim_void_spear_RUN_8x1024_v01.png",
@@ -3068,72 +3058,72 @@
     {
      "frame": 1,
      "box": [
-      179,
-      21,
-      845,
-      975
+      185,
+      40,
+      839,
+      968
      ],
-     "height_px": 955,
-     "verdict": "over",
-     "over_by_px": 7
+     "height_px": 929,
+     "verdict": "under",
+     "over_by_px": 0
     },
     {
      "frame": 2,
      "box": [
-      201,
-      21,
-      822,
-      947
+      193,
+      26,
+      832,
+      953
      ],
-     "height_px": 927,
+     "height_px": 928,
      "verdict": "under",
      "over_by_px": 0
     },
     {
      "frame": 3,
      "box": [
-      192,
-      21,
-      833,
-      950
+      222,
+      20,
+      802,
+      929
      ],
-     "height_px": 930,
+     "height_px": 910,
      "verdict": "under",
      "over_by_px": 0
     },
     {
      "frame": 4,
      "box": [
-      163,
+      218,
       21,
-      861,
-      925
+      806,
+      956
      ],
-     "height_px": 905,
+     "height_px": 936,
      "verdict": "under",
      "over_by_px": 0
     },
     {
      "frame": 5,
      "box": [
-      82,
-      24,
-      942,
-      940
+      193,
+      28,
+      830,
+      950
      ],
-     "height_px": 917,
+     "height_px": 923,
      "verdict": "under",
      "over_by_px": 0
     },
     {
      "frame": 6,
      "box": [
-      106,
-      57,
-      917,
-      967
+      204,
+      27,
+      819,
+      968
      ],
-     "height_px": 911,
+     "height_px": 942,
      "verdict": "under",
      "over_by_px": 0
     }
