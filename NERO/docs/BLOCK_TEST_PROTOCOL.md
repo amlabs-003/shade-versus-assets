@@ -1,0 +1,47 @@
+# Does the block alone carry the weapon?
+
+The test run on each rewritten family block. It is identical for all eight families so the results
+compare rather than read as eight judgements. Nothing is attached in this test.
+
+## Why it exists
+
+Three families drawn on 2026-12-09 (soul_reaper, doom_axe, war_hammer) came back with generic dark
+weapons carrying the armour's gold veins, whatever reference was attached. The pairs recorded at
+`NERO/raws/*/MASTER/ab_2026-12-09/` show the attachment moving framing and sometimes construction
+while the block decided the palette and ornament. So the block is the lever, and the question is
+whether it can carry a specific weapon on its own.
+
+## Procedure, per family
+
+1. Flatten `NERO/prompts/weapon_showcase/<family>_t1.txt` to one line. Append the two standing
+   clauses: the head is bare with the face in deep shadow and no readable features; any chain stays
+   attached to the hand or the weapon. The prompt file itself is not edited.
+2. One send on a fresh page load, **nothing attached**. Never a second send in the same page session.
+3. Save the raw the moment it lands, under `NERO/raws/<family>/MASTER/block_test/`.
+4. Prepare with `python3 /downloads/prep_master.py <family>` and inspect at full size.
+5. Compare against the family reference under `NERO/reference/weapons/` at full size, and answer
+   four questions yes or no, each with what differs:
+
+   - **construction**: head shape, how many bits or blades, the socket, the butt, the grip.
+   - **silhouette**: does the weapon read as itself at 128 px tall against a dark ground.
+   - **ornament**: are the reference's named ornaments present, skull, scrollwork, chains, ribbons,
+     gems, barbs, spikes.
+   - **glow colour**: does the weapon carry the reference's glow colour as a colour, with no aura
+     painted on.
+
+6. Answer the **gold-veins tell**: are gold fracture veins on the weapon. If they are, the block is
+   missing the sentence that forbids them, not the drawing is bad.
+7. Record in one file per family: reference path, prompt thread, the four verdicts, the gold-veins
+   answer, and one line naming what the block is missing.
+
+## What the result means
+
+- All four yes on every family: the block carries the weapon, nothing is ever attached again, and
+  the pipeline has one input that can be diffed.
+- Construction and silhouette yes, ornament and colour no: the block carries shape but not finish,
+  and the missing finish has to be written into the blocks in words the model will draw, not left to
+  a reference.
+- Construction no: a text block at this level of specificity cannot carry a specific weapon, and the
+  approach needs rethinking before eight blocks are written.
+
+No master is promoted from this test. It tests the block, not the drawing.
