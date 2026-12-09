@@ -1,0 +1,20 @@
+{
+  "_what": "Features the reference read records and the prompt drops on purpose. blockread.py requires an entry here for every divergence, so a deliberate omission is auditable and an accidental one still stops the draw.",
+  "_model": "REFERENCE_READS.md is a measurement of the reference. The prompt is an instruction about what we want drawn. They are not required to agree; every disagreement has to be named here with its reason.",
+  "soul_reaper": [
+    {
+      "requirement": "spine: needles radiating around the specular flash",
+      "feature": "a second population of long thin needles fanning out of the white specular star flash at mid-blade, longer than the edge barbs and not growing out of the back edge",
+      "dropped_because": "the flash cluster is what produced a hub reading twice (block test 3 and the e83924e5 master), where the flash became a hub with spikes floating round it and the barbs were cut free of the blade in the alpha mask. The prompt keeps the flash as a highlight lying on the blade surface and describes only the edge barbs, which is a decision, not an error.",
+      "recorded": "2026-12-09",
+      "authority": "main, 13:01"
+    },
+    {
+      "requirement": "spine: the word long",
+      "feature": "the read calls the edge barbs long thin",
+      "dropped_because": "the word long beat every later cap and produced hair-like streamers (aa39a3be). The prompt states the measured proportion instead: a third to a half of the blade's width at the station each grows from.",
+      "recorded": "2026-12-09",
+      "authority": "main, 12:58"
+    }
+  ]
+}
