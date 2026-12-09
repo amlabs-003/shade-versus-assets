@@ -208,7 +208,7 @@ def weapon_stamp(family):
     change invalidate the prompts that quote it.
     """
     parts = (WM.finish(family), WM.glow(family), WM.grip_sentence(family),
-             WM.stays_clause(family), WM.lock_paragraph(family), WM.framing_clause(family),
+             WM.stays_clause(family), WM.lock_paragraph(family), WM.framing_clause(family), WM.handedness_clause(family),
              CM.identity_paragraph(), CM.build_paragraph(), CM.lock_paragraph())
     return hashlib.sha256("".join(parts).encode()).hexdigest()[:12]
 
@@ -295,7 +295,7 @@ weight and leverage, not a generic sword swing.
 {CHARACTER_LOCK}
 
 Framing: figure height 900 px on the 1024 canvas, feet on the ground line at y=968, centred on
-x=512. {WM.framing_clause(family)}
+x=512. {WM.framing_clause(family)} {WM.handedness_clause(family)}
 
 {STUDIO}
 

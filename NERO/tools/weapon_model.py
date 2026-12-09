@@ -217,14 +217,49 @@ def framing_clause(fam_id):
 
     A weapon taller or wider than the figure holding it is the case the old sentence missed: it asked
     for the figure inside the frame, so a crown or a claw rig could leave the canvas and still satisfy
-    the words. This asks for the weapon, with headroom on both ends of it.
+    the words. Three soul_reaper draws in a row then came back tight, at 4 px above the crown, 19 px
+    above the crown, and the third touching the top and bottom edges at y 0 and y 1599. The fit rescues
+    the first two and cannot rescue the third, because the pixels were never drawn. So this names the
+    four margins, the crown, both soles and the weapon's outermost point, and says why a cropped draw
+    is wrong rather than merely tight.
     """
-    return ("Framing: the figure and the weapon inside the frame together, the weapon held as the grip "
-            "sentence says, the frame sized around the pair with clear space above the highest point of "
-            "the weapon and below the lowest point of the figure. A scythe, an axe or a claw rig reaches "
-            "higher or wider than the figure carrying it, so the pair fills the frame as one silhouette. "
-            "Nothing is enlarged at the figure's expense: the figure keeps its build and its footing, and "
-            "the weapon gets its headroom by the frame being sized around both.")
+    return ("Framing: the whole figure from the crown to the soles of both feet, and the whole weapon "
+            "including its outermost point, inside the frame together, with clear margin on all four "
+            "sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no blade tip, "
+            "no chain pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe "
+            "or a claw rig reaches higher or wider than the figure carrying it, so the frame is sized "
+            "around the pair as one silhouette, not around the figure with the weapon overflowing it. "
+            "Nothing is enlarged at the figure's expense: the figure keeps its build and its footing, "
+            "and the weapon gets its headroom by the frame being sized around both. A drawing cropped "
+            "at any edge has lost pixels that no fit can restore, so it is wrong however good the pose.")
+
+
+# The sentence that carries each declared side into the prompt text. BLADE_SIDE is the machine copy that
+# handedness_check.py tests against; these are the words, taken from the block line each side is read off,
+# because a block that knows the answer and a prompt that does not ask is the one-authority leak.
+BLADE_SIDE_WORDS = {
+    "soul_reaper": ("the blade is a single deep curve sweeping right and down to a fine point, and the two "
+                    "crescent counter-blades both sit on the left of the socket"),
+    "doom_axe": ("the crescent opens to the right, its outer convex edge and the flame tongues off it on that "
+                 "side, and the pointed back wing with its pedestal and skull on the left"),
+    "war_claws": ("the claws are worn on the near hand, three long ones sweeping down from the left and middle "
+                  "fingers and one hooked claw on the right curving up and inward like a thumb"),
+}
+
+
+def handedness_clause(fam_id):
+    """The declared side in words, or an empty string for a family whose weapon has no handedness.
+
+    Empty is the honest answer for a symmetric weapon: void_spear and war_hammer are symmetric about the
+    body axis, twin_fangs is one dagger in each hand, and twinblade's two heads are mirror images, so a
+    drawing of any of them cannot be mirrored.
+    """
+    words = BLADE_SIDE_WORDS.get(fam_id)
+    if not words:
+        return ""
+    return ("Handedness, fixed for this family: %s. Every drawing of this weapon has it on that side. "
+            "The same weapon with it on the other side is a mirrored drawing and is wrong, so check the "
+            "side before the pose." % words)
 
 
 def glow(fam_id):
