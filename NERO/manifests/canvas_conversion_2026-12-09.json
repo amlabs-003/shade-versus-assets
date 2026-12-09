@@ -1,0 +1,86 @@
+{
+ "taken_at": "2026-12-09",
+ "measure": "band_motion.body_mask, weapon removed, alpha>24, bounding-box height in raw px",
+ "target": "family figure height 1150 raw px (stance_manifest shadow_blade family_figure_height)",
+ "method": "one factor per row from the row's tallest body height, applied to every frame of that row, LANCZOS, figure kept centred on its 1600 canvas; Muse originals untouched at NERO/raws/shadow_blade/<ANIM>/",
+ "rows": {
+  "JUMP": {
+   "frames": 6,
+   "factor": 0.7381,
+   "body_height_before": {
+    "max": 1558,
+    "median": 1475,
+    "per_frame": [
+     1507,
+     1308,
+     1558,
+     1412,
+     1476,
+     1474
+    ]
+   },
+   "body_height_after": {
+    "max": 1093,
+    "median": 1076,
+    "per_frame": [
+     1093,
+     966,
+     1063,
+     1043,
+     1090,
+     1089
+    ]
+   }
+  },
+  "FALL": {
+   "frames": 4,
+   "factor": 0.7812,
+   "body_height_before": {
+    "max": 1472,
+    "median": 1454,
+    "per_frame": [
+     1454,
+     1331,
+     1454,
+     1472
+    ]
+   },
+   "body_height_after": {
+    "max": 1137,
+    "median": 1049,
+    "per_frame": [
+     1039,
+     1040,
+     1137,
+     1058
+    ]
+   }
+  },
+  "GET_UP": {
+   "frames": 5,
+   "factor": 0.7703,
+   "body_height_before": {
+    "max": 1493,
+    "median": 1455,
+    "per_frame": [
+     1455,
+     1449,
+     1434,
+     1493,
+     1477
+    ]
+   },
+   "body_height_after": {
+    "max": 1121,
+    "median": 1113,
+    "per_frame": [
+     1121,
+     1116,
+     1010,
+     1113,
+     1082
+    ]
+   }
+  }
+ }
+}
