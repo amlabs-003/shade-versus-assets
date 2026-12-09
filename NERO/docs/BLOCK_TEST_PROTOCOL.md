@@ -18,8 +18,14 @@ whether it can carry a specific weapon on its own.
    attached to the hand or the weapon. The prompt file itself is not edited.
 2. One send on a fresh page load, **nothing attached**. Never a second send in the same page session.
 3. Save the raw the moment it lands, under `NERO/raws/<family>/MASTER/block_test/`.
-4. Prepare with `python3 NERO/tools/prep_master.py <family>` and inspect at full size.
-5. Compare against the family reference under `NERO/reference/weapons/` at full size, and answer
+4. Prepare with `python3 NERO/tools/prep_master.py <family> --raw <path to the raw>`. Then look at the
+   placement line before any pixel work: if the alpha box starts at y 0, or comes within a few pixels of
+   any canvas edge, stop and report it. A clipped weapon is a failed draw, not a master with a defect, and
+   the frame gate does not catch it because it checks components and placement rather than the canvas edge.
+   This is the check that was missing on the first two soul_reaper block tests; it now sits here so it is
+   not missed again on any family.
+5. Inspect at full size, and read the whole weapon at 12x crown to ferrule rather than the blade alone.
+6. Compare against the family reference under `NERO/reference/weapons/` at full size, and answer
    four questions yes or no, each with what differs:
 
    - **construction**: head shape, how many bits or blades, the socket, the butt, the grip.
@@ -29,9 +35,9 @@ whether it can carry a specific weapon on its own.
    - **glow colour**: does the weapon carry the reference's glow colour as a colour, with no aura
      painted on.
 
-6. Answer the **gold-veins tell**: are gold fracture veins on the weapon. If they are, the block is
+7. Answer the **gold-veins tell**: are gold fracture veins on the weapon. If they are, the block is
    missing the sentence that forbids them, not the drawing is bad.
-7. Record in one file per family: reference path, prompt thread, the four verdicts, the gold-veins
+8. Record in one file per family: reference path, prompt thread, the four verdicts, the gold-veins
    answer, and one line naming what the block is missing.
 
 ## What the result means

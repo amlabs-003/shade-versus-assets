@@ -54,12 +54,15 @@ at send time and that the prompt file is unchanged.
    `NERO/weapons/<family>/master_<family>.png`. Without `--raw` it falls back to the convention path
    `NERO/raws/<family>/MASTER/01_raw.png`; pass `--raw` whenever the drawing lives anywhere else, which a
    test drawing does.
-4. Inspect at full size before anything else, then run
+4. Read the placement line before any pixel work. An alpha box that starts at y 0, or comes within a few
+   pixels of any canvas edge, means the weapon is clipped: that is a failed draw, and it is reported rather
+   than prepared and pushed. The frame gate does not catch clipping, so this is a hand check every time.
+5. Inspect at full size before anything else, then run
    `python3 NERO/tools/master_check.py --frame NERO/weapons/<family>/master_<family>.png`.
-5. Write the provenance beside the master: method line, reference path, glow colour, appended
+6. Write the provenance beside the master: method line, reference path, glow colour, appended
    clauses, check result, placement numbers.
-6. Push each master as its own commit.
-7. Where a master replaces one already on disk, put the new one beside the old at matched scale and
+7. Push each master as its own commit.
+8. Where a master replaces one already on disk, put the new one beside the old at matched scale and
    report the comparison before anything is replaced.
 
 ## The gold-veins tell
