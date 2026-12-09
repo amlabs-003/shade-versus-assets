@@ -316,9 +316,15 @@
      }
     }
    },
-   "haft_px": 412.0
+   "haft_px": 412.0,
+   "haft_px_basis": "recorded, derivation missing",
+   "haft_px_note": "no derivation is recorded beside this number. The value stands as delivered and is not reconstructed here, and it is not used as a basis for any other family."
   },
   "war_hammer": {
+   "haft_px": 509.0,
+   "haft_px_basis": "master, not a delivered row sheet",
+   "haft_px_provisional": true,
+   "haft_px_derivation": "measured off the family master at 1:1, on NERO/weapons/war_hammer/master_war_hammer.png: the shaft runs from the pommel spike tip at x 400, y 400 straight down to the collar where it enters the head at x 400, y 855, a 455 px haft with no tilt. The master's standing body is 805 px, so the frame value is 455 x 900/805 = 508.7, written 509. The 900 is the rig contract (rig_manifest: 900 px from crown to sole inside a 1024 px frame), not the library fit target of 804. PROVISIONAL: the basis is a master rather than a delivered row sheet, so a delivered sheet supersedes this number.",
    "status": "own",
    "reason": "a hammer is not an axe. Its own manifest says two hands, very heavy, reach 560, and the idle is a grounded heavy stance with the head resting low and both hands set. The head therefore sits below the hands, which puts the haft past 90 degrees from vertical by construction: hands at waist height, haft running down and forward, head block near the ground in front of the lead foot. Derived from that geometry and not yet validated by a generated row; the first war_hammer row tests it, the way the first doom_axe row tested the shoulder rest.",
    "animations": {
@@ -619,6 +625,10 @@
    }
   },
   "soul_reaper": {
+   "haft_px": 999.0,
+   "haft_px_basis": "master, not a delivered row sheet; the master itself is not accepted",
+   "haft_px_provisional": true,
+   "haft_px_derivation": "measured off the fifth master at 1:1, on NERO/weapons/soul_reaper/master_soul_reaper_blocktest5.png: the haft runs from the socket at the blade's star core, x 357, y 180, down and right to the butt spike tip at x 756, y 879, hypot(399, 699) = 805 px. The master's standing body is 725 px, so the frame value is 805 x 900/725 = 999.3, written 999. PROVISIONAL TWICE OVER: the basis is a master rather than a delivered row sheet, and this master (a133b8b7) is not accepted, so both the body height and the haft read can still move.",
    "family_scale": 0.6843,
    "target_figure_height": 804.0,
    "family_figure_height": 1175,

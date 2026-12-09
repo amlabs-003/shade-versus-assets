@@ -9,24 +9,63 @@ It is what `check_prompt_numbers.py` uses to decide whether a hand sits inside t
 
 | family | where it lives | value | derivation beside it | containment |
 | --- | --- | --- | --- | --- |
-| doom_axe | stance_manifest `haft_px` | 412 px | yes, plus the note on the inherited grip line | measured on the haft |
+| doom_axe | stance_manifest `haft_px` | 412 px | **no**: nothing is recorded beside it in the manifest, and it is not reconstructed here. The audit table said yes until 2026-12-09; a grep of docs and manifests finds no derivation for it | measured on the haft |
 | void_spear | stance_manifest `haft_px` | 946 px | yes, `haft_px_derivation` gives the pixel run it came from | measured on the haft |
 | shadow_blade | weapon manifest `hilt` | anchor, tip, guard, blade width | yes, a `derivation` key | measured on the hilt, 4 grip anchors |
 | twin_fangs | weapon manifest `hilt` | near and far records | a `note`, not a derivation | measured on the hilt, 2 grip anchors |
-| war_hammer | none | - | - | NOT MEASURED: inherits doom_axe's grip line unverified, and the manifest says so |
-| soul_reaper | none | - | - | NOT MEASURED |
+| war_hammer | stance_manifest `haft_px` | 509 px, PROVISIONAL | yes, `haft_px_derivation`: 455 px off the master at 1:1, scaled 900/805 for the master's 805 px standing body. The basis is a master, not a delivered row sheet | measured on the haft |
+| soul_reaper | stance_manifest `haft_px` | 999 px, PROVISIONAL TWICE | yes, `haft_px_derivation`: hypot(399, 699) = 805 px off the fifth master at 1:1, scaled 900/725 for its 725 px standing body. The basis is a master, and that master (a133b8b7) is not accepted | measured on the haft |
 | twinblade | none | - | - | NOT MEASURED, and it is the refinement taken off the first accepted master |
 | war_claws | none, exempt by name | - | - | exempt: the claw assemblies mount on the hand, so there is no segment to contain a hand inside |
 
 ## What this means
 
-Two families that are not in conflict have no grip length: **war_hammer** and **soul_reaper**. Both currently
-report NOT MEASURED, and neither is blocked from being drawn, but neither can have its hand containment
-checked when it is drawn, which is the class of failure the gate exists for. war_hammer's WALK row also
-inherits doom_axe's grip line, which its manifest already marks unverified.
+All eight families now have a place to look. Four carry a measured length (doom_axe 412, void_spear 946,
+war_hammer 509, soul_reaper 999), two carry a `hilt` record with its own anchors (shadow_blade, twin_fangs),
+one is exempt by name (war_claws), and one has no length by design until a master is accepted (twinblade, where
+`haft_px` is a refinement taken off the first accepted master, not something the draw waits for).
 
-Closing either one is a measurement, not a decision about design: take the haft's drawn length off a sheet for
-that family and record it with the derivation beside it, exactly as void_spear's 946 px was recorded with the
-pixel run it came from. The only question is which sheet is the basis, because the recorded numbers so far come
-off delivered row sheets, and neither of these two has one yet. A master would do it, at the master's scale,
-provided the entry says so.
+Three of those numbers are not the same kind of thing, and the table keeps them apart on purpose:
+
+- void_spear's 946 px comes off a **delivered row sheet**, the strongest basis in the tree.
+- war_hammer's 509 and soul_reaper's 999 come off **masters**, so each is provisional and each says so in its
+  own derivation. soul_reaper's is provisional twice over because the fifth master is not an accepted master.
+- doom_axe's 412 px is **delivered but underived**: the number stands, nothing records how it was taken, and it
+  is not used as a basis for any other family. war_hammer's WALK row still inherits doom_axe's grip line, which
+  its manifest marks unverified, so the missing derivation is the one real debt left in this table.
+
+Closing that debt is a measurement, not a decision about design: take the haft's drawn length off doom_axe's
+delivered sheet and record the pixel run beside it, the way void_spear's was recorded. Neither new number
+replaces a delivered one, so neither can retro-fail a row: they only give two families a length they did not
+have, and a delivered sheet supersedes both when one lands.
+
+## What the two new numbers changed on the spot
+
+`limb_spec.py` is the only consumer whose behaviour moved: it reads `haft_px` for hand containment, so
+war_hammer and soul_reaper stop reporting NOT MEASURED. No prompt template reads `haft_px` (a grep of
+`NERO/tools` finds it only in `limb_spec.py`, `two_object.py` and `haft_probe.py`), so no prompt set is owed a
+rebuild from this change.
+
+**soul_reaper** now evaluates clean: measured on the haft, 999 px long, one gauntlet 45 px inset at each end,
+no complaint from any of its rows.
+
+**war_hammer now fails containment against its own recorded stance, and this is reported rather than fixed:**
+
+    war_hammer IDLE f1: rear hand sits 514 px along a 509 px haft, inside the 45 px gauntlet inset at the haft's outer end
+
+514 px along a 509 px haft puts the rear hand past the haft's far end, on every IDLE frame (514, 515, 514, 514,
+514, 514). The stance was derived from geometry before any haft length existed, so a disagreement is expected;
+what matters is that it is not resolved by moving the number. The two candidate reads of the master are:
+
+- 455 px raw, pommel spike tip at y 400 to the collar where the shaft enters the head at y 855, which is what is
+  recorded: 509 px in frame units. Rear hand at 514 sits 5 px past the end.
+- 550 px raw, pommel tip at y 400 to the head's outer face at y 950, i.e. counting the part of the shaft that is
+  inside the head block: 615 px in frame units. Rear hand at 514 would sit 101 px inside the end and the check
+  would pass.
+
+The second read is not taken, because the only thing that recommends it is that it makes the row pass. The
+first read follows what `haft_px` means everywhere else in this file: void_spear's 946 px is the head to butt
+run, not the tip to butt run. The decision this leaves open is a design one for war_hammer's grip pair: either
+the rear hand moves in along the haft, or the family's haft is longer than the master shows. It does not
+retro-fail a row, because no war_hammer row has been delivered; its stance is marked in the manifest as derived
+and not yet validated by a generated row.

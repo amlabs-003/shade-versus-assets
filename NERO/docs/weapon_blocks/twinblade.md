@@ -196,14 +196,15 @@ x and y scale with `reach_px` against a 600 px reference, so reach is a scale fo
 not the length of any part of the weapon. It cannot convert a grip measurement, and the number it produced was
 a position scale read as a size.
 
-The drawn grip length has its own home: `stance_manifest.json` records `haft_px` per family, measured off a
-delivered sheet with the derivation written beside it, 412 px for doom_axe and 946 px for void_spear. Twinblade
-has no delivered sheet, so it has no `haft_px`.
+The drawn grip length has its own home: `stance_manifest.json` records `haft_px` per family with the derivation
+written beside it, 946 px for void_spear off a delivered sheet, and 509 px for war_hammer and 999 px for
+soul_reaper off masters and marked provisional for it. doom_axe's 412 px has no derivation recorded beside it,
+so it is not the example to copy. Twinblade has no delivered sheet, so it has no `haft_px`.
 
 **`haft_px` is a refinement, not a precondition.** The first draw runs on the grip anchor, and that is not
 wrong: it puts the chain's attach point at the hand instead of at the star head, which is a small offset in a
 long chain and is what the sag and the ground clearance are judged against anyway. Once a master is accepted,
-its `haft_px` is measured the way doom_axe's and void_spear's were, the anchor moves to the chain eye by 1.7 x
+its `haft_px` is measured the way void_spear's was, the anchor moves to the chain eye by 1.7 x
 `haft_px` with no new assumption, and the prompts are rebuilt. Nothing waits on it.
 
 **The chain does not run hand to hand.** It attaches past the butt at the star head and drapes well outside the
