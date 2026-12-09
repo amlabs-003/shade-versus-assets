@@ -243,3 +243,28 @@ Written into the twinblade block at Main's word, because the 7 m length is only 
 a real spin. The still-frame clause, the motion clause and the one-line replacement for this family's `SPECIAL_ATTACK`
 choreography entry in `NERO/tools/nero_data.py` are all in `NERO/docs/weapon_blocks/twinblade.md`, under "SPECIAL_ATTACK,
 the chain spin". The file is foundation's, so nothing in it was edited here.
+
+## shadow_blade redrawn from the current prompts, 2026-12-10 after midnight
+
+Every one of these rows had its prompt text changed after its strip was drawn (prompt edits at 16:54, 17:55 and 18:06
+against strip commits at 04:26-05:40), so the strips on disk are stale against the text and main ordered the 27 frames
+redrawn. Drawing procedure as recorded above: frame 1 prompt-only, every later frame sent with the row's frame 1
+attached.
+
+| row | frames drawn | raws |
+| --- | --- | --- |
+| JUMP | 6 of 6 | `NERO/raws/shadow_blade/JUMP/01_raw.webp` ... `06_raw.webp` |
+| FALL | 0 of 4 | next |
+| GET_UP | 0 of 5 | |
+| DEATH | 0 of 6 | |
+| VICTORY | 0 of 6 | |
+
+Route note, 2026-12-10: the generated image lands at `t39.105495-1` on `scontent.xx.fbcdn.net`, 1600x1600 RGB webp,
+240-295 KB. One frame in six (JUMP f02, thread `e9562882-c151-4ac1-bd41-1cb07ff6ddb6`) came back while the capture
+poll was still filtering on `scontent|fbcdn` and its url was lost before it was written down; re-opening the thread
+shows only the attachment preview, not the generated frame, so f02 has to be drawn again rather than recovered.
+
+Two things the draws showed about the route, for the next run: the composer must be given the attachment first and
+about nine seconds to settle before the prompt is pasted, or the paste lands in a node the app replaces and the send is
+dropped (root url, empty composer, no image, which is a dropped submit and not a refusal); and the send is more
+reliable from the button's own rect read after the paste than from a coordinate cached before it.
