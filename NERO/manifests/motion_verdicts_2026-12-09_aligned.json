@@ -2828,5 +2828,44 @@
  "family_caveats": {
   "soul_reaper": "The buckets are least safe on this family: it is the one where the alignment-mask choice moved the numbers most, BLOCK hips 32.0 on the body mask against 18.0 on the eroded core, so its mask sensitivity is larger than the family the 7.8 px was measured on and its wobble is unmeasured. Its real fail stands, because 32.5 px over on legs is not a mask artefact at any wobble observed so far, but its pass rows are the least safe passes in the table.",
   "shadow_blade IDLE": "Recorded as the evidence for the derived-hold method: an independently generated near-static pose produced 21.7 px of hips sway where the spec asks for under 5, which is the argument for deriving the six frames from one master with the pelvis fixed. The row is the evidence, not just a failure."
+ },
+ "acceptance_record": {
+  "written": "2026-12-09 02:55 EET, while the instrument is under the scale gate. Nothing here is a verdict; these are the conditions a verdict has to meet.",
+  "what_passing_means": {
+   "gate": "the void spear lane runs a nine-scale sweep, nine scales from 0.9960 to 1.0040, over 142 frames, on the repaired instrument. About two hours from 02:55.",
+   "weapon_component": "the weapon component centroid holds within 2 px and its area within 10 percent across the whole sweep. This is the quantity that was bistable: identical artwork at 0.998 and 0.9994 scale returned a 24355 px component and a 30880 px one, blade end against whole shaft.",
+   "band_centroids": "every band centroid holds within 2 px across the sweep.",
+   "why_the_tolerance_is_not_tight_against_the_ruler": "the noise floor has been measured on 25 perturbations and is under 1 px relative on every band, with a worst case of 1.56 px at the head. A 2 px criterion against a 1.56 px floor has room in it."
+  },
+  "row_must_satisfy_to_be_counted": [
+   "judged on every frame of the row, or unjudged. No step is taken across a missing frame and no verdict is reported over a subset",
+   "bands on the body box built from the figure's own crown and sole, not from a weapon-removed silhouette",
+   "limits taken from NERO/docs/CLASS_LIMITS.md as fractions of figure height, with the row's own aligned figure height as the denominator",
+   "reversals counted with the deadband at 0.006 of figure height, applied to band and box counts alike",
+   "foot slide gated only on the classes whose own definition plants the feet: idle and block. VICTORY declares no phases in the brief and its slide is recorded, not judged",
+   "the row is not held out, and it is not unmeasurable"
+  ],
+  "counted_versus_not": {
+   "counted": "a row with a pass, fail or undetermined result whose bands were all judged",
+   "not_counted_held_out": "a row whose artwork is defective in a way independent of the measure, such as frames pasted partly off the canvas. shadow_blade WALK is the one held out.",
+   "not_counted_unmeasurable": "a row the instrument cannot measure, which carries a reason code. defect means the instrument or pipeline cannot measure it yet; method_limit means the method cannot measure it and it waits on nothing. An unmeasurable row is never counted as a result.",
+   "not_a_verdict": "the pass, undetermined and real-fail buckets are a screening device over the demonstrated 7.8 px wobble, which is a measured instance and not a proven bound. No number computed from the buckets reaches the user."
+  },
+  "where_each_number_comes_from": {
+   "figure height": "median of the per-frame body box heights, box from crown to sole (band_motion.frame_body_box, a24a61e5)",
+   "band centroid": "alpha-weighted mean column inside the band, on the body mask, on frames aligned to the body silhouette by translation only (band_motion.report_aligned)",
+   "alignment shift": "integer column offset that minimises silhouette disagreement against the median-area reference frame (band_motion.align_offset, coarse then fine)",
+   "limits": "NERO/docs/CLASS_LIMITS.md, generated from band_motion.CLASS_RULES, every limit a fraction of figure height or a reversal count with its source named",
+   "reversal deadband": "0.006 of figure height, the idle noise floor derived independently, applied to every class",
+   "foot length": "column extent of the lowest ground contact group, limit a quarter of it (band_motion.foot_length)",
+   "head box": "figure_head.find: crown is the topmost body ink in a narrow column with the weapon excluded, independent of the box, and the box top is set to it",
+   "weapon share": "share of a band's alpha mass belonging to the weapon component; more than half makes the band unjudged on that frame"
+  },
+  "corrections_recorded": {
+   "void_spear IDLE head box": "the 61 percent head-width spread I reported, with the box top running 174 to 197, was the body box sitting above the crown. a24a61e5 is the fix: the box top now equals the crown to the pixel on all six frames. Two lanes found the same defect from opposite ends.",
+   "soul_reaper BLOCK": "the published 11.1 and 12.1 were a three-of-four-frames figure, taken while the retired mass guard was dropping the frame the tolerance existed to catch. On every frame it is 32.0 and 53.3 against 20.8.",
+   "soul_reaper BLOCK limit": "41.6 px is 0.06 of that row's 694 px aligned height, the walk fraction, not the block fraction 0.03 which gives 20.8. Disputed, not decided.",
+   "shadow_blade WALK": "three verdicts on one row in one night, recorded in docs/MOTION_GATE.md as four measures with the fourth blocked by a clip rather than by the measure."
+  }
  }
 }
