@@ -5,29 +5,56 @@
  "master": {
   "path": "NERO/weapons/void_spear/master_void_spear.png",
   "sha256": "494ef0b543bb5d30801cbeb5710a9baf812d54b469155c1bc8f7881ae7deb6f2",
-  "size": [398, 1024],
+  "size": [
+   398,
+   1024
+  ],
   "mode": "RGBA"
  },
  "source_raw": {
   "path": "NERO/raws/void_spear/MASTER/paste_594ed3e8/01_raw.png",
   "sha256_webp": "bf0eeaa5b02e7f20bbec07d51137f9c536f0fbfb8fa5fbf71ebf367b4bc06ca5",
   "bytes": 145260,
-  "served_size": [1600, 1600],
+  "served_size": [
+   1600,
+   1600
+  ],
   "served_host": "scontent.xx.fbcdn.net"
  },
  "drawn_from": "NERO/prompts/masters/master_void_spear.txt, 2481 characters raw and 2473 flattened, sha1 594ed3e8, read back identical on a fresh page load with an in-page SHA-1 match before one click, page https://www.meta.ai/prompt/5063c834-90d5-4264-b89c-37ce50c9cdd9",
  "why_this_draw": "the family's master draw on the weapon-alone route: one tall object, no figure, no side clause by design, drawn after the block's absent-side line was written so the lane was not reading an omission.",
  "canvas": {
-  "size": [398, 1024],
+  "size": [
+   398,
+   1024
+  ],
   "aspect": 0.38867,
   "long_edge_px": 1024,
   "scale": 0.620865,
-  "margins": {"left": 24, "right": 24, "top": 24, "bottom": 24},
-  "subject_px": [350, 976],
+  "margins": {
+   "left": 24,
+   "right": 24,
+   "top": 24,
+   "bottom": 24
+  },
+  "subject_px": [
+   350,
+   976
+  ],
   "subject_share_of_canvas_height": 0.953,
-  "raw_box": [519, 15, 1082, 1586],
+  "raw_box": [
+   519,
+   15,
+   1082,
+   1586
+  ],
   "raw_box_aspect": 0.35878,
-  "raw_edge_gaps_px": {"left": 519, "top": 15, "right": 517, "bottom": 13},
+  "raw_edge_gaps_px": {
+   "left": 519,
+   "top": 15,
+   "right": 517,
+   "bottom": 13
+  },
   "raw_tight": true,
   "fit_record": "NERO/weapons/void_spear/master_void_spear.fit.json",
   "note": "the raw is tight, not clipped: 15 px above the blade's tip and 13 px below the butt, so nothing was lost and the fit had only to rescale. The canvas aspect is 0.3887 against the raw box's 0.3588 because the 24 px margin is added to both sides of a narrow object"
@@ -73,9 +100,15 @@
   "why": "main's order of 2026-12-09 4:35 pm: the family slot should hold this prepped frame rather than the one that was there. The previous master was accepted on 2026-12-09 13:39 from the lean-prompt comparison with two deviations recorded (blade 0.33 of the spear, two lotus blooms visible); it is kept in the tree under its raw's name rather than deleted, so the earlier acceptance stays auditable"
  },
  "open": [
-  "NERO/prompts/masters/master_void_spear.txt still carries the five-bloom sentence, because it is the text this master was drawn from and a record of what was sent. The generated prompt today would be 2520 characters against the file's 2481. It is not regenerated: the delivered sheet is the record of that send, and no further void_spear master draw is planned"
+  "none on the prompt text: the live NERO/prompts/masters/master_void_spear.txt was regenerated to four blooms (2,520 characters) so the live slot always equals what the builder produces, and the text the master was actually drawn from is kept beside it as master_void_spear_as_drawn.txt (2,481 characters) with master_void_spear_as_drawn.note.json recording that it says five and that the sheet carries four"
  ],
  "unverified": [
   "the eleven-element spec is main's read of the sheet, not a measurement of mine. I gated the frame, counted the blooms at four, and looked at the frame at full size; I did not re-measure each element"
- ]
+ ],
+ "prompt_text_divergence": {
+  "live_prompt": "NERO/prompts/masters/master_void_spear.txt, 2520 characters, four blooms, regenerated from build_master_prompts.py after the amendment",
+  "as_drawn": "NERO/prompts/masters/master_void_spear_as_drawn.txt, 2481 characters, five blooms, the exact text sent for this sheet",
+  "note": "NERO/prompts/masters/master_void_spear_as_drawn.note.json",
+  "why_both_exist": "main's order of 2026-12-09: evidence stays, live slot stays honest. A lane that regenerates and redraws pulls a file that matches the builder, and the divergence is still readable as history"
+ }
 }

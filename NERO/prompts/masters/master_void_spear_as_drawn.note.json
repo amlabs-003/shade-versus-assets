@@ -1,0 +1,13 @@
+{
+ "what_this_is": "the exact prompt text the void_spear master was drawn from on 2026-12-09, kept as evidence and not as the live prompt",
+ "why_it_is_kept": "it says five lotus-like blooms on the vine. The delivered sheet carries four, main ruled the block follows the master, and the live prompt file was regenerated to four so the live slot always equals what the builder produces. This file is what was actually sent, and a record that loses it cannot show what the divergence was",
+ "chars_raw": 2481,
+ "sha256": "4108e43a13e07c6b7b7fe0d5dd6f70045f7bc5cac41d537288eee2ea441bdf2b",
+ "provenance": "NERO/raws/void_spear/MASTER/paste_594ed3e8/provenance.json (prompt_chars_flat 2473, prompt_sha1_flat 594ed3e8)",
+ "master_it_produced": {
+  "path": "NERO/weapons/void_spear/master_void_spear.png",
+  "sha256": "494ef0b543bb5d30801cbeb5710a9baf812d54b469155c1bc8f7881ae7deb6f2",
+  "record": "NERO/weapons/void_spear/master_void_spear.json"
+ },
+ "live_prompt": "NERO/prompts/masters/master_void_spear.txt, regenerated from the builder after the four-bloom amendment"
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "nero.proportion_measurement/v1",
+ "family": "twinblade",
+ "part": "chain",
+ "written": "2026-12-09",
+ "why": "The user saw the delivered master and said the chain is too long. Main's figure of 1.7 blade lengths came from an eye and a delivered sheet, and an automatic measure of the same sheet gave 0.42 of a column height, so neither number is a measure. Main's order of 2026-12-09: define the measure, run it on the reference, and report the number even if it does not support the redraw. This file is that measurement.",
+ "definition": {
+  "endpoints": "the two grip attachment points, where the chain meets each kama",
+  "blade_length": "the kama's own longest extent: the diameter of the crescent blade mass, taken as the largest distance between two of its pixels",
+  "chain_path": "the arc length of the chain's centreline between the endpoints, link to link",
+  "sag": "the greatest distance of the chain's centreline from the straight chord between the endpoints, as a fraction of that chord",
+  "ratio": "chain_path / blade_length",
+  "why_these": "the chord between the grips is a property of the composition, not of the chain: the reference lays the pair one above the other and the master lays them side by side, so the same chain gives different chords. Path length and sag are properties of the chain itself"
+ },
+ "reference": {
+  "file": "NERO/reference/weapons/w_twinblade_chained_blades.jpg",
+  "size": [736, 873],
+  "method": "ink is a channel mean above 40 on the near-black ground. The two crescent blades are the two largest components (3,991 px at box x 440-570 y 530-802, and 3,895 px at box x 118-281 y 98-358). Chain links are components of 8 to 400 px at most 40 px on a side: 601 of them, mean pitch 13.6 px. The centreline is a nearest-neighbour walk over their centroids, started at the link nearest the upper kama's star end",
+  "blade_length_px": 299,
+  "chain_path_px": 3290,
+  "chain_path_links_traced": 243,
+  "chain_path_links_present": 601,
+  "chain_path_note": "the walk ended at a 87 px gap after 243 links, so 3290 px is a FLOOR and the strand continues: at the measured 13.6 px pitch the 601 link-sized components are about 8,200 px of chain if they are one strand, which is 27 blade lengths",
+  "chord_px": 268,
+  "chord_over_blade": 0.90,
+  "sag_px": 332,
+  "sag_over_chord": 1.24,
+  "path_over_blade_floor": 11.0,
+  "reading": "the reference's chain is long and hangs slack in loops: its centreline departs from its own chord by more than the chord itself. What the reference states is a lot of chain, coiled, not a chain spanning a gap"
+ },
+ "delivered_sheet": {
+  "file": "NERO/weapons/twinblade/master_twinblade.png",
+  "method": "the sheet is one connected component, so the chain is isolated as the columns whose ink is a few pixels tall against the blade masses' hundreds: columns 477-652 at 10 to 58 px. The centreline is the mean ink row per column",
+  "chain_columns": [477, 652],
+  "chain_path_px": 277,
+  "chord_px": 181,
+  "sag_px": 50,
+  "sag_over_chord": 0.28,
+  "blade_height_px": 392,
+  "path_over_blade": 0.71,
+  "reading": "the sheet's chain is a single short span pulled almost straight: under one blade length of chain, and a sag of 0.28 of its own chord against the reference's 1.24"
+ },
+ "what_the_numbers_say": [
+  "the separating number is not the chord. Between the grips the reference's chord is 0.90 blade lengths, and the sheet's span is the same order; a chord measure would have called these two chains similar",
+  "the separating number is how much chain there is and how it hangs. The reference's chain is at least 11 blade lengths of path with a sag greater than its own chord, and the sheet's is under one blade length with a sag under a third of its chord",
+  "so the user's note is right in kind and his 'about one blade length' is not the reference's proportion: it is shorter than the reference by an order of magnitude. A clause that carries 'about one blade length' as if the reference said it would be inventing a measurement, so the clause has to attribute the number to him as a composition decision and carry the reference's own path and sag beside it",
+  "the redraw brief this supports: the chain should hang slack rather than span a gap, and how much chain is a decision the user makes, not one the reference settles"
+ ],
+ "not_settled": [
+  "the reference's total chain length, because the walk stopped at a gap: the floor is 3,290 px traced and the link count suggests about 8,200 px",
+  "whether the reference's chain is one strand wound round the pair or two lengths, which the loop crossings make hard to trace without a hand pass"
+ ]
+}
