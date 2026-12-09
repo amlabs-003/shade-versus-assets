@@ -1,5 +1,16 @@
 # How a family master is drawn
 
+## Before you touch a side clause, read these two
+
+1. **One decision moves every feature on that side, so read them together.** A flipped side takes the arm,
+   the claw row, the hook and the horns with it. Three sentences chasing three symptoms is three chances to
+   introduce a contradiction, and that is how the war_claws block came to say three things about one fact.
+   One finding, one fix. (Section: "One decision moves every feature on that side".)
+2. **Near and far are lighting terms, and this character's lighting is asymmetric.** A block that says "near
+   hand" has already chosen the arm, and a later sentence about the side will lose to it, because the drawing
+   follows the light. A block that states an arm's side must not use near or far for that arm anywhere.
+   (Section: "Near and far are lighting terms".)
+
 ## Read this first: a master is a transparent PNG, and measuring it flattened gives a wrong answer that looks like a number
 
 Every master and every delivered row in this library carries an alpha channel, and every instrument that
