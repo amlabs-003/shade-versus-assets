@@ -78,12 +78,27 @@ def find(frame, family):
 
 
 def weapon_components(frame, family, max_n=MAX_COMPONENTS):
-    """Every weapon component the finder can find, largest first, with its size.
+    """The weapon set the finder reports for this frame, best first, with sizes.
 
-    The finder returns one connected mass. Running it again with that mass taken out of the
-    frame finds the next one, which on a dual-wielding frame is the sibling weapon and on a
-    single-weapon frame is usually a fragment of the figure.
+    hand_locator.weapon_candidates is the function that answers this: every component outside the
+    body core that could be a weapon, ranked on length squared over thickness. Removal was the
+    earlier route and it returns nested duplicates under the canonical finder rather than a set,
+    which made the count meaningless. A single-weapon family that reports two candidates, or a
+    dual-wielding family that reports one, is incomplete before any measurement is taken.
     """
+    if hasattr(HL, "weapon_candidates"):
+        out = HL.weapon_candidates(frame, name=family)
+        cands = out[0] if isinstance(out, tuple) else out
+        rows = []
+        for c in list(cands)[:max_n]:
+            W = c.get("W") if isinstance(c, dict) else None
+            if W is None:
+                continue
+            rows.append({"px": int(c.get("area") or W.sum()), "mask": W,
+                         "score": round(float(c.get("score") or 0.0), 3),
+                         "space": "canonical"})
+        if rows:
+            return rows
     out = []
     work = frame.copy()
     for _ in range(max_n):
@@ -94,7 +109,7 @@ def weapon_components(frame, family, max_n=MAX_COMPONENTS):
         n = int(W.sum())
         if n == 0:
             break
-        out.append({"px": n, "mask": W})
+        out.append({"px": n, "mask": W, "score": None})
         work[:, :, 3] = np.where(W, 0, work[:, :, 3])
     return out
 
@@ -155,9 +170,21 @@ def extent_delta(ref, case):
 
 
 def _case(frame, ref_mask, ref_px, ref_weapon, ref_bands, scale, family, args, centroids):
+    try:
+        return _case_inner(frame, ref_mask, ref_px, ref_weapon, ref_bands, scale, family, args, centroids)
+    except Exception as e:
+        return {"scale": scale, "error": "%s: %s" % (type(e).__name__, e),
+                "refusal": "defect" if "unmap" not in str(e) and "lost" not in str(e) else "method_limit",
+                "same_position_and_mass": False, "bands_within_tolerance": None,
+                "same_component_count": False, "ok": False,
+                "centroid_delta_px": None, "area_delta_share": None, "components": [],
+                "overlap_share": None, "extent_delta_px": None, "sym_diff_share": None}
+
+
+def _case_inner(frame, ref_mask, ref_px, ref_weapon, ref_bands, scale, family, args, centroids):
     f = frame if scale == 1.0 else rendered_at(frame, scale)
+    W = find(f, family)
     comps = weapon_components(f, family)
-    W = comps[0]["mask"] if comps else np.zeros(frame.shape[:2], dtype=bool)
     wa = weapon_centroid_area(W, scale)
     ext = artwork_extent(W, scale)
     inter = int((W & ref_mask).sum())
@@ -165,6 +192,7 @@ def _case(frame, ref_mask, ref_px, ref_weapon, ref_bands, scale, family, args, c
            "weapon_px": int(W.sum()),
            "weapon": wa,
            "components": [c["px"] for c in comps],
+           "component_scores": [c["score"] for c in comps],
            "extent": ext,
            "extent_delta_px": extent_delta(ref_weapon["extent"], ext),
            "sym_diff_share": round(int((W ^ ref_mask).sum()) / max(1, ref_px), 4),
@@ -194,7 +222,14 @@ def _case(frame, ref_mask, ref_px, ref_weapon, ref_bands, scale, family, args, c
 
 
 def compare(frame, family, scales, args, centroids=True):
-    ref_mask = find(frame, family)
+    try:
+        ref_mask = find(frame, family)
+    except Exception as e:
+        return {"reference_px": None, "reference_weapon": None, "reference_bands": {},
+                "cases": [], "worst_centroid_delta_px": None, "worst_area_delta_share": None,
+                "ok": None,
+                "refusal": "no_frames" if ("unmap" in str(e) or "lost" in str(e)) else "defect",
+                "error": "%s: %s" % (type(e).__name__, e)}
     ref_px = int(ref_mask.sum())
     comps = weapon_components(frame, family)
     ref_weapon = {"count": len(comps), "sizes": [c["px"] for c in comps],
@@ -230,10 +265,12 @@ def show(label, row):
     for c in row["cases"]:
         line = ("    %.4f  px %6d  centroid %s  d %5.1f  area d %5.1f%%  comps %s  overlap %5.1f%%  "
                 "extent d %5.1f  sym %5.1f%%  %s"
-                % (c["scale"], c["weapon_px"], c["weapon"]["centroid"] if c["weapon"] else "-",
+                % (c["scale"], c.get("weapon_px") or 0, (c["weapon"] or {}).get("centroid", "-") if c.get("weapon") else "-",
                    c["centroid_delta_px"] or 0.0, 100 * (c["area_delta_share"] or 0.0),
                    c["components"], 100 * c["overlap_share"], c["extent_delta_px"] or 0.0,
                    100 * c["sym_diff_share"], "same" if c["ok"] else "DIFFERENT"))
+        if c.get("error"):
+            line += "  REFUSED %s (%s)" % (c["error"], c.get("refusal"))
         if c.get("band_delta_px"):
             line += "  bands " + " ".join("%s %s" % (b, c["band_delta_px"][b]) for b in GATED_BANDS)
         print(line)
