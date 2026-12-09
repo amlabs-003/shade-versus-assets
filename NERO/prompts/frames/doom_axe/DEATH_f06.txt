@@ -1,7 +1,7 @@
 NERO gameplay frame, one pose only: Doom Axe DEATH, frame 6 of 6
 Limb spec 2df4fe849d63 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
-Weapon block 4e71352872e2 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
+Weapon block 8c2e3c198a83 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -39,7 +39,7 @@ The head is bare: no hood, no helm, no horn, no visor, no mask. The face stays i
 fringe with no readable features. A helm, a horn or a lit face is identity drift, not a detail.
 
 Framing: figure height 900 px on the 1024 canvas, feet on the ground line at y=968, centred on
-x=512, the whole weapon inside the frame with margin.
+x=512. Framing: the whole weapon inside the frame, with clear space above the highest point of it and below the ferrule or the lowest point of it. A scythe, an axe or a claw rig reaches higher or wider than the figure holding it, so the figure alone inside the frame is not the test.
 
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no

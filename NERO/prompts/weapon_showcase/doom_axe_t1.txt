@@ -1,7 +1,7 @@
 NERO weapon showcase pose: Doom Axe tier 1
 
 Front-facing, full-body showcase pose of NERO holding the Doom Axe at tier 1, looking
-toward the viewer, the whole weapon in frame and unobscured.
+toward the viewer. Framing: the whole weapon inside the frame, with clear space above the highest point of it and below the ferrule or the lowest point of it. A scythe, an axe or a claw rig reaches higher or wider than the figure holding it, so the figure alone inside the frame is not the test.
 Both hands on the haft for leverage. This is a shop and upgrade screen pose.
 
 Weapon: the Doom Axe, a deep blue-steel single-bit crescent with pale teal-cyan filigree scrollwork and a pale cyan-white edge, teal-cyan flame licking off the outer edge, a skull collar with a spiked finial, a second skull boss at the haft top, a thin blue-black haft, and a faceted butt cap holding a diamond blue gem.

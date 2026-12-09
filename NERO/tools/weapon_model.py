@@ -68,11 +68,12 @@ FAMILIES = {
         finish=("a black scythe blade with red veining and a bright red cutting edge, about ten "
                 "backward-swept barbs spaced along the whole spine from the crown to near the tip, "
                 "longest near the crown and shortening toward it, the spine clean between them and "
-                "never bare for half its length, a jagged spiked crown with a red core whose long thin spikes "
-                "radiate past the spine with two crescent counter-blades, two dark chains with a dagger "
-                "charm and a cross charm, torn crimson ribbons that begin at the crown and wrap the "
-                "haft, torn and still, a plain dark haft with no gold, bronze or cream veining or "
-                "etching on it, and a spiked star ferrule at the butt"),
+                "never bare for half its length, a jagged spiked crown with a red core whose long thin "
+                "spikes radiate past the spine with two crescent counter-blades, two dark chains, exactly "
+                "two charms and no more, a dagger charm on one chain and a cross charm on the other, one "
+                "charm per chain and nothing else hanging from them, torn crimson ribbons that begin at "
+                "the crown and wrap the haft, torn and still, a plain dark haft with no gold, bronze or "
+                "cream veining or etching on it, and a spiked star ferrule at the butt"),
         identity="one deep-curved scythe with a barbed spine, chains and crimson ribbons",
         negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade"],
     ),
@@ -138,6 +139,19 @@ def entry(fam_id):
         raise SystemExit("weapon_model: no entry for %r. A family without an entry has no weapon "
                          "description, and defaulting one to a template is how every weapon in the set "
                          "came back in the armour's palette." % fam_id)
+
+
+def framing_clause(fam_id):
+    """The framing sentence, shared by the frame and showcase generators.
+
+    A weapon taller or wider than the figure holding it is the case the old sentence missed: it asked
+    for the figure inside the frame, so a crown or a claw rig could leave the canvas and still satisfy
+    the words. This asks for the weapon, with headroom on both ends of it.
+    """
+    return ("Framing: the whole weapon inside the frame, with clear space above the highest point of it "
+            "and below the ferrule or the lowest point of it. A scythe, an axe or a claw rig reaches "
+            "higher or wider than the figure holding it, so the figure alone inside the frame is not "
+            "the test.")
 
 
 def glow(fam_id):

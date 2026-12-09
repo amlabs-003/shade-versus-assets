@@ -45,7 +45,8 @@ Construction:
 > spiked crown at the head with a red core, its spikes long and thin, radiating past the blade's spine,
 > each about a third as long as the blade is deep, with two crescent counter-blades, one sweeping back
 > over the haft and one along the blade; two thin dark chains hanging from the crown along the haft,
-> carrying a dagger charm and a cross charm; torn crimson ribbons that begin at the crown and hang from
+> carrying exactly two charms and no more, a dagger charm on one chain and a cross charm on the other,
+> one charm per chain and nothing else hanging from them; torn crimson ribbons that begin at the crown and hang from
 > it behind the blade as well as running along and across the haft, torn and still, never streaming or
 > lifted as if in motion; a thin near-black haft with small red thorn nodes, no gold, bronze or cream
 > veining or etching anywhere on it, its only ornament the crimson wrap and the torn ribbons, and a
@@ -88,6 +89,9 @@ never a weapon with fewer parts:
 - The reference is the whole weapon, so the blade's own curve is not redrawn: one deep curve, no hook, no
   double curve, no socket notch.
 - No aura, no background, no cast light. Effects belong to the effects blocks, not to the weapon block.
+- The whole weapon is inside the frame, with clear space above the highest point of it and below the
+  ferrule. A scythe reaches higher than the figure holding it, so the figure alone inside the frame is not
+  the test, and a master whose weapon touches the canvas edge is not a master.
 - The shards hanging from the crown are the ribbons' upper ends: torn cloth, hanging still, carrying no
   motion. They are in the block for that reason. Anything that would exist only to make a still image look
   good, an aura, a backdrop, a cast light, or a ribbon lifted as if streaming, stays out of the block and

@@ -179,7 +179,7 @@ for fam in [f for f in D.WEAPONS if f["id"] not in ("shadow_blade", "twin_fangs"
         text = f"""NERO weapon showcase pose: {fam['name']} tier {tier}
 
 Front-facing, full-body showcase pose of NERO holding the {fam['name']} at tier {tier}, looking
-toward the viewer, the whole weapon in frame and unobscured.
+toward the viewer. {WM.framing_clause(fam['id'])}
 {grip_cap} This is a shop and upgrade screen pose.
 
 Weapon: the {fam['name']}, {WM.finish(fam['id'])}.

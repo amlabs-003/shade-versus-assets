@@ -1,7 +1,7 @@
 NERO weapon showcase pose: War Claws tier 3
 
 Front-facing, full-body showcase pose of NERO holding the War Claws at tier 3, looking
-toward the viewer, the whole weapon in frame and unobscured.
+toward the viewer. Framing: the whole weapon inside the frame, with clear space above the highest point of it and below the ferrule or the lowest point of it. A scythe, an axe or a claw rig reaches higher or wider than the figure holding it, so the figure alone inside the frame is not the test.
 No handle: the gauntlet mounts over the near hand and forearm, and the far hand carries no claw assembly. There is no haft and no grip section anywhere on it. This is a shop and upgrade screen pose.
 
 Weapon: the War Claws, cobalt-blue overlapping scale plates over forearm and hand, a pincer of two crystal claws at the fingertip end, a long sweeping upper claw and a shorter lower hook closing toward each other, one swept horn at the elbow end, and jagged branching cyan seams.
