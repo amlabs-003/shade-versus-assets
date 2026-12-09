@@ -195,6 +195,15 @@ FAMILIES = {
                  dict(name="crescent kama", mount="haft", hands=1)],
         connector=dict(kind="chain", between=[0, 1],
                        rule="the chain touches both blades in every frame and never trails into empty space"),
+        # Main's ruling of 2026-12-09, after the delivered master came back with the right-hand star end
+        # weight threaded on the chain past the grip while the left one sat on the butt: where a weapon
+        # carries the same part at both ends, the text says it attaches at the same point on both, in the
+        # same words the chain rule uses for the chain touching both blades. The chain rule caught the
+        # defect this family was most likely to have; this is that shape of rule for the one it had. The
+        # delivered master is the stated deviation, not a redraw.
+        both_ends_rule=("the spiked star end weight with its blue tassel sits at the butt of the grip on both "
+                        "blades, at the same point on each, so the two ends are mirror-identical and neither "
+                        "end weight is threaded out on the chain"),
         glow=("blue-white on the inner cutting edge, blue on the engraving and the tassels, and a small blue "
               "light in the centre of each star head; no violet and no red anywhere on the weapon"),
         grip="one hand on each short grip, the chain running between the two blades",
@@ -370,6 +379,16 @@ def has_haft(fam_id):
     return any(o["mount"] == "haft" for o in entry(fam_id)["objects"])
 
 
+def both_ends_clause(fam_id):
+    """The sentence for a part that exists at both ends, or an empty string for a family without one.
+
+    It is appended to the grip sentence and to the compact match clause, so it reaches the frame prompts and
+    not the master prompt, which carries no grip or mounting text at all.
+    """
+    rule = entry(fam_id).get("both_ends_rule")
+    return ("Both ends alike: %s." % rule) if rule else ""
+
+
 def connector(fam_id):
     return entry(fam_id)["connector"]
 
@@ -379,8 +398,10 @@ def grip_sentence(fam_id):
     e = entry(fam_id)
     objs = e["objects"]
     if e["connector"]:
-        return "%s. The %s connects them: %s." % (e["grip"], e["connector"]["kind"],
+        base = "%s. The %s connects them: %s." % (e["grip"], e["connector"]["kind"],
                                                   e["connector"]["rule"])
+        both = both_ends_clause(fam_id)
+        return base + (" " + both if both else "")
     if all(o["mount"] == "hand" for o in objs):
         return "%s. There is no haft and no grip section anywhere on it." % e["grip"]
     if len(objs) == 1 and objs[0]["hands"] == 1:
@@ -533,4 +554,7 @@ def compact_match_clause(fam_id):
     tail = ", no separate weapon."
     if e.get("connector"):
         tail = ", and " + e["connector"]["rule"] + tail
+    both = both_ends_clause(fam_id)
+    if both:
+        tail = tail.rstrip(".") + "; " + both[0].lower() + both[1:].rstrip(".") + "."
     return "The same weapon in every frame of the row: " + what + tail

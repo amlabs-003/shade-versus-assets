@@ -70,9 +70,15 @@
  },
  "checks": "NERO/tools/master_check.py --frame NERO/weapons/twinblade/master_twinblade.png: PASS. Edge margins 24/24/24/24 px, clear of the 8 px floor; 2 components, figure 134135 px, 25.6 percent of the canvas; subject box height 464 px, 90.6 percent of the canvas height, with 24 px above and 24 px below. Handedness: SKIP, no declared side, because the pair is two mirror-image heads. The prompt set gate passes with the twinblade's 80 frame and 80 compact prompts void by manifests/void_rows_2026-12-09.json, which is the one-object text they were written from, not this master.",
  "defects": [],
- "unverified": [
-  "whether the right-hand star end weight belongs on the butt of the grip or is threaded on the chain: on this draw the chain carries it past the grip. It is attached and inside the frame, and which of the two the reference states is a reading, not a measurement"
+ "stated_deviations": [
+  {
+   "what": "the two star end weights sit at different points on the weapon: the left one on the butt of its grip, the right one threaded out on the chain past the grip, so the two ends are not mirror-identical",
+   "ruling": "main, 2026-12-09 4:32 pm: taken as a stated deviation, not a redraw. The part is attached, inside the frame, and the weapon reads correctly, so it does not cost a draw",
+   "why_it_stays": "the text is what changes, not the sheet. The family now carries both_ends_rule in NERO/tools/weapon_model.py, which reaches every frame prompt rebuilt after 2026-12-09, and it cannot reach a master prompt, which carries no grip or mounting text. So this master is older than the rule it is the deviation from, and a reader who measures the two ends against each other should find this and stop",
+   "recorded": "NERO/docs/MASTER_METHOD.md, 'A part that exists at both ends attaches at the same point on both'; NERO/docs/weapon_blocks/twinblade.md"
+  }
  ],
+ "unverified": [],
  "related": {
   "block": "NERO/docs/weapon_blocks/twinblade.md",
   "read": "NERO/docs/MASTER_READS.md, 'Region read: twinblade weapon master draw 2'",

@@ -837,6 +837,29 @@ Related, because it bit the same sheet: a white-ground key has to agree with the
 luminance 250 and soul_reaper's border ring carries a pixel at 247, so a clean raw measured as clipped. The key now
 starts at the gate's own rule, smallest channel under 245.
 
+## A part that exists at both ends attaches at the same point on both
+
+Main's ruling of 2026-12-09, after the twinblade master came back with its two star end weights at different
+points on the weapon: the left one on the butt of its grip, the right one threaded out on the chain past the grip.
+The weapon was attached, inside the frame and reading correctly, so it was taken as a stated deviation and not as
+a redraw. The lesson is about the text, not about that draw.
+
+The family's text already carried the rule for the defect it was most likely to have: "the chain touches both
+blades in every frame and never trails into empty space". A pair joined by a chain fails by the chain stopping
+short, so the text said where the chain has to be. Nothing said where the end weights go, and the two ends came
+back different.
+
+So the rule: where a weapon carries the same part at both ends, the block says the part attaches at the same point
+on both, in the same words the chain rule uses. A part stated once with the pair implied is how the two ends drift
+apart. The machine copy is `both_ends_rule` on the family's `weapon_model` entry, and `both_ends_clause()` carries
+it into the grip sentence and the compact match clause, so it reaches the frame prompts. It does not reach the
+master prompt, which carries no grip or mounting text at all, and that is why a delivered master can predate the
+sentence and still be the master: it is the stated deviation from it, recorded in that family's record.
+
+The pre-draw test for the next family: a family with a part one each side has to state both. void_spear's two
+ravens, two claw hooks and two blade-base flares are each a pair, and each is named with a position on both or the
+first draw invents one.
+
 ## A rule that names its own exemptions and prints them every run cannot quietly grow a third one
 
 The same idea arrived twice in one afternoon from two different problems, so it is written once here.

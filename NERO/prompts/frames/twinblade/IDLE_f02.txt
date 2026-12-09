@@ -1,7 +1,7 @@
 NERO gameplay frame, one pose only: Twinblade IDLE, frame 2 of 6
 Limb spec ee0b21eaac45 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
-Weapon block 726f0c307f3f (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
+Weapon block 76c210450abc (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
@@ -19,7 +19,7 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Twinblade, two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them. Grip: one hand on each short grip, the chain running between the two blades. The chain connects them: the chain touches both blades in every frame and never trails into empty space.
+Weapon: the Twinblade, two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them. Grip: one hand on each short grip, the chain running between the two blades. The chain connects them: the chain touches both blades in every frame and never trails into empty space. Both ends alike: the spiked star end weight with its blue tassel sits at the butt of the grip on both blades, at the same point on each, so the two ends are mirror-identical and neither end weight is threaded out on the chain.
 The weapon's own glow is blue-white on the inner cutting edge, blue on the engraving and the tassels, and a small blue light in the centre of each star head; no violet and no red anywhere on the weapon; it is the family's colour and never the same colour as the
 far-side rim light.
 The two blades stay on the chain in this frame: the chain touches both of them, neither detaches, neither floats free, neither lies on the ground, and there is no third blade.

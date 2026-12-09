@@ -34,5 +34,10 @@
   "note": "matches stance_manifest doom_axe target_figure_height 804 and the shadow_blade master placement rule"
  },
  "prompt_thread": "https://www.meta.ai/prompt/6978070d-9193-4a85-9670-bc1112396228",
- "size_limit": "At 64 px tall the crescent merges into the chest and the figure reads as unarmed. That is fine as long as the packs are delivered and shown at frame size, and it is not fine if anything ever publishes these as thumbnails. At 96 and 128 px tall it reads clearly: the bright steel edge and the gold cracks separate the axe from the armour and nothing is occluded."
+ "size_limit": "At 64 px tall the crescent merges into the chest and the figure reads as unarmed. That is fine as long as the packs are delivered and shown at frame size, and it is not fine if anything ever publishes these as thumbnails. At 96 and 128 px tall it reads clearly: the bright steel edge and the gold cracks separate the axe from the armour and nothing is occluded.",
+ "fit_rule_changed_after_delivery": {
+  "what": "prep_weapon_master.py measured the subject over every pixel passing the ink rule until 2026-12-09 evening, when it moved to the weapon's own connected component. Under the component rule this raw's subject box is x 233-1377 y 4-1591, where the delivered fit recorded x 229-1377: the four columns were a 196 px speck, one of the eight components the cleaning step removed from this master. A re-run today would give a 752 x 1024 canvas against the delivered 754 x 1024.",
+  "why_the_delivered_row_stands": "the master is right and the old box was measuring debris. That is the difference between a tool that improved and a master that changed, and it is why this is recorded rather than re-delivered: nothing on the sheet is wrong, so re-fitting it would only move the canvas by two pixels and put a delivered row back in the queue.",
+  "recorded": "NERO/docs/MASTER_METHOD.md, 'The subject is a connected object, so the box is taken from its own component'; main's instruction of 2026-12-09 to keep the reasoning in these words"
+ }
 }

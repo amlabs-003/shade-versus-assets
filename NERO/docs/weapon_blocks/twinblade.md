@@ -64,6 +64,16 @@ before the margins. A chain that stops short, fades out, or passes behind a blad
 other side is the same failure. Main's ruling: no twinblade draw lane starts before he looks at the first
 sheet, because this is the first family whose object is two things joined.
 
+**Both ends alike, the rule this family earned.** The delivered master carries its two star end weights at
+different points: the left sits on the butt of its grip, the right is threaded out on the chain past the grip. Main's
+ruling of 2026-12-09 is that this is a stated deviation and not a redraw, because the weapon is attached, inside the
+frame and reads correctly. The text is the thing that changes: `both_ends_rule` on this family's `weapon_model` entry
+now says the spiked star end weight with its blue tassel sits at the butt of the grip on both blades, at the same
+point on each, so neither end weight is threaded out on the chain, and every frame prompt rebuilt after 2026-12-09
+carries that sentence. The master prompt does not carry it, because a master prompt carries no grip or mounting text
+at all, which is why the delivered master is older than the rule. General form and the reason:
+`MASTER_METHOD.md`, "A part that exists at both ends attaches at the same point on both".
+
 The two readings are kept below, because the record of what was uncertain is worth more than a clean page:
 
 - **Reading R, the reference.** Two curved blades, each on its own short wrapped grip, one hand on each

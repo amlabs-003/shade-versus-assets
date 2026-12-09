@@ -67,6 +67,12 @@ def void_note():
         parts.append("%s (%s frame + %s compact prompts, text from %s, voided because: %s)"
                      % (fam, e.get("frame_prompts", "?"), e.get("compact_prompts", "?"),
                         e.get("text_commit", "?"), e.get("why", "no reason recorded in the register")))
+        # A register entry that has already been rebuilt describes text that is no longer in the tree. The
+        # exclusion still stands for the rows drawn from the old text, but a reader who is told only "void"
+        # will take the current prompts for void ones, which is the record-lying-about-itself class.
+        if e.get("prompts_rebuilt_in"):
+            parts[-1] += ("; the prompts were rebuilt in %s, so the current text is not the void text and is "
+                          "void only as the source of the rows drawn from it" % e["prompts_rebuilt_in"])
     return ("NOT CHECKED, void by manifests/void_rows_2026-12-09.json: " + "; ".join(parts))
 ANIM_FRAMES = {a[0]: a[1] for a in D.ANIMATIONS}
 # families whose prompt text is written by build_prompts.py and carries the spec's own weapon head
