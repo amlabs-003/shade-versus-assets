@@ -554,10 +554,15 @@ cannot be a master as it stands. Eleven specks outside the figure, largest 25 px
 4. **The horns agree, for the first time in four draws.** The tall one's edge x 1150-1234 with its top at y 342 on
    the outer side, the smaller x 1149-1200 with its top at y 605 on the inner side, 263 px apart. Once the arm
    was right, the frame-relative horn clause was satisfied without being changed.
-5. **Colour on the weapon.** Red 0 px, violet 39 px, gold 0 px inside the weapon box. The zero red is not the rim
-   clause winning on its own terms: the weapon is on the far, violet-lit side, so red had no route to it. The red
-   count remains uninterpretable until a draw has the weapon on the near side and the arm on the right at the
-   same time, and no draw has done both.
+5. **Colour on the weapon.** Red **0 px across the whole weapon column**, x 940-1260 by y 330-1300, which covers
+   the horns, the shell, the fist and the claws; every one of the frame's 7322 red pixels sits at x 448-685 on
+   the character's own near side. Violet 39 px in the lower box, gold 0 px. The zero is a fact about the lighting
+   geometry rather than about the clause: the weapon is on the far, violet-lit side, so red had no route to it.
+   **The whole-weapon red count measures where the light is, not whether the clause held.** The clause has to be
+   judged on the gauntlet's own pixels, with the box written down, because the count has already moved from 2431
+   to 499 to 907 to 0 across four draws mostly by moving the box and the side. A number without its box is not a
+   measure. And with the arm and the near side now deliberately different, a draw with the weapon on the near
+   side and the arm on the right may never arrive, so this number should not be read as a standing failure.
 6. **The frame.** Margins 326 left, 349 right, 10 top, 16 bottom, nothing cut. Subject height 1574 px, 98.4
    percent of the canvas. Reported only.
 7. **Background.** Clean pure white, 0 pixels at any luminance between 140 and 245. Fifth draw running.
