@@ -34,12 +34,17 @@ FAMILIES = {
         grip="one hand on the long slender hilt rod, the free hand balances and defends",
         finish=("charcoal-violet and black steel with a black central fuller and glowing red through the blade "
                 "body, a broad shield-shaped openwork guard with side wings in black with violet-grey "
-                "highlights carrying above it two long horns curving up and inward with about four shorter "
-                "spikes between them, a red cross-shaped burst at the guard centre, a long slender "
+                "highlights, pierced by openwork voids of irregular size and shape, carrying above it two "
+                "long horns curving up and inward with a dense crest of shorter curved spikes between them, "
+                "those spikes of clearly varying length, unevenly spaced, larger ones with smaller ones "
+                "between them, never a row of similar spikes and never a symmetric pair of crests, a red "
+                "cross-shaped burst at the guard centre, a long slender "
                 "near-black textured hilt rod rising from the top of the guard, about a fifth of the "
                 "sword's length, ending in a small spiked finial, and a straight blade with no teeth"),
         identity="one broad straight greatsword with a horned winged guard and red fissures",
-        negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red"],
+        negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red",
+                   "an even row of similar spikes on the crown", "a symmetric pair of crests",
+                   "a crown with a fixed small number of identical spikes"],
     ),
     "twin_fangs": dict(
         objects=[dict(name="dagger", mount="haft", hands=1), dict(name="dagger", mount="haft", hands=1)],
@@ -50,11 +55,14 @@ FAMILIES = {
                 "S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame "
                 "band along its edges, a round gold boss at the blade base holding one large swirled blue "
                 "cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on "
-                "the blade base, a crescent-curved gold filigree handle with about eight small blue enamel "
-                "panels, and a gold beast or bird head with one blue eye at the handle end"),
+                "the blade base, a crescent-curved gold filigree handle set with small blue enamel inlays "
+                "of clearly varying size and shape scattered unevenly through the scrollwork with bare gold "
+                "between them, never a regular row of identical panels, and a gold beast or bird head with "
+                "one blue eye at the handle end"),
         identity="two S-shaped flame daggers with gilt crescent handles and a blue cabochon at the blade base",
         negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a glowing vein)",
-                   "red, violet or teal light", "a third blade", "wrapped cord grips"],
+                   "red, violet or teal light", "a third blade", "wrapped cord grips",
+                   "a regular row of identical blue enamel panels", "an unadorned gold handle"],
     ),
     "void_spear": dict(
         objects=[dict(name="spear", mount="haft", hands=2)],
@@ -63,7 +71,8 @@ FAMILIES = {
         grip="both hands on the haft at spaced positions, the full length visible",
         finish=("a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, "
                 "with a long diamond-shaped window down its centre filled with glowing red-pink "
-                "lightning-crack lines, smooth edges with two small nicks on the upper left edge and two "
+                "lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, "
+                "uneven in size and spacing, never a regular saw edge and never a repeating notch, and two "
                 "short pointed flares at the blade base; a dark violet openwork filigree collar of "
                 "swirling vine-like curls below the blade with a glowing pink-red keyhole core at its "
                 "upper centre and one curved claw hook at each lower side; two ravens perched on the "
@@ -74,7 +83,8 @@ FAMILIES = {
                 "the haft"),
         identity="a violet spear with a lit diamond window in the blade, two ravens on a filigree collar and lotus blooms on a vine-wrapped haft",
         negatives=[GOLD_VEIN, "orange or red-orange flame", "teal light", "a plain flat butt cap",
-                   "an openwork lattice blade", "a winged spearhead", "a crossguard"],
+                   "an openwork lattice blade", "a winged spearhead", "a crossguard",
+                   "a regular saw edge", "an evenly notched edge"],
     ),
     "soul_reaper": dict(
         objects=[dict(name="scythe", mount="haft", hands=2)],

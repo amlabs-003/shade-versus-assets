@@ -8,7 +8,7 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `twin_fangs_ref_han
 
 Construction:
 
-> two matched daggers, the same dagger twice with the second turned half a way round, one dagger in each hand: each an S-shaped double-curved blade, white-hot with a pale core, an orange-yellow flame band along its edges, a sharp point and a few small flame tongues off the edge and the tip; at the blade base a round gold boss holding one large swirled blue cabochon, with a flared gold guard curl sweeping up beside it and one small gold spur pointing away from the blade, and gold scroll engraving creeping a short way onto the blade base; a gold filigree handle curved like a crescent with about eight small blue enamel panels set in the scrollwork; the handle ends in a gold beast or bird head with a small crest and one blue eye
+> two matched daggers, the same dagger twice with the second turned half a way round, one dagger in each hand: each an S-shaped double-curved blade, white-hot with a pale core, an orange-yellow flame band along its edges, a sharp point and a few small flame tongues off the edge and the tip; at the blade base a round gold boss holding one large swirled blue cabochon, with a flared gold guard curl sweeping up beside it and one small gold spur pointing away from the blade, and gold scroll engraving creeping a short way onto the blade base; a gold filigree handle curved like a crescent, set with small blue enamel inlays of varying size and shape scattered unevenly through the scrollwork; the handle ends in a gold beast or bird head with a small crest and one blue eye
 
 Colour and glow:
 
@@ -33,7 +33,10 @@ Identity test: two S-shaped flame daggers with a gold crescent handle ending in 
 - Blade shape: S-shaped double curve: read, "Blade or head". The old block said a single belly curve with a hooked tip; that was wrong.
 - Cabochon: one per dagger, in a gold boss at the blade base, not at the pommel: read, "Crown or socket" and "Ferrule or butt". The old block put it at the pommel; that was wrong.
 - Flared gold guard curl and one small spur: read, "Crown or socket".
-- Blue enamel panels on the handle, about eight, UNSETTLED beyond "several".
+- Blue enamel inlays on the handle: **irregular, no count** (class ruling 2026-12-09). The reference shows
+  inlays of varying size and shape scattered unevenly with bare gold between them; eight equal panels is the
+  regular version and the block now forbids it. The one large round cabochon in the boss is a single object
+  and stays..
 - Beast or bird head with a small crest and one blue eye at the handle end: read, "Ferrule or butt".
 - Flame tongues off the edge and tip, a handful, UNSETTLED how many.
 

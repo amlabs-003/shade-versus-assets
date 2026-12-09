@@ -8,7 +8,7 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `shadow_blade_ref_h
 
 Construction:
 
-> one greatsword, one hand on the hilt with the free hand balancing: one long broad straight blade tapering to a fine point, charcoal-violet steel with a black central fuller and glowing red through the blade body, no teeth or serration, the fuller ending near the tip in a small diamond shape; a broad shield-shaped openwork guard with side wings, black with violet-grey highlights, carrying above it two long horns curving up and inward with about four shorter spikes between them, a red cross-shaped burst at its centre; a long slender near-black textured hilt rod rising straight from the top of the guard, about a fifth of the sword's total length, ending in a small spiked finial
+> one greatsword, one hand on the hilt with the free hand balancing: one long broad straight blade tapering to a fine point, charcoal-violet steel with a black central fuller and glowing red through the blade body, no teeth or serration, the fuller ending near the tip in a small diamond shape; a broad shield-shaped openwork guard with side wings, black with violet-grey highlights, carrying above it two long horns curving up and inward with a dense crest of shorter curved spikes between them, of varying length and unevenly spaced, a red cross-shaped burst at its centre; a long slender near-black textured hilt rod rising straight from the top of the guard, about a fifth of the sword's total length, ending in a small spiked finial
 
 Colour and glow:
 
@@ -30,8 +30,12 @@ Identity test: one broad straight greatsword with an openwork winged guard, two 
 ## Counts and where each comes from
 
 - Horns, two long ones (stage 1 and 2), becoming two wing blades in stage 3: read, "Crown or socket".
-- Short spikes between the horns in stage 1, about four, UNSETTLED beyond "about four".
-- Oval holes in the stage 2 crown, about four, plus one central diamond: read, "Crown or socket", UNSETTLED beyond "about four".
+- Short spikes between the horns in stage 1: **irregular, no count** (class ruling 2026-12-09). The reference
+  shows a dense crest of many short curved spikes of clearly varying length, unevenly spaced. Described in the
+  block; the count is withdrawn..
+- Openwork voids in the crown: **irregular, no count** (class ruling 2026-12-09). The reference shows pierced
+  voids of varying size and shape, not four equal ovals. The one central diamond at the guard centre is a
+  single object and stays..
 - Fuller diamond near the tip, one or two, UNSETTLED which.
 - Hilt rod: one, long and slender, about a fifth of the sword's total length (measured 155 px of 690 on stage 1): read, "Haft". The old block said "a short dark grip"; the measured rod is long and the old wording was wrong. A one-hand grip on that rod is the manifest's own holding rule, not read off the picture, and is UNMEASURED.
 - Diagonal red streaks in stage 3, UNSETTLED how many.

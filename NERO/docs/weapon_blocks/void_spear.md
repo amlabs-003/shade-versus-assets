@@ -8,7 +8,7 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `void_spear_ref_hea
 
 Construction:
 
-> one spear held in both hands on the haft at spaced positions with the full length visible: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, carrying a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, its edges smooth with two small nicks on the upper left edge and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade, with a glowing pink-red keyhole-shaped core at its upper centre and one curved claw-hook hanging at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black plumage with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, three close together near the top, one in the middle and one low near the butt; a small ornate spiked ferrule low on the haft inside the flame
+> one spear held in both hands on the haft at spaced positions with the full length visible: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, carrying a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, its edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade, with a glowing pink-red keyhole-shaped core at its upper centre and one curved claw-hook hanging at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black plumage with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, three close together near the top, one in the middle and one low near the butt; a small ornate spiked ferrule low on the haft inside the flame
 
 Colour and glow:
 
@@ -31,7 +31,9 @@ Identity test: a narrow spire blade with a lit diamond window, a filigree collar
 
 - Blade: one, about a quarter of the spear's height (about 330 px of 1308): read, "Blade or head".
 - Blade window: one long diamond, filled with crack lines, UNSETTLED how many: read, "Blade or head".
-- Nicks on the upper left edge: two seen, UNSETTLED: read, "Spine or edge".
+- Nicks on the upper left edge: **irregular, no count** (class ruling 2026-12-09). Two were seen but a count
+  of an irregular feature is the defect; the block describes them as uneven in size and spacing and forbids a
+  regular saw edge or a repeating notch. Read, "Spine or edge"..
 - Pointed flares at the blade base: two, one each side: read, "Spine or edge".
 - Claw hooks below the collar: two, one each side: read, "Crown or socket".
 - Ravens: two, one each side, facing inward, wings raised: read, "Crown or socket".
