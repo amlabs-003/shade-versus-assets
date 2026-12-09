@@ -1,179 +1,138 @@
 {
+ "location": "NERO/manifests/weapon_mask_reference_case",
+ "finder": "hand_locator.weapon_component at 2ee60c68, canonical grid with alpha weighting",
+ "supersedes": "the pre-canonical masks recorded in f11f83f, where frame 1 read 24,355 px ending at row 475",
  "how_to_reproduce": [
   "python3 NERO/tools/weapon_mask_scale_check.py --frame NERO/manifests/weapon_mask_reference_case/frame1.png --sweep",
-  "the two frames are frames 1 and 2 of the derived void_spear IDLE row: the same artwork at scale 0.9980 and 0.999382 about the sole baseline row 968",
-  "the finder returns the blade end only on frame 1 and the whole shaft on frame 2, 24,355 px ending at row 475 against 30,880 px ending at row 751"
+  "frames 1 and 2 of the derived void_spear IDLE row: the same artwork at scale 0.9980 and 0.999382 about the sole baseline row 968"
  ],
- "row": "void_spear IDLE (derived, uncommitted, from the master frame 2 of anim_void_spear_IDLE_6x1024_v01.png)",
- "derivation": {
-  "half_amplitude": 0.002,
-  "scale_frame1": 0.998,
-  "scale_frame2": 0.999382,
-  "sole_baseline": 968,
-  "phases_deg": [
-   0,
-   72,
-   144,
-   216,
-   288,
-   360
-  ]
- },
  "frames": {
   "frame1": {
-   "file": "frame1.png",
    "scale": 0.998,
-   "weapon_px": 24355,
+   "weapon_px": 56929,
    "weapon_rows": [
     108,
-    475
+    763
    ],
    "weapon_cols": [
-    492,
-    791
+    505,
+    1011
    ],
-   "mask_file": "weapon_mask_f1.png",
-   "mask_sha256": "c13b57599827b1e3090ddb680c035efc23bc5546f78a6b134ba3b1a86542e1df",
+   "mask_sha256": "6c9a4267f57017a954314db3eff784028e03bf7c87f1acc86360c1c8809fb667",
    "body_box": [
     242,
-    178,
-    702,
+    109,
+    790,
     968
    ],
-   "body_box_note": "weapon removed",
    "bands": {
     "head": {
      "rows": [
-      178,
-      257
+      109,
+      195
      ],
-     "weapon_share": 0.504,
-     "centroid_with_weapon_removed": 467.8
+     "centroid": 727.5
     },
     "shoulder": {
      "rows": [
-      257,
-      344
+      195,
+      290
      ],
-     "weapon_share": 0.387,
-     "centroid_with_weapon_removed": 428.5
+     "centroid": 565.4
     },
     "torso": {
      "rows": [
-      344,
-      486
+      290,
+      444
      ],
-     "weapon_share": 0.245,
-     "centroid_with_weapon_removed": 419.2
+     "centroid": 471.7
     },
     "hips": {
      "rows": [
-      486,
-      613
+      444,
+      582
      ],
-     "weapon_share": 0.0,
-     "centroid_with_weapon_removed": 448.4
+     "centroid": 443.2
     },
     "legs": {
      "rows": [
-      613,
+      582,
       969
      ],
-     "weapon_share": 0.0,
-     "centroid_with_weapon_removed": 479.5
+     "centroid": 475.6
     }
    }
   },
   "frame2": {
-   "file": "frame2.png",
    "scale": 0.999382,
-   "weapon_px": 30880,
+   "weapon_px": 56583,
    "weapon_rows": [
     107,
-    751
+    763
    ],
    "weapon_cols": [
-    233,
-    790
+    507,
+    1010
    ],
-   "mask_file": "weapon_mask_f2.png",
-   "mask_sha256": "0ea4de386d11a4153b87149633578a2bd2daa06680e84126a4e33026dc473170",
+   "mask_sha256": "abd6b66eef21303294aff369db73e74e7ce37b9848301d7c5a42d2b3a6752114",
    "body_box": [
-    272,
-    178,
-    701,
+    241,
+    108,
+    790,
     968
    ],
-   "body_box_note": "weapon removed",
    "bands": {
     "head": {
      "rows": [
-      178,
-      257
+      108,
+      194
      ],
-     "weapon_share": 0.503,
-     "centroid_with_weapon_removed": 467.3
+     "centroid": 728.4
     },
     "shoulder": {
      "rows": [
-      257,
-      344
+      194,
+      289
      ],
-     "weapon_share": 0.4,
-     "centroid_with_weapon_removed": 424.9
+     "centroid": 565.2
     },
     "torso": {
      "rows": [
-      344,
-      486
+      289,
+      444
      ],
-     "weapon_share": 0.262,
-     "centroid_with_weapon_removed": 415.5
+     "centroid": 471.3
     },
     "hips": {
      "rows": [
-      486,
-      613
+      444,
+      582
      ],
-     "weapon_share": 0.049,
-     "centroid_with_weapon_removed": 455.2
+     "centroid": 442.7
     },
     "legs": {
      "rows": [
-      613,
+      582,
       969
      ],
-     "weapon_share": 0.048,
-     "centroid_with_weapon_removed": 487.2
+     "centroid": 475.2
     }
    }
   }
  },
  "the_flip": {
-  "weapon_px_frame1": 24355,
-  "weapon_px_frame2": 30880,
-  "difference_px": 6525,
+  "weapon_px_frame1": 56929,
+  "weapon_px_frame2": 56583,
   "rows_frame1": [
    108,
-   475
+   763
   ],
   "rows_frame2": [
    107,
-   751
+   763
   ],
-  "hips_centroid_frame1": 448.4,
-  "hips_centroid_frame2": 455.2,
-  "hips_drag_px": 6.8,
-  "plain_alpha_centroid_step_px": {
-   "hips": 0.6,
-   "legs": 0.5
-  },
-  "note": "the same artwork at a 0.14 percent scale step. On frame 1 the finder stops at row 475 and leaves the lower shaft in the body, which is what moves the hips centroid"
- },
- "location": "NERO/manifests/weapon_mask_reference_case",
- "sweep_of_frame1": {
-  "range": "0.9960 to 1.0040, step 0.0005",
-  "result": "the extent moves 274 to 276 px at every scale except 1.0000, where it agrees with itself at 0.0",
-  "note": "the flip is not monotone: the component is the blade end at the frame's own scale and the whole shaft at all sixteen other scales in the range"
+  "hips_frame1": 443.2,
+  "hips_frame2": 442.7,
+  "note": "rebuilt on the alpha-weighted canonical finder; the pre-canonical fixture read 24,355 px on frame 1"
  }
 }
