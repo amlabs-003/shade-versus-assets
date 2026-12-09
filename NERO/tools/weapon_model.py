@@ -187,6 +187,21 @@ FAMILIES = {
 }
 
 
+# Which side of the figure a family's weapon head belongs on, where the block fixes it. This is the one
+# place handedness is recorded, so the prompt can pin it and handedness_check.py can test a drawing against
+# it. None means the weapon is symmetric about the body's own axis and a mirrored draw is the same draw.
+BLADE_SIDE = {
+    "soul_reaper": "right",   # block: "a single deep curve sweeping right and down to a fine point"
+    "doom_axe": "right",      # block: "opening to the right"
+    "war_claws": "right",     # block: "one hooked claw on the right curving up and inward like a thumb"
+}
+
+
+def blade_side(fam_id):
+    """The declared side for a family, or None when the weapon has no handedness."""
+    return BLADE_SIDE.get(fam_id)
+
+
 def entry(fam_id):
     """The model entry for one family, refusing by name rather than defaulting to a template."""
     try:
