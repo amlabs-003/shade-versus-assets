@@ -164,6 +164,22 @@ The bottom-12-percent width on the delivered cells, 485, 448 and 533, is recorde
 passed: it picks up the haft end in drawings 2 and 3 and the blade tip in drawing 1, so it is not a stance
 width.
 
+**The two-band anchor check, and what it found here.** The anchor is recorded twice, at 5 percent of
+content height and at 2, and on this row the two disagree by 146, 81 and 102 px across the three drawings.
+Looking at what is actually in each band: the deepest 2 percent of drawing 1 is the left boot toe alone, of
+drawing 2 the left toe and part of the right boot, and of drawing 3 the right boot alone, while the 5 percent
+band carries both boots and is mass-weighted, so the bigger near boot dominates it. The disagreement is the
+support alternating and the boots carrying unequal mass, not a weapon in the band, and that matters for
+reading the check later: a large 2 against 5 gap is not by itself weapon contamination.
+
+What the anchor did and did not hold, all measured on the delivered cells: the feet mass centroid runs
+517.3, 512.6, 504.4, a 12.9 px spread; the geometric midpoint of the two boots runs 515.0, 482.5, 449.8, a
+65.2 px spread; and the torso band centroid runs 541.9, 496.1, 454.3, an 87.6 px spread. So the paste held
+the feet's mass still to 13 px and the body still moves 88 px left across the three drawings, because the
+figure turns from a front-ish stance into a three-quarter back view as it comes up. That is the pose, not
+the paste, and it is why the 12.9 px figure is a statement about the anchor rather than a claim that
+nothing moved.
+
 **Identity and material.** Checked at full size on the peak cell: face in shadow with no readable features,
 hair spiking, the same armour with gold crackle and red rim light, the scythe solid dark with a violet edge
 rather than a glowing energy blade, and nothing inside the 20 px margin. Repetition of cells 3 to 6 is the

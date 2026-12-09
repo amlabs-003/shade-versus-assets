@@ -155,6 +155,53 @@
   "VICTORY": {
    "frames": 6,
    "factor": 0.7537,
+   "anchor": "sole",
+   "sole_anchor": {
+    "per_cell": [
+     324.5,
+     252.8,
+     373.9,
+     373.9,
+     373.9,
+     373.9
+    ],
+    "per_cell_2pct": [
+     178.4,
+     172.2,
+     475.9,
+     475.9,
+     475.9,
+     475.9
+    ],
+    "delta_px": [
+     -146.1,
+     -80.6,
+     102.0,
+     102.0,
+     102.0,
+     102.0
+    ],
+    "note": "the anchor the paste used, and the same anchor on the deepest 2 percent instead of 5. Agreement means the lowest mass is broad and foot-like; a large gap means something narrow is down there and the strip is where to look. Recorded, not scored",
+    "max_abs_delta_px": 146.1
+   },
+   "cell_map": {
+    "cells": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "source_file": [
+     "01_raw.png",
+     "02_raw.png",
+     "03_raw.png",
+     "03_raw.png",
+     "03_raw.png",
+     "03_raw.png"
+    ]
+   },
    "reference_frame": {
     "frame": null,
     "full_silhouette_px": null,
@@ -186,26 +233,7 @@
     805,
     805
    ],
-   "widest_cell_px": 791,
-   "anchor": "sole",
-   "cell_map": {
-    "cells": [
-     1,
-     2,
-     3,
-     3,
-     3,
-     3
-    ],
-    "source_file": [
-     "01_raw.png",
-     "02_raw.png",
-     "03_raw.png",
-     "03_raw.png",
-     "03_raw.png",
-     "03_raw.png"
-    ]
-   }
+   "widest_cell_px": 791
   },
   "BLOCK": {
    "frames": 4,

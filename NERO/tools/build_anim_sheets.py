@@ -29,6 +29,11 @@ BASELINE = 968
 # The sole band used by --anchor sole: the deepest share of the content height whose alpha centroid is
 # the horizontal anchor. Five percent of a 1500 px figure is 75 px, the boots and nothing else of mass.
 SOLE_BAND_FRACTION = 0.05
+# The same anchor measured on a narrower band, recorded beside it. The two agreeing means the lowest mass
+# is a broad, foot-like thing; disagreeing means something narrow is down there, a weapon tip or a haft
+# end, and the strip is where a person looks. It is a self-consistency check on the definition, not a
+# limit on what a shape may be, so it is recorded and never scored.
+SOLE_BAND_FRACTION_SECOND = 0.02
 
 # Airborne is a property of the animation class, not of the row. It was a command-line flag, and on
 # 2026-12-09 two rows of the same class went in differently: soul_reaper FALL was assembled airborne and
@@ -374,6 +379,10 @@ def main():
             _ylo = max(0, _sa.shape[0] - max(1, int(round(_sa.shape[0] * SOLE_BAND_FRACTION))))
             _yy, _xx = np.nonzero(_sa[_ylo:, :])
             _ax = float(_xx.mean()) if len(_xx) else sub.width / 2.0
+            # the same anchor on the narrower band, recorded beside the one the paste uses
+            _ylo2 = max(0, _sa.shape[0] - max(1, int(round(_sa.shape[0] * SOLE_BAND_FRACTION_SECOND))))
+            _yy2, _xx2 = np.nonzero(_sa[_ylo2:, :])
+            _ax2 = float(_xx2.mean()) if len(_xx2) else _ax
             # sub is already resized, so the anchor is in cell pixels and is not scaled again.
             left = int(round(FRAME / 2 - _ax)) + sole_shift
         else:
@@ -407,7 +416,10 @@ def main():
                        "family_scale": family_scale,
                        "out_px": [left, top, left + w, top + h],
                        "blob_count": len(blobs), "blobs": [b["n"] for b in blobs[:4]],
-                       "dropped_fragments": c["dropped"], "anchor": a.anchor})
+                       "dropped_fragments": c["dropped"], "anchor": a.anchor,
+                       "sole_anchor_px": (round(_ax, 1) if a.anchor == "sole" else None),
+                       "sole_anchor_2pct_px": (round(_ax2, 1) if a.anchor == "sole" else None),
+                       "sole_anchor_delta_px": (round(_ax2 - _ax, 1) if a.anchor == "sole" else None)})
 
     anim_dir = os.path.join(N, "anim", a.family)
     out = os.path.join(anim_dir, f"anim_{a.family}_{a.anim}_{a.frames}x1024_v01.png")

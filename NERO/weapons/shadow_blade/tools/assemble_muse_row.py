@@ -240,8 +240,10 @@ def main():
         for i, c in enumerate(cells):
             converted[c - 1].save(os.path.join(out_dir, "%s_%s_%02d.png" % (a.family, a.anim, i + 1)))
 
+    _anch = {}
     report = dict(family=a.family, anim=a.anim, frames=a.frames, factor=round(factor, 4),
-                  anchor=a.anchor, src_dir=os.path.relpath(src_dir, REPO),
+                  anchor=a.anchor, sole_anchor=_anch,
+                  src_dir=os.path.relpath(src_dir, REPO),
                   cell_map=dict(cells=cells, source_file=[os.path.basename(src[c - 1]) for c in cells]),
                   reference_frame=ref_note,
                   body_height_before=dict(max=max(before), median=int(np.median(before)), per_frame=before),
@@ -263,6 +265,14 @@ def main():
     shutil.rmtree(row_dir, ignore_errors=True)
     if sub.returncode != 0:
         raise SystemExit("builder refused: %s" % (sub.stderr.strip() or sub.stdout.strip()))
+    # The builder's own per-cell record, kept so the conversion record carries what the paste used: the
+    # sole anchor, the same anchor on a narrower band, and the gap between them. No limit is attached to
+    # the gap. It is a self-consistency check on the anchor definition, and where the two disagree the
+    # strip is the place a person looks.
+    try:
+        _built = json.loads(sub.stdout)
+    except Exception:
+        _built = {}
 
     sheet = os.path.join(REPO, "NERO", "anim", a.family,
                          "anim_%s_%s_%dx1024_v01.png" % (a.family, a.anim, a.frames))
@@ -369,8 +379,17 @@ def main():
                    "column, so the record carries the measured before heights, the one factor, the "
                    "arithmetic expected heights, and the cell heights measured on the assembled sheet "
                    "(alpha>24 bounding box, weapon included, so larger than body height by design).")
+    _bcell = _built.get("cells") or []
+    _anch.update(dict(per_cell=[c.get("sole_anchor_px") for c in _bcell],
+                 per_cell_2pct=[c.get("sole_anchor_2pct_px") for c in _bcell],
+                 delta_px=[c.get("sole_anchor_delta_px") for c in _bcell],
+                 note="the anchor the paste used, and the same anchor on the deepest 2 percent instead of "
+                      "5. Agreement means the lowest mass is broad and foot-like; a large gap means "
+                      "something narrow is down there and the strip is where to look. Recorded, not scored"))
+    if any(d is not None for d in _anch["delta_px"]):
+        _anch["max_abs_delta_px"] = round(max(abs(d) for d in _anch["delta_px"] if d is not None), 1)
     rec.setdefault("rows", {})[a.anim] = dict(
-        frames=a.frames, factor=round(factor, 4), anchor=a.anchor,
+        frames=a.frames, factor=round(factor, 4), anchor=a.anchor, sole_anchor=_anch,
         cell_map=dict(cells=cells, source_file=[os.path.basename(src[c - 1]) for c in cells]),
         reference_frame=ref_note,
         body_height_before=report["body_height_before"],

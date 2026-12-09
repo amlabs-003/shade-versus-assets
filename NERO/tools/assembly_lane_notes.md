@@ -85,3 +85,17 @@ The assembler now resolves `--anchor` instead of holding one default:
 The builder's own default stays `content`, so a direct call on an old row still reproduces it. The reason
 the assembler does not simply default to `sole` everywhere is that the flag decides pixels: a default that
 silently re-pastes twenty delivered rows is worse than a default that asks.
+
+## The two-band anchor check (2026-12-09)
+
+Main's addition, and it is a check on the definition rather than on the shape: the sole anchor is computed
+twice, on the deepest 5 percent of the content height and on the deepest 2, and both numbers go into the
+conversion record with the gap between them. Agreement means the lowest mass is broad and foot-like; a large
+gap means something narrow is down there and the strip is where a person looks. Nothing is scored and
+nothing refuses.
+
+First firing, on soul_reaper VICTORY: gaps of 146, 81 and 102 px. The cause was not a weapon. The deepest 2
+percent was one boot toe on drawing 1, both on 2, the other boot on 3, while the 5 percent band carries both
+boots weighted by mass, so the support alternation alone moves the two numbers apart. Recorded here because
+the obvious later misreading is to treat a large gap as proof of a weapon in the band. It is a prompt to
+look, and on that row the look cleared it.
