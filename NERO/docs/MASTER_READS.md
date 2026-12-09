@@ -70,11 +70,22 @@ comparison is between unlike things and this file says so.
 - Passed: frame gate (1600x1600, edge margins 9/117/26/34 px, and the left margin of 9 px is one pixel above
   the 8 px floor, so this master sits at the edge of the framing rule rather than comfortably inside it),
   prompt set, handedness (body axis x 730.3, blade glow x 1113 to 1356, 243 px wide, blade on the right).
-- Barbs: main's read and the lane's read both say in proportion, and main accepted the master on that. My
-  own read of the 1:1 blade crop does not separate the crown's long spike, which the block asks for, from the
-  back-edge barbs well enough to put a number on them, so the barb proportion on this master is UNSETTLED by
-  me rather than confirmed. Recording that is the honest state: two reads say in proportion, one lane's read
-  says it cannot tell, and nobody has the tip and root coordinates.
+- Barbs, MEASURED and NOT in proportion. Read on a tight 2x crop of the back edge with the crown and its
+  long spike excluded, x 1220 to 1480, tips and roots named, blade width taken from the back-edge notch to
+  the red cutting edge at the same station, precision about 5 px. Crop:
+  `weapon_blocks/9b21ea3a_backedge_measured.png`.
+
+  | barb | tip | root | length | blade width at the station | ratio |
+  | --- | --- | --- | --- | --- | --- |
+  | A | (1287,188) | (1258,330) | 145 px | about 95 px | 1.5 |
+  | B | (1347,228) | (1330,420) | 193 px | about 100 px | 1.9 |
+  | C | (1420,300) | (1400,500) | 202 px | about 95 px | 2.1 |
+
+  The reference stands at 0.33 to 0.55 of a blade width. These are streamers, the same defect as the
+  aa39a3be draw, on the first master drawn from the prompt that deleted "long" and stated the proportion at
+  the front. So the deletion did not fix it on this draw either, and the acceptance was made on an eye read
+  that the measurement does not support. That is recorded here because the master was accepted on it, and
+  the next decision about this family rests on the number, not on the acceptance.
 - Clusters: four on the haft where the block states five. Recorded as the known deviation on an accepted
   master, not a defect to fix.
 
