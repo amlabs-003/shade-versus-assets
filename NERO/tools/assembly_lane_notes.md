@@ -228,3 +228,12 @@ because of a unit error and was wrong. In each case the artifact was right and t
 Also recorded: the masters for shadow_blade, twin_fangs and soul_reaper are machine checked on both gates as
 of 2026-12-09 09:50, and the doom_axe master candidate on disk is unpromoted, so nothing is derived from it.
 Before 09:50 the master check could not run for part of the night, so no master was machine checked then.
+
+## A row's evidence is a built row and a human verdict, not the instrument (main, 2026-12-09)
+
+Said plainly so it does not creep: when this lane says a row is proven, it means the row was built, judged,
+looked at twice and then accepted by main. That is row evidence. It is not instrument evidence, and it is
+not master-check evidence. The distinction matters because the master check could not run for part of the
+night of 2026-12-09 and the master state on disk changed twice inside an hour (soul_reaper landed at 09:50,
+doom_axe was promoted at cdb0f3c7), so any claim resting on a tool's current output has a shelf life of
+minutes while a claim resting on an accepted row does not.

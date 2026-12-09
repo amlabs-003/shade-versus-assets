@@ -197,7 +197,64 @@
     "row_scale": 0.9054
    },
    "status": "candidate: the 12-08 drawn six-frame delivery is untouched and is still the delivered sheet until main rules",
-   "accepted": "not yet"
+   "accepted": "not yet",
+   "consistency_against_the_delivered_row": {
+    "what": "the same three measures on the 12-08 drawn sheet and on this candidate, so the choice between them is a number and not a preference",
+    "blade_tip_x_spread_px": {
+     "drawn_12_08": 19.5,
+     "derived": 0.0
+    },
+    "top_row_spread_px": {
+     "drawn_12_08": 49,
+     "derived": 14,
+     "note": "the derived 14 is the breathing curve; the drawn 49 is the scythe head at a different height in each cell"
+    },
+    "mid_band_centroid_x_spread_px": {
+     "drawn_12_08": 28.4,
+     "derived": 0.1
+    },
+    "figure_height_px": {
+     "drawn_12_08": [
+      863,
+      874,
+      894,
+      859,
+      854,
+      846
+     ],
+     "derived": [
+      803,
+      808,
+      814,
+      810,
+      804,
+      800
+     ]
+    },
+    "soles": {
+     "drawn_12_08": [
+      968,
+      966,
+      966,
+      966,
+      968,
+      968
+     ],
+     "derived": [
+      968,
+      968,
+      968,
+      968,
+      968,
+      968
+     ]
+    },
+    "pose": {
+     "drawn_12_08": "scythe shouldered, shaft diagonal, one hand high on the shaft",
+     "derived": "scythe vertical in front, both hands on the shaft, which is the pose of the promoted family master"
+    },
+    "who_rules": "main; the delivered sheet went out in a pack, so a fresher pipeline is not on its own a reason to replace it"
+   }
   }
  },
  "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame. See method_properties: the gates do not measure size, identity or material, so those are review obligations carried beside the verdict.",
@@ -210,6 +267,6 @@
   "shadow_blade": "NERO/weapons/shadow_blade/master_shadow_blade.png, machine checked on both gates as of 2026-12-09 09:50",
   "twin_fangs": "NERO/weapons/twin_fangs/master_twin_fangs.png, machine checked on both gates as of 2026-12-09 09:50",
   "soul_reaper": "NERO/weapons/soul_reaper/master_soul_reaper.png, machine checked on both gates as of 2026-12-09 09:50",
-  "doom_axe": "candidate on disk, recorded as unpromoted by foundation at 49f43b94; do not derive from it"
+  "doom_axe": "NERO/weapons/doom_axe master, PROMOTED at cdb0f3c7 and passing both gates (main, 2026-12-09 09:52); the earlier unpromoted-candidate note at 49f43b94 is superseded"
  }
 }
