@@ -1,13 +1,15 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the body mask with the weapon removed, on frames aligned to the body silhouette by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only",
- "instrument_commit": "ba1a7cc8",
+ "instrument_commit": "8c24e541",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
  "reversal_deadband": "0.006 of figure height, the idle class noise floor",
  "foot_slide": "a quarter of the row's own foot length, taken from frames with one contact group, then the family median, then the library median marked borrowed; judged on idle and block only, recorded and unjudged elsewhere",
  "no_truncation_rule": "every band is judged on every frame of the row or unjudged",
+ "hand_and_grip": "unmeasurable library-wide, not per row: the hand is drawn merged into the haft and the body, so the profile along the haft has no isolated bump to find, on every frame tested and in every coordinate space. See docs/CLASS_LIMITS.md, method limits.",
+ "head_band": "recorded on every row and judged on none: it is not one of the verdict checks. On rows where a held weapon overlaps the head it is not a head measurement at all, which on void_spear IDLE showed as a 179 px step between frames whose heads are 139 and 100 px tall.",
  "rows": {
   "anim_doom_axe_IDLE_6x1024_v01.png": {
    "result": "fail",
@@ -2964,14 +2966,1543 @@
     }
    },
    "unjudged": []
+  },
+  "anim_shadow_blade_JUMP_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "shadow_blade",
+   "animation": "JUMP",
+   "frames": 6,
+   "class": "jump",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_shadow_blade_FALL_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "shadow_blade",
+   "animation": "FALL",
+   "frames": 4,
+   "class": "fall",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_shadow_blade_GET_UP_5x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "shadow_blade",
+   "animation": "GET_UP",
+   "frames": 5,
+   "class": "get_up",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_shadow_blade_DEATH_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "shadow_blade",
+   "animation": "DEATH",
+   "frames": 6,
+   "class": "death",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_shadow_blade_VICTORY_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "shadow_blade",
+   "animation": "VICTORY",
+   "frames": 6,
+   "class": "victory",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
+    },
+    "legs": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: planted, larger gesture"
+    }
+   }
+  },
+  "anim_twin_fangs_IDLE_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   }
+  },
+  "anim_twin_fangs_WALK_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "WALK",
+   "frames": 8,
+   "class": "walk",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.06,
+     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
+    },
+    "legs": {
+     "fraction": 0.06,
+     "source": "gait kinematics, doubled for the silhouette"
+    }
+   }
+  },
+  "anim_twin_fangs_BLOCK_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   }
+  },
+  "anim_twin_fangs_HIT_3x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "HIT",
+   "frames": 3,
+   "class": "hit",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    },
+    "legs": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    }
+   }
+  },
+  "anim_twin_fangs_ATTACK_1_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_twin_fangs_ATTACK_2_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_twin_fangs_SPECIAL_ATTACK_10x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_twin_fangs_JUMP_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "JUMP",
+   "frames": 6,
+   "class": "jump",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_twin_fangs_FALL_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "FALL",
+   "frames": 4,
+   "class": "fall",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_twin_fangs_GET_UP_5x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "GET_UP",
+   "frames": 5,
+   "class": "get_up",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_twin_fangs_DEATH_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "DEATH",
+   "frames": 6,
+   "class": "death",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_twin_fangs_VICTORY_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twin_fangs",
+   "animation": "VICTORY",
+   "frames": 6,
+   "class": "victory",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
+    },
+    "legs": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: planted, larger gesture"
+    }
+   }
+  },
+  "anim_war_hammer_IDLE_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   }
+  },
+  "anim_war_hammer_WALK_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "WALK",
+   "frames": 8,
+   "class": "walk",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.06,
+     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
+    },
+    "legs": {
+     "fraction": 0.06,
+     "source": "gait kinematics, doubled for the silhouette"
+    }
+   }
+  },
+  "anim_war_hammer_RUN_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "RUN",
+   "frames": 8,
+   "class": "run",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.1,
+     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
+    },
+    "legs": {
+     "fraction": 0.1,
+     "source": "gait kinematics, doubled; provisional"
+    }
+   }
+  },
+  "anim_war_hammer_BLOCK_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   }
+  },
+  "anim_war_hammer_HIT_3x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "HIT",
+   "frames": 3,
+   "class": "hit",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    },
+    "legs": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    }
+   }
+  },
+  "anim_war_hammer_ATTACK_1_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_war_hammer_ATTACK_2_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_war_hammer_SPECIAL_ATTACK_10x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_war_hammer_JUMP_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "JUMP",
+   "frames": 6,
+   "class": "jump",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_war_hammer_FALL_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "FALL",
+   "frames": 4,
+   "class": "fall",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_war_hammer_GET_UP_5x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "GET_UP",
+   "frames": 5,
+   "class": "get_up",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_war_hammer_DEATH_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "DEATH",
+   "frames": 6,
+   "class": "death",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_war_hammer_VICTORY_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_hammer",
+   "animation": "VICTORY",
+   "frames": 6,
+   "class": "victory",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
+    },
+    "legs": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: planted, larger gesture"
+    }
+   }
+  },
+  "anim_doom_axe_RUN_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "RUN",
+   "frames": 8,
+   "class": "run",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.1,
+     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
+    },
+    "legs": {
+     "fraction": 0.1,
+     "source": "gait kinematics, doubled; provisional"
+    }
+   }
+  },
+  "anim_doom_axe_BLOCK_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   }
+  },
+  "anim_doom_axe_HIT_3x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "HIT",
+   "frames": 3,
+   "class": "hit",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    },
+    "legs": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    }
+   }
+  },
+  "anim_doom_axe_ATTACK_1_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_doom_axe_ATTACK_2_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_doom_axe_SPECIAL_ATTACK_10x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_doom_axe_JUMP_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "JUMP",
+   "frames": 6,
+   "class": "jump",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_doom_axe_FALL_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "FALL",
+   "frames": 4,
+   "class": "fall",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_doom_axe_GET_UP_5x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "GET_UP",
+   "frames": 5,
+   "class": "get_up",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_doom_axe_DEATH_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "DEATH",
+   "frames": 6,
+   "class": "death",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_doom_axe_VICTORY_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "doom_axe",
+   "animation": "VICTORY",
+   "frames": 6,
+   "class": "victory",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
+    },
+    "legs": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: planted, larger gesture"
+    }
+   }
+  },
+  "anim_war_claws_IDLE_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   }
+  },
+  "anim_war_claws_WALK_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "WALK",
+   "frames": 8,
+   "class": "walk",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.06,
+     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
+    },
+    "legs": {
+     "fraction": 0.06,
+     "source": "gait kinematics, doubled for the silhouette"
+    }
+   }
+  },
+  "anim_war_claws_RUN_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "RUN",
+   "frames": 8,
+   "class": "run",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.1,
+     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
+    },
+    "legs": {
+     "fraction": 0.1,
+     "source": "gait kinematics, doubled; provisional"
+    }
+   }
+  },
+  "anim_war_claws_BLOCK_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   }
+  },
+  "anim_war_claws_HIT_3x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "HIT",
+   "frames": 3,
+   "class": "hit",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    },
+    "legs": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    }
+   }
+  },
+  "anim_war_claws_ATTACK_1_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_war_claws_ATTACK_2_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_war_claws_SPECIAL_ATTACK_10x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_war_claws_JUMP_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "JUMP",
+   "frames": 6,
+   "class": "jump",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_war_claws_FALL_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "FALL",
+   "frames": 4,
+   "class": "fall",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_war_claws_GET_UP_5x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "GET_UP",
+   "frames": 5,
+   "class": "get_up",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_war_claws_DEATH_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "DEATH",
+   "frames": 6,
+   "class": "death",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_war_claws_VICTORY_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "war_claws",
+   "animation": "VICTORY",
+   "frames": 6,
+   "class": "victory",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
+    },
+    "legs": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: planted, larger gesture"
+    }
+   }
+  },
+  "anim_twinblade_IDLE_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   }
+  },
+  "anim_twinblade_WALK_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "WALK",
+   "frames": 8,
+   "class": "walk",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.06,
+     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
+    },
+    "legs": {
+     "fraction": 0.06,
+     "source": "gait kinematics, doubled for the silhouette"
+    }
+   }
+  },
+  "anim_twinblade_RUN_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "RUN",
+   "frames": 8,
+   "class": "run",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.1,
+     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
+    },
+    "legs": {
+     "fraction": 0.1,
+     "source": "gait kinematics, doubled; provisional"
+    }
+   }
+  },
+  "anim_twinblade_BLOCK_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   }
+  },
+  "anim_twinblade_HIT_3x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "HIT",
+   "frames": 3,
+   "class": "hit",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    },
+    "legs": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    }
+   }
+  },
+  "anim_twinblade_ATTACK_1_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_twinblade_ATTACK_2_8x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_twinblade_SPECIAL_ATTACK_10x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "class": "attack",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   }
+  },
+  "anim_twinblade_JUMP_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "JUMP",
+   "frames": 6,
+   "class": "jump",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_twinblade_FALL_4x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "FALL",
+   "frames": 4,
+   "class": "fall",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_twinblade_GET_UP_5x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "GET_UP",
+   "frames": 5,
+   "class": "get_up",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_twinblade_DEATH_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "DEATH",
+   "frames": 6,
+   "class": "death",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {}
+  },
+  "anim_twinblade_VICTORY_6x1024_v01.png": {
+   "result": "unmeasurable",
+   "reason_code": "no_frames",
+   "reason": "the brief requires this row and no sheet exists for it",
+   "family": "twinblade",
+   "animation": "VICTORY",
+   "frames": 6,
+   "class": "victory",
+   "passes": null,
+   "unjudged_checks": [
+    "row"
+   ],
+   "unjudged": [
+    "row"
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
+    },
+    "legs": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: planted, larger gesture"
+    }
+   }
   }
  },
  "summary": {
   "by_result": {
    "fail": 17,
-   "pass": 22
+   "pass": 22,
+   "unmeasurable": 67
   },
-  "by_reason": {},
+  "by_reason": {
+   "no_frames": 67
+  },
   "passing_rows_with_an_unjudged_check": 1,
   "display_rule": "no number appears without the limit it was compared against, the class it was judged under and whether it was judged at all: an attack row's limits are loose because an attack is supposed to move, and a recorded but unjudged number is not a verdict",
   "rule": "a defect row is not a result and is never counted as one; method_limit means the method cannot measure it and the row is waiting on nothing; no_frames means the frames do not exist"

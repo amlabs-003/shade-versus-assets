@@ -45,6 +45,14 @@ def header():
                        "then the family median, then the library median marked borrowed; judged on idle and "
                        "block only, recorded and unjudged elsewhere"),
         "no_truncation_rule": "every band is judged on every frame of the row or unjudged",
+        "hand_and_grip": ("unmeasurable library-wide, not per row: the hand is drawn merged into the haft "
+                          "and the body, so the profile along the haft has no isolated bump to find, on "
+                          "every frame tested and in every coordinate space. See docs/CLASS_LIMITS.md, "
+                          "method limits."),
+        "head_band": ("recorded on every row and judged on none: it is not one of the verdict checks. On "
+                      "rows where a held weapon overlaps the head it is not a head measurement at all, "
+                      "which on void_spear IDLE showed as a 179 px step between frames whose heads are "
+                      "139 and 100 px tall."),
     }
 
 
@@ -100,6 +108,30 @@ def summarise(rows):
             "rule": ("a defect row is not a result and is never counted as one; method_limit means the "
                      "method cannot measure it and the row is waiting on nothing; no_frames means the "
                      "frames do not exist")}
+
+
+BRIEF = os.path.join(ROOT, "NERO", "docs", "NERO_modular_asset_prompts.md")
+
+
+def expected_rows():
+    """(family, animation, frames) for every row the brief requires, read from the brief itself.
+
+    A family with no sheets must still appear. An absent family is worse than one marked no_frames,
+    because a reader adds up what is there and never learns what is missing.
+    """
+    out = []
+    if not os.path.exists(BRIEF):
+        return out
+    cur = None
+    for line in open(BRIEF, encoding="utf-8"):
+        m = re.match(r"#\s*PROMPT\s+\d+\s*—\s*(.+)", line.strip())
+        if m:
+            cur = re.sub(r"[^a-z]+", "_", m.group(1).strip().lower()).strip("_")
+            continue
+        mm = re.match(r"-\s*`([A-Z_0-9]+)`\s*(\d+)", line.strip())
+        if cur and mm:
+            out.append((cur, mm.group(1), int(mm.group(2))))
+    return out
 
 
 def class_limits(cls):
@@ -183,6 +215,16 @@ def main(families):
         print(f"{family:12s} {anim:14s} {k:2d}f {'PASS' if v['passes'] else 'FAIL'} "
               f"hips {data['rows'][n]['hips']['worst_step_px']} legs {data['rows'][n]['legs']['worst_step_px']} "
               f"slide {v['foot_slide_px']}/{v['foot_slide_limit_px']}", flush=True)
+    have = {(v.get("family"), v.get("animation")) for v in data["rows"].values()}
+    for family, anim, k in expected_rows():
+        if (family, anim) in have:
+            continue
+        data["rows"][f"anim_{family}_{anim}_{k}x1024_v01.png"] = {
+            "result": "unmeasurable", "reason_code": "no_frames",
+            "reason": "the brief requires this row and no sheet exists for it",
+            "family": family, "animation": anim, "frames": k,
+            "class": BM.row_class(anim), "passes": None, "unjudged_checks": ["row"], "unjudged": ["row"],
+            "class_limits": class_limits(BM.row_class(anim))}
     data["summary"] = summarise(data["rows"])
     json.dump(data, open(OUT, "w"), indent=1)
     print("rows in artifact:", len(data["rows"]), "| instrument", data["instrument_commit"])
