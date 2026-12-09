@@ -36,10 +36,11 @@ and whether a prepped frame is possible. Those come after, and none of them is a
 
 The placed side sheet, `NERO/raws/forms/base_side/paste_e32e10b6/01_raw.png` (draw 2, placed 2026-12-09).
 
-Not the front sheet. The frame prompts ask for "strict 2D side view, character facing RIGHT", and the side sheet is the
-profile facing right; the front sheet is the wrong view and would be a second, competing composition instruction. The
-front sheet is the character master for judging frames, which is a different job from being the reference a frame is
-drawn from.
+Not the front sheet. Every frame prompt carries this family's camera paragraph from
+`NERO/manifests/camera_manifest.json`, and for twin_fangs that paragraph is the gameplay side view with the viewer on
+NERO's right side and the figure facing screen right; the side sheet is that profile. The front sheet is the wrong view
+and would be a second, competing composition instruction. The front sheet is the character master for judging frames,
+which is a different job from being the reference a frame is drawn from.
 
 ## Two images in one send: verified
 
