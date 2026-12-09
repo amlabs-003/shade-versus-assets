@@ -29,5 +29,7 @@
     "star charms only, no dagger, no cross",
     "ribbons wound at the socket and streaming between clusters",
     "red cores glowing"
-  ]
+  ],
+  "draw_commit": "5fa9dbd8",
+  "draw_commit_note": "prompt_commit is the text that was drawn; draw_commit is the commit that added this raw and this file. The directory name follows the prompt commit by convention."
 }
