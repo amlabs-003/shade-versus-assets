@@ -189,29 +189,6 @@ def intent_for(fam_id, anim):
 # family colour for the weapon glow, and a short weapon phrase
 # GLOW removed: it held "red and ember orange" for doom_axe, which glows teal-cyan, and nothing read it;
 # the prompt takes the glow from weapon_model.glow(fam_id), the one authority.
-SHORT_WEAPON = {
-    "doom_axe": "one crescent axe: very large blue crescent with teal flame on its outer edge in a winged head with two skulls, long thin haft, winged butt cap with a cyan gem",
-    "war_hammer": "two-handed war hammer: spiked armoured cap at one end, flat striking plate with flanges at the other, red-glowing carved centre, crimson grip, spiked pommel",
-    "war_claws": "one forearm gauntlet: two curved elbow horns, cobalt scale plate, four cyan crystal claws, one hooked like a thumb",
-    "twinblade": "double-bladed staff, two-handed at the centre",
-}
-# The weapon drifts across a row unless every frame says the same thing about it in words. The
-# reference image carries the shape; this sentence tells the lane to use it rather than invent a
-# second head, a longer haft or a sword. Same lesson as the grip clause, same place.
-WEAPON_MATCH = {
-    "doom_axe": ("The weapon must match the attached reference exactly: the same large crescent in "
-                 "the same winged head, the skull on the right wing, the same haft length and the "
-                 "same winged butt cap. One crescent only, no second blade, no sword."),
-    "war_hammer": ("The weapon must match the attached reference exactly: the same spiked cap, the "
-                   "same flat striking plate with its flanges, the same haft length and the same "
-                   "pommel. One head only, no second head, no extra weapon."),
-    "war_claws": ("The weapon must match the attached reference exactly: the same two elbow horns, "
-                  "the same plate shape and the same four claws, three sweeping down and one hooked. "
-                  "One gauntlet only, four claws, no second gauntlet, no separate weapon."),
-    "twinblade": ("The weapon must match the attached reference exactly: one shaft with a blade at "
-                  "each end, the same blade shape at both ends and the same shaft length. Two "
-                  "blades only, one at each end, no third blade, no separate weapon."),
-}
 ANGLE_LABEL = {"war_claws": "hand angle"}
 HEAD_LABEL = {"war_claws": "claw tip"}
 
@@ -365,7 +342,7 @@ def compact_prompt(fam_id, anim, frames, i, v, wx_row=None, prose=None):
     haft_clause = (f"{ANGLE_LABEL.get(fam_id, 'haft')} {v['haft']:+.1f}deg; "
                    if v.get("haft") is not None
                    else "no haft: the weapon mounts to the hand and forearm; ")
-    return (
+    body = (
         f"{head}\n"
         f"{fam_id} {anim} f{i + 1}/{frames} ({prose['pose']}): {intent_for(fam_id, anim)}. "
         f"{carry_for(fam_id, anim, i, wx_row or [])}\n"
@@ -375,9 +352,15 @@ def compact_prompt(fam_id, anim, frames, i, v, wx_row=None, prose=None):
         f"hip {v['hip']:.1f} knee {v['knee']:.1f} head {v['head']:+.1f}; "
         f"front foot {v['ff']}px back foot {v['fb']}px weight {v['weight']}; "
         f"{HEAD_LABEL.get(fam_id, 'weapon head')} x={v['wx']} y={v['wy']}, {travel}.\n"
-        f"Weapon: {SHORT_WEAPON[fam_id]}; reach {prose['reach']} px, mass {prose['mass']}; "
-        f"glow {WM.glow(fam_id)}. {WEAPON_MATCH[fam_id]}"
     )
+    # The weapon sentence is derived from weapon_model.finish(), trimmed to whatever room this frame has
+    # left, and the trimming never drops a count, a colour or a part name. Nothing about the weapon is
+    # written here: this file used to hold a hand-written phrase and a hand-written match sentence per
+    # family, and both had drifted from the reference.
+    tail = (f"; reach {prose['reach']} px, mass {prose['mass']}; glow {WM.glow(fam_id)}. "
+            f"{WM.compact_match_clause(fam_id)}")
+    budget = LIMIT - len(body) - len("Weapon: ") - len(tail)
+    return body + "Weapon: " + WM.compact_finish(fam_id, budget) + tail
 
 
 def _parse_full(line):
@@ -483,8 +466,50 @@ def _audit_all():
     return texts, findings
 
 
+def fit_table():
+    """Per family: the room the tightest frame leaves for the weapon, what the model needs, and the total.
+
+    The weapon text is derived and cannot be shortened past its counts, colours and part names, so this is
+    the arithmetic that decides whether the channel can carry the family at all. It is printed before a
+    write and it is the reason a build refuses, rather than a shortened text being written quietly.
+    """
+    rows = []
+    for fam in FAMILIES:
+        worst = None
+        for anim, frames, *_ in D.ANIMATIONS:
+            wx_row = [read_full_values(fam, anim, k)["wx"] for k in range(frames)]
+            for i in range(frames):
+                v = read_full_values(fam, anim, i)
+                got = {}
+                orig = WM.compact_finish
+                WM.compact_finish = lambda fid, b, **k: (got.__setitem__("b", b), "X")[1]
+                try:
+                    compact_prompt(fam, anim, frames, i, v, wx_row)
+                finally:
+                    WM.compact_finish = orig
+                if worst is None or got["b"] < worst[1]:
+                    worst = (f"{anim} f{i + 1}", got["b"])
+        need = len(WM.finish(fam))
+        rows.append(dict(family=fam, frame=worst[0], room=worst[1], need=need,
+                         total=LIMIT - worst[1] + need, fits=need <= worst[1]))
+    return rows
+
+
+def print_fit_table(rows):
+    print(f"{'family':12} {'tightest frame':16} {'room':>5} {'weapon needs':>13} {'prompt would be':>16}")
+    for r in rows:
+        print(f"{r['family']:12} {r['frame']:16} {r['room']:5} {r['need']:13} {r['total']:16}"
+              + ("" if r["fits"] else "  OVER THE LIMIT"))
+
+
 def check():
     """Report character stats and whether every compact file matches the full prompt it came from."""
+    fit = fit_table()
+    if not all(r["fits"] for r in fit):
+        print_fit_table(fit)
+        print("cannot check the written files against a derived text: the derived text does not fit. "
+              "The files on disk are the old hand-written ones until this is settled.")
+        return 1
     rows = [(f, a, n) for f in FAMILIES for a, n, *_ in D.ANIMATIONS]
     lengths = []
     problems = []
@@ -555,6 +580,14 @@ def build():
             print(f"  ... and {len(findings) - 20} more frames")
         raise SystemExit(1)
 
+    rows = fit_table()
+    if not all(r["fits"] for r in rows):
+        print_fit_table(rows)
+        raise SystemExit(
+            "refusing to write the compact channel: the derived weapon text does not fit the limit for the "
+            "families marked above. Shortening it would drop a count, a colour or a part name, and a "
+            "hand-written short line beside the model is the defect this replaced. Widen the limit, split "
+            "the channel, or route those families to a longer one.")
     n = 0
     for (fam, anim, i), text in sorted(texts.items()):
         d = os.path.join(OUT_ROOT, fam)

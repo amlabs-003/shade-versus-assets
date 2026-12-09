@@ -293,3 +293,93 @@ if __name__ == "__main__":
         print("  glow:", glow(f))
         print("  grip:", grip_sentence(f))
         print("  haft:", has_haft(f), " connector:", bool(connector(f)))
+
+
+# ------------------------------------------------------------------ the compact channel
+# The compact channel is a second place a weapon can be described, so it must not be a second description.
+# Its weapon text is derived from finish() by dropping clauses, never written by hand: a hand-written line
+# beside a generated one is two authorities and it drifts. The rule is main's: a clause that carries a
+# count, a colour word or a structural noun is kept, because those are what the drawings are graded on, and
+# what gets dropped is the adjectives, the comparisons and the scene-setting. A clause with a count or a
+# colour is never dropped to save characters; if the text cannot fit without one, this raises and the
+# caller reports the family rather than quietly losing the count.
+
+COLOUR_WORDS = frozenset("""
+red orange yellow green blue cyan teal violet purple lavender pink crimson gold golden silver white black
+grey gray charcoal plum mauve navy cobalt ember amber cream bronze ivory
+""".split())
+
+NUMBER_WORDS = frozenset("""
+one two three four five six seven eight nine ten eleven twelve about both pair
+""".split())
+
+STRUCTURAL_NOUNS = frozenset("""
+blade edge tip flame flames head heads wing wings skull skulls spike spikes finial collar boss shaft wrap
+ring rings cap gem plate flange cone grip pommel claw claws horn horns crystal chain chains rune tassel
+tassels guard cabochon panel lattice notch cut-out keyhole pedestal arrowhead cord disc band block crescent
+socket ferrule vine bloom blooms raven ravens thorn thorns gemstone haft handle blade-edge
+""".split())
+
+
+def _clause_words(clause):
+    return [w.strip(".,;:()").lower() for w in clause.split()]
+
+
+def clause_protected(clause):
+    """True when a clause carries something the drawing is graded on: a count, a colour or a part name."""
+    words = _clause_words(clause)
+    for w in words:
+        if any(ch.isdigit() for ch in w):
+            return True
+        if w in NUMBER_WORDS or w in COLOUR_WORDS or w in STRUCTURAL_NOUNS:
+            return True
+    return False
+
+
+def _split_groups(text):
+    return [[c.strip() for c in g.split(",") if c.strip()] for g in text.split(";") if g.strip()]
+
+
+def _join_groups(groups):
+    return "; ".join(", ".join(g) for g in groups if g)
+
+
+def compact_finish(fam_id, max_chars):
+    """finish(fam_id) reduced to at most max_chars by dropping clauses, never by rewording.
+
+    Coordinate space: none, this is text. The clause order of finish() is preserved, so a shortened text
+    still reads in the same order as the read it came from. Raises rather than losing a count.
+    """
+    full = finish(fam_id)
+    if len(full) <= max_chars:
+        return full
+    groups = _split_groups(full)
+    while len(_join_groups(groups)) > max_chars:
+        cands = [(len(g[i]), gi, i) for gi, g in enumerate(groups) for i in range(len(g))
+                 if not clause_protected(g[i])]
+        if not cands:
+            raise SystemExit(
+                "weapon_model.compact_finish: %s cannot fit in %d characters without dropping a count, a "
+                "colour or a part name (%d characters of protected text). Widen the limit or split the "
+                "channel; do not drop the count." % (fam_id, max_chars, len(_join_groups(groups))))
+        _, gi, i = max(cands)
+        groups[gi].pop(i)
+    return _join_groups(groups)
+
+
+def compact_match_clause(fam_id):
+    """The 'same weapon in every frame' sentence, derived from the model's object list.
+
+    It replaces a hand-written sentence per family that carried counts of its own, so a family's counts
+    lived in two places and only one of them was regenerated.
+    """
+    e = entry(fam_id)
+    objs = e["objects"]
+    if len(objs) == 1:
+        what = "one %s only, no second %s" % (objs[0]["name"], objs[0]["name"])
+    else:
+        what = "%d %s only, no third" % (len(objs), objs[0]["name"])
+    tail = ", no separate weapon."
+    if e.get("connector"):
+        tail = ", and " + e["connector"]["rule"] + tail
+    return "The same weapon in every frame of the row: " + what + tail
