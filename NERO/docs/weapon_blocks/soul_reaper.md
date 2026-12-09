@@ -62,29 +62,18 @@ has not held.
 Wording note: the anchor says running, not streaming, because this block already forbids the ribbons
 "streaming or lifted as if in motion" and the two words would argue in the same prompt.
 
-## Removal works and addition does not (learned across the soul_reaper draws, 2026-12-09)
+## Removal works and addition does not, in this family
 
-The prompts for this family run to about 10700 characters. What moved a drawing was never a clause added
-to it:
+The rule itself lives in `../MASTER_METHOD.md`, which owns it; this section keeps only what happened here,
+because two copies of a rule is the same failure as stating a limit twice in a prompt.
 
-- deleting "radiating around the flash" from the spine stopped the hub with detached spikes;
-- deleting the hub reading itself, once, stopped it coming back;
-- adding the handedness sentence worked, but only because it stated a fact about the frame ("the blade
-  sweeps to the right of the figure") rather than a constraint on the drawing.
-
-What did nothing, or made things worse:
-
-- the generous margin clause, which the model ignored;
-- the 102 px quantity clause;
-- the bare count of five clusters, which came back as four twice;
-- and the word "long" in the spine, which survived three rewrites of the sentence around it and produced
-  barbs two to three blade widths out. A cap three clauses later did not hold against it.
-
-So: a prompt this long does not follow its own later clauses, and the earliest strong word wins. When a
-feature comes back wrong, the first move is to find the strong word that invited it and delete it, not to
-add a limit further down. A proportion stated at the front of the sentence holds; the same proportion
-stated at the end as a cap does not. And a count gets its negative at the same moment it is stated, in
-front of it, not later in the sentence.
+- Deleting "radiating around the flash" stopped the hub with detached spikes. Deleting the hub reading once
+  stopped it coming back.
+- Adding the handedness sentence worked because it states a fact about the frame, not a constraint on the
+  drawing.
+- The generous margin clause, the 102 px quantity clause and the bare count of five did nothing. The word
+  "long" in the spine survived three rewrites of the sentence around it and produced barbs two to three
+  blade widths out; a cap three clauses later did not hold against it.
 
 ## The block
 

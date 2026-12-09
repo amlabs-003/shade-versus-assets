@@ -67,3 +67,21 @@ Two things keep this from being a verdict, and they are held apart on purpose:
 So: the waist difference repeats and the head measures repeat in direction, and the size of the waist
 difference does not repeat. A third clean draw, measured the same way, is what separates the two
 possibilities. Until then the baseline stands and this table stands beside it.
+
+## Correction after the head was read at 3x, and the waist measured both ways
+
+The skull is not drawn in this master. The head is hair from the crown to the collar, with no jaw, no
+cheekbone and no face edge that is skull rather than hair, so the mark that was called a chin at (770,330)
+is hair and shadow. Both head ratios are therefore hairstyle measures and are reported, never compared.
+Main's ruling: dropped from the drift test, not redefined.
+
+Waist, both columns, same row y=600: torso only 648 to 826, 179 px, 0.119 of body height; arms included 491
+to 956, 466 px, 0.310. The arms are separate runs at that row in this pose, which is what makes a torso-only
+column possible here at all.
+
+That is the crux of the baseline comparison. In the war_hammer master the forearms cross in front of the
+waist, so at the waist row y=500 the only run in the row is 348 to 507, which is the crossed arms and the
+torso merged: the torso's own side edges are not visible anywhere in the waist band (y 460 to 520). The
+baseline's 0.189 is therefore an arms-included measure and has no torso-only counterpart to compare with.
+The gap between 0.198 and 0.119 is a difference of pose and of which thing was measured, not a difference
+between two characters, and no tolerance makes those two columns comparable.

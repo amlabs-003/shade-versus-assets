@@ -1,9 +1,34 @@
 {
- "head_top": [712, 47],
- "head_widest": [600, 205, 845],
- "chin": [770, 330],
- "shoulder": [790, 365],
- "waist": [648, 600, 826],
- "feet": [544, 1552],
- "note": "soul_reaper master draw paste_35ca8910, 1600x1600 raw at NERO/raws/soul_reaper/MASTER/paste_35ca8910/01_raw_rgba.png. Read at 1:1 on two grid crops with a 10 px grid (x 560-1060, y 20-820 and y 780-1580), with a gamma lift for viewing only so the black armour's edges could be seen; every coordinate below is in frame pixels and was placed on the unlifted grid. Head top is the highest hair spike at x 712 y 47. Head widest is the hair mass at the fringe row y 205, 600 to 845, the pauldron spikes excluded. Chin is the jaw under the face shadow at y 330. Shoulder line is the row where the collar meets the arms, y 365. Waist is the sash row y 600, 648 to 826, the row carrying the red gem, and the row is the soft spot: the narrowest torso row in the band is also y 600 at 179 px, so the ratio does not move between the two readings here, unlike the e83924e5 attempt where the sash row and the narrowest row differed by 30 percent. Feet is the lower boot sole at x 544 y 1552. Measured as a master that cleared the gate, not as an attempt."
+ "head_top": [
+  712,
+  47
+ ],
+ "head_widest": [
+  600,
+  205,
+  845
+ ],
+ "chin": [
+  770,
+  330
+ ],
+ "shoulder": [
+  790,
+  365
+ ],
+ "waist": [
+  648,
+  600,
+  826
+ ],
+ "feet": [
+  544,
+  1552
+ ],
+ "note": "soul_reaper master draw paste_35ca8910, 1600x1600 raw at NERO/raws/soul_reaper/MASTER/paste_35ca8910/01_raw_rgba.png. Read at 1:1 on two grid crops with a 10 px grid (x 560-1060, y 20-820 and y 780-1580), with a gamma lift for viewing only so the black armour's edges could be seen; every coordinate was placed on the unlifted grid. Head top is the highest hair spike at x 712 y 47. Head widest is the hair mass at the fringe row y 205, 600 to 845, pauldron spikes excluded. CORRECTION: the mark called chin at (770,330) is hair and shadow, not a jaw. The skull is not drawn in this master, the head is hair from the crown to the collar, so both head marks measure a hairstyle and are reported, never compared. Shoulder row 365, where the collar meets the arms. Waist row 600: the runs at that row are the left arm 491-578, the torso 648-826, and the right gauntlet 840-956, so the torso is its own run and the waist mark is torso-only; the arms-included span at the same row is 491 to 956. Feet is the lower boot sole at x 544 y 1552. This master cleared the frame gate and the handedness check and is NOT clean on the barbs or the cluster count; see ../MASTER_READS.md.",
+ "waist_arms": [
+  491,
+  600,
+  956
+ ]
 }

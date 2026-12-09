@@ -8,6 +8,41 @@ claims and this file never lets one stand in for the other.
 From 2026-12-09, a commit that records a master says in its title which of the two it is: "gate only" or
 "clean".
 
+## The drift test: two ratios, advisory, and why the other two went
+
+Ruled 2026-12-09, after the head was read at 3x and 4x on the war_hammer master and both soul_reaper
+masters. The skull is not drawn in any of them: the head is hair from the crown to the collar, with no jaw
+line, no cheekbone and no face edge that is skull rather than hair. A mark up there measures a hairstyle,
+and a hairstyle difference between the baseline drawing and a new draw is not drift. The two head ratios,
+head_width and head_height, are dropped from the drift test, not redefined. The hair silhouette is a style
+measure if anyone ever wants one, and it never becomes a tolerance.
+
+The test now compares waist_span and leg_length and reports head_width and head_height beside them,
+labelled hair. It is advisory: it reports on every master and blocks none, until the torso-only waist is
+settled and the baseline is re-measured.
+
+## Torso-only waist, and why the baseline cannot supply it yet
+
+Measured on 2026-12-09 with the arms included and, where the pose allows, torso only:
+
+| drawing | waist row | torso only | arms included | body height |
+| --- | --- | --- | --- | --- |
+| war_hammer master | y=500 | UNMEASURED | 160 px, 0.198 | 806 px |
+| soul_reaper paste_35ca8910 | y=600 | 179 px, 0.119 | 466 px, 0.310 | 1505 px |
+| soul_reaper paste_e83924e5 | y=660 | 239 px, 0.158 | UNMEASURED | 1513 px |
+
+In the war_hammer pose the forearms cross in front of the waist, so every row in the waist band (y 460 to
+520) carries the crossed arms and the torso as one run: the torso's own side edges are not visible, and no
+torso-only number exists for the baseline drawing. In the two soul_reaper draws the arms hang clear and the
+torso is its own run. The recorded baseline ratio of 0.189 is therefore an arms-included measure. The gap
+between it and 0.119 is mostly a difference of pose and of what was measured, and comparing the two columns
+is what produced a 37 percent "drift" that is not drift. For e83924e5 the arms-included span is unusable
+because the weapon and chains are in the same row, which is why that cell is UNMEASURED rather than a number.
+
+What settles it: a baseline drawing whose waist is unobstructed, or an agreed convention that measures the
+torso between its own side edges at a row where they are visible. Until one of those exists the waist
+comparison is between unlike things and this file says so.
+
 ## soul_reaper
 
 **`NERO/raws/soul_reaper/MASTER/paste_35ca8910/01_raw_rgba.png`, draw commit 018086e2, prompt commit

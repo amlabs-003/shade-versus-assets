@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The four drift ratios, measured from five marks a person places on the picture.
+"""The drift ratios, measured from marks a person places on the picture. ADVISORY: it reports, it does not block.
 
 Why this exists: `character_drift.py` segments the figure automatically and reports what it measured as
 body. On a frame where the weapon crosses the body it measures the haft as torso, and on a spiked
@@ -51,7 +51,13 @@ import imgload
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 BASELINE = os.path.join(ROOT, "NERO", "docs", "character_drift_baseline.json")
-KEYS = ("head_width", "head_height", "waist_span", "leg_length")
+KEYS = ("waist_span", "leg_length")
+# Reported, never compared. The skull is not drawn in any master of this library: the head is hair from
+# the crown to the collar, so a mark up there measures a hairstyle. A hairstyle difference between the
+# baseline drawing and a new draw is not drift, and putting a number on it made a +21 percent reading look
+# like a finding when it was two different haircuts. Main's ruling, 2026-12-09: both head ratios are
+# dropped from the test. The hair silhouette is a style measure if it is ever wanted, and never a tolerance.
+INFO_KEYS = ("head_width", "head_height")
 REQUIRED = ("head_top", "head_widest", "chin", "shoulder", "waist", "feet")
 
 
@@ -82,6 +88,13 @@ def ratios(marks):
     foot_x, foot_y = _pt(marks["feet"], "feet")
     hw_l, hw_y, hw_r = _span(marks["head_widest"], "head_widest")
     wa_l, wa_y, wa_r = _span(marks["waist"], "waist")
+    # waist_arms is optional: the same row measured across the whole figure, arms included, where the pose
+    # puts the arms clear of the torso. The waist mark itself is the torso, per the landmark list above.
+    # Both columns are reported so the definition can be compared rather than chosen.
+    wt = _span(marks["waist_arms"], "waist_arms") if "waist_arms" in marks else None
+    if wt and abs(wt[1] - wa_y) > 1:
+        raise SystemExit("waist_arms row y=%.1f must be the same row as waist y=%.1f, or the two columns "
+                         "measure different rows and cannot be compared" % (wt[1], wa_y))
 
     body_h = foot_y - top_y
     if body_h <= 0:
@@ -96,15 +109,21 @@ def ratios(marks):
     if not (sh_y <= wa_y <= foot_y):
         raise SystemExit("waist row y=%.1f must lie between the shoulder line %.1f and the feet %.1f"
                          % (wa_y, sh_y, foot_y))
-    return dict(
+    got = dict(
         head_width=round((hw_r - hw_l) / body_h, 3),
         head_height=round((sh_y - top_y) / body_h, 3),
         waist_span=round((wa_r - wa_l) / body_h, 3),
         leg_length=round((foot_y - wa_y) / body_h, 3),
-    ), dict(body_height_px=round(body_h, 1), head_span_px=round(hw_r - hw_l, 1),
-            waist_span_px=round(wa_r - wa_l, 1), jaw_to_crown_px=round(chin_y - top_y, 1),
-            crown_to_shoulder_px=round(sh_y - top_y, 1),
-            legs_px=round(foot_y - wa_y, 1))
+    )
+    if wt:
+        got["waist_arms_span"] = round((wt[2] - wt[0]) / body_h, 3)
+    extra = dict(body_height_px=round(body_h, 1), head_span_px=round(hw_r - hw_l, 1),
+                 waist_span_px=round(wa_r - wa_l, 1), jaw_to_crown_px=round(chin_y - top_y, 1),
+                 crown_to_shoulder_px=round(sh_y - top_y, 1),
+                 legs_px=round(foot_y - wa_y, 1))
+    if wt:
+        extra["waist_arms_span_px"] = round(wt[2] - wt[0], 1)
+    return got, extra
 
 
 def compare(got, baseline=None):
@@ -193,9 +212,22 @@ def main(argv=None):
         print("  %-12s baseline %.3f  measured %.3f  %+5.1f%%  %s"
               % (r["key"], r["baseline"], r["measured"], 100 * r["rel_delta"],
                  "ok" if r["within_tolerance"] else "OUT"))
-    print("  body height %.1f px, crown to shoulder %.1f px (jaw to crown %.1f px, not compared), tolerance %.0f%% relative"
-          % (extra["body_height_px"], extra["crown_to_shoulder_px"], extra["jaw_to_crown_px"], 100 * base["tolerance"]))
-    print("  %s" % ("within the baseline on all four" if not fails else "outside on: " + ", ".join(fails)))
+    print("  body height %.1f px, crown to shoulder %.1f px (jaw to crown %.1f px)"
+          % (extra["body_height_px"], extra["crown_to_shoulder_px"], extra["jaw_to_crown_px"]))
+    print("  hair, reported and NOT compared: head_width %.3f (%s px), head_height %.3f (%s px). "
+          "The skull is not drawn in these masters, so these are hairstyle measures and a difference "
+          "between two drawings is not drift."
+          % (got["head_width"], extra["head_span_px"], got["head_height"], extra["crown_to_shoulder_px"]))
+    if "waist_arms_span" in got:
+        print("  waist at the same row, both columns: torso only %.3f (%s px), arms included %.3f (%s px)"
+              % (got["waist_span"], extra["waist_span_px"], got["waist_arms_span"],
+                 extra["waist_arms_span_px"]))
+    else:
+        print("  waist %.3f (%s px), torso only; no arms-included mark given for this row"
+              % (got["waist_span"], extra["waist_span_px"]))
+    print("  ADVISORY: this reports, it does not block. %s"
+          % ("inside the baseline tolerance on the two compared ratios" if not fails
+             else "outside the baseline tolerance on: " + ", ".join(fails)))
     return 0
 
 
