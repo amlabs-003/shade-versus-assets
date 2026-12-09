@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the full silhouette with the weapon in it, on frames aligned by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked",
- "instrument_commit": "c49fd420",
+ "instrument_commit": "01b770eb",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -3609,36 +3609,156 @@
    ]
   },
   "anim_shadow_blade_DEATH_6x1024_v01.png": {
-   "result": "unmeasurable",
-   "reason_code": "no_frames",
-   "reason": "the brief requires this row and no sheet exists for it",
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "shadow_blade",
    "animation": "DEATH",
    "frames": 6,
    "class": "death",
-   "passes": null,
+   "passes": true,
    "unjudged_checks": [
-    "row"
+    "body_box"
    ],
+   "measure": [
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
+   ],
+   "hips": {
+    "worst_step_px": 79.4,
+    "reversals": 2,
+    "figure_height_px": 1148,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 93.1,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 149.9,
+    "limit_px": 44.5,
+    "length_px": 178,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -151,
+    47,
+    -52,
+    -15,
+    0,
+    -53
+   ],
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "unjudged": true,
+     "pass": null,
+     "value": 3,
+     "max": 1,
+     "net_py": 77.5,
+     "steps_px": [
+      28.0,
+      8.5,
+      -15.0,
+      42.5,
+      13.5
+     ],
+     "height_change_px": -163,
+     "frame_box_net_px": 41.5,
+     "how": [
+      "crown to sole on the figure axis"
+     ],
+     "reason": "the crown-and-sole series is not a measure that holds on the raw frames, so this count is recorded and not judged; unjudged is not a pass"
+    }
+   ],
+   "class_limits": {},
    "unjudged": [
-    "row"
-   ],
-   "class_limits": {}
+    "body_box"
+   ]
   },
   "anim_shadow_blade_VICTORY_6x1024_v01.png": {
-   "result": "unmeasurable",
-   "reason_code": "no_frames",
-   "reason": "the brief requires this row and no sheet exists for it",
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "shadow_blade",
    "animation": "VICTORY",
    "frames": 6,
    "class": "victory",
-   "passes": null,
+   "passes": true,
    "unjudged_checks": [
-    "row"
+    "foot_slide"
    ],
-   "unjudged": [
-    "row"
+   "measure": [
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
+   ],
+   "hips": {
+    "worst_step_px": 19.6,
+    "reversals": 0,
+    "figure_height_px": 1080,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 55.3,
+    "reversals": 2,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 169.0,
+    "limit_px": 31.2,
+    "length_px": 125,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -66,
+    -53,
+    -61,
+    0,
+    -32,
+    -35
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 19.6,
+     "max_px": 86.4,
+     "fraction": 0.08,
+     "figure_height_px": 1080,
+     "pass": true,
+     "reason": "a victory is a hold with the feet planted but a larger gesture than a block, so the same rule with a bigger amplitude"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 55.3,
+     "max_px": 86.4,
+     "fraction": 0.08,
+     "figure_height_px": 1080,
+     "pass": true,
+     "reason": "same"
+    },
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "one settle into the pose"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "value_px": 169.0,
+     "max_px": 31.2,
+     "foot_len_px": 125,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": null,
+     "reason": "the brief's table gives this row as a one-shot and declares no phases, so no stationary interval can be named; the slide is recorded and not judged, rather than passed conditionally or failed across a pose change"
+    }
    ],
    "class_limits": {
     "hips": {
@@ -3649,7 +3769,10 @@
      "fraction": 0.08,
      "source": "requirement of the animation: planted, larger gesture"
     }
-   }
+   },
+   "unjudged": [
+    "foot_slide"
+   ]
   },
   "anim_twin_fangs_IDLE_6x1024_v01.png": {
    "result": "unmeasurable",
@@ -5087,14 +5210,14 @@
  "summary": {
   "by_result": {
    "fail": 6,
-   "pass": 33,
+   "pass": 35,
    "unjudged": 3,
-   "unmeasurable": 64
+   "unmeasurable": 62
   },
   "by_reason": {
-   "no_frames": 64
+   "no_frames": 62
   },
-  "passing_rows_with_an_unjudged_check": 15,
+  "passing_rows_with_an_unjudged_check": 17,
   "rows_accepted_by_user": 4,
   "accepted_by_user": [
    "anim_shadow_blade_RUN_8x1024_v01.png",

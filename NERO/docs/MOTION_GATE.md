@@ -962,3 +962,18 @@ Both superseded renders are kept and named so the values stay traceable rather t
 - NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_half0985_comparison.png (brace 1.000, 0.985:1.010, 0.955:1.030, 0.985:1.010; cells 804, 792, 768, 792; slide 17.2, over the limit)
 The parameter record at NERO/manifests/drafts/soul_reaper_BLOCK_derived_params.json carries the base frame's
 sha256, the delivered brace, both comparisons and the slide note.
+
+
+## 2026-12-09 07:45 - library inventory against the brief, and a defect it found
+
+NERO/docs/INVENTORY.md is the full inventory: 8 families x 13 animations, the state of every cell, the frame
+count against the brief's 640, and every cell that is not missing named with the evidence behind its state.
+
+What it says, in one line: 42 of 104 rows have a sheet, 262 of 640 frames exist, 8 rows are accepted final
+(7 before the reference method, 1 under it), 4 are rejected and on the redraw queue plus doom_axe IDLE which is
+on the queue with two later versions and no acceptance recorded, 27 are drawn or delivered with no acceptance in
+the record, 3 are ambiguous, and 62 were never drawn.
+
+The defect it found: a `no_frames` filler row shadows a sheet that lands later, so shadow_blade DEATH and
+VICTORY read as never drawn while their sheets sat on disk. Fixed in verdict_governing.py and both are judged
+now, both passing.

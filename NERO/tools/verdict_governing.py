@@ -272,7 +272,10 @@ def main(families):
         only = set(x for v in only for x in v.split(",")) if only else None
         if only and n not in only:
             continue      # re-judge exactly the rows a change touches, not the whole library
-        if n in rows and "--force" not in sys.argv:
+        # a no_frames filler row must not shadow a sheet that lands later: the filler is written for a row
+        # the brief requires and no sheet exists for, so if the sheet now exists the row has never been
+        # measured and it is judged here rather than staying unmeasurable forever
+        if n in rows and "--force" not in sys.argv and rows[n].get("reason_code") != "no_frames":
             continue      # the instrument is frozen; a row already measured stays measured
         try:
             r = BM.judge(p, k, family=family)
