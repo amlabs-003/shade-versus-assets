@@ -65,9 +65,12 @@ in, so that every count a block states for this family can be traced to a region
 - **Blade or head.** One long crescent, deep red over black with a brighter red cutting edge along the
   inner curve and a black upper mass. One star-shaped flash of white-red light at mid-blade, which is
   the family's glow and not an ornament.
-- **Spine.** A dense row of small backward-swept teeth along the whole top edge, roughly eighteen to
-  twenty of them at this resolution, irregular in size, with three or four longer spikes near the
-  blade root. The teeth are not ten large barbs spaced along the spine.
+- **Spine.** Sparse long thin backward-swept barbs of clearly varying length along the top edge, larger
+  ones with smaller ones between them, unevenly spaced with smooth stretches of bare edge between them;
+  the largest near the blade root, and a group of long thin barbs radiating around the white specular
+  star flash at mid-blade. This is not a dense even comb of small teeth: the first read of this region,
+  "a dense row, eighteen to twenty, irregular", was wrong, and a drawing made to it came back with an
+  even twenty-nine tooth comb. The edge is irregular and sparse, and no count belongs in a block for it.
 - **Crown or socket.** A four-pointed star core in bright red at the blade root, the same star shape
   the pendants use; one very long thin spike sweeping up and away from it; two crescent counter-blades
   on the left, one large hook below and one smaller above; several short spikes radiating around the

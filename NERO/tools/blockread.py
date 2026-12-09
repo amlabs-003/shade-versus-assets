@@ -17,9 +17,11 @@ import sys
 REQUIRED = {
     "soul_reaper": [
         ("blade: bright red cutting edge", ["bright red cutting edge"]),
-        ("spine: many small teeth, not ten large barbs", ["teeth", "small barb", "small teeth"]),
-        ("spine: longer ones near the root", ["near the root", "at the root"]),
-        ("spine: no 'about ten' count", ["!about ten"]),
+        ("spine: sparse long thin barbs of varying length", ["sparse long thin", "sparse"]),
+        ("spine: unevenly spaced with bare edge between", ["unevenly spaced", "smooth stretches"]),
+        ("spine: largest near the root", ["near the blade root", "near the root"]),
+        ("spine: no count in the line", ["!eighteen", "!about ten", "!twenty"]),
+        ("spine: forbids the even comb", ["even comb of evenly spaced teeth"]),
         ("crown: four-pointed star core", ["four-pointed bright red star core", "four-pointed star core"]),
         ("crown: both crescents on the left", ["on the left", "left of the socket"]),
         ("crown: one long thin spike sweeping up and away", ["sweeping up"]),
