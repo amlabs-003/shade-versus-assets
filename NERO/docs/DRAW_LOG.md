@@ -38,8 +38,20 @@ composer length is read back and must be about 4900 characters, and only then is
 | shadow_blade | DEATH | 6 of 6 | `NERO/raws/shadow_blade/DEATH/01..06_raw.webp` and `.png` | redrawn from the PROGRESSION prompt with the weapon lock; the earlier raws at these paths were replaced |
 | shadow_blade | VICTORY | 6 of 6 | `NERO/raws/shadow_blade/VICTORY/01..06_raw.webp` and `.png` | drawn from the PROGRESSION prompts |
 
+| soul_reaper | VICTORY | 6 of 6 | `NERO/raws/soul_reaper/VICTORY/01..06_raw.webp` and `.png` | redrawn on the reference method; frame 01 prompt-only, 02..06 drawn with 01 attached |
+
 Every frame came back 1600x1600, RGB, no alpha channel: the background is white and has to be keyed
 before the frame can be pasted into a strip.
+
+**Reference method, first row drawn with it.** `soul_reaper VICTORY` is the first row drawn under the
+method the A/B test established: frame 1 prompt-only, every later frame sent with the row's frame 1
+attached through Add attachment, one send per fresh page load as always. Each manifest row records
+`method` and `reference_frame` so a later pass can tell a reference-drawn frame from a prompt-only one.
+What the reference pinned on this row: the character, the armour, the weapon material, and the rim light on
+the same shin. What it did not pin: the stance, which opened wider at frame 3 and widened and lowered most
+at frame 4. The canvas held at 1600x1600 across all six, where prompt-only had wandered between square and
+tall portrait. Cost: about 2.2 minutes a frame against 1.5 prompt-only, because the first fill after an
+attachment comes back short (~1100 characters) and has to be cleared and refilled once.
 
 ## Deviations from the brief, recorded so the assembly lane is not surprised
 
