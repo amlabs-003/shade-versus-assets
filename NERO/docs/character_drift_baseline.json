@@ -11,5 +11,6 @@
     "leg_length": 0.578
   },
   "tolerance": 0.12,
-  "note": "Ratios are of body height in the frame's own pixels. Tolerance is relative, applied to each ratio separately. The three block tests of 2026-12-09 are recorded in character_drift_history.csv as the calibration set."
+  "note": "Ratios are of body height in the frame's own pixels. Tolerance is relative, applied to each ratio separately. The three block tests of 2026-12-09 are recorded in character_drift_history.csv as the calibration set.",
+  "one_master_basis": "These ratios were measured on the approved war_hammer master, which is one drawing. A draw that misses one of them therefore has two possible causes and they are held apart rather than merged: the draw drifted, or this baseline is one master's accident and the spec is what is wrong. Main's rule, 2026-12-09: two clean draws that agree with each other and disagree with this baseline make the baseline the outlier and the spec the thing to fix. One draw cannot separate the two. The worked case is soul_reaper attempt e83924e5, waist_span 0.158 against this file's 0.189 (-16.4%), written up in NERO/docs/weapon_blocks/ATTEMPT_RESULT_soul_reaper_e83924e5.md."
 }
