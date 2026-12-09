@@ -150,6 +150,19 @@ Limits worth knowing. A literal Ctrl+V keystroke is not available on this route:
 
 `prep_master.py` writes into the family master slot (`NERO/weapons/<family>/master_<family>.png` and its `.fit.json`). Running it on a draw that has not passed the gate overwrites the tracked master with an unaccepted drawing. Run the gate first, and only point `prep_master.py` at a frame that has already passed. If it is run by mistake, `git checkout --` both tracked files and say so.
 
+## A lane's verdict on a frame is a recommendation, and the close is the ruling
+
+Said once, 2026-12-09, because it has now happened twice in one session that a lane's conclusion about a frame and
+the close's pointed different ways. The lane owns the measurement: whether the light is on the wrong side, whether
+the feature is there, what the numbers are. The close owns the decision: whether what the measurement found is
+worth another draw, or is carried as a stated deviation.
+
+So a lane writing "it is not a master" is writing a recommendation, and it is not the close. The instance is the
+war_claws seventh draw: the lane was right that its rim light is mirrored and right that prep cannot fix it, and
+main accepted the draw anyway, because the flip reads only beside another family at master size and is gone at pack
+scale while the claw row is the weapon's own design. That is the same split as the field-owner rule: whoever holds
+the pixels owns what the pixels say, and whoever holds the close owns what it is worth.
+
 ## Editing a prompt: removal works, addition does not
 
 Rule, from the soul_reaper master draws of 2026-12-09. Prefer deleting the wrong word to adding a right one, and never state a limit twice, because the earlier statement is the one that wins.

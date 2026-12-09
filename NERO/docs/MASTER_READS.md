@@ -473,7 +473,7 @@ or the gap stands.
 | doom_axe | the master does not carry the block's outer edge: "its outer convex edge a broad glowing cream-white-cyan band with teal-cyan flame tongues standing off it". The head on the master is dark steel with one short pale highlight. Its declared side is therefore UNTESTABLE: no lit edge reaches the 200 px floor, and the test is right to refuse. | `NERO/docs/evidence/2026-12-09_doom_axe_master_head_3x.png`, the head at 3x with a 20 px grid. Measured on the 1024 sheet: largest pale run 53 px long and desaturated, 711 pale px in the head window, 257 px for the cyan rule over the whole canvas. By mass the head sits at x 530-605, centroid 566.8, 60 px right of the body axis at 506.6, and the haft 7 px left of it. | a doom_axe draw that carries the band and the flame. Then the existing glow test reads the side on the drawn feature, with nothing changed in the tool. A mass-based fallback was considered and refused: measuring the head's mass instead of its edge would let a master pass on a substitute for the feature the block asks for. |
 | war_claws (prep) | the clean copy whitens glow slivers inside the weapon's own glow: 18 artefacts under the 200 px second-object floor, largest 31 px, removed by the clean path. Between the claws those slivers are real glow, so whitening them takes the glow away. | Muse's read of the 35cfe981 draw, `g_claws.png` and the clean copy beside it. | check the clean copy against the raw before any draw is used as a master: a whitened sliver inside the weapon's glow is a defect to look for, not a stray to accept. |
 | war_claws (frame language) | the prompt does not speak one language: the weapon paragraph and the light are image-relative now, but the character paragraph still names body sides, "the right pauldron larger" and "four long spikes along each pauldron's outer edge". On a front-facing figure the character's right shoulder is the image's left, so the first is true but says it in the other language. | the generated prompt, read back with the side words enumerated: two body-side phrases remain in the character paragraph and none in the weapon paragraph. | after the master is accepted, convert every body-side side-fact in the character paragraph to image terms in one pass, so the prompt speaks one language. Not before: it is true as written, no draw has ever deviated on it, and changing it during a draw whose job is to show whether the light holds would put a third variable into that draw. |
-| war_claws (light) | draw seven's rim light is mirrored: red on the right of the body axis and violet on the left, against the canonical arrangement of red left and violet right | re-measured on the raw as red centroid x 977.4 (50,595 px) and violet x 748.1 (58,584 px) against an axis of 777.2. The prep swap was attempted and rejected: the light's core runs to hue 245 under the family's 250 edge so it lands as a navy blotch, and widening the band to 235 takes 39,579 px of armour shadow with it, 58,584 to 98,163 violet px and gold 1 to 267 | main rules it: carried as a stated deviation on draw seven, or paid for with a ninth draw. No prep route closes it on this raw |
+| war_claws (light) | draw seven's rim light is mirrored: red on the right of the body axis and violet on the left, against the canonical arrangement of red left and violet right | re-measured on the raw as red centroid x 977.4 (50,595 px) and violet x 748.1 (58,584 px) against an axis of 777.2. The prep swap was attempted and rejected: the light's core runs to hue 245 under the family's 250 edge so it lands as a navy blotch, and widening the band to 235 takes 39,579 px of armour shadow with it, 58,584 to 98,163 violet px and gold 1 to 267 | closed by main's ruling 2026-12-09: draw seven is the master with the light as a stated deviation, because the flip reads only beside another family at master size and is gone at pack scale. No prep route closes it on this raw |
 | war_claws (coin flips) | the claw-row sentence and the knuckle-end anchor both land about three times in five, and no wording has moved either. Neither is a sentence that works, and neither is broken | the row, judged image-relative with no body, matched the reference on draws 1, 2, 3, 5 and 7 and came out mirrored on 4, 6 and 8 through four separate rewordings; the anchor held on draw seven and failed on draw eight with the same sentence in the prompt both times | nothing on the prompt side closes these. Accept the toss at the gate, or change what decides the side; another reword is the one thing the eight draws have already ruled out |
 | war_claws (horns) | the prompt asks for "two curved horns with glowing cyan edges" and nothing about where they go, so count and edges are the only checkable parts left | the placement sentence went out with the arm clause; both of the last two draws gave three horn points | deliberate omission, recorded the way the claw lengths are. It closes only if a horn sentence is written that carries a station and does not contradict the count |
 | soul_reaper | the accepted master's haft: no star clusters, chains from the socket rather than the crown, a counter-crescent at the butt, nine pendants. The blade is accepted as it stands. | the read at the acceptance above, and the master itself. | a haft redraw, or the row stays accepted gate only with the deviation named. |
@@ -919,42 +919,51 @@ correlation that survives is with the arm: both draws with the arm on the right,
 six with the arm on the left split four matches to two mirrors. So the row is not tracking the wording, and the
 image-relative statement is the right way to record it because it is the only form that can be measured without
 the arm, but on this evidence the statement is not what decides the drawing.
-## The war_claws close: draw seven with the light as a stated deviation, or a ninth draw
+## Accepted master: war_claws, draw paste_lean7_6b9122c3, prompt commit 6b9122c3, gate pass with the light as a stated deviation
 
-Main ruled on 2026-12-09 that the weapon closes on the seventh draw rather than a ninth, with the light corrected
-in prep. **The prep correction is not available**, so the close itself is not settled: it will be either draw seven
-as the master with the light recorded as a stated deviation, or a ninth draw. Main settles that on a pack-scale
-comparison and gives the ruling and the hash.
+**Accepted by main 2026-12-09. Gate PASS, and the light is a stated deviation rather than a clean master.** Draw
+seven is the only one of eight with the claw row correct, the hook pointing the way the reference's does, the
+claws attached to the fist and a clean frame. The row is a fact about the weapon's design; the rim light is a fact
+about the scene. Trading a correct weapon for a correct rim light on a route where the row is a coin toss would be
+trading the visible thing for the invisible one.
 
-The swap was attempted on the untouched raw and rejected, for two reasons. The violet light and the character's
-violet shadow are the same colour in the frame: the light's core runs to hue 245, below the family's 250 edge, so
-it stays unrotated and comes out as a navy blotch inside the new red rim, and widening the band to 235 catches
-39,579 px of armour shadow, taking the violet family from 58,584 to 98,163 px and the gold count from 1 to 267,
-which is a repaint of the armour rather than a light swap. The frame the attempt produced is committed as
-`_REJECTED` under `NERO/raws/war_claws/MASTER/paste_lean7_6b9122c3/prep_lights_swap/` and is not a candidate; the
-attempt's numbers and crops are there, the raw is untouched at sha256 `77b3446a`, and the method section is
-"A prep step that reads a hue has to prove the hue belongs to one thing" in `MASTER_METHOD.md`.
+Why the light is carried rather than chased. Muse's unannotated comparison reads the flip plainly at 1024 px per
+figure, is findable at 512 if you already know what to look for, and is gone at 256 and below. So the deviation
+shows when two masters are held side by side at master size and does not show at pack scale. It is also
+self-consistent inside the family, because every war_claws frame derives from this one master: the only place it
+could ever read is beside another family, which is the size where it does not.
 
-Draw eight, `paste_lean8_eff14d91`, is recorded as a read and not as the master: it failed the gate by one pixel,
-a 7 px top margin against the 8 px floor, and it repeated both coin flips, the row reflected and the knuckle-end
-attachment gone, while the light came right for the first time. So the eighth draw is evidence about the light and
-about the two tosses, not a candidate.
+**The deviation, with both pairs.** On the raw, with the family recipe, red centroid x 977.4 (50,595 px) and violet
+x 748.1 (58,584 px) against a body axis of 777.2, so red on the right and violet on the left; the pair carried in
+the earlier ruling, 1014 and 648, comes from a variant of the recipe and gives the same direction. On the master
+frame: body axis x 519.0, red centroid x 617.5 (13,195 px), violet centroid x 497.9 (14,706 px), the same way
+round. Canonical is red left and violet right, so this is the one feature of the master that is mirrored.
 
-Why it closes there. The two defects still open on this weapon are coin flips, not sentences: the claw row lands
-about three times in five across eight draws and four rewordings, and the knuckle-end anchor held on seven and
-failed on eight under the same text. A ninth draw buys another toss of both, and the block is not what is wrong,
-so it should not be rewritten again. The one real deviation left on draw seven is the light: it is mirrored, red
-on the right and violet on the left. Re-measured on the raw with the family recipe the pair is red centroid x 977.4
-(50,595 px) and violet x 748.1 (58,584 px) against a body axis of 777.2; the pair carried in the ruling, 1014 and
-648, comes from a variant of the recipe, and the direction, and so the deviation, is the same either way. That was
-going to be a prep swap, it is not available, so the light is either carried as a stated deviation or paid for
-with a ninth draw. The row's own record on that draw is the reference's arrangement, judged image-relative with no
-body, and the row is unaffected by the light either way.
+It is not correctable in prep on this raw, and that is why it stands as a deviation rather than a fix. The attempt,
+its numbers and its crops are under `NERO/raws/war_claws/MASTER/paste_lean7_6b9122c3/prep_lights_swap/` with the
+frame committed as `_REJECTED`: the violet light and the character's violet shadow are the same colour, the light's
+core runs to hue 245 under the family's 250 edge, and widening the band to catch it takes 39,579 px of armour
+shadow with it.
 
-Three things are recorded with this ruling so they are not rebuilt later: the row sentence stays as the only
-frame the reference supports, the knuckle-end anchor is a coin flip and not a fix, and the horns' placement
-sentence is a deliberate omission alongside the claw lengths. The rows are in the known-gaps table above; the
-instances are in `NERO/docs/weapon_blocks/war_claws.md`.
+**The master frame.** `NERO/weapons/war_claws/master_war_claws.png`, 1024x1024 RGBA, sha256
+`fd02a43007b8bbc6`, produced by `prep_master.py` from the untouched raw at `paste_lean7_6b9122c3/01_raw.png`
+(sha256 `77b3446a`), no edits. Scale 0.51464, body height 804 px, which is the convention exactly, so no
+scale-down for margins was needed; body y 164-968, alpha x 302-722, y 164-968, margins 302 left, 301 right, 164
+top, 55 bottom against the 8 px floor. One component, figure 154,732 px, 14.8 percent of the canvas, subject box
+height 805 px.
+
+**It is a normalisation and not a repair, checked rather than assumed.** Rebuilding the frame from the same raw
+through the recorded procedure reproduces the saved master pixel for pixel: maximum channel difference 0, zero
+differing pixels, and the two arrays hash the same (`ba3b3652`). The alpha keying is the recorded luminance
+function applied to the raw and then resampled with it, so no pixel was painted. Family masses land where the
+resampling puts them, red 13,195 against 13,400 expected at this scale, violet 14,706 against 15,516, cyan 2,724
+against 2,487.
+
+What this master passes: the claw row the right way round image-relative, the hook's tip curving back toward the
+three long claws, the claws at the knuckle end, two horns with cyan edges, the navy-black plate with cobalt scale
+texture reading as surface and not glow, the hexagonal cyan seams with branching cracks, the far hand plain and
+bare of claws, and a clean white ground. What it does not pass: the rim light's side, recorded above, and the claw
+lengths, which are a recorded omission and not a failure.
 
 
 ## Draw seven, the prep light swap: attempted, measured, rejected
@@ -1008,6 +1017,10 @@ violet right. **Draw seven is the war_claws master with that deviation stated**,
 The reasoning: the row is a fact about the weapon's design and the light is a fact about the scene, and on a
 route where the row is a coin toss, the weapon right and the rim wrong is the better trade. The row on this draw
 is unaffected and stays as read above. How the deviation was judged is the size ladder at the end of this file.
+
+This section's earlier verdict, that the draw was not a master, was the measurement's recommendation and not the
+close; the master entry above is the close. The split is written once in `MASTER_METHOD.md`, "A lane's verdict on a
+frame is a recommendation, and the close is the ruling".
 
 ## How a master-size deviation is judged: the size ladder
 

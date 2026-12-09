@@ -1,0 +1,16 @@
+{
+  "family": "war_claws",
+  "raw": "NERO/raws/war_claws/MASTER/paste_lean7_6b9122c3/01_raw.png",
+  "master": "NERO/weapons/war_claws/master_war_claws.png",
+  "scale": 0.51464,
+  "body_height_px": 804,
+  "convention_body_height_px": 804,
+  "margin_required_px": 24,
+  "margins": {
+    "left": 302,
+    "right": 301,
+    "top": 164,
+    "bottom": 55
+  },
+  "fit": "body-height convention held (804 px)"
+}
