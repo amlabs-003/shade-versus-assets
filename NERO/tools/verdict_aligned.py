@@ -96,12 +96,13 @@ def main():
         slide = res["_align"].get("foot_slide_px")
         limit = round(0.25 * foot, 1) if foot else None
         v = BM.verdict(cls, res, r["strip"], n, r["family"])
+        # the foot-slide gate is band_motion's, scoped to the classes whose own definition plants the
+        # feet (idle and block); this file reports the slide as a number and does not gate it
         foot_check = None
-        if cls in HOLDS and slide is not None and limit is not None:
+        if slide is not None and limit is not None:
             foot_check = {"foot_length_px": foot, "foot_slide_px": slide, "limit_px": limit,
-                          "pass": slide <= limit}
-            if not foot_check["pass"]:
-                v["passes"] = False
+                          "gated": cls in ("idle", "block"),
+                          "pass": (slide <= limit) if cls in ("idle", "block") else None}
         verdict = ("UNJUDGED" if v.get("unjudged") else
                    ("PASS WITH GAP" if v.get("unjudged_bands") and v["passes"] else
                     ("PASS" if v["passes"] else "FAIL")))
