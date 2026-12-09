@@ -42,54 +42,39 @@
   },
   "FALL": {
    "frames": 4,
-   "factor": 0.8031,
+   "factor": 0.7877,
+   "reference_frame": {
+    "frame": null,
+    "full_silhouette_px": null,
+    "measure": "per-row maximum of the weapon-removed body height; superseded where a reference frame is named"
+   },
    "body_height_before": {
-    "max": 1432,
-    "median": 1338,
+    "max": 1460,
+    "median": 1437,
     "per_frame": [
-     1301,
-     1013,
-     1432,
-     1375
+     1446,
+     1429,
+     1460,
+     1378
     ]
    },
-   "widest_cell_px": 698,
    "expected_body_height_after": {
     "max": 1150.0,
-    "median": 1074.5,
+    "median": 1132.3,
     "per_frame": [
-     1044.8,
-     813.5,
+     1139.0,
+     1125.6,
      1150.0,
-     1104.3
+     1085.4
     ]
    },
    "sheet_cell_heights": [
-    731,
-    769,
-    813,
-    773
+    797,
+    787,
+    804,
+    759
    ],
-   "class_direction_gate": {
-    "name": "airborne_fall_direction",
-    "frame1_is_highest_cell": false,
-    "feet_non_decreasing": false,
-    "last_cell_grounded": false,
-    "top_y": [
-     237,
-     149,
-     156,
-     161
-    ],
-    "feet_y": [
-     967,
-     917,
-     968,
-     933
-    ],
-    "ground_line": 968,
-    "verdict": "FAIL"
-   }
+   "widest_cell_px": 770
   },
   "GET_UP": {
    "frames": 5,

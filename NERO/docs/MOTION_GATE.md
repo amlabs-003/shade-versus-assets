@@ -18,6 +18,17 @@ a better row exists, and it must name the row it came from.
 Every rule below says which kind it is, because a tolerance that does not say is a tolerance
 nobody can safely change.
 
+## Rulings, 2026-12-09
+
+- Hips and legs travel no longer gate a RUN or a WALK row: travelling hips are what a run cycle is.
+- The IDLE step limit is 0.012 of figure height, replacing a flat 5 px, so it scales with the figure.
+- Foot slide is the measure that matters most. It is the only one that failed a row for a reason that
+  survived every challenge, and it is reported on every row.
+- The vertical judgement on a row is main's eye on the contact strip. The sole-line series is reported
+  beside every strip, per frame, as information; it passes and fails nothing. The head locator does not
+  find the head on delivered frames, so no crown-to-sole number is used for judgement; see the known
+  limitation below.
+
 ## Step tolerances as fractions of figure height
 
 Where the pose sets the size of the movement, the tolerance is a fraction of the figure box
@@ -32,15 +43,15 @@ plate, so each requirement allows double the kinematic figure. That gives 6 perc
 
 | class | gated on | rule | kind |
 | --- | --- | --- | --- |
-| idle | legs, hips | worst step at most 5 px | derived: feet planted, weight does not shift |
+| idle | legs, hips | worst step at most 0.012 of figure height | derived: feet planted, weight does not shift; the flat 5 px this replaces did not scale with the figure |
 | idle | head, shoulder | at most 1 direction change | derived: a breath goes out and comes back |
-| walk | hips, legs | worst step at most 6 percent of figure height | derived: gait sway, doubled for the silhouette |
-| run | hips, legs | worst step at most 10 percent of figure height | derived: running displacement, doubled |
+| walk | foot slide | hips and legs travel no longer gate a walk row: travelling hips are what a walk cycle is | derived: gait sway; slide reported on every row |
+| run | foot slide | hips and legs travel no longer gate a run row: travelling hips are what a run cycle is | derived: running displacement; slide reported on every row |
 | attack | hips, legs | worst step at most 25 percent of figure height | derived: a body-driven swing carries the hips that far |
 | death | hips, legs | at most 1 direction change | derived: down and still; travel size not gated |
 | get_up | hips, legs | at most 1 direction change | derived: one direction up |
 | jump | hips, legs | at most 2 direction changes | derived: up then down, plus the take-off and landing settle; travel size not gated |
-| fall | hips, legs | at most 1 direction change | derived: one direction down, feet not planted |
+| fall | direction and class | frame 1 is the highest cell, every following cell lower, last cell grounded, soles not pinned; the sole-line series is information and passes nothing | derived: one direction down, feet not planted |
 | hit | hips, legs | at most 1 direction change | derived: one displacement and a return |
 | block | hips, legs | worst step at most 3 percent, at most 1 reversal | derived: a hold with the feet planted |
 | victory | hips, legs | worst step at most 8 percent, at most 1 reversal | derived: a hold, larger gesture than a block |
