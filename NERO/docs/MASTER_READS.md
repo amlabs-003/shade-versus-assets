@@ -646,3 +646,68 @@ the outside edge" and "knuckles toward the viewer" cannot both be drawn. The arm
 third draw out of five to drop a sentence stated three times in the prompt, and the only change since the draw
 that obeyed it was the clause carrying a fourth mention of the side in conditional form. Two gate failures and
 one deviation, recorded, nothing redrawn.
+
+## Region read: war_claws sixth draw, prompt commit 8340d79d, draw commit = the commit that adds `NERO/raws/war_claws/MASTER/paste_lean6_8340d79d/`
+
+Raw: `NERO/raws/war_claws/MASTER/paste_lean6_8340d79d/01_raw.png`, served 1600x1600 webp, 232758 bytes, from
+`gallery/image_20261209_144913.webp`. Prompt 3430 characters, sha1 `ee9bcaab`; flattened 3423, sha1 `b25f3056`,
+and the composer text hashed inside the page at `b25f3056e3856eb276900f794186564093705d93` before the single
+send. One send, on a fresh page load. **Gate PASS:** margins 229 left, 404 right, 16 top, 19 bottom, nothing
+cut, border ring 100 percent white, three components with the two small ones under the 200 px second-object
+floor, figure 575130 px, 22.4 percent of the canvas.
+
+1. **The row, which is the thing this draw was built to test. It came back the reference's arrangement for the
+   first time.** The hooked claw is x 229-330, y 747-850, springing from the outer edge of the shell away from
+   the body and curving down and out: it reads as a blade on the gauntlet, not as a thumb, which is what the
+   rewording asked for. The three long claws hang from the shell's lower rim at x 290-431, tips at x 300 y 1203,
+   x 370 y 1183 and x 430 y 1135, 68 px between the longest and the shortest. **The hook is the outermost claw
+   and the three long ones are inboard of it**, so on the body axis the hook sits 414 to 515 px from the midline
+   and the claw tips 313 to 454 px, and the clause "the hooked claw is the gauntlet's own blade ... springing
+   from the outer edge of the shell away from the body, with the three long claws hanging from the inner side"
+   is satisfied on a drawing for the first time in six.
+2. **What the rewording cost.** The three long claws no longer emerge from the fingers. They hang from the
+   shell's lower edge, and the closed fist at x 445-540 by y 740-860 carries no claws at all, where the
+   reference's three long claws grow out of the fist itself. The block still says "at the fingertip end, four
+   claws of glowing cyan-white crystal", and the draw put the three long ones on the shell's rim instead. So the
+   count is right at four and the row is right, and the claws' attachment moved from the hand to the shell: one
+   fact fixed, one fact moved, and the second was not asked for. This is the sentence to look at before the next
+   draw, not the arm.
+3. **The arm. LEFT again, and this prompt states the side once.** Body axis 744.3 px. The weapon's cyan is 10557
+   px and every one of them is left of the axis; the glow spans x 231-619, so the weapon sits 125 to 513 px left
+   of the midline and nothing at all is right of it. The pose line no longer names a side and the weapon block
+   states it once, "the gauntlet arm is the arm on the right of the image". **With one plain statement it went
+   left, as it did with three and with four.** On the same measure: soul_reaper 472 right against 286 left,
+   void_spear 182 against 88, war_claws' first draw 434 against 202, the fourth draw 385 right against 277 left.
+   So the single statement is not what carried the fourth draw, and repetition is not what broke the fifth.
+4. **Composition, both numbers.** Asked about 65 percent of the canvas height, delivered 97.8 percent: 1565 px
+   in a 1600 px frame, 16 px above and 19 px below. **The offset is 32.8 points, and it grew when the number
+   came down.** The clause has now asked 85 and 65 and drawn 96.9 to 100.0 and 97.8, so the number in the
+   sentence is not the number the route reads; what changed is that at 65 the answer is further from the ask
+   than at 85.
+5. **The horns.** Three points where the block asks for two curved horns. The tall curved one at the elbow end,
+   edge x 440-580 with its tip at y 360, curving up and inward, which is upper right in frame terms and so reads
+   satisfied; a small straight point at its base on the inner side at x 500-560, y 460-530; and a small barb on
+   the outer edge above the hook at x 365-405, y 690-760. Count and shape deviate; the tall one's place agrees.
+6. **Colour on the weapon.** Weapon station x 229-620 by y 360-1210, the gauntlet's own column clear of the body
+   whose left edge is x 625 at every row sampled: **red 1712 px, violet 0 px, gold 7 px.** The red sits in 25
+   small patches along the shell's inner-upper edge at x 558-600, y 372-520, where the shell meets the arm, and
+   the claw region carries 0 red and 0 violet. It is the near-side rim light again, and the lights stayed
+   canonical: red 6294 px centroid x 634, violet 10906 px centroid x 1011 against an axis of 744.3. The count
+   has run 2431, 499, 907, 0, 1976, 1712 across six draws and has followed the side every time.
+7. **Shell and seam.** Navy-black plate with a cobalt scale texture reading as surface and not as glow, long
+   angular hexagonal outlines of glowing cyan running down the shell with thin branching cracks forking off them.
+   Agrees.
+8. **The far hand.** Plain black plated fist at the image's right with no claw assembly and no bare skin; the
+   frame's only cyan is the weapon's.
+9. **Background.** Clean pure white: 0 near-neutral pixels between 140 and 245 luminance in the left band, 2 in
+   the right band, 0 in the top and bottom bands, so no grey smoke and no cast shadow. Seventh draw running
+   where the smoke and ground-shadow clause held against a reference that carries both.
+10. **Character.** Bare head with the face in shadow, spiky black hair with a violet underlayer, cap plate with a
+    crest and layered lames, four long spikes along the right pauldron's outer edge, matte black plate with thin
+    gold fracture lines and no gold on the weapon, high collar with red lining near and violet far, ragged waist
+    wrap and torn skirt, red rim light near and violet far. Agrees.
+
+**One gate pass, the row satisfied for the first time, and the arm still left with a single plain statement.**
+The row fix worked by moving the claws' attachment from the hand to the shell, which is a change to the object
+and not only to its wording, and that is the next thing to read. The composition offset grew when the number
+came down, so the fraction clause is measuring something other than the number it states. Nothing redrawn.

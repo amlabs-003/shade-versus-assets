@@ -1,0 +1,21 @@
+{
+  "family": "war_claws",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "8340d79d",
+  "prompt_file": "NERO/prompts/weapon_showcase_lean/war_claws.txt",
+  "prompt_file_chars": 3430,
+  "prompt_sha1_file": "ee9bcaab",
+  "prompt_sha1_flattened": "b25f3056",
+  "pasted_chars": 3423,
+  "composer_readback": "identical:true, 3423 of 3423 characters; the composer text hashed inside the page at sha1 b25f3056e3856eb276900f794186564093705d93 equals the sha1 of the flattened file, checked before the single click",
+  "route": "meta.ai Muse, config-h, fresh page load from the acquire, ClipboardEvent paste, one send, send clicked 14:48:36",
+  "raw": "01_raw.webp from the DOM image src (gallery/image_20261209_144913.webp), 1600x1600 image/webp, 232758 bytes; the prompt asks for 1024x1024 and the route serves 1600x1600",
+  "gate": "PASS. Margins 229 left, 404 right, 16 top, 19 bottom, clear of the 8 px floor, nothing cut; border ring 100 percent white; three components, the two small ones under the 200 px second-object floor, figure 575130 px, 22.4 percent of the canvas",
+  "composition": "subject box height 1565 px, 97.8 percent of the canvas height, 16 px above and 19 px below. The prompt asked for about 65 percent this time, so the offset is 32.8 points, against 13.4 points when it asked 85 on the fifth draw and 11.9 on the third",
+  "arm_side": "LEFT, against the declared right. Body axis 744.3 px, the mean x of the figure's lower 55 percent band. The weapon's cyan is 10557 px and every one of them is left of the axis; the glow spans x 231-619, so the whole weapon sits 125 to 513 px left of the axis and nothing is right of it. The arm sentence is stated once in this prompt, in the weapon block, and the pose line carries no side at all. On the same measure soul_reaper reads 472 right against 286 left, void_spear 182 against 88, war_claws' first draw 434 against 202, the fourth draw 385 right against 277 left",
+  "lights": "canonical. Red 6294 px centroid x 634, violet 10906 px centroid x 1011, against a body axis of 744.3, so the near-red and far-violet lighting held and the weapon is on the red-lit near side",
+  "claws": "the hooked claw is the shell's own blade for the first time: x 229-330, y 747-850, springing from the outer edge of the shell away from the body and curving down and out, reading as a blade on the gauntlet rather than as a thumb. The three long claws hang from the shell's lower rim at x 290-431, tips at x 300 y 1203, x 370 y 1183 and x 430 y 1135, so 68 px between the longest and the shortest. The hook is the outermost claw and the three long ones are inboard of it, so the row is the reference's arrangement for the first time. Cost of the rewording: the three long claws no longer emerge from the fingers, they hang from the shell's lower edge, and the closed fist at x 445-540 y 740-860 carries no claws at all, where the reference's claws grow out of the fist itself",
+  "horns": "three points where the block asks for two curved horns. The tall curved one at the elbow end, edge x 440-580 with its tip at y 360, curving up and inward, which is upper right in frame terms; a small straight point at its base on the inner side at x 500-560, y 460-530; and a small barb on the outer edge above the hook at x 365-405, y 690-760",
+  "colour": "weapon station x 229-620 by y 360-1210, the gauntlet's own column, clear of the body whose left edge is x 625 at every row sampled: red 1712 px, violet 0 px, gold 7 px. The red sits in 25 small patches along the shell's inner-upper edge at x 558-600, y 372-520, where the shell meets the arm, and it is the near-side rim light; the claw region x 280-440 by y 980-1210 carries 0 red and 0 violet. The count has run 2431, 499, 907, 0, 1976, 1712 across six draws and has followed the side every time",
+  "background": "clean pure white. 0 near-neutral pixels between 140 and 245 luminance in the left band, 2 in the right band, 0 in the top and bottom bands; no grey smoke and no cast shadow. Seventh draw running where the smoke and ground-shadow clause held against a reference that carries both"
+}
