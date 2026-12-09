@@ -27,7 +27,7 @@ usage: master_check.py --frame <frame.png> [--frame <frame2.png>] [--json] [--wr
 --write-clean writes a copy with the stray specks whitened, which is the fix for a specks failure.
 The figure itself is never altered.
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 import numpy as np
 from PIL import Image
 
@@ -41,6 +41,12 @@ try:
 except ImportError:  # pragma: no cover
     ndimage = None
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import weapon_model  # the family table, so the object count is the builders' count and not a second list
+except Exception:  # pragma: no cover - the tool still runs on a bare checkout
+    weapon_model = None
+
 WHITE = 245          # a ground pixel is white at or above this on every channel
 GROUND_SHARE = 0.995 # share of the border ring that must be white
 SPECK_FLOOR = 4      # px; anything bigger than this outside the figure is a speck
@@ -50,6 +56,15 @@ TEXT_MAX_H = 40      # px
 TEXT_MIN_ASPECT = 3.0
 EDGE_MIN = 8          # px; nothing may come closer than this to any canvas edge
 SECOND_OBJECT_PX = 200  # px of opaque area; a second component at or above this is a second object
+
+
+def _family_of(path, declared):
+    """The family a frame belongs to: declared, or read from its path under NERO/weapons/<fam>/ or
+    NERO/raws/<fam>/."""
+    if declared:
+        return declared
+    m = re.search(r"[\\/](?:weapons|raws)[\\/]([a-z_]+)[\\/]", os.path.abspath(path))
+    return m.group(1) if m else None
 
 
 def _mask(rgb):
@@ -65,12 +80,17 @@ def _label(mask):
     return ndimage.label(mask, structure=np.ones((3, 3), dtype=int))
 
 
-def check_frame(rgb, alpha=None):
+def check_frame(rgb, alpha=None, family=None):
     """Judge one placed frame. rgb is the frame flattened onto white; alpha, when given, is the
     frame's own alpha channel in the same 0..255 scale, used for the edge-margin check because a
-    clipped weapon can leave a border ring that is still almost entirely white."""
+    clipped weapon can leave a border ring that is still almost entirely white. family, when given or
+    readable from the path, sets how many objects the frame is allowed to hold."""
     h, w = rgb.shape[:2]
     reasons, notes = [], []
+    family = _family_of(family or "", family) if not family else family
+    n_objects = 1
+    if weapon_model is not None and family in getattr(weapon_model, "FAMILIES", {}):
+        n_objects = len(weapon_model.entry(family)["objects"])
 
     # edge margin: a master is the whole weapon, so nothing may run off the canvas
     if alpha is not None and int(alpha.min()) < 250:
@@ -155,7 +175,14 @@ def check_frame(rgb, alpha=None):
     border.discard(0)
     outside = np.isin(outside_lab, sorted(border))
 
-    objects, artefacts, internal = [], [], []
+    # How many objects this family is, from the same table the builders and the fit read. One for five
+    # families, two for twin_fangs and twinblade. A pair drawn correctly arrives as two components of roughly
+    # half the ink each, and before this the gate failed it as "a second object on the frame": a family
+    # punished for being drawn right. The count allows the family's own objects and nothing beyond them, so a
+    # third component at or above the floor is still the failure the rule was written for.
+    objects, artefacts, internal, family_objects = [], [], [], []
+    allowed = max(0, n_objects - 1)
+    taken = 0
     for i in order:
         if int(i) + 1 == fig_i:
             continue          # the figure is the object; the rule is about what else is on the frame
@@ -169,7 +196,16 @@ def check_frame(rgb, alpha=None):
         if not (ring & outside).any():
             internal.append((area, box))
             continue
+        if area >= SECOND_OBJECT_PX and taken < allowed:
+            taken += 1
+            family_objects.append((area, box))
+            continue
         (objects if area >= SECOND_OBJECT_PX else artefacts).append((area, box))
+    if taken:
+        notes.append("%s declares %d objects, so %d component(s) at or above the %d px floor are read as the "
+                     "family's own other object(s) and not as second objects: %s"
+                     % (family or "this frame", n_objects, taken, SECOND_OBJECT_PX,
+                        "; ".join("%d px at box %s" % (a, b) for a, b in family_objects)))
     if internal:
         detail = "; ".join("%d px at box %s" % (a, b) for a, b in internal)
         notes.append("%d component(s) enclosed by the drawing, read as holes in the mask and not as second "
@@ -207,8 +243,13 @@ def check_frame(rgb, alpha=None):
                          f"box {s_worst['box']}, whitened in the clean copy; a speck on the master "
                          f"is copied into the sheet and returns in every frame of the row")
 
-    # one figure
+    # one figure, or as many as the family declares: the N largest components are the object(s), so a pair
+    # is not two figures
     big = [i for i in order[1:] if int(sizes[i]) >= FIGURE_SHARE * w * h]
+    if len(big) > allowed:
+        big = big[allowed:]
+    else:
+        big = []
     if big:
         reasons.append(f"{len(big) + 1} components are each over {FIGURE_SHARE:.1%} of the canvas, "
                        f"so the frame holds more than one figure")
@@ -334,7 +375,7 @@ def main():
         flat = Image.new("RGB", im.size, (255, 255, 255))
         flat.paste(im, mask=im.split()[3])
         rgb = np.array(flat)
-        res = check_frame(rgb, alpha=np.array(im.split()[3]))
+        res = check_frame(rgb, alpha=np.array(im.split()[3]), family=_family_of(path, None))
         # Feature measures report into the same verdict as the geometry and the background, because a frame
         # with clean margins and the wrong claw row is not a passing frame with a caveat. Each one names the
         # station it was measured in and the number it failed on, the way the margin failures do.

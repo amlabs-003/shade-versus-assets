@@ -1004,6 +1004,72 @@ claim somebody else can re-run instead of trusting.
 It proves equality with the model and nothing about whether the model is right. A tree that matches a wrong model
 passes this check, so it goes with the parts sweep rather than instead of it.
 
+## The generic part of a prompt is what is true of every family, and anything true of most is a variant with a list
+
+Main's rule, 2026-12-09: the generic part of a prompt is what is true of every family; anything true of most is a
+variant with a list; and a sentence that reads as a constant while being a majority is how a prompt silently instructs
+against its own block.
+
+Three instances in one day, each a sentence that was written for the set and was false for a member of it:
+
+- **"and its flame"** in the composition clause. Four of the eight families have no flame, so five prompts asked a
+  sword for a flame it does not have. Fixed with `FLAME = {"doom_axe", "twin_fangs", "void_spear"}`.
+- **"one object" and "no second weapon, no duplicate head"** in the master canvas clause. True of the six one-object
+  families and false for twin_fangs, which is two daggers, and for twinblade, which is two chained blades. Those
+  sentences sit nearer the end of the prompt than the finish text, so the drawing obeyed them: the twin_fangs master
+  came back as one fused mirror-symmetric ornament with a single beast head where each handle should end in its own.
+- **the same clause in the builders' own docstring**, "a canvas clause written for one object rather than for a
+  figure", which is right as a statement about figures and was read as a statement about the object count.
+
+The fix has one shape. The count is declared once, in the family table, `weapon_model.FAMILIES[fam]["objects"]`, and
+every tool that needs it reads it from there: the prompt builders, `prep_weapon_master.py` and `master_check.py`. A
+second list is how the disagreement starts. The builder's variant list should be derived from that table rather than
+typed, so `twinblade` cannot be left out of it the way it would be by a hand-written `{"twin_fangs"}`.
+
+The reason this is worth a section rather than a fix: a sentence that is true of six of eight reads as a constant, so
+nobody checks it against the family in hand. The failure is invisible in the prompt and obvious in the drawing, and it
+costs a draw every time.
+
+## The object count is a property of the family, and every gate reads it
+
+A gate that hard-codes "one object" is a gate that punishes a two-object family for being drawn right. On 2026-12-09
+`prep_weapon_master.py` refused any sheet whose largest component held under 90 percent of the ink, and `master_check.py`
+failed any frame with a second component at or above 200 px. For twin_fangs both are correct behaviour for a fused
+drawing and wrong behaviour for a correct one: a properly drawn pair arrives as two components of roughly half the ink
+each, and would have been refused by the fit as fragmented and then failed by the gate as a second object.
+
+Both now read the count from `weapon_model` and apply the same strictness to it: the N largest components must hold at
+least 90 percent of the ink, nothing above the 200 px speck floor may stand outside the objects' own box, and a
+component beyond the declared N is still the failure the rules were written for. What changed is the number of objects,
+not the tolerance, so a pair drawn badly, with one dagger fused into the other or one missing, still fails.
+
+Two things this taught, both about where a threshold lives:
+
+- **Inside the box is not outside it.** Components above the speck floor that sit inside the objects' own box are the
+  object's interior, a highlight blown out of the body or a detail left floating, and the gate already reads those as
+  holes. Applying the speck floor to every component regardless of position would have refused three sheets that pass
+  today, including shadow_blade's delivered master, on a 5,334 px ground artefact that the resize and the clean path
+  remove. The rule that means "another object" is the one measured outside the objects' box.
+- **A gate is not tuned to let a row through.** The count is read from the family's own declaration, so the way to make
+  a two-object family pass is to declare two objects and draw two, not to raise the threshold.
+
+## An edge that carries a feature and a statement about its smoothness: void_spear's sentence
+
+The soul_reaper defect of 2026-12-09 was a sentence that gave one edge two jobs, "whose outer edge runs unbroken from
+socket to tip, and along that edge ... five teeth", and the drawing resolved it by moving the teeth to the other edge.
+void_spear had already solved the same problem in one sentence, and it is the form to copy:
+
+> edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw
+> edge and never a repeating notch
+
+It does four things at once, and each one is load-bearing. It names **both** edges rather than one. It says which edge
+carries the feature, "the upper left edge", in the weapon's own terms. It states the irregularity as a property of the
+feature, "uneven in size and spacing". And it forbids the failure by name, "never a regular saw edge and never a
+repeating notch", so the drawing cannot satisfy the smoothness clause by relocating the feature.
+
+The test for the next library: read every edge sentence and ask whether a drawing could satisfy one clause by breaking
+another. If it could, the sentence names one edge where it should name both.
+
 ## A rule that names its own exemptions and prints them every run cannot quietly grow a third one
 
 The same idea arrived twice in one afternoon from two different problems, so it is written once here.
