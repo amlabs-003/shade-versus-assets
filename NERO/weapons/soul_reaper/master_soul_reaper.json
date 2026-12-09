@@ -31,7 +31,8 @@
  },
  "defects": [
   "the weapon is not gripped. The figure's hands are clasped at the waist holding nothing, and the scythe stands beside him as a separate object, which is the failure the prompt forbids in as many words. The frame gate reports 2 components, which is the figure and the detached weapon.",
-  "the figure has drifted: slimmer build, smaller pauldrons, a different skirt and a lighter silhouette than the accepted armour in the previous drawings. This is the character changing, not the weapon."
+  "the figure has drifted: slimmer build, smaller pauldrons, a different skirt and a lighter silhouette than the accepted armour in the previous drawings. This is the character changing, not the weapon.",
+  "barbs on the haft: about six large backward-curved hooks are mounted on the shaft from just below the crown to roughly mid-haft, each with a band where it meets the shaft. The block asks for barbs on the spine; these are on the haft, which also contradicts the plain dark haft. The lower half of the haft is clean. Found by main after I reported the haft as plain; my read had checked the haft for gold only and not for what else was mounted on it."
  ],
  "checks": "NERO/tools/master_check.py --frame: PASS prompt set; PASS frame 1024x1024 with edge margins 210/326/164/55 px clear of the 8 px floor; note 2 component(s), figure 143216 px, 13.7% of the canvas. The two components are the figure and the detached weapon; the gate notes components rather than failing on them, so this had to be caught by eye.",
  "placement": {
@@ -48,5 +49,11 @@
  },
  "prepared_with": "python3 NERO/tools/prep_master.py soul_reaper --raw NERO/raws/soul_reaper/MASTER/block_test3/01_raw.png",
  "kept_beside": "master_soul_reaper_blocktest1.png (first block test), master_soul_reaper_blocktest2.png (second block test, good weapon, clipped crown), master_soul_reaper_prev_victory.png (pre-rewrite master)",
- "prompt_thread": "https://www.meta.ai/prompt/36375722-1002-4b4f-bedb-4e1faf37fba4"
+ "prompt_thread": "https://www.meta.ai/prompt/36375722-1002-4b4f-bedb-4e1faf37fba4",
+ "grip_sentence_in_the_prompt": {
+  "positive": "'Both hands on the haft, a forearm apart.' (line 5) and 'the hands stay visibly where the grip sentence above puts them' (line 14).",
+  "what_is_missing": "no sentence that the hands are closed on the haft, none that the weapon is lifted and carried rather than stood on the ground, and neither is repeated in the identity lock where the other rules that matter are repeated.",
+  "what_points_the_wrong_way": "the same sentence calls the weapon 'a separate layer over the character', which is a compositing instruction and reads as a weapon laid over the figure rather than held by it.",
+  "contrast": "the frame prompts in this set carry 'The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never lies on the ground, is never left standing beside him'. The showcase prompt carries none of it."
+ }
 }
