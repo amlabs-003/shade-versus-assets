@@ -1069,12 +1069,27 @@ an approved master in place, IDLE comes from the master at no further drawing, B
 VICTORY costs two, with the master as frame one and the peak held. So one master frame plus three drawings
 closes sixteen cells.
 
-Main's figure for it: one pool frame per family closes the three hold classes, thirteen pool frames saved per
-family, and five masters at five frames, 2.4 percent of a 210-image day, remove fifty-five frames of drawing.
-The per-family rate and the five-family total do not multiply (five times thirteen is sixty-five, not
-fifty-five), and the ten-frame difference is not explained by anything in the tree, so both figures are
-recorded here as stated rather than adjusted to agree. A later session should re-derive the total from the
-per-class cells rather than trust either.
+**The derivation, from the cells, because a total nobody can reproduce is not a number.** Per family the
+three hold classes are sixteen cells: IDLE six, BLOCK four, VICTORY six. What it costs to close them depends
+on one thing only, how many drawings VICTORY takes, because IDLE comes from the master and BLOCK derives from
+it for free (shadow_blade BLOCK from one drawn frame, twin_fangs BLOCK from the master itself).
+
+- Modelled shape, the one in the lane's table and in main's ruling: one master plus two VICTORY drawings is
+  three images for sixteen cells, so thirteen saved per family. Five families is fifteen images for eighty
+  cells, **sixty-five saved**, and the masters are inside that fifteen rather than on top of it.
+- Measured shape, from the only VICTORY actually built: soul_reaper VICTORY took three drawings plus the peak
+  held, four images for six cells (`4bc912d3`, and `DRAW_LOG.md` line 41). With the master that is five images
+  per family, eleven saved, and five families is twenty-five images for eighty cells, **fifty-five saved**,
+  which is the figure the lane published.
+
+So both totals are reproducible and they differ by one thing: whether VICTORY costs two drawings or four. The
+fifty-five is the number for the shape that has been built once; the sixty-five is the number for the shape
+that is planned. Neither is wrong and the document should not carry one without the other, because a queue
+ordered on sixty-five is a queue that will look ten images short the first time a VICTORY is drawn.
+
+One correction to the lane's own line, offered without editing their file: it says eleven of the sixteen cells
+are saved by the master alone. The master alone replaces IDLE's six cells for one image, a net five; eleven is
+sixteen minus five, which mixes a cell count with an image count.
 
 **The stronger reason, which outranks the ratio.** A master is a prerequisite, not an optimisation: the
 reference method needs a family's approved master as reference image two for every other row in that family.
