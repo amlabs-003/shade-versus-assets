@@ -276,6 +276,17 @@ canonical path pointing at a version that was not the row; measurements of drawn
 readable as measurements of the row after the drawn sheets became comparison material; and a generator
 whose cache re-inserts keys for files that no longer exist.
 
+## Instrument verdict and human verdict
+
+**Where an instrument's verdict and a human verdict disagree, the human verdict governs the row's state
+and the instrument result is recorded beside it, with its limits named.** Never instead of it, and never
+erased by it. An instrument that cannot see the defect does not overrule the verdict that saw it, and it
+does not get to hide its own number either. A library that quietly flips rejected rows back to pass because
+the gate cannot see the defect is worse than one with no gates at all.
+
+In the record that means a row can carry both: `row_state` is what the row is, `instrument_result` is what
+the measure said, and a `read_this_first` line says which one a skimming reader is looking at.
+
 ## Regenerating
 
 ```

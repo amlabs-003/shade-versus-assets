@@ -1035,3 +1035,22 @@ assembly, and `judge()` does return `box_mode`, but the run that was meant to pr
 row because `--force` was not in the arguments, so the field is still unproven. All 106 rows stay marked
 `figure_box.recorded: false` with the reason, which is the honest state: 16 rows have a raw box file and 90
 have none, and no row records whether its verdict used one.
+
+## 08:36, soul_reaper VICTORY: the rejection stands and the instrument pass sits beside it
+
+Main's ruling, 2026-12-09 08:35. The row is **rejected on the stance clause**, and the instrument result is
+recorded next to it in full rather than instead of it: frame mode, pass on the two band steps, hips 68.0 px,
+legs 74.3 px, and foot slide 495.3 px against a 33.0 px limit recorded and unjudged for the victory class.
+The reason, in one sentence: the instrument measures band motion and does not measure a stance clause, so a
+pass here is silent on the thing that rejected the row. It is not marked unjudged, because it was judged, by
+main, and an instrument that cannot see the defect does not get to overrule the verdict that saw it or erase
+its own result.
+
+The artifact carries it as `row_state: rejected` with `instrument_result: pass` and a `read_this_first` line,
+so a reader cannot take the pass at face value. The general rule is written in `NERO/README.md` under
+"Instrument verdict and human verdict": the human verdict governs the row's state, the instrument result is
+recorded beside it with its limits named.
+
+On the number itself: 495 px of slide against a 33 px limit on a row whose slide is a support swap is exactly
+why slide is unjudged for the class. That is fine. What was not fine was a reader taking the pass at face
+value, which is what the field now prevents.

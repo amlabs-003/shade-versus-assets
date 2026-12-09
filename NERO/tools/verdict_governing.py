@@ -204,6 +204,37 @@ def apply_rulings(rows):
                                      "verdict on this row" % rec["decision"])
 
 
+
+# Where a human verdict and the instrument's verdict disagree, the human verdict governs the row's state
+# and the instrument's result is recorded beside it in full, never instead of it and never erased by it.
+# An instrument that cannot see the defect does not overrule the verdict that saw it, and it does not get
+# to hide its own number either. Main's ruling 2026-12-09.
+MAIN_VERDICTS = {
+    "anim_soul_reaper_VICTORY_6x1024_v01.png": {
+        "on": "2026-12-09", "at": "08:35 EET", "by": "main",
+        "row_state": "rejected",
+        "decision": "rejected on the stance clause",
+        "instrument_detail": "frame mode, pass on the two band steps: hips 68.0 px, legs 74.3 px, and foot "
+                             "slide 495.3 px against a 33.0 px limit recorded and unjudged for the victory class",
+        "why": "the instrument measures band motion and does not measure a stance clause, so a pass here is "
+               "silent on the thing that rejected the row",
+    },
+}
+
+
+def apply_verdicts(rows):
+    """Put a human verdict on the row beside the instrument's result, and make the pass read honestly."""
+    for name, rec in MAIN_VERDICTS.items():
+        row = rows.get(name)
+        if not row:
+            continue
+        row["instrument_result"] = row.get("result")
+        row["row_state"] = rec["row_state"]
+        row["main_verdict"] = rec
+        row["read_this_first"] = ("main %s on 2026-12-09 (%s). The instrument result beside it is %s and is "
+                                  "silent on the thing that rejected the row; it is not the row's state."
+                                  % (rec["decision"], rec["why"], row.get("result")))
+
 BRIEF = os.path.join(ROOT, "NERO", "docs", "NERO_modular_asset_prompts.md")
 
 
@@ -477,6 +508,7 @@ def main(families):
               f"hips {data['rows'][n]['hips']['worst_step_px']} legs {data['rows'][n]['legs']['worst_step_px']} "
               f"slide {v['foot_slide_px']}/{v['foot_slide_limit_px']}", flush=True)
     apply_rulings(data["rows"])
+    apply_verdicts(data["rows"])
     data["summary"] = summarise(data["rows"])
     json.dump(data, open(OUT, "w"), indent=1)
     print("rows in artifact:", len(data["rows"]), "| instrument", data["instrument_commit"])

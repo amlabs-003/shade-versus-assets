@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the full silhouette with the weapon in it, on frames aligned by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked",
- "instrument_commit": "3f390c66",
+ "instrument_commit": "91cc94de",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -5692,7 +5692,19 @@
    "figure_box": {
     "recorded": true,
     "source": "box_mode carried out of band_motion.judge(): frame"
-   }
+   },
+   "instrument_result": "pass",
+   "row_state": "rejected",
+   "main_verdict": {
+    "on": "2026-12-09",
+    "at": "08:35 EET",
+    "by": "main",
+    "row_state": "rejected",
+    "decision": "rejected on the stance clause",
+    "instrument_detail": "frame mode, pass on the two band steps: hips 68.0 px, legs 74.3 px, and foot slide 495.3 px against a 33.0 px limit recorded and unjudged for the victory class",
+    "why": "the instrument measures band motion and does not measure a stance clause, so a pass here is silent on the thing that rejected the row"
+   },
+   "read_this_first": "main rejected on the stance clause on 2026-12-09 (the instrument measures band motion and does not measure a stance clause, so a pass here is silent on the thing that rejected the row). The instrument result beside it is pass and is silent on the thing that rejected the row; it is not the row's state."
   },
   "anim_doom_axe_IDLE_6x1024_v01.png": {
    "result": "pass",
