@@ -195,6 +195,12 @@ adding the next structural sentence buys that feature at the price of whichever 
 weakest one is now the haft you have just stopped watching. The move is to cut the prompt back to the features
 that make the weapon identifiable, state those as structure, and leave secondary placement free.
 
+**Status of this rule, 2026-12-09: on trial, not settled.** It was written from one weapon. The test is
+running on void_spear: the lean prompt (2643 characters, 7 vague-size words) and the standard one (8123, 16)
+are being drawn on the same weapon from the same commit, one each. If the standard prompt converges just as
+well, then soul_reaper's twelve draws were about soul_reaper and not about prompt length, and this rule needs
+qualifying before anyone builds on it. Do not cite it as settled until that comparison is in.
+
 ### A count that cannot fit is a count that will be dropped
 
 General, and the third case of the same shape. Five clusters written down a haft that has four clear stations
