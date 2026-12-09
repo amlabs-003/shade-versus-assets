@@ -3976,5 +3976,6 @@
    ],
    "limits_source": "NERO/docs/CLASS_LIMITS.md, generated from band_motion.CLASS_RULES"
   }
- ]
+ ],
+ "provisional_on": "the instrument, not the verdicts. foundation owns band_motion.py from 2026-12-09 and its b35e401a moves the band centroid onto the body mask; this table was taken on the body box of the aligned frames with the gate lane's build. Re-run pending on the merged instrument, and the numbers here are expected to move."
 }

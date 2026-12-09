@@ -69,6 +69,18 @@ def main():
         cls = r["row_class"]
         loop = cls in LOOPING
         res = BM.report_aligned(r["strip"], n, r["family"], loop=loop)
+        # no truncation, held in this file because band_motion.py is foundation's: a band whose series
+        # is shorter than the row has a frame missing, so it is unavailable rather than judged on the
+        # surviving frames. stats() in the shared instrument still steps between the survivors.
+        for name, _, _ in BM.BAND_FRACTIONS:
+            st = res.get(name) or {}
+            ser = st.get("series_px")
+            if ser is not None and len(ser) < n:
+                st["available"] = False
+                st["missing_frames"] = sorted(set(range(1, n + 1)) - set(
+                    i + 1 for i, v in enumerate(st.get("mass_px", [])) if v is not None)) or "unknown"
+                st["why"] = ("the band has no reading on %d of %d frames, so no step is taken across the gap"
+                             % (n - len(ser), n))
         arr, w = BM._frames(r["strip"], n)
         raw = [arr[:, i * w:(i + 1) * w, :] for i in range(n)]
         aligned, shifts, _ = BM.align_frames(raw, r["family"])
