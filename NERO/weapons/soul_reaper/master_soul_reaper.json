@@ -1,0 +1,28 @@
+{
+ "family": "soul_reaper",
+ "kind": "family_master",
+ "taken_at": "2026-12-09",
+ "master": {
+  "path": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+  "sha256": "c6fbdd9c53ecfd6b727bdb55734262da35b2f4041dc0be1e40e831ddd6349758",
+  "size": [
+   1024,
+   1024
+  ],
+  "mode": "RGBA"
+ },
+ "source_raw": {
+  "path": "NERO/raws/soul_reaper/MASTER/01_raw.webp",
+  "sha256_webp": "f53d7d784415debcaa5514ace64230ccd78908b0fe3efa2ebdeb4b48316cafb1"
+ },
+ "drawn_from": "NERO/prompts/weapon_showcase/soul_reaper_t1.txt, sent with NERO/raws/soul_reaper/VICTORY/01_raw.png attached as the identity reference",
+ "why_the_reference": "the showcase prompt sent alone came back as text asking for an approved NERO reference; with an accepted row frame attached it drew at once",
+ "placement": {
+  "body_height_px": 804,
+  "sole_row": 968,
+  "centre_x": 512,
+  "measured": "body mask (weapon removed) crown to sole, 804 px; body bottom sits on the 968 baseline; figure centred at 512",
+  "note": "matches stance_manifest soul_reaper target_figure_height 804 and the shadow_blade master placement rule"
+ },
+ "prompt_thread": "https://www.meta.ai/prompt/a18a624e-7998-47a5-8dc4-ae46d21828e0"
+}
