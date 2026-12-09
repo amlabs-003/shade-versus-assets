@@ -98,10 +98,10 @@ MASS_GUARD_GATES = False
 CLASS_RULES = {
     "idle": {
         "gated": {
-            "legs": {"max_step_fraction": 0.012, "reason": "the feet are planted in an idle, so the legs do not move at all",
-                     "source": "the idle arc's own requirement with headroom: the arc's worst adjacent step is 4.9 px on an 804 px figure, 0.0061 of stature, and the limit is twice that. It used to be 0.006, which is the noise floor and also the reversal deadband, and a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit"},
-            "hips": {"max_step_fraction": 0.012, "reason": "the body's weight does not shift in an idle",
-                     "source": "same as the legs: twice the idle arc's worst adjacent step, so a correct idle sits at half its gate"},
+            "legs": {"max_step_fraction": 0.006, "reason": "the feet are planted in an idle, so the legs do not move at all",
+                     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."},
+            "hips": {"max_step_fraction": 0.006, "reason": "the body's weight does not shift in an idle",
+                     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"},
         },
         "counted": {
             "head": {"max_reversals": 1, "reason": "a breath goes out and comes back, which is one direction change", "source": "requirement of the animation: one breath, one direction change"},
@@ -613,7 +613,14 @@ def align_frames(frames, family=None):
     """([aligned frames], [shift per frame], reference note)."""
     masks, notes = [], []
     for fr in frames:
-        m, note = core_mask(fr, family)
+        # The body mask, not the eroded core. The core was chosen to drop thin cloth from the
+        # alignment reference; the cape theory it rested on was tested and failed, so that reason is
+        # gone. The remaining candidate reason was stability, and that is measured rather than
+        # assumed: on the void_spear IDLE pair at 0.998 and 0.9994 scale the body mask moves its
+        # centroid 0.75 px at worst and its box height 0.11 px, the core 0.84 px and 1.07 px. The
+        # core is not more stable, so it has no justification left and alignment goes back to the
+        # body. core_mask stays in the tree for the grid work to re-test.
+        m, note = body_mask(fr, family)
         masks.append(m)
         notes.append(note)
     # the reference is the median area silhouette: a frame whose body is half out of the canvas is
