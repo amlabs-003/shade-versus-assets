@@ -345,3 +345,53 @@ The deviations, both named:
 Margins on this draw, recorded because they are the evidence for the margin finding in the method: 13 px on
 the vertical axis against 40 asked, and 511 and 474 px horizontally. The 40 px clause stopped the clipping
 that killed the two comparison draws, and the pose set the vertical margin, not the number in the clause.
+
+## Region read: war_claws draw, prompt commit 4267db42, draw commit = the commit that adds `NERO/raws/war_claws/MASTER/paste_lean_4267db42/` (see `git log -- NERO/raws/war_claws/MASTER/paste_lean_4267db42`)
+
+Raw: `NERO/raws/war_claws/MASTER/paste_lean_4267db42/01_raw.png`, served 1600x1600 webp, 258960 bytes, from
+`gallery/image_20261209_134345.webp`. Prompt 3017 characters, sha1 `7d91098f`; flattened 3010 characters, sha1
+`22674f2e`, and the composer text hashed inside the page at `22674f2e30ed43514991065b38e0787296951b3c` before
+the single send. One send, on a fresh page load. **This raw cannot be a master: the frame gate fails.** Gate
+margins 415 left, 368 right, 1 top, 0 bottom against the 8 px floor; one component, figure 657776 px, 25.7
+percent of the canvas.
+
+1. **Shell.** An armoured forearm gauntlet running from the elbow end to a closed knuckled fist, dark navy-black
+   plate with a cobalt-blue scale texture, the scales reading as surface colour and not as glow. Agrees.
+2. **Seam.** One long angular hexagonal outline of glowing cyan runs down the length of the shell, joined by thin
+   branching cracks that fork off it. Measured, the seam runs y 526 to y 959, 434 px. Agrees.
+3. **Horns.** Two, at the elbow end, in the stated places: the tall one's cyan edge spans x 1077-1218 with its
+   top at y 277, the smaller one spans x 913-988 with its top at y 547. The tall horn stands 270 px above the
+   smaller and both curve up and inward. This is a position read, and the positions agree.
+4. **Claws, count.** Four crystal claws, all on the near hand, none on the far hand. The hooked claw is x
+   958-1054, y 858-986, 96 by 128 px. The three long ones are separate tips at y 1129, y 1139 and y 1151, so
+   241, 251 and 263 px from the knuckle line at y 888: different lengths, as asked. Count agrees.
+5. **Claws, arrangement. Deviation: mirrored.** The hooked claw sits on the inner side of the claw row, toward
+   the body midline, and the three long ones sweep down on the outer side. The reference and the prompt both put
+   the hooked claw on the right and the three long ones on the left and middle fingers, so the row came back
+   handed the other way round. The count is right and the sides are wrong, which makes this the same class as
+   the horn question and not the same class as a lost claw. Recorded, not redrawn.
+6. **Far hand.** A plain black plated fist with no claw assembly and no bare skin. The only crystal in the frame
+   is the claw row at x 958-1228. Agrees.
+7. **Colour on the weapon.** Cyan to teal glow in the seam, the horn edges and the claw crystal; deep cobalt and
+   near-black plate. Measured inside the gauntlet box: 13 gold pixels, 0 violet pixels. **Deviation: red.** 2431
+   red pixels sit on the weapon, along the tall horn's outer edge at x 1195-1221, y 434-573 and in patches down
+   the shell's outer edge to y 869. This is the figure's near-side red rim light landing on the weapon, and the
+   prompt's colour clause says no red on the weapon.
+8. **Background.** Clean pure white. Zero pixels at any luminance between 140 and 245 anywhere in the frame, so
+   there is no grey anywhere the white should be; corners read 253 to 255; no cast shadow beside either boot.
+   **The named prevention held:** the reference carries grey smoke and a ground shadow behind the weapon, the
+   prompt forbids both by name, and neither came back. This is the second test of a named prevention against a
+   reference that contains the thing being forbidden, and unlike the green clause it was never cut and never had
+   to be restored.
+9. **Frame. Gate fail.** Subject box x 415-1231, y 1-1599. The crown reaches y 1 and the near boot's sole is cut
+   by the bottom edge, 15 px of boot in the last row, so the figure stands on the frame floor with nothing under
+   it. The prompt asks for at least 40 px on every side; delivered 415 and 368 horizontally and 1 and 0
+   vertically. Third case for the margin finding: 40 asked and 13 delivered on void_spear, 40 asked and 0 to 1
+   delivered here. The clause is not what sets the vertical margin, the pose is.
+10. **Character.** Bare head with the face in shadow, spiky black hair with a violet underlayer, cap plate with a
+    raised crest and layered lames, four long spikes along each pauldron's outer edge with the right pauldron
+    larger, matte black plate with thin gold fracture lines and no gold on the weapon, high collar with red
+    lining near and violet far, ragged waist wrap and torn skirt, red rim light near and violet far. Agrees.
+
+One gate failure and two deviations, all three recorded and none redrawn: the frame clip, the mirrored claw row,
+and the red rim light on the weapon's outer edge.

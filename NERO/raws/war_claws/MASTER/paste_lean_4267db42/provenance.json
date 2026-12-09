@@ -1,0 +1,19 @@
+{
+  "family": "war_claws",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "4267db42",
+  "prompt_file": "NERO/prompts/weapon_showcase_lean/war_claws.txt",
+  "prompt_file_chars": 3017,
+  "pasted_chars": 3010,
+  "prompt_sha1_file": "7d91098f",
+  "prompt_sha1_flattened": "22674f2e",
+  "composer_readback": "identical:true, 3010 of 3010 characters; the composer text hashed inside the page at sha1 22674f2e30ed43514991065b38e0787296951b3c equals the sha1 of the flattened file, checked before the single click",
+  "route": "meta.ai Muse, config-h, fresh page load, ClipboardEvent paste, one send, send clicked 13:43:07",
+  "raw": "01_raw.webp from the DOM image src (gallery/image_20261209_134345.webp), 1600x1600 image/webp, 258960 bytes; the prompt asks for 1024x1024 and the route serves 1600x1600",
+  "gate": "FAIL, margins left 415 right 368 top 1 bottom 0 px against the 8 px floor: the near boot sole is cut by the bottom edge and the crown reaches y=1. 1 component, figure 657776 px, 25.7 percent of the canvas, border ring white apart from the 15 px of boot in the last row",
+  "background": "clean pure white: 0 light-grey pixels at any luminance between 140 and 245 anywhere in the frame, corners 253 to 255, no cast shadow beside either boot. The reference carries grey smoke and a ground shadow and neither survived the named clause",
+  "handedness": "war_claws declares side right and measures on the right: body axis x 806, glow x 994-1228, left reach -188, right reach +422",
+  "claws": "four crystal claws, all on the near hand. Hooked claw x 958-1054 y 858-986, 96 by 128 px, curving up and inward, on the inner side of the claw row. Three long claws on the outer side with tips at y 1129, 1139 and 1151, so 241, 251 and 263 px measured from the knuckle line at y 888. The reference and the prompt both put the hooked claw on the right and the three long ones on the left, so the arrangement is mirrored, the count is not",
+  "horns": "two horns at the elbow end in the stated places: the tall one's cyan edge x 1077-1218 with its top at y 277, the smaller one x 913-988 with its top at y 547, so the tall horn stands 270 px above the smaller",
+  "colour": "on the weapon: cyan and teal glow only, the cobalt scale reading as surface, 13 gold pixels and 0 violet pixels in the gauntlet box, and 2431 red pixels of near-side rim light along the horn's outer edge and the shell's edge"
+}
