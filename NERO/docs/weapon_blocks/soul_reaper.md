@@ -24,15 +24,17 @@ Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper
   reading of this sheet put the barbs at two thirds of the blade; the crop at 3x shows them continuing
   nearly to the tip, and the block below carries the corrected span.
 - **Crown**: a jagged black spiked mass where the blade meets the haft, star-shaped, with a red core.
-- **Chains**: five thin dark chain strands hanging from the crown and the upper haft, four of them each
-  ending in its own pendant (dagger-shaped and cross-shaped, with small spikes) and the fifth looping
-  down the left beside the red crown loop. All are attached at the crown or haft and hang on the weapon;
-  nothing is detached.
+- **Chains and pendants**: five thin dark chain strands hanging from the crown, left to right: a short
+  strand from the left horn ending in a small spiked star; two long strands, left and centre, each
+  ending in the large pendant; a right-hand strand carrying two small star ornaments along its length and
+  ending in a point; and a lower right strand ending in a small star. Every pendant is one object: a
+  four-pointed spiked star in red and black with a ring link above and one long tapering spike below.
+  There is no dagger and no cross. All are attached and hang on the weapon.
 - **Ribbons**: torn crimson cloth that begins at the crown, hangs from it behind the blade, and runs
   along and across the haft. Tattered, not clean cloth, and hanging rather than streaming: the shards at
   the crown are the upper ends of these ribbons, not a separate flourish.
-- **Haft**: long, thin, near-black, with small red thorn nodes at intervals and a spiked star ferrule with
-  a red core at the butt.
+- **Haft**: long, near-black, carrying spiked star clusters with glowing red centres: one at the crown and
+  four below the chains (the last just above the spiked ferrule point at the butt), counted below.
 - **Light**: two small white specular star sparkles, one at the crown and one on the blade face. There is
   no rim light, no aura, no cast light and no background.
 
@@ -46,9 +48,8 @@ Construction:
 > shortening toward it, the spine clean between them and never bare for half its length; a jagged black
 > spiked crown at the head with a red core, its spikes long and thin, radiating past the blade's spine,
 > each about a third as long as the blade is deep, with two crescent counter-blades, one sweeping back
-> over the haft and one along the blade; five thin dark chain strands hanging from the crown and the upper haft,
-> four of them each ending in its own dagger-shaped or cross-shaped pendant, the fifth looping down the
-> left beside the red crown loop; torn crimson ribbons that begin at the crown and hang from
+> over the haft and one along the blade; five thin dark chain strands hanging from the crown, every pendant a four-pointed spiked star with a
+> ring link above and a long tapering spike below, no dagger and no cross; torn crimson ribbons that begin at the crown and hang from
 > it behind the blade as well as running along and across the haft, torn and still, never streaming or
 > lifted as if in motion; a near-black haft carrying spiked star clusters at intervals down its length,
 > each a small knot of short thorn spikes round a glowing red centre: one at the crown, then four below
@@ -64,9 +65,8 @@ Colour and glow:
 > gold, no white metal rim, no aura, no background and no cast light.
 
 Ornament vocabulary, allowed: backward-swept spine barbs, long thin crown spikes, two crescent
-counter-blades at the crown, star-shaped gems at crown and butt, hanging chains with a dagger charm and a
-cross charm, torn crimson ribbons that begin at the crown and wrap the haft, small red thorn nodes along
-the haft.
+counter-blades at the crown, star-shaped gems at crown and butt, five hanging chains ending in four-pointed spiked star pendants, torn crimson ribbons that begin at the crown and wrap the haft, spiked star clusters with glowing red
+centres along the haft.
 
 Ornament vocabulary, forbidden: gold fracture lines on the weapon, gold etching, violet light or void
 slits, gems other than the red star, clean symmetrical cloth, a second blade or a second weapon.
@@ -79,8 +79,8 @@ never a weapon with fewer parts:
 
 - **tier 1**: the same haft clusters in plain dark metal, black blade with a thin red edge, the same five chain strands, short
   ribbons, no sparkle.
-- **tier 2**: reinforced crown with a red core gem, barbs along the spine, five chain strands with the pendants and
-  the cross charm, longer crimson ribbons.
+- **tier 2**: reinforced crown with a red core gem, barbs along the spine, five chain strands with the star pendants and
+  longer crimson ribbons.
 - **tier 3**: heavy spiked crown, dense spine barbs, red veining across the blade face, ribbons wrapping
   the haft, spiked star ferrule, restrained red motes at the edge and no aura.
 
@@ -117,13 +117,15 @@ Counted by eye on `NERO/reference/weapons/w_soul_reaper.jpg` at 2x and on a crop
 knot of short thorn spikes round a glowing red centre. Earlier text here said the haft was plain with no
 barbs or hooks; that contradicted the reference and is withdrawn.
 
-## Chain strands, counted from the reference (2026-12-09)
+## Chain strands and pendants, counted from the reference (2026-12-09)
 
-Counted on a 3x crop of `NERO/reference/weapons/w_soul_reaper.jpg` (source x 80..420, y 60..520, saved
-for the count as chains_ref.png) and the full image: five strands hang from the crown and upper haft. Four
-end in a pendant: a small dagger-shaped one on the right, a large dagger-shaped one and a cross-shaped
-one on the left and centre, and a small cross or star shape on the lowest strand. The fifth strand loops
-down the left beside the red crown loop and ends in a thorn of that loop, not a pendant. Two of the
-strands run as a V that joins into one pendant, so a count of four to five strands is what I am
-confident in; five is the number I can defend. "Exactly two chains", ruled earlier, was not read off the
-picture and is withdrawn.
+Method: 3x crops of `w_soul_reaper.jpg` (the crown-to-upper-haft crop is saved beside this file as
+`soul_reaper_chains_ref_crop.png`) and the lane's two 4x crops, read against each other. Five strands hang
+from the crown. Left to right: a short strand from the left horn ending in a small spiked star; two long
+strands, left (reference about x 200, y 337) and centre (about x 257, y 433), each ending in the large
+pendant; a right-hand strand carrying two small star ornaments along its length and ending in a point; a
+lower right strand ending in a small star. At 4x every pendant is the same shape: a four-pointed spiked
+star with a ring link above and a long tapering spike below, red and black. The dagger and the cross
+named in earlier versions of this block do not exist; they were how the two large pendants read at a
+distance. Where two chain strands run as a V into one pendant the strand count is soft by one; five is
+the number the crops support.
