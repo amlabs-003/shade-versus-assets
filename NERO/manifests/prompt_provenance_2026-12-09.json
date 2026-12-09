@@ -16,8 +16,8 @@
   "shadow_blade": {
    "rows_delivered": 58,
    "rows_prompt_version": "pre-rebuild",
-   "weapon_text_rebuilt_in": null,
-   "status": "weapon text not yet rebuilt from a read; every delivered row is pre-rebuild",
+   "weapon_text_rebuilt_in": "2ae4e6bf",
+   "status": "weapon text rebuilt; every delivered row predates it and is pre-rebuild",
    "rows": [
     "BLOCK_f01",
     "BLOCK_f01",
@@ -111,8 +111,8 @@
   "twin_fangs": {
    "rows_delivered": 7,
    "rows_prompt_version": "pre-rebuild",
-   "weapon_text_rebuilt_in": null,
-   "status": "weapon text not yet rebuilt from a read; every delivered row is pre-rebuild",
+   "weapon_text_rebuilt_in": "2ae4e6bf",
+   "status": "weapon text rebuilt; every delivered row predates it and is pre-rebuild",
    "rows": [
     "IDLE_f01",
     "IDLE_f01",
