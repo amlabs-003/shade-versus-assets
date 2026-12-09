@@ -83,12 +83,11 @@
  },
  "stated_deviations": [
   {
-   "what": "the crown sits on the blade side of the guard, the blade rising between the two horns, where the reference has it on the hilt side with the rod rising up between the horns",
-   "status": "open with main, not ruled, and not written into the block",
-   "why_it_is_not_an_orientation_change": "turning the sheet upside down moves the crown to the blade side only if the crown stays where the draughtsman put it. Here the rod and the blade swapped places around the guard, which is a structural difference and not a pose. The reference states the arrangement plainly, so this is the drawing differing from a fact the reference can state",
-   "what_the_block_does_for_now": "the horn sentence still describes the reference's arrangement, 'carrying above it two long horns curving up and inward', and is left as written rather than moved to follow the drawing: which side the crown belongs on is main's to rule, not a decorative count that follows the sheet",
-   "evidence": "the reference's guard crop and the master's guard crop, read side by side at full size on 2026-12-09",
-   "recorded": "NERO/docs/weapon_blocks/shadow_blade.md, 'Orientation: blade up, hilt down, against a reference that draws it point down'"
+   "what": "the sheet in the slot carries the crown on the blade side of the guard, the blade passing between the two horns, where the reference and the block put the crown on the hilt side with the rod passing between them",
+   "ruling": "main, 2026-12-09 4:47 pm: redraw, once. Not a stated deviation, because a master defines the family and this block generates eighty frame prompts and five effects: a sheet the block contradicts would have every prompt fighting the drawing for good. A stated deviation is available when the sheet is the only place the difference lives",
+   "what_changed_in_the_text": "the block, weapon_model and the weapon manifest now state the arrangement as a relation between the weapon's parts rather than a direction on the page: the horns are on the guard's hilt side, the hilt rod passes between them, and the blade leaves the guard on the opposite side. The 80 frame prompts, the 5 effects prompts, the master prompt and the generated component breakdown were rebuilt from those words",
+   "fallback": "if the redraw returns the crown on the blade side again, main takes it as a stated deviation rather than spending a third draw, because at that point the sentence is not what is failing",
+   "recorded": "NERO/docs/weapon_blocks/shadow_blade.md, 'Wording change: the hilt's sentence, and a reference drawn point down'"
   }
  ],
  "checks": "NERO/tools/master_check.py --frame NERO/weapons/shadow_blade/master_shadow_blade.png: PASS. Edge margins 24/24/24/24 px, clear of the 8 px floor; 1 component, figure 100876 px at 26.3 percent of the canvas; subject box height 976 px at 95.3 percent of the canvas height, with 24 px above and below; border ring 100 percent white. Handedness: SKIP, no declared side. The prompt set gate passes: 560 frame prompts checked against their spec with 0 mismatches, 160 derived heads with 0 mismatches",
@@ -107,5 +106,14 @@
   "read": "NERO/docs/MASTER_READS.md, 'Region read: shadow_blade weapon master draw 1'",
   "fit_tool": "NERO/tools/prep_weapon_master.py",
   "gate_tool": "NERO/tools/master_check.py"
+ },
+ "redraw_owed": {
+  "ordered_by": "main, 2026-12-09 4:47 pm",
+  "how_many": "one",
+  "why": "the crown's side is a structural difference from the reference and the block cannot follow the sheet on it",
+  "what_the_next_sheet_must_show": "the horns on the guard's hilt side with the hilt rod passing between them, the blade leaving the guard on the opposite side, stated in the block in those words",
+  "prompt": "NERO/prompts/masters/master_shadow_blade.txt, rebuilt from build_master_prompts.py after the geometric sentence went into weapon_model",
+  "then": "prep, gate with master_check, place as the family master, keep this sheet under its raw's name",
+  "state_of_the_slot": "this sheet stays in the slot until the redraw lands. It passes the fit, the gate and the prompt set, and it fails the block's new crown sentence, so the record says both"
  }
 }

@@ -8,13 +8,13 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `shadow_blade_ref_h
 
 Construction:
 
-> one greatsword, one hand on the hilt with the free hand balancing: one long broad straight blade tapering to a fine point, charcoal-violet steel with a black central fuller and glowing red through the blade body, no teeth or serration, the fuller ending near the tip in a small diamond shape; a broad shield-shaped openwork guard with side wings, black with violet-grey highlights, carrying above it two long horns curving up and inward with a dense crest of shorter curved spikes between them, of varying length and unevenly spaced, a red cross-shaped burst at its centre; a long slender near-black textured hilt rod set in the guard on the side away from the blade, about a fifth of the sword's total length, ending in a small spiked finial
+> one greatsword, one hand on the hilt with the free hand balancing: one long broad straight blade tapering to a fine point, leaving the guard on the side opposite the hilt rod, charcoal-violet steel with a black central fuller and glowing red through the blade body, no teeth or serration, the fuller ending near the tip in a small diamond shape; a broad shield-shaped openwork guard with side wings, black with violet-grey highlights, carrying on its hilt side two long horns sweeping along the hilt rod and curving inward over it, with a dense crest of shorter curved spikes between them, of varying length and unevenly spaced, a red cross-shaped burst at its centre; a long slender near-black textured hilt rod set in the guard on the side away from the blade and passing between the two horns, about a fifth of the sword's total length, ending in a small spiked finial
 
 Colour and glow:
 
 > Charcoal and black steel with violet-grey highlights, and red as the only glow: the red through the blade body, the red cross burst at the guard centre and thin red lines through the guard. No gold, no violet or purple light, no teal, no white metal rim, no aura, no background, no sketch doodles, arrows or handwriting.
 
-Ornament vocabulary, allowed: broad straight blade, black central fuller, small diamond shape near the tip, shield-shaped openwork guard with side wings, two long up-curving horns with shorter spikes between, red cross burst at the guard centre, long slender textured hilt rod, small spiked finial.
+Ornament vocabulary, allowed: broad straight blade, black central fuller, small diamond shape near the tip, shield-shaped openwork guard with side wings, two long horns on the hilt side of the guard, curving inward over the rod, with shorter spikes between, red cross burst at the guard centre, long slender textured hilt rod, small spiked finial.
 
 Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon**, gold, violet or purple light, a short stub grip, a serrated or toothed blade, a curved blade, a second blade, sketch doodles and handwriting from the sheet.
 
@@ -22,10 +22,10 @@ Tier progression (same core construction at every tier; tiers raise material, fi
 only, and the tier wording below is unmeasured: the reference shows one tier):
 
 - **stage 1 (tier 1)**: the sword in dull charcoal with no red through the blade, thin red crosshair lines through the guard, the two horns, the short spikes between. This is what the reference shows for stage 1.
-- **stage 2 (tier 2)**: the blade filled with translucent glowing red, a red openwork crown of about four oval holes above the guard, two tall inward-curving horns, a red cross burst at the guard centre. Shown in the reference.
-- **stage 3 (tier 3)**: the crown wider, the two horns become two large wing blades sweeping up and out at about 45 degrees, diagonal red streaks across the blade face, UNMEASURED how many. Shown in the reference.
+- **stage 2 (tier 2)**: the blade filled with translucent glowing red, a red openwork crown of pierced voids of irregular size on the hilt side of the guard, two tall inward-curving horns, a red cross burst at the guard centre. Shown in the reference.
+- **stage 3 (tier 3)**: the crown wider, the two horns become two large wing blades sweeping outward from the guard at about 45 degrees, diagonal red streaks across the blade face, UNMEASURED how many. Shown in the reference.
 
-Identity test: one broad straight greatsword with an openwork winged guard, two horns or wings rising from it, a long slender hilt rod with a spiked finial and a black fuller is this weapon; a short stubby grip is not, and a curved blade is not.
+Identity test: one broad straight greatsword with an openwork winged guard, two horns or wings on the hilt side of the guard, a long slender hilt rod with a spiked finial and a black fuller is this weapon; a short stubby grip is not, and a curved blade is not.
 
 ## Counts and where each comes from
 

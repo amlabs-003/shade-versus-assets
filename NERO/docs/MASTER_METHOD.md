@@ -877,6 +877,12 @@ who finds the block saying five knows something moved without being recorded.
 
 Where it applies it is written where the count lives, in the block's own count list, not only here.
 
+**When a stated deviation is available at all.** Main's ruling of 2026-12-09, on the shadow_blade crown: a stated
+deviation is fine when the sheet is the only place the difference lives. It is not fine when the block goes on to
+generate eighty frames and five effects from words the sheet contradicts, because then every prompt built from the
+block fights the drawing for good. A difference that reaches generated prompts is a redraw, not a deviation: fix the
+drawing, not the record.
+
 ## A sheet can pass every gate and still come back on a look
 
 The twinblade master of 2026-12-09 passed the fit, the component count, the gate's margins and figure share, and
@@ -894,6 +900,48 @@ the next draw is not asked to guess a proportion: the twinblade block gains a ch
 comes from a measure defined on the reference rather than from an impression. An automatic chain-span measure that
 returns 0.42 of the blade's column height while the eye says 1.7 blade lengths is not a measure yet; it is the
 reason the clause's definition is written down before its number is used.
+
+That clause is **held, not standing**, as of 2026-12-09 4:50 pm: the user called the chain too long, the reference
+measures it long and slack, and main's reading is that a chain pulled tight reads long while a chain hanging in loops
+reads short at the same length. He has asked the user which he means, so the direction is open and no number is in the
+live block, the connector rule or the prompt. The rejected sheet's measurements stay in the block and the record as
+evidence. A number is a direction, and writing one while the direction is being asked for is the same defect as the
+stale prompts above, one step earlier.
+
+## A sentence that is true of the sheet and false of the frames
+
+Twice on 2026-12-09 a block sentence described the delivered sheet correctly and was wrong in every frame prompt that
+carried it. The first was the twinblade's chain length, quoted off the sheet as a span the frames do not have. The
+second was the shadow_blade hilt, written as "running straight down from the bottom of the guard": true of an upright
+master, false of a sword held at every angle, and that one sentence sits in eighty frame prompts.
+
+The rule that comes out of it is about what a part's position is stated against. A block sentence may name the page
+only when the page is fixed, and for a weapon it is not: the same sentence goes to a master drawn upright and to
+eighty frames where the weapon is overhead, across the body, or pointing down at the ground. So a part's position is
+stated against another part of the object, never against the page: "set in the guard on the side away from the blade",
+"the horns on the guard's hilt side with the hilt rod passing between them, the blade leaving on the opposite side".
+Those are true in any pose and they still describe the master, which is the point.
+
+Where the pose itself matters, it belongs in the master prompt's own composition clause, which is per family and is
+read by one draw, not in the object's description, which is read by eighty frames and five effects.
+
+## A ruling is not finished until the prompts built from it are rebuilt
+
+The block and the builder can disagree, and nothing in the tree fails when they do. The block is a document a person
+edits; the frame, effect and showcase prompts are files a builder writes from `weapon_model` and the manifests. A
+ruling that changes one and not the other leaves the generated prompts stating the thing that was just overruled, in
+the same voice, with no marker on them.
+
+Two instances on 2026-12-09, both found only because a rebuild happened to run: the void_spear block moved to four
+lotus blooms and the family's effects and showcase prompts went on saying five, because the earlier rebuild covered
+the frames and stopped there; the twinblade colour clause settled the grip as lilac cord over a dark core and the
+effects prompts went on saying "purple-wrapped grips over a violet-blue core". Both were live text a lane could have
+drawn from, and neither was a defect in any one file: it is a property of having two places where one fact lives.
+
+So a ruling that changes a weapon's words is not closed until the rebuild has run and its own value check has passed,
+and the commit says which files were rebuilt. The builder's final check (`check_prompt_numbers.check_all`) is what
+makes that cheap: it refuses to finish while a frame prompt disagrees with its spec. It does not cover the effects and
+showcase prompts, which is why those are the two that drifted.
 
 ## A rule that names its own exemptions and prints them every run cannot quietly grow a third one
 
