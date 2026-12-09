@@ -33,6 +33,7 @@ composer length is read back and must be about 4900 characters, and only then is
 | family | row | frames | raws | state |
 | --- | --- | --- | --- | --- |
 | shadow_blade | JUMP | 6 of 6 | `NERO/raws/shadow_blade/JUMP/01..06_raw.webp` and `.png` | drawn, not yet pasted or judged |
+| shadow_blade | FALL | 4 of 4 | `NERO/raws/shadow_blade/FALL/01..04_raw.webp` and `.png` | drawn, not yet pasted or judged |
 
 Every frame came back 1600x1600, RGB, no alpha channel: the background is white and has to be keyed
 before the frame can be pasted into a strip.
