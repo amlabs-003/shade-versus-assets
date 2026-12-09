@@ -1,0 +1,66 @@
+{
+ "family": "void_spear",
+ "row": "void_spear/VICTORY",
+ "frames_count": 6,
+ "what": "pasted cell measurements for the six frames of the victory",
+ "coordinate_system": "pasted cell pixels, 1024 per cell, origin top left",
+ "placement": "grounded build. Content heights 942 to 949 px, the ceiling the builder allows above the 968 px baseline inside its 20 px margin; the first draw was refused at paste for 954 to 968 px",
+ "frames": [
+  {
+   "frame": "01",
+   "sole_y": 967,
+   "crown_y": 29,
+   "content_w": 592,
+   "content_h": 939,
+   "mass_px": 161303,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "02",
+   "sole_y": 968,
+   "crown_y": 28,
+   "content_w": 618,
+   "content_h": 941,
+   "mass_px": 169919,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "03",
+   "sole_y": 968,
+   "crown_y": 29,
+   "content_w": 654,
+   "content_h": 940,
+   "mass_px": 166231,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "04",
+   "sole_y": 967,
+   "crown_y": 26,
+   "content_w": 566,
+   "content_h": 942,
+   "mass_px": 157784,
+   "components_ge_40px": 2
+  },
+  {
+   "frame": "05",
+   "sole_y": 968,
+   "crown_y": 23,
+   "content_w": 715,
+   "content_h": 946,
+   "mass_px": 187792,
+   "components_ge_40px": 1
+  },
+  {
+   "frame": "06",
+   "sole_y": 967,
+   "crown_y": 25,
+   "content_w": 676,
+   "content_h": 943,
+   "mass_px": 187581,
+   "components_ge_40px": 1
+  }
+ ],
+ "clip_gate_at_paste": 0,
+ "limits": "NERO/docs/CLASS_LIMITS.md victory: hips and legs step 0.08 of figure height, hips reversals 1, feet planted so the slide is gated at a quarter of the row's foot length"
+}

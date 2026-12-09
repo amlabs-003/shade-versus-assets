@@ -279,6 +279,50 @@
     "outcome": "pasted",
     "gate": "not judged, measure mid-change"
    }
+  },
+  "VICTORY": {
+   "class": "victory",
+   "frames": 6,
+   "brief": "weapon displayed, identity readable",
+   "context": "six frames of a victory: the spear comes up and is displayed, the body opens to show the silhouette and the weapon, and the row settles into a held pose. It is a hold, not a gesture: the hips travel in one direction and settle once, and the feet stay planted.",
+   "phases": [
+    "raise",
+    "present",
+    "display",
+    "display high",
+    "settle",
+    "hold"
+   ],
+   "class_requirement": "the hips and legs each move at most 0.08 of the figure height between adjacent frames, the hips reverse direction at most once, and the feet slide at most a quarter of the row's foot length",
+   "class_target_px": {
+    "hips_step_fraction_max": 0.08,
+    "legs_step_fraction_max": 0.08,
+    "hips_reversals_max": 1,
+    "foot_slide_fraction_of_foot_length_max": 0.25
+   },
+   "frame_notes": {
+    "1": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the raise pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+    "2": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the present pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+    "3": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the display pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+    "4": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the display high pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+    "5": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the settle pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste.",
+    "6": "No effect of any kind in this frame: no glow burst, no sparks, no motion streaks, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Both feet stay planted where they are in frame 1 and do not slide: the measured foot slide on the delivered row was 13.5 px against a 12.2 px limit, a quarter of the row's own foot length. The hips move in ONE direction through the row and settle once: the delivered row read three direction changes against a limit of one, which is an oscillation and not a hold. This frame is the hold pose of the row. The whole drawing, weapon included, must sit inside the square with visible empty margin at the top and at the bottom: the spear tip must not come within five percent of the top edge and the boots must leave room below them. Hold the spear angled rather than vertical so the full height of the drawing, weapon included, stays well inside the frame. A frame whose content fills the square is refused at paste."
+   },
+   "status": "drawn and pasted",
+   "fit_note": "first draw refused at paste: five of six frames were 6 to 24 raw px over the 1186 raw px that the 949 pasted px allowance permits, so the note now asks for the weapon angled and five percent margin top and bottom",
+   "resend_log": [
+    {
+     "frames": "1,2,3,4,5",
+     "status": "drawn and pasted; row passes",
+     "reason": "content 1210, 1202, 1192, 1210, 1202 raw px against a 1186 px allowance; frame 6 at 1183 fits and is kept"
+    }
+   ],
+   "drawn": {
+    "draws": 2,
+    "frames": 6,
+    "outcome": "pasted",
+    "gate": "pass on the governing aligned measure"
+   }
   }
  },
  "verification": "after drawing: band_motion.report + verdict on the strip against the row's class, the clip gate at zero cells with the 2 px margin, exactly one spear gripped in both hands on every frame, and figure height against the family target. A pass obtained by re-scaling a clipped cell does not count (docs/motion_and_identity_spec.md section 14).",

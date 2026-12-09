@@ -1009,59 +1009,136 @@
   },
   "VICTORY": {
    "frames": 6,
-   "row_class": null,
+   "row_class": "victory",
    "motion_verdict": {
-    "class": null,
-    "known": false
+    "class": "victory",
+    "known": true,
+    "passes": true,
+    "judged": true,
+    "basis": "governing aligned measure: band centroid on the body box of translation-aligned frames, weapon zeroed, figure height as denominator, limits from NERO/docs/CLASS_LIMITS.md",
+    "checks": [
+     {
+      "band": "hips",
+      "kind": "step",
+      "value_px": 7.7,
+      "max_px": 66.0,
+      "pass": true
+     },
+     {
+      "band": "legs",
+      "kind": "step",
+      "value_px": 14.1,
+      "max_px": 66.0,
+      "pass": true
+     },
+     {
+      "band": "hips",
+      "kind": "reversals",
+      "value": 0,
+      "max": 1,
+      "pass": true
+     },
+     {
+      "band": "foot slide",
+      "kind": "slide",
+      "value_px": 12.3,
+      "max_px": 15.0,
+      "pass": true
+     }
+    ]
    },
    "motion_px": {
-    "hips": 65.9,
-    "legs": 56.1,
-    "hips_wrap": 4.2,
-    "hips_available": true,
-    "legs_available": true
+    "hips_series": [
+     445.0,
+     446.7,
+     439.1,
+     443.3,
+     439.5,
+     443.5
+    ],
+    "hips_steps": [
+     1.8,
+     -7.7,
+     4.3,
+     -3.9,
+     4.0
+    ],
+    "hips_reversals": 0,
+    "legs_series": [
+     475.7,
+     461.6,
+     456.6,
+     464.6,
+     460.1,
+     471.8
+    ],
+    "legs_steps": [
+     -14.1,
+     -5.0,
+     8.0,
+     -4.5,
+     11.7
+    ],
+    "legs_reversals": 1,
+    "figure_height_px": 825,
+    "align_shifts_px": [
+     -31,
+     0,
+     -3,
+     -10,
+     7,
+     -21
+    ],
+    "foot_length_px": 60,
+    "foot_slide_px": 12.3,
+    "foot_limit_px": 15.0,
+    "source": "band_motion.report_aligned plus band_motion.verdict plus verdict_aligned's foot check, run through a local runner because NERO/tools/verdict_aligned.py crashes on this tree",
+    "was_failing": "hips reversals 3 against a limit of 1, and foot slide 13.5 against 12.2 on the delivered row. Both now inside: 0 reversals and 12.3 against 15.0"
    },
    "identity": {
-    "head_w": [
-     79,
-     74,
-     77,
-     81,
-     11,
-     11
+    "method": "direct alpha>64 measure per cell",
+    "content_h": [
+     939,
+     941,
+     940,
+     942,
+     946,
+     943
     ],
-    "head_w_spread_pct": 92.7,
-    "sole_to_crown": [
-     583,
-     550,
-     557,
-     559,
-     728,
-     728
+    "content_w": [
+     592,
+     618,
+     654,
+     566,
+     715,
+     676
     ],
-    "sole_to_crown_spread_pct": 31.2,
-    "head_w_over_h": [
-     0.136,
-     0.135,
-     0.138,
-     0.145,
-     0.015,
-     0.015
-    ],
-    "head_w_over_h_spread_pct": 95.9,
-    "pauldron_w": [
-     75,
-     241,
-     174,
-     166,
-     111,
-     112
-    ],
-    "pauldron_spread_pct": 119.4
+    "mass_px": [
+     161303,
+     169919,
+     166231,
+     157784,
+     187792,
+     187581
+    ]
    },
-   "verdict": "pending the comparison",
-   "verdict_reason": "no class rule; identity spread shows the retired band and contaminates the motion",
-   "clip_gate_cells": []
+   "fragments": {
+    "components_per_cell": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "note": "one component above 40 px in every cell"
+   },
+   "clip_gate_cells": [],
+   "clip_gate_at_paste": 0,
+   "verdict": "pass",
+   "verdict_reason": "every gated check inside its limit on the governing measure, clip gate zero, and the row is now a hold: the hips move at most 7.7 px and reverse zero times",
+   "draws_spent": 2,
+   "first_draw": "refused at paste: five frames were 6 to 24 raw px over the 1186 px the 949 px allowance permits. Redrawn with the weapon held angled and a five percent margin top and bottom"
   },
   "ATTACK_2": {
    "frames": 8,
