@@ -7,7 +7,7 @@ additive blend, 10 frames, 1024x1024 canvas. The layer composites OVER the weapo
 never replace or hide the weapon geometry: keep the area where the shaft, haft or blade sits clear
 enough that the weapon still reads, and put the brightness beside it rather than on top of it.
 
-Weapon it belongs to: Shadow Blade, charcoal and black steel, black ornament on the guard, red glowing fissures through the blade body, a red-glowing fuller, and a red core in the centre of the guard
+Weapon it belongs to: Shadow Blade, charcoal-violet and black steel with a black central fuller and glowing red through the blade body, a broad shield-shaped openwork guard with side wings in black with violet-grey highlights carrying above it two long horns curving up and inward with about four shorter spikes between them, a red cross-shaped burst at the guard centre, a long slender near-black textured hilt rod rising from the top of the guard, about a fifth of the sword's length, ending in a small spiked finial, and a straight blade with no teeth
 
 Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
 Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.

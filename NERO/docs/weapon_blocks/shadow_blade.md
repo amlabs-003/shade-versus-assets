@@ -1,76 +1,40 @@
 # Weapon prompt block, Shadow Blade
 
-Written from `NERO/reference/weapons/w_shadow_blade.jpg`, which `NERO/reference/README.md` names as the
-authority for construction, plate shapes, glow colour and ornament. It also names this file as the tier
-progression model for every family: one weapon drawn at three stages, same core construction, growing mass
-and detail, restrained effect escalation. For this family the three stages are the three tiers.
-
-Status: draft for main's review. Not wired into `NERO/tools/nero_data.py` yet.
-
-## What the reference shows, read off the image
-
-- **One greatsword**, drawn three times, small to massive. Not a pair.
-- **Blade**: long, broad and straight, tapering to a fine point, with a diamond section and a central fuller
-  running most of its length; diamond-shaped inlays sit along the fuller. In stage 2 and 3 the blade body
-  carries **red glowing fissures**, like cracks lit from inside, and the fuller glows red.
-- **Guard**: an elaborate swept guard, horned and winged, built of curved spikes that flare up and out on
-  both sides, with a crown-like mass at the ricasso above it. Stage 1 is dark charcoal with black ornament;
-  stages 2 and 3 go black-red with a red glow inside the guard's throat.
-- **Grip and hilt**: a **short** dark grip for one hand, a **spiked** pommel, and a slender spiked finial
-  rising above the guard.
-- **Guard centre**: the guard carries a **red core** in its centre, the brightest point of the hilt in the
-  later stages.
-- **Colour**: charcoal and black steel, black ornament, and **red** as the only glow: red fissures in the
-  blade, red inside the guard. There is no gold, no violet, no teal and no white metal rim.
-- **Atmosphere on the sheet**: a grey backdrop, sketch arrows between the three stages, and small doodles in
-  the corners. None of that enters a frame.
+Written from the region-by-region read of `w_shadow_blade.jpg` in `NERO/docs/REFERENCE_READS.md` (section
+"shadow_blade, read region by region"), not from a description. Every count below traces to a line in that read; a count the read
+marks UNSETTLED is marked UNMEASURED here. Crops and method: `shadow_blade_ref_hilts_crop.png` and `shadow_blade_ref_blades_crop.png` in this folder, 2x, read by eye.
 
 ## The block
 
 Construction:
 
-> one greatsword: a long broad straight blade tapering to a fine point, diamond section with a central
-> fuller running most of its length and diamond-shaped inlays along the fuller; an elaborate swept guard of
-> curved horns and wings flaring up and out on both sides, with a crown-like mass at the ricasso above it;
-> a short dark grip for one hand, a spiked pommel, and a slender spiked finial rising above the guard, with
-> a red core in the centre of the guard
+> one greatsword, one hand on the hilt with the free hand balancing: one long broad straight blade tapering to a fine point, charcoal-violet steel with a black central fuller and glowing red through the blade body, no teeth or serration, the fuller ending near the tip in a small diamond shape; a broad shield-shaped openwork guard with side wings, black with violet-grey highlights, carrying above it two long horns curving up and inward with about four shorter spikes between them, a red cross-shaped burst at its centre; a long slender near-black textured hilt rod rising straight from the top of the guard, about a fifth of the sword's total length, ending in a small spiked finial
 
 Colour and glow:
 
-> Charcoal and black steel with black ornament on the guard. The only light is **red**: glowing red
-> fissures through the blade body, a red-glowing fuller, and a red glow inside the guard's throat. There is
-> no gold, no violet, no teal, no white metal rim, no aura, no background, no sketch marks and no cast
-> light.
+> Charcoal and black steel with violet-grey highlights, and red as the only glow: the red through the blade body, the red cross burst at the guard centre and thin red lines through the guard. No gold, no violet or purple light, no teal, no white metal rim, no aura, no background, no sketch doodles, arrows or handwriting.
 
-Ornament vocabulary, allowed: horned and winged swept guard with a red core in its centre, crown mass at the
-ricasso, diamond inlays along the fuller, red glowing fissures in the blade, spiked hilt finial, spiked
-pommel.
+Ornament vocabulary, allowed: broad straight blade, black central fuller, small diamond shape near the tip, shield-shaped openwork guard with side wings, two long up-curving horns with shorter spikes between, red cross burst at the guard centre, long slender textured hilt rod, small spiked finial.
 
-Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon** (that is the
-armour's language and the model reaches for it by default), violet or teal light, a second glow colour
-besides red, a second blade, a cross guard of straight bars, wrapped cord grips, chains, ribbons.
+Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon**, gold, violet or purple light, a short stub grip, a serrated or toothed blade, a curved blade, a second blade, sketch doodles and handwriting from the sheet.
 
-Tier progression, read straight off the reference's three stages:
+Tier progression (same core construction at every tier; tiers raise material, finish and restrained effect
+only, and the tier wording below is unmeasured: the reference shows one tier):
 
-- **tier 1**: the smallest stage: narrow blade, dark charcoal guard with black ornament and no glow, plain
-  diamond inlays, a simple finial, a plain spiked pommel.
-- **tier 2**: the middle stage: broader blade, horned guard with a red glow in its throat, red fissures
-  beginning in the blade, fuller glowing red, diamond inlays.
-- **tier 3**: the largest stage: broadest blade, dense horned and winged guard in black-red with the red
-  core burning in its centre, red fissures across the whole blade body, red fuller, crown mass at the
-  ricasso, full spiked finial.
+- **stage 1 (tier 1)**: the sword in dull charcoal with no red through the blade, thin red crosshair lines through the guard, the two horns, the short spikes between. This is what the reference shows for stage 1.
+- **stage 2 (tier 2)**: the blade filled with translucent glowing red, a red openwork crown of about four oval holes above the guard, two tall inward-curving horns, a red cross burst at the guard centre. Shown in the reference.
+- **stage 3 (tier 3)**: the crown wider, the two horns become two large wing blades sweeping up and out at about 45 degrees, diagonal red streaks across the blade face, UNMEASURED how many. Shown in the reference.
 
-Identity test: one broad straight greatsword with a horned winged guard and red fissures is this weapon; a
-slender sabre is not, a pair is not, and a blade with gold veins is a different family's weapon.
+Identity test: one broad straight greatsword with an openwork winged guard, two horns or wings rising from it, a long slender hilt rod with a spiked finial and a black fuller is this weapon; a short stubby grip is not, and a curved blade is not.
 
-## What has to change in the manifest
+## Counts and where each comes from
 
-- `construction` says "straight slightly tapered blade, short crossguard, wrapped grip, plain pommel". The
-  guard is not short and not a cross: it is a swept horned wing structure with a crown mass and a red core
-  in its centre, the pommel is spiked with a finial, and the grip is short for one hand. Replace from the block.
-- Tier summaries name "matte dark steel, plain iron fittings" for tier 1, which loses the guard, and later
-  tiers need the red fissures named rather than left implicit.
-- `class` and `hands` are right: one hand on the grip, sword class, reach 620.
+- Horns, two long ones (stage 1 and 2), becoming two wing blades in stage 3: read, "Crown or socket".
+- Short spikes between the horns in stage 1, about four, UNSETTLED beyond "about four".
+- Oval holes in the stage 2 crown, about four, plus one central diamond: read, "Crown or socket", UNSETTLED beyond "about four".
+- Fuller diamond near the tip, one or two, UNSETTLED which.
+- Hilt rod: one, long and slender, about a fifth of the sword's total length (measured 155 px of 690 on stage 1): read, "Haft". The old block said "a short dark grip"; the measured rod is long and the old wording was wrong. A one-hand grip on that rod is the manifest's own holding rule, not read off the picture, and is UNMEASURED.
+- Diagonal red streaks in stage 3, UNSETTLED how many.
 
 ## Why gold on the armour is not a contradiction
 

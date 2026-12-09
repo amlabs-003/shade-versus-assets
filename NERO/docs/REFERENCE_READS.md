@@ -147,3 +147,58 @@ beside the block: `doom_axe_ref_head_crop.png` (source rows 0 to 560) and `doom_
 - **Glow.** Teal-cyan: the flame on the outer edge, the pale cyan-white edge band, the right-wing flame,
   the low wisps, and the cyan butt gem. Blue scrollwork on the blade face is paint, not glow.
 
+## shadow_blade, read region by region
+
+Read 2026-12-09 on `w_shadow_blade.jpg` (736x826) at 2x, crops saved beside the block:
+`NERO/docs/weapon_blocks/shadow_blade_ref_hilts_crop.png` (source box 20,20 to 740,430) and
+`shadow_blade_ref_blades_crop.png` (source box 20,380 to 740,810). The sheet shows one greatsword three
+times, stage 1 left, stage 2 centre, stage 3 right, with sketch doodles, arrows and handwriting on a grey
+ground; those are not weapon. Held point down in the sheet: the blade runs to the bottom, the hilt rises.
+
+- **Blade or head.** One long broad straight blade tapering to a fine point, stage 1 dull charcoal-violet
+  steel with a black central fuller, stages 2 and 3 filled with translucent glowing red with the fuller
+  still black. Stage 3 carries diagonal red streaks across the blade face, UNSETTLED how many.
+- **Spine or edge.** Straight edges, no teeth or serration. Near the tip the fuller ends in one or two
+  small diamond shapes, UNSETTLED which.
+- **Crown or socket (the guard).** A broad shield-shaped openwork guard with side wings, black with
+  violet-grey highlights, narrowing into the blade. Above it, in stage 1, two long horns curve up and
+  inward from the outer sides with about four shorter spikes between; in stage 2 an openwork red crown
+  with about four oval holes and a central diamond sits above the guard, with two tall inward-curving horns;
+  in stage 3 the crown is wider and the two horns have become two large wing blades sweeping up and out at
+  roughly 45 degrees. A red cross-shaped burst sits at the guard centre in stages 2 and 3; stage 1 has
+  thin red crosshair lines through the guard instead.
+- **Haft, top to bottom (grip and pommel).** A long slender near-black textured rod rises straight from the
+  top of the guard, about a fifth of the sword's total length, ending in a small spiked finial. It is a
+  hilt held in one or two hands, not a short grip: measured on stage 1 at about 155 px of a 690 px sword.
+- **Ferrule or butt.** The spiked finial at the top end of the rod: stage 1 a small spearhead with two side
+  flares, stage 2 a red-tipped spike, stage 3 a black spike.
+- **Chains.** None.
+- **Pendants.** None.
+- **Ribbons.** None.
+- **Glow.** Red only: the translucent blade body, the fuller edges, the crown lattice, the guard burst.
+
+## twin_fangs, read region by region
+
+Read 2026-12-09 on `w_twin_fangs.jpg` (615x1066) at 3x on the left dagger's handle, crop saved beside the
+block: `twin_fangs_ref_handle_crop.png` (source box 100,50 to 420,480). The sheet shows two daggers on a
+dark grey-green ground; the ground is not weapon.
+
+- **Blade or head.** Each blade is S-shaped, a double curve: a broad white-hot blade with a pale core,
+  an orange-yellow flame band along its edges and a sharp point. It is not a single deep belly curve with a
+  hooked tip.
+- **Spine or edge.** Flame licks a few places off the edge and at the point, a handful of small tongues,
+  UNSETTLED how many.
+- **Crown or socket (guard).** At the blade base a round gold boss holding one large swirled blue cabochon,
+  with a flared gold guard curl sweeping up beside it and one small gold spur pointing away from the blade.
+  Gold scroll engraving creeps a short way onto the blade base.
+- **Haft, top to bottom (handle).** A gold filigree handle curved like a crescent, with about eight small
+  blue enamel panels set in the scrollwork, UNSETTLED beyond "several".
+- **Ferrule or butt.** The handle ends in a gold beast or bird head with a small crest and one blue eye.
+  The cabochon is at the blade base, not at the pommel.
+- **Chains.** None.
+- **Pendants.** None.
+- **Ribbons.** None.
+- **Glow.** White-orange-yellow flame on the blades. The gold is metal, lit warm; the blue is enamel and one
+  cabochon. The two daggers are the same dagger, the second turned half a way round, so one blade points
+  up and the other down; they are not left-right mirrors.
+

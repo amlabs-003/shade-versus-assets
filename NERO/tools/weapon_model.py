@@ -31,9 +31,13 @@ FAMILIES = {
         objects=[dict(name="greatsword", mount="haft", hands=1)],
         connector=None,
         glow="red",
-        grip="one hand on the short grip, the free hand balances and defends",
-        finish=("charcoal and black steel, black ornament on the guard, red glowing fissures through the "
-                "blade body, a red-glowing fuller, and a red core in the centre of the guard"),
+        grip="one hand on the long slender hilt rod, the free hand balances and defends",
+        finish=("charcoal-violet and black steel with a black central fuller and glowing red through the blade "
+                "body, a broad shield-shaped openwork guard with side wings in black with violet-grey "
+                "highlights carrying above it two long horns curving up and inward with about four shorter "
+                "spikes between them, a red cross-shaped burst at the guard centre, a long slender "
+                "near-black textured hilt rod rising from the top of the guard, about a fifth of the "
+                "sword's length, ending in a small spiked finial, and a straight blade with no teeth"),
         identity="one broad straight greatsword with a horned winged guard and red fissures",
         negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red"],
     ),
@@ -42,10 +46,13 @@ FAMILIES = {
         connector=None,
         glow="orange flame",
         grip="one dagger in each hand, each hand on its own grip",
-        finish=("two mirrored single-edged flame blades, white-hot at the core with an orange flame edge, "
-                "gilt scrollwork handles with a beast head at the top end, a deep blue cabochon in a round "
-                "gold boss at the pommel"),
-        identity="two mirrored flame daggers with gilt scrollwork and a blue cabochon",
+        finish=("two matched daggers, the same dagger twice with the second turned half a way round, each an "
+                "S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame "
+                "band along its edges, a round gold boss at the blade base holding one large swirled blue "
+                "cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on "
+                "the blade base, a crescent-curved gold filigree handle with about eight small blue enamel "
+                "panels, and a gold beast or bird head with one blue eye at the handle end"),
+        identity="two S-shaped flame daggers with gilt crescent handles and a blue cabochon at the blade base",
         negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a glowing vein)",
                    "red, violet or teal light", "a third blade", "wrapped cord grips"],
     ),
