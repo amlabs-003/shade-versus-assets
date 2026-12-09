@@ -92,14 +92,12 @@ FAMILIES = {
         glow="red",
         grip="both hands on the haft, a forearm apart",
         finish=("a black scythe blade with red veining and a bright red cutting edge along the inner curve, "
-                "a top edge carrying sparse long thin backward-swept barbs of clearly varying length, "
-                "larger ones with smaller ones between them, unevenly spaced with smooth stretches of bare "
-                "edge between them, the longest near the blade root and shorter toward the tip, none longer "
-                "than the blade's width at the station it grows from, denser round the white specular star "
-                "flash at mid-blade, and the barbs at mid-blade are the same barbs as the rest of the top "
-                "edge, every one of them continuous with the blade's back edge and growing out of it, no "
-                "barb growing out of the flash itself, with the white specular star flash lying on the "
-                "blade surface "
+                "a top edge carrying thin backward-swept barbs of varying length, a third to a half of the "
+                "blade's width at the station each one grows from, the longest near the blade root and "
+                "shorter toward the tip, unevenly spaced with smooth stretches of bare edge between them, "
+                "denser round the white specular star flash at mid-blade, every one of them continuous with "
+                "the blade's back edge and growing out of it, no barb growing out of the flash, with the "
+                "white specular star flash lying on the blade surface "
                 "as a highlight, never a burst, a hub or a starburst, and never separating any part of the "
                 "blade from the blade, "
                 "a four-pointed bright red star core at the blade root, the same star the pendants use, "
@@ -112,13 +110,13 @@ FAMILIES = {
                 "the left horn ending in a small spiked star, two long strands, left and centre, each "
                 "ending in the large pendant, a right-hand strand carrying two small star ornaments along "
                 "its length and ending in a point, and a lower right strand ending in a small star, every "
-                "chain attached to the weapon, torn crimson ribbons that begin at the crown and wrap the "
-                "haft, torn and still, a dark haft carrying five spiked star clusters with glowing red "
-                "cores spaced roughly a hand apart down its length, the lowest at the butt with a "
-                "tapering point below it as the ferrule, one torn crimson ribbon running between each "
-                "pair of clusters down the whole shaft, so the five clusters are strung on that one "
-                "ribbon and it shows in every gap between them, with no gold, bronze or cream veining "
-                "or etching on it"),
+                "chain attached to the weapon, five spiked star clusters on the haft, five and no fewer, "
+                "one at the butt, spaced roughly a hand apart down its length with glowing red cores and a "
+                "tapering point below the lowest as the ferrule, torn crimson ribbons that begin at the "
+                "crown and wrap the haft, torn and still, a dark haft under them, one torn crimson ribbon "
+                "running between each pair of clusters down the whole shaft, so the five clusters are "
+                "strung on that one ribbon and it shows in every gap between them, with no gold, bronze "
+                "or cream veining or etching on it"),
         identity="one deep-curved scythe with a barbed spine, chains and crimson ribbons",
         negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade",
                    "an even comb of evenly spaced teeth of similar size", "a dense row of small teeth",

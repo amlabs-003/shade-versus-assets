@@ -62,25 +62,49 @@ has not held.
 Wording note: the anchor says running, not streaming, because this block already forbids the ribbons
 "streaming or lifted as if in motion" and the two words would argue in the same prompt.
 
+## Removal works and addition does not (learned across the soul_reaper draws, 2026-12-09)
+
+The prompts for this family run to about 10700 characters. What moved a drawing was never a clause added
+to it:
+
+- deleting "radiating around the flash" from the spine stopped the hub with detached spikes;
+- deleting the hub reading itself, once, stopped it coming back;
+- adding the handedness sentence worked, but only because it stated a fact about the frame ("the blade
+  sweeps to the right of the figure") rather than a constraint on the drawing.
+
+What did nothing, or made things worse:
+
+- the generous margin clause, which the model ignored;
+- the 102 px quantity clause;
+- the bare count of five clusters, which came back as four twice;
+- and the word "long" in the spine, which survived three rewrites of the sentence around it and produced
+  barbs two to three blade widths out. A cap three clauses later did not hold against it.
+
+So: a prompt this long does not follow its own later clauses, and the earliest strong word wins. When a
+feature comes back wrong, the first move is to find the strong word that invited it and delete it, not to
+add a limit further down. A proportion stated at the front of the sentence holds; the same proportion
+stated at the end as a cap does not. And a count gets its negative at the same moment it is stated, in
+front of it, not later in the sentence.
+
 ## The block
 
 Construction:
 
 > a long-handled scythe: one deep single-curved blade tapering to a fine point, black at the spine with
 > red veining across the face and a bright red cutting edge along the inner curve; a top edge carrying
-> sparse long thin backward-swept barbs of clearly varying length, larger ones with smaller ones between
-> them, unevenly spaced with smooth stretches of bare edge between them, the longest near the blade root
-> and shorter toward the tip, none longer than the blade's width at the station it grows from, denser
-> round the white specular star flash at mid-blade, every one of them continuous with the back edge and
-> none growing out of the flash itself, and never an even comb of evenly spaced teeth of similar size; at the blade root a four-pointed bright red star core, the same star the pendants use, with one very
+> thin backward-swept barbs of varying length, a third to a half of the blade's width at the station each
+> one grows from, the longest near the blade root and shorter toward the tip, unevenly spaced with
+> smooth stretches of bare edge between them, denser round the white specular star flash at mid-blade,
+> every one of them continuous with the back edge and growing out of it, no barb growing out of the
+> flash, and never an even comb of evenly spaced teeth of similar size; at the blade root a four-pointed bright red star core, the same star the pendants use, with one very
 > long thin spike sweeping up and away from it, several short spikes round the core, and two crescent
 > counter-blades both on the left of the socket, one large hook below and one smaller hook above it; five
 > thin dark chain strands hanging from the crown, every pendant a four-pointed spiked star with a ring
 > link above and a long tapering spike below, no dagger and no cross; torn crimson ribbons that begin at
 > the crown and hang from it behind the blade as well as running along and across the haft, torn and
-> still, never streaming or lifted as if in motion; a near-black haft carrying five spiked star clusters
-> with glowing red cores spaced roughly a hand apart down its length, the lowest at the butt with a
-> tapering point below it as the ferrule, one torn crimson ribbon running between each pair of
+> still, never streaming or lifted as if in motion; five spiked star clusters on the haft, five and no
+> fewer, one at the butt, spaced roughly a hand apart down its length with glowing red cores and a
+> tapering point below the lowest as the ferrule, one torn crimson ribbon running between each pair of
 > clusters down the whole shaft, so the five clusters are strung on that one ribbon and it shows in
 > every gap between them; no gold, bronze or cream veining or etching anywhere on it
 
