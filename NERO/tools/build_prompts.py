@@ -306,10 +306,17 @@ prompts cannot drift from the contracts they serve.
   from `weapon_manifest.json`, drawn to composite over the weapon without hiding it.
 - `frames/<family>/<ANIMATION>_f<NN>.txt` - one prompt per frame, 80 per family, for the four families
   with no art yet: Doom Axe, War Hammer, War Claws, Twinblade. 320 files.
-- `compact/frames/<family>/<ANIMATION>_f<NN>.txt` - the same 320 frames under the 1,550-character limit,
-  for an image surface whose composer cannot take the full prompt. Built from the full prompt files by
+- `compact/frames/<family>/<ANIMATION>_f<NN>.txt` - the same frames under the composer's 1,812-character
+  limit, for an image surface that cannot take the full prompt. Built from the full prompt files by
   `tools/build_prompts_compact.py`, which parses each frame's LIMB SPEC line instead of recomputing it,
   so the two cannot disagree; `tools/check_prompt_numbers.py` fails if one does.
+
+  Twinblade has no compact set, and that is a decision rather than an omission. A twinblade frame cannot
+  be said inside 1,812 characters without dropping a count, a colour or a part name: the two-object spec
+  and the weapon sentence together need about 240 more than the composer allows, so the builder refuses
+  instead of trimming a property away, and the set was deleted rather than left as a copy of superseded
+  prompts. It would get one if the composer's limit rose above roughly 2,070 characters, or if a frame's
+  prompt were split across two sends; neither is worth the cost to serve one family of eight.
 
 Two rules are baked into every file because both cost a day to rediscover:
 
