@@ -23,9 +23,12 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 from key_and_validate import key_out, despill  # same keyer the stills use
+import limb_spec
 
-FRAME = 1024
-BASELINE = 968
+# One copy of the cell's numbers: the frame prompts state them and this paste enforces them, so a prompt
+# and a paste that disagree about the ceiling is now impossible rather than a defect waiting to happen.
+FRAME = limb_spec.CANVAS_PX
+BASELINE = limb_spec.SOLE_Y
 # The sole band used by --anchor sole: the deepest share of the content height whose alpha centroid is
 # the horizontal anchor. Five percent of a 1500 px figure is 75 px, the boots and nothing else of mass.
 SOLE_BAND_FRACTION = 0.05
@@ -86,13 +89,26 @@ def airborne_for(anim, family=None, asked=False):
             f"animation class says {derived}. Airborne is derived, not chosen per row.")
     return derived
 
-CHAR_H = 900
+CHAR_H = limb_spec.STANDING_FIGURE_PX
 ALPHA_MIN = 24
 # The margin is headroom for the effects layer and it is also what keeps a frame off the
 # cell edge. The old width fit was (FRAME - 2) over the widest frame, which lands the
 # content at x=1..1023: inside a 2 px test while filling the cell completely, so every
 # frame that hit the width cap was clipped on both edges by construction.
-MARGIN = 20
+MARGIN = limb_spec.TOP_MARGIN_PX
+
+
+def assert_content_fits(family, anim, frame_no, h, scale):
+    """A drawn frame taller than the ceiling is refused here, with the amount it is over, rather than
+    squeezed in. The prompt forbids it and this is where it is measured, so the lane hears the number the
+    prompt stated rather than a story about the ground line."""
+    ceiling = limb_spec.CONTENT_CEILING_PX
+    if h > ceiling:
+        raise SystemExit(
+            f"refusing to write {family} {anim}: frame {frame_no} measures {h} px of content at scale "
+            f"{scale:.3f} and the ceiling is {ceiling} px, {h - ceiling} px over. The prompt asks for the "
+            f"content to stay at least {limb_spec.TOP_MARGIN_PX} px below the top edge of the "
+            f"{limb_spec.CANVAS_PX} canvas; redraw the frame, do not paste it.")
 
 
 def fits_cell(w, left):
@@ -387,6 +403,7 @@ def main():
             left = int(round(FRAME / 2 - _ax)) + sole_shift
         else:
             left = FRAME // 2 - w // 2
+        assert_content_fits(a.family, a.anim, i + 1, h, scale)
         if bottom - h + 1 < MARGIN:
             # A frame this tall cannot sit above the baseline inside the margin. The old code clamped
             # top to MARGIN and let the content hang below the ground line, which reads as a

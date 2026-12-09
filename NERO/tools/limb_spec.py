@@ -736,6 +736,11 @@ SOLE_Y = 968
 TOP_MARGIN_PX = 20
 CONTENT_CEILING_PX = SOLE_Y - TOP_MARGIN_PX      # 948
 STANDING_FIGURE_PX = 900
+# A figure height in px does not bind a model that fits the content to the frame and gives the figure what
+# is left, so the prompt also states the margin as a share of the canvas, which it can honour. The px
+# number stays and wins where the two disagree, because px is what the paste measures.
+BAND_FRACTION = 0.05
+BAND_PX = int(round(CANVAS_PX * BAND_FRACTION))  # 51
 
 
 def content_top(family, anim, frames):
@@ -792,8 +797,10 @@ def framing_paragraph(family, anim, frames):
         clause = clause[len("Framing: "):]
     clause = clause[:1].upper() + clause[1:]
     text = (f"Framing: the highest point of the whole content, weapon included, sits at least {TOP_MARGIN_PX} "
-            f"px below the top edge of the 1024 canvas, the soles of both feet at y={SOLE_Y} with no line "
-            f"drawn at them, centred on x=512, the figure about {figure} px from crown to soles. "
+            f"px below the top edge of the {CANVAS_PX} canvas, the soles of both feet at y={SOLE_Y} with no "
+            f"line drawn at them, centred on x=512, the figure about {figure} px from crown to soles. A clear "
+            f"band of plain white about one twentieth of the canvas height, {BAND_PX} px, runs the full width "
+            f"above the content and again below the soles. "
             + clause + " " + WM.handedness_clause(family))
     return textwrap.fill(" ".join(text.split()), width=100)
 

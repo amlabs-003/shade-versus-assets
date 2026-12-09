@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Void Spear DEATH, frame 6 of 6
-Limb spec 05f1c65de6c1 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec b86f10e5e3a1 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 This prompt belongs to the REDRAW of DEATH: it replaces a delivered row that fails, and the delivered
 sheet is not a reference for this pose.
