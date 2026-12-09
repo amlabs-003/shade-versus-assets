@@ -202,3 +202,58 @@ dark grey-green ground; the ground is not weapon.
   cabochon. The two daggers are the same dagger, the second turned half a way round, so one blade points
   up and the other down; they are not left-right mirrors.
 
+## void_spear, read region by region
+
+Read 2026-12-09 on `w_void_spear.jpg` (736x1308) at 2x on the head and 1.5x on the shaft, crops saved
+beside the block: `NERO/docs/weapon_blocks/void_spear_ref_head_crop.png` (source box 150,0 to 590,600)
+and `void_spear_ref_shaft_crop.png` (source box 200,480 to 560,1308). The sheet is the spear upright on a
+near-black ground with small violet sparkles in the air; the ground and the sparkles are not weapon.
+
+- **Blade or head.** A long narrow spire, pale lavender-pink, about a quarter of the spear's height
+  (about 330 px of 1308). A long diamond-shaped window runs most of its length, filled with glowing
+  red-pink lightning-crack lines. It is a closed blade with a lit window, not an openwork lattice.
+- **Spine or edge.** Smooth edges with two small nicks on the upper left edge and two short pointed
+  flares at the blade base, one each side. The nick count is UNSETTLED.
+- **Crown or socket.** A dark violet openwork filigree collar of swirling vine-like curls, with a glowing
+  pink-red oval core shaped like a keyhole at its upper centre, and a curved claw-hook hanging down at
+  each lower side, two. Two ravens perch on the collar, one each side, facing inward, wings raised and
+  spread, purple-black plumage with a violet sheen.
+- **Haft, top to bottom.** A thin straight mauve shaft with a small ornate silver ring sleeve at its top
+  and a thorned vine spiralling round it the whole way down, carrying five purple lotus-like blooms: three
+  close together near the top, one in the middle, one low near the butt. Thorns are small and frequent,
+  UNSETTLED how many.
+- **Ferrule or butt.** A small ornate spiked ferrule piece low on the shaft, inside the flame coil, with
+  the shaft running on to the bottom edge of the sheet. The lowest ten percent of the shaft is hidden in
+  the flame, so the butt itself is UNSETTLED.
+- **Chains.** None.
+- **Pendants.** None.
+- **Ribbons.** None. The violet-pink smoke that spirals round the lower third of the shaft is the flame
+  coil, translucent, in two or three loops, UNSETTLED which.
+- **Glow.** Violet, with a pink-red glow in the blade window and the socket core, and the violet-pink
+  flame coil at the lower shaft.
+
+## war_claws, read region by region
+
+Read 2026-12-09 on `w_war_claws.jpg` (736x1196) at 2.5x on the fingertips and 2x on the elbow end, crops
+saved beside the block: `NERO/docs/weapon_blocks/war_claws_ref_claws_crop.png` (source box 150,900 to
+560,1196) and `war_claws_ref_elbow_crop.png` (source box 150,0 to 580,420). One gauntlet is shown, with
+dark smoke wisps round its edges and a white ground; the smoke and the ground are not weapon.
+
+- **Blade or head.** One armoured forearm gauntlet running from elbow to a closed, knuckled hand, dark
+  navy-black plate with a cobalt-blue scale texture, and angular long hexagonal outlines of glowing cyan
+  seam running down the forearm with thin branching cracks off them. The seam pattern is UNSETTLED beyond
+  "long angular hexagonal outlines".
+- **Spine or edge.** There is no blade edge; the cutting parts are the fingertip claws.
+- **Crown or socket (the elbow end).** Two curved horns: a tall one at the upper right curving inward and
+  up, and a smaller one at the upper left curving up and inward. Both have glowing cyan edges.
+- **Haft, top to bottom.** No haft. The gauntlet is the weapon.
+- **Ferrule or butt (the fingertips).** Four claws of glowing cyan-white crystal: three long ones
+  sweeping down from the left and middle fingers, tips at different lengths, and one hooked claw on the
+  right curving up and inward like a thumb. The left cluster overlaps, so the count of three there is by
+  the tips and is UNSETTLED. It is not a pincer of two claws.
+- **Chains.** None.
+- **Pendants.** None.
+- **Ribbons.** None.
+- **Glow.** Cyan to teal: the seams, the horn edges and the claws. The blue of the scale texture is
+  surface colour, not glow.
+

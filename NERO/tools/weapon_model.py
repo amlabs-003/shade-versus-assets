@@ -59,13 +59,22 @@ FAMILIES = {
     "void_spear": dict(
         objects=[dict(name="spear", mount="haft", hands=2)],
         connector=None,
-        glow="violet, with a glowing pink-red core in the socket",
+        glow="violet, with a red-pink glow in the blade window and the collar core, and a violet-pink flame coil on the lower haft",
         grip="both hands on the haft at spaced positions, the full length visible",
-        finish=("pale lavender-violet blade with an openwork lattice, a dark violet filigree collar socket, "
-                "two ravens perched on the collar, a thin dark violet haft wrapped in thorned vines with "
-                "purple lotus-like blooms, and a violet flame coil at the butt"),
-        identity="a violet spear with ravens on the collar and lotus blooms on a vine-wrapped haft",
-        negatives=[GOLD_VEIN, "orange or red-orange flame", "teal light", "a metal butt cap"],
+        finish=("a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, "
+                "with a long diamond-shaped window down its centre filled with glowing red-pink "
+                "lightning-crack lines, smooth edges with two small nicks on the upper left edge and two "
+                "short pointed flares at the blade base; a dark violet openwork filigree collar of "
+                "swirling vine-like curls below the blade with a glowing pink-red keyhole core at its "
+                "upper centre and one curved claw hook at each lower side; two ravens perched on the "
+                "collar one each side, facing inward, wings raised and spread, purple-black with a violet "
+                "sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, "
+                "wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, "
+                "three near the top, one in the middle and one low; a small ornate spiked ferrule low on "
+                "the haft"),
+        identity="a violet spear with a lit diamond window in the blade, two ravens on a filigree collar and lotus blooms on a vine-wrapped haft",
+        negatives=[GOLD_VEIN, "orange or red-orange flame", "teal light", "a plain flat butt cap",
+                   "an openwork lattice blade", "a winged spearhead", "a crossguard"],
     ),
     "soul_reaper": dict(
         objects=[dict(name="scythe", mount="haft", hands=2)],
@@ -136,12 +145,17 @@ FAMILIES = {
         glow="cyan to teal",
         grip="no handle: the gauntlet mounts over the near hand and forearm, and the far hand carries no "
              "claw assembly",
-        finish=("cobalt-blue overlapping scale plates over forearm and hand, a pincer of two crystal claws "
-                "at the fingertip end, a long sweeping upper claw and a shorter lower hook closing toward "
-                "each other, one swept horn at the elbow end, and jagged branching cyan seams"),
-        identity="one forearm gauntlet carrying a two-claw pincer with an elbow horn",
-        negatives=[GOLD_VEIN, "red or violet light", "steel claws", "a row of three straight spikes",
-                   "a matching second gauntlet", "a haft or handle of any kind"],
+        finish=("one armoured forearm gauntlet from elbow to a closed knuckled hand, in dark navy-black plate "
+                "with a cobalt-blue scale texture crossed by long angular hexagonal outlines of glowing "
+                "cyan seam with thin branching cracks; two curved horns at the elbow end, a tall one at "
+                "the upper right curving up and inward and a smaller one at the upper left, both with "
+                "glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, "
+                "three sweeping down at different lengths and one hooked claw on the right curving up "
+                "and inward like a thumb"),
+        identity="one forearm gauntlet carrying two elbow horns and four crystal claws, one hooked like a thumb",
+        negatives=[GOLD_VEIN, "red or violet light", "steel claws", "a pincer of two claws",
+                   "a row of three straight spikes", "a matching second gauntlet", "a haft or handle of any kind",
+                   "ink smoke or ground shadow"],
     ),
     "twinblade": dict(
         objects=[dict(name="crescent kama", mount="haft", hands=1),

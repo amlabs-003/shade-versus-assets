@@ -192,7 +192,7 @@ def intent_for(fam_id, anim):
 SHORT_WEAPON = {
     "doom_axe": "one crescent axe: very large blue crescent with teal flame on its outer edge in a winged head with two skulls, long thin haft, winged butt cap with a cyan gem",
     "war_hammer": "two-handed war hammer: spiked armoured cap at one end, flat striking plate with flanges at the other, red-glowing carved centre, crimson grip, spiked pommel",
-    "war_claws": "paired wrist-mounted claws",
+    "war_claws": "one forearm gauntlet: two curved elbow horns, cobalt scale plate, four cyan crystal claws, one hooked like a thumb",
     "twinblade": "double-bladed staff, two-handed at the centre",
 }
 # The weapon drifts across a row unless every frame says the same thing about it in words. The
@@ -205,10 +205,9 @@ WEAPON_MATCH = {
     "war_hammer": ("The weapon must match the attached reference exactly: the same spiked cap, the "
                    "same flat striking plate with its flanges, the same haft length and the same "
                    "pommel. One head only, no second head, no extra weapon."),
-    "war_claws": ("The weapon must match the attached reference exactly: three blades past the "
-                  "fingers on each hand, the same plate shape and the same straps on both "
-                  "forearms. Three blades per hand only, no extra blade, no fist, no separate "
-                  "weapon."),
+    "war_claws": ("The weapon must match the attached reference exactly: the same two elbow horns, "
+                  "the same plate shape and the same four claws, three sweeping down and one hooked. "
+                  "One gauntlet only, four claws, no second gauntlet, no separate weapon."),
     "twinblade": ("The weapon must match the attached reference exactly: one shaft with a blade at "
                   "each end, the same blade shape at both ends and the same shaft length. Two "
                   "blades only, one at each end, no third blade, no separate weapon."),

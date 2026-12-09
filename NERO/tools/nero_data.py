@@ -286,7 +286,7 @@ WEAPONS = [
         "id": "shadow_blade", "name": "Shadow Blade", "hands": "one", "class": "sword",
         "grip": "one hand on the grip, the free hand balances and defends",
         "reach_px": 620, "mass": "light", "balance": "neutral, slightly forward",
-        "construction": "fast one-handed sword, clean dark silhouette, straight slightly tapered blade, short crossguard, wrapped grip, plain pommel",
+        # construction is derived below from weapon_model.finish(), the one authority.
         "choreography": {
             "IDLE": "balanced ready stance, blade at a readable diagonal guard angle",
             "WALK": "controlled walk with the blade carried low and clear of the legs",
@@ -309,7 +309,7 @@ WEAPONS = [
         "id": "twin_fangs", "name": "Twin Fangs", "hands": "two", "class": "paired daggers",
         "grip": "one compact dagger in each hand, both hands and blades move independently",
         "reach_px": 300, "mass": "very light", "balance": "tip-forward, fast recovery",
-        "construction": "matched pair of compact daggers, curved single-edged blades, short wrapped grips, small round pommels",
+        # construction is derived below from weapon_model.finish(), the one authority.
         "choreography": {
             "IDLE": "agile guarded pose with both blades visible, weight on the balls of the feet",
             "WALK": "short quick steps, blades held at chest height",
@@ -332,7 +332,7 @@ WEAPONS = [
         "id": "void_spear", "name": "Void Spear", "hands": "two", "class": "polearm",
         "grip": "both hands on the shaft at spaced positions; the full length stays visible",
         "reach_px": 900, "mass": "medium", "balance": "long, momentum at the tip",
-        "construction": "long-reach two-handed spear, straight tapered head with a central ridge, long dark shaft with two wrapped grip sections, spiked butt cap",
+        # construction is derived below from weapon_model.finish(), the one authority.
         "choreography": {
             "IDLE": "balanced spear-ready stance, shaft low across the body, both hands set",
             "WALK": "shaft carried level, butt clear of the ground",
@@ -355,7 +355,7 @@ WEAPONS = [
         "id": "soul_reaper", "name": "Soul Reaper", "hands": "two", "class": "polearm",
         "grip": "two-handed grip with proper hand spacing along the shaft",
         "reach_px": 780, "mass": "heavy at the head", "balance": "top-heavy, circular momentum",
-        "construction": "long-handled scythe with a clearly readable curved blade, straight dark shaft, two wrapped grip sections",
+        # construction is derived below from weapon_model.finish(), the one authority.
         "choreography": {
             "IDLE": "controlled grounded stance, scythe held across the body, blade away from the legs",
             "WALK": "shaft carried at the side, blade trailing",
@@ -378,7 +378,7 @@ WEAPONS = [
         "id": "war_hammer", "name": "War Hammer", "hands": "two", "class": "heavy bludgeon",
         "grip": "both hands on the haft with leverage-appropriate spacing",
         "reach_px": 560, "mass": "very heavy", "balance": "head-heavy, needs counterweight",
-        "construction": "heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections",
+        # construction is derived below from weapon_model.finish(), the one authority.
         "choreography": {
             "IDLE": "grounded heavy stance, head resting low, both hands set",
             "WALK": "heavy deliberate steps, head carried low",
@@ -401,7 +401,7 @@ WEAPONS = [
         "id": "doom_axe", "name": "Doom Axe", "hands": "two", "class": "heavy axe",
         "grip": "both hands on the haft for leverage",
         "reach_px": 600, "mass": "heavy", "balance": "edge-forward, wide arc",
-        "construction": "one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon",
+        # construction is derived below from weapon_model.finish(), the one authority.
         "choreography": {
             "IDLE": "strong balanced stance, axe head low and outside the leg",
             "WALK": "axe carried at the side, edge back",
@@ -424,7 +424,7 @@ WEAPONS = [
         "id": "war_claws", "name": "War Claws", "hands": "two", "class": "hand-mounted",
         "grip": "no handle: each assembly mounts to its hand and forearm, both hands move independently",
         "reach_px": 220, "mass": "light", "balance": "close-range, wrist-led",
-        "construction": "matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers",
+        # construction is derived below from weapon_model.finish(), the one authority.
         "choreography": {
             "IDLE": "close-range guarded pose with both claws visible, hands open",
             "WALK": "short steps, claws held low and open",
@@ -447,7 +447,7 @@ WEAPONS = [
         "id": "twinblade", "name": "Twinblade", "hands": "two", "class": "double-ended",
         "grip": "both hands on the central grip, both ends connected and visible",
         "reach_px": 700, "mass": "medium", "balance": "balanced at the centre, rotational",
-        "construction": "one connected double-ended weapon, two identical straight blades joined by a central wrapped grip",
+        # construction is derived below from weapon_model.finish(), the one authority.
         "choreography": {
             "IDLE": "balanced two-handed ready stance, one end forward and low",
             "WALK": "weapon carried level across the body",
@@ -470,6 +470,18 @@ WEAPONS = [
 
 TWO_HANDED = {"void_spear", "soul_reaper", "war_hammer", "doom_axe", "twinblade"}
 SEALED_GLOVE_TIERS = {("iron_reaper", 2), ("iron_reaper", 3), ("void_sovereign", 2), ("void_sovereign", 3)}
+
+# The construction sentence is derived, not written here. weapon_model.finish(fam_id) is the one authority
+# for what a weapon is, written from that family's block, which is written from the reference image. The
+# hand-written construction strings that used to sit on each entry were a second authority and had already
+# drifted: they still described a "central ridge" and a "spiked butt cap" on the void spear, a "matched pair"
+# of claw assemblies with "three long curved blades" on the war claws, and a plain "wrapped grip" on the
+# shadow blade whose hilt is a long slender rod.
+import weapon_model as _weapon_model
+
+for _fam in WEAPONS:
+    _fam["construction"] = _weapon_model.finish(_fam["id"])
+
 
 def full_choreography(fam):
     """Every animation in the set, with locomotion and death filled in per weapon class."""

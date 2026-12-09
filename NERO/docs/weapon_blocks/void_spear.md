@@ -1,75 +1,45 @@
 # Weapon prompt block, Void Spear
 
-Written from `NERO/reference/weapons/w_void_spear.jpg`, which `NERO/reference/README.md` names as the
-authority for construction, plate shapes, glow colour and ornament.
-
-Status: draft for main's review. Not wired into `NERO/tools/nero_data.py` yet.
-
-## What the reference shows, read off the image
-
-- **Spearhead**: a long slender double-edged blade with a diamond section, pale lavender-violet metal, with
-  an **openwork lattice** through the lower part of the head and two small swept barbs at its base.
-- **Core**: a **glowing pink-red core** runs down the centre of the socket and shows through the lattice. It
-  is the brightest thing on the weapon.
-- **Ravens**: **two ravens** perch on the collar below the head, facing outward, wings half-spread, black
-  with violet feather edges.
-- **Socket**: an ornate filigree cage in dark violet metal around the core, with swept scroll terminals.
-- **Shaft**: a thin dark violet haft wrapped in **thorned vines**, with four or five **purple lotus-like
-  blooms** growing off the vines along the upper shaft.
-- **Butt**: the haft ends in a **violet flame coil**, a spiralling column of violet flame rather than more
-  vine or a metal cap, with a small bloom beside it.
-- **Colour**: violet and purple throughout, pale lavender blade, pink-red core glow, purple blooms, violet
-  flame. There is no gold, no red-orange, no teal and no white metal rim.
-- **Atmosphere on the sheet**: a near-black backdrop with a faint vignette. It does not enter a frame.
+Written from the region-by-region read of `w_void_spear.jpg` in `NERO/docs/REFERENCE_READS.md` (section
+"void_spear, read region by region"), not from a description. Every count below traces to a line in that read; a count the read
+marks UNSETTLED is marked UNMEASURED here. Crops and method: `void_spear_ref_head_crop.png` (source box 150,0 to 590,600, 2x) and `void_spear_ref_shaft_crop.png` (source box 200,480 to 560,1308, 1.5x) in this folder, read by eye.
 
 ## The block
 
 Construction:
 
-> a long two-handed spear: a slender double-edged head with a diamond section, an openwork lattice through
-> the lower head and two small swept barbs at its base; an ornate filigree collar socket in dark violet
-> metal; two ravens perched on the collar facing outward with their wings half-spread; a thin dark violet
-> haft wrapped in thorned vines carrying four or five purple lotus-like blooms; the haft ending in a
-> spiralling violet flame coil at the butt
+> one spear held in both hands on the haft at spaced positions with the full length visible: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, carrying a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, its edges smooth with two small nicks on the upper left edge and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade, with a glowing pink-red keyhole-shaped core at its upper centre and one curved claw-hook hanging at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black plumage with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, three close together near the top, one in the middle and one low near the butt; a small ornate spiked ferrule low on the haft inside the flame
 
 Colour and glow:
 
-> The weapon is violet and purple: pale lavender-violet blade, dark violet filigree and haft, purple blooms,
-> a violet flame coil at the butt. The only bright light is a **glowing pink-red core** in the centre of the
-> socket, seen through the head's lattice. There is no gold, no orange, no teal, no white metal rim, no
-> aura, no background, no vignette and no cast light.
+> Pale lavender-pink blade, dark violet filigree, mauve haft, purple-black ravens. Glow is violet, with a red-pink glow in the blade window and in the collar's keyhole core, and a translucent violet-pink flame coil of two or three loops spiralling round the lower third of the haft. No gold, no orange or red-orange flame, no teal, no background and no floating sparkles.
 
-Ornament vocabulary, allowed: openwork lattice in the head, swept barbs at the head's base, filigree collar
-socket, two ravens, thorned vines along the haft, purple lotus-like blooms, violet flame coil at the butt,
-pink-red socket core.
+Ornament vocabulary, allowed: long narrow spire blade with a diamond window of red-pink crack lines, openwork filigree collar with a keyhole core, two curved claw hooks below the collar, two inward-facing ravens with raised wings, silver ring sleeve at the haft top, thorned vine, purple lotus-like blooms, spiked ferrule, violet-pink flame coil.
 
-Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon**, orange or
-red-orange flame, teal light, a plain metal butt cap, a second glow colour besides the pink-red core and the
-violet flame, a straight unadorned shaft, chains, ribbons, a second blade.
+Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon**, an openwork lattice blade, a plain flat butt cap, a winged spearhead, a crossguard, orange flame, teal light, the reference sheet's floating sparkles.
 
-Tier progression, on the `w_shadow_blade.jpg` model (same core construction, growing mass and detail,
-restrained effect escalation):
+Tier progression (same core construction at every tier; tiers raise material, finish and restrained effect
+only, and the tier wording below is unmeasured: the reference shows one tier):
 
-- **tier 1**: the same spear: lavender blade with a plain lattice, one raven or none, a vine wrap with one
-  bloom, a short violet flame coil at the butt, a dim pink-red core.
-- **tier 2**: fuller lattice, two ravens, thorned vines with three blooms, a longer flame coil, a bright
-  pink-red core, swept barbs at the head's base.
-- **tier 3**: dense lattice, two ravens with spread wings, five blooms along the vines, an ornate filigree
-  collar, a tall violet flame coil with restrained motes and no aura.
+- **tier 1**: the same spear with the blade window dull and the flame coil small. UNMEASURED: the reference shows one tier.
+- **tier 2**: the same spear with the blade window lit red-pink and the flame coil at the haft. UNMEASURED.
+- **tier 3**: the same spear with the collar core lit and the flame coil full. UNMEASURED.
 
-Identity test: a violet spear with a pink-red socket core, ravens on the collar and lotus blooms on vine-wrapped
-haft is this weapon; a plain metal spear is not, and a spear with a metal butt cap is not.
+Identity test: a narrow spire blade with a lit diamond window, a filigree collar carrying two ravens and two claw hooks, and a thin haft wrapped in a thorned vine with purple lotus blooms is this weapon; a blade of open lattice is not, and a broad leaf-shaped blade is not.
 
-## What has to change in the manifest
+## Counts and where each comes from
 
-- `construction` says "straight tapered head with a central ridge, long dark shaft with two wrapped grip
-  sections, spiked butt cap". The head is latticed, the shaft is vine-wrapped rather than grip-wrapped, and
-  the butt is a violet flame coil, not a spike cap. Replace from the block.
-- Tier summaries name "matte iron head, single thin red edge" and later gold and violet mixes. The head is
-  lavender-violet with a pink-red core and there is no iron, no red edge and no gold.
-- The ravens and the vines are the family's identity and are missing from every current line. They are
-  named here, twice, because a single mention in a construction sentence has not survived the character's
-  palette.
+- Blade: one, about a quarter of the spear's height (about 330 px of 1308): read, "Blade or head".
+- Blade window: one long diamond, filled with crack lines, UNSETTLED how many: read, "Blade or head".
+- Nicks on the upper left edge: two seen, UNSETTLED: read, "Spine or edge".
+- Pointed flares at the blade base: two, one each side: read, "Spine or edge".
+- Claw hooks below the collar: two, one each side: read, "Crown or socket".
+- Ravens: two, one each side, facing inward, wings raised: read, "Crown or socket".
+- Silver ring sleeve at the haft top: one: read, "Haft".
+- Lotus-like blooms on the vine: five, three near the top, one in the middle, one low: read, "Haft".
+- Thorns on the vine: small and frequent, UNSETTLED how many: read, "Haft".
+- Flame coil loops: two or three, UNSETTLED which: read, "Ribbons".
+- Butt: hidden in the flame coil over the lowest ten percent of the sheet, UNSETTLED: read, "Ferrule or butt".
 
 ## Why gold on the armour is not a contradiction
 

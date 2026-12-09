@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Void Spear HIT, frame 2 of 3
-Limb spec 4065e3acfeef (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec a1baf72c84ec (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 This prompt belongs to the REDRAW of HIT: it replaces a delivered row that fails, and the delivered
 sheet is not a reference for this pose.
@@ -15,14 +15,14 @@ The row is judged on that requirement once it is drawn. The frame itself is draw
 below, which are the spec's, not a restatement of the requirement.
 
 POSE: recoil.
-FRAME NOTE: Keep the same camera as the rest of the row: strict 2D side view, character facing right, both shoulders square to that view. The recoil is the torso leaning back along the line of the blow, not turning toward the camera. No three-quarter view and no rotation of the body out of profile.
+FRAME NOTE: Keep the row's own camera, which is the family master's: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The recoil is the torso leaning back along the line of the blow, not the body rotating toward the camera. Two hands stay on the shaft.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=448 y=693, rear hand x=380 y=505, hands a forearm apart on the haft, haft +20.0 degrees from vertical; near arm: shoulder +62.0 raised forward, elbow 104.0 flexed; far arm: shoulder +62.0, elbow 104.0; hip 28.0 flexed, knee 41.0 flexed, head pitched +19.0; front foot 78 px ahead of the body centre line, back foot -88 px behind it, weight over the back foot; weapon head at x=472 px from the body centre line, y=759 px above the ground line, travelling +132 px horizontally and +159 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Void Spear, long-reach two-handed spear, straight tapered head with a central ridge, long dark shaft with two wrapped grip sections, spiked butt cap. Grip: two-handed, both hands on the shaft at spaced positions; the full length stays visible.
+Weapon: the Void Spear, a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, smooth edges with two small nicks on the upper left edge and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, three near the top, one in the middle and one low; a small ornate spiked ferrule low on the haft. Grip: two-handed, both hands on the shaft at spaced positions; the full length stays visible.
 The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Void Spear FALL, frame 1 of 4
-Limb spec 4065e3acfeef (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec a1baf72c84ec (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 This prompt belongs to the REDRAW of FALL: it replaces a delivered row that fails, and the delivered
 sheet is not a reference for this pose.
@@ -22,7 +22,7 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Void Spear, long-reach two-handed spear, straight tapered head with a central ridge, long dark shaft with two wrapped grip sections, spiked butt cap. Grip: two-handed, both hands on the shaft at spaced positions; the full length stays visible.
+Weapon: the Void Spear, a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, smooth edges with two small nicks on the upper left edge and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, three near the top, one in the middle and one low; a small ornate spiked ferrule low on the haft. Grip: two-handed, both hands on the shaft at spaced positions; the full length stays visible.
 The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
