@@ -1,7 +1,13 @@
 {
  "what": "every delivered animation sheet measured against the frame ceiling, per cell, with the instrument that measured it",
- "scope": "the 45 anim_*_v01.png sheets under NERO/anim, excluding the _pre_colour_pass and _pre_rematte_backup directories, comparison strips, and the soul_reaper IDLE v02 derived candidate",
+ "scope": "the anim_*_v01.png sheets under NERO/anim, excluding the _pre_colour_pass and _pre_rematte_backup directories, comparison strips, and the soul_reaper IDLE v02 derived candidate",
  "measured_by": "foundation task agent, 2026-12-10, one pass over the delivered sheets",
+ "revisions": [
+  {
+   "at": "2026-12-10, after ebd74647",
+   "what": "void_spear HIT was redrawn by the draw lane at ebd74647 and re-measured here: cells now 939, 918 and 932 px, all under the ceiling with the soles at 968. HIT cell 3 at 950 was in the bill in the first pass of this manifest and is not any more. The bill is three cells."
+  }
+ ],
  "ceiling_px": 948,
  "ceiling_source": "NERO/tools/limb_spec.py CONTENT_CEILING_PX = SOLE_Y (968) - TOP_MARGIN_PX (20); the same constant build_anim_sheets enforces at paste",
  "ceiling_provenance": "NERO/manifests/raw_boxes_void_spear_VICTORY.json, placement: content heights 942 to 949 px, the ceiling the builder allows above the 968 px baseline inside its 20 px margin",
@@ -9,17 +15,16 @@
  "instrument_calibration": "on void_spear VICTORY, whose raw record says 942 to 949 px, this instrument reads 941 to 947 px, so it is about a pixel tighter than the record",
  "verdicts": {
   "over": "950 px or taller: over the ceiling by any reading of a one-pixel-tight instrument. These are the redraw bill",
-  "at_the_line": "948 or 949 px: at the ceiling within the instrument's one-pixel agreement. Recorded, not in the bill, and not sent to the lane",
+  "at_the_line": "948 or 949 px: at the ceiling within the instrument's one-pixel agreement. Recorded, not in the bill",
   "under": "947 px or shorter"
  },
  "summary": {
   "sheets": 44,
   "cells_measured": 272,
-  "cells_over": 4,
+  "cells_over": 3,
   "cells_at_the_line": 3,
   "rows_in_the_bill": [
    "anim_void_spear_FALL_4x1024_v01.png",
-   "anim_void_spear_HIT_3x1024_v01.png",
    "anim_void_spear_JUMP_6x1024_v01.png"
   ],
   "bill": [
@@ -34,12 +39,6 @@
     "cell": 3,
     "height_px": 960,
     "over_by_px": 12
-   },
-   {
-    "sheet": "anim_void_spear_HIT_3x1024_v01.png",
-    "cell": 3,
-    "height_px": 950,
-    "over_by_px": 2
    },
    {
     "sheet": "anim_void_spear_JUMP_6x1024_v01.png",
@@ -2958,38 +2957,38 @@
     {
      "frame": 1,
      "box": [
-      237,
-      32,
-      787,
+      246,
+      30,
+      777,
       968
      ],
-     "height_px": 937,
+     "height_px": 939,
      "verdict": "under",
      "over_by_px": 0
     },
     {
      "frame": 2,
      "box": [
-      190,
-      32,
-      834,
-      967
+      193,
+      51,
+      830,
+      968
      ],
-     "height_px": 936,
+     "height_px": 918,
      "verdict": "under",
      "over_by_px": 0
     },
     {
      "frame": 3,
      "box": [
-      252,
-      21,
-      770,
-      970
+      209,
+      37,
+      816,
+      968
      ],
-     "height_px": 950,
-     "verdict": "over",
-     "over_by_px": 2
+     "height_px": 932,
+     "verdict": "under",
+     "over_by_px": 0
     }
    ]
   },
