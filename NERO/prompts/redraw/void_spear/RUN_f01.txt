@@ -46,7 +46,11 @@ anywhere: the figure is fully armoured and a bare hand breaks identity on every 
 The head is bare: no hood, no helm, no horn, no visor, no mask. The face stays in shadow under the
 fringe with no readable features. A helm, a horn or a lit face is identity drift, not a detail.
 
-Framing: figure height 900 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,
+SCALE AND MARGIN, and it overrides any other size wording in this prompt: draw the figure slightly smaller
+than a full-height frame so the weapon has room. The whole content of the image, from the highest point of
+the weapon down to the lowest point of the boots, must keep at least 25 px of plain white above it and at
+least 25 px of plain white below it. Nothing may touch or come near an edge.
+Framing: figure height about 890 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,
 centred on x=512, the whole weapon inside the frame with margin.
 
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
