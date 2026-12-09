@@ -390,7 +390,11 @@ def stats(series, loop=True, deadband_px=0.5):
     """
     vals = [v for v in series if v is not None]
     if len(vals) < 2:
-        return {"available": False, "loop": loop}
+        # every key is present even when the band cannot be judged: a consumer that reads
+        # st["wrap_step_px"] crashed with a KeyError on the rows where a band was unavailable, and a
+        # frozen instrument whose own tool cannot run on a new row is worse than a wrong number
+        return {"available": False, "loop": loop, "series_px": [round(v, 1) for v in vals],
+                "steps_px": [], "wrap_step_px": None, "worst_step_px": None, "reversals": None}
     steps = [round(b - a, 1) for a, b in zip(vals, vals[1:])]
     wrap = round(vals[0] - vals[-1], 1)          # frame N back to frame 1
     counted = steps + ([wrap] if loop else [])
@@ -1211,7 +1215,8 @@ def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
             ok = hb["reversals"] <= rule["max_reversals"]
             out["checks"].append({"band": "head box", "kind": "head_box_reversals",
                                   "value": hb["reversals"], "max": rule["max_reversals"],
-                                  "worst_step_px": hb["worst_step_px"], "wrap_step_px": hb["wrap_step_px"],
+                                  "worst_step_px": hb.get("worst_step_px"),
+                                  "wrap_step_px": hb.get("wrap_step_px"),
                                   "pass": bool(ok), "reason": rule["reason"],
                                   "why": "judged on the figure's own head box with the weapon excluded, because a head band on this row is mostly weapon"})
             out["passes"] = out["passes"] and bool(ok)
