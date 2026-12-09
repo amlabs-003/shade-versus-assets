@@ -1,0 +1,33 @@
+{
+  "row": "soul_reaper MASTER t1",
+  "route": "muse meta.ai config-h, paste entry",
+  "prompt_commit": "9b21ea3a",
+  "prompt_chars_flattened": 10712,
+  "prompt_sha256_8": "946d8f83",
+  "blockread": "STOP on a false positive, drawn on main's explicit authority: the check compared the prompt to REFERENCE_READS.md, which still records 'long thin barbs radiating around the flash'. Those phrases are true of the reference and were dropped from the prompt on purpose, because the flash cluster is what produced a hub twice. Reason recorded here as required.",
+  "entry_method": "synthetic paste event through the editor's own paste handler (dispatchEvent returned false)",
+  "length_read_back": {
+    "expected": 10712,
+    "composer": 10712,
+    "identical": true,
+    "first_diff": 10712
+  },
+  "attachment": "none",
+  "session": "fresh page load, one send, no second attempt",
+  "sent_at": "2026-12-09T13:02:09+02:00",
+  "image": "1600x1600 webp from DOM src",
+  "gate": "PASS. 2 components, no second object above the floor, no specks listed. Edge margins 9/117/26/34 px (l/r/t/b): left is tight against the 8 px floor but nothing is clipped.",
+  "handedness_check": "PASS. body axis x 730.3, blade glow x 1113-1356 (243 px wide), reach left -382.7 right 679.6 -> blade right; block declares right.",
+  "barbs": "in proportion: short stout spikes held close to the back edge, longest near the root, shorter toward the tip, every one continuous with the blade, the flash a highlight on the blade surface and not a hub. The proportion clause held once the word long was gone.",
+  "known_deviation": "four spiked star clusters on the haft, not five: one just below the lower hand, two at mid-haft, one at the butt with the tapering ferrule below it. No cluster sits between the upper hand and the socket. Ribbons run in every gap between them.",
+  "agrees": [
+    "blade one component",
+    "both crescents on the left of the socket",
+    "crown star with long spike and short spikes round the core",
+    "both hands wrapped round the haft one above the other",
+    "chains with ring-and-star pendants",
+    "star charms only, no dagger, no cross",
+    "ribbons wound at the socket and streaming between clusters",
+    "red cores glowing"
+  ]
+}

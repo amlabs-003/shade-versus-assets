@@ -95,3 +95,17 @@ No other family has a master recorded here yet. `NERO/weapons/war_hammer/master_
 baseline drawing the four drift ratios were taken from; it is a master, not a baseline measurement, and the
 drift ratios taken off it are being re-measured by hand because the original measurement was made by a
 different hand with conventions nobody has checked.
+
+## soul_reaper MASTER t1, prompt 9b21ea3a, raw NERO/raws/soul_reaper/MASTER/paste_9b21ea3a/01_raw.png (2026-12-09) — the master
+
+Gate PASS, handedness PASS (blade right, block declares right). Drawn past a blockread STOP on main's explicit authority; the stop was a false positive, recorded in the provenance file.
+
+1. **Blade.** One component, deep curve to a fine point, black with red veining and a red cutting edge along the inner curve. Agrees.
+2. **Spine.** Barbs in proportion: short stout spikes held close to the back edge, a third to a half of the blade's width at the station each grows from, the longest near the root and shorter toward the tip, unevenly spaced with bare stretches between, every one continuous with the blade. The flash is a highlight on the blade surface, not a hub. Agrees. This is the first draw where the proportion held, and it held after the word long was deleted rather than capped.
+3. **Crown / socket.** Four-pointed red star core, long spike up and away, short spikes round the core, two crescents both on the left of the socket. Agrees.
+4. **Haft.** **Known deviation: four spiked star clusters, not five.** One just below the lower hand, two at mid-haft, one at the butt with the tapering ferrule below it; nothing between the upper hand and the socket. Ribbons run in every gap between them, so the ribbon clause landed where the count did not. Recorded rather than drawn again, per main's ruling.
+5. **Ferrule.** Tapering point below the lowest cluster. Agrees.
+6. **Chains.** Strands hanging from the head with rings and four-pointed star pendants. Agrees.
+7. **Charms.** Star pendants only, no dagger, no cross. Agrees.
+8. **Ribbons.** Wound at the socket, hanging in torn ends, running between the clusters down the haft. Agrees.
+9. **Glow.** Red cores on the clusters and the crown, red edge along the inner curve. Agrees.
