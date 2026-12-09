@@ -1,37 +1,32 @@
 # Weapon prompt block, Twinblade
 
-Written from `NERO/reference/weapons/w_twinblade_chained_blades.jpg` (primary) and
-`NERO/reference/weapons/w_twinblade_ring_blade.jpg` (chain and ring construction only). Both are named in
-`NERO/reference/README.md`; the second is a character from another franchise and is never a style source.
+Built from sheet A, `NERO/reference/weapons/w_twinblade_chained_blades.jpg`, the chained crescent kama.
+Sheet B, `NERO/reference/weapons/w_twinblade_ring_blade.jpg`, is a construction reference for the chain and
+the ring only: it is not a second design, not a second tier and never a style source, because it shows a
+different weapon on a different character's figure rather than another view of this one.
 
-Status: draft for main's review. Not wired into `NERO/tools/nero_data.py` yet.
+Status: the design is settled by main's ruling of 2026-12-09 and the block is written; the family is not
+wired into `NERO/tools/nero_data.py` yet because it needs the two-object route described below.
 
-## The disagreement, and the honest answer
+## What the manifest said, and what main ruled
 
-The manifest describes one object: `"construction": "one connected double-ended weapon, two identical
+The manifest described one object: `"construction": "one connected double-ended weapon, two identical
 straight blades joined by a central wrapped grip"`, `"grip": "both hands on the central grip, both ends
 connected and visible"`, `"hands": "two"`, `"class": "double-ended"`. The reference is not that object. It
-is **two separate crescent blades, each on its own short wrapped grip, joined to each other by long
-chains**. There is no central grip, no shared shaft and no straight blade anywhere.
+is **two separate crescent kama, each on its own short wrapped grip, joined to each other by a long chain**.
+There is no central grip, no shared shaft and no straight blade anywhere on either sheet.
 
-Main's ruling, 2026-12-09: the reference wins, the blades travel on the chain, and the grip model adapts.
+Main's ruling, 2026-12-09: build the family from sheet A, the chained crescent kama; sheet B stays a reading
+reference for chain and ring construction. The reference wins and the grip model adapts to it.
 
-Whether the template can express it: not as it stands, and it should not be bent to fit. The frame
-prompt's weapon lines come from one head position and one haft angle ("hands a forearm apart on the haft,
-haft N degrees from vertical"), which describes a single rigid object held in two places. A chained pair
-is two objects with two independent grips and two independent blade heads, joined by a connector whose
-shape changes frame to frame. Writing "haft" language for it is the same invention that put violet in the
-soul_reaper block.
-
-So the honest options, for main to choose:
-1. **A two-object weapon model**: two head positions, two grip axes, and a chain between them whose slack
-   is a derived number per frame. This is a generator change in `limb_spec.py`, not a block change, and it
-   is the only option that keeps the reference's construction.
-2. **Declare the family outside the haft derivation**: the twinblade row is derived as a two-object row by
-   its own small spec, and the shared haft lines are dropped for it, as they must be for war_claws.
-3. **Do not deliver a twinblade tier ladder until (1) or (2) exists.** The current rows describe a
-   straight bar, so re-deriving them from a correct block without the model would produce prompts that
-   contradict their own numbers.
+The route this family takes, per the same ruling: it is derived as a **two-object row** with its own small
+spec rather than through the shared haft derivation, because the frame prompt's haft line ("hands a forearm
+apart on the haft, haft N degrees from vertical") describes a single rigid object held in two places. A
+chained pair is two objects with two independent grips and two independent blade heads joined by a
+connector whose shape changes frame to frame. Writing haft language for it would be the same invention
+that put violet light in the soul_reaper block. Every row of this family that is already in the tree was
+generated from the old one-object text and describes a straight bar; those rows are not delivered and are
+rebuilt on the two-object route.
 
 ## What the reference shows, read off the image
 
@@ -54,8 +49,11 @@ Construction:
 > two matched crescent kama blades joined by long chains: each blade a deep black crescent with a bright
 > blue-white cutting edge along the inner curve, a hooked spur at the back and a small blue rune on the
 > flat near its base; each blade on its own short cord-wrapped grip over a violet-blue core, with a
-> pointed pommel and a spiked ball counterweight at the butt; dark link chains running between the two
-> weapons and attached at each weapon
+> pointed pommel and, at the butt, a spiked star head on a short stem, its long faceted spikes radiating in
+> a star around a small glowing blue core, the spikes of slightly varying length with short ones between the
+> long ones and the position where the stem enters carrying no spike, one blue tassel hanging from it; dark
+> link chains running between the two weapons and attached at each weapon, never a fixed number of identical
+> spikes on the star head and never a plain ball
 
 Colour and glow:
 
@@ -64,16 +62,17 @@ Colour and glow:
 > background and no cast light.
 
 Ornament vocabulary, allowed: crescent blade with a rear spur, blue rune on the blade flat, cord wrap,
-spiked ball counterweight, link chain, pointed pommel.
+spiked star head of varying spikes around a glowing blue core, blue tassel, link chain, pointed pommel.
 
-Ornament vocabulary, forbidden: a straight blade, a central grip or shaft, a shared handle, gold fracture
-lines or etching, red edges, a detached blade, a chain that rests beside the figure instead of running
-between the weapons, a second chain pattern that reads as a ring.
+Ornament vocabulary, forbidden: a straight blade, a central grip or shaft, a shared handle, a plain ball
+counterweight, a fixed number of identical spikes on the star head, gold fracture lines or etching, red
+edges, a detached blade, a chain that rests beside the figure instead of running between the weapons, a
+second chain pattern that reads as a ring.
 
 Tier progression, on the `w_shadow_blade.jpg` model:
 
 - **tier 1**: two plain black crescent blades, plain cord grips, one chain between them, a single rune on
-  each blade, no counterweight spikes.
+  each blade, the star head at each butt with fewer, shorter spikes but still uneven.
 - **tier 2**: longer chain, spiked ball counterweights, a fuller rune on each blade, a hooked spur, denser
   cord wrap.
 - **tier 3**: heavy crescent blades with deep spurs, twin rune bands, spiked counterweights with a violet
@@ -81,6 +80,35 @@ Tier progression, on the `w_shadow_blade.jpg` model:
 
 Identity test: two black crescent kama joined by a chain are this weapon; one straight double-ended bar is
 not, and a single blade is not.
+
+## Counts and where each comes from
+
+| feature | value | source |
+| --- | --- | --- |
+| crescent blades | two, one per kama | read, "Blade or head" |
+| rune on each blade flat | one per blade | read, "Blade or head" |
+| hooked rear spur | one per blade | read, "Blade or head" |
+| grips | one short wrapped grip per blade | read, "Haft, top to bottom" |
+| chain | one long chain between the two weapons | read, "Chains" |
+| blue tassels | one per star head, two in the composition | read, "Pendants" |
+| star head spikes | **no count** | see below |
+| chain link count | **no count**, it is a length not a feature | read, "Chains" |
+| floral engraving on the upper flat | present, depicted subject UNSETTLED | read, "Blade or head" |
+
+The star head is the one feature main asked to have counted before the draw, and the honest answer is that
+it cannot be counted off these sheets. I counted it twice at 6x, once per head, on
+`twinblade_ref_star_head_crop.png` (source 60,590 to 280,800, 4x, re-cut to 100,650 to 240,790 at 6x) and on
+`twinblade_ref_star_crop.png` (source 430,90 to 700,300, 3x). On the first head I can see six long faceted
+spikes clearly; on the second, seven. On both, one or two spike positions are behind the stem where the
+chain enters, and short spikes sit between the long ones, so the total is somewhere between six and eight
+and I cannot say which. An earlier note of mine recorded eight; on re-counting I could not see eight on
+either head, so eight is withdrawn rather than repeated.
+
+What the block therefore says, and what it forbids: long faceted spikes radiating in a star around a small
+glowing blue core, of slightly varying length, short ones between the long ones, with the position where
+the stem enters carrying no spike; never a fixed number of identical spikes and never a plain ball.
+A count here would turn a star of varying spikes into a wheel of equal ones, which is the soul_reaper spine
+defect again.
 
 ## What has to change in the manifest
 
