@@ -53,16 +53,22 @@ def head_box_on_aligned(aligned):
     steps = [round(b - a, 1) for a, b in zip(cxs, cxs[1:])]
     signs = [(1 if v > 0.5 else -1 if v < -0.5 else 0) for v in steps]
     rev = sum(1 for p, q in zip(signs, signs[1:]) if p and q and p != q)
+    wrap = round(cxs[0] - cxs[-1], 1)
     return {"available": True, "centre_x_px": [round(v, 1) for v in cxs], "steps_px": steps,
-            "reversals": rev, "worst_step_px": max(abs(v) for v in steps) if steps else 0.0}
+            "wrap_step_px": abs(wrap), "reversals": rev,
+            "worst_step_px": max(abs(v) for v in steps) if steps else 0.0}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--family", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--only", default="")
     a = ap.parse_args()
     rows = [r for r in json.load(open(ART))["rows"] if r["family"] == a.family]
+    if a.only:
+        keep = {x.strip().upper() for x in a.only.split(",") if x.strip()}
+        rows = [r for r in rows if r["animation"].upper() in keep]
     out = []
     for r in rows:
         n = int(os.path.basename(r["strip"]).split("_")[-2].split("x")[0])
