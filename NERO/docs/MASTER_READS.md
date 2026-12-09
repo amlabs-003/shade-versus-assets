@@ -781,3 +781,48 @@ prompt text was edited.
    prompt builder; the margin is a composition fact a second draw can land differently. So: not to be placed as the
    canonical base form yet, one more draw once the ground-line phrase is settled, and the breakdown sheet's weapon
    redrawn on its own. The raw and the breakdown are kept as drawn; no prepped frame exists for a form sheet.
+
+## Region read: NERO Base Form character sheet, draw 3, the empty hands and no line, with the fan wider
+
+Raw: `NERO/raws/forms/base/paste_2f194772/01_raw.webp`, served 1600x1600, 245942 bytes, sha256
+`c6eab11f75acf17a82c469796cbf6c82b420a20de323fcde802e13873cb046ed`. Prompt `NERO/prompts/forms/base.txt` from
+`NERO/tools/build_prompts.py` at `e883f678` ("No prompt asks for a surface, the form hand is a parameter"), file
+sha1 `b52a5ecc`, 4920 characters; as pasted, whitespace flattened, 4912 characters, sha1 `2f194772`, composer read
+back identical, one paste and one send on a fresh page, page
+`https://www.meta.ai/prompt/f3f7a086-4ed7-464c-a5c7-c574528645b8`.
+
+Draw 2 was taken on the pre-`e883f678` builder, which still carried "feet on the ground line"; it came back with
+empty hands and no line at all, and it was discarded rather than read because the pose sentence it was drawn from
+had already been replaced.
+
+1. **The three things asked for.** Both hands are empty and plated, with no bare skin and no weapon anywhere in the
+   frame. No ground line: no continuous dark run of 100 columns or more within 25 rows of the lowest ink, where
+   draw 1 had one 812 columns long. Margins left 151, right 34, top 7, bottom 37: nothing touches an edge, but the
+   top margin is 7 px again, the same as draw 1, so the room asked for on top did not arrive. The builder asks for
+   nothing but a whole subject inside the frame, on the recorded ruling that clipping is the only failure and a
+   tight draw is rescaled, so the margin was never going to be asked for in the prompt.
+2. **The fan is wider than the drawing that was approved.** The widest row in the top 30 percent of the figure is
+   889 px against draw 1's 761 px, 0.572 of body height against 0.482: the pauldron spikes read as a wing of long
+   blades fanning out on both sides rather than four long spikes along each outer edge with the outermost pointing
+   away from the body. The lock's count is still four per pauldron on the closer read, but the length and the fan
+   are not what the sheet the user approved by eye carries.
+3. **The fracture lines are hotter than the approved sheet.** The web now reads yellow-white at the crossings and
+   orange along the runs, where draw 1 read thin gold. The builder changed that sentence between the two draws
+   ("gold fracture lines running gold to orange"), so this is the builder's change landing, not the draw's.
+4. **The rim sides are mirrored against draw 1.** Violet 12,396 px left and 2,627 right; red 3,584 left and 13,756
+   right. Draw 1 measured red 9,582 left and violet 9,099 right, which is the side the drawn frames carry. Two
+   draws of the same form have now put the near-side red on opposite sides, so "red near, violet far" is ambiguous
+   on a front-facing figure and the two draws split on it.
+5. **One fragment above the speck floor.** 89 ink components, the figure holding 99.78 percent; the next four are
+   285, 188, 87 and 69 px. The 285 px piece is above the 200 px floor the gate uses, and its position was not read
+   against the object box because a form sheet has no object box and no prep.
+6. **The build screen.** head_width 0.186 against 0.134 (+38.8%), head_height 0.222 against 0.175 (+26.9%),
+   waist_span 0.065 against 0.189 (-65.6%), leg_length 0.601 against 0.578 (+4.0%). The waist row is not usable
+   here: 0.065 of a 1552 px body is 101 px, narrower than one thigh, so the row landed on something that is not the
+   waist. Read the head rows as the screen and the waist row as no reading at all.
+7. **Verdict, as a recommendation.** This sheet answers the three asks except the top margin, and it is not the
+   drawing that was approved by eye: the fan is wider, the lines are hotter and the rim is mirrored. It is the same
+   character and it is placeable as a reference, but placing it fixes those three things for every frame built from
+   it. My recommendation is a fourth draw with the spike length stated in the block rather than another edit to the
+   prompt, and that the rim side be stated as a side rather than as near and far, since two consecutive draws split
+   on it. The parent owns the close and the placement; the raw is kept as drawn and no family slot was written.
