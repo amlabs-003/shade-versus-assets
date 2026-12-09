@@ -33,7 +33,7 @@ frames, no off-canvas weapon or effect.
 
 - Hands: one. Grip: one hand on the grip, the free hand balances and defends.
 - Class: sword. Reach: 620 px. Mass: light. Balance: neutral, slightly forward.
-- Construction: charcoal-violet and black steel with a black central fuller and glowing red through the blade body, a broad shield-shaped openwork guard with side wings in black with violet-grey highlights carrying above it two long horns curving up and inward with about four shorter spikes between them, a red cross-shaped burst at the guard centre, a long slender near-black textured hilt rod rising from the top of the guard, about a fifth of the sword's length, ending in a small spiked finial, and a straight blade with no teeth.
+- Construction: charcoal-violet and black steel with a black central fuller and glowing red through the blade body, a broad shield-shaped openwork guard with side wings in black with violet-grey highlights, pierced by openwork voids of irregular size and shape, carrying above it two long horns curving up and inward with a dense crest of shorter curved spikes between them, those spikes of clearly varying length, unevenly spaced, larger ones with smaller ones between them, never a row of similar spikes and never a mirror-identical pair of crests, a red cross-shaped burst at the guard centre, a long slender near-black textured hilt rod set in the guard on the side away from the blade, about a fifth of the sword's length, ending in a small spiked finial, and a straight blade with no teeth.
 
 | animation | choreography |
 |---|---|
@@ -59,7 +59,7 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 
 - Hands: two. Grip: one compact dagger in each hand, both hands and blades move independently.
 - Class: paired daggers. Reach: 300 px. Mass: very light. Balance: tip-forward, fast recovery.
-- Construction: two matched daggers, the same dagger twice with the second turned half a way round, each an S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame band along its edges, a round gold boss at the blade base holding one large swirled blue cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on the blade base, a crescent-curved gold filigree handle with about eight small blue enamel panels, and a gold beast or bird head with one blue eye at the handle end.
+- Construction: two matched daggers, the same dagger twice with the second turned half a way round, each an S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame band along its edges, a round gold boss at the blade base holding one large swirled blue cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on the blade base, a crescent-curved gold filigree handle set with small blue enamel inlays of clearly varying size and shape scattered unevenly through the scrollwork with bare gold between them, never a regular row of identical panels, and a gold beast or bird head with one blue eye at the handle end.
 
 | animation | choreography |
 |---|---|
@@ -85,7 +85,7 @@ Effects: `twin_fangs_left_trail`, `twin_fangs_right_trail`, `twin_fangs_cross_sl
 
 - Hands: two. Grip: both hands on the shaft at spaced positions; the full length stays visible.
 - Class: polearm. Reach: 900 px. Mass: medium. Balance: long, momentum at the tip.
-- Construction: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, smooth edges with two small nicks on the upper left edge and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, three near the top, one in the middle and one low; a small ornate spiked ferrule low on the haft.
+- Construction: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft.
 
 | animation | choreography |
 |---|---|
@@ -111,7 +111,7 @@ Effects: `void_spear_thrust_trail`, `void_spear_sweep_trail`, `void_spear_charge
 
 - Hands: two. Grip: two-handed grip with proper hand spacing along the shaft.
 - Class: polearm. Reach: 780 px. Mass: heavy at the head. Balance: top-heavy, circular momentum.
-- Construction: a black scythe blade with red veining and a bright red cutting edge along the inner curve, a dense irregular row of small backward-swept teeth along the whole top edge, about eighteen to twenty of them, with three or four longer spikes near the blade root, the long ones at the root and the small teeth running on toward the tip, a four-pointed bright red star core at the blade root, the same star the pendants use, one very long thin spike sweeping up and away from it, several short spikes round the core, and two crescent counter-blades both on the left of the socket, one large hook below and one smaller hook above it, five thin dark chain strands hanging from the crown, every pendant the same object, a four-pointed spiked star in red and black with a ring link above it and one long tapering spike below, and no dagger and no cross anywhere: from left to right a short strand from the left horn ending in a small spiked star, two long strands, left and centre, each ending in the large pendant, a right-hand strand carrying two small star ornaments along its length and ending in a point, and a lower right strand ending in a small star, every chain attached to the weapon, torn crimson ribbons that begin at the crown and wrap the haft, torn and still, a dark haft carrying five spiked star clusters with glowing red cores spaced roughly a hand apart down its length, the lowest at the butt with a tapering point below it as the ferrule, the crimson ribbons wrapping the haft between them, with no gold, bronze or cream veining or etching on it.
+- Construction: a black scythe blade with red veining and a bright red cutting edge along the inner curve, a solid crescent of black metal whose outer edge runs unbroken from socket to tip, and along that edge in order from the socket: bare edge for the first third, with one short tooth a tenth of the way along standing no more than a tenth of the blade's width above it; bare edge again until just past a third of the way; a run of three teeth around the middle of the blade, the one at the middle half a blade's width tall and the two either side of it a tenth; bare edge for the next sixth; one tooth at three quarters of the way along, the longest on the blade at half its width; and bare edge from there to the tip, so the last quarter of the edge is smooth, five teeth along the whole edge and no others, with the white specular star flash lying on the blade surface as a highlight, never a burst, a hub or a starburst, and never separating any part of the blade from the blade, a four-pointed bright red star core at the blade root, the same star the pendants use, one very long thin spike sweeping up and away from it, several short spikes round the core, and two crescent counter-blades both on the left of the socket, one large hook below and one smaller hook above it, five thin dark chain strands hanging from the crown, at five different depths so they cascade rather than stand in a row, every pendant the same object, a four-pointed spiked star in red and black with a ring link above it and one long tapering spike below, and no dagger and no cross anywhere: reading left to right, a short strand from the left horn with its small spiked star highest, then two long strands hanging to mid-haft with their large pendants lower, then a strand carrying two small star ornaments along its length and ending in a point, then the longest strand at the right of the group with its small star lowest of the five, every chain attached to the weapon, five spiked star clusters down the haft, the first at the socket where the haft meets the blade in among the collar spikes and the four below it clear of the collar, unevenly spaced and tightening toward the butt, the lowest at the butt with a tapering point below it as the ferrule, glowing red cores in each, torn crimson ribbons that begin at the crown and wrap the haft, torn and still,a dark haft under them, one torn crimson ribbon running between each pair of clusters from the collar down the whole shaft, so the five clusters are strung on that one ribbon and it shows in every gap between them, with no gold, bronze or cream veining or etching on it.
 
 | animation | choreography |
 |---|---|
@@ -163,7 +163,7 @@ Effects: `war_hammer_charge`, `war_hammer_swing_trail`, `war_hammer_impact`, `wa
 
 - Hands: two. Grip: both hands on the haft for leverage.
 - Class: heavy axe. Reach: 600 px. Mass: heavy. Balance: edge-forward, wide arc.
-- Construction: a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer convex edge a broad glowing cream-white-cyan band with teal-cyan flame tongues standing off it and the upper tip running out into a long flame; the crescent set in a winged gothic dark blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the centre, and on the right a pointed back wing carrying a pedestal with one skull and one spiked finial on top, the back wing with its own teal flame curling off it; below the head a spiked collar boss holding a second skull, a long thin plain dark blue-black shaft with a section of spiral wire wrap and ribbed rings in its lower half, and a dark winged cap at the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead.
+- Construction: a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer convex edge a glowing cream-white-cyan band running the whole outer arc from the head's lower tip round the top to where the edge meets the winged head, and a single continuous sheet of teal-cyan flame standing off that band along the same arc, touching it and reaching out about half the head's height beyond it, the upper tip running out into a long flame; the crescent set in a winged gothic dark blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the centre, and on the right a pointed back wing carrying a pedestal with one skull and one spiked finial on top, the back wing with one continuous plume of teal flame curling off it and staying attached to the wing, with no free-floating wisp anywhere off the weapon; the flame off the back wing leaves the wing only where the wing itself ends, and no part of that flame is separated from the wing by white anywhere along its length; below the head a spiked collar boss holding a second skull, a long thin plain dark blue-black shaft with a section of spiral wire wrap and ribbed rings in its lower half, and a dark winged cap at the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead.
 
 | animation | choreography |
 |---|---|
@@ -213,27 +213,27 @@ Effects: `war_claws_left_trail`, `war_claws_right_trail`, `war_claws_cross_slash
 
 ## Twinblade (`twinblade`)
 
-- Hands: two. Grip: both hands on the central grip, both ends connected and visible.
-- Class: double-ended. Reach: 700 px. Mass: medium. Balance: balanced at the centre, rotational.
-- Construction: two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a glowing blue rune on each flat, purple-wrapped grips over a violet-blue core, spiked star head end weights with blue tassels, and dark link chains between them.
+- Hands: two. Grip: one hand on each short grip, the chain running between the two blades.
+- Class: chained pair. Reach: 700 px. Mass: medium. Balance: each blade balanced at its own grip, the chain the link between them.
+- Construction: two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them.
 
 | animation | choreography |
 |---|---|
-| `IDLE` | balanced two-handed ready stance, one end forward and low |
-| `WALK` | weapon carried level across the body |
-| `RUN` | weapon angled back, both ends clear of the ground |
-| `BLOCK` | guard using the connected weapon, one end braced |
-| `HIT` | rotation broken, weapon dipping |
-| `ATTACK_1` | controlled rotation with one leading end |
-| `ATTACK_2` | alternating-end combination |
-| `SPECIAL_ATTACK` | signature spin sequence with readable acceleration and a final pose |
-| `JUMP` | crouch with the Twinblade pulled in close, then launch keeping the far end clear of the ground |
-| `FALL` | airborne with the Twinblade held back and braced, ready to land in guard |
-| `GET_UP` | push up from one knee with the Twinblade planted as a support |
-| `DEATH` | stagger back, the Twinblade swinging loose, then collapse with it falling across the body |
-| `VICTORY` | both ends and the central grip displayed |
+| `IDLE` | ready stance with one blade leading and the other trailing, the chain hanging in a loose curve between them |
+| `WALK` | blades carried low and apart, the chain swinging between them |
+| `RUN` | blades trailing back, the chain stretched behind the body |
+| `BLOCK` | guard made with the chain between the two blades, both blades forward |
+| `HIT` | chain broken taut, the far blade swinging wide |
+| `ATTACK_1` | the lead blade drives and the far blade follows on the chain |
+| `ATTACK_2` | alternating-blade combination, the chain whipping between the strikes |
+| `SPECIAL_ATTACK` | signature chain spin, the far blade thrown out and reeled back, with readable acceleration and a final pose |
+| `JUMP` | crouch with both Twinblade blades tucked in, then launch with the arms driving up |
+| `FALL` | airborne with both Twinblade blades back and open, ready to land in a rake |
+| `GET_UP` | push up from one knee with one Twinblade blade on the ground for balance |
+| `DEATH` | stagger, the Twinblade blades dropping from the grip, then collapse onto the side |
+| `VICTORY` | both blades and the chain displayed |
 
-Tiers: T1 two plain dark blades joined at a plain central grip, thin red edge lines; T2 gold fracture lines on both blades, reinforced central collar, violet joint light; T3 black steel blades with gold-etched fullers, ornate central collar, red edges, violet mist.
+Tiers: T1 two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin red edge lines; T2 gold fracture lines on both blades, reinforced grip collars, violet light at the chain's anchor rings; T3 black steel blades with gold-etched fullers, ornate grip collars, red edges, violet mist along the chain.
 
 Effects: `twinblade_spin_trail`, `twinblade_end_trails`, `twinblade_charge`, `twinblade_impact`, `twinblade_special_burst`, `twinblade_block`.
 

@@ -39,9 +39,8 @@ FAMILIES = {
                 "those spikes of clearly varying length, unevenly spaced, larger ones with smaller ones "
                 "between them, never a row of similar spikes and never a mirror-identical pair of crests, a red "
                 "cross-shaped burst at the guard centre, a long slender "
-                "near-black textured hilt rod running straight down from the bottom of the guard, about a "
-                "fifth of the sword's length, ending in a small spiked finial at its lower end, and a "
-                "straight blade with no teeth"),
+                "near-black textured hilt rod set in the guard on the side away from the blade, about a fifth of the "
+                "sword's length, ending in a small spiked finial, and a straight blade with no teeth"),
         identity="one broad straight greatsword with a horned winged guard and red fissures",
         negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red",
                    "an even row of similar spikes on the crown", "a mirror-identical pair of crests",
@@ -195,12 +194,11 @@ FAMILIES = {
         objects=[dict(name="crescent kama", mount="haft", hands=1),
                  dict(name="crescent kama", mount="haft", hands=1)],
         connector=dict(kind="chain", between=[0, 1],
-                       rule=("the chain touches both blades in every frame and never trails into empty space, "
-                             "and its length is about one blade's own width: the two blades hang close together "
-                             "with the chain falling between them in a slack arc, never pulled straight across a "
-                             "wide gap, so the distance between the two blade boxes is under half a blade's "
-                             "width and the chain's arc from grip to grip, taken through its lowest point, is "
-                             "between 0.8 and 1.2 of one blade's width")),
+                       # No chain-length clause until the user answers which way "very long" runs: a chain
+                       # pulled tight reads long and a chain hanging in loops reads short at the same length.
+                       # A numeric clause was written here at 2026-12-09 16:39 (83c6b188) and taken back out the
+                       # same afternoon, with the rejected sheet's numbers kept in the block and the record.
+                       rule="the chain touches both blades in every frame and never trails into empty space"),
         # Main's ruling of 2026-12-09, after the delivered master came back with the right-hand star end
         # weight threaded on the chain past the grip while the left one sat on the butt: where a weapon
         # carries the same part at both ends, the text says it attaches at the same point on both, in the

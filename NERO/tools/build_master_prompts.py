@@ -63,13 +63,22 @@ def figure_words(text):
 # the user ruled on 2026-12-09 that its master is a dynamic pose with the chain extended, and a chain extended
 # sideways makes the canvas wider than it is tall, which prep_weapon_master derives from the object's own box.
 POSE = {
+    # The chain-length clause is held, not settled: the user called the chain too long, the reference measures
+    # it long and slack, and main asked him which he means, so this pose asks for neither. The numeric version
+    # (gap under half a blade width, arc 0.8 to 1.2) stood here from 16:39 to 16:5x on 2026-12-09 and is kept
+    # in the block and the record, not in the live text.
     "twinblade": ("Composition: the weapon alone on a clean pure white studio background, caught in motion: the two "
-                  "crescent blades out in the air and the chain falling slack between them, the two blades close "
-                  "together rather than far apart, the whole pair and the entire chain inside the frame. The chain "
-                  "is about one blade's own width long: it hangs in a slack arc between the two blades and is never "
-                  "pulled straight across a wide gap, so the gap between the two blades is under half a blade's "
-                  "width. The sheet is the weapon by itself: one object made of two blades and the "
+                  "crescent blades out in the air and the chain extended between them, the whole pair and the entire "
+                  "chain inside the frame. The sheet is the weapon by itself: one object made of two blades and the "
                   "chain that joins them, white ground on all four sides, and nothing else in the image."),
+    # shadow_blade's reference sheet draws the sword point down, and every other master in the library is
+    # point up, so this family states its pose rather than inheriting "the way its reference sheet is
+    # composed". Main's convention call, 2026-12-09: blade up, hilt down, matching the other four masters.
+    "shadow_blade": ("Composition: the weapon alone on a clean pure white studio background, composed upright "
+                     "the way the library composes its weapon masters: the point at the top, the blade rising above "
+                     "the guard, and the hilt rod below the guard with its finial at the bottom. The whole weapon "
+                     "inside the frame. The sheet is the weapon by itself: one object, white ground on all four "
+                     "sides, and nothing else in the image."),
 }
 CANVAS = {
     "twinblade": ("Canvas: the frame follows the object, so it is wider than it is tall. The whole weapon, from its "

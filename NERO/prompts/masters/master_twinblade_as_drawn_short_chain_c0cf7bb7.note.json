@@ -1,0 +1,17 @@
+{
+ "what_this_is": "the exact prompt text the twinblade short-chain candidate was drawn from on 2026-12-09, kept as evidence and not as the live prompt",
+ "why_it_is_kept": "it carries the chain-length clause: the two blades close, the chain about one blade's own width, the gap under half a blade width. That clause was held by main pending the user's answer on which way 'too long' runs, and it is out of the live text again. This file is what was actually sent, so the candidate sheet can be read against the words that produced it",
+ "chars_raw": 2146,
+ "chars_flat": 2138,
+ "sha1_flat": "c0cf7bb7",
+ "sha256": "0d1a2c12eda2f5564490698e9bfdf1e2c449de25a97a81371d14bf8f3033c7e4",
+ "provenance": "NERO/docs/MASTER_READS.md, 'Region read: twinblade weapon master draw 3, the short slack chain'; page https://www.meta.ai/prompt/8d7c3371-9daa-4ad0-962a-b935433c7f42",
+ "sheet_it_produced": {
+  "raw": "NERO/raws/twinblade/MASTER/paste_c0cf7bb7/01_raw.png",
+  "prepped": "NERO/raws/twinblade/MASTER/paste_c0cf7bb7/prepped_twinblade.png",
+  "placed": false,
+  "why_not_placed": "main, 2026-12-09 4:42 pm: do not place it. It was drawn before the user answered",
+  "record": "NERO/weapons/twinblade/master_twinblade.json, candidates"
+ },
+ "live_prompt": "NERO/prompts/masters/master_twinblade.txt, 1881 characters, regenerated with no chain-length clause"
+}

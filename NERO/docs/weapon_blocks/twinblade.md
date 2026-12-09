@@ -321,31 +321,51 @@ would put a side into the prompt that the gate cannot measure on a weapon-alone 
 these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
 about why.
 
-## Chain length: a proportion, with the rejected sheet's numbers beside it
+## Chain length: held, with the rejected sheet's numbers beside it
 
-The chain was described but never given a length, and the delivered master came back with the two blades held far
-apart and the chain taut across the gap. The user's note on it was that the chain is too long, and the master is
-being replaced rather than kept, so the clause now carries a number.
+The delivered master came back with the two blades held far apart and the chain taut across the gap, and the
+user's note on it was that the chain is too long, about one blade length rather than the span it covers, and
+that it should hang slack rather than taut. His note and the reference point opposite ways: the reference's
+own chain measures long and slack (`NERO/manifests/twinblade_chain_proportion_2026-12-09.json`), and main's
+reading of that is that a chain pulled tight reads long while a chain hanging in loops reads short at the same
+length. Main asked him which he means, so **no chain-length requirement is live in this block, in
+`weapon_model` or in the prompt**, and the direction is his.
 
-Definitions, so the next lane can check a sheet rather than judge it by eye:
+A numeric clause did stand in the live text for about a quarter of an hour on 2026-12-09: commit `83c6b188`
+added "a gap under half a blade width and a chain arc between 0.8 and 1.2 blade widths" to this block, to the
+family's connector rule and to the master prompt's pose. It is taken back out, because a number is a direction
+and the direction is the open question. What is kept is the measurement of the rejected sheet, so the next
+lane checks rather than guesses once the answer comes:
 
-- **blade width** is the width of one kama's blade box, the tip-to-spine extent of a single blade, averaged over the
-  two blades.
-- **the gap** is the horizontal distance between the two blades' boxes, the nearest facing edge of one to the nearest
-  facing edge of the other.
-- **the chain's arc** is the path from one blade to the other through the chain's lowest point, taken as the two
-  straight segments of that path. A chain pulled taut has an arc equal to the gap; a slack chain has an arc longer
-  than the gap, which is why both numbers are stated.
+- **blade width** is the width of one kama's blade box, the tip-to-spine extent of a single blade, averaged
+  over the two blades.
+- **the gap** is the horizontal distance between the two blades' boxes, the nearest facing edge of one to the
+  nearest facing edge of the other.
+- **the chain's arc** is the path from one blade to the other through the chain's lowest point, taken as the
+  two straight segments of that path. A chain pulled taut has an arc equal to the gap; a slack chain has an
+  arc longer than the gap, which is why both numbers are stated.
 
-The rejected sheet, `paste_248ea815`, 1920x1280: blade boxes 530 px and 550 px wide, so blade width 540 px. Gap 611 px,
-which is **1.13 blade widths**. Chain arc 856 px, which is **1.59 blade widths**. That is the sheet the user called
-too long.
+The rejected sheet, `paste_248ea815`, 1920x1280: blade boxes 530 px and 550 px wide, so blade width 540 px.
+Gap 611 px, which is **1.13 blade widths**. Chain arc 856 px, which is **1.59 blade widths**. That is the
+sheet the user called too long. Note that this is not the measure main asked for: his endpoints are the two
+grip attachment points and his blade length is the kama's own longest extent, and on the reference those give
+a path of 3,290 px, about 27 blade lengths, with a sag of 1.24 chords. Both sets of numbers are in the tree
+and neither is a clause.
 
-The clause now asks for a gap under half a blade width and a chain arc between 0.8 and 1.2 blade widths, which is a
-chain about one blade long hanging slack rather than a span. Both numbers are in the prompt text, in
-`build_master_prompts.py`'s POSE entry for this family, so a regenerated prompt carries them.
+One caveat about the 1.7 that was quoted to the draw lane: no measure of the rejected sheet reproduces it.
+Arc over blade width gives 1.59, gap over blade width 1.13, arc over the blade box diagonal 0.95, gap over the
+diagonal 0.54. That is a fact about four measures disagreeing, not a correction to the sheet.
 
-One caveat, stated because the number was quoted to this lane as 1.7: no measure I could reproduce gave 1.7 for the
-rejected sheet. Arc over blade width gives 1.59, gap over blade width 1.13, arc over the blade box diagonal 0.95, and
-gap over the diagonal 0.54. The 1.7 is closest to arc over blade width, so blade width is the definition taken here;
-if it was measured another way, the clause's numbers are the ones to correct, not the sheet's.
+A second sheet, `paste_c0cf7bb7`, was drawn at 16:45 while the numeric clause stood, and it is the candidate
+main sent to the user. The chain came back slack in a U with the blades close, and the frame came back at
+1024x789 against the rejected sheet's 1024x512. It is **not placed**: it was drawn before the user answered,
+and main's order is that the placement waits for him. Two defects are recorded against it, and the cord one
+rides with whatever redraw his answer produces:
+
+- the blades overlap, the left blade's tip crossing the right blade's body, so the pair reads as interlocked
+  rather than as two blades near each other;
+- the grip cord reads pale blue-grey, mean RGB (99,124,145) left and (99,123,143) right, where the colour
+  clause settled above asks for lilac cord over a dark core.
+
+Recorded in `NERO/weapons/twinblade/master_twinblade.json` under `candidates`, with the as-drawn prompt text
+kept beside the live one as `NERO/prompts/masters/master_twinblade_as_drawn_short_chain_c0cf7bb7.txt`.

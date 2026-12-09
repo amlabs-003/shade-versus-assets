@@ -1,0 +1,15 @@
+{
+ "what_this_is": "the exact prompt text the shadow_blade master was drawn from on 2026-12-09, kept as evidence and not as the live prompt",
+ "why_it_is_kept": "it says the hilt rod 'rises straight from the top of the guard' and composes the sheet 'the way its reference sheet is composed', both of which are the reference's point-down orientation. Main ruled the library convention is blade up and hilt down, the block and the live prompt were rewritten to a pose-free hilt sentence and a point-up composition, and this file is what was actually sent. A record that loses it cannot show what the divergence was",
+ "chars_raw": 2097,
+ "chars_flat": 2089,
+ "sha1_flat": "65958a93",
+ "sha256": "6f5f8599539ed0d4987438b0947010f39f62267ef53aaa780276e9b047f54e16",
+ "provenance": "NERO/docs/MASTER_READS.md, 'Region read: shadow_blade weapon master draw 1'; page https://www.meta.ai/prompt/6c26cee9-ee1b-4c15-8f95-ff1686e51367",
+ "master_it_produced": {
+  "path": "NERO/weapons/shadow_blade/master_shadow_blade.png",
+  "sha256": "1c0822b8fe5790ccb96a902520473ab3c0d036d05ee5b4a60cf832e2b2ffa029",
+  "record": "NERO/weapons/shadow_blade/master_shadow_blade.json"
+ },
+ "live_prompt": "NERO/prompts/masters/master_shadow_blade.txt, 2209 characters, regenerated from the builder with the pose-free hilt sentence and the point-up composition"
+}

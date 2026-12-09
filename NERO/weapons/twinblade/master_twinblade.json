@@ -92,5 +92,33 @@
   "what_stands": "everything else here stands as measured: the components, the fit at 1024x512, the one-pixel refusal that produced the fit change, and the both-ends deviation on the star end weights. The redraw is about the chain's proportion and nothing else",
   "what_happens_next": "the family is redrawn with a chain about one blade length long and hanging slack. When that sheet lands, this master is replaced as the slot's frame, this record stays in the tree as the record of the first master, and the block gains a chain length clause with a number in it so the next draw is not asked to guess a proportion",
   "the_clause_owes_a_defined_measure": "the number in that clause has to come from a measure defined on the reference, not from an impression. My first automatic attempt at a chain-span measure on this master returned 0.42 of the taller blade's column height, which does not agree with the 1.7 blade lengths main quotes, so the measure is not settled yet: the chain's endpoints are the two grip attachment points, and the blade's length is the kama's own longest extent. It gets defined on w_twinblade_chained_blades.jpg before it is used on a draw"
- }
+ },
+ "candidates": [
+  {
+   "raw": "NERO/raws/twinblade/MASTER/paste_c0cf7bb7/01_raw.png",
+   "prepped_frame": "NERO/raws/twinblade/MASTER/paste_c0cf7bb7/prepped_twinblade.png",
+   "drawn_from": "NERO/prompts/masters/master_twinblade_as_drawn_short_chain_c0cf7bb7.txt, 2146 characters raw and 2138 flattened, sha1 c0cf7bb7, page https://www.meta.ai/prompt/8d7c3371-9daa-4ad0-962a-b935433c7f42",
+   "drawn_at": "2026-12-09 16:45, before the user answered which way the chain's length runs",
+   "placed": false,
+   "ruling": "main, 2026-12-09 4:42 pm: do not place it",
+   "why": "it answers a question that was still open. The chain clause it was drawn to asks for about one blade's width, and the user's note and the reference point opposite ways, so main asked the user which he means before anything is placed",
+   "what_the_clause_did_land": "the blades came out close together with the chain slack in a U between them, and the frame came back at 1024x789 against the rejected sheet's 1024x512, so the canvas is back toward the shape the other masters have",
+   "defects": [
+    {
+     "what": "the blades overlap: the left blade's tip crosses in front of the right blade's body, so the pair reads as interlocked rather than as two blades near each other",
+     "class": "composition, a judgement about the picture rather than a measurement failure",
+     "measured": "the gap between the two blade boxes is about zero",
+     "fix": "rides with whatever redraw the user's answer produces"
+    },
+    {
+     "what": "the grip cord reads pale blue-grey, not lilac",
+     "class": "spec violation against the colour clause settled 2026-12-09 (lilac cord over a dark core)",
+     "measured": "mean RGB (99,124,145) over the left grip region and (99,123,143) over the right, blue-dominant, where lilac is red and blue high with green lower",
+     "fix": "rides with whatever redraw the user's answer produces"
+    }
+   ],
+   "gated": "prep only: NERO/raws/twinblade/MASTER/paste_c0cf7bb7/prepped_twinblade.fit.json, subject 376,113 px at 99.8946 percent of ink, 255 components with 254 debris totalling 397 px, TIGHT at 213/227/100/56, delivered 1024x789 with 24 px margins. Not run through master_check as a master because it is not being placed, and a gate pass on a sheet nobody will use reads as an acceptance",
+   "read": "NERO/docs/MASTER_READS.md, 'Region read: twinblade weapon master draw 3, the short slack chain'"
+  }
+ ]
 }
