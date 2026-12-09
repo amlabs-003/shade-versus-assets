@@ -306,6 +306,14 @@ def main():
     # Handedness runs as a stage here because this is the gate a person actually runs on a master. It is
     # library-wide rather than per frame, so it is reported once and a family with no declared side skips.
     hand_res = handedness_check.gate_all(quiet=True)
+    # UNTESTABLE is a failure, not a silence. A declared family whose master cannot be measured has no
+    # verdict at all, and a check that cannot run is not a check that passed, so it fails the frame the same
+    # way MIRRORED does and carries the stage's own sentence into the failure line. This is the gap that let
+    # doom_axe's mirrored master through the gate: the stage returned UNTESTABLE for a missing lit edge, the
+    # verdict expression below looked only at MIRRORED, and the frame printed PASS with its handedness never
+    # tested.
+    handedness_bad = [r for r in hand_res if r["status"] in ("MIRRORED", "UNTESTABLE")]
+    attributed = set()
     results = []
     for path in args.frame:
         im = Image.open(path).convert("RGBA")
@@ -345,8 +353,18 @@ def main():
             res["cleaned"] = args.write_clean
             res["cleaned_px"] = killed
         results.append(res)
-    mirrored = [r["family"] for r in hand_res if r["status"] == "MIRRORED"]
-    ok = all(r["ok"] for r in results) and prompt_res["ok"] and not mirrored
+        # Handedness is a library-wide stage, so its failure is attributed to the frame by the frame's own
+        # family: a frame of a family whose master cannot be measured fails here, with the stage's sentence,
+        # while a frame of a family that measures on its side still passes.
+        for row in handedness_bad:
+            if row["family"] == fam:
+                attributed.add(row["family"])
+                res["ok"] = False
+                res["reasons"].append("handedness %s: %s" % (row["family"], row["detail"]))
+    # The last clause keeps an unattributable failure a failure: a frame whose path yields no family cannot
+    # absorb a declared family's untested handedness, and a verdict that drops it is the same silence again.
+    ok = (all(r["ok"] for r in results) and prompt_res["ok"]
+          and all(row["family"] in attributed for row in handedness_bad))
     if args.json:
         print(json.dumps(dict(prompt_set=prompt_res, handedness=hand_res,
                               frames=results if len(results) > 1 else results[0]),

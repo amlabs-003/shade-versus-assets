@@ -291,6 +291,8 @@ NO_SIDE_BECAUSE = {
                  "and the two accepted masters disagree with each other (soul_reaper right, void_spear left). "
                  "The block states the claw row image-relative instead: three long claws on the left of the row, "
                  "hooked claw on the right.",
+    "shadow_blade": "no declared side: w_shadow_blade.jpg is the blade alone on its own axis and mirrors onto "
+                    "itself at a score of 0.969, so there is no side of it for a drawing to get wrong",
 }
 NO_SIDE = ("no declared side: the weapon is symmetric about the body axis, or one carried in each hand, or "
            "two mirror-image heads, so a drawing of it cannot be mirrored")

@@ -463,6 +463,20 @@ one rule with two answers depending on how much body was in the frame. The calle
 (`sheet="full-figure"` by default); a weapon-only sheet refuses with "no body axis", because a weapon's side
 is only defined against a body. The refusal is the honest output, not a gap to work around.
 
+The other half of that limit, measured 2026-12-09: because the tool needs a body axis and every reference sheet in
+this library is the weapon alone, no declaration in the set had ever been checked against the reference that is its
+authority. Both declared sides were checked by hand for the first time in the audit that day, against the weapon's
+own haft fitted as the single narrow dark run per row and sanity-checked against the visible shaft. soul_reaper's
+lit edge centroid is +142 px right of its haft (fit x = 0.3329y + 98, 373 rows, median run 9 px) and its declaration
+is right, so it agrees. doom_axe's band centroid is 209 px left of its haft (fit x = -0.1056y + 481.7, 36 strict rows,
+median run 12 px) and its declaration said right, so it was the opposite. Two measurements, one right and one wrong,
+and nothing in the tool could have told them apart.
+
+So a declaration is measured against its reference before any frame is judged by it, and the body-axis measure's
+inability to read a weapon-only sheet is a stated limit of that measure, not a pass for the declaration. What can be
+run on a reference is a measure that needs no figure: the haft fit used here, and for a hafted crescent the chord
+measure below.
+
 ### A crescent's side is its own chord's
 
 `handedness_check.py` read every weapon's side against the body axis, and for a crescent that measure cannot state
@@ -539,6 +553,15 @@ What the drawing does agree with, by mass rather than by glow: the head sits at 
 whose edge is not lit, and it is recorded as UNMEASURED until a draw carries the edge band, rather than
 passed on the strength of an eye read.
 
+That gap had a second half, and it is the one that matters. Until 2026-12-09 the gate's verdict expression read
+`mirrored = [... if status == "MIRRORED"]` and left UNTESTABLE out, so a declared family whose master could not be
+measured contributed nothing to the verdict and the frame printed PASS. On the afternoon of the audit the doom_axe
+master printed PASS while the stage line above it said UNTESTABLE. That is worse than a wrong reading, because a
+wrong reading can be argued with; a silence cannot. The verdict now fails on UNTESTABLE as well, carrying the stage's
+own sentence into the failure line, attributed to the frame by the frame's own family so that one family's untested
+handedness does not fail another family's frame. Verified both ways: with the doom_axe stage stubbed to UNTESTABLE the
+doom_axe frame fails with the message in the failure line and the soul_reaper frame still passes.
+
 ### Near and far are lighting terms, and this character's lighting is asymmetric
 
 The war_claws block said three things about one fact. "Worn on the near hand and forearm" and "the far hand
@@ -591,3 +614,17 @@ The rule: a declaration that names a side is checked against a measurement of th
 that is the authority for it, before any frame is judged by it. A phrase carried from a read into a sentence has to
 keep the direction of the fact it came from, and "so" is where a fact about a shape turns into its opposite.
 
+
+## A mirrored crescent is nearly mass-symmetric, so only orientation catches it
+
+Measured on the doom_axe pair on 2026-12-09, and the reason a chord measure is the right instrument for this shape.
+
+A crescent balances its blade against its back wing, and a mirror keeps the balance. The mass centroid stays close
+to the haft on both sheets, so a mass-against-axis measure reports "at the axis" for a head that is the exact mirror
+of the reference's. The reference's band centroid is 209 px off its haft, and the mirrored master's head reads as
+centred on its own. Mass and position are mirror-invariant for a crescent; orientation is not. Which way the crescent
+opens, and which arc carries the lit edge, are the only facts that flip.
+
+So on a crescent a mass or position measure is a screen and never a verdict. It can say where a head sits; it cannot
+say the head is the reference's head. What decides it is the chord across the arc, or the band's side against the
+haft measured in the reference and in the frame by the same method and compared as a sign.

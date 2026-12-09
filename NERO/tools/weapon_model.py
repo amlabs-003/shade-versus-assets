@@ -306,21 +306,34 @@ BLADE_SIDE_WORDS = {
     # This form also survives a change of pose, which "faces right in the frame" does not.
     "doom_axe": ("with the haft upright and the head at the top, the crescent's mass and its broad glowing "
                  "cutting edge lie to the left of the haft and the crescent opens to the right"),
-    "war_claws": ("three long claws sweep down from the left and middle fingers and one hooked claw curves up "
-                  "and inward on the right, so in the frame the hooked claw is the one on the right"),
+    # war_claws has no entry because it has no declaration. It kept one after the declaration was withdrawn
+    # on 2026-12-09, and because handedness_clause looked this table up rather than BLADE_SIDE, a family the
+    # gate skips went on shipping "handedness, fixed for this family ... a mirrored drawing is wrong" into 80
+    # frame prompts. The claw row's own fact is in the block's finish line ("three sweeping down at different
+    # lengths and one hooked claw on the right curving up and inward like a thumb") and reaches the prompt from
+    # there, stated about the row rather than about the figure, so no true statement was lost with the sentence.
 }
 
 
 def handedness_clause(fam_id):
     """The declared side in words, or an empty string for a family whose weapon has no handedness.
 
+    The gate is BLADE_SIDE, not BLADE_SIDE_WORDS. A withdrawn declaration must produce no sentence at all:
+    reading the words table directly meant a family with no declaration still told the model its side was
+    fixed and a mirrored drawing wrong, for a side the reference cannot state and the gate skips.
+
     Empty is the honest answer for a symmetric weapon: void_spear and war_hammer are symmetric about the
-    body axis, twin_fangs is one dagger in each hand, and twinblade's two heads are mirror images, so a
-    drawing of any of them cannot be mirrored.
+    body axis, twin_fangs is one dagger in each hand, twinblade's two heads are mirror images, and
+    shadow_blade mirrors onto itself about its own axis at a score of 0.969, so a drawing of any of them
+    cannot be mirrored.
     """
+    if not BLADE_SIDE.get(fam_id):
+        return ""
     words = BLADE_SIDE_WORDS.get(fam_id)
     if not words:
-        return ""
+        raise SystemExit("handedness_clause: %r declares a side (%r) with no sentence in BLADE_SIDE_WORDS. "
+                         "A declared side the prompt cannot state is the one-authority leak this table "
+                         "exists to close." % (fam_id, BLADE_SIDE[fam_id]))
     return ("Handedness, fixed for this family: %s. Every drawing of this weapon has it on that side. "
             "The same weapon with it on the other side is a mirrored drawing and is wrong, so check the "
             "side before the pose." % words)
