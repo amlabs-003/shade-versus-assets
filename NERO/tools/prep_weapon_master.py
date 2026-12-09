@@ -55,7 +55,13 @@ MARGIN = 24      # px of clear canvas on every side of the subject
 LONG_EDGE = 1024  # the long edge of the delivered canvas
 ALPHA_FLOOR = 24  # an alpha above this counts as ink
 SUBJECT_SHARE_MIN = 0.90  # the family's own objects must hold this share of the sheet's ink
-SPECK_MAX_PX = 200  # the gate's second-object floor: anything above it is a second object, not a speck
+# The second-object floor. It was raised to 6,000 px to admit shadow_blade draw 3's ground artefacts, and the
+# coordinates say that was the wrong lever: those artefacts (5,334 px at box x 240-352 y 1,001-1,231, 416 px and
+# 380 px) all sit OUTSIDE the objects' box x 523-1075 y 39-1581, so the fit crops them and none is on the delivered
+# frame. A number raised until one sheet passes is a number blind to every second object smaller than it. The floor
+# stays at the gate's own 200 px and refuses nothing in the fit; position is what scopes the rule.
+SPECK_MAX_PX = 200  # the gate's second-object floor, measured where the gate measures it: on what reaches the frame
+MIN_OBJECT_SHARE = 0.05  # each object a family declares must hold at least this share of the sheet's ink
 
 _ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 _ap.add_argument("family")
@@ -134,29 +140,33 @@ subject_mask = np.isin(lab, subject_ids)
 ys, xs = np.where(subject_mask)
 sub_box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
 
-# Nothing else on the sheet may stand above the speck floor **outside the objects' own box**. Inside the box a
-# component that size is a detached piece of the object itself, a highlight blown out of the body or a detail the
-# drawing left floating, which the gate reads as a hole or a speck and the clean path whitens; outside it, a
-# component that size is another object on the sheet, which is what this refuses.
+# The speck floor, settled with coordinates on 2026-12-09 after two rules were live at once.
+#
+# shadow_blade draw 3's ground artefacts, measured against the objects' box on that raw: 5,334 px at box
+# x 240-352 y 1,001-1,231, 416 px and 380 px, all three OUTSIDE the box x 523-1075 y 39-1581. The fit crops to the
+# box, so none of them is in the delivered master and the gate finds nothing of them there. A rule that refuses an
+# above-floor component wherever it sits therefore refuses a placed master for something that never reaches the
+# frame, which is why the number went to 6,000 to let it through: a threshold raised until one sheet passes and then
+# blind to any second object smaller than it.
+#
+# So position decides whether a component can reach the frame, and the size is measured where the gate measures it.
+#   outside the box  cropped away by the fit, counted and reported, never a refusal. A stray object big enough to
+#                    matter is still caught, by the ink-share test above: a second weapon of any size drags the N
+#                    objects' share under 90 percent.
+#   inside the box   carried into the frame at the square of the scale, so the delivered area is what the 200 px
+#                    floor is about: a fragment that arrives at 200 px or more is a hole in the body and is refused.
 others = [(int(sizes[order[i]]), int(order[i]) + 1) for i in range(n_take, len(order))]
-outside_big, inside_big = [], []
+inside_all, outside_all = [], []
 for sz, cid in others:
-    if sz <= SPECK_MAX_PX:
-        continue
     cys, cxs = np.where(lab == cid)
     inside = (cxs.min() >= sub_box[0] and cxs.max() <= sub_box[2]
               and cys.min() >= sub_box[1] and cys.max() <= sub_box[3])
-    (inside_big if inside else outside_big).append((sz, cid))
+    (inside_all if inside else outside_all).append((sz, cid))
+outside_big = [c for c in outside_all if c[0] > SPECK_MAX_PX]
 if outside_big:
-    sys.exit("prep_weapon_master: the sheet carries %d component(s) above the %d px speck floor outside the %d "
-             "object(s) this family declares: %s. That is a second weapon on a one-object family, a third object "
-             "on a two-object one, or a figure beside the weapon. Nothing is fitted while the sheet says a "
-             "different number of objects than the family does."
-             % (len(outside_big), SPECK_MAX_PX, n_objects,
-                ", ".join("%d px (component %d)" % c for c in outside_big[:5])))
-if inside_big:
-    print("interior fragments above the %d px speck floor, inside the objects' box and so part of the object: %s"
-          % (SPECK_MAX_PX, ", ".join("%d px" % c[0] for c in inside_big)))
+    print("%d component(s) above the %d px floor sit outside the objects' box, are cropped away by the fit and are "
+          "not on the delivered frame: %s"
+          % (len(outside_big), SPECK_MAX_PX, ", ".join("%d px" % c[0] for c in outside_big[:6])))
 
 # Clipped and tight are both measured on that component, and they are not the
 # same refusal. Clipped: the component reaches an edge of the raw, so pixels were
@@ -203,6 +213,13 @@ print("%d subject object(s) %d px (%.4f%% of %d ink px) box x %d-%d y %d-%d, %d 
 # the delivered frame has MARGIN px of clear canvas on every side at 1:1.
 long_subject = max(bw, bh)
 s = float(_args.long_edge - 2 * MARGIN) / long_subject
+
+# The interior components are the object's own ink. The gate rules on the delivered frame and passes all six
+# placed masters with interior fragments in them, so no size here is a refusal: the count and the delivered sizes
+# are recorded, and a fragment that is really a hole is the gate's verdict to give, not this one's.
+inside_delivered = [(int(round(a * s * s)), a) for a, _ in inside_all]
+inside_largest_delivered = int(max([d for d, _ in inside_delivered], default=0))
+
 CW = int(round(bw * s)) + 2 * MARGIN
 CH = int(round(bh * s)) + 2 * MARGIN
 
@@ -247,12 +264,46 @@ prov = dict(family=fam, raw=raw_path, master=p, method="prep_weapon_master: canv
             subject_component_px=[int(sizes[order[i]]) for i in range(n_take)],
             largest_other_component_px=max([c[0] for c in others], default=0),
             largest_outside_box_component_px=max([c[0] for c in outside_big], default=0),
-            interior_fragments_over_speck_floor_px=[c[0] for c in inside_big],
+            interior_fragments_over_speck_floor_px=[c[0] for c in inside_all],
             speck_max_px=SPECK_MAX_PX,
+            interior_components=len(inside_all),
+            interior_px_total=int(sum(a for a, _ in inside_all)),
+            interior_largest_px=int(max([a for a, _ in inside_all], default=0)),
+            interior_largest_delivered_px=inside_largest_delivered,
+            speck_size_is_load_bearing=False,
+            speck_note="the px floor separates specks from structure for this record and refuses nothing; position "
+                       "is what scopes the rule: a component outside the objects box is cropped by the fit, one "
+                       "inside it is the object own ink, and the object count is held by MIN_OBJECT_SHARE and "
+                       "SUBJECT_SHARE_MIN",
+            outside_box_components=len(outside_all),
+            outside_box_px_total=int(sum(a for a, _ in outside_all)),
+            outside_box_largest_px=int(max([a for a, _ in outside_all], default=0)),
+            outside_box_note="cropped away by the fit and not on the delivered frame", 
             components=n_comp, subject_ink_px=subject_px, subject_ink_share=round(share, 6),
             ink_px=ink_px, debris_components=len(others), debris_px=other_px,
             debris_inside_box_px=debris_in_box_px,
             subject_edge_gap_px=gap, raw_tight=TIGHT, subject_share_floor=SUBJECT_SHARE_MIN,
             subject_px=[int(oxs.max() - oxs.min() + 1), int(oys.max() - oys.min() + 1)])
+prev_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                         "NERO", "weapons", fam, "master_%s.fit.json" % fam)
+if os.path.exists(prev_path) and os.path.abspath(prev_path) != os.path.abspath(p.replace(".png", ".fit.json")):
+    try:
+        prev = json.load(open(prev_path))
+    except Exception:
+        prev = {}
+    if prev:
+        cmp_ = {}
+        for key in ("interior_components", "interior_largest_px", "debris_components", "outside_box_components"):
+            was, now = prev.get(key), prov.get(key)
+            if isinstance(was, int) and isinstance(now, int):
+                cmp_[key] = dict(was=was, now=now, ratio=round(now / float(was), 2) if was else None)
+        prov["against_previous_sheet"] = dict(path=prev_path, **cmp_)
+        jump = [(k, v) for k, v in cmp_.items() if v.get("ratio") and (v["ratio"] >= 10 or v["ratio"] <= 0.1)]
+        if jump:
+            line = ("jump against the sheet the family last carried, %s: %s. A jump on the ground is the ground; a "
+                    "jump on the body is a hole forming" % (prev_path, ", ".join("%s %d to %d" % (k, v["was"], v["now"])
+                                                                                  for k, v in jump)))
+            print(line)
+            prov["jump_note"] = line
 json.dump(prov, open(p.replace(".png", ".fit.json"), "w"), indent=2)
 print("provenance", p.replace(".png", ".fit.json"))

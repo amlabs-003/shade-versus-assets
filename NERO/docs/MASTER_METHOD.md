@@ -1039,9 +1039,15 @@ drawing and wrong behaviour for a correct one: a properly drawn pair arrives as 
 each, and would have been refused by the fit as fragmented and then failed by the gate as a second object.
 
 Both now read the count from `weapon_model` and apply the same strictness to it: the N largest components must hold at
-least 90 percent of the ink, nothing above the 200 px speck floor may stand outside the objects' own box, and a
-component beyond the declared N is still the failure the rules were written for. What changed is the number of objects,
-not the tolerance, so a pair drawn badly, with one dagger fused into the other or one missing, still fails.
+least 90 percent of the ink, every declared object must itself hold at least 5 percent of the ink, and a component
+beyond the declared N is still the failure the rules were written for. What changed is the number of objects, not the
+tolerance, so a pair drawn badly, with one dagger fused into the other or one missing, still fails.
+
+The 5 percent object floor closes a hole the count rule opened. Taking the N largest components whatever their size
+lets a fused pair pass by counting a speck as the second dagger, and twin_fangs draw 1 is exactly that sheet: one
+ornament with a single shared head, whose second-largest component is 356 px, 0.07 percent of the ink. Without the
+floor the sheet was fitted as a pair and the gate then accepted it, because the gate's own rule is that the N largest
+hold 90 percent of the ink and one component holding almost all of it satisfies that too.
 
 Two things this taught, both about where a threshold lives:
 
@@ -1050,6 +1056,15 @@ Two things this taught, both about where a threshold lives:
   holes. Applying the speck floor to every component regardless of position would have refused three sheets that pass
   today, including shadow_blade's delivered master, on a 5,334 px ground artefact that the resize and the clean path
   remove. The rule that means "another object" is the one measured outside the objects' box.
+- **The size is not load-bearing; the position is.** The two rules were live at once on 2026-12-09, one scoping the
+  speck floor by position and one raising it to 6,000 px, and the coordinates settle it: on shadow_blade draw 3 the
+  three artefacts measure 5,334 px at box x 240-352 y 1,001-1,231, 416 px and 380 px, against an objects' box of
+  x 523-1075 y 39-1581, so all three are outside it, the fit crops them, and none of them is on the delivered frame.
+  A size raised to 6,000 to admit them is a number that admits any second object under 6,000 px and sees nothing
+  below it. So the floor stays at the gate's own 200 px, it refuses nothing in the fit, and position does the work: a
+  component outside the box is cropped and reported, a component inside it is the object's own ink, and the object
+  count is held by the 90 percent share and the 5 percent floor. The fit record carries the numbers and says
+  `speck_size_is_load_bearing: false` in those words.
 - **A gate is not tuned to let a row through.** The count is read from the family's own declaration, so the way to make
   a two-object family pass is to declare two objects and draw two, not to raise the threshold.
 
