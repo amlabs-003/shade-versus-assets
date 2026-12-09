@@ -17,5 +17,6 @@
   "claws": "four, hooked claw on the right of the row at x 525-652 y 735-967, three long claws sweeping down on the left, tips reaching y 1100. With the arm on the image's left the row's right end is the inner side, so the hook is the innermost claw and not the outermost, against the arm sentence",
   "horns": "two at the elbow end, the taller one's cyan edge x 351-449 with its top at y 364 on the outer side, the smaller x 422-558 with its top at y 508 on the inner side. The prompt asks for the tall one at the upper right and the smaller at the upper left, so the pair is the other way round, which follows the arm",
   "colour": "inside the weapon box x 330-665 y 330-1125: red 907 px, violet 0 px, gold 129 px. The box's inner edge touches the body at x 664 where the character's gold fracture lines and red rim light live, so the tail of the red and gold counts is the character rather than the weapon",
-  "background": "clean pure white, 0 pixels at any luminance between 140 and 245"
+  "background": "clean pure white, 0 pixels at any luminance between 140 and 245",
+  "clean_copy_warning": "the 18 artefacts are glow slivers between adjacent claws, not debris. If this draw is ever promoted, do NOT use the clean copy: whitening them removes real glow. Flag and leave the pixels alone. Ruled by main 2026-12-09 14:10."
 }

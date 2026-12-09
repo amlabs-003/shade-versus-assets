@@ -520,3 +520,7 @@ percent white, figure 22.9 percent of the canvas, and 18 artefacts under the 200
 One gate pass and one contradiction. The contradiction is the finding: the near-hand clause and the arm clause
 cannot both be satisfied in a canonical character, and the drawing obeyed the two statements that agreed with the
 character's own lighting rather than the one that named a side.
+
+**Do not whiten this draw's artefacts if it is ever promoted.** The 18 artefacts the gate reports are glow
+slivers between adjacent claws, not debris. The clean copy whitens them and that removes real glow from the
+weapon. Flag them and leave the pixels alone (ruled 2026-12-09).
