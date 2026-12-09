@@ -257,3 +257,46 @@ dark smoke wisps round its edges and a white ground; the smoke and the ground ar
 - **Glow.** Cyan to teal: the seams, the horn edges and the claws. The blue of the scale texture is
   surface colour, not glow.
 
+## twinblade, read region by region
+
+Read 2026-12-09 on both sheets, because this family has two and they are not the same object. Crops saved
+beside the block: `twinblade_ref_kama_crop.png` (source box 60,50 to 470,360, 2x) and
+`twinblade_ref_star_crop.png` (source box 430,90 to 700,300, 3x) from the primary sheet;
+`twinblade_ring_ref_ring_crop.png` (source box 0,20 to 400,220, 2x) and `twinblade_ring_ref_lower_crop.png`
+(source box 150,380 to 620,580, 2x) from the second.
+
+**Which sheet the family builds from is UNSETTLED and is main's to decide.** The two sheets show two
+different weapons, so the family is either one design taken from the primary sheet, or a set whose tiers
+need to say which design each tier builds from.
+
+### Primary sheet, w_twinblade_chained_blades.jpg
+
+Weapon-only plate on a near-black ground with blue haze; the haze is atmosphere, not weapon.
+
+- **Blade or head.** Two crescent kama. Each blade is a curved black crescent with a bright blue-white inner
+  cutting edge, a faint blue floral engraving on the upper flat, a hooked rear spur behind the grip, and a
+  swept spike rising above the grip. The engraving reads as floral, not as a rune: UNSETTLED what it depicts.
+- **Spine or edge.** The cutting edge is the inner curve only; the outer curve is a blunt black back.
+- **Crown or socket.** A metal collar at each end of the grip.
+- **Haft, top to bottom.** A short grip of lilac cord wrapped over a dark core, one per kama.
+- **Ferrule or butt.** A spiked star head on a short stem at the butt end of each grip, with one blue tassel
+  hanging from it. Spike count on the star head is UNSETTLED at this crop, more than six.
+- **Chains.** Dark link chains between the pieces and around the composition. The count of strands is
+  UNSETTLED; the chain is the weapon's connector, not decoration.
+- **Pendants.** Two, the blue tassels, one per star head.
+- **Ribbons.** None beyond the tassels.
+- **Glow.** Blue-white on the inner edge, blue on the engraving and the tassels. The star heads carry a small
+  blue light in their centre.
+
+### Second sheet, w_twinblade_ring_blade.jpg
+
+A manga figure in black robes and sandals swinging two large flat disc blades on chains. The figure is part
+of the plate, so nothing here is a backdrop-free weapon crop.
+
+- **Blade or head.** Two large flat discs, each a broad translucent grey-white plate with a dark hub at the
+  centre. No grip, no tassel, no star head, no crescent.
+- **Everything else.** The chain runs from the figure's hand to the disc. There is no haft, no collar and no
+  butt on the disc itself.
+
+What the two sheets share is the chain and a dark palette. They are not two views of one weapon.
+
