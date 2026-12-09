@@ -1,0 +1,21 @@
+{
+  "family": "war_claws",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "35cfe981",
+  "prompt_file": "NERO/prompts/weapon_showcase_lean/war_claws.txt",
+  "prompt_file_chars": 3261,
+  "prompt_sha1_file": "e1e31532",
+  "prompt_sha1_flattened": "61ad7dbe",
+  "pasted_chars": 3254,
+  "composer_readback": "identical:true, 3254 of 3254 characters; the composer text hashed inside the page at sha1 61ad7dbea14df199740a486beb424521415ad504 equals the sha1 of the flattened file, checked before the single click",
+  "route": "meta.ai Muse, config-h, fresh page load from the acquire, ClipboardEvent paste, one send, send clicked 14:05:52",
+  "raw": "01_raw.webp from the DOM image src (gallery/image_20261209_140612.webp), 1600x1600 image/webp, 225298 bytes; the prompt asks for 1024x1024 and the route serves 1600x1600",
+  "gate": "PASS, margins left 337 right 471 top 26 bottom 23 px, clear of the 8 px floor, nothing cut. 18 artefacts under the 200 px second-object floor, largest 31 px, all of them in the weapon's glow region, whitened in the clean copy; border ring 100 percent white; figure 585255 px, 22.9 percent of the canvas",
+  "composition": "subject box height 1551 px, 96.9 percent of the canvas height, 26 px above and 23 px below, against the 85 percent asked. Reported, not judged: nothing is cut",
+  "arm_side": "LEFT. Body axis 777.0 px, the mean x of the figure's lower 55 percent band. The weapon's cyan is 19683 px and every one of them is left of the axis; the largest cyan component spans x 346-451, so the reach is 431 px left against 326 px right. For comparison on the same measure: soul_reaper 472 right against 286 left, void_spear 182 against 88, war_claws' own first draw 434 against 202. This draw is that first draw mirrored",
+  "lights": "canonical. Red 3634 px centroid x 664, left of the axis; violet 8707 px centroid x 989, right. canonical_base_form measures red 2317 px centroid 141 at 100 percent left of axis 340 and violet 8139 centroid 469 at 91 percent right, so the near side in this draw is the image's left and the weapon is on it",
+  "claws": "four, hooked claw on the right of the row at x 525-652 y 735-967, three long claws sweeping down on the left, tips reaching y 1100. With the arm on the image's left the row's right end is the inner side, so the hook is the innermost claw and not the outermost, against the arm sentence",
+  "horns": "two at the elbow end, the taller one's cyan edge x 351-449 with its top at y 364 on the outer side, the smaller x 422-558 with its top at y 508 on the inner side. The prompt asks for the tall one at the upper right and the smaller at the upper left, so the pair is the other way round, which follows the arm",
+  "colour": "inside the weapon box x 330-665 y 330-1125: red 907 px, violet 0 px, gold 129 px. The box's inner edge touches the body at x 664 where the character's gold fracture lines and red rim light live, so the tail of the red and gold counts is the character rather than the weapon",
+  "background": "clean pure white, 0 pixels at any luminance between 140 and 245"
+}

@@ -461,6 +461,7 @@ figure 633314 px, 24.7 percent of the canvas, border ring 100 percent white.
 One gate pass, one handedness failure and two deviations, all recorded and none redrawn: the mirror, the
 unobeyed fraction, and the hook on the inner side. The rim light is the one fix with a measurement behind it.
 
+
 ## Known gaps against a family, and what would close each one
 
 A gap here is a stated block feature the family's master does not carry, or a declaration with no test
@@ -472,3 +473,50 @@ or the gap stands.
 | doom_axe | the master does not carry the block's outer edge: "its outer convex edge a broad glowing cream-white-cyan band with teal-cyan flame tongues standing off it". The head on the master is dark steel with one short pale highlight. Its declared side is therefore UNTESTABLE: no lit edge reaches the 200 px floor, and the test is right to refuse. | `NERO/docs/evidence/2026-12-09_doom_axe_master_head_3x.png`, the head at 3x with a 20 px grid. Measured on the 1024 sheet: largest pale run 53 px long and desaturated, 711 pale px in the head window, 257 px for the cyan rule over the whole canvas. By mass the head sits at x 530-605, centroid 566.8, 60 px right of the body axis at 506.6, and the haft 7 px left of it. | a doom_axe draw that carries the band and the flame. Then the existing glow test reads the side on the drawn feature, with nothing changed in the tool. A mass-based fallback was considered and refused: measuring the head's mass instead of its edge would let a master pass on a substitute for the feature the block asks for. |
 | soul_reaper | the accepted master's haft: no star clusters, chains from the socket rather than the crown, a counter-crescent at the butt, nine pendants. The blade is accepted as it stands. | the read at the acceptance above, and the master itself. | a haft redraw, or the row stays accepted gate only with the deviation named. |
 
+
+## Region read: war_claws third draw, prompt commit 35cfe981, draw commit = the commit that adds `NERO/raws/war_claws/MASTER/paste_lean3_35cfe981/`
+
+Raw: `NERO/raws/war_claws/MASTER/paste_lean3_35cfe981/01_raw.png`, served 1600x1600 webp, 225298 bytes, from
+`gallery/image_20261209_140612.webp`. Prompt 3261 characters, sha1 `e1e31532`; flattened 3254, sha1 `61ad7dbe`,
+composer hashed inside the page at `61ad7dbea14df199740a486beb424521415ad504` before the single send. One send
+on a fresh page load. **Gate PASS:** margins 337 left, 471 right, 26 top, 23 bottom, nothing cut, border ring 100
+percent white, figure 22.9 percent of the canvas, and 18 artefacts under the 200 px second-object floor, largest
+31 px, all of them in the weapon's glow region and whitened in the clean copy.
+
+1. **The arm, which is the headline. The weapon is on the image's LEFT.** Body axis 777.0 px, the mean x of the
+   figure's lower 55 percent band. The weapon's cyan is 19683 px and **every one of them is left of the axis**;
+   the largest cyan component spans x 346-451, so the reach is **431 px left against 326 px right**. On the same
+   measure: soul_reaper 472 right against 286 left, void_spear 182 against 88, war_claws' own first draw 434
+   against 202. This draw is that first draw mirrored, and the arm sentence "the gauntlet arm is the arm on the
+   right of the image" did not move it.
+2. **Why it did not move: the prompt contradicts itself, and the arm sentence lost.** The same prompt says the
+   figure is "wearing the War Claws on the near hand and forearm", that "the far hand wears the same plain black
+   plated gauntlet ... and carries no claw assembly", and that "the gauntlet arm is the arm on the right of the
+   image". Two of those three statements put the weapon on the near hand and one puts it on the right. In this
+   draw the character is canonical, so the near hand is the image's left: red 3634 px centroid x 664, left of the
+   axis, violet 8707 px centroid x 989, right, against `canonical_base_form`'s red 2317 at 100 percent left and
+   violet 8139 at 91 percent right. The draw put the weapon on the red-lit near side and left the violet far hand
+   plain, which is two statements obeyed and one dropped.
+3. **The consequences follow the arm, so nothing else needs a new clause.** The hooked claw is at x 525-652 on
+   the right of the row, and with the arm on the left that is the inner side, so the hook is the innermost claw
+   rather than the outermost, against the arm sentence's own second half. The horns are the same way round: the
+   taller one's edge at x 351-449 with its top at y 364 is on the outer side and the smaller at x 422-558 with its
+   top at y 508 on the inner side, against "a tall one at the upper right ... and a smaller one at the upper left".
+   Every frame-relative clause in the prompt flipped together, which is what makes this one decision and not four.
+4. **Composition.** Subject height 1551 px, 96.9 percent of the canvas, 26 px above and 23 px below, against the
+   85 percent asked. Reported and not judged, on main's instruction: nothing is cut, and the fraction has now
+   moved the figure by less than two points across two phrasings.
+5. **Colour on the weapon.** Red 907 px inside the weapon box, violet 0 px, gold 129 px. The box's inner edge
+   touches the body where the character's gold fracture lines and red rim light live, so the tail of the red and
+   gold counts is the character rather than the weapon. The red count has run 2431, then 499, then 907 across the
+   three draws, and the weapon's side has flipped twice, so the count is tracking the side rather than the clause.
+6. **Background.** Clean pure white, 0 pixels at any luminance between 140 and 245. Fourth draw running where the
+   smoke and ground-shadow clause held against a reference that carries both.
+7. **Character.** Canonical lights as noted in point 2, bare head with the face in shadow, spiky black hair with a
+   violet underlayer, cap plate with crest and layered lames, four long spikes on each pauldron, matte black plate
+   with gold fracture lines on the armour and none on the weapon, high collar with red lining near and violet far,
+   ragged wrap and torn skirt. Agrees.
+
+One gate pass and one contradiction. The contradiction is the finding: the near-hand clause and the arm clause
+cannot both be satisfied in a canonical character, and the drawing obeyed the two statements that agreed with the
+character's own lighting rather than the one that named a side.
