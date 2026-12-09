@@ -16,10 +16,16 @@ Drawn for a cut-out rig, not for presentation. Each of these is a requirement, n
   the knee as the pelvis moves;
 - the far arm and the far leg complete and offset far enough from the body to be seen, because a limb hidden
   behind the torso gives the rig nothing to rotate;
-- the hair as three or four separate hanging tufts, each with its own complete outline and a gap between the
-  hair and the shoulder, never one welded mass;
-- the skirt as separate free strips, each with a visible top edge where it leaves the waist wrap, hanging
-  free with air between them, never painted onto the thighs;
+- the hair reads as spikes in silhouette from every angle and in every view, profile included and the crown
+  included, a spiked mass with a violet underlayer along the fringe and the outer spikes and never a smooth
+  cap, a helmet shape or a rounded dome;
+- and the hair also hangs as three or four separate tufts, each with its own complete outline and a gap
+  between the hair and the shoulder, never one welded mass, so the spiked crown and the separate tufts are
+  both drawn rather than one traded for the other;
+- the skirt as separate free strips, each hanging free with air between them and never painted onto the
+  thighs, and the wrap and the strips are the same near-black as the plate and never grey: where a strip
+  leaves the waist wrap its edge is a lit edge on a black strip, not a pale band, and if a pale edge and a
+  black strip cannot both be drawn then the strip is black and the outline does the work;
 - armour as overlapping segments, each with its own complete outline: thigh plate over knee plate, boot over
   shin, upper arm plate over forearm plate;
 - no gold fracture line crosses an elbow, a knee, a hip or an ankle;
