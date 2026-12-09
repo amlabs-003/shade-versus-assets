@@ -84,6 +84,35 @@ Baseline record: `NERO/docs/character_drift_baseline.json`, measured on `NERO/we
 height 805 px, ratios head width 0.134, head height 0.175,
 waist span 0.189, leg length 0.578, tolerance 0.12 relative.
 
+### The head is open: the definition does not carry from the bust to a full-body sheet
+
+Main ruled on 2026-12-09 that the form sheet's head ratio goes into this block as the spec
+correction. It cannot yet, and the reason is the definition rather than the drawing.
+
+- Both head definitions above were calibrated on the canonical bust crop, where the top 12 percent of
+  the crop is hair and nothing else. On a full-body sheet the top 12 percent of body height is 190 px
+  on `NERO/raws/forms/base/paste_1cd86986/01_raw_rgba.png`, and the pauldron spikes reach into that
+  band, so the widest row in it reads 521 px, 0.330 of body height: that is the shoulders, not the
+  head. The definition does not transfer.
+- The figure-versus-weapon instrument in `NERO/tools/figure_separation.py` takes the head as the first
+  local maximum of the body's row widths and cuts at the neck. On that sheet, with its blade removed,
+  it currently reads 129 px, 0.082 of body height, which is a hair bulge above the skull and not the
+  head. So the instrument is not a second opinion yet either.
+- Read against the sheet's own crop, the head runs from the top of the hair to the jaw at about 260 px
+  wide and 225 px tall, 0.166 and 0.142 of body height. That is an eye read on a crop, which is the
+  kind of number this block exists to replace, so it is recorded as a lead and not as a spec.
+- The two heights are not the same quantity either: this block's head height is head plus neck, top of
+  the figure to the shoulder row, while 225 px is top of the hair to the jaw. They cannot be compared
+  until one definition is used for both.
+
+What is not in doubt is the direction: the spec's 0.134 comes from one master, and the form sheet's
+head is visibly wider than that. The figure is what is in doubt.
+
+To close it: give the head one definition that works on a full-body frame, with the hair bulge
+rejected, then measure the form sheet and the war_hammer master with that one definition and record
+both numbers here with their sources. Until then the baseline stands at head width 0.134 and head
+height 0.175, and no prompt asks for a different head.
+
 ## What may not change, and what may
 
 - Hair, head, pauldron count, lame count and spike count, gauntlet plating, skirt tears, rim light
