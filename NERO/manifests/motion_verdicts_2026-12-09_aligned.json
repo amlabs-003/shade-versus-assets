@@ -2823,5 +2823,10 @@
   "held out": 1
  },
  "bucket_rule": "7.8 px, the demonstrated worst mask wobble, taken as the conservative threshold because we cannot yet tell which rows the weapon finder flips on: real fail exceeds its limit by more than 7.8 px; undetermined is within 7.8 px of its limit on either side; pass is under its limit by more than 7.8 px. A row that fails on reversals rather than steps is undetermined by default, because a wobbling centroid invents reversals and there is no reversal noise figure.",
- "twin_fangs_RUN_note": "78.3 against 77.3, margin 1 px, demonstrated mask wobble 7.8 px, and the finder could not be run on this row to rule the wobble out: UNDETERMINED."
+ "twin_fangs_RUN_note": "78.3 against 77.3, margin 1 px, demonstrated mask wobble 7.8 px, and the finder could not be run on this row to rule the wobble out: UNDETERMINED.",
+ "buckets_caveat": "The buckets are a screening device, not a verdict. 7.8 px is a measured instance, not a proven bound: the worst weapon-finder flip seen changed a component by 48 percent, and a centroid move on a flip that size is not bounded by 7.8 px. The bucket boundaries are indicative and no number computed from them reaches the user.",
+ "family_caveats": {
+  "soul_reaper": "The buckets are least safe on this family: it is the one where the alignment-mask choice moved the numbers most, BLOCK hips 32.0 on the body mask against 18.0 on the eroded core, so its mask sensitivity is larger than the family the 7.8 px was measured on and its wobble is unmeasured. Its real fail stands, because 32.5 px over on legs is not a mask artefact at any wobble observed so far, but its pass rows are the least safe passes in the table.",
+  "shadow_blade IDLE": "Recorded as the evidence for the derived-hold method: an independently generated near-static pose produced 21.7 px of hips sway where the spec asks for under 5, which is the argument for deriving the six frames from one master with the pelvis fixed. The row is the evidence, not just a failure."
+ }
 }
