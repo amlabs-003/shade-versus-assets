@@ -15,6 +15,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import hand_locator as H
+import imgload
 
 # a fist on the rod: an isolated bump, moderate thickness, not the body and not a pauldron
 FIST_MIN, FIST_MAX = 11, 32
@@ -25,7 +26,7 @@ SPAN = 460
 
 
 def probe(path, anim="WALK"):
-    a = np.array(Image.open(path).convert("RGBA"))
+    a = imgload.open_rgba(path)
     try:
         info = H.anatomy(a, name=os.path.basename(path), anim=anim)
     except H.Refuse as e:

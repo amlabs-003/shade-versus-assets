@@ -25,6 +25,7 @@ import math
 
 import numpy as np
 from PIL import Image, ImageFilter
+import imgload
 
 THIN_HALF = 12          # px: half-thickness of a haft; erosion by this removes it and keeps the head
 BAND = 3                # px: the width of the band the haft's pixels are counted in
@@ -95,7 +96,7 @@ def rows(family, root):
 
 
 def measure_sheet(path):
-    im = Image.open(path).convert("RGBA")
+    im = Image.fromarray(imgload.open_rgba(path).astype(np.uint8), "RGBA")
     w, h = im.size
     frames = w // 1024
     out = []

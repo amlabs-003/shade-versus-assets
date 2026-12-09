@@ -1,5 +1,21 @@
 # How a family master is drawn
 
+## Read this first: a master is a transparent PNG, and measuring it flattened gives a wrong answer that looks like a number
+
+Every master and every delivered row in this library carries an alpha channel, and every instrument that
+measures one needs that channel. Flatten a master to RGB and the transparent background becomes ink: the
+largest connected component turns into the whole frame, any band taken from the figure mask spans the full
+width, and a body axis comes out on the frame centre. On soul_reaper's attachment pair this put the body
+axis at x 511.5 on a 1024 px frame and every handedness read came back ambiguous, with nothing in the
+output to say the input was wrong.
+
+The tools now refuse an image with no alpha channel rather than measure it (`NERO/tools/imgload.py`, used
+by `handedness_check.py`, `character_drift.py`, `haft_probe.py`, `grip_probe.py`, `hand_locator.py` and
+`manual_drift.py`), and they warn when a sheet has an alpha channel with no transparent pixel, which is
+what a flattened sheet looks like after conversion. If a tool refuses a file, re-save the source with its
+alpha channel instead of working around the refusal: a measurement taken through a flattening is not a
+measurement, and the number it produces is the one that gets pasted into a block.
+
 A master is the full-body showcase drawing a family's hold classes derive from, so a defect on a
 master is copied into every frame of every row derived from it.
 

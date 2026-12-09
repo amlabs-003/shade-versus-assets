@@ -35,6 +35,7 @@ Refusals, because a silent number is worse than none:
 
 Usage
     NERO_FAMILY=soul_reaper python3 NERO/tools/handedness_check.py FILE [FILE ...]
+    python3 NERO/tools/handedness_check.py --all     # the gate run: every family, PASS/MIRRORED/SKIP/UNTESTABLE
 
 Exit 0 when every file passes, 1 when any file is mirrored or refused.
 """
@@ -46,6 +47,7 @@ from PIL import Image
 from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import imgload
 import weapon_model as WM
 
 INK_MAX = 245
@@ -56,10 +58,10 @@ REACH_RATIO = 1.3
 
 
 def measure(path):
-    rgba = np.array(Image.open(path).convert("RGBA")).astype(int)
+    rgba = imgload.open_rgba(path)
     a = rgba[:, :, :3]
     h, w = a.shape[:2]
-    opaque = np.ones((h, w), bool) if (rgba[:, :, 3] == 255).all() else rgba[:, :, 3] > 10
+    opaque = rgba[:, :, 3] > 10
     ink = (a.min(axis=2) < INK_MAX) & opaque
     lab, n = ndimage.label(ink)
     if n == 0:
@@ -117,9 +119,75 @@ def measure(path):
     }
 
 
+ALL_FAMILIES = ["doom_axe", "shadow_blade", "soul_reaper", "twin_fangs", "twinblade", "void_spear",
+                "war_claws", "war_hammer"]
+
+NO_SIDE = ("no declared side: the weapon is symmetric about the body axis, or one carried in each hand, or "
+           "two mirror-image heads, so a drawing of it cannot be mirrored")
+
+
+def masters_for(fam):
+    import glob
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.abspath(os.path.join(here, "..", ".."))
+    return sorted(glob.glob(os.path.join(root, "NERO", "weapons", fam, "master_%s*.png" % fam)))
+
+
+def gate_all(quiet=False):
+    """Every family's handedness, as the gate run reports it.
+
+    Four outcomes, and only one of them is a failure. SKIP is a family with no declared side: there is
+    nothing a mirrored drawing could break. UNTESTABLE is a family that declares a side but has no frame
+    the measure can read, and it is reported with the reason rather than counted as a pass, because a
+    check that cannot run is not a check that passed.
+    """
+    rows = []
+    for fam in ALL_FAMILIES:
+        declared = WM.blade_side(fam)
+        if declared is None:
+            rows.append({"family": fam, "status": "SKIP", "declared": None, "detail": NO_SIDE, "frames": {}})
+            continue
+        paths = masters_for(fam)
+        if not paths:
+            rows.append({"family": fam, "status": "UNTESTABLE", "declared": declared,
+                         "detail": "no master on disk to measure", "frames": {}})
+            continue
+        frames, refused = {}, []
+        for path in paths:
+            m = measure(path)
+            name = os.path.basename(path)
+            frames[name] = m
+            if m["refused"]:
+                refused.append("%s: %s" % (name, m["refused"]))
+        mirrored = [n for n, m in frames.items() if not m["refused"] and m["side"] != declared]
+        passed = [n for n, m in frames.items() if not m["refused"] and m["side"] == declared]
+        if mirrored:
+            rows.append({"family": fam, "status": "MIRRORED", "declared": declared,
+                         "detail": "blade on the wrong side in %s" % ", ".join(mirrored), "frames": frames})
+        elif passed:
+            rows.append({"family": fam, "status": "PASS", "declared": declared,
+                         "detail": "%d of %d master(s) measure on the %s" % (len(passed), len(paths), declared),
+                         "frames": frames})
+        else:
+            rows.append({"family": fam, "status": "UNTESTABLE", "declared": declared,
+                         "detail": "no frame in this family can be measured: %s" % "; ".join(refused),
+                         "frames": frames})
+    if not quiet:
+        for r in rows:
+            print("%-10s %-12s %s" % (r["status"], r["family"], r["detail"]))
+        counts = {}
+        for r in rows:
+            counts[r["status"]] = counts.get(r["status"], 0) + 1
+        print("handedness: " + ", ".join("%s %d" % (k, counts[k]) for k in sorted(counts)))
+    return rows
+
+
 def main(argv):
+    if argv == ["--all"]:
+        rows = gate_all()
+        return 1 if any(r["status"] == "MIRRORED" for r in rows) else 0
     if not argv:
-        print("give at least one master to test")
+        print("give at least one master to test, or --all for every family")
         return 2
     fam = os.environ.get("NERO_FAMILY")
     if not fam:

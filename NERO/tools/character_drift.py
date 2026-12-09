@@ -35,6 +35,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import band_motion as BM
+import imgload
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 BASELINE = os.path.join(REPO, "NERO", "docs", "character_drift_baseline.json")
@@ -45,7 +46,7 @@ KEYS = ("head_width", "head_height", "waist_span", "leg_length")
 
 def measure(path, family):
     """The four ratios for one frame, in that frame's own pixel space."""
-    a = np.array(Image.open(path).convert("RGBA"))
+    a = imgload.open_rgba(path)
     mask, how = BM.body_mask(a, family=family)
     ys, xs = np.where(mask)
     if len(ys) == 0:

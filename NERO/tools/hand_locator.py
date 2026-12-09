@@ -47,6 +47,7 @@ from scipy import ndimage as ndi
 from PIL import Image
 
 import head_box
+import imgload
 
 N = 1024
 BASELINE = 968
@@ -220,7 +221,7 @@ def main(argv=None):
     ap.add_argument("--mask", action="store_true", help="write <frame>_headmask.png and print its area")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
-    a = np.asarray(Image.open(args.frame).convert("RGBA"))
+    a = imgload.open_rgba(args.frame)
     nm = os.path.basename(args.frame)
     if args.mask:
         try:

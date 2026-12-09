@@ -33,6 +33,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_prompt_numbers as prompts_lint
+import handedness_check
 
 try:
     from scipy import ndimage
@@ -269,6 +270,9 @@ def main():
     ap.add_argument("--write-clean")
     args = ap.parse_args()
     prompt_res = check_prompt_set()
+    # Handedness runs as a stage here because this is the gate a person actually runs on a master. It is
+    # library-wide rather than per frame, so it is reported once and a family with no declared side skips.
+    hand_res = handedness_check.gate_all(quiet=True)
     results = []
     for path in args.frame:
         im = Image.open(path).convert("RGBA")
@@ -288,9 +292,10 @@ def main():
             res["cleaned"] = args.write_clean
             res["cleaned_px"] = killed
         results.append(res)
-    ok = all(r["ok"] for r in results) and prompt_res["ok"]
+    mirrored = [r["family"] for r in hand_res if r["status"] == "MIRRORED"]
+    ok = all(r["ok"] for r in results) and prompt_res["ok"] and not mirrored
     if args.json:
-        print(json.dumps(dict(prompt_set=prompt_res,
+        print(json.dumps(dict(prompt_set=prompt_res, handedness=hand_res,
                               frames=results if len(results) > 1 else results[0]),
                          indent=2, default=str))
     else:
@@ -299,6 +304,8 @@ def main():
               f"{prompt_res['derived_checked']} derived, limb_spec {prompt_res['spec_hash']})")
         for problem in prompt_res["problems"]:
             print(f"  fail: {problem}")
+        for r in hand_res:
+            print(f"{r['status']} handedness {r['family']}: {r['detail']}")
         for r in results:
             print(f"{'PASS' if r['ok'] else 'FAIL'} {os.path.basename(r['frame'])} "
                   f"{r['size'][0]}x{r['size'][1]}")

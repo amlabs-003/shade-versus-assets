@@ -46,6 +46,8 @@ import json
 import os
 import sys
 
+import imgload
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 BASELINE = os.path.join(ROOT, "NERO", "docs", "character_drift_baseline.json")
@@ -121,7 +123,8 @@ def compare(got, baseline=None):
 
 def overlay(path, marks, got, extra, out_path, crop=None, zoom=1):
     from PIL import Image, ImageDraw
-    im = Image.open(path).convert("RGB")
+    im = imgload.open_rgba(path)
+    im = Image.fromarray(im[:, :, :3].astype("uint8"), "RGB")
     if crop:
         x0, y0, x1, y1 = crop
         im = im.crop((x0, y0, x1, y1))
