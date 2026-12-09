@@ -27,7 +27,7 @@ tier, which is what keeps the family recognisable.
 |---|---|---|---|
 | `IDLE` | 6 | planned |  |
 | `WALK` | 8 | planned |  |
-| `RUN` | 8 | planned |  |
+| `RUN` | 8 | drawn, redrawn 2026-12-09, fails the hips step by 1.0 px | clip, scale, blob, aligned band |
 | `BLOCK` | 4 | planned |  |
 | `HIT` | 3 | planned |  |
 | `ATTACK_1` | 6 | planned |  |
@@ -113,3 +113,15 @@ normalising and sheet pipeline, and the per-frame number records.
 Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
 Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.
 This is a standard, not a per-frame judgement: the same rule holds for every family.
+
+### RUN, second drawing (2026-12-09, night)
+
+The first drawing measured a 108.5 px hips step against a 77.3 px limit, and the arc it was drawn
+to implies a worst adjacent step of 28.5 px, so the row was the fault and not the spec. It was
+drawn again from the same arc: hips 78.3 against 77.3, legs 37.0 against 77.3, every cell one
+connected component, every cell 55 px from its edge, one baseline. That is a fail by one pixel
+and it is recorded as a fail, not rounded into a pass.
+
+The next drawing targets the hips step only: the pose that jumps is one adjacent pair, and the
+alignment shifts for this row run 0, 33, 73, 17, 6, 50, 10, 38, so the frames drawn furthest
+from the row's own registration are the first place to look.
