@@ -144,3 +144,28 @@ What did nothing, every time:
 What did work, stated once: a plain fact in the drawing's own terms. "The blade lies to the right of the figure" held the side on three consecutive draws. "Every barb is continuous with the blade's back edge and grows out of it" held the continuity. Both are facts about the picture, not limits on it, and neither repeats anything said earlier in the prompt.
 
 So: one statement per property, in the form of what the picture shows. If a property is wrong, find the word causing it and remove it. Do not cap it later, do not restate it, do not add a number where the feature is irregular.
+
+## A check compares the drawing to the reference image, never to a ratio from another drawing
+
+Ruled 2026-12-09, after one morning produced three artifacts and not one drifted drawing.
+
+- The mask screen read the pauldron spikes as body, and reported body proportions from them.
+- The head width mark landed on hair, because the skull is not drawn in these masters at all: the head is
+  hair from the crown to the collar. A +21.6 percent reading was two different hairstyles.
+- The waist compared an arms-included run against a torso-only run. In the war_hammer baseline the
+  forearms cross in front of the waist, so the torso's own side edges do not exist anywhere in that band
+  and no torso-only number can be taken from it. A 37.6 percent "drift" was a difference of pose and of
+  what was measured.
+
+Every check that caught a real defect in the same period measured the drawing against the reference
+picture: barb proportion against the reference's third to a half of a blade width, the cluster count
+against five, the handedness check against the declared side, the frame gate against alpha, framing and
+specks. Every check that failed measured the body against a number derived from a different pose.
+
+So the body-ratio drift test is retired. `manual_drift.py` survives as a measurement report: it prints the
+proportions, the two waist columns and the overlay, it carries no verdict, nothing blocks on it, and no
+master is ever called drifted or not-drifted from it. The baseline in `character_drift_baseline.json` keeps
+its numbers as description; nothing derives drift from them.
+
+The overlay is the part that earned its place. Both waist lines, the marks, the head rows labelled hair: it
+is what let a person see the streamer barbs and count four clusters on a draw whose numbers all looked fine.

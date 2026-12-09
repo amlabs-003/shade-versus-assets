@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The drift ratios, measured from marks a person places on the picture. ADVISORY: it reports, it does not block.
+"""Body proportions measured from marks a person places on the picture. A measurement report: no verdict.
 
 Why this exists: `character_drift.py` segments the figure automatically and reports what it measured as
 body. On a frame where the weapon crosses the body it measures the haft as torso, and on a spiked
@@ -126,18 +126,19 @@ def ratios(marks):
     return got, extra
 
 
-def compare(got, baseline=None):
-    """Each ratio against the baseline, with the same relative tolerance the automatic screen uses."""
+def baseline_description(baseline=None):
+    """The baseline's numbers, read out for the record. No comparison, no tolerance, no verdict.
+
+    Retired as a test on 2026-12-09. Three artifacts in one morning all came from comparing a body ratio
+    across drawings in different poses: the mask screen read pauldron spikes as body, the head width landed
+    on hair, and the waist compared an arms-included run against a torso-only run because the baseline
+    drawing crosses its forearms and its torso side edges do not exist in that band. None of the three was a
+    drawing that had drifted. A check compares a drawing to the reference image; a ratio carried over from
+    another drawing is not a check. The numbers below are description and nothing derives drift from them.
+    """
     base = json.load(open(baseline or BASELINE))
-    tol = base["tolerance"]
-    out = []
-    for k in KEYS:
-        want = base["ratios"][k]
-        have = got[k]
-        rel = (have - want) / want if want else float("inf")
-        out.append(dict(key=k, baseline=want, measured=have, rel_delta=round(rel, 3),
-                        within_tolerance=abs(rel) <= tol))
-    return base, out
+    return dict(ratios=base["ratios"], source=base.get("source", ""),
+                note="description only; not a comparison and not a tolerance")
 
 
 def overlay(path, marks, got, extra, out_path, crop=None, zoom=1):
@@ -196,22 +197,19 @@ def main(argv=None):
 
     marks = json.load(open(a.marks))
     got, extra = ratios(marks)
-    base, rows = compare(got, a.baseline)
-    fails = [r["key"] for r in rows if not r["within_tolerance"]]
+    desc = baseline_description(a.baseline)
     if a.overlay:
         crop = tuple(float(v) for v in a.crop.split(",")) if a.crop else None
         overlay(a.frame, marks, got, extra, a.overlay, crop=crop, zoom=a.zoom)
-    result = dict(frame=a.frame, ratios=got, pixels=extra, definition_note="head_height is shoulder line minus crown, matching character_drift.py; jaw_to_crown reported beside it", baseline=base["ratios"],
-                  tolerance=base["tolerance"], rows=rows, fails=fails,
-                  marks_note=marks.get("note", ""))
+    result = dict(frame=a.frame, ratios=got, pixels=extra, verdict="none",
+                  definition_note="measurement report only; no ratio here is compared to anything",
+                  baseline_description=desc, marks_note=marks.get("note", ""))
     if a.json:
         print(json.dumps(result, indent=2))
         return 0
     print("%s  (%s)" % (os.path.basename(a.frame), marks.get("note", "")))
-    for r in rows:
-        print("  %-12s baseline %.3f  measured %.3f  %+5.1f%%  %s"
-              % (r["key"], r["baseline"], r["measured"], 100 * r["rel_delta"],
-                 "ok" if r["within_tolerance"] else "OUT"))
+    print("  MEASUREMENT REPORT, no verdict. waist_span %.3f, leg_length %.3f"
+          % (got["waist_span"], got["leg_length"]))
     print("  body height %.1f px, crown to shoulder %.1f px (jaw to crown %.1f px)"
           % (extra["body_height_px"], extra["crown_to_shoulder_px"], extra["jaw_to_crown_px"]))
     print("  hair, reported and NOT compared: head_width %.3f (%s px), head_height %.3f (%s px). "
@@ -225,9 +223,8 @@ def main(argv=None):
     else:
         print("  waist %.3f (%s px), torso only; no arms-included mark given for this row"
               % (got["waist_span"], extra["waist_span_px"]))
-    print("  ADVISORY: this reports, it does not block. %s"
-          % ("inside the baseline tolerance on the two compared ratios" if not fails
-             else "outside the baseline tolerance on: " + ", ".join(fails)))
+    print("  No master is called drifted or not-drifted from this tool. Checks that catch real defects "
+          "measure the drawing against the reference picture, not against a ratio from another drawing.")
     return 0
 
 

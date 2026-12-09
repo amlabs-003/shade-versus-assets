@@ -17,9 +17,12 @@ and a hairstyle difference between the baseline drawing and a new draw is not dr
 head_width and head_height, are dropped from the drift test, not redefined. The hair silhouette is a style
 measure if anyone ever wants one, and it never becomes a tolerance.
 
-The test now compares waist_span and leg_length and reports head_width and head_height beside them,
-labelled hair. It is advisory: it reports on every master and blocks none, until the torso-only waist is
-settled and the baseline is re-measured.
+Then, later the same day, the body-ratio drift test was retired altogether: waist_span and leg_length
+stop being compared to anything. Three artifacts in one morning, none of them a drifted drawing, made
+the instrument the problem rather than its calibration. `manual_drift.py` is a measurement report now,
+with no verdict, and the baseline keeps its numbers as description only. The rule that replaced it is in
+`../MASTER_METHOD.md`: a check compares the drawing to the reference image, never to a ratio carried
+over from another drawing.
 
 ## Torso-only waist, and why the baseline cannot supply it yet
 
@@ -58,6 +61,23 @@ comparison is between unlike things and this file says so.
 - Why the title of 9dfba5b2 says "first clean": that title was wrong when it was written, before the
   barbs and the clusters were measured against the reference. It is left in the history rather than
   rewritten, and this file is the correction.
+
+**`NERO/raws/soul_reaper/MASTER/paste_aa39a3be/01_raw_rgba.png`, draw commit 5ef9dd0d, prompt commit
+aa39a3be. Gate only, not clean.**
+
+- Passed: frame gate (1600x1600, edge margins 237/69/22/26 px, clear of the 8 px floor), prompt set,
+  handedness (body axis x 758.4, blade glow x 1117 to 1438, 321 px wide, blade on the right).
+- Not clean on the barbs: they are streamers, 90 to 120 px above the back edge on a blade about 110 px wide
+  at the same stations, so 0.8 to 1.1 blade widths where the reference stands 0.33 to 0.55. That prompt
+  carried "long" at the front and "none longer than the blade's width at the station it grows from" three
+  clauses later, and the cap did not hold: the drawing came back above the cap the prompt itself stated.
+  This is the controlled case for the removal rule.
+- Not clean on the cluster count: four haft clusters where the block states five.
+- Measurement note: the automatic top-edge profile could not measure these barbs. The streamers are the
+  topmost ink for most columns, so a median-detrended back edge follows them and reports zero protrusion.
+  The numbers above are read off the 1:1 crop by eye with the grid, tips and roots named, precision about
+  5 px. An instrument that reports 0.0 protrusion on a drawing full of streamers is a failed instrument,
+  and this is the record of it failing.
 
 **`NERO/raws/soul_reaper/MASTER/paste_e83924e5/01_raw_rgba.png`. Neither gate nor clean.** Failed the
 frame gate on detached barbs; the four body ratios are recorded in
