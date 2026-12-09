@@ -216,16 +216,23 @@ CONFLICTS = os.path.join(N, "manifests", "weapon_conflicts.json")
 
 
 def open_conflict(family):
-    """The OPEN construction conflict for a family, or None.
+    """The construction conflict that stops this family being generated, or None.
 
-    A family whose construction the user has not settled is not generated. Picking a reading here would put
-    a guess in 80 prompts, and the guess would be invisible because the prompts look like every other
-    family's.
+    Two states stop a family, and they are different facts, so they are named differently in the refusal.
+    OPEN means the user has not settled the construction. DECIDED with a blocking generation_state means he
+    has settled it and the text that would be written is still the old reading: twinblade was decided on
+    2026-12-09 in favour of the chained pair while `nero_data` still carried the brief's one-object grip, so
+    lifting the OPEN refusal alone would have generated 80 prompts for the wrong weapon. A decision that makes
+    a family generatable before its text is corrected is the same trap one step later.
     """
     if not os.path.exists(CONFLICTS):
         return None
     for c in json.load(open(CONFLICTS)).get("conflicts", []):
-        if c.get("family") == family and c.get("state") == "OPEN":
+        if c.get("family") != family:
+            continue
+        if c.get("state") == "OPEN":
+            return c
+        if str(c.get("generation_state", "")).upper().startswith("BLOCKED"):
             return c
     return None
 
@@ -233,8 +240,13 @@ def open_conflict(family):
 def write_family(family, rows):
     conflict = open_conflict(family)
     if conflict:
-        print("%-12s REFUSED: construction conflict OPEN between %s; nothing written"
-              % (family, " and ".join(r["id"] for r in conflict["readings"])))
+        if conflict.get("state") == "OPEN":
+            print("%-12s REFUSED: construction conflict OPEN between %s; nothing written"
+                  % (family, " and ".join(r["id"] for r in conflict["readings"])))
+        else:
+            print("%-12s REFUSED: construction is %s in favour of %s, but generation is blocked: %s"
+                  % (family, conflict.get("state"), (conflict.get("decision") or {}).get("reading", "?"),
+                     conflict.get("generation_state")))
         return
     fam = next(f for f in D.WEAPONS if f["id"] == family)
     stamp = limb_spec.fingerprint(family)

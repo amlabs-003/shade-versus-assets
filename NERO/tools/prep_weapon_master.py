@@ -36,6 +36,9 @@ _ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 _ap.add_argument("family")
 _ap.add_argument("--raw", required=True, help="the drawing to prepare")
 _ap.add_argument("--long-edge", type=int, default=LONG_EDGE)
+_ap.add_argument("--out", default=None,
+                 help="default NERO/weapons/<family>/master_<family>.png. Pass a path to test the fit on a sheet "
+                      "that is not a family's, such as the wide-canvas case")
 _args = _ap.parse_args()
 fam = _args.family
 raw_path = _args.raw
@@ -116,8 +119,8 @@ if min(mg.values()) < MARGIN:
     sys.exit("prep_weapon_master: the prepped frame came out with margins %s, below the %d px floor. "
              "That is a fault in this function, not in the drawing." % (mg, MARGIN))
 
-p = "NERO/weapons/%s/master_%s.png" % (fam, fam)
-os.makedirs(os.path.dirname(p), exist_ok=True)
+p = _args.out or ("NERO/weapons/%s/master_%s.png" % (fam, fam))
+os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
 out.save(p)
 oa = np.array(out)
 oys, oxs = np.where(oa[:, :, 3] > ALPHA_FLOOR)

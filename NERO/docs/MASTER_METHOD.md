@@ -799,6 +799,18 @@ The rule is the one already in this document, applied to colour: a check compare
 image, never to a ratio carried over from another drawing. A tolerance tuned to draw 2 would have made draw 3 pass
 and told nobody that the band had stopped being the reference's band.
 
+## A weapon master may be a dynamic pose, and the canvas follows the object's shape
+
+A master composed like its reference means the whole object visible and readable, not motionless. Twinblade is the
+case: it is a chained pair that strikes at a distance, so the user ruled on 2026-12-09 that its master reads as in
+motion, chain extended, both blades out in the air, with the whole object inside the frame and nothing cut.
+
+That makes it the first object in the pipeline wider than it is tall, which is fine because `prep_weapon_master.py`
+takes the canvas from the object's own box and the scale from the margin floor, and nothing in it assumes a tall
+sheet. Tested before the draw rather than after: a synthetic 1600 x 900 sheet of two blade masses joined by a
+continuous chain preps to 1024 x 225 with 24 px margins on every side, one component, and passes the gate. The same
+sheet with its chain links not touching fails on two components and a 12,000 px second object.
+
 ## A weapon-alone master is one connected object, and removing anything else is a named exception
 
 On a weapon-alone master the weapon is one connected component. So a second component on the sheet is either debris

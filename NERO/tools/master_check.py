@@ -177,9 +177,11 @@ def check_frame(rgb, alpha=None):
     if objects:
         detail = "; ".join("%d px at box %s" % (a, b) for a, b in objects)
         reasons.append(
-            "a second object on the frame, at or above the %d px floor (%s). A master is one object: the "
-            "figure with the weapon in its hands. A weapon drawn as its own object is the failure the "
-            "prompt forbids in as many words, and a master is not judged on a note"
+            "a second object on the frame, at or above the %d px floor (%s). A master is one object: on a "
+            "composed master, the figure with the weapon in its hands, and a weapon drawn as its own object is "
+            "the failure the prompt forbids in as many words; on a weapon-alone master, the weapon itself, so a "
+            "detached shard or a chain whose links have come apart is the same failure. A master is not judged "
+            "on a note"
             % (SECOND_OBJECT_PX, detail))
     if artefacts:
         detail = "; ".join("%d px at box %s" % (a, b) for a, b in artefacts)

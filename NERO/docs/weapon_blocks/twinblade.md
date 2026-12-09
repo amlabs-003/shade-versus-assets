@@ -5,8 +5,9 @@ Sheet B, `NERO/reference/weapons/w_twinblade_ring_blade.jpg`, is a construction 
 the ring only: it is not a second design, not a second tier and never a style source, because it shows a
 different weapon on a different character's figure rather than another view of this one.
 
-Status: the design is settled by main's ruling of 2026-12-09 and the block is written; the family is not
-wired into `NERO/tools/nero_data.py` yet because it needs the two-object route described below.
+Status: the construction is decided by the user's own word on 2026-12-09 (below) and the block is written; the
+family is not wired into `NERO/tools/nero_data.py` yet because it needs the two-object route described below, and
+`nero_data` still carries the brief's one-object grip and choreography strings until that route is built.
 
 ## What the manifest said, and what main ruled
 
@@ -28,11 +29,36 @@ that put violet light in the soul_reaper block. Every row of this family that is
 generated from the old one-object text and describes a straight bar; those rows are not delivered and are
 rebuilt on the two-object route.
 
-## Grip and stance: the open question, and the only section it changes
+## Grip and stance: decided by the user, 2026-12-09
 
-**State: OPEN.** The brief and the reference describe two different weapons, and the difference is entirely
-in how the pair is held and how the figure stands with it. Everything else in this block holds either way,
-so this section is the one place the answer lands.
+**State: DECIDED, on the user's own word, 2026-12-09.** Two chained blades, one grip each, one blade in each
+hand, joined by a chain. That is the family's construction. The brief's one-object double-ended shaft was the
+deviation, so the brief was corrected to the reference rather than the drawing following the brief; the
+correction is recorded in `NERO/docs/NERO_modular_asset_prompts.md` under PROMPT 10, in
+`NERO/manifests/weapon_conflicts.json` and here. He sent two pictures showing the construction and how the pair
+is held, and both agree with `NERO/reference/weapons/w_twinblade_chained_blades.jpg`.
+
+**What a master of this family has to be.** The pair plus the chain is one object in one frame: weapon alone on
+white ground like the other two masters, through `prep_weapon_master.py`, and it must read as **one connected
+component**, because the chain joins them. It is also a **dynamic pose**: the user corrected "static and clear" on
+2026-12-09, because the weapon has a chain and strikes at a distance, so the master reads as in motion with the
+chain extended and the two blades out in the air, not as two blades standing still. What has to hold is that the
+whole object is inside the frame: both blades and the entire chain, nothing cut. A master composed like its
+reference means the whole object visible and readable, not motionless.
+
+**The canvas will be wide, and that case is tested.** A chain extended sideways makes this the first object in the
+pipeline that is wider than it is tall. `prep_weapon_master.py` derives the canvas from the object's own box and
+sets the scale from the margin floor, so nothing in it assumes a tall sheet; tested before the draw rather than
+after, on a synthetic sheet 1600 x 900 with two blade masses joined by a continuous chain: canvas 1024 x 225, long
+edge 1024, margins 24/24/24/24, one component, and the gate passes it. The same sheet with the chain links drawn
+apart, so the links do not touch, fails the gate on two components over 0.5 percent of the canvas and on a second
+object of 12,000 px, which is the failure class to look for first on the real sheet. If the chain comes out broken into separate pieces the sheet is
+wrong the same way soul_reaper's detached shard was, and that is the first thing to look at on the first draw,
+before the margins. A chain that stops short, fades out, or passes behind a blade and does not reappear on the
+other side is the same failure. Main's ruling: no twinblade draw lane starts before he looks at the first
+sheet, because this is the first family whose object is two things joined.
+
+The two readings are kept below, because the record of what was uncertain is worth more than a clean page:
 
 - **Reading R, the reference.** Two curved blades, each on its own short wrapped grip, one hand on each
   grip, joined by a long chain. The chain is always attached at both ends, always visible, taut enough to
