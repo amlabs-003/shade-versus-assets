@@ -127,6 +127,24 @@ n_take = min(n_objects, len(order))
 subject_ids = [int(order[i]) + 1 for i in range(n_take)]
 subject_px = int(sum(int(sizes[order[i]]) for i in range(n_take)))
 share = subject_px / float(ink_px)
+# Each declared object has to be a real object, not a speck counted in its place. Taking the N largest whatever
+# their size lets a fused pair pass by counting a 356 px speck as the second dagger, and twin_fangs draw 1 is exactly
+# that sheet: one ornament with a single shared head. It is refused here rather than fitted as two.
+#
+# This is a fragmentation test and not a construction test. It answers "are there N objects on this sheet", never "is
+# the pair the right pair": twin_fangs draw 1 was two blades pointing the same way with one shared head where the two
+# should meet, and a sheet like that can pass every count here and still be the wrong weapon. What judges the
+# construction of a multi-object family is the read against the block, the same way every other read judges it.
+if n_objects > 1:
+    _small = [int(sizes[order[i]]) for i in range(n_take) if sizes[order[i]] < MIN_OBJECT_SHARE * ink_px]
+    if _small:
+        sys.exit("prep_weapon_master: %s declares %d objects on its sheet, but the smallest of the %d largest "
+                 "things on this one is %d px (%.2f%% of the sheet's ink), under the %.0f%% floor for an object. "
+                 "The sheet carries fewer objects than the family has, so the pair has been drawn as a single "
+                 "piece and there is nothing here to fit as %d. This test counts objects and never certifies the "
+                 "construction: a pair that passes it still has to be read against the block."
+                 % (fam, n_objects, n_take, _small[0], 100.0 * _small[0] / ink_px, 100.0 * MIN_OBJECT_SHARE,
+                    n_objects))
 if share < SUBJECT_SHARE_MIN:
     sys.exit("prep_weapon_master: the sheet is fragmented: its %d largest connected object(s) hold %d of %d ink "
              "px (%.1f%%), under the %.0f%% floor. This family declares %d object(s), so this is not a weapon "
@@ -271,6 +289,7 @@ prov = dict(family=fam, raw=raw_path, master=p, method="prep_weapon_master: canv
             interior_largest_px=int(max([a for a, _ in inside_all], default=0)),
             interior_largest_delivered_px=inside_largest_delivered,
             speck_size_is_load_bearing=False,
+            object_count_is_a_fragmentation_test_not_a_construction_test=True,
             speck_note="the px floor separates specks from structure for this record and refuses nothing; position "
                        "is what scopes the rule: a component outside the objects box is cropped by the fit, one "
                        "inside it is the object own ink, and the object count is held by MIN_OBJECT_SHARE and "

@@ -1068,6 +1068,16 @@ Two things this taught, both about where a threshold lives:
 - **A gate is not tuned to let a row through.** The count is read from the family's own declaration, so the way to make
   a two-object family pass is to declare two objects and draw two, not to raise the threshold.
 
+### The object count is a fragmentation test, not a construction test
+
+Every count in the fit and the gate answers "how many objects are on this sheet", never "is this the right pair". A
+tool that answers a question is not the same as the question being answered, and on a multi-object family the
+difference is the whole weapon: twin_fangs draw 1 was two blades pointing the same way with one shared head where the
+two should meet, and a sheet drawn like that can satisfy a count and still be the wrong object. So the count refuses
+fragmentation and certifies nothing about the construction. What judges a pair is the read against the block, the same
+way the read judges every other feature: the two heads, the direction each blade points, the shadow, the meeting point.
+A multi-object family whose read has not been done has not been judged, however clean its components.
+
 ## An edge that carries a feature and a statement about its smoothness: void_spear's sentence
 
 The soul_reaper defect of 2026-12-09 was a sentence that gave one edge two jobs, "whose outer edge runs unbroken from
