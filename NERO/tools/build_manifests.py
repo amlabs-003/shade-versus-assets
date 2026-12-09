@@ -408,6 +408,36 @@ armor_manifest = {
 }
 w("manifests/armor_manifest.json", preserve("manifests/armor_manifest.json", armor_manifest))
 
+# ---------------------------------------------------------------- tier identity
+# The verdict on a tier sprite lives in one record, written by hand from an eye read, and it names the
+# model's identity parts by prefix rather than copying them. A prefix that no longer resolves to exactly
+# one part is a build failure: that is how a judgement stops being silently attached to a part that moved.
+TIER_IDENTITY_PATH = os.path.join(N, "manifests", "tier_identity_2026-12-10.json")
+TIER_IDENTITY = json.load(open(TIER_IDENTITY_PATH)) if os.path.exists(TIER_IDENTITY_PATH) else {}
+
+def _resolve_tier_parts(fam, parts, prefixes, kind):
+    out = []
+    for pre in prefixes:
+        hits = [x for x in parts if x.startswith(pre)]
+        if len(hits) != 1:
+            raise SystemExit("tier_identity record: %s %r resolves to %d identity parts of %s" % (kind, pre, len(hits), fam))
+        out.append(hits[0])
+    return out
+
+def tier_identity(fam, parts):
+    rec = TIER_IDENTITY.get("families", {}).get(fam)
+    if not rec:
+        return {"verdict": "not_judged", "record": os.path.relpath(TIER_IDENTITY_PATH, N) if TIER_IDENTITY else None}
+    return {
+        "verdict": rec["verdict"],
+        "missing": _resolve_tier_parts(fam, parts, rec["missing"], "missing"),
+        "present": _resolve_tier_parts(fam, parts, rec["present"], "present"),
+        "not_judged_at_this_scale": _resolve_tier_parts(fam, parts, rec["not_judged_at_this_scale"], "not_judged"),
+        "what_the_tiers_show_instead": rec["what_the_tiers_show_instead"],
+        "record": "manifests/" + os.path.basename(TIER_IDENTITY_PATH),
+        "scale": TIER_IDENTITY.get("instrument", {}).get("scale"),
+    }
+
 # ---------------------------------------------------------------- weapon manifest
 weapon_families = []
 for f in D.WEAPONS:
@@ -423,6 +453,8 @@ for f in D.WEAPONS:
             "grip_anchor_px": {"x": f["tiers"][tier]["grip_anchor_px"][0], "y": f["tiers"][tier]["grip_anchor_px"][1]},
             "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
             "measured": m,
+            "identity_parts": f["identity_parts"],
+            "identity_check": tier_identity(f["id"], f["identity_parts"]),
         })
     weapon_families.append({
         "id": f["id"],
@@ -438,6 +470,7 @@ for f in D.WEAPONS:
         "mass": f["mass"],
         "balance": f["balance"],
         "construction": f["construction"],
+        "identity_parts": f["identity_parts"],
         "reference": D.WEAPON_REFERENCE.get(f["id"], {}),
         "choreography": D.full_choreography(f),
         "effects": [effect_def(f["id"], fx) for fx in f["effects"]],

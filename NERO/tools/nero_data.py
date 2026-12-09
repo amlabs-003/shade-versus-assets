@@ -482,6 +482,9 @@ import weapon_model as _weapon_model
 
 for _fam in WEAPONS:
     _fam["construction"] = _weapon_model.finish(_fam["id"])
+    # The identity set is the checklist a tier sprite is judged against. Derived from the same family
+    # entry in weapon_model, so it cannot drift from the construction sentence it is read off.
+    _fam["identity_parts"] = _weapon_model.identity_parts(_fam["id"])
 
 
 def full_choreography(fam):

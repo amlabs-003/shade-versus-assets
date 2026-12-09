@@ -1,0 +1,230 @@
+{
+ "_what": "Identity verdict for the 24 weapon tier sprites, and the ruling that came out of the void_spear defect note of 2026-12-10.",
+ "_authority": "The identity set is not copied here. It is NERO/tools/weapon_model.py identity_parts(fam), and every prefix below must resolve to one entry of it or the build refuses.",
+ "raised": "2026-12-10",
+ "raised_by": "the rig route trial lane, from the void_spear Muse frame test, note NERO_VOID_SPEAR_TIER_DEFECT-c9fd8e8d.md",
+ "question": "Do the tier sprites change construction, and if so is the brief's rule wrong or the sprites wrong?",
+ "ruling": {
+  "date": "2026-12-10",
+  "ruled_by": "NERO modular asset foundation, which owns the brief",
+  "answer": "Both, in this order: the rule as written is wrong and is rewritten, and the tier sprites are a defect of one class across the library.",
+  "why_the_rule_is_wrong": "It says tiers change materials and finish, never construction. Eight of eight families' own tier lines change a part: war_claws three blades to four and then a thumb blade, twin_fangs hooked tips, shadow_blade a longer crossguard with a ward spike, war_hammer a spiked reverse, twinblade reinforced grip collars, doom_axe a reinforced cheek, soul_reaper a reinforced socket, void_spear a void slit in the head. A rule the document breaks in every family cannot judge anything.",
+  "why_the_sprites_are_wrong_anyway": "The defect does not depend on which reading of the rule wins. The tier sprites match neither the construction paragraph nor their own tier line. Void Spear T1 is called 'plain dark shaft, matte iron head, single thin red edge' and was drawn as a leaf-shaped steel blade with a red-wrapped grip; no reading of the brief licenses a different blade shape. The same holds in the other families listed below.",
+  "what_is_constant": "The identity set: the parts listed under each family in component_breakdown_weapons.md, generated from weapon_model.identity_parts.",
+  "what_a_tier_may_change": "Materials, finish, glow and colour freely; a part only where its own tier line names that part.",
+  "redraw": "Ordered in principle by this ruling, and NOT started: no sprite is redrawn until main says so."
+ },
+ "cause": {
+  "no_prompt": "There is no tier prompt builder in the tree: no file under NERO/prompts/ builds a tier sprite.",
+  "no_gate": "No gate compares a tier sprite to its family's master or to the identity set.",
+  "no_record": "No record ever held a verdict on a tier sprite. The weapon manifest marks a tier 'delivered' when a measurement of the file exists, which says a file is there, not that it is the right weapon.",
+  "provenance": "All 24 tier sprites entered the tree in one commit, cb5e3fab on 2026-12-08, and no commit has touched them since. The masters date from 2026-12-09 (void_spear 0a6cdfdb, doom_axe cdb0f3c7, twinblade 1b9e7913) and weapon_model.py from 2026-12-09 (d853b773). The tier sprites are a day older than the construction authority they are now judged against, so they were drawn from the family name and the materials ladder before any of it existed."
+ },
+ "instrument": {
+  "what": "a contact sheet per family: the family's master beside its three tier sprites, white background, no rescaling of one panel relative to another",
+  "scale": "about 460 px per sprite on the sheet, read at 2000 px wide",
+  "scale_caveat": "A contact-sheet read settles whether a large distinctive part is there. It cannot settle a rim on a window, an enamel inlay or a lattice line, so those are recorded as not judged at this scale and a 1:1 pass per sprite is owed before a redraw is ordered.",
+  "evidence": [
+   "NERO/docs/evidence/2026-12-10_weapon_tiers_a_void_spear_doom_axe_shadow_blade_soul_reaper.png",
+   "NERO/docs/evidence/2026-12-10_weapon_tiers_b_twin_fangs_twinblade_war_claws_war_hammer.png",
+   "NERO/docs/evidence/2026-12-10_void_spear_reference_master_t1_t2_t3.png"
+  ]
+ },
+ "families": {
+  "shadow_blade": {
+   "identity_parts": 7,
+   "verdict": "fails",
+   "missing": [
+    "broad shield-shaped openwork guard with side wings",
+    "two long horns sweeping along the hilt rod and curving inward over it",
+    "crest of shorter curved spikes between the horns",
+    "red cross-shaped burst at the guard centre",
+    "long slender near-black hilt rod about a quarter of the sword's length"
+   ],
+   "present": [
+    "straight black blade with no teeth"
+   ],
+   "not_judged_at_this_scale": [
+    "small diamond where the fuller ends near the point"
+   ],
+   "what_the_tiers_show_instead": "three straight swords with a plain crossguard, a round or short pommel and a red edge line; the ornate guard, the horns, the crest and the hilt rod are not there in any tier",
+   "sprites": [
+    "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v01.png",
+    "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v01.png",
+    "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v01.png"
+   ]
+  },
+  "twin_fangs": {
+   "identity_parts": 7,
+   "verdict": "fails",
+   "missing": [
+    "S-shaped double-curved flame blade",
+    "orange-yellow flame band along the edges",
+    "round gold boss at the blade base holding one large swirled blue cabochon",
+    "flared gold guard curl and one small gold spur at the blade base",
+    "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+    "gold beast or bird head with a small crest and one blue eye at the handle end"
+   ],
+   "present": [
+    "two matched daggers"
+   ],
+   "not_judged_at_this_scale": [],
+   "what_the_tiers_show_instead": "a pair of ordinary curved knives with a red edge; no flame silhouette, no gold boss, no cabochon, no filigree handle and no beast head in any tier",
+   "sprites": [
+    "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png",
+    "NERO/weapons/twin_fangs/t2/weapon_twin_fangs_t2_sprite_v01.png",
+    "NERO/weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v01.png"
+   ]
+  },
+  "void_spear": {
+   "identity_parts": 8,
+   "verdict": "fails",
+   "missing": [
+    "long narrow closed spire blade",
+    "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+    "two short pointed flares at the blade base",
+    "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+    "two ravens on the collar",
+    "thorned vine wrapped the whole way down the haft"
+   ],
+   "present": [
+    "small ornate spiked ferrule low on the haft"
+   ],
+   "not_judged_at_this_scale": [],
+   "what_the_tiers_show_instead": "three generic hafted spears: a leaf-shaped steel blade on a dark haft with a red wrap, a black shaft with gold bands and a purple crystal head, and a black head with red edges and violet shards. No ravens, no lotus, no openwork collar, no diamond window in any tier",
+   "sprites": [
+    "NERO/weapons/void_spear/t1/weapon_void_spear_t1_sprite_v01.png",
+    "NERO/weapons/void_spear/t2/weapon_void_spear_t2_sprite_v01.png",
+    "NERO/weapons/void_spear/t3/weapon_void_spear_t3_sprite_v01.png"
+   ]
+  },
+  "soul_reaper": {
+   "identity_parts": 7,
+   "verdict": "fails",
+   "missing": [
+    "five barbs along the outer edge at the stated positions",
+    "four-pointed bright red star core at the blade root with one very long thin spike",
+    "two crescent counter-blades and hooks on the left of the socket",
+    "five thin dark chain strands hanging at five different depths",
+    "five spiked star clusters down the haft with glowing red cores",
+    "one torn crimson ribbon running between the clusters down the whole shaft"
+   ],
+   "present": [
+    "solid black crescent blade with a bright red cutting edge on the inner curve only"
+   ],
+   "not_judged_at_this_scale": [],
+   "what_the_tiers_show_instead": "three plain scythes with a curved blade on a banded haft; no barbs on the outer edge, no star core, no chain strands, no star clusters and no crimson ribbon in any tier",
+   "sprites": [
+    "NERO/weapons/soul_reaper/t1/weapon_soul_reaper_t1_sprite_v01.png",
+    "NERO/weapons/soul_reaper/t2/weapon_soul_reaper_t2_sprite_v01.png",
+    "NERO/weapons/soul_reaper/t3/weapon_soul_reaper_t3_sprite_v01.png"
+   ]
+  },
+  "war_hammer": {
+   "identity_parts": 7,
+   "verdict": "partly",
+   "missing": [
+    "stacked angular armoured cap carrying four spikes at the outer end",
+    "large flat striking plate with a curved flange",
+    "lower shaft in a dark diamond lattice with thin red lines"
+   ],
+   "present": [
+    "heavy dark plum-charcoal head lying across the top of the haft"
+   ],
+   "not_judged_at_this_scale": [
+    "haft with a wide flared disc collar at the head",
+    "faceted pommel with small spikes and one large arrowhead point"
+   ],
+   "what_the_tiers_show_instead": "a hammer head lying across the haft, which is the family's shape, but the cap is plain in T1 and T2 with no four spikes, the striking face has no notched flange or cone spike, and the shaft is plain rather than diamond lattice. T3 carries the glowing red centre panel and a spiked end; T1 and T2 do not",
+   "sprites": [
+    "NERO/weapons/war_hammer/t1/weapon_war_hammer_t1_sprite_v01.png",
+    "NERO/weapons/war_hammer/t2/weapon_war_hammer_t2_sprite_v01.png",
+    "NERO/weapons/war_hammer/t3/weapon_war_hammer_t3_sprite_v01.png"
+   ]
+  },
+  "doom_axe": {
+   "identity_parts": 9,
+   "verdict": "fails",
+   "missing": [
+    "glowing cream-white-cyan band along the whole outer arc",
+    "one continuous sheet of teal-cyan flame standing off that band",
+    "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+    "pointed back wing carrying a pedestal with one skull and one spiked finial",
+    "one continuous teal flame plume off the back wing",
+    "spiked collar boss holding a second skull below the head",
+    "winged butt cap holding one diamond-shaped bright cyan gem pointing down"
+   ],
+   "present": [
+    "very large deep blue crescent opening to the right"
+   ],
+   "not_judged_at_this_scale": [],
+   "what_the_tiers_show_instead": "three single-bit crescent axes with gold fracture lines or red embers; no teal flame sheet, no winged gothic head, no skulls, no pedestal and no winged butt cap in any tier",
+   "sprites": [
+    "NERO/weapons/doom_axe/t1/weapon_doom_axe_t1_sprite_v01.png",
+    "NERO/weapons/doom_axe/t2/weapon_doom_axe_t2_sprite_v01.png",
+    "NERO/weapons/doom_axe/t3/weapon_doom_axe_t3_sprite_v01.png"
+   ]
+  },
+  "war_claws": {
+   "identity_parts": 5,
+   "verdict": "partly",
+   "missing": [
+    "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+    "two curved horns at the elbow end",
+    "four claws of glowing cyan-white crystal at the fingertips"
+   ],
+   "present": [
+    "one armoured forearm gauntlet from elbow to a closed knuckled hand"
+   ],
+   "not_judged_at_this_scale": [
+    "the right claw hooked like a thumb"
+   ],
+   "what_the_tiers_show_instead": "claw gauntlets on leather, iron and gold braces with steel claws; the navy plate with cobalt scale texture and cyan seams is absent, the elbow horns are absent, and the claws are steel rather than cyan-white crystal. The blade count follows the tier line, which is what a tier line is for",
+   "sprites": [
+    "NERO/weapons/war_claws/t1/weapon_war_claws_t1_sprite_v01.png",
+    "NERO/weapons/war_claws/t2/weapon_war_claws_t2_sprite_v01.png",
+    "NERO/weapons/war_claws/t3/weapon_war_claws_t3_sprite_v01.png"
+   ]
+  },
+  "twinblade": {
+   "identity_parts": 6,
+   "verdict": "fails",
+   "missing": [
+    "two black crescent kama blades with a bright blue-white inner edge",
+    "hooked rear spur on each blade",
+    "short grip of lilac cord wrapped over a dark core on each blade",
+    "spiked star head end weights with blue tassels",
+    "dark link chains between them"
+   ],
+   "present": [],
+   "not_judged_at_this_scale": [
+    "faint blue floral engraving on each upper flat"
+   ],
+   "what_the_tiers_show_instead": "three straight double-ended blades on a single haft; no crescent kama blades, no chain, no lilac cord grips and no star weights. This is a different weapon, not a tier of this one",
+   "sprites": [
+    "NERO/weapons/twinblade/t1/weapon_twinblade_t1_sprite_v01.png",
+    "NERO/weapons/twinblade/t2/weapon_twinblade_t2_sprite_v01.png",
+    "NERO/weapons/twinblade/t3/weapon_twinblade_t3_sprite_v01.png"
+   ]
+  }
+ },
+ "summary": {
+  "families_judged": 8,
+  "sprites_judged": 24,
+  "fails": [
+   "shadow_blade",
+   "twin_fangs",
+   "void_spear",
+   "soul_reaper",
+   "doom_axe",
+   "twinblade"
+  ],
+  "partly": [
+   "war_hammer",
+   "war_claws"
+  ],
+  "passes": [],
+  "class": "a tier sprite drawn from the family name and the materials ladder instead of from the family's master",
+  "next": "1:1 pass per sprite when the redraw is ordered; then the redraw, from each family's master with its tier delta applied, with the identity set as the acceptance checklist."
+ }
+}

@@ -23,6 +23,15 @@
    "mass": "light",
    "balance": "neutral, slightly forward",
    "construction": "charcoal-violet and black steel with a black central fuller and glowing red through the blade body, a broad shield-shaped openwork guard with side wings in black with violet-grey highlights, pierced by openwork voids of irregular size and shape, carrying on its hilt side two long horns sweeping along the hilt rod and curving inward over it, with a dense crest of shorter curved spikes between them, those spikes of clearly varying length, unevenly spaced, larger ones with smaller ones between them, never a row of similar spikes and never a mirror-identical pair of crests, a red cross-shaped burst at the guard centre, a long slender near-black textured hilt rod set in the guard on the side away from the blade and passing between the two horns, about a quarter of the sword's length, ending in a small spiked finial, and a straight blade with no teeth narrowing to a point at its end away from the guard, the fuller ending near that point in a small diamond shape, leaving the guard on the side opposite the hilt rod",
+   "identity_parts": [
+    "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+    "two long horns sweeping along the hilt rod and curving inward over it",
+    "crest of shorter curved spikes between the horns, uneven in length and spacing",
+    "red cross-shaped burst at the guard centre",
+    "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
+    "straight black blade with no teeth, narrowing to a point",
+    "small diamond where the fuller ends near the point"
+   ],
    "reference": {
     "files": [
      "reference/weapons/w_shadow_blade.jpg"
@@ -153,6 +162,34 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+      "two long horns sweeping along the hilt rod and curving inward over it",
+      "crest of shorter curved spikes between the horns, uneven in length and spacing",
+      "red cross-shaped burst at the guard centre",
+      "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
+      "straight black blade with no teeth, narrowing to a point",
+      "small diamond where the fuller ends near the point"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+       "two long horns sweeping along the hilt rod and curving inward over it",
+       "crest of shorter curved spikes between the horns, uneven in length and spacing",
+       "red cross-shaped burst at the guard centre",
+       "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial"
+      ],
+      "present": [
+       "straight black blade with no teeth, narrowing to a point"
+      ],
+      "not_judged_at_this_scale": [
+       "small diamond where the fuller ends near the point"
+      ],
+      "what_the_tiers_show_instead": "three straight swords with a plain crossguard, a round or short pommel and a red edge line; the ornate guard, the horns, the crest and the hilt rod are not there in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -180,6 +217,34 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+      "two long horns sweeping along the hilt rod and curving inward over it",
+      "crest of shorter curved spikes between the horns, uneven in length and spacing",
+      "red cross-shaped burst at the guard centre",
+      "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
+      "straight black blade with no teeth, narrowing to a point",
+      "small diamond where the fuller ends near the point"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+       "two long horns sweeping along the hilt rod and curving inward over it",
+       "crest of shorter curved spikes between the horns, uneven in length and spacing",
+       "red cross-shaped burst at the guard centre",
+       "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial"
+      ],
+      "present": [
+       "straight black blade with no teeth, narrowing to a point"
+      ],
+      "not_judged_at_this_scale": [
+       "small diamond where the fuller ends near the point"
+      ],
+      "what_the_tiers_show_instead": "three straight swords with a plain crossguard, a round or short pommel and a red edge line; the ornate guard, the horns, the crest and the hilt rod are not there in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -207,6 +272,34 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+      "two long horns sweeping along the hilt rod and curving inward over it",
+      "crest of shorter curved spikes between the horns, uneven in length and spacing",
+      "red cross-shaped burst at the guard centre",
+      "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
+      "straight black blade with no teeth, narrowing to a point",
+      "small diamond where the fuller ends near the point"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+       "two long horns sweeping along the hilt rod and curving inward over it",
+       "crest of shorter curved spikes between the horns, uneven in length and spacing",
+       "red cross-shaped burst at the guard centre",
+       "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial"
+      ],
+      "present": [
+       "straight black blade with no teeth, narrowing to a point"
+      ],
+      "not_judged_at_this_scale": [
+       "small diamond where the fuller ends near the point"
+      ],
+      "what_the_tiers_show_instead": "three straight swords with a plain crossguard, a round or short pommel and a red edge line; the ornate guard, the horns, the crest and the hilt rod are not there in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     }
    ],
@@ -355,6 +448,15 @@
    "mass": "very light",
    "balance": "tip-forward, fast recovery",
    "construction": "two matched daggers, the same dagger twice with the second turned half a way round, each an S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame band along its edges, narrowing to a sharp point at its end away from the handle with a few small flame tongues standing off the edge and off that point, every one of them continuous with the blade it comes off and none of them floating free of it, a round gold boss at the blade base holding one large swirled blue cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on the blade base, a crescent-curved gold filigree handle set with small blue enamel inlays of clearly varying size and shape scattered unevenly through the scrollwork with bare gold between them, never a regular row of identical panels, and a gold beast or bird head with a small crest and one blue eye at the handle end",
+   "identity_parts": [
+    "two matched daggers, the second turned half a way round",
+    "S-shaped double-curved flame blade, white-hot with a pale core",
+    "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+    "round gold boss at the blade base holding one large swirled blue cabochon",
+    "flared gold guard curl and one small gold spur at the blade base",
+    "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+    "gold beast or bird head with a small crest and one blue eye at the handle end"
+   ],
    "reference": {
     "files": [
      "reference/weapons/w_twin_fangs.jpg"
@@ -484,6 +586,33 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "two matched daggers, the second turned half a way round",
+      "S-shaped double-curved flame blade, white-hot with a pale core",
+      "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+      "round gold boss at the blade base holding one large swirled blue cabochon",
+      "flared gold guard curl and one small gold spur at the blade base",
+      "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+      "gold beast or bird head with a small crest and one blue eye at the handle end"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "S-shaped double-curved flame blade, white-hot with a pale core",
+       "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+       "round gold boss at the blade base holding one large swirled blue cabochon",
+       "flared gold guard curl and one small gold spur at the blade base",
+       "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+       "gold beast or bird head with a small crest and one blue eye at the handle end"
+      ],
+      "present": [
+       "two matched daggers, the second turned half a way round"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "a pair of ordinary curved knives with a red edge; no flame silhouette, no gold boss, no cabochon, no filigree handle and no beast head in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -511,6 +640,33 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "two matched daggers, the second turned half a way round",
+      "S-shaped double-curved flame blade, white-hot with a pale core",
+      "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+      "round gold boss at the blade base holding one large swirled blue cabochon",
+      "flared gold guard curl and one small gold spur at the blade base",
+      "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+      "gold beast or bird head with a small crest and one blue eye at the handle end"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "S-shaped double-curved flame blade, white-hot with a pale core",
+       "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+       "round gold boss at the blade base holding one large swirled blue cabochon",
+       "flared gold guard curl and one small gold spur at the blade base",
+       "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+       "gold beast or bird head with a small crest and one blue eye at the handle end"
+      ],
+      "present": [
+       "two matched daggers, the second turned half a way round"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "a pair of ordinary curved knives with a red edge; no flame silhouette, no gold boss, no cabochon, no filigree handle and no beast head in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -538,6 +694,33 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "two matched daggers, the second turned half a way round",
+      "S-shaped double-curved flame blade, white-hot with a pale core",
+      "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+      "round gold boss at the blade base holding one large swirled blue cabochon",
+      "flared gold guard curl and one small gold spur at the blade base",
+      "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+      "gold beast or bird head with a small crest and one blue eye at the handle end"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "S-shaped double-curved flame blade, white-hot with a pale core",
+       "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+       "round gold boss at the blade base holding one large swirled blue cabochon",
+       "flared gold guard curl and one small gold spur at the blade base",
+       "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+       "gold beast or bird head with a small crest and one blue eye at the handle end"
+      ],
+      "present": [
+       "two matched daggers, the second turned half a way round"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "a pair of ordinary curved knives with a red edge; no flame silhouette, no gold boss, no cabochon, no filigree handle and no beast head in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     }
    ],
@@ -676,6 +859,16 @@
    "mass": "medium",
    "balance": "long, momentum at the tip",
    "construction": "a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft",
+   "identity_parts": [
+    "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+    "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+    "two short pointed flares at the blade base",
+    "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+    "two ravens on the collar, one each side, facing inward, wings raised and spread",
+    "thin straight mauve haft with a small ornate silver ring sleeve at its top",
+    "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms",
+    "small ornate spiked ferrule low on the haft"
+   ],
    "reference": {
     "files": [
      "reference/weapons/w_void_spear.jpg"
@@ -821,6 +1014,34 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+      "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+      "two short pointed flares at the blade base",
+      "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+      "two ravens on the collar, one each side, facing inward, wings raised and spread",
+      "thin straight mauve haft with a small ornate silver ring sleeve at its top",
+      "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms",
+      "small ornate spiked ferrule low on the haft"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+       "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+       "two short pointed flares at the blade base",
+       "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+       "two ravens on the collar, one each side, facing inward, wings raised and spread",
+       "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
+      ],
+      "present": [
+       "small ornate spiked ferrule low on the haft"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "three generic hafted spears: a leaf-shaped steel blade on a dark haft with a red wrap, a black shaft with gold bands and a purple crystal head, and a black head with red edges and violet shards. No ravens, no lotus, no openwork collar, no diamond window in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -848,6 +1069,34 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+      "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+      "two short pointed flares at the blade base",
+      "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+      "two ravens on the collar, one each side, facing inward, wings raised and spread",
+      "thin straight mauve haft with a small ornate silver ring sleeve at its top",
+      "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms",
+      "small ornate spiked ferrule low on the haft"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+       "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+       "two short pointed flares at the blade base",
+       "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+       "two ravens on the collar, one each side, facing inward, wings raised and spread",
+       "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
+      ],
+      "present": [
+       "small ornate spiked ferrule low on the haft"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "three generic hafted spears: a leaf-shaped steel blade on a dark haft with a red wrap, a black shaft with gold bands and a purple crystal head, and a black head with red edges and violet shards. No ravens, no lotus, no openwork collar, no diamond window in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -875,6 +1124,34 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+      "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+      "two short pointed flares at the blade base",
+      "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+      "two ravens on the collar, one each side, facing inward, wings raised and spread",
+      "thin straight mauve haft with a small ornate silver ring sleeve at its top",
+      "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms",
+      "small ornate spiked ferrule low on the haft"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+       "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+       "two short pointed flares at the blade base",
+       "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+       "two ravens on the collar, one each side, facing inward, wings raised and spread",
+       "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
+      ],
+      "present": [
+       "small ornate spiked ferrule low on the haft"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "three generic hafted spears: a leaf-shaped steel blade on a dark haft with a red wrap, a black shaft with gold bands and a purple crystal head, and a black head with red edges and violet shards. No ravens, no lotus, no openwork collar, no diamond window in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     }
    ],
@@ -1068,6 +1345,15 @@
    "mass": "heavy at the head",
    "balance": "top-heavy, circular momentum",
    "construction": "a black scythe blade with red veining, a solid crescent of black metal whose two edges are not the same edge and are stated apart: the outer edge carries the barbs, and the inner curve is the cutting edge, a bright red edge running clean from socket to tip with no barb, no tooth and no notch anywhere on it; along the outer edge in order from the socket, bare edge for the first third, one barb at a third of the way along standing no more than a tenth of the blade's width above it, bare edge again, a run of two barbs around the middle of the blade with the taller of them a third of a blade's width tall, bare edge for the next sixth, one barb at about two thirds of the way along, the longest on the blade at half its width, bare edge, and one more barb inside the final quarter standing about a tenth of the blade's width, so the point itself is bare, five barbs along the outer edge and no others, every one of them continuous with the outer edge and growing out of it, and none of them on the inner curve, with the white specular star flash lying on the blade surface as a highlight, never a burst, a hub or a starburst, and never separating any part of the blade from the blade, a four-pointed bright red star core at the blade root, the same star the pendants use, one very long thin spike sweeping up and away from it, several short spikes round the core, and two crescent counter-blades both on the left of the socket, one large hook below and one smaller hook above it, five thin dark chain strands hanging from the crown, at five different depths so they cascade rather than stand in a row, every pendant the same object, a four-pointed spiked star in red and black with a ring link above it and one long tapering spike below, and no dagger and no cross anywhere: reading left to right, a short strand from the left horn with its small spiked star highest, then two long strands hanging to mid-haft with their large pendants lower, then a strand carrying two small star ornaments along its length and ending in a point, then the longest strand at the right of the group with its small star lowest of the five, every chain attached to the weapon, five spiked star clusters down the haft, the first at the socket where the haft meets the blade in among the collar spikes and the four below it clear of the collar, unevenly spaced and tightening toward the butt, the lowest at the butt with a tapering point below it as the ferrule, glowing red cores in each, torn crimson ribbons that begin at the crown and wrap the haft, torn and still,a dark haft under them, one torn crimson ribbon running between each pair of clusters from the collar down the whole shaft, so the five clusters are strung on that one ribbon and it shows in every gap between them, with no gold, bronze or cream veining or etching on it",
+   "identity_parts": [
+    "solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it",
+    "five barbs along the outer edge at the stated positions, the point itself bare",
+    "four-pointed bright red star core at the blade root with one very long thin spike",
+    "two crescent counter-blades and hooks on the left of the socket",
+    "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+    "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+    "one torn crimson ribbon running between the clusters down the whole shaft"
+   ],
    "reference": {
     "files": [
      "reference/weapons/w_soul_reaper.jpg"
@@ -1213,6 +1499,33 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it",
+      "five barbs along the outer edge at the stated positions, the point itself bare",
+      "four-pointed bright red star core at the blade root with one very long thin spike",
+      "two crescent counter-blades and hooks on the left of the socket",
+      "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+      "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+      "one torn crimson ribbon running between the clusters down the whole shaft"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "five barbs along the outer edge at the stated positions, the point itself bare",
+       "four-pointed bright red star core at the blade root with one very long thin spike",
+       "two crescent counter-blades and hooks on the left of the socket",
+       "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+       "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+       "one torn crimson ribbon running between the clusters down the whole shaft"
+      ],
+      "present": [
+       "solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "three plain scythes with a curved blade on a banded haft; no barbs on the outer edge, no star core, no chain strands, no star clusters and no crimson ribbon in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -1240,6 +1553,33 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it",
+      "five barbs along the outer edge at the stated positions, the point itself bare",
+      "four-pointed bright red star core at the blade root with one very long thin spike",
+      "two crescent counter-blades and hooks on the left of the socket",
+      "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+      "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+      "one torn crimson ribbon running between the clusters down the whole shaft"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "five barbs along the outer edge at the stated positions, the point itself bare",
+       "four-pointed bright red star core at the blade root with one very long thin spike",
+       "two crescent counter-blades and hooks on the left of the socket",
+       "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+       "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+       "one torn crimson ribbon running between the clusters down the whole shaft"
+      ],
+      "present": [
+       "solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "three plain scythes with a curved blade on a banded haft; no barbs on the outer edge, no star core, no chain strands, no star clusters and no crimson ribbon in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -1267,6 +1607,33 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it",
+      "five barbs along the outer edge at the stated positions, the point itself bare",
+      "four-pointed bright red star core at the blade root with one very long thin spike",
+      "two crescent counter-blades and hooks on the left of the socket",
+      "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+      "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+      "one torn crimson ribbon running between the clusters down the whole shaft"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "five barbs along the outer edge at the stated positions, the point itself bare",
+       "four-pointed bright red star core at the blade root with one very long thin spike",
+       "two crescent counter-blades and hooks on the left of the socket",
+       "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+       "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+       "one torn crimson ribbon running between the clusters down the whole shaft"
+      ],
+      "present": [
+       "solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "three plain scythes with a curved blade on a banded haft; no barbs on the outer edge, no star core, no chain strands, no star clusters and no crimson ribbon in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     }
    ],
@@ -1470,6 +1837,15 @@
    "mass": "very heavy",
    "balance": "head-heavy, needs counterweight",
    "construction": "a heavy dark plum-charcoal head lying across the top of the haft, its long axis at right angles to the haft, the haft meeting the head at the centre block and the cap and the striking plate pointing to opposite sides with both of them horizontal, with a red rim light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes, one large pointing up and out, two small close together on top and one pointing outward at the lower end; in the centre a carved block of dark relief faces and filigree over a glowing red-orange panel with one small spike on top; at the other end a large flat striking plate with a curved flange standing behind it, its outer edge cut into visible notches rather than drawn as surface lines, its lower lobe flaring a little at the bottom edge and then ending, and a large cone spike projecting from the end of the face; a haft with a wide flared disc collar at the head, a short dark band set with one red rectangular gem, a ring collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a dark diamond lattice with thin red lines, a ring collar and faceted conical block, and a faceted pommel carrying small spikes and one large arrowhead point at the very end",
+   "identity_parts": [
+    "heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal",
+    "stacked angular armoured cap carrying four spikes at the outer end",
+    "carved relief centre block over a glowing red-orange panel with one small spike on top",
+    "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+    "haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip",
+    "lower shaft in a dark diamond lattice with thin red lines",
+    "faceted pommel with small spikes and one large arrowhead point"
+   ],
    "reference": {
     "files": [
      "reference/weapons/w_war_hammer.jpg"
@@ -1615,6 +1991,33 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal",
+      "stacked angular armoured cap carrying four spikes at the outer end",
+      "carved relief centre block over a glowing red-orange panel with one small spike on top",
+      "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+      "haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip",
+      "lower shaft in a dark diamond lattice with thin red lines",
+      "faceted pommel with small spikes and one large arrowhead point"
+     ],
+     "identity_check": {
+      "verdict": "partly",
+      "missing": [
+       "stacked angular armoured cap carrying four spikes at the outer end",
+       "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+       "lower shaft in a dark diamond lattice with thin red lines"
+      ],
+      "present": [
+       "heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal"
+      ],
+      "not_judged_at_this_scale": [
+       "haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip",
+       "faceted pommel with small spikes and one large arrowhead point"
+      ],
+      "what_the_tiers_show_instead": "a hammer head lying across the haft, which is the family's shape, but the cap is plain in T1 and T2 with no four spikes, the striking face has no notched flange or cone spike, and the shaft is plain rather than diamond lattice. T3 carries the glowing red centre panel and a spiked end; T1 and T2 do not",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -1642,6 +2045,33 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal",
+      "stacked angular armoured cap carrying four spikes at the outer end",
+      "carved relief centre block over a glowing red-orange panel with one small spike on top",
+      "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+      "haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip",
+      "lower shaft in a dark diamond lattice with thin red lines",
+      "faceted pommel with small spikes and one large arrowhead point"
+     ],
+     "identity_check": {
+      "verdict": "partly",
+      "missing": [
+       "stacked angular armoured cap carrying four spikes at the outer end",
+       "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+       "lower shaft in a dark diamond lattice with thin red lines"
+      ],
+      "present": [
+       "heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal"
+      ],
+      "not_judged_at_this_scale": [
+       "haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip",
+       "faceted pommel with small spikes and one large arrowhead point"
+      ],
+      "what_the_tiers_show_instead": "a hammer head lying across the haft, which is the family's shape, but the cap is plain in T1 and T2 with no four spikes, the striking face has no notched flange or cone spike, and the shaft is plain rather than diamond lattice. T3 carries the glowing red centre panel and a spiked end; T1 and T2 do not",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -1669,6 +2099,33 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal",
+      "stacked angular armoured cap carrying four spikes at the outer end",
+      "carved relief centre block over a glowing red-orange panel with one small spike on top",
+      "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+      "haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip",
+      "lower shaft in a dark diamond lattice with thin red lines",
+      "faceted pommel with small spikes and one large arrowhead point"
+     ],
+     "identity_check": {
+      "verdict": "partly",
+      "missing": [
+       "stacked angular armoured cap carrying four spikes at the outer end",
+       "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+       "lower shaft in a dark diamond lattice with thin red lines"
+      ],
+      "present": [
+       "heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal"
+      ],
+      "not_judged_at_this_scale": [
+       "haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip",
+       "faceted pommel with small spikes and one large arrowhead point"
+      ],
+      "what_the_tiers_show_instead": "a hammer head lying across the haft, which is the family's shape, but the cap is plain in T1 and T2 with no four spikes, the striking face has no notched flange or cone spike, and the shaft is plain rather than diamond lattice. T3 carries the glowing red centre panel and a spiked end; T1 and T2 do not",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     }
    ],
@@ -1807,6 +2264,17 @@
    "mass": "heavy",
    "balance": "edge-forward, wide arc",
    "construction": "a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer convex edge a glowing cream-white-cyan band running the whole outer arc from the head's lower tip round the top to where the edge meets the winged head, and a single continuous sheet of teal-cyan flame standing off that band along the same arc, touching it and reaching out about half the head's height beyond it, the upper tip running out into a long flame; the crescent set in a winged gothic dark blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the centre, and on the right a pointed back wing carrying a pedestal with one skull and one spiked finial on top, the back wing with one continuous plume of teal flame curling off it and staying attached to the wing, with no free-floating wisp anywhere off the weapon; the flame off the back wing leaves the wing only where the wing itself ends, and no part of that flame is separated from the wing by white anywhere along its length; below the head a spiked collar boss holding a second skull, a long thin plain dark blue-black shaft with a section of spiral wire wrap and ribbed rings in its lower half, and a dark winged cap at the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead",
+   "identity_parts": [
+    "very large deep blue crescent opening to the right, pale blue scrollwork inside",
+    "glowing cream-white-cyan band along the whole outer arc",
+    "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+    "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+    "pointed back wing carrying a pedestal with one skull and one spiked finial",
+    "one continuous teal flame plume off the back wing, with no free-floating wisp",
+    "spiked collar boss holding a second skull below the head",
+    "long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half",
+    "winged butt cap holding one diamond-shaped bright cyan gem pointing down"
+   ],
    "reference": {
     "files": [
      "reference/weapons/w_doom_axe.jpg"
@@ -1952,6 +2420,36 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "very large deep blue crescent opening to the right, pale blue scrollwork inside",
+      "glowing cream-white-cyan band along the whole outer arc",
+      "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+      "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+      "pointed back wing carrying a pedestal with one skull and one spiked finial",
+      "one continuous teal flame plume off the back wing, with no free-floating wisp",
+      "spiked collar boss holding a second skull below the head",
+      "long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half",
+      "winged butt cap holding one diamond-shaped bright cyan gem pointing down"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "glowing cream-white-cyan band along the whole outer arc",
+       "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+       "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+       "pointed back wing carrying a pedestal with one skull and one spiked finial",
+       "one continuous teal flame plume off the back wing, with no free-floating wisp",
+       "spiked collar boss holding a second skull below the head",
+       "winged butt cap holding one diamond-shaped bright cyan gem pointing down"
+      ],
+      "present": [
+       "very large deep blue crescent opening to the right, pale blue scrollwork inside"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "three single-bit crescent axes with gold fracture lines or red embers; no teal flame sheet, no winged gothic head, no skulls, no pedestal and no winged butt cap in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -1979,6 +2477,36 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "very large deep blue crescent opening to the right, pale blue scrollwork inside",
+      "glowing cream-white-cyan band along the whole outer arc",
+      "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+      "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+      "pointed back wing carrying a pedestal with one skull and one spiked finial",
+      "one continuous teal flame plume off the back wing, with no free-floating wisp",
+      "spiked collar boss holding a second skull below the head",
+      "long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half",
+      "winged butt cap holding one diamond-shaped bright cyan gem pointing down"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "glowing cream-white-cyan band along the whole outer arc",
+       "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+       "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+       "pointed back wing carrying a pedestal with one skull and one spiked finial",
+       "one continuous teal flame plume off the back wing, with no free-floating wisp",
+       "spiked collar boss holding a second skull below the head",
+       "winged butt cap holding one diamond-shaped bright cyan gem pointing down"
+      ],
+      "present": [
+       "very large deep blue crescent opening to the right, pale blue scrollwork inside"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "three single-bit crescent axes with gold fracture lines or red embers; no teal flame sheet, no winged gothic head, no skulls, no pedestal and no winged butt cap in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -2006,6 +2534,36 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "very large deep blue crescent opening to the right, pale blue scrollwork inside",
+      "glowing cream-white-cyan band along the whole outer arc",
+      "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+      "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+      "pointed back wing carrying a pedestal with one skull and one spiked finial",
+      "one continuous teal flame plume off the back wing, with no free-floating wisp",
+      "spiked collar boss holding a second skull below the head",
+      "long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half",
+      "winged butt cap holding one diamond-shaped bright cyan gem pointing down"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "glowing cream-white-cyan band along the whole outer arc",
+       "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+       "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+       "pointed back wing carrying a pedestal with one skull and one spiked finial",
+       "one continuous teal flame plume off the back wing, with no free-floating wisp",
+       "spiked collar boss holding a second skull below the head",
+       "winged butt cap holding one diamond-shaped bright cyan gem pointing down"
+      ],
+      "present": [
+       "very large deep blue crescent opening to the right, pale blue scrollwork inside"
+      ],
+      "not_judged_at_this_scale": [],
+      "what_the_tiers_show_instead": "three single-bit crescent axes with gold fracture lines or red embers; no teal flame sheet, no winged gothic head, no skulls, no pedestal and no winged butt cap in any tier",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     }
    ],
@@ -2149,6 +2707,13 @@
    "mass": "light",
    "balance": "close-range, wrist-led",
    "construction": "one armoured forearm gauntlet from elbow to a closed knuckled hand, worn on the arm at the right of the image, in dark navy-black plate with a cobalt-blue scale texture crossed by long angular hexagonal outlines of glowing cyan seam with thin branching cracks; two curved horns at the elbow end, a tall one at the upper right curving up and inward and a smaller one at the upper left, both with glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, three long ones sweeping down from the left and middle fingers at different lengths and one hooked claw on the right curving up and inward like a thumb",
+   "identity_parts": [
+    "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+    "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+    "two curved horns at the elbow end, the taller one at the upper right",
+    "four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down",
+    "the right claw hooked like a thumb, curving up and inward"
+   ],
    "reference": {
     "files": [
      "reference/weapons/w_war_claws.jpg"
@@ -2294,6 +2859,30 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+      "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+      "two curved horns at the elbow end, the taller one at the upper right",
+      "four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down",
+      "the right claw hooked like a thumb, curving up and inward"
+     ],
+     "identity_check": {
+      "verdict": "partly",
+      "missing": [
+       "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+       "two curved horns at the elbow end, the taller one at the upper right",
+       "four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down"
+      ],
+      "present": [
+       "one armoured forearm gauntlet from elbow to a closed knuckled hand"
+      ],
+      "not_judged_at_this_scale": [
+       "the right claw hooked like a thumb, curving up and inward"
+      ],
+      "what_the_tiers_show_instead": "claw gauntlets on leather, iron and gold braces with steel claws; the navy plate with cobalt scale texture and cyan seams is absent, the elbow horns are absent, and the claws are steel rather than cyan-white crystal. The blade count follows the tier line, which is what a tier line is for",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -2321,6 +2910,30 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+      "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+      "two curved horns at the elbow end, the taller one at the upper right",
+      "four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down",
+      "the right claw hooked like a thumb, curving up and inward"
+     ],
+     "identity_check": {
+      "verdict": "partly",
+      "missing": [
+       "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+       "two curved horns at the elbow end, the taller one at the upper right",
+       "four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down"
+      ],
+      "present": [
+       "one armoured forearm gauntlet from elbow to a closed knuckled hand"
+      ],
+      "not_judged_at_this_scale": [
+       "the right claw hooked like a thumb, curving up and inward"
+      ],
+      "what_the_tiers_show_instead": "claw gauntlets on leather, iron and gold braces with steel claws; the navy plate with cobalt scale texture and cyan seams is absent, the elbow horns are absent, and the claws are steel rather than cyan-white crystal. The blade count follows the tier line, which is what a tier line is for",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -2348,6 +2961,30 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+      "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+      "two curved horns at the elbow end, the taller one at the upper right",
+      "four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down",
+      "the right claw hooked like a thumb, curving up and inward"
+     ],
+     "identity_check": {
+      "verdict": "partly",
+      "missing": [
+       "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+       "two curved horns at the elbow end, the taller one at the upper right",
+       "four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down"
+      ],
+      "present": [
+       "one armoured forearm gauntlet from elbow to a closed knuckled hand"
+      ],
+      "not_judged_at_this_scale": [
+       "the right claw hooked like a thumb, curving up and inward"
+      ],
+      "what_the_tiers_show_instead": "claw gauntlets on leather, iron and gold braces with steel claws; the navy plate with cobalt scale texture and cyan seams is absent, the elbow horns are absent, and the claws are steel rather than cyan-white crystal. The blade count follows the tier line, which is what a tier line is for",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     }
    ],
@@ -2486,6 +3123,14 @@
    "mass": "medium",
    "balance": "each blade balanced at its own grip, the chain the link between them",
    "construction": "two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them",
+   "identity_parts": [
+    "two black crescent kama blades with a bright blue-white inner edge",
+    "hooked rear spur on each blade",
+    "faint blue floral engraving on each upper flat",
+    "short grip of lilac cord wrapped over a dark core on each blade",
+    "spiked star head end weights with blue tassels",
+    "dark link chains between them"
+   ],
    "reference": {
     "files": [
      "reference/weapons/w_twinblade_chained_blades.jpg",
@@ -2633,6 +3278,31 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "two black crescent kama blades with a bright blue-white inner edge",
+      "hooked rear spur on each blade",
+      "faint blue floral engraving on each upper flat",
+      "short grip of lilac cord wrapped over a dark core on each blade",
+      "spiked star head end weights with blue tassels",
+      "dark link chains between them"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "two black crescent kama blades with a bright blue-white inner edge",
+       "hooked rear spur on each blade",
+       "short grip of lilac cord wrapped over a dark core on each blade",
+       "spiked star head end weights with blue tassels",
+       "dark link chains between them"
+      ],
+      "present": [],
+      "not_judged_at_this_scale": [
+       "faint blue floral engraving on each upper flat"
+      ],
+      "what_the_tiers_show_instead": "three straight double-ended blades on a single haft; no crescent kama blades, no chain, no lilac cord grips and no star weights. This is a different weapon, not a tier of this one",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -2660,6 +3330,31 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "two black crescent kama blades with a bright blue-white inner edge",
+      "hooked rear spur on each blade",
+      "faint blue floral engraving on each upper flat",
+      "short grip of lilac cord wrapped over a dark core on each blade",
+      "spiked star head end weights with blue tassels",
+      "dark link chains between them"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "two black crescent kama blades with a bright blue-white inner edge",
+       "hooked rear spur on each blade",
+       "short grip of lilac cord wrapped over a dark core on each blade",
+       "spiked star head end weights with blue tassels",
+       "dark link chains between them"
+      ],
+      "present": [],
+      "not_judged_at_this_scale": [
+       "faint blue floral engraving on each upper flat"
+      ],
+      "what_the_tiers_show_instead": "three straight double-ended blades on a single haft; no crescent kama blades, no chain, no lilac cord grips and no star weights. This is a different weapon, not a tier of this one",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     },
     {
@@ -2687,6 +3382,31 @@
       },
       "alpha_verified": true,
       "normalized": true
+     },
+     "identity_parts": [
+      "two black crescent kama blades with a bright blue-white inner edge",
+      "hooked rear spur on each blade",
+      "faint blue floral engraving on each upper flat",
+      "short grip of lilac cord wrapped over a dark core on each blade",
+      "spiked star head end weights with blue tassels",
+      "dark link chains between them"
+     ],
+     "identity_check": {
+      "verdict": "fails",
+      "missing": [
+       "two black crescent kama blades with a bright blue-white inner edge",
+       "hooked rear spur on each blade",
+       "short grip of lilac cord wrapped over a dark core on each blade",
+       "spiked star head end weights with blue tassels",
+       "dark link chains between them"
+      ],
+      "present": [],
+      "not_judged_at_this_scale": [
+       "faint blue floral engraving on each upper flat"
+      ],
+      "what_the_tiers_show_instead": "three straight double-ended blades on a single haft; no crescent kama blades, no chain, no lilac cord grips and no star weights. This is a different weapon, not a tier of this one",
+      "record": "manifests/tier_identity_2026-12-10.json",
+      "scale": "about 460 px per sprite on the sheet, read at 2000 px wide"
      }
     }
    ],

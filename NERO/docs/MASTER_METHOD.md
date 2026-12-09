@@ -1358,3 +1358,35 @@ tighter than the raw records, so a 949 is at the line rather than over it and is
 What it does not do: it bounds the content box, not the composition. A frame inside the ceiling can still be badly
 composed, and the finding that a margin is a number while a pose is a shape still stands ("A stated margin buys
 clearance from the floor, and does not compose"). The ceiling is the floor under the paste, and nothing more.
+
+## A tier is a tier of the same weapon, and the identity set is how that is checked
+
+The brief used to open with *tiers change materials and finish, never construction*. It was false against the
+document it opened: every family's own tier line changes a part somewhere (War Claws three blades to four and then
+a thumb blade, Twin Fangs hooked tips, Shadow Blade a longer crossguard with a ward spike, War Hammer a spiked
+reverse, Twinblade reinforced grip collars, Doom Axe a reinforced cheek, Soul Reaper a reinforced socket, Void Spear
+a void slit in the head). A rule the document breaks in every family judges nothing, and nothing enforced it: there
+is no tier prompt builder, no gate that compares a tier sprite to its master, and no record that ever held a verdict
+on one. All 24 tier sprites entered the tree in a single commit on 2026-12-08, a day before the masters and
+`weapon_model.py`, so they were drawn from the family name and the materials ladder before the construction
+authority existed.
+
+The rule that replaced it lives in the brief, `component_breakdown_weapons.md`, section *Tiers: what is constant,
+and what a tier may change*, because it is a brief rule and there is one copy of it. This file keeps only the method
+that follows from it:
+
+- **The identity set is constant and it is a checklist.** `weapon_model.identity_parts(family)` is the list, read
+  off the same `finish` sentence, and a tier sprite is accepted part by part against it. A part the sprite drops or
+  replaces is a defect whatever the tier line says.
+- **A tier delta is bounded and named.** A tier may change a part only where its own tier line names that part.
+- **The master is the reference.** A tier is drawn from the family's master with its delta applied, never from the
+  family name plus the ladder.
+- **The verdict is recorded with its scale.** `manifests/tier_identity_2026-12-10.json` holds the 2026-12-10 verdict
+  on all 24 sprites: six families fail, two partly carry their identity, none passes. The record states the scale
+  each verdict was taken at, because a contact-sheet read settles whether a raven is there and cannot settle a rim
+  on a window. A 1:1 pass per sprite is owed before any redraw is ordered.
+- **`status: delivered` means a file is there, not that it is the right weapon.** The weapon manifest now carries
+  the identity verdict beside the status so the two can never again be read as the same statement.
+
+The record names the model's parts by prefix rather than copying them, and the build fails if a prefix stops
+resolving to exactly one part. A judgement attached to a part that moved is a judgement about nothing.

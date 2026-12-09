@@ -1,8 +1,10 @@
 # Weapon library: modular breakdown
 
 Eight families, three visual tiers each. Each family has its own grip, idle, block, attack
-choreography, special and victory. Tiers change materials and finish, never construction, so the
-animation set is authored once per family and reused across its three tiers.
+choreography, special and victory. The animation set is authored once per family and reused across
+its three tiers, because the weapon is the same weapon in all three: the identity set printed under
+each family below is constant in every tier, and a tier changes materials, finish, and only those
+parts its own tier line names. See `## Tiers: what is constant, and what a tier may change`.
 
 Frames per family: 80 across 13 sheets.
 Gameplay frames for the whole weapon library: 640.
@@ -53,6 +55,8 @@ frames, no off-canvas weapon or effect.
 
 Tiers: T1 simple forged construction, matte dark steel, plain iron fittings; T2 fuller groove, gold fracture lines on the steel, longer crossguard with a ward spike; T3 layered black steel, gold-etched fuller, severe ornate guard, red glowing edge, violet mist.
 
+Identity set, constant in every tier: broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape; two long horns sweeping along the hilt rod and curving inward over it; crest of shorter curved spikes between the horns, uneven in length and spacing; red cross-shaped burst at the guard centre; long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial; straight black blade with no teeth, narrowing to a point; small diamond where the fuller ends near the point.
+
 Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `shadow_blade_block`, `shadow_blade_special_burst`.
 
 ## Twin Fangs (`twin_fangs`)
@@ -78,6 +82,8 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 | `VICTORY` | both daggers displayed, one high one low |
 
 Tiers: T1 simple forged pair, matte dark steel, plain grips; T2 gold fracture lines, hooked tips, red edge glow; T3 black steel with gold-etched spines, sharp hooks, violet thread grips, bright red edges.
+
+Identity set, constant in every tier: two matched daggers, the second turned half a way round; S-shaped double-curved flame blade, white-hot with a pale core; orange-yellow flame band along the edges, its flame tongues continuous with the blade; round gold boss at the blade base holding one large swirled blue cabochon; flared gold guard curl and one small gold spur at the blade base; crescent-curved gold filigree handle with small blue enamel inlays of varying size; gold beast or bird head with a small crest and one blue eye at the handle end.
 
 Effects: `twin_fangs_left_trail`, `twin_fangs_right_trail`, `twin_fangs_cross_slash`, `twin_fangs_special_burst`, `twin_fangs_block`.
 
@@ -105,6 +111,8 @@ Effects: `twin_fangs_left_trail`, `twin_fangs_right_trail`, `twin_fangs_cross_sl
 
 Tiers: T1 plain dark shaft, matte iron head, single thin red edge; T2 segmented shaft with dark bands, gold fracture lines on the head, violet socket light; T3 black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards.
 
+Identity set, constant in every tier: long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height; long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines; two short pointed flares at the blade base; dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side; two ravens on the collar, one each side, facing inward, wings raised and spread; thin straight mauve haft with a small ornate silver ring sleeve at its top; thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms; small ornate spiked ferrule low on the haft.
+
 Effects: `void_spear_thrust_trail`, `void_spear_sweep_trail`, `void_spear_charge`, `void_spear_impact`, `void_spear_special_burst`, `void_spear_block`.
 
 ## Soul Reaper (`soul_reaper`)
@@ -130,6 +138,8 @@ Effects: `void_spear_thrust_trail`, `void_spear_sweep_trail`, `void_spear_charge
 | `VICTORY` | stable display of the full scythe, butt planted |
 
 Tiers: T1 plain dark shaft, matte iron blade, thin red edge along the curve; T2 reinforced socket, gold fracture lines along the curve, violet light in the beard; T3 black steel blade with gold-etched spine, violet void slit, red edge, drifting soul motes.
+
+Identity set, constant in every tier: solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it; five barbs along the outer edge at the stated positions, the point itself bare; four-pointed bright red star core at the blade root with one very long thin spike; two crescent counter-blades and hooks on the left of the socket; five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant; five spiked star clusters down the haft with glowing red cores, unevenly spaced; one torn crimson ribbon running between the clusters down the whole shaft.
 
 Effects: `soul_reaper_trail`, `soul_reaper_charge`, `soul_reaper_arc`, `soul_reaper_impact`, `soul_reaper_special_burst`, `soul_reaper_block`.
 
@@ -157,6 +167,8 @@ Effects: `soul_reaper_trail`, `soul_reaper_charge`, `soul_reaper_arc`, `soul_rea
 
 Tiers: T1 plain iron head with chipped edges, plain dark haft; T2 banded iron head, gold fracture line across the face, dull red heat in the cracks; T3 black steel head with gold band, glowing red cracks, spiked reverse, violet embers.
 
+Identity set, constant in every tier: heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal; stacked angular armoured cap carrying four spikes at the outer end; carved relief centre block over a glowing red-orange panel with one small spike on top; large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face; haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip; lower shaft in a dark diamond lattice with thin red lines; faceted pommel with small spikes and one large arrowhead point.
+
 Effects: `war_hammer_charge`, `war_hammer_swing_trail`, `war_hammer_impact`, `war_hammer_ground_shockwave`, `war_hammer_special_burst`, `war_hammer_block`.
 
 ## Doom Axe (`doom_axe`)
@@ -182,6 +194,8 @@ Effects: `war_hammer_charge`, `war_hammer_swing_trail`, `war_hammer_impact`, `wa
 | `VICTORY` | full axe displayed, haft across the body |
 
 Tiers: T1 plain iron head, rough ground edge, plain dark haft; T2 reinforced cheek, gold fracture lines on the crescent, dull red heat; T3 black steel crescent with gold-etched cheek, glowing red edge, violet embers.
+
+Identity set, constant in every tier: very large deep blue crescent opening to the right, pale blue scrollwork inside; glowing cream-white-cyan band along the whole outer arc; one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame; winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch; pointed back wing carrying a pedestal with one skull and one spiked finial; one continuous teal flame plume off the back wing, with no free-floating wisp; spiked collar boss holding a second skull below the head; long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half; winged butt cap holding one diamond-shaped bright cyan gem pointing down.
 
 Effects: `doom_axe_trail`, `doom_axe_charge`, `doom_axe_impact`, `doom_axe_cleave_arc`, `doom_axe_special_burst`, `doom_axe_block`.
 
@@ -209,6 +223,8 @@ Effects: `doom_axe_trail`, `doom_axe_charge`, `doom_axe_impact`, `doom_axe_cleav
 
 Tiers: T1 three plain curved blades per assembly, strapped leather and iron brace; T2 four blades per hand with a hooked outer blade, gold fracture lines on the braces; T3 black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light.
 
+Identity set, constant in every tier: one armoured forearm gauntlet from elbow to a closed knuckled hand; dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams; two curved horns at the elbow end, the taller one at the upper right; four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down; the right claw hooked like a thumb, curving up and inward.
+
 Effects: `war_claws_left_trail`, `war_claws_right_trail`, `war_claws_cross_slash`, `war_claws_special_burst`, `war_claws_impact`, `war_claws_block`.
 
 ## Twinblade (`twinblade`)
@@ -219,14 +235,14 @@ Effects: `war_claws_left_trail`, `war_claws_right_trail`, `war_claws_cross_slash
 
 | animation | choreography |
 |---|---|
-| `IDLE` | ready stance with one blade leading and the other trailing, the chain hanging in a loose curve between them |
-| `WALK` | blades carried low and apart, the chain swinging between them |
-| `RUN` | blades trailing back, the chain stretched behind the body |
-| `BLOCK` | guard made with the chain between the two blades, both blades forward |
-| `HIT` | chain broken taut, the far blade swinging wide |
+| `IDLE` | ready stance with one blade leading and the other trailing, the chain gathered in slack loops that hang below the pair, every loop closed |
+| `WALK` | blades carried low and apart, the chain gathered in loops that swing as he walks, every loop closed |
+| `RUN` | blades trailing back, the chain gathered in loops that trail behind the body, every loop closed |
+| `BLOCK` | guard made with the chain gathered in loops and held across the guard between the two blades, both blades forward, every loop closed |
+| `HIT` | the pose broken by the hit, the far blade driven wide, the chain still gathered in loops as it follows, every loop closed |
 | `ATTACK_1` | the lead blade drives and the far blade follows on the chain |
 | `ATTACK_2` | alternating-blade combination, the chain whipping between the strikes |
-| `SPECIAL_ATTACK` | signature chain spin, the far blade thrown out and reeled back, with readable acceleration and a final pose |
+| `SPECIAL_ATTACK` | chain spin, the chain thrown out as the arc of the turn: about one and a half turns around the body, each loop a step behind the one ahead, the two blades leading at the outer end and the chain coming back round to them, the whole chain inside the frame and the lowest loop clear of the ground |
 | `JUMP` | crouch with both Twinblade blades tucked in, then launch with the arms driving up |
 | `FALL` | airborne with both Twinblade blades back and open, ready to land in a rake |
 | `GET_UP` | push up from one knee with one Twinblade blade on the ground for balance |
@@ -235,7 +251,40 @@ Effects: `war_claws_left_trail`, `war_claws_right_trail`, `war_claws_cross_slash
 
 Tiers: T1 two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin red edge lines; T2 gold fracture lines on both blades, reinforced grip collars, violet light at the chain's anchor rings; T3 black steel blades with gold-etched fullers, ornate grip collars, red edges, violet mist along the chain.
 
+Identity set, constant in every tier: two black crescent kama blades with a bright blue-white inner edge; hooked rear spur on each blade; faint blue floral engraving on each upper flat; short grip of lilac cord wrapped over a dark core on each blade; spiked star head end weights with blue tassels; dark link chains between them.
+
 Effects: `twinblade_spin_trail`, `twinblade_end_trails`, `twinblade_charge`, `twinblade_impact`, `twinblade_special_burst`, `twinblade_block`.
+
+## Tiers: what is constant, and what a tier may change
+
+This section replaces one sentence that used to open this document: *tiers change materials and finish,
+never construction*. That sentence was false against this same document, in every family. Read the tier
+lines above against the construction paragraphs: War Claws go from three blades to four and then gain a
+thumb blade, Twin Fangs grow hooked tips, Shadow Blade grows a longer crossguard with a ward spike, War
+Hammer grows a spiked reverse, Twinblade gains reinforced grip collars, Doom Axe a reinforced cheek, Soul
+Reaper a reinforced socket, Void Spear a void slit in the head. Eight of eight families change a part
+somewhere in their tier line. A rule that the document breaks in every family cannot judge anything, and
+it was never enforced by anything either: until 2026-12-10 no tier prompt, no gate and no record compared
+a tier sprite to the weapon it belongs to.
+
+The rule, corrected:
+
+1. **The identity set is constant.** The parts listed under each family above are what make that family
+   that weapon. No tier drops one, replaces one, or substitutes a different weapon's part for one.
+2. **A tier delta is bounded and named.** A tier may change materials, finish, glow and colour freely. It
+   may add or change a *part* only where its own tier line names that part. War Claws' fourth blade is
+   allowed because the tier line says four blades; a leaf-shaped steel blade on the Void Spear is not,
+   because no tier line says the spear's blade changes shape.
+3. **The master is the reference, not the family name.** A tier sprite is drawn from the family's master
+   as reference image, with its tier delta applied to it. A tier drawn from the family name plus the
+   materials ladder comes back as a different weapon, which is what the 2026-12-08 tier sprites did.
+4. **Acceptance is the identity set, part by part.** A tier sprite is accepted only when every identity
+   part is present, each one judged and recorded. The record is
+   `manifests/tier_identity_2026-12-10.json`; it names the scale each verdict was taken at, because a
+   contact-sheet read cannot see a diamond window's rim and a 1:1 read can.
+
+The rule covers weapons. Armour tiers (`component_breakdown_armor.md`) are a separate progression and
+are not governed by it.
 
 ## What makes a set weapon-specific
 

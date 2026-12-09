@@ -46,6 +46,15 @@ FAMILIES = {
                 "ending near that point in a small diamond shape, leaving the guard on the side opposite the hilt "
                 "rod"),
         identity="one broad straight greatsword with a horned winged guard and red fissures",
+        identity_parts=[
+            'broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape',
+            'two long horns sweeping along the hilt rod and curving inward over it',
+            'crest of shorter curved spikes between the horns, uneven in length and spacing',
+            'red cross-shaped burst at the guard centre',
+            "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
+            'straight black blade with no teeth, narrowing to a point',
+            'small diamond where the fuller ends near the point',
+        ],
         negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red",
                    "an even row of similar spikes on the crown", "a mirror-identical pair of crests",
                    "a crown with a fixed small number of identical spikes"],
@@ -66,6 +75,15 @@ FAMILIES = {
                 "between them, never a regular row of identical panels, and a gold beast or bird head with a "
                 "small crest and one blue eye at the handle end"),
         identity="two S-shaped flame daggers with gilt crescent handles and a blue cabochon at the blade base",
+        identity_parts=[
+            'two matched daggers, the second turned half a way round',
+            'S-shaped double-curved flame blade, white-hot with a pale core',
+            'orange-yellow flame band along the edges, its flame tongues continuous with the blade',
+            'round gold boss at the blade base holding one large swirled blue cabochon',
+            'flared gold guard curl and one small gold spur at the blade base',
+            'crescent-curved gold filigree handle with small blue enamel inlays of varying size',
+            'gold beast or bird head with a small crest and one blue eye at the handle end',
+        ],
         negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a glowing vein)",
                    "red, violet or teal light", "dark steel or white metal", "a third blade",
                    "wrapped cord grips", "a regular row of identical blue enamel panels",
@@ -89,6 +107,16 @@ FAMILIES = {
                 "two near the top, one at each side of the haft at the middle and one low above the flame; "
                 "a small ornate spiked ferrule low on the haft"),
         identity="a violet spear with a lit diamond window in the blade, two ravens on a filigree collar and lotus blooms on a vine-wrapped haft",
+        identity_parts=[
+            "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+            'long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines',
+            'two short pointed flares at the blade base',
+            'dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side',
+            'two ravens on the collar, one each side, facing inward, wings raised and spread',
+            'thin straight mauve haft with a small ornate silver ring sleeve at its top',
+            'thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms',
+            'small ornate spiked ferrule low on the haft',
+        ],
         negatives=[GOLD_VEIN, "orange or red-orange flame", "teal light", "a plain flat butt cap",
                    "an openwork lattice blade", "a winged spearhead", "a crossguard",
                    "a regular saw edge", "an evenly notched edge"],
@@ -134,6 +162,15 @@ FAMILIES = {
                 "and it shows in every gap between them, with no gold, bronze or cream veining or etching "
                 "on it"),
         identity="one deep-curved scythe with a barbed spine, chains and crimson ribbons",
+        identity_parts=[
+            'solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it',
+            'five barbs along the outer edge at the stated positions, the point itself bare',
+            'four-pointed bright red star core at the blade root with one very long thin spike',
+            'two crescent counter-blades and hooks on the left of the socket',
+            'five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant',
+            'five spiked star clusters down the haft with glowing red cores, unevenly spaced',
+            'one torn crimson ribbon running between the clusters down the whole shaft',
+        ],
         negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade",
                    "an even comb of evenly spaced teeth of similar size", "a dense row of small teeth",
                    "a regular saw edge", "a starburst hub at the flash with barbs radiating out of it"],
@@ -160,6 +197,15 @@ FAMILIES = {
                 "faceted pommel carrying small spikes and one large arrowhead point at the very end"),
         identity=("one heavy hammer whose head lies across the top of the haft, the cap at one end, the flat "
                   "striking plate at the other and a red-glowing centre between them"),
+        identity_parts=[
+            'heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal',
+            'stacked angular armoured cap carrying four spikes at the outer end',
+            'carved relief centre block over a glowing red-orange panel with one small spike on top',
+            'large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face',
+            'haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip',
+            'lower shaft in a dark diamond lattice with thin red lines',
+            'faceted pommel with small spikes and one large arrowhead point',
+        ],
         negatives=[GOLD_VEIN, "violet or teal light", "a second striking face", "a plain cylindrical pommel",
                    "a head stacked in a column above the plate with the haft leaving from under the plate",
                    "a flange behind the plate with a smooth outer edge and no notches cut into it"],
@@ -186,6 +232,17 @@ FAMILIES = {
         frame_note=("The flame stays inside the head's silhouette and does not rise above the crescent's "
                     "highest point."),
         identity="one large crescent axe in a winged gothic head with two skulls and teal flame off the outer edge and the right wing",
+        identity_parts=[
+            'very large deep blue crescent opening to the right, pale blue scrollwork inside',
+            'glowing cream-white-cyan band along the whole outer arc',
+            'one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame',
+            'winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch',
+            'pointed back wing carrying a pedestal with one skull and one spiked finial',
+            'one continuous teal flame plume off the back wing, with no free-floating wisp',
+            'spiked collar boss holding a second skull below the head',
+            'long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half',
+            'winged butt cap holding one diamond-shaped bright cyan gem pointing down',
+        ],
         negatives=[GOLD_VEIN, "red or violet glow", "a double-bit head", "a second blade"],
     ),
     "war_claws": dict(
@@ -203,6 +260,13 @@ FAMILIES = {
                 "three long ones sweeping down from the left and middle fingers at different lengths and one hooked claw on the right curving up "
                 "and inward like a thumb"),
         identity="one forearm gauntlet carrying two elbow horns and four crystal claws, one hooked like a thumb",
+        identity_parts=[
+            'one armoured forearm gauntlet from elbow to a closed knuckled hand',
+            'dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams',
+            'two curved horns at the elbow end, the taller one at the upper right',
+            'four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down',
+            'the right claw hooked like a thumb, curving up and inward',
+        ],
         negatives=[GOLD_VEIN, "red or violet light", "steel claws", "a pincer of two claws",
                    "a row of three straight spikes", "a matching second gauntlet", "a haft or handle of any kind",
                    "ink smoke or ground shadow"],
@@ -232,6 +296,14 @@ FAMILIES = {
                 "blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on "
                 "each blade, spiked star head end weights with blue tassels, and dark link chains between them"),
         identity="two black crescent kama joined by a chain",
+        identity_parts=[
+            'two black crescent kama blades with a bright blue-white inner edge',
+            'hooked rear spur on each blade',
+            'faint blue floral engraving on each upper flat',
+            'short grip of lilac cord wrapped over a dark core on each blade',
+            'spiked star head end weights with blue tassels',
+            'dark link chains between them',
+        ],
         negatives=[GOLD_VEIN, "red or violet glow", "a straight blade", "a central grip or shaft",
                    "a detached blade", "a chain that trails into empty space"],
     ),
@@ -426,6 +498,15 @@ def negatives(fam_id):
 
 def identity(fam_id):
     return entry(fam_id)["identity"]
+
+
+def identity_parts(fam_id):
+    """The parts that make this family that weapon, as a checklist a tier sprite is judged against.
+
+    One authority: this list is read off the same `finish` sentence beside it, and it is what a tier
+    may not drop or replace. A tier may change a part only where its own tier line names that part.
+    """
+    return entry(fam_id)["identity_parts"]
 
 
 def has_haft(fam_id):

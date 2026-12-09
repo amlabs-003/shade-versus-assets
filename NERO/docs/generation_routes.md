@@ -238,6 +238,34 @@ Two findings from the browser work are kept, because they are real:
    failure mode is visible: "single dark silhouette mass, low contrast inside the body" flattened the
    gold fracture lines the delivered sheets rely on.
 
+## Closed: a Muse clip with the drawn weapon pasted over it, cut into sprite sheets (2026-12-10)
+
+The route was: generate the motion as a video in Muse, mask out the weapon the video invented, paste the
+drawn weapon in its place, and cut the result into a sprite sheet. Closed by main on 2026-12-10, before
+any sheet was cut on it.
+
+Three problems, and each one is worse in a sprite than in a video:
+
+1. **The weapon has to be masked out of every frame.** The video invents a weapon, so the paste needs a
+   matte around it on all frames of the clip. In a video a soft matte edge moves and the eye forgives it;
+   a sprite is one still, held for several frames at 1024, and the same edge is a visible seam on every
+   one of them.
+2. **Inpainting ghosts over the armour.** The pixels behind the invented weapon are invented too, so the
+   armour under it has to be rebuilt. On a body that is already painted, the rebuild leaves a ghost in
+   the plate and in the cloth folds, and a sprite sheet repeats that ghost eighty times per family.
+3. **A flat paste cannot grip.** The pasted weapon sits on the frame as a flat image. It does not close
+   around the hand, so the grip is a silhouette overlap rather than a grip, and the whole point of the
+   grip-anchored rows (`hand_locator`, the grip anchor in the manifest) is that the weapon is held.
+
+What would have to be true to reopen it: all three of the above solved, not worked around. A video route
+that produces its own weapon cannot supply a masked plate; a paste that carries its own lighting and
+occlusion cannot be flattened onto a painted body; and a grip has to be drawn, not composited. Until then
+this is not a shortcut, it is three unsolved problems wearing a shortcut's clothes.
+
+The drawn-frame route stays the route: a master per row, then the gate, then repair rather than re-roll
+(see the top of this file). Muse stays in use for motion reference and for the video deliverable, which is
+what it is good at.
+
 ## Compact prompts for a small composer
 
 `tools/build_prompts_compact.py` emits the same frames under the 1,550-character limit, for an image
