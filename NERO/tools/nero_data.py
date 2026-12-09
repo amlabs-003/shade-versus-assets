@@ -457,7 +457,7 @@ WEAPONS = [
             "HIT": "chain broken taut, the far blade swinging wide",
             "ATTACK_1": "the lead blade drives and the far blade follows on the chain",
             "ATTACK_2": "alternating-blade combination, the chain whipping between the strikes",
-            "SPECIAL_ATTACK": "signature chain spin, the far blade thrown out and reeled back, with readable acceleration and a final pose",
+            "SPECIAL_ATTACK": "chain spin, the chain thrown out as the arc of the turn: about one and a half turns around the body, each loop a step behind the one ahead, the two blades leading at the outer end and the chain coming back round to them, the whole chain inside the frame and the lowest loop clear of the ground",
             "VICTORY": "both blades and the chain displayed",
         },
         "effects": ["twinblade_spin_trail", "twinblade_end_trails", "twinblade_charge", "twinblade_impact", "twinblade_special_burst", "twinblade_block"],
