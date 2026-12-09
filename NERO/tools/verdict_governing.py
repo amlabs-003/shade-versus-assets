@@ -99,8 +99,14 @@ def summarise(rows):
     passing_unjudged = sum(1 for v in rows.values()
                            if (v.get("result") or ("pass" if v.get("passes") else "fail")) == "pass"
                            and (v.get("unjudged") or v.get("unjudged_checks")))
+    accepted = sorted(n for n, v in rows.items() if v.get("user_accepted"))
     return {"by_result": by_result, "by_reason": by_reason,
             "passing_rows_with_an_unjudged_check": passing_unjudged,
+            "rows_accepted_by_user": len(accepted),
+            "accepted_by_user": accepted,
+            "acceptance_rule": ("a row accepted by the user stays a fail and its numbers stand; the "
+                                "acceptance is a separate record saying he saw the evidence and chose "
+                                "not to spend a redraw on it, and it is not a pass"),
             "display_rule": ("no number appears without the limit it was compared against, the class it "
                              "was judged under and whether it was judged at all: an attack row's limits "
                              "are loose because an attack is supposed to move, and a recorded but unjudged "
@@ -108,6 +114,35 @@ def summarise(rows):
             "rule": ("a defect row is not a result and is never counted as one; method_limit means the "
                      "method cannot measure it and the row is waiting on nothing; no_frames means the "
                      "frames do not exist")}
+
+
+# Rows the user has looked at, with the evidence in front of him, and accepted as they are. A row
+# stays a fail: the measurement said what it said and this record does not change a number. It says
+# the person who owns the library decided the defect is not worth a redraw, which is a decision the
+# instrument cannot make and must not be allowed to hide.
+USER_ACCEPTED = {
+    "anim_shadow_blade_RUN_8x1024_v01.png": {
+        "on": "2026-12-09", "at": "04:14 EET",
+        "what_he_saw": "the RUN contact strip: hips -179.1 into f5 with the step either side of it",
+        "decision": "accepted as drawn, no redraw",
+        "source": "main relayed the user's own messages on his WhatsApp channel: 'good, all of them', "
+                  "'adopt them', 'the frames'"},
+    "anim_soul_reaper_RUN_8x1024_v01.png": {
+        "on": "2026-12-09", "at": "04:14 EET",
+        "what_he_saw": "the RUN contact strip and the re-cut of f3 to f6 showing f4 out of pose",
+        "decision": "accepted as drawn, no redraw",
+        "source": "main relayed the user's own messages on his WhatsApp channel, same batch"},
+    "anim_void_spear_RUN_8x1024_v01.png": {
+        "on": "2026-12-09", "at": "04:14 EET",
+        "what_he_saw": "the RUN contact strip: legs -231.7 into f4 and +282.4 out of it",
+        "decision": "accepted as drawn, no redraw",
+        "source": "main relayed the user's own messages on his WhatsApp channel, same batch"},
+    "anim_twin_fangs_RUN_8x1024_v01.png": {
+        "on": "2026-12-09", "at": "04:14 EET",
+        "what_he_saw": "the RUN contact strip, including the two hip steps 3 px over the 91.1 px limit",
+        "decision": "accepted as drawn, no redraw; the run-limit question for this row is closed",
+        "source": "main relayed the user's own messages on his WhatsApp channel, same batch"},
+}
 
 
 BRIEF = os.path.join(ROOT, "NERO", "docs", "NERO_modular_asset_prompts.md")
@@ -154,6 +189,9 @@ def main(families):
                 rows.update(got)
     # rows measured before the display fields existed keep their numbers and gain the fields here, so a
     # resumed regeneration does not leave half the artifact without the class limits a reader needs
+    for name, rec in USER_ACCEPTED.items():
+        if name in rows:
+            rows[name]["user_accepted"] = rec
     for v in rows.values():
         if v.get("class") and not v.get("class_limits"):
             v["class_limits"] = class_limits(v["class"])

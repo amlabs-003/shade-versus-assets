@@ -176,12 +176,18 @@
     "7": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the push pose of stride 2; the row loops, so the last frame must lead back into the first.",
     "8": "No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The torso is pitched forward and the spear is carried angled back and clear of the legs. Two hands stay on the shaft. This frame is the flight pose of stride 2; the row loops, so the last frame must lead back into the first."
    },
-   "status": "drawn and pasted, unjudged",
+   "status": "withdrawn_user_accepted",
    "drawn": {
     "draws": 1,
     "frames": 8,
     "outcome": "pasted",
     "gate": "unjudged, bands unavailable on 2 frames"
+   },
+   "withdrawn": {
+    "on": "2026-12-09",
+    "at": "04:14 EET",
+    "why": "the user saw the RUN strip and the frames and accepted the row as drawn",
+    "not_moved": "no limit moved, no frame redrawn, the governing table still fails this row"
    }
   },
   "FALL": {

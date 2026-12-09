@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the body mask with the weapon removed, on frames aligned to the body silhouette by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only",
- "instrument_commit": "8c24e541",
+ "instrument_commit": "3ca379a2",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -838,7 +838,14 @@
      "source": "gait kinematics, doubled; provisional"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "user_accepted": {
+    "on": "2026-12-09",
+    "at": "04:14 EET",
+    "what_he_saw": "the RUN contact strip: hips -179.1 into f5 with the step either side of it",
+    "decision": "accepted as drawn, no redraw",
+    "source": "main relayed the user's own messages on his WhatsApp channel: 'good, all of them', 'adopt them', 'the frames'"
+   }
   },
   "anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png": {
    "result": "pass",
@@ -1697,7 +1704,14 @@
      "source": "gait kinematics, doubled; provisional"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "user_accepted": {
+    "on": "2026-12-09",
+    "at": "04:14 EET",
+    "what_he_saw": "the RUN contact strip and the re-cut of f3 to f6 showing f4 out of pose",
+    "decision": "accepted as drawn, no redraw",
+    "source": "main relayed the user's own messages on his WhatsApp channel, same batch"
+   }
   },
   "anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png": {
    "result": "pass",
@@ -2012,7 +2026,14 @@
      "source": "gait kinematics, doubled; provisional"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "user_accepted": {
+    "on": "2026-12-09",
+    "at": "04:14 EET",
+    "what_he_saw": "the RUN contact strip, including the two hip steps 3 px over the 91.1 px limit",
+    "decision": "accepted as drawn, no redraw; the run-limit question for this row is closed",
+    "source": "main relayed the user's own messages on his WhatsApp channel, same batch"
+   }
   },
   "anim_void_spear_ATTACK_1_6x1024_v01.png": {
    "result": "pass",
@@ -2723,7 +2744,14 @@
      "source": "gait kinematics, doubled; provisional"
     }
    },
-   "unjudged": []
+   "unjudged": [],
+   "user_accepted": {
+    "on": "2026-12-09",
+    "at": "04:14 EET",
+    "what_he_saw": "the RUN contact strip: legs -231.7 into f4 and +282.4 out of it",
+    "decision": "accepted as drawn, no redraw",
+    "source": "main relayed the user's own messages on his WhatsApp channel, same batch"
+   }
   },
   "anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png": {
    "result": "pass",
@@ -4504,6 +4532,14 @@
    "no_frames": 67
   },
   "passing_rows_with_an_unjudged_check": 1,
+  "rows_accepted_by_user": 4,
+  "accepted_by_user": [
+   "anim_shadow_blade_RUN_8x1024_v01.png",
+   "anim_soul_reaper_RUN_8x1024_v01.png",
+   "anim_twin_fangs_RUN_8x1024_v01.png",
+   "anim_void_spear_RUN_8x1024_v01.png"
+  ],
+  "acceptance_rule": "a row accepted by the user stays a fail and its numbers stand; the acceptance is a separate record saying he saw the evidence and chose not to spend a redraw on it, and it is not a pass",
   "display_rule": "no number appears without the limit it was compared against, the class it was judged under and whether it was judged at all: an attack row's limits are loose because an attack is supposed to move, and a recorded but unjudged number is not a verdict",
   "rule": "a defect row is not a result and is never counted as one; method_limit means the method cannot measure it and the row is waiting on nothing; no_frames means the frames do not exist"
  }

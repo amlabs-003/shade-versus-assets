@@ -440,3 +440,23 @@ main mass. Every fragment on an accepted row measures 3 to 6 px, and the 77 px p
 BLOCK frame 4 measures 4 px. A weapon or a limb that has actually come away sits tens of pixels from
 the body, so a fragment within 10 px of the main mass is ornament and a fragment beyond it is a
 defect to be named per cell.
+
+## The user accepted the RUN rows as drawn, 2026-12-09 04:14
+
+The RUN failures were shown to him as the contact strip, four frames per family with the step into each
+frame, and then the re-cut of soul_reaper f3 to f6 with the culprit frame in it. He accepted the frames
+as they are: shadow_blade RUN, soul_reaper RUN, void_spear RUN and twin_fangs RUN. No redraw.
+
+What that does and does not change. The rows stay fails in the governing table and their numbers stand
+untouched: shadow_blade hips 179.1 against 81.4, soul_reaper hips 179.5 and legs 223.0, void_spear legs
+282.3 and hips 122.3, twin_fangs hips 93.6 against 91.1. What changed is the queue: the redraws are off
+it, and each row carries a `user_accepted` record naming what he saw and when, so the decision is
+recoverable instead of showing up later as an unexplained failure.
+
+No limit moved, then or since. The run limit is still derived from a walk basis and still has no known
+good run row to calibrate against; that is now recorded as an open question with no owner rather than as
+a pending fix. The twin_fangs question, whether the row was a drawing defect or a limit that is wrong for
+a run, closes with it.
+
+This is not a general approval. BLOCK, IDLE and the body-box reversals have not been shown to him and
+stay open.
