@@ -168,3 +168,26 @@ So the crop is the canonical character image for now, as the fallback main named
 needs a weapon mask someone stands behind, drawn by hand on one approved master, not a finder's pick;
 that is its own piece of work. When it is cut, its own alpha box goes beside it so the next person can
 tell at a glance whether it is whole.
+
+## The gate refuses weapon frames, and why that is the right state
+
+`character_drift.py` measures a form sheet and refuses a weapon frame. That is deliberate and it is
+recorded here because the refusal names this file.
+
+What was wrong, in the order it was found:
+
+1. The weapon finder raised `TypeError` on every frame, so the body mask was silently the figure mask
+   and the record said so in a string nobody read. The cause was `hand_locator._canon` handing PIL an
+   int64 array; it now casts to uint8, and the finder runs.
+2. With the finder running, a sheet with no weapon still gets an answer: on the placed front sheet
+   `paste_c1e0121a` it removed a 44 px sliver of hair and reported "weapon removed". A form sheet has no
+   weapon by definition, so a form family is now measured as the figure and the record says that.
+3. On a weapon frame the finder reports success and leaves a mask that is not the body. Measured on
+   `NERO/raws/shadow_blade/JUMP/01_raw.png` with its alpha rebuilt from its own ink, it reported "weapon
+   removed" and the mask it left has a head 0.033 of its own height while keeping the figure's full
+   height: what it removed was the head, not the blade.
+
+So no weapon frame gets a drift number. A gate that reports a confident number off a mask like that is
+worse than a gate that says it cannot measure, because the number is indistinguishable from a real one.
+The condition that lifts it: a finder mask shown to be the body on a weapon frame, with the head and
+shoulder rows matching the drawing, recorded as evidence beside the frame.

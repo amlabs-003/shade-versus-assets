@@ -628,8 +628,18 @@ def body_mask(frame, family=None, grow=6):
                 return _largest(cand), 'weapon removed'
             return fig, 'weapon removal left too little, the body mask is the figure mask'
         except Exception as e:
-            return fig, 'weapon finder refused (%s), the body mask is the figure mask' % type(e).__name__
-    return fig, 'no weapon finder, the body mask is the figure mask'
+            # A finder that answers "there is no weapon on this frame" has answered the question: the
+            # figure is the body and measuring it is right. A finder that fails any other way has not
+            # answered it, and the mask below is then the figure with whatever weapon it carries still in
+            # it. Those two used to arrive here as the same string, so a gate could pass or fail a frame
+            # on a figure it had not measured. They are kept apart: the first is a state, the second is
+            # named as a refusal so the caller can decline to report a number.
+            code = getattr(e, "record", {}).get("code") if hasattr(e, "record") else None
+            if code in ("no_weapon",):
+                return fig, 'no weapon on this frame (%s), the body mask is the figure mask' % code
+            return fig, 'weapon finder refused (%s%s), the body mask is the figure mask' % (
+                type(e).__name__, (': ' + str(code)) if code else '')
+    return fig, 'weapon finder refused (no finder), the body mask is the figure mask'
 
 
 def body_mask_row(frame, W, grow=6):

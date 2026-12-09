@@ -35,6 +35,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import band_motion as BM
+import nero_data as D
 import imgload
 
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -47,7 +48,31 @@ KEYS = ("head_width", "head_height", "waist_span", "leg_length")
 def measure(path, family):
     """The four ratios for one frame, in that frame's own pixel space."""
     a = imgload.open_rgba(path)
-    mask, how = BM.body_mask(a, family=family)
+    # A form sheet carries no weapon by definition, so the finder is not asked and the figure is the body.
+    # Asked anyway, it answers on a weaponless sheet too: on the placed front sheet it removed a 44 px sliver
+    # of hair and reported "weapon removed", which is a false claim in the record even when it moves no
+    # ratio. A weapon family goes to the finder, and a finder that fails is a refusal, not a fallback.
+    if family in {f["id"] for f in D.FORMS}:
+        mask = a[:, :, 3] >= BM.ALPHA_MIN
+        how = "form sheet: no weapon by definition, the body mask is the figure mask"
+    else:
+        mask, how = BM.body_mask(a, family=family)
+        # Even a finder that says it removed the weapon is not trusted to have left the body. On the one
+        # weapon frame that can be measured today, shadow_blade JUMP with its alpha rebuilt from its ink,
+        # the finder reports "weapon removed" and the mask it leaves has a head 0.033 of its own height and
+        # its own full figure height, so what it removed was the head and not the blade. A number from that
+        # mask is a confident wrong measurement, so no weapon frame gets a drift number until a finder mask
+        # has been shown to be the body: head and shoulder rows matching the drawing, recorded as evidence.
+        raise SystemExit("character_drift: %s\n  %s\n  no drift number is reported for a weapon frame: the "
+                         "weapon finder is not yet shown to leave the body, see the note in NERO/docs/"
+                         "character_block.md" % (path, how))
+    # The gate does not report a number it cannot stand behind. If the weapon could not be separated the
+    # mask is the figure with the weapon in it, and a drift number taken from that is a measurement of a
+    # figure the gate did not measure. Refusing is worth more than a confident wrong number: the caller
+    # gets the reason and no ratios.
+    if how.startswith("weapon finder refused"):
+        raise SystemExit("character_drift: %s\n  %s\n  no drift number is reported: the body mask is the "
+                         "figure mask and the weapon, if any, is still in it" % (path, how))
     ys, xs = np.where(mask)
     if len(ys) == 0:
         raise SystemExit("character_drift: empty body mask on %s" % path)

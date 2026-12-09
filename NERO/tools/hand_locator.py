@@ -315,7 +315,7 @@ def _canon(a, name=None):
     if h < 200:
         raise Refuse(name, [0, 0, N, N], "figure_too_small", "the figure is %d px tall" % h)
     sc = CANON_HEIGHT / float(h)
-    im = Image.fromarray(a).resize((max(1, int(round(a.shape[1] * sc))), max(1, int(round(a.shape[0] * sc)))), Image.LANCZOS)
+    im = Image.fromarray(np.ascontiguousarray(a.astype(np.uint8))).resize((max(1, int(round(a.shape[1] * sc))), max(1, int(round(a.shape[0] * sc)))), Image.LANCZOS)
     c = np.asarray(im)
     cy, cx = np.where(c[:, :, 3] >= ALPHA_MIN)
     if not len(cy):
