@@ -44,6 +44,7 @@ A refusal is raised, never returned as a guess, and it names the frame and the b
 """
 import numpy as np
 from scipy import ndimage as ndi
+from PIL import Image
 
 import head_box
 
@@ -281,6 +282,64 @@ def body_core(fig, radius=22):
     return ndi.binary_dilation(core, ndi.generate_binary_structure(2, 1), iterations=radius)
 
 
+CANON_HEIGHT = 1150       # the figure's own height, in px, on the finder's grid
+CANON_CANVAS = 1400       # the grid the masks are made on
+CANON_TOP = 150           # row the figure's own top is placed at
+
+
+def _canon(a, name=None):
+    """The frame on the finder's canonical grid, plus what is needed to map a mask back.
+
+    Integer-radius morphology on artwork that can land anywhere on a sub-pixel grid is unstable by
+    construction: a boundary pixel crossing under a 0.2 percent scale change reshapes a 22 px body
+    core by a whole pixel, the ranking over two masses of nearly equal area swaps them, and the
+    weapon box moves hundreds of rows. Every mask this finder makes is made on this grid and nowhere
+    else, and the result is mapped back to the frame that came in.
+    """
+    fig = figure_mask(a)
+    ys, xs = np.where(fig)
+    if not len(ys):
+        raise Refuse(name, [0, 0, N, N], "no_figure", "no figure on the frame")
+    h = int(ys.max() - ys.min() + 1)
+    if h < 200:
+        raise Refuse(name, [0, 0, N, N], "figure_too_small", "the figure is %d px tall" % h)
+    sc = CANON_HEIGHT / float(h)
+    im = Image.fromarray(a).resize((max(1, int(round(a.shape[1] * sc))), max(1, int(round(a.shape[0] * sc)))), Image.LANCZOS)
+    c = np.asarray(im)
+    cy, cx = np.where(c[:, :, 3] >= ALPHA_MIN)
+    if not len(cy):
+        raise Refuse(name, [0, 0, N, N], "figure_lost", "the figure vanished on resampling")
+    ox = int(round(CANON_CANVAS / 2.0 - (cx.min() + cx.max()) / 2.0))
+    oy = int(round(CANON_TOP - cy.min()))
+    out = np.zeros((CANON_CANVAS, CANON_CANVAS, 4), np.uint8)
+    sx, sy = max(0, -ox), max(0, -oy)
+    dx, dy = max(0, ox), max(0, oy)
+    cw = min(c.shape[1] - sx, CANON_CANVAS - dx); ch = min(c.shape[0] - sy, CANON_CANVAS - dy)
+    if cw <= 0 or ch <= 0:
+        raise Refuse(name, [0, 0, N, N], "will_not_fit", "the figure does not fit the canonical canvas")
+    out[dy:dy + ch, dx:dx + cw] = c[sy:sy + ch, sx:sx + cw]
+    geo = {"scale": sc, "bbox": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
+           "shape": a.shape[:2]}
+    return out, geo
+
+
+def _unmap(mask, geo):
+    """A canonical-grid mask back in the frame it came from."""
+    sc = geo["scale"]; x0, y0, x1, y1 = geo["bbox"]
+    im = Image.fromarray((mask.astype(np.uint8)) * 255)
+    n = max(1, int(round(CANON_CANVAS * sc)))
+    m = np.asarray(im.resize((n, n), Image.NEAREST)) > 127
+    out = np.zeros(geo["shape"], bool)
+    ox = int(round((x0 + x1) / 2.0 - (CANON_CANVAS / 2.0) * sc))
+    oy = int(round(y0 - CANON_TOP * sc))
+    sx, sy = max(0, -ox), max(0, -oy)
+    dx, dy = max(0, ox), max(0, oy)
+    cw = min(m.shape[1] - sx, geo["shape"][1] - dx); ch = min(m.shape[0] - sy, geo["shape"][0] - dy)
+    if cw > 0 and ch > 0:
+        out[dy:dy + ch, dx:dx + cw] = m[sy:sy + ch, sx:sx + cw]
+    return out
+
+
 def weapon_component(a, name=None, extend=True):
     """The weapon as one connected mass, with its own axis. The one finder every caller uses.
 
@@ -289,6 +348,9 @@ def weapon_component(a, name=None, extend=True):
     shadow_blade IDLE, because a leg is long and thick and the boot fragment a body subtraction
     leaves behind is short.
     """
+    geo = None
+    if a.shape[0] != CANON_CANVAS or a.shape[1] != CANON_CANVAS:
+        a, geo = _canon(a, name)
     fig = figure_mask(a)
     # one length scale for the whole finder, so every tolerance below is a fraction of the figure
     # rather than a pixel count that a 0.2 percent scale change can cross
@@ -365,6 +427,21 @@ def weapon_component(a, name=None, extend=True):
             # shares the axis over a stretch and would otherwise be glued on.
             if mt.min() > t1 + tol or mt.max() < t0 - tol:
                 W |= m
+    if geo is not None:
+        # everything the caller sees is in the frame that came in: the mask, the figure and the core
+        # are mapped back, and the axis origin and the distance transform are recomputed there
+        W = _unmap(W, geo); fig = _unmap(fig, geo); core = _unmap(core, geo)
+        D = ndi.distance_transform_edt(fig)
+        sc = geo["scale"]; x0, y0, x1, y1 = geo["bbox"]
+        ox = (x0 + x1) / 2.0 - (CANON_CANVAS / 2.0) * sc
+        oy = y0 - CANON_TOP * sc
+        c = np.array([ox + (CANON_CANVAS / 2.0) + (c[0] - CANON_CANVAS / 2.0) * sc,
+                      oy + CANON_TOP + (c[1] - CANON_TOP) * sc])
+        ctr = np.array([ox + (CANON_CANVAS / 2.0) + (ctr[0] - CANON_CANVAS / 2.0) * sc,
+                        oy + CANON_TOP + (ctr[1] - CANON_TOP) * sc])
+        ys, xs = np.where(W)
+        if not len(ys):
+            raise Refuse(name, [0, 0, N, N], "weapon_lost_on_unmap", "the weapon did not survive the mapping back")
     ys, xs = np.where(W)
     box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
     return dict(fig=fig, D=D, core=core, W=W, ctr=ctr, c=c, u=u, box=box, weapon=best[2])
