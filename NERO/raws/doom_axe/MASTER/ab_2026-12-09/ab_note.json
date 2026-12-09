@@ -1,0 +1,25 @@
+{
+  "family": "doom_axe",
+  "test": "does the attached reference change the result, or does the prompt text alone produce it",
+  "date": "2026-12-09",
+  "prompt": "NERO/prompts/weapon_showcase/doom_axe_t1.txt, flattened to one line, with two clauses appended at send time: the head is bare with the face in deep shadow and no readable features; any chain stays attached to the hand or the weapon. The prompt file itself is unchanged.",
+  "runs": {
+    "with_reference": {
+      "attached": "NERO/reference/weapons/w_doom_axe.jpg",
+      "raw_webp": "NERO/raws/doom_axe/MASTER/ab_2026-12-09/with_reference_01_raw.webp",
+      "raw_png": "NERO/raws/doom_axe/MASTER/ab_2026-12-09/with_reference_01_raw.png",
+      "prompt_thread": "https://www.meta.ai/prompt/30fc7ebb-f653-477c-a531-e800e3716cb5"
+    },
+    "prompt_only": {
+      "attached": null,
+      "raw_webp": "NERO/raws/doom_axe/MASTER/ab_2026-12-09/prompt_only_01_raw.webp",
+      "raw_png": "NERO/raws/doom_axe/MASTER/ab_2026-12-09/prompt_only_01_raw.png",
+      "prompt_thread": "https://www.meta.ai/prompt/6efccbaf-d8a6-4121-a706-4d6b9e8122f6"
+    }
+  },
+  "finding": "Neither follows the reference, which is a single broad crescent with a skull at the socket, scrollwork in the blade face, a teal-cyan glow and a pointed gem butt. Attached, the axe came back as a plain grey double-bit head with no skull, no scrollwork and no teal, carried up at the left shoulder; that is a construction the block does not ask for either, since the block asks for a single-bit crescent. Prompt only, the axe is a dark single-bit crescent with gold fracture veins pressed against the chest.",
+  "conclusion": "Same as soul_reaper: the attachment moves framing and pose, and it can override the block's construction, but it does not deliver the reference's ornament or glow. With the reference attached the head became double-bit, so the attachment can make the construction worse than the block alone.",
+  "gold_veins": "Gold fracture veins on the weapon in both runs.",
+  "promoted": false,
+  "comparison_image": "/downloads/doom_axe_master_AB.png"
+}
