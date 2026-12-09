@@ -1,0 +1,16 @@
+{
+  "family": "soul_reaper",
+  "raw": "NERO/raws/soul_reaper/MASTER/block_test5/01_raw.png",
+  "master": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+  "scale": 0.59636,
+  "body_height_px": 716,
+  "convention_body_height_px": 804,
+  "margin_required_px": 24,
+  "margins": {
+    "left": 185,
+    "right": 141,
+    "top": 25,
+    "bottom": 55
+  },
+  "fit": "scaled down from the 804 px convention (scale 0.64317) to body height 716 px to keep the whole weapon with 24 px margin"
+}

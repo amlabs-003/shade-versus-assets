@@ -1,14 +1,15 @@
 {
  "family": "soul_reaper",
  "kind": "family_master_candidate",
- "status": "FAILED, fourth block test. One real defect in the drawing, the third chain; the clipping is a fit defect and the haft spikes are a block error, both recorded under rulings_after_the_draw. Nothing may derive from this drawing.",
+ "status": "Fifth block test. PASS on the frame gate: one component, the weapon gripped, the whole weapon inside the canvas with a 24 px margin after the fit scaled the body to 716 px. The block it was drawn from agrees with the recorded reference read on all thirteen regions. The character screen reports three ratios outside tolerance and the picture does not look like them; that needs a second read before this is called either way.",
  "taken_at": "2026-12-09",
- "what_this_is": "Fourth block test, after the character block, the single build authority and the recut canonical reference landed at c13fb000. Drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with the canonical character reference attached and nothing else, one send on a fresh page load.",
- "prompt_verified_before_send": "twelve fragments checked in the composer and all present: waist span 0.189, leg length 0.578, CHARACTER IDENTITY LOCK as a section, four long spikes, four layered lames, clear space above the highest point, about ten backward-swept barbs, and nowhere else, two crescent counter-blades, exactly two charms and no more, no barbs hooks or blades along its length, no gold bronze or cream. Two things to record about the send: the composer read back 8118 characters against a 7248-character flattened file, and the framing sentence appeared twice in the sent prompt, so the opening paragraph was duplicated; the send went ahead because every required fragment was present and the rule is one send per page load with no second attempt.",
- "attached": "NERO/reference/character/canonical_base_form.png, one attachment and nothing else, uploaded at 131957 bytes with consumed_by_page true. The prompt page showed no attachment thumbnail afterwards, so the page does not confirm the attachment; the character matching the canonical is the evidence that it was used.",
+ "what_this_is": "Fifth block test, drawn from 39b11560, the first block written from the region-by-region reference read. NERO/tools/blockread.py checked the generated prompt against NERO/docs/REFERENCE_READS.md and all thirteen regions agreed before the browser was touched.",
+ "prompt_verified_before_send": "composer held exactly 8576 characters, one copy, and contained all fourteen fragments checked, including the dense irregular row of small backward-swept teeth with the long ones near the blade root, the four-pointed bright red star core, both crescents on the left of the socket, five thin dark chain strands, no dagger and no cross, the glowing red haft clusters, the identity lock, the build ratios, four long spikes and four layered lames.",
+ "send_method": "form-input mode=value is broken on this editor: it reads back empty, falls back to keystroke re-entry, and leaves a duplicated tail, which is what corrupted the fourth test's prompt. This draw was typed with mode=keystrokes in twenty 430-character chunks with the composer length checked against the expected cumulative length after every chunk, and it landed exact.",
+ "attached": "NERO/reference/character/canonical_base_form.png was uploaded at the start of the page load (131957 bytes, consumed_by_page true), but after the composer was cleared and refilled the page showed no attachment thumbnail, so the attachment is not confirmed for this send. The character's counts are what the next read has to settle.",
  "master": {
   "path": "NERO/weapons/soul_reaper/master_soul_reaper.png",
-  "sha256": "ccb10772ba4a29bdefccb233a9d10940a943da5a0d548d0aa668275bba53b340",
+  "sha256": "beb9f27fdd77d92f028ec7c75550e3891bd31962b6af0eaf6a1b9b11a706e5f0",
   "size": [
    1024,
    1024
@@ -16,62 +17,82 @@
   "mode": "RGBA"
  },
  "source_raw": {
-  "path": "NERO/raws/soul_reaper/MASTER/block_test4/01_raw.webp",
-  "sha256_webp": "587d3d9f70debfe2309fa470fb0403381ad29008015f87f755194c5f5bfb48ec",
-  "bytes": 225076,
-  "also": "01_raw.png beside it, 1600x1600 RGB, white ground; the region crops are in the same directory"
+  "path": "NERO/raws/soul_reaper/MASTER/block_test5/01_raw.webp",
+  "sha256_webp": "6e8bf9f8a2eb98630d834b0b2bc2bb6cabf3206edff0c14904b9cfe39d479794",
+  "bytes": 253688
  },
- "framing": "FAILED. In the raw the subject box is x 370 to 1265 and y 12 to 1577 of 1600, so 12 px above the crown and 22 px below the feet. After the master fit, body height 805 px at y 163 to 968, the crown reaches y 0 and the frame gate reports a top margin of 0 px. There is no headroom above the weapon, which is the same defect as the second block test.",
+ "framing": "PASS. The raw subject box is x 215 to 1384 and y 8 to 1590 of 1600, so the drawing itself came back with 8 px above and 9 px below. The fit then scaled the body from the 804 px convention to 716 px to keep the whole weapon inside with a 24 px margin, and recorded the body height it used in master_soul_reaper.fit.json. Gate margins 185/141/25/55 px, clear of the 8 px floor, one component.",
  "weapon_ornament": {
-  "blade": "one deep-curved scythe blade, black with red veining and a bright red cutting edge, no gold anywhere on it",
-  "spine": "about nine backward-swept barbs along the outer spine from the crown toward the tip, shortening toward the tip, clean between them",
-  "crown": "a jagged spiked crown with a red core, long thin spikes radiating past the spine, two large crescent counter-blades, and a pair of smaller curved horns below them on the left",
-  "haft": "plain dark from the grip to the ferrule with crimson ribbon wraps and no gold; the upper haft below the crown carries about eleven long backward-curving spikes, so the barbs are on the haft as well as the spine",
-  "ferrule": "a spiked star ferrule at the butt, eight points, with a violet core",
-  "chains": "two chains carrying charms, plus a third short loop of chain hanging from the crown and blade junction with nothing on it",
-  "charms": "exactly two, a dagger on one chain and a cross on the other, one charm per chain",
-  "ribbons": "crimson torn ribbons from the crown wrapping the haft down its length",
-  "glow": "red, the family colour, on the cutting edge, the veining and the crown core"
+  "blade": "one long deep-curved crescent, black over deep red with a bright red inner cutting edge and red veining",
+  "spine": "a dense irregular row of small backward-swept teeth along the whole top edge, the longer ones near the blade root and the small ones running on to the tip; the count reads as more than twenty at contact-sheet scale and is to be counted properly at 12x",
+  "crown": "a four-pointed bright red star core at the blade root, one very long thin spike sweeping up and away, short spikes round the core, and two crescent counter-blades on the left of the socket, a large hook below and a smaller one above",
+  "haft": "dark, carrying spiked star clusters with glowing red centres at intervals; at least five read on the sheet, the lowest at the butt, with crimson ribbons between them and no gold",
+  "ferrule": "a spiked star point at the butt with a glowing red centre",
+  "chains": "five thin dark strands from the head, star pendants and small star ornaments, no dagger and no cross",
+  "charms": "every pendant a four-pointed spiked star with a ring link above and a long tapering spike below; two large on the left and centre strands, small ones elsewhere, the exact count to be taken at 12x",
+  "ribbons": "crimson, torn, from the head down the haft between the clusters",
+  "glow": "red throughout, on the cutting edge, the veining, the crown core and every cluster core"
  },
  "character": {
-  "grip": "both hands on the haft, a forearm apart, the weapon connected to the figure in a single component; the detached weapon of the third test is gone",
-  "pauldrons": "the near pauldron carries four long spikes along its outer edge and a cap plate with four layered lames below it; the far pauldron is partly behind the weapon so its spike count is not fully readable, its lames are",
-  "hair": "spiky black with a violet underlayer along the fringe and the outer spikes",
-  "face": "in shadow under the fringe, no readable features",
-  "armour": "matte black plate with thin gold fracture lines, black plated gauntlets with no bare skin, torn skirt, high collar with a red inner lining near and a violet one far",
-  "drift": "head width 0.153 against the baseline 0.134, 14 percent over and outside the 12 percent tolerance, which is the only ratio the instrument fails; waist span 0.176 against 0.189, leg length 0.591 against 0.578, head height 0.185 against 0.175, all inside tolerance"
+  "grip": "both hands on the haft and one connected component; the weapon is gripped",
+  "pauldrons": "the near pauldron carries four long spikes over a cap plate with layered lames",
+  "hair": "spiky black with a violet underlayer",
+  "face": "in shadow, no readable features",
+  "armour": "matte black plate with thin gold fracture lines, plated gauntlets, torn skirt, red and violet rim light",
+  "screen": "character_drift reports head width 0.233 against 0.134, head height 0.149 against 0.175 and leg length 0.507 against 0.578, all outside the 12 percent tolerance. A head a fifth of the body height wide is not what the drawing shows, and the weapon crosses the body in this pose, so the mask that removes the weapon is the first thing to check before this is read as character drift."
  },
- "defects": [
-  "the weapon is clipped at the top: the crown reaches the top edge of the master and the frame gate fails on a 0 px top margin",
-  "barbs on the haft: about eleven long backward-curving spikes run down the upper haft from just below the crown to about a hand's width above the grip, which the block forbids as plainly as it forbids gold on the haft",
-  "a third chain hangs from the crown and blade junction with nothing on it, where the block asks for two chains",
-  "head width 14 percent over the baseline, the only ratio the drift instrument fails"
+ "defects": [],
+ "unverified": [
+  "the exact tooth count on the spine, the exact cluster count on the haft and the exact pendant count on the chains were read from a contact sheet, not counted at 12x, because the run reached its time limit",
+  "whether the canonical character reference rode with the send"
  ],
- "checks": "NERO/tools/master_check.py --frame: FAIL, top margin 0 px, margins 295/161/0/55; prompt set PASS; note 2 components. NERO/tools/character_drift.py: one fail, head_width 0.153 against 0.134.",
+ "checks": "master_check.py --frame: PASS, margins 185/141/25/55, one component. character_drift.py: three ratios outside tolerance, cause unconfirmed.",
  "previous_block_tests": [
+  [
+   {
+    "status": "FAILED, third block test. The weapon is not in the figure's hands and the figure has drifted. Nothing may derive from this drawing.",
+    "taken_at": "2026-12-09",
+    "what_this_is": "Third block test, after the framing sentence and the countable charm sentence landed at 26d68491. Drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with nothing attached, one send on a fresh page load.",
+    "defects": [
+     "the weapon is not gripped. The figure's hands are clasped at the waist holding nothing, and the scythe stands beside him as a separate object, which is the failure the prompt forbids in as many words. The frame gate reports 2 components, which is the figure and the detached weapon.",
+     "the figure has drifted: slimmer build, smaller pauldrons, a different skirt and a lighter silhouette than the accepted armour in the previous drawings. This is the character changing, not the weapon.",
+     "barbs on the haft: about six large backward-curved hooks are mounted on the shaft from just below the crown to roughly mid-haft, each with a band where it meets the shaft. The block asks for barbs on the spine; these are on the haft, which also contradicts the plain dark haft. The lower half of the haft is clean. Found by main after I reported the haft as plain; my read had checked the haft for gold only and not for what else was mounted on it."
+    ],
+    "master": {
+     "path": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+     "sha256": "bc28ab92c0db4727a74206a2680f58e12f87ceb2cf813e9058436c5b7eb0d4d3",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGBA"
+    }
+   }
+  ],
   {
-   "status": "FAILED, third block test. The weapon is not in the figure's hands and the figure has drifted. Nothing may derive from this drawing.",
+   "status": "FAILED, fourth block test. One real defect in the drawing, the third chain; the clipping is a fit defect and the haft spikes are a block error, both recorded under rulings_after_the_draw. Nothing may derive from this drawing.",
    "taken_at": "2026-12-09",
-   "what_this_is": "Third block test, after the framing sentence and the countable charm sentence landed at 26d68491. Drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with nothing attached, one send on a fresh page load.",
+   "what_this_is": "Fourth block test, after the character block, the single build authority and the recut canonical reference landed at c13fb000. Drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with the canonical character reference attached and nothing else, one send on a fresh page load.",
    "defects": [
-    "the weapon is not gripped. The figure's hands are clasped at the waist holding nothing, and the scythe stands beside him as a separate object, which is the failure the prompt forbids in as many words. The frame gate reports 2 components, which is the figure and the detached weapon.",
-    "the figure has drifted: slimmer build, smaller pauldrons, a different skirt and a lighter silhouette than the accepted armour in the previous drawings. This is the character changing, not the weapon.",
-    "barbs on the haft: about six large backward-curved hooks are mounted on the shaft from just below the crown to roughly mid-haft, each with a band where it meets the shaft. The block asks for barbs on the spine; these are on the haft, which also contradicts the plain dark haft. The lower half of the haft is clean. Found by main after I reported the haft as plain; my read had checked the haft for gold only and not for what else was mounted on it."
+    "the weapon is clipped at the top: the crown reaches the top edge of the master and the frame gate fails on a 0 px top margin",
+    "barbs on the haft: about eleven long backward-curving spikes run down the upper haft from just below the crown to about a hand's width above the grip, which the block forbids as plainly as it forbids gold on the haft",
+    "a third chain hangs from the crown and blade junction with nothing on it, where the block asks for two chains",
+    "head width 14 percent over the baseline, the only ratio the drift instrument fails"
    ],
    "master": {
     "path": "NERO/weapons/soul_reaper/master_soul_reaper.png",
-    "sha256": "bc28ab92c0db4727a74206a2680f58e12f87ceb2cf813e9058436c5b7eb0d4d3",
+    "sha256": "ccb10772ba4a29bdefccb233a9d10940a943da5a0d548d0aa668275bba53b340",
     "size": [
      1024,
      1024
     ],
     "mode": "RGBA"
+   },
+   "rulings_after_the_draw": {
+    "haft spikes": "block error, not a drawing defect. The reference carries spiked star clusters with glowing red centres at intervals down the haft, wrapped in crimson ribbons, so the clause that called the haft plain and forbade barbs hooks or blades contradicted the reference. Main ruled this on 2026-12-09 and foundation is rewriting the haft line. The eleven hooks found in this drawing are to be read as the model splitting the difference, and on later draws the haft spikes are to be reported as a count and a spacing rather than as a defect.",
+    "clipping": "fit defect, not a framing defect. The raw is complete with 12 px above the crown and 22 below the feet; the master fit then set body height 805 on the 968 baseline and pushed the crown to y 0. Foundation is fixing the fit to keep the whole subject inside the canvas.",
+    "third chain": "a real defect in the drawing. The block is getting a countable line for it: exactly two chains, one charm each, nothing else."
    }
   }
- ],
- "rulings_after_the_draw": {
-  "haft spikes": "block error, not a drawing defect. The reference carries spiked star clusters with glowing red centres at intervals down the haft, wrapped in crimson ribbons, so the clause that called the haft plain and forbade barbs hooks or blades contradicted the reference. Main ruled this on 2026-12-09 and foundation is rewriting the haft line. The eleven hooks found in this drawing are to be read as the model splitting the difference, and on later draws the haft spikes are to be reported as a count and a spacing rather than as a defect.",
-  "clipping": "fit defect, not a framing defect. The raw is complete with 12 px above the crown and 22 below the feet; the master fit then set body height 805 on the 968 baseline and pushed the crown to y 0. Foundation is fixing the fit to keep the whole subject inside the canvas.",
-  "third chain": "a real defect in the drawing. The block is getting a countable line for it: exactly two chains, one charm each, nothing else."
- }
+ ]
 }
