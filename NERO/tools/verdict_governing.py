@@ -7,6 +7,7 @@ the verdict together, so the artifact cannot carry numbers from a series other t
 """
 import glob
 import json
+import hashlib
 import os
 import re
 import subprocess
@@ -235,6 +236,30 @@ def class_limits(cls):
     return out
 
 
+def row_modes():
+    """The instrument mode each derived row must be judged in, from the assembly lane's mode record.
+
+    A derived row is one drawing resampled, so the per-frame weapon finder and the per-frame body box are
+    both the wrong instrument: judging one in frame mode records a finder failure as a row failure.
+    """
+    p = os.path.join(ROOT, "NERO/manifests/drafts/derived_rows.json")
+    if not os.path.exists(p):
+        return {}
+    try:
+        return json.load(open(p)).get("rows") or {}
+    except Exception:
+        return {}
+
+
+def sheet_sha(path):
+    """sha256 of the sheet a row's numbers were measured from.
+
+    A path is a label and a rename moves labels onto different things, so the merge keys on this and not
+    on the path: an entry is only accepted when the file at its path is still the file it scored.
+    """
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
 def _missing_paths(data):
     """Rows whose key names a sheet that is not in the tree and that do not declare the absence."""
     bad = []
@@ -248,6 +273,18 @@ def _missing_paths(data):
     return bad
 
 
+def _filler_shadowing(data):
+    """Rows that claim no_frames while their sheet is on disk: the filler outlived the row."""
+    out = []
+    for key, rec in data.get("rows", {}).items():
+        if rec.get("reason_code") != "no_frames":
+            continue
+        fam = rec.get("family") or ""
+        if os.path.exists(os.path.join(ROOT, "NERO/anim", fam, key)):
+            out.append(key)
+    return out
+
+
 def _write(data):
     """Write the governing artifact, refusing any record that disagrees with the tree.
 
@@ -258,20 +295,28 @@ def _write(data):
     if bad:
         raise SystemExit("refusing to write %s: %d row(s) name a sheet that does not exist in the tree and "
                          "do not declare it absent: %s" % (OUT, len(bad), ", ".join(sorted(bad)[:8])))
+    shadow = _filler_shadowing(data)
+    if shadow:
+        raise SystemExit("refusing to write %s: %d row(s) say no_frames while the sheet is on disk: %s"
+                         % (OUT, len(shadow), ", ".join(sorted(shadow)[:8])))
     json.dump(data, open(OUT, "w"), indent=1)
-    json.dump({"rows": data["rows"]}, open(CACHE, "w"), indent=1)
+    # no side cache: the artifact above is the record, and an untracked mirror in /tmp is what drifted
 
 
 def main(families):
+    # the governing artifact is its own cache. It used to merge a side file in /tmp, which is untracked,
+    # survived across sessions and drifted from the tree: that is how three pre-rename doom_axe IDLE keys
+    # came back after they had been renamed away.
+    global ROW_MODES
+    ROW_MODES = row_modes()
     rows = {}
-    for src in (OUT, CACHE):
-        if os.path.exists(src):
-            try:
-                got = json.load(open(src)).get("rows")
-            except Exception:
-                got = None
-            if isinstance(got, dict):
-                rows.update(got)
+    if os.path.exists(OUT):
+        try:
+            got = json.load(open(OUT)).get("rows")
+        except Exception:
+            got = None
+        if isinstance(got, dict):
+            rows = got
     # a key whose sheet is no longer in the tree is retired here rather than carried, so a regeneration
     # cannot restore a path that is gone. The record of what it scored is kept under retired_paths.
     retired = {}
@@ -280,11 +325,57 @@ def main(families):
         fam = rec.get("family") or ""
         if rec.get("reason_code") == "no_frames":
             continue
-        if not os.path.exists(os.path.join(ROOT, "NERO/anim", fam, key)):
+        path = os.path.join(ROOT, "NERO/anim", fam, key)
+        if not os.path.exists(path):
             retired[key] = {"was_result": rec.get("result"),
                             "why": "the sheet this key names is not in the tree; dropped on regeneration"}
             del rows[key]
             print("retired %s (%s): sheet not in the tree" % (key, rec.get("result")), flush=True)
+            continue
+        want = rec.get("sheet_sha256")
+        if want is None:
+            retired[key] = {"was_result": rec.get("result"),
+                            "why": "no sheet sha recorded, so nothing says which file these numbers came "
+                                   "from; dropped rather than trusted"}
+            del rows[key]
+            print("retired %s (%s): no sheet sha" % (key, rec.get("result")), flush=True)
+            continue
+        got = sheet_sha(path)
+        if got != want:
+            retired[key] = {"was_result": rec.get("result"),
+                            "why": "the file at this path is not the sheet this entry scored: recorded "
+                                   "sha %s, file on disk %s. The numbers below belong to a different file, "
+                                   "so the row is left unmeasured by this instrument rather than carrying "
+                                   "a verdict it did not earn" % (want[:16], got[:16]),
+                            "recorded_sha256": want, "file_sha256": got}
+            del rows[key]
+            print("retired %s (%s): file replaced at this path" % (key, rec.get("result")), flush=True)
+
+    # the no_frames filler is written for a row the brief requires and no sheet exists for. It is added
+    # before the sheet loop, not after it, so a sheet that lands later is judged in the same run instead of
+    # waiting a run and being read as a row that cannot be measured. A filler row whose sheet now exists is
+    # deleted here and the sheet loop judges the row.
+    for family, anim, k in expected_rows():
+        key = "anim_%s_%s_%dx1024_v01.png" % (family, anim, k)
+        rec = rows.get(key)
+        if rec and rec.get("reason_code") == "no_frames":
+            if os.path.exists(os.path.join(ROOT, "NERO/anim", family, key)):
+                del rows[key]
+                print("filler %s removed: the sheet exists, so the row is judged" % key, flush=True)
+            continue
+        if rec is None:
+            # a filler is only written for a row with no sheet. If the sheet exists the sheet loop below
+            # judges the row, and writing a filler here would be the shadow that hid shadow_blade DEATH
+            # and VICTORY, and then twin_fangs IDLE, for hours.
+            if os.path.exists(os.path.join(ROOT, "NERO/anim", family, key)):
+                continue
+            rows[key] = {
+                "result": "unmeasurable", "reason_code": "no_frames",
+                "reason": "the brief requires this row and no sheet exists for it",
+                "family": family, "animation": anim, "frames": k,
+                "class": BM.row_class(anim), "passes": None, "unjudged_checks": ["row"], "unjudged": ["row"],
+                "class_limits": class_limits(BM.row_class(anim))}
+    data = header()
     # rows measured before the display fields existed keep their numbers and gain the fields here, so a
     # resumed regeneration does not leave half the artifact without the class limits a reader needs
     for name, rec in USER_ACCEPTED.items():
@@ -321,7 +412,10 @@ def main(families):
         if n in rows and "--force" not in sys.argv and rows[n].get("reason_code") != "no_frames":
             continue      # the instrument is frozen; a row already measured stays measured
         try:
-            r = BM.judge(p, k, family=family)
+            mode = ROW_MODES.get(os.path.relpath(p, ROOT)) or {}
+            r = BM.judge(p, k, family=family,
+                         box_mode=mode.get("box_mode", "frame"),
+                         weapon=mode.get("weapon_mask", "frame"))
         except Exception as e:
             code, why = reason_code(e)
             data["rows"][n] = {"family": family, "animation": anim, "frames": k,
@@ -371,6 +465,7 @@ def main(families):
             # the box the bands were measured against, carried out of judge() so a reader can tell a
             # measured figure box from an assumed one: the band-position check compares the band frame
             # against the row's own box, so a wrong box passes it and this is the input it cannot verify
+            "sheet_sha256": sheet_sha(p),
             "box_mode": v.get("box_mode"),
             "figure_box": {"recorded": v.get("box_mode") is not None,
                            "source": ("box_mode carried out of band_motion.judge(): " + str(v.get("box_mode"))
@@ -381,16 +476,6 @@ def main(families):
         print(f"{family:12s} {anim:14s} {k:2d}f {result.upper() if result != 'fail' else 'FAIL'} "
               f"hips {data['rows'][n]['hips']['worst_step_px']} legs {data['rows'][n]['legs']['worst_step_px']} "
               f"slide {v['foot_slide_px']}/{v['foot_slide_limit_px']}", flush=True)
-    have = {(v.get("family"), v.get("animation")) for v in data["rows"].values()}
-    for family, anim, k in expected_rows():
-        if (family, anim) in have:
-            continue
-        data["rows"][f"anim_{family}_{anim}_{k}x1024_v01.png"] = {
-            "result": "unmeasurable", "reason_code": "no_frames",
-            "reason": "the brief requires this row and no sheet exists for it",
-            "family": family, "animation": anim, "frames": k,
-            "class": BM.row_class(anim), "passes": None, "unjudged_checks": ["row"], "unjudged": ["row"],
-            "class_limits": class_limits(BM.row_class(anim))}
     apply_rulings(data["rows"])
     data["summary"] = summarise(data["rows"])
     json.dump(data, open(OUT, "w"), indent=1)

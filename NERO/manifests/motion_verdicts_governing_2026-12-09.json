@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the full silhouette with the weapon in it, on frames aligned by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked",
- "instrument_commit": "01b770eb",
+ "instrument_commit": "3f390c66",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -121,7 +121,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_doom_axe_IDLE_v02.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "ded76035eae5e6e730b787144600379b427f25b6aa27da4b7b75ec0de0f2d67d",
+   "sheet_sha_basis": "backfilled 2026-12-09 from the file this entry scored, which is now at this path: the rename 3db997cf moved it here unchanged (R100 for v02 and v03), so the sha still matches"
   },
   "anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png": {
    "result": "pass",
@@ -241,7 +243,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_doom_axe_IDLE_v02.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "c1eb83638c6f857d589ea4fef6c40597bd4e0719d7fac53cf76f759918e6b4da",
+   "sheet_sha_basis": "backfilled 2026-12-09 from the file this entry scored, which is now at this path: the rename 3db997cf moved it here unchanged (R100 for v02 and v03), so the sha still matches"
   },
   "anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png": {
    "result": "pass",
@@ -348,7 +352,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_doom_axe_IDLE_v02.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "d449269b5ca06b6ff1d959375d640f9ac940574e68632947686e815716373f6a",
+   "sheet_sha_basis": "backfilled 2026-12-09 from the file this entry scored, which is now at this path: the rename 3db997cf moved it here unchanged (R100 for v02 and v03), so the sha still matches"
   },
   "anim_doom_axe_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -463,7 +469,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_doom_axe_WALK_v01.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "38dc9fd719f883a5e6ac8e245300ecf45a0a8e9c9c36d8de52c1ec8e9e6867c2",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_ATTACK_1_6x1024_v01.png": {
    "result": "pass",
@@ -540,7 +548,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "2cf394039a1242a88a2c8a563666dbf410ddfbd2bdb8bc427955fd50d9949229",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_ATTACK_2_8x1024_v01.png": {
    "result": "pass",
@@ -619,100 +629,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
-  },
-  "anim_shadow_blade_BLOCK_4x1024_v01.png": {
-   "result": "fail",
-   "family": "shadow_blade",
-   "animation": "BLOCK",
-   "frames": 4,
-   "class": "block",
-   "passes": false,
-   "unjudged_checks": [],
-   "measure": [
-    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
-   ],
-   "hips": {
-    "worst_step_px": 51.9,
-    "reversals": 1,
-    "figure_height_px": 989,
-    "unavailable_frames": [],
-    "occluded_frames": []
    },
-   "legs": {
-    "worst_step_px": 25.0,
-    "reversals": 1,
-    "unavailable_frames": []
-   },
-   "foot": {
-    "slide_px": 116.0,
-    "limit_px": 22.2,
-    "length_px": 89,
-    "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
-   },
-   "align_shift_px": [
-    -52,
-    -61,
-    -25,
-    0
-   ],
-   "checks": [
-    {
-     "band": "hips",
-     "kind": "step",
-     "value_px": 51.9,
-     "max_px": 29.7,
-     "fraction": 0.03,
-     "figure_height_px": 989,
-     "pass": false,
-     "reason": "a block is a hold with the feet planted: the weight shifts inside a guard, a small share of the figure, and the amplitude is what distinguishes it from idle"
-    },
-    {
-     "band": "legs",
-     "kind": "step",
-     "value_px": 25.0,
-     "max_px": 29.7,
-     "fraction": 0.03,
-     "figure_height_px": 989,
-     "pass": true,
-     "reason": "same: planted"
-    },
-    {
-     "band": "hips",
-     "kind": "reversals",
-     "value": 1,
-     "max": 1,
-     "pass": true,
-     "reason": "one small settle, no oscillation"
-    },
-    {
-     "band": "ground contact",
-     "kind": "foot_slide",
-     "value_px": 116.0,
-     "max_px": 22.2,
-     "foot_len_px": 89,
-     "foot_len_from": "family shadow_blade median, borrowed: this row has no single-contact frame",
-     "pass": false,
-     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
-    }
-   ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.03,
-     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
-    },
-    "legs": {
-     "fraction": 0.03,
-     "source": "requirement of the animation: planted"
-    }
-   },
-   "unjudged": [],
-   "figure_box": {
-    "recorded": false,
-    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
-    "raw_box_file": null,
-    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   "sheet_sha256": "38f243813d3742e8fd238421659ab892fa3d1cdba6c4f6a07a0efb93de44754f",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_HIT_3x1024_v01.png": {
    "result": "pass",
@@ -782,114 +701,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
-  },
-  "anim_shadow_blade_IDLE_6x1024_v01.png": {
-   "result": "fail",
-   "planted_weapon": null,
-   "reason_code": null,
-   "family": "shadow_blade",
-   "animation": "IDLE",
-   "frames": 6,
-   "class": "idle",
-   "passes": false,
-   "unjudged_checks": [],
-   "measure": [
-    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
-   ],
-   "hips": {
-    "worst_step_px": 26.6,
-    "reversals": 2,
-    "figure_height_px": 1130,
-    "unavailable_frames": [],
-    "occluded_frames": []
    },
-   "legs": {
-    "worst_step_px": 31.4,
-    "reversals": 2,
-    "unavailable_frames": []
-   },
-   "foot": {
-    "slide_px": 23.9,
-    "limit_px": 22.8,
-    "length_px": 91,
-    "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
-   },
-   "align_shift_px": [
-    16,
-    -7,
-    -10,
-    0,
-    -19,
-    -6
-   ],
-   "checks": [
-    {
-     "band": "legs",
-     "kind": "step",
-     "value_px": 31.4,
-     "max_px": 13.6,
-     "fraction": 0.012,
-     "figure_height_px": 1130,
-     "pass": false,
-     "reason": "the feet are planted in an idle, so the legs do not move at all"
-    },
-    {
-     "band": "hips",
-     "kind": "step",
-     "value_px": 26.6,
-     "max_px": 13.6,
-     "fraction": 0.012,
-     "figure_height_px": 1130,
-     "pass": false,
-     "reason": "the body's weight does not shift in an idle"
-    },
-    {
-     "band": "head",
-     "kind": "reversals",
-     "value": 0,
-     "max": 1,
-     "pass": true,
-     "gating": false,
-     "reason": "a breath goes out and comes back, which is one direction change"
-    },
-    {
-     "band": "shoulder",
-     "kind": "reversals",
-     "value": 1,
-     "max": 1,
-     "pass": true,
-     "gating": false,
-     "reason": "same as the head: the breath carries the shoulder with it"
-    },
-    {
-     "band": "ground contact",
-     "kind": "foot_slide",
-     "value_px": 23.9,
-     "max_px": 22.8,
-     "foot_len_px": 91,
-     "foot_len_from": "family shadow_blade median, borrowed: this row has no single-contact frame",
-     "pass": false,
-     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
-    }
-   ],
-   "class_limits": {
-    "legs": {
-     "fraction": 0.012,
-     "source": "main agent's ruling 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02's slow sway (8.9 px, passes) from doom_axe v01's weapon-arm gesture (27.2 px, fails). A PROXY: the real test is whether the weapon arm holds steady, judged on the strip."
-    },
-    "hips": {
-     "fraction": 0.012,
-     "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
-    }
-   },
-   "unjudged": [],
-   "figure_box": {
-    "recorded": false,
-    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
-    "raw_box_file": null,
-    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   "sheet_sha256": "4faeb4cbdc903892db8654e28464d4ae47ec995acb767ad29e0bea3c1ad292d3",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_RUN_8x1024_v01.png": {
    "result": "pass",
@@ -1020,7 +834,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "6bd910a5b508cd551d4fce376393a80fcbcb0eb52173e70b9fdb909de501b53f",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png": {
    "result": "pass",
@@ -1101,7 +917,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "d2bb1337a4168d783f4225773a83a4c6048a2e64f75d83f780b17d56caaf6a03",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -1216,7 +1034,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "a90d87d13c03baff74fbab9a2297a58e692f7c8cd830ab4d5ad7089261e2cc36",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_ATTACK_1_6x1024_v01.png": {
    "result": "pass",
@@ -1293,7 +1113,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "1104be9440c5563577370855c29318146520d94b83a9680ccafc04dbcc6a3a67",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_ATTACK_2_8x1024_v01.png": {
    "result": "pass",
@@ -1372,7 +1194,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "d5db985e5bd7171a6f37491b4764fc2cd31aa3ce05d776973cbe9b9009806567",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_BLOCK_4x1024_v01.png": {
    "result": "fail",
@@ -1465,7 +1289,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "13974e86b8a00b0b86f3ca737345f714badeb098883809f0a4887e116e8d8b71",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_DEATH_6x1024_v01.png": {
    "result": "pass",
@@ -1534,7 +1360,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "d286cd0b03a289501405b183af5fff2a8c458662d310d5397192c69de5317b8b",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_FALL_4x1024_v01.png": {
    "result": "pass",
@@ -1599,7 +1427,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "98607e58273e87e815f4703fed8e17c5121828d855616978796b505bf1510225",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_GET_UP_5x1024_v01.png": {
    "result": "pass",
@@ -1666,7 +1496,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "c75aa19b96915f4e41cae36620816e2daeb6c95c82b8f2a99d26cf67615f4114",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_HIT_3x1024_v01.png": {
    "result": "pass",
@@ -1736,7 +1568,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "43a883075340176d3151062017102e520d8b2713de981c6ed5d2027c98053aba",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_IDLE_6x1024_v01.png": {
    "result": "unjudged",
@@ -1862,7 +1696,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "38cb4c36210e68eab65fec34a6755a3320fa14d863618c08bef844a9e341e374",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -1931,7 +1767,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "f911d1bc3f4bb9494f8078cdce9f8ab123d0aa32fd01ee78028949432f934821",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_RUN_8x1024_v01.png": {
    "result": "pass",
@@ -2053,7 +1891,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "95cba6568868f3eba36b4352b0b2df5a2845d761018433760b2a47d1f0e44ff1",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png": {
    "result": "pass",
@@ -2134,107 +1974,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
-  },
-  "anim_soul_reaper_VICTORY_6x1024_v01.png": {
-   "result": "fail",
-   "family": "soul_reaper",
-   "animation": "VICTORY",
-   "frames": 6,
-   "class": "victory",
-   "passes": false,
-   "unjudged_checks": [
-    "foot_slide"
-   ],
-   "measure": [
-    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
-   ],
-   "hips": {
-    "worst_step_px": 189.2,
-    "reversals": 2,
-    "figure_height_px": 1127,
-    "unavailable_frames": [],
-    "occluded_frames": []
    },
-   "legs": {
-    "worst_step_px": 135.4,
-    "reversals": 0,
-    "unavailable_frames": []
-   },
-   "foot": {
-    "slide_px": 27.6,
-    "limit_px": 13.0,
-    "length_px": 52,
-    "length_from": "family soul_reaper median, borrowed: this row has no single-contact frame"
-   },
-   "align_shift_px": [
-    -116,
-    -86,
-    -81,
-    -25,
-    0,
-    -15
-   ],
-   "checks": [
-    {
-     "band": "hips",
-     "kind": "step",
-     "value_px": 189.2,
-     "max_px": 90.2,
-     "fraction": 0.08,
-     "figure_height_px": 1127,
-     "pass": false,
-     "reason": "a victory is a hold with the feet planted but a larger gesture than a block, so the same rule with a bigger amplitude"
-    },
-    {
-     "band": "legs",
-     "kind": "step",
-     "value_px": 135.4,
-     "max_px": 90.2,
-     "fraction": 0.08,
-     "figure_height_px": 1127,
-     "pass": false,
-     "reason": "same"
-    },
-    {
-     "band": "hips",
-     "kind": "reversals",
-     "value": 2,
-     "max": 1,
-     "pass": false,
-     "reason": "one settle into the pose"
-    },
-    {
-     "band": "ground contact",
-     "kind": "foot_slide",
-     "unjudged": true,
-     "value_px": 27.6,
-     "max_px": 13.0,
-     "foot_len_px": 52,
-     "foot_len_from": "family soul_reaper median, borrowed: this row has no single-contact frame",
-     "pass": null,
-     "reason": "the brief's table gives this row as a one-shot and declares no phases, so no stationary interval can be named; the slide is recorded and not judged, rather than passed conditionally or failed across a pose change"
-    }
-   ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.08,
-     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
-    },
-    "legs": {
-     "fraction": 0.08,
-     "source": "requirement of the animation: planted, larger gesture"
-    }
-   },
-   "unjudged": [
-    "foot_slide"
-   ],
-   "figure_box": {
-    "recorded": false,
-    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
-    "raw_box_file": null,
-    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   "sheet_sha256": "9bda69b93e861ef8381f81be74c03c2c872850d7d2f32b6730a1925b22befc98",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_soul_reaper_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -2349,7 +2091,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "871b6c9c24941a7501e797228eae3e5ed67951f6ef8d7bcace563ecb0f628487",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_twin_fangs_RUN_8x1024_v01.png": {
    "result": "pass",
@@ -2480,7 +2224,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "ba427cdeaf431ee2fa1a2e2028c2745aacb033428e456435b42a8eeb4b64132a",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_ATTACK_1_6x1024_v01.png": {
    "result": "pass",
@@ -2557,7 +2303,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_ATTACK_1.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "b01d92f333d76ffda2c3a3c61c38334605e5dcb6f35ed548e9be816d7a93730b",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_ATTACK_2_8x1024_v01.png": {
    "result": "pass",
@@ -2636,7 +2384,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_ATTACK_2.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "13f4b0c4ec45b6373ab2f7582c37a3aa2bbbd87fe612437667e0ed601aa2e4d8",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_BLOCK_4x1024_v01.png": {
    "result": "unjudged",
@@ -2738,7 +2488,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_BLOCK.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "2e717aa83a33ae19567e1c1f94518b6b226e0e9d3aff74854ce9ce1406eb3b0c",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_DEATH_6x1024_v01.png": {
    "result": "pass",
@@ -2812,7 +2564,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_DEATH.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "60e549baf054d11315521a0d1359684fcccf8f13d0899f6c87d44dec7b24fefd",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_FALL_4x1024_v01.png": {
    "result": "pass",
@@ -2882,7 +2636,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_FALL.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "aab3de23b040691bcecb65367726bbf86ded5f67325c7d7802ed410192406b9d",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_GET_UP_5x1024_v01.png": {
    "result": "pass",
@@ -2962,7 +2718,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_GET_UP.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "df7df73e72f2b9cfc93cf0aea0a334f6abf5fc7ee5e87d2d0741c91bd56e4e30",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_HIT_3x1024_v01.png": {
    "result": "pass",
@@ -3032,7 +2790,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_HIT.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "0a7098949e210e1f137b043cd64fa5958f17d0ec3f0197a21604eb4bc06e6626",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_IDLE_6x1024_v01.png": {
    "result": "unjudged",
@@ -3155,7 +2915,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "5ee3bfaf8cf9cd2d48072c6c773397ecd6dfe845dc5097840aeb5ac511722194",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -3229,7 +2991,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_JUMP.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "f6530ba85efe4a21393d4f26d7657b4958c77c5f3b2933ae90b24493b8195a4e",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_RUN_8x1024_v01.png": {
    "result": "fail",
@@ -3351,7 +3115,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_RUN.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "75a45e46ef3c195bec68e55e6dcaeeb81a51343d54999785d03111bc17b5ad5e",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png": {
    "result": "pass",
@@ -3432,7 +3198,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_SPECIAL_ATTACK.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "315add88993032f90ef53f5b96edaf6ae09d41a835330779dffb68f10a811175",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_VICTORY_6x1024_v01.png": {
    "result": "pass",
@@ -3532,7 +3300,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_VICTORY.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "431d4740b07cf0b70ababb0ec1f1969a1dca05c0cdfbf79150a82eb2ce1726da",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_void_spear_WALK_8x1024_v01.png": {
    "result": "pass",
@@ -3647,7 +3417,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": "NERO/manifests/raw_boxes_void_spear_WALK.json",
     "raw_box_note": "a raw box file exists for this row; the record does not say whether this verdict used it"
-   }
+   },
+   "sheet_sha256": "1423912333810c14d6437584e1c433cff8cf0a4e765bc5d4b2464437697c38a2",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -3721,7 +3493,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "7740795ec3060d29a3e6975b7a6292c5b10db08aa4672985306ba215edb0a3c1",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_FALL_4x1024_v01.png": {
    "result": "pass",
@@ -3786,7 +3560,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "e819b8f23f5bf3471efc235d8630a2cbf25431396607964553f792d3f4fc83ad",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_GET_UP_5x1024_v01.png": {
    "result": "pass",
@@ -3858,7 +3634,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "4de775063629430b995cab740b49a47747ac2ec594e0c88e415dfb89c264f7f2",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_DEATH_6x1024_v01.png": {
    "result": "pass",
@@ -3934,7 +3712,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   },
+   "sheet_sha256": "ce5c263328fb2ae28ea04d22af5cd63ee3587be210176985ed8088a460e0f2f4",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_shadow_blade_VICTORY_6x1024_v01.png": {
    "result": "pass",
@@ -4036,39 +3816,9 @@
     "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
-  },
-  "anim_twin_fangs_IDLE_6x1024_v01.png": {
-   "result": "unmeasurable",
-   "reason_code": "no_frames",
-   "reason": "the brief requires this row and no sheet exists for it",
-   "family": "twin_fangs",
-   "animation": "IDLE",
-   "frames": 6,
-   "class": "idle",
-   "passes": null,
-   "unjudged_checks": [
-    "row"
-   ],
-   "unjudged": [
-    "row"
-   ],
-   "class_limits": {
-    "legs": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
-    },
-    "hips": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
-    }
    },
-   "figure_box": {
-    "recorded": false,
-    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
-    "raw_box_file": null,
-    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
+   "sheet_sha256": "57aa5ab3960d26a1a02bed173b884d0eebbcf054b892974a6f1ef66cfdde8d98",
+   "sheet_sha_basis": "backfilled 2026-12-09: the file at this path is unchanged since the artifact was generated (git log 01b770eb..HEAD over the path is empty)"
   },
   "anim_twin_fangs_WALK_8x1024_v01.png": {
    "result": "unmeasurable",
@@ -5841,19 +5591,537 @@
     "raw_box_file": null,
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
+  },
+  "anim_soul_reaper_VICTORY_6x1024_v01.png": {
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
+   "family": "soul_reaper",
+   "animation": "VICTORY",
+   "frames": 6,
+   "class": "victory",
+   "passes": true,
+   "unjudged_checks": [
+    "foot_slide"
+   ],
+   "measure": [
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
+   ],
+   "hips": {
+    "worst_step_px": 68.0,
+    "reversals": 0,
+    "figure_height_px": 1053,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 74.3,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 495.3,
+    "limit_px": 33.0,
+    "length_px": 132,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -45,
+    57,
+    0,
+    0,
+    0,
+    0
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 68.0,
+     "max_px": 84.2,
+     "fraction": 0.08,
+     "figure_height_px": 1053,
+     "pass": true,
+     "reason": "a victory is a hold with the feet planted but a larger gesture than a block, so the same rule with a bigger amplitude"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 74.3,
+     "max_px": 84.2,
+     "fraction": 0.08,
+     "figure_height_px": 1053,
+     "pass": true,
+     "reason": "same"
+    },
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "one settle into the pose"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "value_px": 495.3,
+     "max_px": 33.0,
+     "foot_len_px": 132,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": null,
+     "reason": "the brief's table gives this row as a one-shot and declares no phases, so no stationary interval can be named; the slide is recorded and not judged, rather than passed conditionally or failed across a pose change"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
+    },
+    "legs": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: planted, larger gesture"
+    }
+   },
+   "unjudged": [
+    "foot_slide"
+   ],
+   "sheet_sha256": "4e5764d6e5a4617835ba115881cf9b4aa83e4c9f3507fe3d7ca1f8aa17fa0305",
+   "box_mode": "frame",
+   "figure_box": {
+    "recorded": true,
+    "source": "box_mode carried out of band_motion.judge(): frame"
+   }
+  },
+  "anim_doom_axe_IDLE_6x1024_v01.png": {
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
+   "family": "doom_axe",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
+   ],
+   "hips": {
+    "worst_step_px": 0.3,
+    "reversals": 0,
+    "figure_height_px": 1131,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 0.2,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 2.7,
+    "limit_px": 39.0,
+    "length_px": 156,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    1,
+    0,
+    -1,
+    0,
+    0,
+    1
+   ],
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 0.2,
+     "max_px": 13.6,
+     "fraction": 0.012,
+     "figure_height_px": 1131,
+     "pass": true,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 0.3,
+     "max_px": 13.6,
+     "fraction": 0.012,
+     "figure_height_px": 1131,
+     "pass": true,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "gating": false,
+     "reason": "a breath goes out and comes back, which is one direction change"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "gating": false,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 2.7,
+     "max_px": 39.0,
+     "foot_len_px": 156,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": true,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.012,
+     "source": "main agent's ruling 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02's slow sway (8.9 px, passes) from doom_axe v01's weapon-arm gesture (27.2 px, fails). A PROXY: the real test is whether the weapon arm holds steady, judged on the strip."
+    },
+    "hips": {
+     "fraction": 0.012,
+     "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
+    }
+   },
+   "unjudged": [],
+   "sheet_sha256": "43dd4f4815302467ee3776600f169577cb42e7a0086a687a46803862068e5890",
+   "box_mode": "fixed",
+   "figure_box": {
+    "recorded": true,
+    "source": "box_mode carried out of band_motion.judge(): fixed"
+   }
+  },
+  "anim_shadow_blade_BLOCK_4x1024_v01.png": {
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
+   "family": "shadow_blade",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
+   ],
+   "hips": {
+    "worst_step_px": 4.4,
+    "reversals": 0,
+    "figure_height_px": 1036,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 12.0,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 19.5,
+    "limit_px": 20.8,
+    "length_px": 83,
+    "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 4.4,
+     "max_px": 31.1,
+     "fraction": 0.03,
+     "figure_height_px": 1036,
+     "pass": true,
+     "reason": "a block is a hold with the feet planted: the weight shifts inside a guard, a small share of the figure, and the amplitude is what distinguishes it from idle"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 12.0,
+     "max_px": 31.1,
+     "fraction": 0.03,
+     "figure_height_px": 1036,
+     "pass": true,
+     "reason": "same: planted"
+    },
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "one small settle, no oscillation"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 19.5,
+     "max_px": 20.8,
+     "foot_len_px": 83,
+     "foot_len_from": "family shadow_blade median, borrowed: this row has no single-contact frame",
+     "pass": true,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   },
+   "unjudged": [],
+   "sheet_sha256": "04286455f9f5a47776a41a9c3c03ec9c7709758ad99002d8b194d2ed2a56cc2e",
+   "box_mode": "frame",
+   "figure_box": {
+    "recorded": true,
+    "source": "box_mode carried out of band_motion.judge(): frame"
+   }
+  },
+  "anim_shadow_blade_IDLE_6x1024_v01.png": {
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
+   "family": "shadow_blade",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
+   ],
+   "hips": {
+    "worst_step_px": 1.4,
+    "reversals": 0,
+    "figure_height_px": 1125,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 1.1,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 3.5,
+    "limit_px": 20.8,
+    "length_px": 83,
+    "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 1.1,
+     "max_px": 13.5,
+     "fraction": 0.012,
+     "figure_height_px": 1125,
+     "pass": true,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 1.4,
+     "max_px": 13.5,
+     "fraction": 0.012,
+     "figure_height_px": 1125,
+     "pass": true,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "gating": false,
+     "reason": "a breath goes out and comes back, which is one direction change"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "gating": false,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 3.5,
+     "max_px": 20.8,
+     "foot_len_px": 83,
+     "foot_len_from": "family shadow_blade median, borrowed: this row has no single-contact frame",
+     "pass": true,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.012,
+     "source": "main agent's ruling 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02's slow sway (8.9 px, passes) from doom_axe v01's weapon-arm gesture (27.2 px, fails). A PROXY: the real test is whether the weapon arm holds steady, judged on the strip."
+    },
+    "hips": {
+     "fraction": 0.012,
+     "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
+    }
+   },
+   "unjudged": [],
+   "sheet_sha256": "108e3eaad6f6117fc700654db0d0c11065e546a5d7fe19552d2bd6183bfc124f",
+   "box_mode": "fixed",
+   "figure_box": {
+    "recorded": true,
+    "source": "box_mode carried out of band_motion.judge(): fixed"
+   }
+  },
+  "anim_twin_fangs_IDLE_6x1024_v01.png": {
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
+   "family": "twin_fangs",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
+   ],
+   "hips": {
+    "worst_step_px": 0.6,
+    "reversals": 0,
+    "figure_height_px": 1150,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 0.4,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 1.3,
+    "limit_px": 37.0,
+    "length_px": 148,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    0,
+    0,
+    -1,
+    0,
+    1,
+    1
+   ],
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 0.4,
+     "max_px": 13.8,
+     "fraction": 0.012,
+     "figure_height_px": 1150,
+     "pass": true,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 0.6,
+     "max_px": 13.8,
+     "fraction": 0.012,
+     "figure_height_px": 1150,
+     "pass": true,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "gating": false,
+     "reason": "a breath goes out and comes back, which is one direction change"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "gating": false,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 1.3,
+     "max_px": 37.0,
+     "foot_len_px": 148,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": true,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.012,
+     "source": "main agent's ruling 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02's slow sway (8.9 px, passes) from doom_axe v01's weapon-arm gesture (27.2 px, fails). A PROXY: the real test is whether the weapon arm holds steady, judged on the strip."
+    },
+    "hips": {
+     "fraction": 0.012,
+     "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
+    }
+   },
+   "unjudged": [],
+   "sheet_sha256": "aea0fce22ce80242cd7285a17a4f2a71cb623f209386383e0c144ed6d7097fa7",
+   "box_mode": "fixed",
+   "figure_box": {
+    "recorded": true,
+    "source": "box_mode carried out of band_motion.judge(): fixed"
+   }
   }
  },
  "summary": {
   "by_result": {
-   "fail": 6,
-   "pass": 35,
+   "fail": 3,
+   "pass": 40,
    "unjudged": 3,
-   "unmeasurable": 62
+   "unmeasurable": 61
   },
   "by_reason": {
-   "no_frames": 62
+   "no_frames": 61
   },
-  "passing_rows_with_an_unjudged_check": 17,
+  "passing_rows_with_an_unjudged_check": 18,
   "rows_accepted_by_user": 4,
   "accepted_by_user": [
    "anim_shadow_blade_RUN_8x1024_v01.png",
@@ -5864,7 +6132,5 @@
   "acceptance_rule": "a row accepted by the user stays a fail and its numbers stand; the acceptance is a separate record saying he saw the evidence and chose not to spend a redraw on it, and it is not a pass",
   "display_rule": "no number appears without the limit it was compared against, the class it was judged under and whether it was judged at all: an attack row's limits are loose because an attack is supposed to move, and a recorded but unjudged number is not a verdict",
   "rule": "a defect row is not a result and is never counted as one; method_limit means the method cannot measure it and the row is waiting on nothing; no_frames means the frames do not exist"
- },
- "sheet_rename_note": "Renamed 2026-12-09: the entries naming anim_doom_axe_IDLE_6x1024_v0{1,2,3}_drawn*_comparison.png measured the drawn six-frame sheets, which are now comparison material. The row is the derived sheet at anim_doom_axe_IDLE_6x1024_v01.png, and these numbers do not describe it. Map: NERO/manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json",
- "figure_box_rule": "every row states whether its figure box was measured or assumed, because the band-position check compares the band frame against the row's own box and so passes a wrong figure box. 106 rows: 16 have a raw box file and 90 have none; none of the 106 records the box mode, so every row is marked recorded: false rather than measured or assumed. The fix is to carry box_mode out of band_motion.judge() into this record at generation time, which verdict_governing.py does not do today."
+ }
 }
