@@ -6,6 +6,10 @@
   {
    "at": "2026-12-10, after ebd74647",
    "what": "void_spear HIT was redrawn by the draw lane at ebd74647 and re-measured here: cells now 939, 918 and 932 px, all under the ceiling with the soles at 968. HIT cell 3 at 950 was in the bill in the first pass of this manifest and is not any more. The bill is three cells."
+  },
+  {
+   "at": "2026-12-10, after d10b5bf6",
+   "what": "void_spear FALL was redrawn to the new ceiling at d10b5bf6, all four cells, and re-measured here: 932, 937, 934 and 936 px with the content top at rows 32 to 35 and the soles at 964 to 968, so nothing is clamped any more. Both 949s left the at-the-line list with it. The bill is one cell: JUMP cell 1 at 955 px, still clamped with its top pinned at row 21 and its bottom at 975, 7 px below the baseline."
   }
  ],
  "ceiling_px": 948,
@@ -21,47 +25,36 @@
  "summary": {
   "sheets": 44,
   "cells_measured": 272,
-  "cells_over": 3,
-  "cells_at_the_line": 3,
+  "cells_over": 1,
+  "cells_at_the_line": 1,
   "rows_in_the_bill": [
-   "anim_void_spear_FALL_4x1024_v01.png",
    "anim_void_spear_JUMP_6x1024_v01.png"
   ],
   "bill": [
    {
-    "sheet": "anim_void_spear_FALL_4x1024_v01.png",
-    "cell": 2,
-    "height_px": 964,
-    "over_by_px": 16
-   },
-   {
-    "sheet": "anim_void_spear_FALL_4x1024_v01.png",
-    "cell": 3,
-    "height_px": 960,
-    "over_by_px": 12
-   },
-   {
     "sheet": "anim_void_spear_JUMP_6x1024_v01.png",
     "cell": 1,
     "height_px": 955,
-    "over_by_px": 7
+    "over_by_px": 7,
+    "box": [
+     179,
+     21,
+     845,
+     975
+    ]
    }
   ],
   "at_the_line": [
    {
-    "sheet": "anim_void_spear_FALL_4x1024_v01.png",
-    "cell": 1,
-    "height_px": 949
-   },
-   {
-    "sheet": "anim_void_spear_FALL_4x1024_v01.png",
-    "cell": 4,
-    "height_px": 949
-   },
-   {
     "sheet": "anim_void_spear_RUN_8x1024_v01.png",
     "cell": 4,
-    "height_px": 948
+    "height_px": 948,
+    "box": [
+     56,
+     21,
+     969,
+     968
+    ]
    }
   ]
  },
@@ -2839,50 +2832,50 @@
     {
      "frame": 1,
      "box": [
-      243,
-      21,
+      245,
+      33,
       779,
-      969
+      964
      ],
-     "height_px": 949,
-     "verdict": "at_the_line",
-     "over_by_px": 1
+     "height_px": 932,
+     "verdict": "under",
+     "over_by_px": 0
     },
     {
      "frame": 2,
      "box": [
-      159,
-      21,
-      866,
-      984
+      213,
+      32,
+      811,
+      968
      ],
-     "height_px": 964,
-     "verdict": "over",
-     "over_by_px": 16
+     "height_px": 937,
+     "verdict": "under",
+     "over_by_px": 0
     },
     {
      "frame": 3,
      "box": [
-      130,
-      21,
-      894,
-      980
+      184,
+      35,
+      840,
+      968
      ],
-     "height_px": 960,
-     "verdict": "over",
-     "over_by_px": 12
+     "height_px": 934,
+     "verdict": "under",
+     "over_by_px": 0
     },
     {
      "frame": 4,
      "box": [
-      228,
-      21,
-      796,
-      969
+      219,
+      32,
+      803,
+      967
      ],
-     "height_px": 949,
-     "verdict": "at_the_line",
-     "over_by_px": 1
+     "height_px": 936,
+     "verdict": "under",
+     "over_by_px": 0
     }
    ]
   },
