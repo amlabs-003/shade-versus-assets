@@ -33,7 +33,7 @@ composer length is read back and must be about 4900 characters, and only then is
 | family | row | frames | raws | state |
 | --- | --- | --- | --- | --- |
 | shadow_blade | JUMP | 6 of 6 | `NERO/raws/shadow_blade/JUMP/01..06_raw.webp` and `.png` | drawn, not yet pasted or judged |
-| shadow_blade | FALL | 4 of 4 | `NERO/raws/shadow_blade/FALL/01..04_raw.webp` and `.png` | drawn, not yet pasted or judged |
+| shadow_blade | FALL | 4 of 4 | `NERO/raws/shadow_blade/FALL/01..04_raw.webp` and `.png` | redrawn from the PROGRESSION prompt; the earlier raws at these paths were replaced |
 | shadow_blade | GET_UP | 5 of 5 | `NERO/raws/shadow_blade/GET_UP/01..05_raw.webp` and `.png` | drawn, not yet pasted or judged |
 | shadow_blade | DEATH | 6 of 6 | `NERO/raws/shadow_blade/DEATH/01..06_raw.webp` and `.png` | redrawn from the PROGRESSION prompt with the weapon lock; the earlier raws at these paths were replaced |
 | shadow_blade | VICTORY | 6 of 6 | `NERO/raws/shadow_blade/VICTORY/01..06_raw.webp` and `.png` | drawn from the PROGRESSION prompts |
