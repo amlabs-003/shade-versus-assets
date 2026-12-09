@@ -254,7 +254,7 @@ attached.
 | row | frames drawn | raws |
 | --- | --- | --- |
 | JUMP | 6 of 6 | `NERO/raws/shadow_blade/JUMP/01_raw.webp` ... `06_raw.webp` |
-| FALL | 2 of 4 | `NERO/raws/shadow_blade/FALL/01_raw.webp`, `02_raw.webp` |
+| FALL | 4 of 4 | `NERO/raws/shadow_blade/FALL/01_raw.webp` ... `04_raw.webp` |
 | GET_UP | 0 of 5 | |
 | DEATH | 0 of 6 | |
 | VICTORY | 0 of 6 | |
