@@ -55,17 +55,37 @@ so the blade is judged as a fraction of the spear's height rather than in pixels
 Both draws are short of the reference on one number and one shape: the blade is a third of the spear rather
 than a quarter, and the base flares are one clear spur rather than two. Neither of those separates the prompts.
 
-## What the comparison says
+## Neither raw is a master
 
-Neither prompt converged: "converged" here means gate PASS with the named features present, and both fail the
-gate, one on the background and one on the frame. Each is a single text fix away from it, and the two fixes are
-different sentences.
+Stated plainly here so the two files are not later mistaken for candidates. **The lean raw is not a master: it
+failed the gate on the background and again on framing.** **The standard raw is not a master: it failed the
+gate on framing.** Both clipped the blade's tip at the top edge, so the 0.32 blade height is a lower bound on
+what was drawn, not a measurement of the blade. Neither is a fallback for the other and neither goes near
+`prep_master.py`.
 
-On features the two prompts are a tie. A prompt at 2643 characters, 22 percent of the soul_reaper prompt that
-took twelve draws, produced the same eight features in one draw as the 8123-character prompt did. That is the
-number main asked for, and it points at soul_reaper having been about soul_reaper rather than about length:
-the feature set came back first time on a weapon whose block was not fighting the reference.
+## The conclusion
 
-What the lean prompt did lose is the clause that prevented a green background, and the sentence it lost looked
-exactly like duplication. Any further cut has to be checked clause by clause against what the long prompt
-stopped happening, not just against what it said twice.
+**The lean prompt at 2643 characters produced the same eight features in one draw as the standard prompt at
+8123 did.** That is the result, and it is stronger than the hypothesis it was testing. It says soul_reaper's
+twelve draws were about soul_reaper, not about length: a weapon whose block was not fighting its reference came
+back with its whole feature set first time at a fifth of the prompt. Length was not what cost twelve draws.
+
+What the lean prompt actually lost was **a negative that prevented a specific failure**, and that is a
+different thing from a sentence that repeats one. The sentence cut reads, verbatim from the standard prompt:
+
+> no green screen and no dark backdrop, because green turns the black plate black-on-black and a dark key eats
+> the shadowed face and the torso
+
+The draw came back on `#03AC3A` green covering 80.4 percent of the canvas. The clause reads like a restatement
+of "a plain pure white studio background" and is not one: it names the specific wrong answer the model reaches
+for when a frame has to key cleanly, and gives the reason, which is what makes it stick. The rule that follows
+from this draw, and the sentence that teaches it: **before cutting a clause as duplicated, check whether it
+forbids something.** A restatement of what to draw can go. A statement of what not to draw, with its reason,
+cannot, however much it looks like the same instruction said twice.
+
+## Next
+
+The lean prompt is not to be redrawn as it stands: the green background would come back. Foundation is putting
+two sentences back into it, the green clause above verbatim and a framing sentence that names the margin, since
+both draws also failed on the frame for different reasons. The next draw is the lean prompt from that commit,
+not from `c98e576b`.
