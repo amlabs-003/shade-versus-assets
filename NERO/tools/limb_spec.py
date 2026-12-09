@@ -208,6 +208,11 @@ def camera_limb_phrase(family):
     return camera(family)["limb_phrase"]
 
 
+def camera_compact(family):
+    """The short camera sentence a compact prompt states, from the same record as the paragraph."""
+    return camera(family)["compact"]
+
+
 def stance(family, anim):
     """The family's own recorded stance for this animation, or None when it has not been moved yet.
 

@@ -97,7 +97,7 @@ LONG_ROUTE = ["doom_axe", "war_hammer", "war_claws"]
 
 # fixed header: identity and surface rules in as few words as will hold. The grip and blade clauses
 # are the family's own, because a haft grip is wrong for the claws and for the staff.
-HEAD_PRE = ("NERO, side view facing right, full figure, feet y=968, plain white #FFFFFF, "
+HEAD_TAIL = (" full figure, feet y=968, plain white #FFFFFF, "
             "flat painted, no cel lines. Canvas 1024x1024, sole y=968, crown y=68, one frame per "
             "call. Head: bare head, spiky black hair with a violet edge, face in "
             "shadow under the fringe, no readable features, no hood, no helm, no horn, no visor, "
@@ -354,7 +354,8 @@ def compact_prompt(fam_id, anim, frames, i, v, wx_row=None, prose=None):
     """
     prose = prose or read_full_prose(fam_id, anim, i)
     two_hands = v["rear"] is not None
-    head = (HEAD_PRE + grip_for(fam_id, 2 if two_hands else 1, v["lead"], v["rear"])
+    head = ("NERO, " + limb_spec.camera_compact(fam_id) + "," + HEAD_TAIL
+            + grip_for(fam_id, 2 if two_hands else 1, v["lead"], v["rear"])
             + blade_for(fam_id, anim) + IDENTITY)
     if v["travel"] is None:
         travel = "first frame, sets the row head"
