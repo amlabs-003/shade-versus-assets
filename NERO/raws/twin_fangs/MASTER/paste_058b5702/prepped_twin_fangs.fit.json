@@ -1,0 +1,51 @@
+{
+  "family": "twin_fangs",
+  "raw": "NERO/raws/twin_fangs/MASTER/paste_058b5702/01_raw.png",
+  "master": "NERO/raws/twin_fangs/MASTER/paste_058b5702/prepped_twin_fangs.png",
+  "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
+  "scale": 0.63459,
+  "canvas": [
+    649,
+    1024
+  ],
+  "canvas_aspect": 0.63379,
+  "raw_box_aspect": 0.61573,
+  "long_edge_px": 1024,
+  "margin_required_px": 24,
+  "margins": {
+    "left": 24,
+    "right": 24,
+    "top": 24,
+    "bottom": 24
+  },
+  "raw_box": [
+    315,
+    21,
+    1261,
+    1558
+  ],
+  "raw_size": [
+    1600,
+    1600
+  ],
+  "subject_measured": "largest connected component of the ink mask (alpha > 24), not every ink pixel",
+  "components": 231,
+  "subject_ink_px": 517848,
+  "subject_ink_share": 0.993024,
+  "ink_px": 521486,
+  "debris_components": 230,
+  "debris_px": 3638,
+  "debris_inside_box_px": 3637,
+  "subject_edge_gap_px": {
+    "left": 315,
+    "top": 21,
+    "right": 338,
+    "bottom": 41
+  },
+  "raw_tight": true,
+  "subject_share_floor": 0.9,
+  "subject_px": [
+    601,
+    976
+  ]
+}

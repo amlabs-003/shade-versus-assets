@@ -610,3 +610,45 @@ match before one click, page `https://www.meta.ai/prompt/391b0204-eec3-4f9b-8637
    finial at the rod's end. Colour: blade body mean RGB (67,42,52), fissures mean (190,44,46), guard wings (97,95,100)
    which is the violet-grey the block asks for, 1 violet-light pixel, no teal pixels, and 5 warm pixels at (238,115,85)
    that are rim highlights rather than gold.
+
+## Region read: twin_fangs weapon master draw 1, the parts landed and the pair did not
+
+Raw `NERO/raws/twin_fangs/MASTER/paste_058b5702/01_raw.webp`, served 1600x1600, 317,054 bytes, sha256
+`6e6452a2719aef6fc2494e7d268c88f5f7e5450748a93f84b0da1c363622c9d1`. Prompt `NERO/prompts/masters/master_twin_fangs.txt`
+at 2168 characters raw and 2160 as pasted, sha1 `058b5702`, read back identical with an in-page SHA-1 match before one
+click, page `https://www.meta.ai/prompt/9b1b5673-b229-4558-9416-28cdb53247bf`.
+
+1. **The three restored parts are all on the sheet.** Each blade narrows to a sharp point at its end away from the
+   handle, small flame tongues stand off the edges and off the points, and the beast head carries a small fan crest above
+   its eyes. The pass that took the point and the tongues from the construction quote, and the upstream repair that took
+   the crest, are both visible in the drawing rather than only in the prompt.
+2. **The rest of the block is there too.** A round gold boss at each blade base holding one large swirled blue cabochon,
+   a flared gold guard curl and one small gold spur, gold scroll engraving on the blade base, crescent-curved gold
+   filigree handles, and blue enamel inlays of clearly varying size and shape: 21 blue blobs of 40 px or more, the two
+   cabochons at 5,382 and 5,143 px and the rest running 936 down to 237, which is an irregular scatter and not a row.
+   Colour is warm throughout: 137,569 gold px, 95,357 orange flame px, 0 strict violet and 654 px of pale cyan in the
+   flame cores. No gold fracture veins, no dark steel, no third blade, no cord grips.
+3. **The pair is one object, and that is the defect.** The two crescent handles meet at a single gold beast head at the
+   bottom, so the sheet is one symmetrical double-bladed ornament. The block asks for "the same dagger twice with the
+   second turned half a way round", and its identity test reads "one pointing up and one down"; here both blades point up,
+   the left tip at y 29 and the right at y 22, and there is one beast head where each handle should end in its own. Mirror
+   IoU about the vertical axis is 0.675 with ink split 242,445 left against 246,042 right, so the pair is a left-right
+   mirror, which the block's forbidden list names outright.
+4. **Why the model did that, and it is the same class as the flame.** The finish text says two daggers and the
+   composition says "The sheet is the weapon by itself: one object", and the canvas sentence says "no second weapon, no
+   duplicate head". For a two-dagger family those two generic sentences instruct against the second dagger and against its
+   head, and they are nearer the end of the prompt than the finish text. Five of the eight families are one object, so the
+   sentence is true of them and false of this one, which is exactly the shape of the "and its flame" bug.
+5. **A consequence for the fix that has to be decided before the next draw.** Prep refuses a sheet whose largest
+   component holds under 90 % of its ink, and this sheet passes at 99.3024 % only because the daggers are fused. Two
+   separate daggers as the reference has them would come back as two components of roughly half the ink each and be
+   refused as fragmented. So a fix that un-fuses the pair needs either a two-object rule in prep for this family or a
+   drawing where the daggers touch.
+6. **Frame class TIGHT.** Gaps 315 left, 21 top, 338 right, 41 bottom; subject component 517,848 px of 521,486 ink px,
+   230 other components at 3,638 px with 3,637 inside the subject box. Prep delivers 649 by 1024, aspect 0.6338, subject
+   601 by 976 at 24,24, margins 24 on every side, scale 0.63459. The prepped frame is kept beside the raw as
+   `prepped_twin_fangs.png`; the family slot was not touched.
+7. **Verdict, as a recommendation.** Do not take this as the master. Every part the block names is on it, and it is the
+   best-built sheet this lane has had, but it is the wrong object: one fused mirror-symmetric ornament where the family is
+   two daggers with one turned half a way round. The next move is a two-object composition sentence, not a redraw of the
+   same prompt, because the prompt as written asks for what came back.
