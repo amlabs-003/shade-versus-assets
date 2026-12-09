@@ -1,0 +1,87 @@
+# Raw coverage: which shipped rows can be rebuilt from source
+
+Measured 2026-12-09 from the tree at commit 9ed4a285. This is a file audit. No instrument was run
+and no verdict changes because of it.
+
+A row is counted from the newest animation sheet present, `NERO/anim/<family>/anim_<family>_<ANIM>_<N>x1024_v0*.png`.
+A raw is a per-frame PNG under any `raw` directory in the tree, outside the `_pre_` backups, whose
+path names both the family and the animation. Sheets are all exact multiples of 1024 wide, so every
+cell is recoverable by slicing.
+
+Three tiers, because "rebuildable" is not one thing:
+
+- **A, native raws.** At least one raw per frame exists. The row can be rebuilt from the renders
+  that came out of the generator, which is the only way to change family scale or the common
+  baseline without resampling pixels that have already been normalised once.
+- **B, sheet only.** No raws. The cells survive in the sheet and can be sliced back exactly, so the
+  row can be re-assembled and re-keyed, but it cannot be re-normalised at full fidelity: a change of
+  scale or baseline resamples cells that were already placed.
+- **C, nothing.** Not present here. No shipped row is in this tier.
+
+## The table
+
+| family | animation | frames | raws | tier | raw location |
+|---|---|---|---|---|---|
+| doom_axe | IDLE (v03) | 6 | 12 | A | `NERO/anim/doom_axe/raws/IDLE_v0{2,3}_f*.png` |
+| doom_axe | WALK (v01) | 8 | 8 | A | `NERO/anim/doom_axe/raws/WALK_v01_f*.png` |
+| shadow_blade | IDLE | 6 | 6 | A | `NERO/weapons/shadow_blade/raw/` |
+| shadow_blade | SPECIAL_ATTACK | 10 | 10 | A | `NERO/weapons/shadow_blade/raw/` |
+| shadow_blade | WALK | 8 | 8 | A | `NERO/weapons/shadow_blade/raw/` |
+| twin_fangs | RUN | 8 | 8 | A | `NERO/weapons/twin_fangs/raw/` |
+| void_spear | ATTACK_1 | 6 | 6 | A | `NERO/raws/void_spear/ATTACK_1/` |
+| void_spear | ATTACK_2 | 8 | 8 | A | `NERO/raws/void_spear/ATTACK_2/` |
+| void_spear | BLOCK | 4 | 4 | A | `NERO/raws/void_spear/BLOCK/` |
+| void_spear | DEATH | 6 | 6 | A | `NERO/raws/void_spear/DEATH/` |
+| void_spear | FALL | 4 | 4 | A | `NERO/raws/void_spear/FALL/` |
+| void_spear | GET_UP | 5 | 5 | A | `NERO/raws/void_spear/GET_UP/` |
+| void_spear | HIT | 3 | 3 | A | `NERO/raws/void_spear/HIT/` |
+| void_spear | JUMP | 6 | 6 | A | `NERO/raws/void_spear/JUMP/` |
+| void_spear | RUN | 8 | 8 | A | `NERO/raws/void_spear/RUN/` |
+| void_spear | SPECIAL_ATTACK | 10 | 10 | A | `NERO/raws/void_spear/SPECIAL_ATTACK/` |
+| void_spear | VICTORY | 6 | 6 | A | `NERO/raws/void_spear/VICTORY/` |
+| void_spear | WALK | 8 | 8 | A | `NERO/raws/void_spear/WALK/` |
+| void_spear | IDLE | 6 | 0 | **B** | none, the sheet is the only copy |
+| soul_reaper | IDLE | 6 | 0 | **B** | none |
+| soul_reaper | WALK | 8 | 0 | **B** | none |
+| soul_reaper | RUN | 8 | 0 | **B** | none |
+| soul_reaper | BLOCK | 4 | 0 | **B** | none |
+| soul_reaper | HIT | 3 | 0 | **B** | none |
+| soul_reaper | ATTACK_1 | 6 | 0 | **B** | none |
+| soul_reaper | ATTACK_2 | 8 | 0 | **B** | none |
+| soul_reaper | SPECIAL_ATTACK | 10 | 0 | **B** | none |
+| soul_reaper | JUMP | 6 | 0 | **B** | none |
+| soul_reaper | FALL | 4 | 0 | **B** | none |
+| soul_reaper | GET_UP | 5 | 0 | **B** | none |
+| soul_reaper | DEATH | 6 | 0 | **B** | none |
+| soul_reaper | VICTORY | 6 | 0 | **B** | none |
+
+32 rows, 206 frames. Tier A is 18 rows and 120 frames; tier B is 14 rows and 86 frames with no raw
+at all. There are 155 raw files in the tree, of which 126 belong to a row counted above and the
+remaining 29 belong to shadow_blade rows drawn but not yet shipped.
+
+## What this costs
+
+**soul_reaper is the whole family in tier B.** All 13 of its shipped rows exist only as sheets. It is
+the only family that has been drawn out in full and the only one that cannot be rebuilt from its
+renders. Any change to family scale, common baseline, canvas or keying has to resample
+already-normalised cells there, and a defect in the drawing method cannot be fixed by re-assembling
+the same cells: it needs the frames drawn again, which is a full family's image budget.
+
+**void_spear IDLE is tier B by construction.** It is the one row recorded as a derived hold, built
+straight to the sheet, so it never had raws. That is consistent with the method and not a loss,
+provided the provenance record exists. It does not: there is no `.provenance.json` sidecar anywhere
+in the tree, so the derived row carries no master path, no master sha256 and no transform values,
+which is exactly what `motion_and_identity_spec.md` says a derived row must carry.
+
+**doom_axe IDLE has two raw sets, v02 and v03.** The v03 sheet is rebuildable from v03. The v01 and
+v02 sheets have no matching raw set of their own, so they are tier B in isolation; they are history
+and that is fine, but a reader should not assume every doom_axe sheet is rebuildable.
+
+**No row is in tier C.** Nothing shipped is missing entirely.
+
+## What follows
+
+A raw-availability rule is cheap and it is not being applied: a row is not finished until its raws
+are in the tree beside the sheet. twin_fangs and shadow_blade already follow it, void_spear follows it
+for twelve rows, doom_axe follows it per version. soul_reaper cannot, and that is a decision about
+whether that family is ever re-drawn rather than a gap to close by copying.
