@@ -28,6 +28,9 @@ def commit():
         return "unknown"
 
 
+PLANTED = json.load(open(os.path.join(ROOT, "NERO/manifests/planted_weapon_rows.json")))["rows"]
+
+
 def header():
     return {
         "what": ("The governing motion verdicts. Regenerated from band_motion.judge() at the instrument "
@@ -250,11 +253,22 @@ def main(families):
             continue
         v = r["verdict"]
         rep = r["report"]
+        planted = PLANTED.get(n)
+        # a planted weapon holds the ground line, so the band centroids see the weapon's hold as well as
+        # the body; the main agent ruled on 2026-12-09 that a fail on a planted row is unjudged, not failed.
+        # The numbers stay: they are information, and the row is named, not deleted.
+        result = "pass" if v["passes"] else "fail"
+        if planted and result == "fail":
+            result = "unjudged"
+        uj = list(v.get("unjudged_checks") or [])
+        if planted:
+            uj.append("planted_weapon")
         data["rows"][n] = {
-            "result": "pass" if v["passes"] else "fail",
+            "result": result,
+            "planted_weapon": planted, "reason_code": "planted_weapon" if result == "unjudged" else None,
             "family": family, "animation": anim, "frames": k,
             "class": v["class"], "passes": v["passes"],
-            "unjudged_checks": v.get("unjudged_checks") or [],
+            "unjudged_checks": uj,
             "measure": v.get("measure"),
             "hips": {"worst_step_px": rep["hips"]["worst_step_px"], "reversals": rep["hips"]["reversals"],
                      "figure_height_px": rep["hips"]["figure_height_px"],
@@ -277,7 +291,7 @@ def main(families):
         }
         json.dump(data, open(OUT, "w"), indent=1)
         json.dump({"rows": data["rows"]}, open(CACHE, "w"), indent=1)
-        print(f"{family:12s} {anim:14s} {k:2d}f {'PASS' if v['passes'] else 'FAIL'} "
+        print(f"{family:12s} {anim:14s} {k:2d}f {result.upper() if result != 'fail' else 'FAIL'} "
               f"hips {data['rows'][n]['hips']['worst_step_px']} legs {data['rows'][n]['legs']['worst_step_px']} "
               f"slide {v['foot_slide_px']}/{v['foot_slide_limit_px']}", flush=True)
     have = {(v.get("family"), v.get("animation")) for v in data["rows"].values()}

@@ -725,3 +725,35 @@ Consequences recorded here so nobody re-derives them:
   travel and the rise-or-fall direction rode that box, and on the crown-to-sole series they lose it.
 - The checks that still decide a row: band motion on hips and legs over the full silhouette with the weapon
   in it, the clip and scale gates, foot slide where the brief plants the feet, and the identity check.
+
+
+## 2026-12-09 05:22 - the head locator numbers, and the planted rows named by hand
+
+Head locator, on the 8-frame strip the diagnosis measured (twin_fangs RUN), frame order 01 to 08.
+These numbers were reported by the diagnosis. They are NOT re-measured by the gate lane and they are
+recorded here as the diagnosis gave them:
+
+    crown           318, 192,  81, 302, 193, 130, 174, 124
+    sole            961, 944, 933, 947, 981, 976, 924, 948
+    crown to sole   643, 752, 852, 645, 788, 846, 750, 824
+    head box ink fraction  1.000, 0.291, 0.291, 0.986, 0.301, 0.427, 0.275, 0.197
+
+What they show: the crown moves 237 px between frames 03 and 04 of one clip, and the head box ink
+fraction moves with it, from 1.000 to 0.986 on one frame to 0.291 and 0.301 on the next. A finder that
+returns the whole head box on some frames and a fifth of it on others is locking onto different objects
+frame to frame, which is why the crown-to-sole series cannot carry a verdict on the raws.
+
+Planted weapons, named by hand. `NERO/manifests/planted_weapon_rows.json` holds the list, one line of
+reason per row, written from a frame-by-frame look at each strip. It is not a flag, not a threshold and
+not a segmentation result, and nothing computes it. Naming a row there retires its fail: the row is
+recorded as unjudged with `planted_weapon` in its unjudged checks, and its numbers stay as information.
+
+    void_spear IDLE     the spear butt sits on the ground line at the left of the stance in all six frames
+    void_spear BLOCK    the butt is on the ground line beside the left foot in all four frames
+    soul_reaper IDLE    the shaft runs down behind the figure to the ground line in every frame
+    void_spear GET_UP   already recorded: the planted spear holds the frame box top while the body rises
+
+The rows that stayed failed after that cross-check: doom_axe IDLE v01 and v02, shadow_blade BLOCK, IDLE
+and RUN, soul_reaper BLOCK, RUN and VICTORY, twin_fangs RUN, void_spear RUN. Nine of those ten are the
+RUN rows and the two holds whose weapon is not on the ground, which is the RUN distribution question the
+main agent asked for, not a planting question.

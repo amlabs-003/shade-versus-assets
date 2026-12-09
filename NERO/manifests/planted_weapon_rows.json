@@ -1,0 +1,31 @@
+{
+ "what": "The rows whose weapon is planted on the ground, named by hand. Not a derived flag and not a segmentation result.",
+ "how_named": "Each strip was looked at frame by frame on 2026-12-09 and the contact between the weapon and the ground line named in one line per row. Nothing here is computed: no weapon mask, no box, no threshold. The rows are listed because a planted weapon's contact with the ground is part of what a band centroid sees, so a band check on such a row measures the weapon's hold as well as the body, and the main agent ruled on 2026-12-09 that a fail on a planted row is unjudged rather than failed.",
+ "cost_of_being_wrong": "naming a row here retires its fail; a row named wrongly hides a real defect from the redraw list, so each reason states what touches the ground and in how many frames",
+ "rows": {
+  "anim_void_spear_IDLE_6x1024_v01.png": {
+   "family": "void_spear",
+   "animation": "IDLE",
+   "frames": 6,
+   "reason": "the spear's butt sits on the ground line at the left of the stance in all six frames, so the weapon is planted and its contact with the ground is inside what the band centroids see"
+  },
+  "anim_void_spear_BLOCK_4x1024_v01.png": {
+   "family": "void_spear",
+   "animation": "BLOCK",
+   "frames": 4,
+   "reason": "the spear is held in the guard with its butt on the ground line beside the left foot in all four frames, so the weapon is planted through the hold"
+  },
+  "anim_soul_reaper_IDLE_6x1024_v01.png": {
+   "family": "soul_reaper",
+   "animation": "IDLE",
+   "frames": 6,
+   "reason": "the scythe's shaft runs down behind the figure to the ground line in every frame and the butt is the lowest point of the weapon, so the weapon is planted"
+  },
+  "anim_void_spear_GET_UP_5x1024_v01.png": {
+   "family": "void_spear",
+   "animation": "GET_UP",
+   "frames": 5,
+   "reason": "already recorded in the governing manifest: the planted spear holds the frame box top while the body rises, the frame box moving 11 px net against the body box's 155 px"
+  }
+ }
+}

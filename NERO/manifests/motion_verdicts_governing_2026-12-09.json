@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the full silhouette with the weapon in it, on frames aligned by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked",
- "instrument_commit": "1087c469",
+ "instrument_commit": "115d12df",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -1496,14 +1496,22 @@
    "unjudged": []
   },
   "anim_soul_reaper_IDLE_6x1024_v01.png": {
-   "result": "fail",
+   "result": "unjudged",
+   "planted_weapon": {
+    "family": "soul_reaper",
+    "animation": "IDLE",
+    "frames": 6,
+    "reason": "the scythe's shaft runs down behind the figure to the ground line in every frame and the butt is the lowest point of the weapon, so the weapon is planted"
+   },
+   "reason_code": "planted_weapon",
    "family": "soul_reaper",
    "animation": "IDLE",
    "frames": 6,
    "class": "idle",
    "passes": false,
    "unjudged_checks": [
-    "shoulder"
+    "shoulder",
+    "planted_weapon"
    ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
@@ -1597,15 +1605,7 @@
    },
    "unjudged": [
     "shoulder"
-   ],
-   "main_decision": {
-    "on": "2026-12-09",
-    "at": "04:17 EET",
-    "by": "main",
-    "decision": "accepted, no redraw, reopenable",
-    "the_number": "hips 11.1 px against a 6.8 px limit, a smooth two-sided sway of 2, 1, 3, 8 and 11 px rather than a displaced frame; a one percent sway in an idle was judged acceptable",
-    "reopen_if": "the user ever says the idle looks dead"
-   }
+   ]
   },
   "anim_soul_reaper_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -2217,13 +2217,22 @@
    "unjudged": []
   },
   "anim_void_spear_BLOCK_4x1024_v01.png": {
-   "result": "fail",
+   "result": "unjudged",
+   "planted_weapon": {
+    "family": "void_spear",
+    "animation": "BLOCK",
+    "frames": 4,
+    "reason": "the spear is held in the guard with its butt on the ground line beside the left foot in all four frames, so the weapon is planted through the hold"
+   },
+   "reason_code": "planted_weapon",
    "family": "void_spear",
    "animation": "BLOCK",
    "frames": 4,
    "class": "block",
    "passes": false,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "planted_weapon"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -2437,12 +2446,22 @@
   },
   "anim_void_spear_GET_UP_5x1024_v01.png": {
    "result": "pass",
+   "planted_weapon": {
+    "family": "void_spear",
+    "animation": "GET_UP",
+    "frames": 5,
+    "reason": "already recorded in the governing manifest: the planted spear holds the frame box top while the body rises, the frame box moving 11 px net against the body box's 155 px"
+   },
+   "reason_code": null,
    "family": "void_spear",
    "animation": "GET_UP",
    "frames": 5,
    "class": "get_up",
    "passes": true,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "body_box",
+    "planted_weapon"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -2475,6 +2494,8 @@
     {
      "band": "body box",
      "kind": "box_reversals",
+     "unjudged": true,
+     "pass": null,
      "value": 1,
      "max": 1,
      "net_py": -191.5,
@@ -2489,12 +2510,13 @@
      "how": [
       "crown to sole on the figure axis"
      ],
-     "pass": true,
-     "reason": "a get-up is the mirror of a death: one direction up, one settle"
+     "reason": "the crown-and-sole series is not a measure that holds on the raw frames, so this count is recorded and not judged; unjudged is not a pass"
     }
    ],
    "class_limits": {},
-   "unjudged": []
+   "unjudged": [
+    "body_box"
+   ]
   },
   "anim_void_spear_HIT_3x1024_v01.png": {
    "result": "pass",
@@ -2561,7 +2583,14 @@
    "unjudged": []
   },
   "anim_void_spear_IDLE_6x1024_v01.png": {
-   "result": "fail",
+   "result": "unjudged",
+   "planted_weapon": {
+    "family": "void_spear",
+    "animation": "IDLE",
+    "frames": 6,
+    "reason": "the spear's butt sits on the ground line at the left of the stance in all six frames, so the weapon is planted and its contact with the ground is inside what the band centroids see"
+   },
+   "reason_code": "planted_weapon",
    "family": "void_spear",
    "animation": "IDLE",
    "frames": 6,
@@ -2569,7 +2598,8 @@
    "passes": false,
    "unjudged_checks": [
     "head",
-    "shoulder"
+    "shoulder",
+    "planted_weapon"
    ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
@@ -4730,14 +4760,15 @@
  },
  "summary": {
   "by_result": {
-   "fail": 13,
+   "fail": 10,
    "pass": 29,
+   "unjudged": 3,
    "unmeasurable": 64
   },
   "by_reason": {
    "no_frames": 64
   },
-  "passing_rows_with_an_unjudged_check": 6,
+  "passing_rows_with_an_unjudged_check": 7,
   "rows_accepted_by_user": 4,
   "accepted_by_user": [
    "anim_shadow_blade_RUN_8x1024_v01.png",
