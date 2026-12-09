@@ -1,0 +1,202 @@
+{
+ "family": "twin_fangs",
+ "anim": "IDLE",
+ "derived_from": "NERO/raws/twin_fangs/IDLE/01_raw.png",
+ "derived_from_sha256": "42735c1424d194a15b0e17999da1de00b02703bc825df7fe8b3a0b017ee771e5",
+ "keying": "distance key",
+ "frames": 6,
+ "method": "vertical scale about the sole line on a breathing curve, horizontal unchanged, per the IDLE section of BLOCK_DERIVATION.md",
+ "brace": [
+  [
+   1.0,
+   1.0
+  ],
+  [
+   1.0065,
+   1.0
+  ],
+  [
+   1.013,
+   1.0
+  ],
+  [
+   1.009,
+   1.0
+  ],
+  [
+   1.001,
+   1.0
+  ],
+  [
+   0.997,
+   1.0
+  ]
+ ],
+ "params": {
+  "compress": 0.02,
+  "drop": 0.03,
+  "widen": 0.015,
+  "arc": [
+   0.0,
+   0.5,
+   1.0,
+   0.69,
+   0.08,
+   0.0
+  ],
+  "hip_fraction": 0.45,
+  "ankle_fraction": 0.08
+ },
+ "scale": 0.5552,
+ "scale_from": "target_figure_height 804.0 / base figure height 1448",
+ "family_scale": 0.8138,
+ "figure_height_px": 1448,
+ "content_box_source": [
+  274,
+  97,
+  1406,
+  1544
+ ],
+ "baseline_px": 968,
+ "cells": [
+  {
+   "cell": 1,
+   "arc": 0.0,
+   "brace": [
+    1.0,
+    1.0
+   ],
+   "drop_px": 0.0,
+   "compress_px": 0.0,
+   "widen_fraction": 0.0,
+   "drop_out_px": 0.0,
+   "compress_out_px": 0.0,
+   "content_px": [
+    629,
+    804
+   ],
+   "paste": [
+    198,
+    165,
+    827,
+    969
+   ]
+  },
+  {
+   "cell": 2,
+   "arc": 0.5,
+   "brace": [
+    1.0065,
+    1.0
+   ],
+   "drop_px": 21.72,
+   "compress_px": 14.48,
+   "widen_fraction": 0.0,
+   "drop_out_px": 12.06,
+   "compress_out_px": 8.04,
+   "content_px": [
+    629,
+    809
+   ],
+   "paste": [
+    198,
+    160,
+    827,
+    969
+   ]
+  },
+  {
+   "cell": 3,
+   "arc": 1.0,
+   "brace": [
+    1.013,
+    1.0
+   ],
+   "drop_px": 43.44,
+   "compress_px": 28.96,
+   "widen_fraction": 0.0,
+   "drop_out_px": 24.12,
+   "compress_out_px": 16.08,
+   "content_px": [
+    629,
+    815
+   ],
+   "paste": [
+    198,
+    154,
+    827,
+    969
+   ]
+  },
+  {
+   "cell": 4,
+   "arc": 0.69,
+   "brace": [
+    1.009,
+    1.0
+   ],
+   "drop_px": 29.97,
+   "compress_px": 19.98,
+   "widen_fraction": 0.0,
+   "drop_out_px": 16.64,
+   "compress_out_px": 11.1,
+   "content_px": [
+    629,
+    811
+   ],
+   "paste": [
+    198,
+    158,
+    827,
+    969
+   ]
+  },
+  {
+   "cell": 5,
+   "arc": 0.08,
+   "brace": [
+    1.001,
+    1.0
+   ],
+   "drop_px": 3.48,
+   "compress_px": 2.32,
+   "widen_fraction": 0.0,
+   "drop_out_px": 1.93,
+   "compress_out_px": 1.29,
+   "content_px": [
+    629,
+    805
+   ],
+   "paste": [
+    198,
+    164,
+    827,
+    969
+   ]
+  },
+  {
+   "cell": 6,
+   "arc": 0.0,
+   "brace": [
+    0.997,
+    1.0
+   ],
+   "drop_px": 0.0,
+   "compress_px": 0.0,
+   "widen_fraction": 0.0,
+   "drop_out_px": 0.0,
+   "compress_out_px": 0.0,
+   "content_px": [
+    629,
+    802
+   ],
+   "paste": [
+    198,
+    167,
+    827,
+    969
+   ]
+  }
+ ],
+ "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run."
+}

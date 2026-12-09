@@ -244,8 +244,13 @@ def main():
             brace.append((float(v), float(hh)))
         if len(brace) != a.frames:
             raise SystemExit("refusing: %d brace entries for %d cells" % (len(brace), a.frames))
-        if max(v for v, _ in brace) > 1.0 or min(v for v, _ in brace) <= 0:
-            raise SystemExit("refusing: brace vertical scales must be between 0 and 1")
+        # An idle breathes above its base frame as well as settling below it, so on that class the
+        # vertical factor may pass 1. Every other hold only ever loads down. The ceiling is 5 percent
+        # because past that a breath reads as a hop rather than a breath.
+        _limit = 1.05 if a.anim.upper() == "IDLE" else 1.0
+        if max(v for v, _ in brace) > _limit or min(v for v, _ in brace) <= 0:
+            raise SystemExit("refusing: vertical scales must be above 0 and at most %.2f for %s"
+                             % (_limit, a.anim))
     arc = [float(x) for x in a.arc.split(",")]
     if len(arc) != a.frames:
         raise SystemExit("refusing: %d arc values for %d cells" % (len(arc), a.frames))
@@ -318,7 +323,10 @@ def main():
               "keying": how, "frames": a.frames,
               "method": ("three-segment vertical with the foot carried through, ramped widening "
                          "(RULED OUT by main 2026-12-09, do not deliver)" if a.ramped
-                         else "uniform whole-layer scale per BLOCK_DERIVATION.md"),
+                         else ("vertical scale about the sole line on a breathing curve, horizontal "
+                               "unchanged, per the IDLE section of BLOCK_DERIVATION.md"
+                               if a.anim.upper() == "IDLE"
+                               else "uniform whole-layer scale per BLOCK_DERIVATION.md")),
               "brace": brace,
               "params": {"compress": a.compress, "drop": a.drop, "widen": a.widen,
                          "arc": arc, "hip_fraction": a.hip_fraction,

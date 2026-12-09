@@ -99,3 +99,54 @@ Two further properties recorded from the same row, neither of them defects: a ba
 leaves the rear boot above the ground line in every cell, and that gap is constant to about a pixel across the
 cells, so it is the drawing's own brace rather than drift; and the sole series of a derived row cannot fail,
 because every cell pins the same lowest pixel to the baseline.
+
+## IDLE is derived, not drawn
+
+Main's ruling, 2026-12-09: every multi-frame IDLE is rejected, and an idle is one drawing with the cells
+derived from it. The reason is not quality. An idle is defined by not moving, and every newly drawn frame is
+a new pose, so six draws cannot produce near-stillness: twin_fangs IDLE came back with the stance swinging
+upright, crouch, upright, wide lunge, crouch, upright, which is the same failure as the BLOCK draws and no
+number of draws fixes it. The same tool does the work, `NERO/tools/derive_held_row.py`, with the vertical
+factor as the whole parameter.
+
+**What a breath is, in this method.** A vertical scale about the sole line, horizontal untouched. Everything
+rises a little and the feet not at all, and the chest rises more than the hips in absolute pixels for free:
+a point at 600 px above the sole moves 0.013 x 600 = 7.8 px at the peak while a point 40 px up moves 0.5 px.
+No ramp is needed and none is used, which also keeps the row inside the uniform-resample rule that ruled the
+knee-led warp out for BLOCK.
+
+**The curve.** Designed by assembly, not taken from main's suggestion:
+
+| cell | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| vertical factor | 1.0000 | 1.0065 | 1.0130 | 1.0090 | 1.0010 | 0.9970 |
+
+A cosine-eased inhale over two steps to a peak of 1.3 percent at cell 3, then a slower cosine-eased exhale
+over three steps to a shallow trough 0.3 percent below the base at cell 6, then a 0.3 percent step back to
+the base to close the loop. Inhale faster than exhale because that is how breathing goes, and the trough
+below the base so the exhale settles rather than stopping dead. Largest step 0.8 percent of figure height,
+6.4 px on an 804 px figure. The vertical factor may pass 1.0 on this class and on no other, bounded at 5
+percent, because past that a breath reads as a hop.
+
+**Measured on a method test, not a row.** twin_fangs IDLE drawing 1 of the rejected six, family scale from
+the manifest, six cells at `NERO/docs/evidence/2026-12-09_idle_method_test_twin_fangs.png`:
+
+- Sole series 968 in all six cells, exactly, because the vertical scale is anchored on the sole line and
+  the cell is pasted from the baseline.
+- The foot does not visibly stretch. The foot region, measured as the span from the sole to the row where
+  the far boot first appears beside the near one, is 55 px and reads 55 px in every cell: the peak adds
+  0.7 px to that span, below the resolution of the measure. Nothing to see at full size either.
+- The head rises 11 px at the peak and sits 2 px lower than the base at the trough. Absolute-window
+  centroids: chest band spread 1.3 px, head band 4.7 px, hips band 0.4 px over the six cells.
+
+**The instrument is not usable on this row as it stands, and it is recorded rather than tuned.** The idle
+verdict fails on hips, 41.4 px against a 13.8 limit, from a 40 px spike on cell 5 alone, and its own head
+check declares frame 5 weapon-contaminated. Nothing in the pixels moves 40 px: the torso band is flat to
+0.4 px, the shoulder band to 1 px, and fixed absolute windows give 0.4 px on the hips and 1.3 on the chest.
+The likely cause is that the band-relative measure defines its bands off a body box that is not stable frame
+to frame on a row whose only change is a one percent vertical scale, so one frame's box lands differently and
+carries its bands with it. The curve was not adjusted to satisfy it.
+
+**What the method can express.** One breath, at one amplitude, with the feet planted. It cannot express a
+weight shift, a head turn, a weapon settling or a change of stance, and it should not try: those are drawn
+rows, and a drawn idle is exactly the thing that came back with six stances.
