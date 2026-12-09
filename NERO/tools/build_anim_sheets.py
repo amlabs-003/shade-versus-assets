@@ -73,9 +73,14 @@ def load_rgba(path):
     im = Image.open(path).convert("RGBA")
     a = np.array(im)
     alpha = a[:, :, 3]
-    transparent = float((alpha < ALPHA_MIN).mean())
-    if transparent > 0.02 and alpha.max() > 200:
-        return a, "source alpha"
+    # Any non-opaque pixel means the image already carries its cut, and a second key is never run.
+    # The old test asked for more than 2 percent transparent pixels AND a bright alpha somewhere, so
+    # a frame whose figure is soft-glow (alpha never above 200) or whose cut is thin fell through and
+    # was keyed again. A second key reads the flattened RGB of an already-cut frame, sees the dark
+    # corner, and removes dark opaque content: the sword lane's head width went 133 raw to None after
+    # exactly that, and the same pass silently re-keyed every frame it drew tonight.
+    if (alpha < 255).any():
+        return a, "source alpha, not re-keyed"
     rgba, bg, how = key_out(np.array(im.convert("RGB")))
     return despill(rgba), how
 

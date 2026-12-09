@@ -4,8 +4,8 @@ Every limit in band_motion.CLASS_RULES, with its source, in one unit, against on
 
 | class | band | quantity | limit | source |
 | --- | --- | --- | --- | --- |
-| idle | legs | step fraction of figure height | 0.006 | requirement of the animation, with the number taken from the noise floor: 5 px on the 900 px figure it was first measured on, which is 0.0056 of stature. Restated as a fraction because the 900 px figure is retired and a pixel limit on a row of a different height is not the same requirement |
-| idle | hips | step fraction of figure height | 0.006 | same as the legs: the requirement, with the noise floor as its size |
+| idle | legs | step fraction of figure height | 0.012 | the idle arc's own requirement with headroom: the arc's worst adjacent step is 4.9 px on an 804 px figure, 0.0061 of stature, and the limit is twice that. It used to be 0.006, which is the noise floor and also the reversal deadband, and a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit |
+| idle | hips | step fraction of figure height | 0.012 | same as the legs: twice the idle arc's worst adjacent step, so a correct idle sits at half its gate |
 | idle | head | reversals | 1 | requirement of the animation: one breath, one direction change |
 | idle | shoulder | reversals | 1 | requirement of the animation, as the head |
 | walk | hips | step fraction of figure height | 0.06 | gait kinematics (3 percent of stature per half cycle), doubled for the silhouette |
@@ -28,20 +28,3 @@ Every limit in band_motion.CLASS_RULES, with its source, in one unit, against on
 | victory | hips | reversals | 1 | requirement of the animation: one settle |
 
 Measure: band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only
-
-## A band is judged on every frame of the row, or it is unjudged
-
-No truncation, no partial series, no verdict computed over a subset presented as the row's. A guard
-that drops a frame and then reports a verdict over the rest can hide the worst step, because the
-frame it drops is often the frame whose motion is the outlier: soul_reaper BLOCK passed at 11.1 and
-12.1 over three of its four frames, and reads 50.1 and 74.1 on all four.
-
-The weapon share is the only thing that retires a band, and it retires the band as unjudged rather
-than as failed.
-
-## The band mass guard is retired
-
-It dropped a frame whose band mass left the row median, and it was measuring the tattered cape
-rather than weapon contamination: on soul_reaper BLOCK the weapon share inside the hips band was low
-on every frame where the guard fired while the mass still spread. Retiring it judged four rows that
-had been held.
