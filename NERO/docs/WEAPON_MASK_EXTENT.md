@@ -178,3 +178,39 @@ either the fixture needs re-pinning against the current finder or the finder has
 one of those is settled the centroid and area gates cannot be trusted on any row. The extent
 measure is not exposed to that question in principle, because it is read off the mask that ships,
 but its reference numbers in this file should be re-taken at the same time.
+
+## State at 5364c0f8: the sweep re-run on the re-pinned case
+
+The map back is fixed and the case re-pinned, so the sweep was run again on both frames. Recorded in
+`NERO/manifests/weapon_mask_sweep_2026-12-10.json`, seventeen scales each, 0.9960 to 1.0040.
+
+Stated plainly first: the sweep still reports 16 of 17 scales failing on each frame, and that verdict
+is now dominated by the band centroids, not by the mask's position.
+
+What holds now: on frame 1 the centroid delta is 0.0 to 0.8 px at 15 of the 17 scales against a 2 px
+gate, where the multiplying map read 13 to 25 px. The mask lies on the artwork at every scale. The area
+delta is under 9.2 percent at 15 of 17 scales against the 10 percent gate.
+
+Frame 2 is the harder frame and the number says so: position holds at only 7 of 17 scales, at 0.0 to
+1.0 px where it holds, with ten scales moving the mask by more than 2 px. The two frames are the same
+artwork at 0.998 and at 0.999382, so a finder that is stable on one and not the other is still the
+open item the tool's own docstring describes: the flip is not monotone in scale. This is measured, not
+explained, and it is the first thing to look at before the case is used to certify anything again.
+
+What still fails, and it is not the map back:
+
+1. **The component choice flips at 1.0025 and 1.0030**, where the finder returns a 43,823 px mask that
+   takes the whole figure. That is the open item `3b5c4a54` named and did not solve: the ranking over
+   two masses of nearly equal score swaps them, and the fix belongs to the component choice, not to the
+   mapping.
+2. **The legs band centroid moves 4.2 to 4.9 px on frame 1 and up to 8.7 px on frame 2** against a 2 px
+   gate, and frame 2's hips band moves up to 6.1 px. The band centroids are read on the body silhouette,
+   which is the figure minus the weapon, so on a polearm that crosses the body they are chained to the
+   finder's own boundary rather than independent of it. The fixture's original 0.5 px hips figure was
+   taken with a mask that never touched the body at all, so it was stable for the wrong reason. Whether
+   a 2 px gate on a band centroid that is a difference of two masks is achievable at all is a question
+   for the instrument, and it is the next thing to settle here.
+
+Neither of these is a reason to distrust the mask's position any more. They are the two things the
+corrected mask made visible, and they are listed so the next person does not read "the sweep fails" as
+"the map back is still wrong".
