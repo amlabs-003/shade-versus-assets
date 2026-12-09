@@ -126,9 +126,17 @@ def anatomy(a, name=None, prefer="compact", anim="IDLE"):
     # one length scale for the whole finder, so every tolerance below is a fraction of the figure
     D = ndi.distance_transform_edt(fig)
     raw = head_box.find(a, prefer=prefer, anim=anim)
-    box, hc = raw["box"], np.array(raw["head_centre"], float)
+    box = raw.get("box")
     if box is None:
         raise Refuse(name, [0, 0, 0, 0], "no_head_box", "head_box.find refused: %s" % (raw.get("reasons"),))
+    # head_box.find does not refuse by returning None. It returns the box it found with `reasons` and
+    # `touches_body` beside it, so a box with a flag on it is a refusal and a refusal is not a
+    # measurement. This caller used to take the box and carry on, which is how a 23 by 20 px box got
+    # used as a head.
+    if raw.get("touches_body") or raw.get("reasons"):
+        raise Refuse(name, box, "head_box_refused",
+                     "head_box.find answered with a flag beside the box: %s" % (raw.get("reasons"),))
+    hc = np.array(raw["head_centre"], float)
 
     fit = fit_rod(fig, D, box, hc)
     if fit is None:
