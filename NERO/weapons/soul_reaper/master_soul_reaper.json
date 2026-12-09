@@ -1,15 +1,14 @@
 {
  "family": "soul_reaper",
  "kind": "family_master_candidate",
- "status": "block test 2, not accepted; do not derive rows from it",
+ "status": "FAILED, third block test. The weapon is not in the figure's hands and the figure has drifted. Nothing may derive from this drawing.",
  "taken_at": "2026-12-09",
- "what_this_is": "Second block test after foundation revised the block and regenerated the prompt set at c366077f, 7d8cfa4a and 678f0750. Drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with nothing attached, one send on a fresh page load, per NERO/docs/BLOCK_TEST_PROTOCOL.md.",
- "prompt_verified_before_send": "the composer read back 5282 characters and contained all five fragments checked: about ten backward-swept barbs, two crescent counter-blades, the ribbons that begin at the crown, the plain dark haft with no gold bronze or cream veining, and two dark chains with a dagger charm and a cross charm. Nothing attached.",
- "tier_one_check": "the tier-1 wording does not reduce the part count: it says tier 1 raises material, finish and restrained effect only and that construction must not change between tiers, and 'two dark chains' appears in both the weapon line and the identity lock. No 'one chain' anywhere.",
+ "what_this_is": "Third block test, after the framing sentence and the countable charm sentence landed at 26d68491. Drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with nothing attached, one send on a fresh page load.",
+ "prompt_verified_before_send": "the composer read back 5717 characters and contained all five fragments checked: the whole weapon inside the frame with clear space above and below, about ten backward-swept barbs, two crescent counter-blades, exactly two charms and no more, and the plain dark haft with no gold bronze or cream veining.",
  "attached": "nothing",
  "master": {
   "path": "NERO/weapons/soul_reaper/master_soul_reaper.png",
-  "sha256": "8ae092988d72d1f1d13342562e53f10db6d5adba249d77b309b05a94c56e0475",
+  "sha256": "bc28ab92c0db4727a74206a2680f58e12f87ceb2cf813e9058436c5b7eb0d4d3",
   "size": [
    1024,
    1024
@@ -17,37 +16,37 @@
   "mode": "RGBA"
  },
  "source_raw": {
-  "path": "NERO/raws/soul_reaper/MASTER/block_test2/01_raw.webp",
-  "sha256_webp": "110df8d9ff16129038c16745f20bd0cc79b7557f386a06e61e8782ae3e491830",
-  "bytes": 239634
+  "path": "NERO/raws/soul_reaper/MASTER/block_test3/01_raw.webp",
+  "sha256_webp": "2e01135d8a272259d232009cff0e4788f20fa8dd9bda9eee0053da7b380bc36c",
+  "bytes": 247852
  },
- "my_read_at_12x": {
-  "barbs": "yes. about ten long backward-swept barbs along the whole spine, longest near the crown, shortening toward the tip, the spine clean between them and nowhere bare for half its length",
-  "crown": "yes. jagged spiked crown with a red core, long thin spikes radiating past the spine, and two crescent counter-blades",
-  "ribbons": "yes. crimson ribbons begin at the crown and wrap the haft, hanging still",
-  "haft": "yes. plain dark haft, no gold, bronze or cream veining. The gold on this drawing is on the armour only",
-  "chains": "partly. two chains are present, one short loop at the crown and one long hanging chain, but only one charm hangs from them, a dagger with a crossguard. The block asks for a dagger charm and a cross charm; I see one charm, not two",
-  "glow": "yes. red core, red veining, bright red cutting edge, no violet, no purple, no aura"
+ "framing": "fixed. Alpha box x 210 to 697 and y 164 to 968, edge margins 210/326/164/55 px, clear of the 8 px floor. The crown is inside the frame with headroom.",
+ "weapon_ornament": {
+  "barbs": "yes, along the whole spine from the crown toward the tip",
+  "crown": "yes, long spikes past the spine with two crescent counter-blades and a red core",
+  "charms": "yes, exactly two: a dagger on one chain and a cross on the other, one charm per chain",
+  "ribbons": "yes, crimson ribbons hanging from the crown down the haft",
+  "ferrule": "yes, a spiked star ferrule at the butt",
+  "haft": "dark with no gold on it; the gold in the frame is on the armour only"
  },
  "defects": [
-  "framing: the crown's spikes run off the top of the canvas. The placed PNG's alpha box starts at y 0, so the weapon is clipped at the top edge and the master cannot be used as it stands",
-  "ornament: one charm where the block asks for two"
+  "the weapon is not gripped. The figure's hands are clasped at the waist holding nothing, and the scythe stands beside him as a separate object, which is the failure the prompt forbids in as many words. The frame gate reports 2 components, which is the figure and the detached weapon.",
+  "the figure has drifted: slimmer build, smaller pauldrons, a different skirt and a lighter silhouette than the accepted armour in the previous drawings. This is the character changing, not the weapon."
  ],
- "checks": "NERO/tools/master_check.py --frame NERO/weapons/soul_reaper/master_soul_reaper.png: PASS prompt set (640 full, 320 compact, 160 derived, limb_spec per family); PASS frame 1024x1024, 1 component, figure 199896 px, 19.1% of the canvas. The frame gate does not look at clipping against the canvas edge, which is why the clipping is recorded here by hand.",
+ "checks": "NERO/tools/master_check.py --frame: PASS prompt set; PASS frame 1024x1024 with edge margins 210/326/164/55 px clear of the 8 px floor; note 2 component(s), figure 143216 px, 13.7% of the canvas. The two components are the figure and the detached weapon; the gate notes components rather than failing on them, so this had to be caught by eye.",
  "placement": {
-  "body_height_px": 812,
+  "body_height_px": 804,
   "sole_row": 968,
   "baseline": 968,
   "centre_x": 512,
   "alpha_box": {
-   "x0": 167,
-   "x1": 712,
-   "y0": 0,
+   "x0": 210,
+   "x1": 697,
+   "y0": 164,
    "y1": 968
-  },
-  "note": "body fitted to 804 but measured 812; the alpha box y0 of 0 is the clipped crown spikes"
+  }
  },
- "prepared_with": "python3 NERO/tools/prep_master.py soul_reaper --raw NERO/raws/soul_reaper/MASTER/block_test2/01_raw.png",
- "previous": "The first block test drawing is kept at NERO/weapons/soul_reaper/master_soul_reaper_blocktest1.png; the pre-rewrite master at NERO/weapons/soul_reaper/master_soul_reaper_prev_victory.png",
- "prompt_thread": "https://www.meta.ai/prompt/849aadaf-fb48-4899-8a19-3d8d8d70f2df"
+ "prepared_with": "python3 NERO/tools/prep_master.py soul_reaper --raw NERO/raws/soul_reaper/MASTER/block_test3/01_raw.png",
+ "kept_beside": "master_soul_reaper_blocktest1.png (first block test), master_soul_reaper_blocktest2.png (second block test, good weapon, clipped crown), master_soul_reaper_prev_victory.png (pre-rewrite master)",
+ "prompt_thread": "https://www.meta.ai/prompt/36375722-1002-4b4f-bedb-4e1faf37fba4"
 }
