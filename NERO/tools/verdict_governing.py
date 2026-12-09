@@ -316,6 +316,18 @@ def _filler_shadowing(data):
     return out
 
 
+def _derived_without_mask(data):
+    """Derived rows whose record names a box mode but no weapon mask."""
+    out = []
+    for key in ROW_MODES:
+        row = data.get("rows", {}).get(key)
+        if not row:
+            continue
+        if row.get("box_mode") and not row.get("weapon_mask"):
+            out.append(key)
+    return out
+
+
 def _write(data):
     """Write the governing artifact, refusing any record that disagrees with the tree.
 
@@ -326,6 +338,11 @@ def _write(data):
     if bad:
         raise SystemExit("refusing to write %s: %d row(s) name a sheet that does not exist in the tree and "
                          "do not declare it absent: %s" % (OUT, len(bad), ", ".join(sorted(bad)[:8])))
+    maskless = _derived_without_mask(data)
+    if maskless:
+        raise SystemExit("refusing to write %s: %d derived row(s) name a box mode but no weapon mask, so a "
+                         "re-run cannot be shown to have asked the same question: %s"
+                         % (OUT, len(maskless), ", ".join(sorted(maskless)[:8])))
     shadow = _filler_shadowing(data)
     if shadow:
         raise SystemExit("refusing to write %s: %d row(s) say no_frames while the sheet is on disk: %s"
@@ -498,6 +515,12 @@ def main(families):
             # against the row's own box, so a wrong box passes it and this is the input it cannot verify
             "sheet_sha256": sheet_sha(p),
             "box_mode": v.get("box_mode"),
+            "weapon_mask": v.get("weapon_mask"),
+            "instrument": {"box_mode": v.get("box_mode"), "weapon_mask": v.get("weapon_mask"),
+                           "why_both": "the box mode and the weapon mask are two different questions and a "
+                                       "row can pass one and fail the other: twin_fangs IDLE passes at 0.6 px "
+                                       "in the row mask and fails at 31.5 px in the frame mask, so a re-run in "
+                                       "the default mode would write a failure that never happened"},
             "figure_box": {"recorded": v.get("box_mode") is not None,
                            "source": ("box_mode carried out of band_motion.judge(): " + str(v.get("box_mode"))
                                       if v.get("box_mode") else
