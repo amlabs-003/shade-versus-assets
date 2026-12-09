@@ -8,7 +8,7 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for SPECIAL_ATTACK: signature chain spin, the far blade thrown out and reeled back, with readable acceleration and a final pose, with the Twinblade (one hand on each short grip, the chain running between the two blades) kept in the hands through the whole row
+Animation context for SPECIAL_ATTACK: chain spin, the chain thrown out as the arc of the turn: about one and a half turns around the body, each loop a step behind the one ahead, the two blades leading at the outer end and the chain coming back round to them, the whole chain inside the frame and the lowest loop clear of the ground, with the Twinblade (one hand on each short grip, the chain running between the two blades) kept in the hands through the whole row
 
 PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon gathered. It ends finished at full reach, the arc complete, recovering to the guard. This frame is step 7 of 10, the "accelerate" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
