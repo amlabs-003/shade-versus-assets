@@ -1014,3 +1014,53 @@ and it is why the missing shin does not hold the sheet back.
 
 **What is still open on this form.** Nothing for the profile. The five-frame twin_fangs test stays unspent on Main's
 order until the sheet is placed, and the sheet is now placed.
+
+## Region read: NERO Base Form character sheet, draw 4, the rim stated as a side and it landed on that side
+
+Raw: `NERO/raws/forms/base/paste_c1e0121a/01_raw.webp`, served 1600x1600, 223624 bytes, sha256
+`0ef61fb5c2c26b20ef6dd100308484c55e6f2e295bc77a35bbed6b2ad02c02f2`. Prompt `NERO/prompts/forms/base.txt` at
+`09a80060`, file sha1 `311cf20c`, 4974 characters; as pasted, whitespace flattened, 4966 characters, sha1
+`c1e0121a25b6d5a311a5ed4abea92774a9afd2ec`, composer read back identical, one paste and one send on a fresh page,
+page `https://www.meta.ai/prompt/87ee060b-ddd7-4431-9a6c-c7b7588610d3`.
+
+The one sentence that changed since draw 3 is the rim and the collar lining: `09a80060` states them as the viewer's
+left and the viewer's right instead of near and far, because two consecutive draws had put the near-side red on
+opposite sides of a front-facing figure. Nothing else in the prompt moved.
+
+1. **The rim sentence landed, and it landed on the side the words name.** Read at the silhouette rather than in
+   clusters: the left edge of the figure is red on 862 rows and violet on 7, and the right edge is violet on 862 rows
+   and red on none. Counted by pixel, red is 12,576 on the left and 1,190 on the right, violet 430 on the left and
+   11,055 on the right. Draw 1 read red 9,709 left and violet 11,162 right on the same instrument, so draw 4 agrees
+   with draw 1 and with the block; draw 3 was the mirrored one, at violet 702 rows on the left edge and red 712 on the
+   right. This is the first prompt change on this form in three draws that can be shown to have moved the drawing.
+2. **The fan is still the wide one.** The widest ink extent in the top 30 percent of the figure is 881 px, 0.572 of
+   body height, which is draw 3's 0.572 to three decimals and well above draw 1's 0.482. The count is still four long
+   spikes per pauldron with the larger pauldron at the left of the image, so the count holds and the length and spread
+   do not. Nothing in the prompt states a spike length, so this is the block question the draw 3 read named, and it
+   did not change because nothing changed to change it.
+3. **The fracture web is still hotter than the approved sheet, and cooler than draw 3.** Warm pixels under one rule:
+   9,164 on draw 1, 22,993 on draw 3, 15,885 here. Hot yellow-white pixels: 1, 2,167, 580. Strict gold-range pixels: 2,
+   1,961, 908. The gold sentence is byte-identical across all three draws, so the heat is draw-to-draw spread, not a
+   sentence landing. Draw 4 sits between the approved sheet and draw 3 rather than on either.
+4. **No ground line.** The widest dark runs within 25 rows of the lowest ink are 103 and 102 columns, one under each
+   boot, they end together at row 1562 and there is white between them; nothing spans both feet. Draw 1 carried a
+   209-column run there, draw 3 a 95-column one.
+5. **Margins left 250, right 371, top 23, bottom 35.** The best top of the four front draws and 15 px above the 8 px
+   floor, with the most room on both sides of any of them. Nothing touches or crosses an edge.
+6. **The legs separate on this view, and by more than the floor.** At 0.88 of figure height the two legs are separate
+   ink runs at x 616 to 690 and x 922 to 983, a gap of 217 px, 14.12 percent of figure height; at 0.92, x 606 to 693
+   and x 906 to 994, 213 px, 13.79 percent. Draw 3 read 8.29 and 7.25 on the same rows. The knee-height row is not
+   quoted as a leg gap: at 0.70 it crosses the hanging skirt strips as well as both legs.
+7. **The one thing this draw introduced that nobody asked for: it is rendered, not flat.** The mid-tone share of the
+   figure is 0.237 against draw 3's 0.193 and draw 1's 0.148, with luminance standard deviation 125.6 and bright
+   speculars along the plate edges. The front prompt has no flat-light clause at all (there is no instance of "flat" in
+   `base.txt`), so this is not a sentence being disobeyed; it is the route choosing a rendered finish. It matters
+   because the side sheet now placed is flat, and two sheets of one form that disagree about light disagree about what
+   a cut-out limb looks like when it turns.
+8. **Verdict, as a recommendation.** The draw answers the question it was sent for: the rim is on the stated side and
+   the collar lining matches it, the hands are empty and plated, there is no ground line, the margins are the best of
+   the four, and the legs separate by more than twice the floor on this view. Against it, the fan is still wide, the
+   web is still hotter than the approved sheet, and the finish is rendered where the placed side sheet is flat. The
+   first two are block questions and belong to foundation; the third is a sentence the prompt does not have. On the
+   strength of the rim alone this is the best front draw so far, and I would not place it until the finish question is
+   settled, because placing it fixes a rendered front sheet against a flat side sheet.
