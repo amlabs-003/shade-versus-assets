@@ -72,3 +72,22 @@ A weapon that comes out carrying gold fracture veins is the model copying the ar
 `NERO/tools/prep_master.py` is the script that is actually run, kept in the repo rather than in a downloads
 folder so a documented build step cannot go missing. It takes the drawing it prepares from `--raw`, and the
 convention path is only the default, never an assumption about where a drawing was saved.
+
+## Filling the composer on the Muse route
+
+`form-input` with `mode=value` does not work on this editor. It reads back empty, falls back to its own
+keystroke re-entry, and leaves a duplicated tail: on the fourth block test that put the opening
+paragraph into the prompt twice and pushed the composer to 8118 characters against a 7248-character
+file. It was recorded at the time as the page restoring a draft. It was not.
+
+The supported way, found on the fifth block test:
+
+- Type with `mode=keystrokes`, in chunks of about 430 characters.
+- After every chunk, read the composer's innerText length and compare it to the expected cumulative
+  length. Abort if it disagrees; a partial chunk is recoverable because the composer holds an exact
+  prefix, so the next run continues from the length it actually reached.
+- Keep each bash call to about five chunks. Typing runs at roughly ten seconds a chunk, so a 8500
+  character prompt is two or three calls and one call of twenty will be killed at the time limit.
+- Clear with an empty `mode=value` fill and confirm the length reads zero before the first chunk.
+- A whole prompt of this size lands at exactly its file length. Anything else is a defect in the fill,
+  not a rounding difference, and the draw must not be sent.
