@@ -1,0 +1,24 @@
+{
+  "row": "soul_reaper MASTER t1",
+  "route": "muse meta.ai config-h, paste entry",
+  "prompt_commit": "35ca8910",
+  "prompt_chars_flattened": 10227,
+  "prompt_sha256_8": "9b5d2891",
+  "blockread": "READY, 15/15 regions agree",
+  "barb_wording_present": "every barb continuous with the blade's back edge and growing out of it; the white specular star flash lies on the blade surface as a highlight, never a burst, a hub or a starburst; the word 'radiating' is gone from the finish text",
+  "entry_method": "synthetic paste event through the editor's own paste handler; dispatchEvent returned false (consumed)",
+  "length_read_back": {
+    "expected": 10227,
+    "composer": 10227,
+    "identical": true,
+    "first_diff": 10227
+  },
+  "attachment": "none",
+  "session": "fresh page load, one send, no second attempt",
+  "sent_at": "2026-12-09T12:45:11+02:00",
+  "image": "1600x1600 webp from DOM src",
+  "gate": "PASS. No second object: the barbs are continuous with the blade's back edge in the alpha mask, which is the fix that was asked for. Edge margins 88/137/20/47 px (l/r/t/b), tight at top, not clipped.",
+  "specks": "3 specks outside the figure, 10 px at [626,236,631,238], 6 px at [404,1006,405,1009], 6 px at [695,113,697,116]; under the 200 px second-object floor and whitened in the clean copy, but a speck on the master is copied into every frame of the row",
+  "handedness_check": "PASS. body axis x 787.4, blade glow x 1072-1286 (214 px wide, 4171 px), reach left -284.6 right 498.6 -> blade right; block declares right.",
+  "prompt_set_gate_note": "master_check also printed FAIL prompt set on twinblade spec-hash mismatches (2cdc14ea34d2 vs ee0b21eaac45). That is outside this frame and belongs to foundation."
+}
