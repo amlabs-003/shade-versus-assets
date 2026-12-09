@@ -18,7 +18,7 @@ whether it can carry a specific weapon on its own.
    attached to the hand or the weapon. The prompt file itself is not edited.
 2. One send on a fresh page load, **nothing attached**. Never a second send in the same page session.
 3. Save the raw the moment it lands, under `NERO/raws/<family>/MASTER/block_test/`.
-4. Prepare with `python3 /downloads/prep_master.py <family>` and inspect at full size.
+4. Prepare with `python3 NERO/tools/prep_master.py <family>` and inspect at full size.
 5. Compare against the family reference under `NERO/reference/weapons/` at full size, and answer
    four questions yes or no, each with what differs:
 
