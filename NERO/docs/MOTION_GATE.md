@@ -546,3 +546,30 @@ DEATH on height not falling at all, shadow_blade JUMP because its bottom is pinn
 it never leaves the ground, then shadow_blade IDLE and void_spear IDLE for a weapon that glows when the
 rest of the family's does not. shadow_blade GET_UP is withdrawn from the list: its redraw rested on a
 centre number the assembler had flattened.
+
+## The weapon mask over-claims on soul_reaper, and the weapon-removed box is not fit for vertical questions, 2026-12-09 04:45
+
+The body box removes the weapon and keeps the largest connected component. On ten delivered sheets that
+component is a fragment rather than a body, and all ten are soul_reaper: BLOCK, DEATH, FALL, GET_UP, HIT,
+IDLE, JUMP, RUN, SPECIAL_ATTACK and VICTORY. Largest component as a share of the remaining body: JUMP 67.6
+percent, GET_UP 75.3, DEATH 86.3, BLOCK 86.3, VICTORY 87.3, SPECIAL_ATTACK 91.1, HIT 93.0, IDLE 93.9,
+FALL 95.9, RUN 97.1. Every other family reads 98 to 100 percent on one component.
+
+The cause is the weapon mask, not the key and not the drawing. On soul_reaper the finder returns a
+component larger than the body it is subtracted from: JUMP 217,665 weapon pixels against 62,400 body
+pixels, GET_UP 185,498 against 78,673, DEATH 201,967 against 96,689. For scale, void_spear's largest
+weapon mask is 79,786 px and shadow_blade's 72,265. The scythe's blade is long, curved and touches the arm
+and pauldron, and the dark plate merges into it, so the component runs from the blade into the figure.
+
+It does not decide verdicts on its own: 6 of the 19 failing rows are fragmented and 4 of the 23 passing
+rows are. But the ten rows judged through a fragment are exactly soul_reaper's ten, and its two passes,
+JUMP and GET_UP, are the two worst fragments in the library, so those two are the least trustworthy
+numbers in the table.
+
+Proposal, in the order it should be done. Repair the finder on soul_reaper so its component stops at the
+blade, checked against the frames rather than against a threshold. Then stop using a weapon-removed box
+for the vertical question at all: vertical extent comes from figure_head's crown and sole, which excludes
+the weapon by construction. The weapon mask stays for the weapon checks. A morphological close, if it is
+needed at all, is a second step and not the first.
+
+Band-based scoring is frozen until that re-run happens, and the re-run is one pass of 39 rows.
