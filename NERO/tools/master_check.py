@@ -82,12 +82,24 @@ def check_frame(rgb, alpha=None):
         margins = dict(left=int(xs.min()), right=int(w - 1 - xs.max()),
                        top=int(ys.min()), bottom=int(h - 1 - ys.max()))
         tight = {k: v for k, v in margins.items() if v < EDGE_MIN}
-        if tight:
+        clipped = {k: v for k, v in margins.items() if v == 0}
+        if clipped:
+            # Clipped is not tight, and the two fail for different reasons. A sheet whose ink reaches an edge
+            # has had pixels cut off, and no padding, rescale or reframe puts them back: the drawing is the
+            # stop, so the gate names it as clipped and does not offer a margin to fix.
             reasons.append(
-                "the drawing comes within %d px of the canvas edge on %s (margins %s, %d px required on "
-                "every side), so the weapon is clipped or nearly clipped and this cannot be a master. "
-                "Reframe with headroom above the highest point of the weapon and below the ferrule"
-                % (min(tight.values()), ", ".join(sorted(tight)), margins, EDGE_MIN))
+                "CLIPPED, not tight: the drawing reaches the %s edge of a %dx%d frame (margins %s). "
+                "Padding cannot restore pixels that were never drawn, so this is not a margin failure and "
+                "no fit will settle it: draw the weapon again with the whole of it inside the frame"
+                % (" and ".join(sorted(clipped)), w, h, margins))
+        elif tight:
+            # Tight is a prepped-frame property: the margin floor belongs to the frame that will ship, and a
+            # frame with a 1 to 7 px margin is a frame whose subject is too large for its canvas.
+            reasons.append(
+                "TIGHT on the prepped frame: the drawing comes within %d px of the canvas edge on %s "
+                "(margins %s, %d px required on every side). The floor is a property of the prepped frame, "
+                "not of the raw, so this one is settled by the fit: give the canvas more room or scale the "
+                "subject down" % (min(tight.values()), ", ".join(sorted(tight)), margins, EDGE_MIN))
         else:
             notes.append("edge margins %d/%d/%d/%d px (l/r/t/b), clear of the %d px floor"
                          % (margins["left"], margins["right"], margins["top"], margins["bottom"], EDGE_MIN))

@@ -785,6 +785,13 @@ A margin requirement measured on the raw therefore fails sheets that would deliv
 that is clipped as long as the clip happens to leave a column of white somewhere else. It belongs on the prepped
 frame.
 
+The gate now carries the split, so a reader does not have to hold it: a frame whose ink reaches an edge fails as
+**CLIPPED, not tight**, names the edge, and says that padding cannot restore pixels that were never drawn and no fit
+will settle it; a frame with a margin between 1 and 7 px fails as **TIGHT on the prepped frame** and says the fit is
+what settles it. Verified on the two real cases: draw 2's raw fails as CLIPPED on the top edge with margins
+485/485/0/37, draw 5's raw fails as TIGHT on 4 px at the top with margins 229/222/4/8, and the delivered
+`master_doom_axe.png` passes with 26/24/24/24.
+
 Run on draw 5, `prep_master` pads and fits: prepped margins left 245, right 331, top 350, bottom 55, all above the
 24 px floor. It gets there by scaling down from the 804 px body-height convention to a body height of **503 px**,
 63% of the convention, because the weapon alone is tall and narrow against a square canvas. So the floor holds, and
