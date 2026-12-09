@@ -18,6 +18,6 @@ border. The subject is lit so its edges stay clean against white, ready for a st
 no green screen and no dark backdrop, because green turns the black plate black-on-black and a
 dark key eats the shadowed face and the torso.
 
-Canvas: 1024x1024. The whole figure from the crown to the soles of both feet, and the whole weapon including its outermost point, sit inside the middle eighty percent of the canvas: at least 102 px of white margin on every one of the four sides, no part of the subject touching or crossing the edge. One subject only, nothing from another pose or another variant anywhere in the image.
+Canvas: 1024x1024. The whole figure from the crown to the soles of both feet, and the whole weapon including its outermost point, are inside the frame: no part of the subject touches or crosses an edge, because a draw clipped at an edge has lost pixels no fit can restore. One subject only, nothing from another pose or another variant anywhere in the image.
 
 Colour follows the family: red and ember orange with no green anywhere in the effect.

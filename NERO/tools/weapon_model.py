@@ -94,8 +94,11 @@ FAMILIES = {
         finish=("a black scythe blade with red veining and a bright red cutting edge along the inner curve, "
                 "a top edge carrying sparse long thin backward-swept barbs of clearly varying length, "
                 "larger ones with smaller ones between them, unevenly spaced with smooth stretches of bare "
-                "edge between them, the largest near the blade root and a group of long thin barbs "
-                "radiating around the white specular star flash at mid-blade, "
+                "edge between them, the largest near the blade root, and the barbs at mid-blade are the "
+                "same barbs as the rest of the top edge, every one of them continuous with the blade's back "
+                "edge and growing out of it, with the white specular star flash lying on the blade surface "
+                "as a highlight, never a burst, a hub or a starburst, and never separating any part of the "
+                "blade from the blade, "
                 "a four-pointed bright red star core at the blade root, the same star the pendants use, "
                 "one very long thin spike sweeping up and away from it, several short spikes round the core, "
                 "and two crescent counter-blades both on the left of the socket, one large hook below and "
@@ -215,16 +218,18 @@ def entry(fam_id):
 def canvas_clause():
     """The canvas sentence, in one place, because two generators carried two copies and they drifted.
 
-    "The subject fully inside it with generous margin" was in the prompt for the third soul_reaper draw and
-    that draw came back clipped at y 0 and y 1599 of 1600. Generous margin is not a quantity. This gives the
-    model a number to fail against: the subject inside the middle eighty percent of a 1024 px canvas, which
-    is 102 px of white margin on each side.
+    Two versions were tried before this one and both are recorded here so nobody re-adds them. "Generous
+    margin" was in the prompt for a draw that came back clipped at y 0 to y 1599 of 1600. A quantity
+    ("inside the middle eighty percent, at least 102 px of white margin") was in the prompt for the next
+    draw, which came back with margins of 18, 49, 13 and 16 px. Main's ruling: clipping is the only failure,
+    because a clipped draw has lost pixels that no fit can restore, while a tight draw is rescaled to the
+    body height and loses nothing. So this asks for nothing but the whole subject inside the frame and
+    nothing touching an edge.
     """
     return ("Canvas: 1024x1024. The whole figure from the crown to the soles of both feet, and the whole "
-            "weapon including its outermost point, sit inside the middle eighty percent of the canvas: at "
-            "least 102 px of white margin on every one of the four sides, no part of the subject touching or "
-            "crossing the edge. One subject only, nothing from another pose or another variant anywhere in "
-            "the image.")
+            "weapon including its outermost point, are inside the frame: no part of the subject touches or "
+            "crosses an edge, because a draw clipped at an edge has lost pixels no fit can restore. One "
+            "subject only, nothing from another pose or another variant anywhere in the image.")
 
 
 def framing_clause(fam_id):

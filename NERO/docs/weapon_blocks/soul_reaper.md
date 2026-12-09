@@ -77,7 +77,15 @@ Colour and glow:
 
 > The weapon is black and crimson red. The blade face is black with red veining, the cutting edge a
 > bright red to crimson gradient, the ribbons crimson, the chains and haft near-black. White appears only
-> as small specular star sparkles on the blade face and the crown. There is no violet, no purple, no
+> as small specular star sparkles on the blade face and the crown.
+
+**Every barb is continuous with the blade's back edge.** The barbs grow out of the back edge and are part of
+the same object; the white specular star at mid-blade is a highlight lying on the blade surface. It is never a
+burst, a hub or a starburst with spikes floating round it, and it never separates any part of the blade from
+the blade. Written after the e83924e5 draw, where the model made the flash a hub with spikes detached round it
+and its white bloom cut five barbs free of the blade: the alpha mask then held five separate objects, which
+would hang in the air in a sprite. The one-component rule is right and it caught this; this sentence is here so
+the wording stops inviting it. There is no violet, no purple, no
 > gold, no white metal rim, no aura, no background and no cast light.
 
 Ornament vocabulary, allowed: sparse backward-swept spine barbs of varying length, long thin crown spikes, two crescent
