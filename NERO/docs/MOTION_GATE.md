@@ -72,7 +72,7 @@ plate, so each requirement allows double the kinematic figure. That gives 6 perc
 | attack | hips, legs | worst step at most 25 percent of figure height | derived: a body-driven swing carries the hips that far |
 | death | hips, legs | at most 1 direction change | derived: down and still; travel size not gated |
 | get_up | hips, legs | at most 1 direction change | derived: one direction up |
-| jump | hips, legs | at most 2 direction changes | derived: up then down, plus the take-off and landing settle; travel size not gated |
+| jump | shape, both ends | first and last cells on the ground line, at least one cell clearly airborne, sole series rising to a single peak and returning | derived: a jump starts and ends on the ground; travel size not gated |
 | fall | direction and class | frame 1 is the highest cell, every following cell lower, last cell grounded, soles not pinned; the sole-line series is information and passes nothing | derived: one direction down, feet not planted |
 | hit | hips, legs | at most 1 direction change | derived: one displacement and a return |
 | block | hips, legs | worst step at most 3 percent, at most 1 reversal | derived: a hold with the feet planted |
