@@ -236,3 +236,42 @@ Class check, same day, on the other five rows in that file: twin_fangs IDLE name
 rather than a master, and the three rows naming `master_shadow_blade.png` and `master_twin_fangs.png` name masters
 that are still the family's masters. doom_axe IDLE names a raw, not the withdrawn doom_axe master. soul_reaper's is
 the only instance in the tree.
+## Region read: twinblade weapon master draw 1, the pair joined by a chain
+
+Raw `NERO/raws/twinblade/MASTER/paste_32e91c7b/01_raw.webp`, served 1600x1600, 205,074 bytes, sha256
+`1682a961563264e67fd4dd04de427c7d7a91dceb5cc2e1ae6d8913596afa201a`. Prompt
+`NERO/prompts/masters/master_twinblade.txt`, 1487 characters raw and 1479 flattened, sha1 `32e91c7b`, composer read
+back identical with an in-page SHA-1 match before one click, page
+`https://www.meta.ai/prompt/c85730ca-0054-417b-ab29-aa008c570773`. Read back before the paste: the only body words
+are inside the Never: prohibition.
+
+1. **Connectivity first, and it holds.** 235 components in total. The largest is 554,665 px and its box is x 378-1233,
+   y 119-1522, which spans both blades, both grips and the chain: it contains 17,681 px in the chain's sag region and
+   6,903 and 7,204 px where the chain meets the left and right grip. The chain is continuous, its links interlock, and
+   it ends in a ring at each grip, so the pair is one object and the chain runs its full length inside the frame.
+2. **What the other 234 components are.** Seven between 20 and 3000 px: 141, 115, 90, 86, 77, 54 and 27 px, all of
+   them glow wisps off the blade tips (y 103-265) and two flecks at the chain's attach points (y 848-855). The other
+   227 are under 20 px, anti-aliasing and glow fringe. None of them is a link, a blade or a tassel: the tassels are
+   part of the largest component.
+3. **Frame class TIGHT, judged on the object.** The drawn ink box is x 378-1233, y 119-1522, so margins are 378 left,
+   366 right, 103 top, 77 bottom and nothing is cut. The subject is 856 by 1420 px, aspect 0.603.
+4. **The object came back tall, not wide.** The brief calls for the pair in motion with the chain extended, and the
+   expectation was a frame wider than it is tall. This draw is a mirrored pair standing face to face with the chain
+   sagging between the grips, so its own box is taller than it is wide, and a canvas built from that box would be
+   about 636 by 1024, not wide. The cause is in the prompt, not the drawing: the composition clause says "upright and
+   centred" and the canvas clause says "1024x1024", and the model composed to those words. A wide canvas needs the
+   composition clause to ask for the spread.
+5. **The parts are all there.** Two black crescent kama with a bright blue-white inner edge, a hooked rear spur on
+   each, one glowing blue rune on each flat, purple-wrapped grips over a violet-blue core, a spiked star head weight
+   with a blue tassel at the butt of each, and dark interlocking links between them. No figure, no hands, no gold, no
+   red glow, no second weapon, no stray piece off the object.
+6. **One tension inside the prompt itself.** The positive clause asks for "purple-wrapped grips over a violet-blue
+   core" and the Never: clause forbids "red or violet glow". The draw has violet glow in both grip cores, which is
+   what the positive clause asked for. That is a prompt-text conflict for foundation to settle, not a drawing fault.
+
+**prep_weapon_master refuses this raw, and not for a drawn reason.** It keys with the 250-to-238 luminance ramp, and
+on that ramp 12 pixels at L = 248.0 reach the frame: 8 in row 0 at columns 580-591 and 4 in column 0 at rows 736-739,
+all of them 0.8% below white and invisible to the eye. Nothing below L = 245 comes within 77 px of any edge. So the
+tool reports CLIPPED on compression noise from the glow, while the drawn ink is 103 px from the top and 77 px from
+the bottom. The raw is not clipped and the tool's ramp is the thing to look at; that is foundation's call, and this
+lane will not widen the floor to make its own sheet pass.

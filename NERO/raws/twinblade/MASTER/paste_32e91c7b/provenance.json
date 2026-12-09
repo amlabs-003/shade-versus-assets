@@ -1,0 +1,15 @@
+{
+  "family": "twinblade",
+  "kind": "weapon-alone master draw, pair joined by a chain",
+  "page": "https://www.meta.ai/prompt/c85730ca-0054-417b-ab29-aa008c570773",
+  "prompt_file": "NERO/prompts/masters/master_twinblade.txt",
+  "prompt_chars_raw": 1487,
+  "prompt_chars_flat": 1479,
+  "prompt_sha1_flat": "32e91c7bbb1816559c15af81612649bc9b64ebdd",
+  "composer_readback": "identical, 1479/1479, in-page SHA-1 match before one click",
+  "raw_webp_bytes": 205074,
+  "raw_sha256_webp": "1682a961563264e67fd4dd04de427c7d7a91dceb5cc2e1ae6d8913596afa201a",
+  "served_size": [1600, 1600],
+  "served_host": "scontent.xx.fbcdn.net",
+  "prep_weapon_master": "refused: CLIPPED on 12 px at L=248.0 (row 0 cols 580-591, col 0 rows 736-739); no drawn ink below L=245 within 77 px of any edge"
+}
