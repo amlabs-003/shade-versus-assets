@@ -335,6 +335,14 @@ works, composition is the second feature the positive form has fixed and the met
 not, composition is not promptable on this route, and the answer is to crop and accept the pose, which is a
 different decision and worth knowing either way.
 
+**Composition as a shape was tried too, and it also over-delivered.** With the clause asking a subject height
+of 85 percent of the canvas, five draws delivered 99.94, 98.2, 96.9, 98.4 and then one clipped at both ends.
+The number moved the fraction by 1.7 points at best, and the ask of 85 was bought back by fifteen to twenty
+points every time. So the clause is now a calibrated offset rather than an aspiration: ask 65 and expect about
+85. The asked-for and the delivered number are both written in the family block, because an offset that lives
+only in someone's memory gets rediscovered as a mystery and then "fixed" by raising the ask, which is the
+mistake this section already records twice.
+
 ### A proportion is a number or it is nothing
 
 Two people looked at the 9b21ea3a blade at 2x and both said the barbs were in proportion. Measured on the masked back-edge crop they were 1.5, 1.9 and 2.1 blade widths against 0.33 to 0.55 in the reference. The eye reads a stout barb at low zoom because the crop scales the spike and the blade together and the mind compares the spike to the frame rather than to the blade.

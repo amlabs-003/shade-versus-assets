@@ -33,13 +33,30 @@ Identity test: one forearm gauntlet with two elbow horns and four crystal claws,
 - Horns at the elbow end: two, one taller at the upper right, one smaller at the upper left: read, "Crown or socket".
 - Claws at the fingertips: four, three sweeping down at different lengths plus one hooked claw: read, "Ferrule or butt". The left cluster overlaps, so the three there are counted by their tips and that count is UNSETTLED. The old block called this a pincer of two claws; that was wrong.
 - Seam pattern: long angular hexagonal outlines with thin branching cracks, UNSETTLED how many: read, "Blade or head".
-- Presentation of the claw hand (main's ruling, 2026-12-09): the hand is seen from the back of the hand with the
-  knuckles toward the viewer, and because the gauntlet is on the arm at the right of the image the hooked claw
-  springs from the outside edge, away from the body, with the three long claws hanging from the inner side.
-  Stated rather than left to the row order because four draws produced both arrangements depending on which arm
-  the weapon was on, and a mirrored hook is a different object rather than the same one seen from elsewhere:
-  the hook is a thumb, and a thumb is chirality. This also answers the anatomy error the fourth draw shows, a
-  right fist seen knuckles-on sitting on the figure's left arm, whose thumb comes out on the inner side.
+- Presentation of the claw hand (main's ruling, 2026-12-09, corrected the same hour): the hand is seen from
+  the back of the hand with the knuckles toward the viewer, and the hooked claw is the gauntlet's own blade
+  rather than a thumb, springing from the outer edge of the shell away from the body, with the three long claws
+  hanging from the inner side.
+
+  The first version of this clause could not be drawn and Muse said why: knuckles toward the viewer fixes the
+  thumb on the inner side, and the second half of the same sentence asked for it on the outer edge. Two facts
+  about one hand, contradicting each other, which is the near-and-far failure a third time. The resolution is
+  that the hook is not a thumb at all. It is the gauntlet's own blade springing from the shell, which is why the
+  reference can carry it on a sheet with no arm and no body on it, and once it is a blade on the shell the
+  hand's presentation stops deciding where it goes.
+
+  It is still stated rather than left to the row order, because four draws produced both arrangements depending
+  on which arm the weapon was on and a mirrored hook is a different object rather than the same one seen from
+  elsewhere.
+
+  The arm itself is stated once. It was in three places at once, the pose line, its own sentence, and inside
+  the presentation clause as a conditional "because it is the hand of the arm at the right of the image", and
+  the draw with the three statements went left where the draw with one went right. One plain statement, no
+  conditional restatement, and the presentation clause says nothing about which arm it is on.
+- Frame, asked for and delivered: the composition clause asks a subject height of 65 percent of the canvas.
+  Recorded with it as they come: 85 asked delivered 99.94, 98.2, 96.9 and 98.4 percent across four draws, then
+  a fifth clipped at both ends. The model over-delivers by fifteen to twenty points, so the ask is 65 to land
+  near 85, and the offset is written here so the next person does not rediscover it.
 - Far hand: carries no claw assembly. That is a ruling from main recorded below, not a fact read off the sheet, which shows one gauntlet on its own.
 
 ## The disagreement, and how it resolves

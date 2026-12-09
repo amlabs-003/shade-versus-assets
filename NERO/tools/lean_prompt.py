@@ -78,7 +78,7 @@ so the headroom is set by the tip and not by the crown, and the soles are the lo
 
 FAMILIES["war_claws"] = """NERO weapon showcase pose: War Claws, tier 1.
 
-Front-facing, full-body showcase pose of NERO wearing the War Claws on the arm at the right of the image, looking
+Front-facing, full-body showcase pose of NERO wearing the War Claws on one armoured forearm, looking
 toward the viewer. The whole figure from the crown to both soles, and the whole weapon including the elbow
 horns and the claw tips, are inside the frame together with clear margin on all four sides; nothing touches or
 crosses an edge. The armoured forearm is held forward with the hand closed into a fist so the claws read in
@@ -89,17 +89,17 @@ knuckled hand, dark navy-black plate with a cobalt-blue scale texture. Long angu
 glowing cyan seam run down the length of the shell, joined by thin branching cracks. At the elbow end two
 curved horns: a tall one at the upper right curving up and inward, and a smaller one at the upper left, both
 with glowing cyan edges. At the fingertip end, four claws of glowing cyan-white crystal. The gauntlet arm is the arm on the right of
-the image. The hand is seen from the back of the hand with the knuckles toward the viewer, and because it is the
-hand of the arm at the right of the image the hooked claw springs from the outside edge, away from the body,
-with the three long claws hanging from the inner side. The hooked claw curves up and inward like a thumb, and
-the three long claws are of different lengths. The other hand wears the
+the image. The hand is seen from the back of the hand with the knuckles toward the viewer, and the hooked claw is the
+gauntlet's own blade rather than a thumb, springing from the outer edge of the shell away from the body, with
+the three long claws hanging from the inner side. The hooked claw curves up and inward, and the three long
+claws are of different lengths. The other hand wears the
 same plain black plated gauntlet as the rest of the costume and carries no claw assembly.
 
 Colour: deep cobalt and near-black navy plate, cyan to teal glow in the seams, in the horn edges and in the
 claw crystal, the blue scale reading as surface colour and not as glow. No gold anywhere on the weapon, no red,
 no violet, no white metal rim, no aura and no smoke.
 
-The frame, stated as a shape: the subject's height, from the raised horn down to the soles, is about 85 percent
+The frame, stated as a shape: the subject's height, from the raised horn down to the soles, is about 65 percent
 of the canvas height, which leaves an empty white band above the horn and another below the soles, with white
 showing on all four sides and the whole weapon inside the picture.
 
