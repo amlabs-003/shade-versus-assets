@@ -1002,6 +1002,29 @@ The hair's violet underlayer is design, not light: the canonical base form carri
 the head. A literal family rotation repaints it red. Excluding it, 11,233 px lying above the collar line, keeps
 the hair right, and that exclusion is itself a spatial edit rather than a colour operation.
 
-So draw seven keeps its flipped light and the light is recorded here as a deviation: red centroid x 977.4 on the
-right of the axis and violet x 748.1 on the left, against the canonical's red left, violet right. It is not a
-master. The row on this draw is unaffected and stays as read above.
+So draw seven keeps its flipped light, and the light is recorded as a stated deviation on the master: red
+centroid x 977.4 on the right of the axis and violet x 748.1 on the left, against the canonical's red left,
+violet right. **Draw seven is the war_claws master with that deviation stated**, ruled by main on 2026-12-09.
+The reasoning: the row is a fact about the weapon's design and the light is a fact about the scene, and on a
+route where the row is a coin toss, the weapon right and the rim wrong is the better trade. The row on this draw
+is unaffected and stays as read above. How the deviation was judged is the size ladder at the end of this file.
+
+## How a master-size deviation is judged: the size ladder
+
+Ruled by main on 2026-12-09, out of the war_claws light, and it is the test for every future deviation rather
+than an argument each time.
+
+**A deviation that is visible at master size and gone at pack scale is a number and not a defect.** Measure it
+on the ladder, from the family's own pack scale upward, and record the smallest size at which it reads.
+
+The ladder as measured on the war_claws light, three figures side by side, one recipe on all three (red centroid
+right of its axis on draw seven, left on both accepted masters): plain at 1024 px per figure, findable at 512 px
+if you already know it is there, gone at 256 px and below. 256 px is pack scale.
+
+Why the instrument is a comparison and never a single master. A flip inside one family is self-consistent,
+because every frame of that family derives from the one master, so it can only ever read against another
+family. The pack-scale comparison is the right instrument for that reason, and a master looked at on its own
+cannot answer the question at all.
+
+Evidence: `NERO/docs/evidence/cmp_master1024.png`, `cmp_pack256.png`, and `cmp_series.png`, which is the same
+three at 512, 256, 128 and 96 px per figure from the top down, with nothing annotated.
