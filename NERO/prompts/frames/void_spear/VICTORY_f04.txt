@@ -8,6 +8,8 @@ full body from head to feet.
 
 Animation context for VICTORY: stable two-handed display, butt planted, with the Void Spear (both hands on the shaft at spaced positions; the full length stays visible) kept in the hands through the whole row
 
+PROGRESSION, and the pose above is one step inside it. The row starts standing, weapon lowered. It ends standing, weapon presented and held. This frame is step 4 of 6, the "hold" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
+
 POSE: hold.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=408 y=867, rear hand x=311 y=692, hands a forearm apart on the haft, haft +29.1 degrees from vertical; near arm: shoulder +79.3 raised forward, elbow 50.9 flexed; far arm: shoulder +79.3, elbow 50.9; hip 16.3 flexed, knee 22.7 flexed, head pitched +14.3; front foot 58 px ahead of the body centre line, back foot -58 px behind it, weight over the front foot; weapon head at x=442 px from the body centre line, y=928 px above the ground line, travelling +31 px horizontally and +6 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not

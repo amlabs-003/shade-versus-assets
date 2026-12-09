@@ -8,6 +8,8 @@ full body from head to feet.
 
 Animation context for RUN: scythe angled back over the shoulder, with the Soul Reaper (two-handed grip with proper hand spacing along the shaft) kept in the hands through the whole row
 
+PROGRESSION, and the pose above is one step inside it. The row starts the push off, weight leaving the back foot. It ends the same push off one stride later: the row is a loop. This frame is step 1 of 8, the "push off" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The row is a loop, so the last step leads back into the first.
+
 POSE: push off.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=276 y=593, rear hand x=221 y=401, hands a forearm apart on the haft, haft +16.0 degrees from vertical; near arm: shoulder +24.0 raised forward, elbow 48.0 flexed; far arm: shoulder +24.0, elbow 48.0; hip 17.0 flexed, knee 18.0 flexed, head pitched -1.0; front foot 36 px ahead of the body centre line, back foot -36 px behind it, weight over the front foot; weapon head at x=295 px from the body centre line, y=660 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
@@ -15,7 +17,7 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Soul Reaper, long-handled scythe with a clearly readable curved blade, straight dark shaft, two wrapped grip sections. Grip: two-handed, with proper hand spacing along the shaft.
+Weapon: the Soul Reaper, long-handled scythe with a clearly readable curved blade, straight dark shaft, two wrapped grip sections. Grip: two-handed, two-handed grip with proper hand spacing along the shaft.
 The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

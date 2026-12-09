@@ -6,7 +6,9 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for ATTACK_1: a direct two-handed thrust: the shaft drawn back on the family's own guard diagonal, both hands driving the blade forward at chest height through contact, the shaft flattening toward horizontal as the arms go out, the butt travelling back behind him as the tip goes out, never a swing and never a chop
+Animation context for ATTACK_1: direct thrust with full extension, contact and recovery, with the Void Spear (both hands on the shaft at spaced positions; the full length stays visible) kept in the hands through the whole row
+
+PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon wound back. It ends recovered to the guard after the contact. This frame is step 5 of 6, the "follow through" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: follow through.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=321 y=672, rear hand x=166 y=546, hands a forearm apart on the haft, haft +51.0 degrees from vertical; near arm: shoulder +105.1 raised forward, elbow 28.7 flexed; far arm: shoulder +105.1, elbow 28.7; hip 33.4 flexed, knee 45.8 flexed, head pitched +19.0; front foot 107 px ahead of the body centre line, back foot -98 px behind it, weight over the front foot; weapon head at x=375 px from the body centre line, y=716 px above the ground line, travelling +54 px horizontally and -14 px vertically from the previous frame.

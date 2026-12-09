@@ -6,9 +6,11 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for FALL: airborne with the Doom Axe held back and braced, ready to land in guard
+Animation context for FALL: a fall: off balance, airborne, dropping and the ground contact, the weapon still held and never left standing on the ground
 
-POSE: steady.
+PROGRESSION, and the pose above is one step inside it. The row starts upright and off balance, the ground still under the feet. It ends on the ground, down, with the row ending there. This frame is step 3 of 4, the "dropping" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The last frame is on the ground and the row does not return to standing: no frame after the body reaches the ground may be drawn standing, kneeling upright, rising, or back in the guard.
+
+POSE: dropping.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=308 y=678, rear hand x=244 y=489, hands a forearm apart on the haft, haft +18.7 degrees from vertical; near arm: shoulder +57.8 raised forward, elbow 86.9 flexed; far arm: shoulder +57.8, elbow 86.9; hip 29.1 flexed, knee 46.6 flexed, head pitched +10.9; front foot 79 px ahead of the body centre line, back foot -87 px behind it, weight over the back foot; weapon head at x=330 px from the body centre line, y=744 px above the ground line, travelling +31 px horizontally and +26 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
@@ -16,7 +18,7 @@ even if it looks good. Every frame in this row carries different numbers, so a r
 these prompts animates instead of repeating one pose.
 
 Weapon: the Doom Axe, one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon. Grip: two-handed, both hands on the haft for leverage.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

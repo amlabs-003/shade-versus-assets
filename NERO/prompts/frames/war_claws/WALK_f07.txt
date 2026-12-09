@@ -6,17 +6,19 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for WALK: short steps, claws held low and open
+Animation context for WALK: short steps, claws held low and open, with the War Claws (no handle: each assembly mounts to its hand and forearm, both hands move independently) kept in the hands through the whole row
 
-POSE: passing.
+PROGRESSION, and the pose above is one step inside it. The row starts the front foot planted at contact, weight arriving over it. It ends the same contact pose one stride later: the row is a loop. This frame is step 7 of 8, the "pass" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The row is a loop, so the last step leads back into the first.
+
+POSE: pass.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=102 y=608, rear hand x=43 y=417, hands a forearm apart on the haft, haft +17.3 degrees from vertical; near arm: shoulder +19.2 raised forward, elbow 79.2 flexed; far arm: shoulder +14.8, elbow 71.3; hip 15.2 flexed, knee 23.2 flexed, head pitched +4.3; front foot 53 px ahead of the body centre line, back foot -53 px behind it, weight over the front foot; weapon head at x=123 px from the body centre line, y=675 px above the ground line, travelling -21 px horizontally and -19 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the War Claws, matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers. Grip: no handle: each assembly mounts to its hand and forearm, both hands move independently.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+Weapon: the War Claws, matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers. Grip: two-handed, no handle: each assembly mounts to its hand and forearm, both hands move independently.
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

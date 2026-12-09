@@ -8,6 +8,8 @@ full body from head to feet.
 
 Animation context for IDLE: balanced spear-ready stance, shaft low across the body, both hands set, with the Void Spear (both hands on the shaft at spaced positions; the full length stays visible) kept in the hands through the whole row
 
+PROGRESSION, and the pose above is one step inside it. The row starts settled in the family's guard, weight even, weapon held. It ends the same pose it started in: the row is a loop and one breath goes out and comes back. This frame is step 2 of 6, the "breathe in" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The row is a loop, so the last step leads back into the first.
+
 POSE: breathe in.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=231 y=778, rear hand x=125 y=608, hands a forearm apart on the haft, haft +31.9 degrees from vertical; near arm: shoulder +15.0 raised forward, elbow 94.1 flexed; far arm: shoulder +15.0, elbow 94.1; hip 10.1 flexed, knee 13.7 flexed, head pitched +6.1; front foot 45 px ahead of the body centre line, back foot -45 px behind it, weight over the front foot; weapon head at x=268 px from the body centre line, y=837 px above the ground line, travelling +16 px horizontally and +44 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not

@@ -8,6 +8,8 @@ full body from head to feet.
 
 Animation context for WALK: shaft carried level, butt clear of the ground, with the Void Spear (both hands on the shaft at spaced positions; the full length stays visible) kept in the hands through the whole row
 
+PROGRESSION, and the pose above is one step inside it. The row starts the front foot planted at contact, weight arriving over it. It ends the same contact pose one stride later: the row is a loop. This frame is step 5 of 8, the "contact" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The row is a loop, so the last step leads back into the first.
+
 POSE: contact.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=439 y=784, rear hand x=346 y=607, hands a forearm apart on the haft, haft +27.8 degrees from vertical; near arm: shoulder +31.7 raised forward, elbow 101.5 flexed; far arm: shoulder +31.7, elbow 101.5; hip 27.7 flexed, knee 43.6 flexed, head pitched +10.9; front foot 123 px ahead of the body centre line, back foot -123 px behind it, weight over the front foot; weapon head at x=472 px from the body centre line, y=846 px above the ground line, travelling +12 px horizontally and +14 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not

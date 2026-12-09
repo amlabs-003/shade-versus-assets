@@ -105,6 +105,15 @@ CTX = {
 
 
 def main():
+    # Superseded 2026-12-09: every prompt now carries a progression block stating where the row starts,
+    # where it ends and which step of it this frame is, and Muse was inventing the arc without it. This
+    # builder would write the older shape, so it delegates: the family is written by
+    # build_family_prompts.py, which keeps the files already here and writes only what is missing.
+    import build_family_prompts
+    return build_family_prompts.main([FAMILY])
+
+
+def _unused():
     if not limb_spec.has_stance(FAMILY):
         raise SystemExit(f"{FAMILY} has no recorded stance, so it has no numbers to write prompts from. "
                          f"Record its stance in NERO/manifests/stance_manifest.json first.")

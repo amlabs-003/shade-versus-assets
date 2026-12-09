@@ -6,9 +6,11 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for IDLE: head resting low in front: both hands on the haft at waist height, the haft running down and forward from the hands, the block head near the ground in front of the lead foot, head level, one haft, one head
+Animation context for IDLE: grounded heavy stance, head resting low, both hands set, with the War Hammer (both hands on the haft with leverage-appropriate spacing) kept in the hands through the whole row
 
-POSE: shoulder settle.
+PROGRESSION, and the pose above is one step inside it. The row starts settled in the family's guard, weight even, weapon held. It ends the same pose it started in: the row is a loop and one breath goes out and comes back. This frame is step 5 of 6, the "settle back" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The row is a loop, so the last step leads back into the first.
+
+POSE: settle back.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=33 y=388, rear hand x=-37 y=575, hands a forearm apart on the haft, haft +159.5 degrees from vertical; near arm: shoulder +17.9 raised forward, elbow 98.8 flexed; far arm: shoulder +17.9, elbow 98.8; hip 11.9 flexed, knee 16.4 flexed, head pitched +7.9; front foot 49 px ahead of the body centre line, back foot -49 px behind it, weight over the front foot; weapon head at x=143 px from the body centre line, y=94 px above the ground line, travelling +31 px horizontally and +21 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
@@ -16,7 +18,7 @@ even if it looks good. Every frame in this row carries different numbers, so a r
 these prompts animates instead of repeating one pose.
 
 Weapon: the War Hammer, heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections. Grip: two-handed, both hands on the haft with leverage-appropriate spacing.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

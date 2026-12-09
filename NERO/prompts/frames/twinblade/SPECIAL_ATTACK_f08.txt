@@ -6,9 +6,11 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for SPECIAL_ATTACK: signature spin sequence with readable acceleration and a final pose
+Animation context for SPECIAL_ATTACK: signature spin sequence with readable acceleration and a final pose, with the Twinblade (both hands on the central grip, both ends connected and visible) kept in the hands through the whole row
 
-POSE: impact.
+PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon gathered. It ends finished at full reach, the arc complete, recovering to the guard. This frame is step 8 of 10, the "contact" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
+
+POSE: contact.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=393 y=872, rear hand x=274 y=711, hands a forearm apart on the haft, haft +36.4 degrees from vertical; near arm: shoulder +114.4 raised forward, elbow 27.6 flexed; far arm: shoulder +114.4, elbow 27.6; hip 41.4 flexed, knee 55.5 flexed, head pitched +23.0; front foot 140 px ahead of the body centre line, back foot -131 px behind it, weight over the front foot; weapon head at x=435 px from the body centre line, y=928 px above the ground line, travelling +37 px horizontally and +0 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
@@ -16,7 +18,7 @@ even if it looks good. Every frame in this row carries different numbers, so a r
 these prompts animates instead of repeating one pose.
 
 Weapon: the Twinblade, one connected double-ended weapon, two identical straight blades joined by a central wrapped grip. Grip: two-handed, both hands on the central grip, both ends connected and visible.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

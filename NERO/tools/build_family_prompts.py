@@ -84,6 +84,61 @@ GENERIC = {
 }
 
 
+# Every row that has a direction of travel states it: where the row starts, where it ends, and which
+# step of the progression this frame is. Muse was drawing poses that belong to the animation instead of
+# a progression through it, and a prompt that describes one pose per frame lets it invent the arc.
+# shadow_blade FALL came back as variations on one grounded stance, shadow_blade DEATH dipped to a kneel
+# on frame 4 and stood back up on 5 and 6, and soul_reaper DEATH bounced inside its settle.
+PROGRESSION = {
+    "IDLE": ("settled in the family's guard, weight even, weapon held",
+             "the same pose it started in: the row is a loop and one breath goes out and comes back",
+             "loop"),
+    "WALK": ("the front foot planted at contact, weight arriving over it",
+             "the same contact pose one stride later: the row is a loop", "loop"),
+    "RUN": ("the push off, weight leaving the back foot",
+             "the same push off one stride later: the row is a loop", "loop"),
+    "BLOCK": ("settled behind the weapon, not yet loaded",
+             "braced under the full weight of the blow, held, with no rebound", None),
+    "HIT": ("standing in the guard, untouched",
+             "back in the guard after one displacement, settled", None),
+    "ATTACK_1": ("standing in the guard, weapon wound back",
+                 "recovered to the guard after the contact", None),
+    "ATTACK_2": ("standing in the guard, weapon across the body",
+                 "recovered to the guard after the second arc", None),
+    "SPECIAL_ATTACK": ("standing in the guard, weapon gathered",
+                       "finished at full reach, the arc complete, recovering to the guard", None),
+    "JUMP": ("standing, knees loading for the launch",
+             "landed and standing again: a jump returns to the ground it left", None),
+    "FALL": ("upright and off balance, the ground still under the feet",
+             "on the ground, down, with the row ending there", "ground"),
+    "GET_UP": ("on the ground, down",
+               "standing in the family's guard", None),
+    "DEATH": ("standing, the blow not yet landed",
+              "on the ground, settled, and the row ends there", "ground"),
+    "VICTORY": ("standing, weapon lowered",
+                "standing, weapon presented and held", None),
+}
+
+GROUND_RULE = ("The last frame is on the ground and the row does not return to standing: no frame after "
+               "the body reaches the ground may be drawn standing, kneeling upright, rising, or back in "
+               "the guard.")
+
+
+def progression(anim, i, frames):
+    start, end, kind = PROGRESSION[anim]
+    text = ("PROGRESSION, and the pose above is one step inside it. The row starts %s. It ends %s. This "
+            "frame is step %d of %d, the \"%s\" step, and the figure has to read as having moved on from "
+            "the step before it and not yet arrived at the step after it. A row is a progression through "
+            "these states, not a set of variations on the start pose: a frame that repeats the start pose "
+            "with small changes is the defect this row is judged on." % (start, end, i + 1, frames,
+                                                                        PHASES[anim][i]))
+    if kind == "ground":
+        text += " " + GROUND_RULE
+    if kind == "loop":
+        text += " The row is a loop, so the last step leads back into the first."
+    return text
+
+
 def required_rows():
     """(family, animation, frames) for every row the brief requires."""
     out, cur = [], None
@@ -115,7 +170,7 @@ def write_family(family, rows):
         assert len(phases) == frames, (anim, len(phases), frames)
         for i in range(frames):
             p = os.path.join(PROMPTS, family, "%s_f%02d.txt" % (anim, i + 1))
-            if os.path.exists(p):
+            if os.path.exists(p) and "--rewrite" not in sys.argv:
                 skipped += 1
                 continue
             spec = limb_spec.frame_spec(anim, frames, family, i)
@@ -129,6 +184,8 @@ pose anywhere in the image, no border or frame lines. Strict 2D side view, chara
 full body from head to feet.
 
 Animation context for {anim}: {context(fam, anim)}
+
+{progression(anim, i, frames)}
 
 POSE: {phases[i]}.
 {limb}

@@ -6,7 +6,9 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for BLOCK: a planted two-handed block: the shaft carried across the body at chest height, the blade end out and the butt low behind him, the weight sunk over the back foot, no step and no swing, the shaft angle held nearly constant while the body takes the load
+Animation context for BLOCK: plausible shaft guard, both hands spaced, head angled to deflect, with the Void Spear (both hands on the shaft at spaced positions; the full length stays visible) kept in the hands through the whole row
+
+PROGRESSION, and the pose above is one step inside it. The row starts settled behind the weapon, not yet loaded. It ends braced under the full weight of the blow, held, with no rebound. This frame is step 1 of 4, the "settle" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: settle.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=389 y=615, rear hand x=314 y=430, hands a forearm apart on the haft, haft +22.0 degrees from vertical; near arm: shoulder +44.0 raised forward, elbow 68.0 flexed; far arm: shoulder +44.0, elbow 68.0; hip 11.0 flexed, knee 17.0 flexed, head pitched -1.0; front foot 54 px ahead of the body centre line, back foot -54 px behind it, weight over the front foot; weapon head at x=415 px from the body centre line, y=680 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.

@@ -8,6 +8,8 @@ full body from head to feet.
 
 Animation context for VICTORY: stable display of the full scythe, butt planted, with the Soul Reaper (two-handed grip with proper hand spacing along the shaft) kept in the hands through the whole row
 
+PROGRESSION, and the pose above is one step inside it. The row starts standing, weapon lowered. It ends standing, weapon presented and held. This frame is step 6 of 6, the "settle" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
+
 POSE: settle.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=435 y=869, rear hand x=328 y=700, hands a forearm apart on the haft, haft +32.2 degrees from vertical; near arm: shoulder +91.1 raised forward, elbow 42.8 flexed; far arm: shoulder +91.1, elbow 42.8; hip 18.0 flexed, knee 24.8 flexed, head pitched +16.0; front foot 61 px ahead of the body centre line, back foot -61 px behind it, weight over the front foot; weapon head at x=472 px from the body centre line, y=928 px above the ground line, travelling +11 px horizontally and +0 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
@@ -15,7 +17,7 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the Soul Reaper, long-handled scythe with a clearly readable curved blade, straight dark shaft, two wrapped grip sections. Grip: two-handed, with proper hand spacing along the shaft.
+Weapon: the Soul Reaper, long-handled scythe with a clearly readable curved blade, straight dark shaft, two wrapped grip sections. Grip: two-handed, two-handed grip with proper hand spacing along the shaft.
 The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never

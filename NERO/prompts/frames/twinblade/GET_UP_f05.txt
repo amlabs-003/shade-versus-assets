@@ -6,9 +6,11 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for GET_UP: push up from one knee with the Twinblade planted as a support
+Animation context for GET_UP: rising from the ground: the push up, the knee under the body, the rise and the finish standing in the family's guard
 
-POSE: stand in guard.
+PROGRESSION, and the pose above is one step inside it. The row starts on the ground, down. It ends standing in the family's guard. This frame is step 5 of 5, the "standing" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
+
+POSE: standing.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=448 y=705, rear hand x=380 y=517, hands a forearm apart on the haft, haft +20.0 degrees from vertical; near arm: shoulder +72.0 raised forward, elbow 48.0 flexed; far arm: shoulder +72.0, elbow 48.0; hip 9.0 flexed, knee 15.0 flexed, head pitched -1.0; front foot 44 px ahead of the body centre line, back foot -44 px behind it, weight over the front foot; weapon head at x=472 px from the body centre line, y=771 px above the ground line, travelling +35 px horizontally and +56 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
@@ -16,7 +18,7 @@ even if it looks good. Every frame in this row carries different numbers, so a r
 these prompts animates instead of repeating one pose.
 
 Weapon: the Twinblade, one connected double-ended weapon, two identical straight blades joined by a central wrapped grip. Grip: two-handed, both hands on the central grip, both ends connected and visible.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

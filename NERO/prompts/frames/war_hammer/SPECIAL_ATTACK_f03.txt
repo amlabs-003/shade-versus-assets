@@ -6,7 +6,9 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for SPECIAL_ATTACK: two-handed guard: lead hand under the head, rear hand further along the same haft line toward the butt, hands about a forearm apart, head above shoulder height, edge forward
+Animation context for SPECIAL_ATTACK: charged heavy strike with ground impact and shockwave, with the War Hammer (both hands on the haft with leverage-appropriate spacing) kept in the hands through the whole row
+
+PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon gathered. It ends finished at full reach, the arc complete, recovering to the guard. This frame is step 3 of 10, the "charge peak" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: charge peak.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=96 y=703, rear hand x=112 y=504, hands a forearm apart on the haft, haft -4.5 degrees from vertical; near arm: shoulder +16.7 raised forward, elbow 101.4 flexed; far arm: shoulder +16.7, elbow 101.4; hip 6.1 flexed, knee 12.8 flexed, head pitched -8.2; front foot 28 px ahead of the body centre line, back foot -27 px behind it, weight over the front foot; weapon head at x=91 px from the body centre line, y=773 px above the ground line, travelling -43 px horizontally and -19 px vertically from the previous frame.
@@ -16,7 +18,7 @@ even if it looks good. Every frame in this row carries different numbers, so a r
 these prompts animates instead of repeating one pose.
 
 Weapon: the War Hammer, heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections. Grip: two-handed, both hands on the haft with leverage-appropriate spacing.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

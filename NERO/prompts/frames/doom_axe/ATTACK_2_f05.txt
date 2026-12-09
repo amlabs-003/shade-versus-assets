@@ -6,7 +6,9 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for ATTACK_2: two-handed guard: lead hand under the head, rear hand further along the same haft line toward the butt, hands about a forearm apart, head above shoulder height, edge forward
+Animation context for ATTACK_2: horizontal cleave with a distinct arc and body movement, with the Doom Axe (both hands on the haft for leverage) kept in the hands through the whole row
+
+PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon across the body. It ends recovered to the guard after the second arc. This frame is step 5 of 8, the "peak" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: peak.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=286 y=794, rear hand x=188 y=619, hands a forearm apart on the haft, haft +29.2 degrees from vertical; near arm: shoulder +81.9 raised forward, elbow 57.3 flexed; far arm: shoulder +81.9, elbow 57.3; hip 27.7 flexed, knee 38.0 flexed, head pitched +12.7; front foot 93 px ahead of the body centre line, back foot -87 px behind it, weight over the front foot; weapon head at x=320 px from the body centre line, y=855 px above the ground line, travelling +89 px horizontally and +43 px vertically from the previous frame.
@@ -16,7 +18,7 @@ even if it looks good. Every frame in this row carries different numbers, so a r
 these prompts animates instead of repeating one pose.
 
 Weapon: the Doom Axe, one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon. Grip: two-handed, both hands on the haft for leverage.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

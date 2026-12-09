@@ -6,9 +6,11 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for GET_UP: push up from one knee with the Doom Axe planted as a support
+Animation context for GET_UP: rising from the ground: the push up, the knee under the body, the rise and the finish standing in the family's guard
 
-POSE: push.
+PROGRESSION, and the pose above is one step inside it. The row starts on the ground, down. It ends standing in the family's guard. This frame is step 3 of 5, the "knee under" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
+
+POSE: knee under.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=237 y=563, rear hand x=212 y=365, hands a forearm apart on the haft, haft +7.2 degrees from vertical; near arm: shoulder +47.3 raised forward, elbow 68.4 flexed; far arm: shoulder +47.3, elbow 68.4; hip 18.8 flexed, knee 35.0 flexed, head pitched +5.0; front foot 52 px ahead of the body centre line, back foot -52 px behind it, weight over the front foot; weapon head at x=246 px from the body centre line, y=632 px above the ground line, travelling +53 px horizontally and +56 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
@@ -16,7 +18,7 @@ even if it looks good. Every frame in this row carries different numbers, so a r
 these prompts animates instead of repeating one pose.
 
 Weapon: the Doom Axe, one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon. Grip: two-handed, both hands on the haft for leverage.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

@@ -6,17 +6,19 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for FALL: airborne with both claws pulled back and open, ready to rake on landing
+Animation context for FALL: a fall: off balance, airborne, dropping and the ground contact, the weapon still held and never left standing on the ground
 
-POSE: spread.
+PROGRESSION, and the pose above is one step inside it. The row starts upright and off balance, the ground still under the feet. It ends on the ground, down, with the row ending there. This frame is step 2 of 4, the "airborne" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The last frame is on the ground and the row does not return to standing: no frame after the body reaches the ground may be drawn standing, kneeling upright, rising, or back in the guard.
+
+POSE: airborne.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=140 y=557, rear hand x=85 y=365, hands a forearm apart on the haft, haft +15.9 degrees from vertical; near arm: shoulder +53.4 raised forward, elbow 81.6 flexed; far arm: shoulder +61.4, elbow 91.2; hip 26.2 flexed, knee 42.1 flexed, head pitched +8.7; front foot 73 px ahead of the body centre line, back foot -80 px behind it, weight over the back foot; weapon head at x=159 px from the body centre line, y=624 px above the ground line, travelling +30 px horizontally and +24 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the War Claws, matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers. Grip: no handle: each assembly mounts to its hand and forearm, both hands move independently.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+Weapon: the War Claws, matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers. Grip: two-handed, no handle: each assembly mounts to its hand and forearm, both hands move independently.
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

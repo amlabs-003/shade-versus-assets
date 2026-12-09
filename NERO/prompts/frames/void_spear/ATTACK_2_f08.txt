@@ -6,7 +6,9 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for ATTACK_2: a thrust that converts into a sweep: the shaft drawn back and across the body, a forward drive at chest height, then the blade carries down and through at waist height before the recovery
+Animation context for ATTACK_2: thrust that converts into a sweep, with the Void Spear (both hands on the shaft at spaced positions; the full length stays visible) kept in the hands through the whole row
+
+PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon across the body. It ends recovered to the guard after the second arc. This frame is step 8 of 8, the "recover" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: recover.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=345 y=585, rear hand x=192 y=456, hands a forearm apart on the haft, haft +50.0 degrees from vertical; near arm: shoulder +122.0 raised forward, elbow 28.0 flexed; far arm: shoulder +122.0, elbow 28.0; hip 42.0 flexed, knee 55.0 flexed, head pitched +25.0; front foot 134 px ahead of the body centre line, back foot -124 px behind it, weight over the front foot; weapon head at x=399 px from the body centre line, y=630 px above the ground line, travelling +15 px horizontally and -6 px vertically from the previous frame.

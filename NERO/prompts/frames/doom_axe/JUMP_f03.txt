@@ -6,7 +6,9 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for JUMP: crouch with the Doom Axe pulled in close, then launch keeping the far end clear of the ground
+Animation context for JUMP: a jump: the crouch, the launch, the rise, the apex, the way down and the landing, the weapon carried so it never crosses the face or the legs
+
+PROGRESSION, and the pose above is one step inside it. The row starts standing, knees loading for the launch. It ends landed and standing again: a jump returns to the ground it left. This frame is step 3 of 6, the "rise" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: rise.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=224 y=615, rear hand x=211 y=415, hands a forearm apart on the haft, haft +3.6 degrees from vertical; near arm: shoulder +39.7 raised forward, elbow 75.0 flexed; far arm: shoulder +39.7, elbow 75.0; hip 27.5 flexed, knee 39.6 flexed, head pitched +1.8; front foot 56 px ahead of the body centre line, back foot -56 px behind it, weight over the front foot; weapon head at x=228 px from the body centre line, y=685 px above the ground line, travelling +55 px horizontally and +41 px vertically from the previous frame.
@@ -16,7 +18,7 @@ even if it looks good. Every frame in this row carries different numbers, so a r
 these prompts animates instead of repeating one pose.
 
 Weapon: the Doom Axe, one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon. Grip: two-handed, both hands on the haft for leverage.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

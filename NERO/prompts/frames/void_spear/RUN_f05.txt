@@ -6,7 +6,9 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for RUN: a run with the spear carried two-handed and levelled across the body, the shaft kept flat and close so it never sweeps the ground, both feet off the ground in the flight frames and landing in the same order on every stride
+Animation context for RUN: shaft angled back, both hands fixed, with the Void Spear (both hands on the shaft at spaced positions; the full length stays visible) kept in the hands through the whole row
+
+PROGRESSION, and the pose above is one step inside it. The row starts the push off, weight leaving the back foot. It ends the same push off one stride later: the row is a loop. This frame is step 5 of 8, the "second stride" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The row is a loop, so the last step leads back into the first.
 
 POSE: second stride.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=435 y=867, rear hand x=330 y=697, hands a forearm apart on the haft, haft +31.8 degrees from vertical; near arm: shoulder +57.5 raised forward, elbow 97.3 flexed; far arm: shoulder +57.5, elbow 97.3; hip 44.6 flexed, knee 67.3 flexed, head pitched +14.8; front foot 166 px ahead of the body centre line, back foot -166 px behind it, weight over the front foot; weapon head at x=472 px from the body centre line, y=926 px above the ground line, travelling +14 px horizontally and +20 px vertically from the previous frame.

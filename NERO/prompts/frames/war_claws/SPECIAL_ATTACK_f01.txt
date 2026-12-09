@@ -6,7 +6,9 @@ A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, n
 pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
 full body from head to feet.
 
-Animation context for SPECIAL_ATTACK: alternating dual-claw sequence with a strong finish
+Animation context for SPECIAL_ATTACK: alternating dual-claw sequence with a strong finish, with the War Claws (no handle: each assembly mounts to its hand and forearm, both hands move independently) kept in the hands through the whole row
+
+PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon gathered. It ends finished at full reach, the arc complete, recovering to the guard. This frame is step 1 of 10, the "gather" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: gather.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=161 y=723, rear hand x=195 y=526, hands a forearm apart on the haft, haft -9.7 degrees from vertical; near arm: shoulder +38.2 raised forward, elbow 85.2 flexed; far arm: shoulder +18.1, elbow 100.4; hip 13.9 flexed, knee 22.2 flexed, head pitched -1.4; front foot 53 px ahead of the body centre line, back foot -50 px behind it, weight over the front foot; weapon head at x=149 px from the body centre line, y=792 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
@@ -15,8 +17,8 @@ match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, 
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
 these prompts animates instead of repeating one pose.
 
-Weapon: the War Claws, matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers. Grip: no handle: each assembly mounts to its hand and forearm, both hands move independently.
-The weapon's own glow is red and ember orange; it is the family's colour and never the same colour as the
+Weapon: the War Claws, matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers. Grip: two-handed, no handle: each assembly mounts to its hand and forearm, both hands move independently.
+The weapon's own glow is violet and purple; it is the family's colour and never the same colour as the
 far-side rim light.
 The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.

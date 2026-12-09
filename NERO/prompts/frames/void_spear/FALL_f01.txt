@@ -8,6 +8,8 @@ full body from head to feet.
 
 Animation context for FALL: a fall: off balance, airborne, dropping and the ground contact, the weapon still held and never left standing on the ground
 
+PROGRESSION, and the pose above is one step inside it. The row starts upright and off balance, the ground still under the feet. It ends on the ground, down, with the row ending there. This frame is step 1 of 4, the "off balance" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The last frame is on the ground and the row does not return to standing: no frame after the body reaches the ground may be drawn standing, kneeling upright, rising, or back in the guard.
+
 POSE: off balance.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=367 y=530, rear hand x=360 y=330, hands a forearm apart on the haft, haft +2.0 degrees from vertical; near arm: shoulder +34.0 raised forward, elbow 58.0 flexed; far arm: shoulder +34.0, elbow 58.0; hip 13.0 flexed, knee 22.0 flexed, head pitched -1.0; front foot 48 px ahead of the body centre line, back foot -48 px behind it, weight over the front foot; weapon head at x=369 px from the body centre line, y=600 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
