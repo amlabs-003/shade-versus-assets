@@ -1,13 +1,45 @@
 {
   "note": "The weapon glow's colour per family, read from the family's reference under NERO/reference/weapons/. The colour is identity and belongs here even though the glow itself is drawn in the effects pass and never baked into the master. See NERO/docs/MASTER_METHOD.md.",
   "families": {
-    "doom_axe": {"colour": "teal-cyan", "reference": "NERO/reference/weapons/w_doom_axe.jpg", "read_on": "2026-12-09"},
-    "soul_reaper": {"colour": "red", "reference": "NERO/reference/weapons/w_soul_reaper.jpg", "read_on": "2026-12-09"},
-    "shadow_blade": {"colour": null, "reference": "NERO/reference/weapons/w_shadow_blade.jpg", "read_on": null},
-    "twin_fangs": {"colour": null, "reference": "NERO/reference/weapons/w_twin_fangs.jpg", "read_on": null},
-    "void_spear": {"colour": null, "reference": "NERO/reference/weapons/w_void_spear.jpg", "read_on": null},
-    "war_hammer": {"colour": null, "reference": "NERO/reference/weapons/w_war_hammer.jpg", "read_on": null},
-    "war_claws": {"colour": null, "reference": "NERO/reference/weapons/w_war_claws.jpg", "read_on": null},
-    "twinblade": {"colour": null, "reference": "NERO/reference/weapons/w_twinblade_chained_blades.jpg", "read_on": null}
+    "doom_axe": {
+      "colour": "teal-cyan",
+      "reference": "NERO/reference/weapons/w_doom_axe.jpg",
+      "read_on": "2026-12-09"
+    },
+    "soul_reaper": {
+      "colour": "red",
+      "reference": "NERO/reference/weapons/w_soul_reaper.jpg",
+      "read_on": "2026-12-09"
+    },
+    "shadow_blade": {
+      "colour": null,
+      "reference": "NERO/reference/weapons/w_shadow_blade.jpg",
+      "read_on": null
+    },
+    "twin_fangs": {
+      "colour": null,
+      "reference": "NERO/reference/weapons/w_twin_fangs.jpg",
+      "read_on": null
+    },
+    "void_spear": {
+      "colour": null,
+      "reference": "NERO/reference/weapons/w_void_spear.jpg",
+      "read_on": null
+    },
+    "war_hammer": {
+      "colour": "red-orange",
+      "reference": "NERO/reference/weapons/w_war_hammer.jpg",
+      "read_on": "2026-12-09"
+    },
+    "war_claws": {
+      "colour": null,
+      "reference": "NERO/reference/weapons/w_war_claws.jpg",
+      "read_on": null
+    },
+    "twinblade": {
+      "colour": null,
+      "reference": "NERO/reference/weapons/w_twinblade_chained_blades.jpg",
+      "read_on": null
+    }
   }
 }
