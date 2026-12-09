@@ -1,19 +1,20 @@
 NERO gameplay frame, one pose only: War Claws DEATH, frame 1 of 6
-Limb spec 39f4d6c5282c (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 4d74ba8df9ca (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block ae11b355cafc (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
+pose anywhere in the image, no border or frame lines.
+CAMERA, and it overrides any other camera wording anywhere in this prompt: the gameplay side view, the same camera the family master is drawn in. The viewer stands on NERO's right side, so his right limbs are the near limbs and his left are the far ones, and he faces screen right. Never a front view, never square to the viewer, never from behind, never the other profile. A frame drawn from the front, from behind or mirrored is a camera defect and breaks the row even if the pose is right.
+Full body in frame from head to feet.
 
 Animation context for DEATH: going down: struck, the stagger, the knees giving way, the body going to the ground and staying there, the weapon still in his hands
 
 PROGRESSION, and the pose above is one step inside it. The row starts standing, the blow not yet landed. It ends on the ground, settled, and the row ends there. This frame is step 1 of 6, the "struck" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The last frame is on the ground and the row does not return to standing: no frame after the body reaches the ground may be drawn standing, kneeling upright, rising, or back in the guard.
 
 POSE: struck.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=136 y=421 inside the gauntlet, rear hand x=191 y=229 free at the side, and no haft anywhere in the frame; near arm: shoulder +22.0 raised forward, elbow 66.0 flexed; far arm: shoulder +17.5, elbow 77.5; hip 15.0 flexed, knee 18.0 flexed, head pitched +11.0; front foot 38 px ahead of the body centre line, back foot -38 px behind it, weight over the front foot; weapon head at x=117 px from the body centre line, y=488 px above that level, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
+LIMB SPEC, for this frame only, in the camera stated above, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=136 y=421 inside the gauntlet, rear hand x=191 y=229 free at the side, and no haft anywhere in the frame; near arm: shoulder +22.0 raised forward, elbow 66.0 flexed; far arm: shoulder +17.5, elbow 77.5; hip 15.0 flexed, knee 18.0 flexed, head pitched +11.0; front foot 38 px ahead of the body centre line, back foot -38 px behind it, weight over the front foot; weapon head at x=117 px from the body centre line, y=488 px above that level, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

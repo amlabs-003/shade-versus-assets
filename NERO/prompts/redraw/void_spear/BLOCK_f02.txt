@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Void Spear BLOCK, frame 2 of 4
-Limb spec 46557a00e7ba (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 33096983b658 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 This prompt belongs to the REDRAW of BLOCK: it replaces a delivered row that fails, and the delivered
 sheet is not a reference for this pose.

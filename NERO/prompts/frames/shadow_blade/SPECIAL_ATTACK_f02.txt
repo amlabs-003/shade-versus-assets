@@ -1,19 +1,20 @@
 NERO gameplay frame, one pose only: Shadow Blade SPECIAL_ATTACK, frame 2 of 10
-Limb spec cc0b8cd894ae (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec de8d06461d72 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block 5ec7c3bf4191 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
+pose anywhere in the image, no border or frame lines.
+CAMERA, and it overrides any other camera wording anywhere in this prompt: the gameplay side view, the same camera the family master is drawn in. The viewer stands on NERO's right side, so his right limbs are the near limbs and his left are the far ones, and he faces screen right. Never a front view, never square to the viewer, never from behind, never the other profile. A frame drawn from the front, from behind or mirrored is a camera defect and breaks the row even if the pose is right.
+Full body in frame from head to feet.
 
 Animation context for SPECIAL_ATTACK: shadow charge, drawn-back blade, then a lunging cut with a visible blade path and a finishing impact, with the Shadow Blade (one hand on the grip, the free hand balances and defends) kept in the hands through the whole row
 
 PROGRESSION, and the pose above is one step inside it. The row starts standing in the guard, weapon gathered. It ends finished at full reach, the arc complete, recovering to the guard. This frame is step 2 of 10, the "load" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
 
 POSE: load.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=197 y=734, one hand only on the haft, the rear hand free, haft -16.9 degrees from vertical; near arm: shoulder +26.4 raised forward, elbow 94.1 flexed; far arm: shoulder +26.4, elbow 94.1; hip 9.7 flexed, knee 17.0 flexed, head pitched -5.1; front foot 39 px ahead of the body centre line, back foot -38 px behind it, weight over the front foot; weapon head at x=177 px from the body centre line, y=801 px above that level, travelling -35 px horizontally and -48 px vertically from the previous frame.
+LIMB SPEC, for this frame only, in the camera stated above, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=197 y=734, one hand only on the haft, the rear hand free, haft -16.9 degrees from vertical; near arm: shoulder +26.4 raised forward, elbow 94.1 flexed; far arm: shoulder +26.4, elbow 94.1; hip 9.7 flexed, knee 17.0 flexed, head pitched -5.1; front foot 39 px ahead of the body centre line, back foot -38 px behind it, weight over the front foot; weapon head at x=177 px from the body centre line, y=801 px above that level, travelling -35 px horizontally and -48 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from

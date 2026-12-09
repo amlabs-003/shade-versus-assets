@@ -1,19 +1,20 @@
 NERO gameplay frame, one pose only: War Claws FALL, frame 4 of 4
-Limb spec 39f4d6c5282c (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 4d74ba8df9ca (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block ae11b355cafc (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
+pose anywhere in the image, no border or frame lines.
+CAMERA, and it overrides any other camera wording anywhere in this prompt: the gameplay side view, the same camera the family master is drawn in. The viewer stands on NERO's right side, so his right limbs are the near limbs and his left are the far ones, and he faces screen right. Never a front view, never square to the viewer, never from behind, never the other profile. A frame drawn from the front, from behind or mirrored is a camera defect and breaks the row even if the pose is right.
+Full body in frame from head to feet.
 
 Animation context for FALL: a fall: off balance, airborne, dropping and the ground contact, the weapon still held and never left standing on the ground
 
 PROGRESSION, and the pose above is one step inside it. The row starts upright and off balance, the ground still under the feet. It ends on the ground, down, with the row ending there. This frame is step 4 of 4, the "ground contact" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The last frame is on the ground and the row does not return to standing: no frame after the body reaches the ground may be drawn standing, kneeling upright, rising, or back in the guard. DIRECTION OF TRAVEL. Frame 1 is the highest and most airborne frame of the row. Every frame after frame 1 is lower than the frame before it. The figure never rises into an apex at any point in the row. The last frame is the grounded crouch that absorbs the landing.
 
 POSE: ground contact.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=128 y=531 inside the gauntlet, rear hand x=119 y=331 free at the side, and no haft anywhere in the frame; near arm: shoulder +35.0 raised forward, elbow 59.2 flexed; far arm: shoulder +46.7, elbow 73.4; hip 13.7 flexed, knee 23.0 flexed, head pitched -0.5; front foot 49 px ahead of the body centre line, back foot -50 px behind it, weight over the back foot; weapon head at x=131 px from the body centre line, y=601 px above that level, travelling -34 px horizontally and -28 px vertically from the previous frame.
+LIMB SPEC, for this frame only, in the camera stated above, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=128 y=531 inside the gauntlet, rear hand x=119 y=331 free at the side, and no haft anywhere in the frame; near arm: shoulder +35.0 raised forward, elbow 59.2 flexed; far arm: shoulder +46.7, elbow 73.4; hip 13.7 flexed, knee 23.0 flexed, head pitched -0.5; front foot 49 px ahead of the body centre line, back foot -50 px behind it, weight over the back foot; weapon head at x=131 px from the body centre line, y=601 px above that level, travelling -34 px horizontally and -28 px vertically from the previous frame.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
