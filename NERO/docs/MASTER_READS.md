@@ -98,3 +98,44 @@ reading, not a fact about the sheet, and the clean path is not used on this mast
 Stated deviation, not a defect to rediscover: the flame's rise is 1.7 times the reference's
 proportional rise. It is the one feature on this sheet that differs from the reference by more than a
 few percent. Everything else the reference states, the sheet holds.
+## Region read: soul_reaper weapon master draw 1, from the master prompt
+
+Raw `NERO/raws/soul_reaper/MASTER/paste_637d6bc9/01_raw.webp`, served 1600x1600, 182,058 bytes, sha256
+`c3454aee6cf95d3a0dcc7de5f2e8635937fb251f93553416e91c8d2b60287322`. Prompt
+`NERO/prompts/masters/master_soul_reaper.txt`, 4391 characters raw and 4382 flattened, sha1 `637d6bc9`, composer
+read back identical with an in-page SHA-1 match before one click, page
+`https://www.meta.ai/prompt/9617b985-d694-461c-8821-7cbdb430c24e`. **Frame class TIGHT**: margins 240 left, 214
+right, 17 top, 13 bottom, nothing on an edge. No figure, no hands, no arm, white ground on all four sides.
+
+1. **The side is right and two measures agree, one of which counts.** The chord is (1156,418)-(1332,845), 22.4
+   degrees off vertical, with the bulge 60.0 px right of it and a band 22 px thick on a 462 px chord (0.047). The
+   declared side for this family is right, measured at +142 px in the grip audit. Caveat that limits the number:
+   the chord locked onto a 462 px sub-arc of the blade, not the blade's whole sweep, so it describes a piece of the
+   blade rather than the blade. The body-axis read also says right (axis x 786, glow 1152-1335, reach -366 left and
+   +549 right), and that one is not evidence on this sheet: a weapon-only sheet has no body, and the tool says so
+   itself. It is recorded because it agreed, not because it settled anything.
+2. **One detached piece of red, and it is the only defect on the sheet.** A separate component of 396 px sits in
+   white at x 786-817, y 412-445: a torn-off shard of ribbon floating beside the haft with nothing joining it to the
+   weapon. The prompt forbids a stray piece anywhere off the object. Everything else in the frame is one connected
+   component of 319,692 px, plus 53 anti-aliasing specks of 1 to 6 px.
+3. **The blade is a heavier reading of the reference than the reference itself.** Same side, same direction of sweep,
+   and the required parts are all present: red veining, a glowing red cutting edge along the inner curve, a red star
+   core at the root with one long spike sweeping up, two crescent counter-blades left of the socket, five chain
+   strands with spiked star pendants at five depths, five star clusters down the haft strung on the torn crimson
+   ribbon, and the tapering point at the butt. Where it departs: the reference's blade is a slim barbed sweep with
+   teeth standing off a long edge, and this blade is shorter and deeper with the teeth as scalloped hooks cut into
+   the inner curve; the reference's ribbons stream off the crown and haft as long torn sheets, and these are short
+   stubs on the haft; the pendants here are chunkier than the reference's. That is a style difference to state, not a
+   gate.
+4. **The reference cannot be used to calibrate any of this, for three reasons.** Its ground is a 241 median, below
+   the 245 ink rule, so the tool's white-ground box is a lower bound rather than the weapon; it is cropped inside its
+   own frame, with the weapon reaching y 0 and the last row at every threshold from 240 down to 150 (margins 0 top
+   and 0 bottom, 5 to 6 left, 0 to 17 right); and its own chord refuses at 31 degrees, past the 25 degree limit, so
+   the chord does not judge this family's reference either. Its aspect is therefore a lower bound, 0.67, against the
+   draw's measured 0.730.
+5. **There is no flame in this family.** The analogous feature is the long spike above the blade root, and it is the
+   topmost ink on the sheet at y 17, which is what the 17 px top margin is.
+
+Recommendation: the sheet is TIGHT and reads right on the declared side with one detached shard of ribbon. The shard
+is a candidate for the detached-component clean that the doom_axe master went through, not for a redraw, because it
+is a separate component with nothing inside the weapon touching it. That is a call for the close, not for this lane.

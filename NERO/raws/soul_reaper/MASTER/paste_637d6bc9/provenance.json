@@ -1,0 +1,15 @@
+{
+  "family": "soul_reaper",
+  "kind": "weapon-alone master draw",
+  "page": "https://www.meta.ai/prompt/9617b985-d694-461c-8821-7cbdb430c24e",
+  "prompt_file": "NERO/prompts/masters/master_soul_reaper.txt",
+  "prompt_chars_raw": 4391,
+  "prompt_chars_flat": 4382,
+  "prompt_sha1_flat": "637d6bc9b94beb71de18686ae6b1e144cc90e87b",
+  "composer_readback": "identical, 4382/4382, in-page SHA-1 match before one click",
+  "raw_webp_bytes": 182058,
+  "raw_sha256_webp": "c3454aee6cf95d3a0dcc7de5f2e8635937fb251f93553416e91c8d2b60287322",
+  "served_size": [1600, 1600],
+  "served_host": "scontent.xx.fbcdn.net",
+  "capture": "DOM image src fetched in page, base64 slices, decoded in the tools box; not a screenshot"
+}
