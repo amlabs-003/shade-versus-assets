@@ -81,8 +81,8 @@
     "legs_reversals_max": 2
    },
    "frame_notes": {
-    "1": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both feet are on the ground line in this frame.",
-    "2": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. The feet have just left the ground line.",
+    "1": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Both soles are on the y=968 level in this frame, with no line drawn at them.",
+    "2": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. The soles have just left the y=968 level, with no line drawn at them.",
     "3": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. He is in the air: both feet are clear of the sole level and there is no contact shadow.",
     "4": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Apex: both feet are clear of the sole level, no contact shadow.",
     "5": "No effect of any kind in this frame: no dust, no shockwave ring, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. The spear stays gripped two-handed. Descending: both feet are still clear of the sole level, no contact shadow.",
@@ -103,7 +103,7 @@
       "apex_lift_px": 268,
       "apex_content_h_px": 692
      },
-     "cause": "the crouch frame holds the spear diagonally and its content is 954 px tall at family scale, so with the 20 px margin the ground line cannot sit above 974 px and the apex frame at 904 px cannot sit below 924 px. Fifty px is the ceiling for these six drawings",
+     "cause": "the crouch frame holds the spear diagonally and its content is 954 px tall at family scale, so with the 20 px margin the lowest sole pixel cannot sit above 974 px and the apex frame's lowest pixel at 904 px cannot sit below 924 px. Fifty px is the ceiling for these six drawings",
      "brief": "NERO/docs/animation_set_spec.md line 47: JUMP, 6 frames, one-shot, crouch launch rise. band_motion.CLASS_RULES jump: travel is not gated",
      "reading": "the brief asks for a launch and a rise and says nothing about height, so the row is not in breach; it is a hop where the delivered jump row is a leap, and closing the gap is six fresh draws with the crouch and airborne frames holding the weapon compact, not a paste change"
     }
@@ -337,7 +337,7 @@
  "prompts_dir": "NERO/prompts/frames/void_spear_redraw",
  "family_known_departures": [
   {
-   "what": "airborne rows cannot lift their feet clear of the ground line at family scale",
+   "what": "airborne rows cannot lift their soles clear of the y=968 level at family scale",
    "applies_to": [
     "JUMP",
     "FALL",
