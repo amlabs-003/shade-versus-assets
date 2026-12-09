@@ -1,0 +1,21 @@
+{
+  "family": "war_claws",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "6b9122c3",
+  "prompt_file": "NERO/prompts/weapon_showcase_lean/war_claws.txt",
+  "prompt_file_chars": 3021,
+  "prompt_sha1_file": "1df4a42d",
+  "prompt_sha1_flattened": "916dfecd",
+  "pasted_chars": 3014,
+  "composer_readback": "identical:true, 3014 of 3014 characters; the composer text hashed inside the page at sha1 916dfecd89d43c3aee4e0f9c5d81f827f575bec2 equals the sha1 of the flattened file, checked before the single click",
+  "route": "meta.ai Muse, config-h, fresh page load from the acquire, ClipboardEvent paste, one send, send clicked 14:54:00",
+  "raw": "01_raw.webp from the DOM image src (gallery/image_20261209_145423.webp), 1600x1600 image/webp, 222038 bytes; the prompt asks for 1024x1024 and the route serves 1600x1600",
+  "gate": "PASS. Margins 365 left, 418 right, 14 top, 21 bottom, clear of the 8 px floor, nothing cut; border ring 100 percent white; three components with the two small ones under the 200 px second-object floor, figure 576082 px, 22.5 percent of the canvas",
+  "composition": "subject box height 1565 px, 97.8 percent of the canvas height, 14 px above and 21 px below. No fraction is stated in this prompt, so there is nothing to compare against and nothing is cut",
+  "arm_side": "LEFT, against the declared right, with the arm and the claw row in one sentence. Body axis 777.2 px. The weapon's cyan is 9391 px and every one of them is left of the axis; the glow spans x 375-613, so the weapon sits 164 to 402 px left of the midline and nothing is right of it. On the same measure soul_reaper reads 472 right against 286 left, void_spear 182 against 88, war_claws' first draw 434 against 202, the fourth draw 385 right against 277 left",
+  "lights": "MIRRORED for the first time in seven draws. Red 9916 px centroid x 1014, violet 10939 px centroid x 648, against a body axis of 777.2, so the near-red and far-violet arrangement of the canonical character is reversed and the weapon is on the violet-lit side. Draws one to six all read red left and violet right",
+  "claws": "the hooked claw is x 520-610, y 845-975, springing from the fist's inner side and curving down and inward, and the three long claws are at x 365-465 with tips at y 1104, y 1114 and y 1114. So the hook is the innermost claw and the three long ones are outboard of it, which is the reference's arrangement mirrored and against the single sentence's 'the hooked claw on the outer side away from the body and the three long claws on the inner side'. The claw lengths are within 10 px of each other, against 68 px on the sixth draw and 24 on the fifth: this prompt no longer carries the sentence 'the three long claws are of different lengths', which was dropped with the presentation clause, so the near-equal lengths are a recorded omission rather than a failure. The knuckle-end half of the sentence did hold: the three long claws grow out of the fist's outer-lower edge at x 365-485, and the closed fist sits at x 490-590 by y 780-900",
+  "horns": "two curved horns at the elbow end plus a small barb. The tall one at x 430-520 with its tip at y 330, on the outer side, which is upper left in frame terms; a second curved one at x 415-470 with its tip at y 500 below it; and a small barb at x 545-580, y 540-600 on the inner side. Against 'a tall one at the upper right curving up and inward, and a smaller one at the upper left', so the pair is mirrored in frame terms as it was on the third draw",
+  "colour": "weapon station x 365-630 by y 320-1120, the gauntlet's own column clear of the body whose left edge is x 641 at y 800: red 0 px, violet 2585 px, gold 0 px. The violet is on the shell because the lighting itself flipped this draw, and the claw region x 360-470 by y 830-1120 carries 0 red and 96 violet. Across seven draws the red count has run 2431, 499, 907, 0, 1976, 1712, 0 and the violet on the weapon 0, 22, 0, 39, 0, 0, 2585: the two track which side the weapon is on and which way the light falls, not the colour clause",
+  "background": "clean pure white. 0 near-neutral pixels between 140 and 245 luminance in the left band, 2 in the right band, 0 in the top and bottom bands; no grey smoke and no cast shadow. Eighth draw running where the smoke and ground-shadow clause held against a reference that carries both"
+}

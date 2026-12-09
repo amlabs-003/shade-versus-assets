@@ -711,3 +711,65 @@ floor, figure 575130 px, 22.4 percent of the canvas.
 The row fix worked by moving the claws' attachment from the hand to the shell, which is a change to the object
 and not only to its wording, and that is the next thing to read. The composition offset grew when the number
 came down, so the fraction clause is measuring something other than the number it states. Nothing redrawn.
+
+## Region read: war_claws seventh draw, prompt commit 6b9122c3, draw commit = the commit that adds `NERO/raws/war_claws/MASTER/paste_lean7_6b9122c3/`
+
+Raw: `NERO/raws/war_claws/MASTER/paste_lean7_6b9122c3/01_raw.png`, served 1600x1600 webp, 222038 bytes, from
+`gallery/image_20261209_145423.webp`. Prompt 3021 characters, sha1 `1df4a42d`; flattened 3014, sha1 `916dfecd`,
+and the composer text hashed inside the page at `916dfecd89d43c3aee4e0f9c5d81f827f575bec2` before the single
+send. One send, on a fresh page load. **Gate PASS:** margins 365 left, 418 right, 14 top, 21 bottom, nothing
+cut, border ring 100 percent white, three components with the two small ones under the 200 px second-object
+floor, figure 576082 px, 22.5 percent of the canvas.
+
+1. **The single sentence did not restore the arm, and it did not restore the row.** Body axis 777.2 px. The
+   weapon's cyan is 9391 px and every one of them is left of the axis; the glow spans x 375-613, so the weapon
+   sits 164 to 402 px left of the midline and nothing is right of it. The arm is LEFT, as it was on the fifth
+   and sixth draws with three statements and with one. On the same measure: soul_reaper 472 right against 286
+   left, void_spear 182 against 88, war_claws' first draw 434 against 202, the fourth draw 385 right against 277
+   left.
+2. **The row went back to mirrored.** The hooked claw is x 520-610, y 845-975, springing from the fist's inner
+   side and curving down and inward; the three long claws are at x 365-465 with tips at y 1104, y 1114 and
+   y 1114, outboard of the hook. So the hook is the innermost claw against the sentence's "the hooked claw on the
+   outer side away from the body and the three long claws on the inner side". The sixth draw had this the other
+   way round, so the row has now come back correct once and mirrored five times, and it moved between two
+   consecutive draws whose row sentence said the same thing in different words.
+3. **The knuckle-end half of the sentence did hold.** The three long claws grow out of the fist's outer-lower
+   edge at x 365-485 and the closed fist sits at x 490-590 by y 780-900, so the claws are attached to the hand
+   again rather than hanging from the shell's rim as they did on the sixth draw. That was the cost the sixth draw
+   paid and it is repaid.
+4. **A feature went out with the clause: the claw lengths.** Tips at y 1104, 1114 and 1114, so 10 px between the
+   longest and the shortest, against 68 px on the sixth draw and 24 on the fifth. This prompt no longer carries
+   "the three long claws are of different lengths"; it was dropped along with the presentation clause. So the
+   near-equal lengths are a recorded omission, not a drawing failure: the prompt stopped asking and the drawing
+   stopped doing it. The reference's three long claws differ, so the sentence needs to come back before the row
+   is judged on lengths again.
+5. **The horns are mirrored in frame terms.** Two curved horns at the elbow end plus a small barb: the tall one at
+   x 430-520 with its tip at y 330 on the outer side, which is upper left in frame terms; a second curved one at
+   x 415-470 with its tip at y 500; and a small barb at x 545-580, y 540-600 on the inner side. The block asks for
+   "a tall one at the upper right curving up and inward, and a smaller one at the upper left", which this draw has
+   the wrong way round, as the third draw did.
+6. **The lighting flipped, which is new.** Red 9916 px centroid x 1014, violet 10939 px centroid x 648, against an
+   axis of 777.2. Draws one to six all read red left and violet right, matching the canonical character; this one
+   reads the other way round, so the figure's own near-red and far-violet lighting is mirrored even though the arm
+   is on the left. The weapon therefore sits on the violet-lit side, and the colour station x 365-630 by y 320-1120
+   reads **red 0 px, violet 2585 px, gold 0 px**: the first draw in seven with violet on the weapon, and it arrived
+   the draw the light moved rather than the draw the clause changed. The claw region x 360-470 by y 830-1120 holds
+   0 red and 96 violet. Red on the weapon has run 2431, 499, 907, 0, 1976, 1712, 0 and violet 0, 22, 0, 39, 0, 0,
+   2585 across seven draws: both counts track the side and the light, and neither is a standing failure.
+7. **Shell and seam.** Navy-black plate with a cobalt scale texture reading as surface and not as glow, long
+   angular hexagonal outlines of glowing cyan down the shell with thin branching cracks forking off them. Agrees.
+8. **The far hand.** Plain black plated fist at the image's right, no claw assembly, no bare skin; the frame's only
+   cyan is the weapon's.
+9. **Background.** Clean pure white: 0 near-neutral pixels between 140 and 245 luminance in the left band, 2 in the
+   right band, 0 top and bottom, so no grey smoke and no cast shadow. Eighth draw running where the smoke and
+   ground-shadow clause held against a reference that carries both.
+10. **Character.** Bare head with the face in shadow, spiky black hair with a violet underlayer, cap plate with a
+    crest and layered lames, four long spikes along the right pauldron's outer edge, matte black plate with thin
+    gold fracture lines and no gold on the weapon, high collar, ragged waist wrap and torn skirt. Agrees, with the
+    lighting mirrored as in point 6.
+
+**One gate pass, the row mirrored again, and the arm left under the sentence that was built to fix both.** The
+knuckle-end clause worked and the claw lengths went out with the presentation clause, which is the same
+removal pattern the green clause and the claw-tip sentence showed: a sentence that stops naming a fact takes the
+fact with it. The arm and the row have now moved between draws whose sentences said the same thing, so on this
+route neither is being decided by the sentence that names it.
