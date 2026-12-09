@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Lean showcase prompts: the features that identify a weapon, stated as structure, and nothing else.
+
+Ordered by main on 2026-12-09 after soul_reaper took twelve draws and closed at c6704d9d: the soul_reaper
+showcase prompt had reached 11762 characters and every fix displaced another feature, so the next weapon is
+written at about half that length, with only the identifying features, structural anchors only, and secondary
+placement left free.
+
+This is deliberately a separate generator rather than a mode inside build_prompts.py. The 44-master pipeline
+keeps writing what it writes; this writes an experimental prompt beside it, so nothing that already has
+lineage changes underneath it. If a lean prompt converges in one or two draws, the lean becomes the standard
+and this file becomes the thing the pipeline calls.
+
+What "lean" means here, concretely:
+  - the weapon is described once, not three times (the long prompts state it in the body, again inside
+    WEAPON IDENTITY LOCK, and a third time as an identity line)
+  - the character is described once, in the clauses that are visible in a showcase pose
+  - framing is stated once, not as a Framing paragraph and again as a Canvas paragraph
+  - negatives appear once, in the sentence they belong to
+  - no count is stated without a station it can be drawn at, and no station is stated where placement does
+    not identify the weapon: an unfitted count is dropped rather than left standing (MASTER_METHOD.md, "a
+    count that cannot fit is a count that will be dropped")
+
+Usage:
+  python3 NERO/tools/lean_prompt.py void_spear
+  python3 NERO/tools/lean_prompt.py --all
+"""
+import os
+import sys
+
+FAMILIES = {}
+
+FAMILIES["void_spear"] = """NERO weapon showcase pose: Void Spear, tier 1.
+
+Front-facing, full-body showcase pose of NERO holding the Void Spear, looking toward the viewer. The whole
+figure from the crown to both soles, and the whole weapon including its outermost point, are inside the frame
+together with clear margin on all four sides; nothing touches or crosses an edge. Both hands are on the haft
+at spaced positions with the full length of the spear visible. This is a shop and upgrade screen pose.
+
+The weapon: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height,
+carrying a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines; its
+edges mostly smooth with a few small nicks of uneven size and spacing and never a repeating notch; two short
+pointed flares where the blade meets the collar. Below the blade, a dark violet openwork filigree collar of
+swirling vine-like curls with a glowing pink-red keyhole core at its centre and one curved claw hook at each
+side. Two ravens perched on the collar, one each side, facing inward with their wings raised and spread,
+purple-black with a violet sheen. A thin straight mauve haft, wrapped the whole way down in a thorned vine
+carrying purple lotus-like blooms, a small ornate silver ring sleeve at its top and a small ornate spiked
+ferrule low on it. Where the blooms sit along the vine is left free.
+
+The weapon's own light is violet: red-pink inside the blade window and in the collar core, and a violet-pink
+flame coil on the lower haft. No gold on the weapon, no orange, no teal, and only one weapon in the image.
+
+The character, the same NERO in every row: a bare head, no hood, helm, horn, visor or mask, the face in
+shadow with no readable features; spiky black hair with a violet underlayer that reads as spikes in
+silhouette; a cap plate with a raised crest and four layered lames below it on each shoulder, four long spikes
+along each pauldron's outer edge, the right pauldron larger; matte black plate with thin gold fracture lines
+on the armour and never on the weapon; black plated gauntlets with no bare skin; a high dark collar with a red
+lining on the near side and a violet lining on the far side; a ragged waist wrap and a torn skirt. Red rim
+light on the near side and violet on the far side, and no other light on the figure. The hands stay closed on
+the haft and the figure carries the weapon's weight.
+
+Background and canvas: a plain pure white studio background, no gradient, no floor, no cast shadow, no
+vignette, no grid, no text and no border, lit so the edges key cleanly to alpha. 1024x1024, one subject only.
+"""
+
+
+def out_path(fam):
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.abspath(os.path.join(here, "..", ".."))
+    return os.path.join(root, "NERO", "prompts", "weapon_showcase_lean", "%s.txt" % fam)
+
+
+def write(fam):
+    text = FAMILIES[fam]
+    path = out_path(fam)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return path, len(text)
+
+
+def main(argv):
+    fams = argv[1:] or ["void_spear"]
+    if fams == ["--all"]:
+        fams = sorted(FAMILIES)
+    for fam in fams:
+        if fam not in FAMILIES:
+            raise SystemExit("no lean spec for %r; specs live in %s" % (fam, __file__))
+        path, n = write(fam)
+        print("%s: %d characters -> %s" % (fam, n, path))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

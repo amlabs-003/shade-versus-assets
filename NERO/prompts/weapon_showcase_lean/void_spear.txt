@@ -1,0 +1,31 @@
+NERO weapon showcase pose: Void Spear, tier 1.
+
+Front-facing, full-body showcase pose of NERO holding the Void Spear, looking toward the viewer. The whole
+figure from the crown to both soles, and the whole weapon including its outermost point, are inside the frame
+together with clear margin on all four sides; nothing touches or crosses an edge. Both hands are on the haft
+at spaced positions with the full length of the spear visible. This is a shop and upgrade screen pose.
+
+The weapon: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height,
+carrying a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines; its
+edges mostly smooth with a few small nicks of uneven size and spacing and never a repeating notch; two short
+pointed flares where the blade meets the collar. Below the blade, a dark violet openwork filigree collar of
+swirling vine-like curls with a glowing pink-red keyhole core at its centre and one curved claw hook at each
+side. Two ravens perched on the collar, one each side, facing inward with their wings raised and spread,
+purple-black with a violet sheen. A thin straight mauve haft, wrapped the whole way down in a thorned vine
+carrying purple lotus-like blooms, a small ornate silver ring sleeve at its top and a small ornate spiked
+ferrule low on it. Where the blooms sit along the vine is left free.
+
+The weapon's own light is violet: red-pink inside the blade window and in the collar core, and a violet-pink
+flame coil on the lower haft. No gold on the weapon, no orange, no teal, and only one weapon in the image.
+
+The character, the same NERO in every row: a bare head, no hood, helm, horn, visor or mask, the face in
+shadow with no readable features; spiky black hair with a violet underlayer that reads as spikes in
+silhouette; a cap plate with a raised crest and four layered lames below it on each shoulder, four long spikes
+along each pauldron's outer edge, the right pauldron larger; matte black plate with thin gold fracture lines
+on the armour and never on the weapon; black plated gauntlets with no bare skin; a high dark collar with a red
+lining on the near side and a violet lining on the far side; a ragged waist wrap and a torn skirt. Red rim
+light on the near side and violet on the far side, and no other light on the figure. The hands stay closed on
+the haft and the figure carries the weapon's weight.
+
+Background and canvas: a plain pure white studio background, no gradient, no floor, no cast shadow, no
+vignette, no grid, no text and no border, lit so the edges key cleanly to alpha. 1024x1024, one subject only.
