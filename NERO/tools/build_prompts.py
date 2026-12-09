@@ -131,7 +131,7 @@ Tier escalation for this set, applied to this component only:
 {tier_language(fam)}
 
 This component must composite into the existing {fam['name']} showcase master without a relight:
-same shared character scale (figure height 900 px on a 1024 frame, feet on the ground line at
+same shared character scale (figure height 900 px on a 1024 frame, the soles of both feet at
 y=968), same camera, same light direction from the upper front, same rim lights, same material
 response. Draw the piece in the same 2D side-on-to-three-quarter presentation the showcase uses,
 facing right, so it drops onto the master with no rotation.
@@ -150,11 +150,22 @@ counts["armor_components"] = n
 # ---------------------------------------------------------------- 2. form previews
 n = 0
 for form in D.FORMS:
+    # The hand is a parameter, not a rewrite. A form sheet with a weapon in it hides the body the sheet exists to
+    # show, and the base form was drawn holding the shadow_blade across its own legs. A form that wants a weapon
+    # names the family here; the base form names none and says so in words.
+    breakdown_hand = ", and the weapon held clear of the hand" if form.get("hand") else ""
+    if form.get("hand"):
+        hand_sentence = (" In his hands he holds the %s, held clear of the body so that no part of it crosses the "
+                         "torso, the legs or the face." % form["hand"])
+    else:
+        hand_sentence = (" Both hands are empty and plated: this sheet is the character and the armour, and each "
+                         "family's weapon arrives with its own showcase.")
     text = f"""NERO form preview and breakdown: {form['name']} ({form['id']})
 
 Full-body, front-facing assembled showcase pose of NERO in the {form['name']}, looking toward the
-viewer, the whole figure visible, feet on the ground line, and no weapon in the hands: this sheet is
-the character and the armour, and each family's weapon arrives with its own showcase. This is a
+viewer, the whole figure visible, standing with both soles level at the bottom of the frame and the
+weight even: he stands on nothing, so there is no floor, no horizon, no line at the soles and no shadow
+under the feet, and the figure floats on the white with air below the boots.{hand_sentence} This is a
 selection and inventory screen pose, not a gameplay frame.
 
 Progression for this form: {form['progression']}
@@ -165,8 +176,8 @@ Identity checks that must hold: {", ".join(form['identity_checks'])}
 
 Second image in the same request: a breakdown sheet of the same form, showing the layers separated
 and labelled by position only (no text in the image): base body, head in shadow, hair mass, chest
-plate, pauldrons, arms, gauntlets, waist wrap, skirt, legs, shins, boots. The breakdown exists to
-prove the layers are modular, so no layer may be fused into another.
+plate, pauldrons, arms, gauntlets, waist wrap, skirt, legs, shins, boots{breakdown_hand}. The breakdown
+exists to prove the layers are modular, so no layer may be fused into another.
 
 {IDENTITY_PERSON}
 {BUILD}
@@ -202,7 +213,7 @@ between tiers.
 
 {WM.stays_clause(fam['id'])}
 The weapon is a separate object held in the hands, not fused into the body: the hands are closed on it,
-the figure carries its weight, and it is never resting on the ground or propped against him.
+the figure carries its weight, and it is never resting on a surface and never propped against him.
 
 {WM.lock_paragraph(fam['id'])}
 

@@ -1073,13 +1073,14 @@ def limb_line(spec, i, frames, compact=False, family=None, anim=None):
         )
     return (
         "LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral "
-        f"joint, every y measured up from the ground line: {hands}{haft_clause_long}; near arm: shoulder "
+        f"joint, every y measured up from the level of the soles of the feet, which is the bottom of the "
+        f"figure and not a line to draw: {hands}{haft_clause_long}; near arm: shoulder "
         f"+{spec['sh']:.1f} raised forward, elbow {spec['el']:.1f} flexed; far arm: shoulder "
         f"+{spec['fsh']:.1f}, elbow {spec['fel']:.1f}; hip {spec['hip']:.1f} flexed, knee "
         f"{spec['knee']:.1f} flexed, head pitched {spec['head']:+.1f}; front foot {spec['ff']} px "
         f"ahead of the body centre line, back foot {spec['fb']} px behind it, weight over the "
         f"{spec['weight']} foot; weapon head at x={spec['wx']} px from the body centre line, "
-        f"y={spec['wy']} px above the ground line, {travel}."
+        f"y={spec['wy']} px above that level, {travel}."
     )
 
 

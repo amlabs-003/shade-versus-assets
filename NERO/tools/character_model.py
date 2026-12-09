@@ -34,7 +34,8 @@ no visor and no mask, with the face in deep shadow under the fringe and no reada
 no mouth, no jaw line; spiky black hair with a violet underlayer along the fringe and the outer spikes,
 reading as spikes in silhouette and never as a smooth cap; a cap plate with a raised crest and four layered lames
 below it on each shoulder, each pauldron carrying four long spikes along its outer edge with the
-outermost pointing away from the body, the right shoulder carrying the larger pauldron; matte black plate carrying thin gold fracture lines in a web across the
+outermost pointing away from the body, the character's right shoulder carrying the larger pauldron, which is the
+left of the image on a front-facing figure, so the larger pauldron sits on the viewer's left; matte black plate carrying thin gold fracture lines in a web across the
 chest, the pauldrons and the greaves, each line running gold at the edge of the crack and warmer orange
 where it crosses, and the gold belongs to the armour and never to the weapon; a high
 dark collar with a red inner lining on the near side and a violet inner lining on the far side; black
@@ -51,7 +52,7 @@ waist's position. The figure keeps those ratios within {int(round(RATIO_TOLERANC
 drawing: a drawing outside them is a different build, not a different pose."""
 
 LOCK = """CHARACTER IDENTITY LOCK. It is the same character in every family and every row: a bare head with
-the face in shadow and no readable features, spiky black hair with a violet underlayer, a cap plate with four layered lames and four long spikes on each pauldron, matte black plate with thin gold fracture lines running gold to orange, black
+the face in shadow and no readable features, spiky black hair with a violet underlayer, a cap plate with four layered lames and four long spikes on each pauldron, the larger pauldron on the character's right shoulder and so at the left of a front-facing image, matte black plate with thin gold fracture lines running gold to orange, black
 plated gauntlets with no bare skin, a torn skirt, red rim light near and violet rim light far. The build
 is fixed by the ratios above. Never a helm, a hood, a horn, a visor, a mask, a visible face, a bare hand,
 a second character, a different build, or gold on the weapon."""

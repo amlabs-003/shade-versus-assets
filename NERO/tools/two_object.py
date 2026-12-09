@@ -201,10 +201,11 @@ def line(s, i, frames):
                   "far blade %+d and %+d" % (dnx, dny, dfx, dfy))
     return (
         "TWO-OBJECT SPEC, for this frame only, side view facing right, x from the body centre line and "
-        "every y up from the ground line: near grip at x=%d y=%d in the lead hand, far grip at x=%d y=%d in "
+        "every y measured up from the level of the soles of the feet, which is the bottom of the figure and "
+        "not a line to draw: near grip at x=%d y=%d in the lead hand, far grip at x=%d y=%d in "
         "the rear hand, each grip short and its own, and there is no shared shaft and no central grip "
         "anywhere in the frame; near blade head at x=%d y=%d, far blade head at x=%d y=%d; the chain runs "
-        "between the two butts and sags %s px, its lowest point %s px above the ground line, always "
+        "between the two butts and sags %s px, its lowest point %s px above that level, always "
         "visible and never trailing into empty space; %s."
         % (nx, ny, fx, fy, nhx, nhy, fhx, fhy, s["chain_sag_px"], s["chain_low_y"], travel))
 
