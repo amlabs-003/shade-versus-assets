@@ -1,0 +1,36 @@
+{
+  "row": "soul_reaper MASTER t1",
+  "route": "muse meta.ai config-h, paste entry",
+  "prompt_commit": "aa39a3be",
+  "prompt_chars_flattened": 10914,
+  "prompt_sha256_8": "3720c021",
+  "blockread": "READY, 15/15 regions agree",
+  "entry_method": "synthetic paste event through the editor's own paste handler (dispatchEvent returned false)",
+  "length_read_back": {
+    "expected": 10914,
+    "composer": 10914,
+    "identical": true,
+    "first_diff": 10914
+  },
+  "note_on_length": "main quoted 10924 for the file; the flattened single-line text is 10914 because flattening collapses runs of whitespace",
+  "attachment": "none",
+  "session": "fresh page load, one send, no second attempt",
+  "sent_at": "2026-12-09T12:55:58+02:00",
+  "image": "1600x1600 webp from DOM src",
+  "gate": "PASS. 3 components, no second object above the floor, no specks listed. Edge margins 237/69/22/26 px (l/r/t/b), no clipping.",
+  "handedness_check": "PASS. body axis x 758.4, blade glow x 1117-1438 (321 px wide), reach left -358.6 right 679.6 -> blade right; block declares right.",
+  "deviations": [
+    "Barbs are longer than in the previous draw and far longer than the reference: several reach two to three times the blade's width at the station they grow from, and read as long hair streamers. The prompt caps them ('none longer than the blade's width at the station it grows from') but the same sentence still opens with 'sparse long thin backward-swept barbs'.",
+    "Four spiked star clusters along the haft, not five: one just below the hands, two at mid-haft and one at the butt with the tapering ferrule below it. Ribbons are now visible in the gaps between them, which the previous draw did not have."
+  ],
+  "agrees": [
+    "blade one component",
+    "both crescents on the left of the socket",
+    "crown star with long spike and short spikes round the core",
+    "both hands wrapped round the haft one above the other",
+    "chains hanging with ring-and-star pendants",
+    "star charms only, no dagger, no cross",
+    "ribbons wound at the socket and streaming between clusters",
+    "red cores glowing"
+  ]
+}
