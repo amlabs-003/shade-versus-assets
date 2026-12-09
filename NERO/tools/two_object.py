@@ -87,8 +87,9 @@ def spec(anim, frames, family, i):
     far_head = ((-(base["wx"] - dx), base["wy"] - dy) if MIRROR_FAR
                 else (base["wx"] - dx, base["wy"] - dy))
 
-    ax, ay = near_grip[0], near_grip[1] - STEM_PX
-    bx, by = far_grip[0], far_grip[1] - STEM_PX
+    offset, _why = anchor_offset_px(family)
+    ax, ay = near_grip[0], near_grip[1] - offset
+    bx, by = far_grip[0], far_grip[1] - offset
     span = ((ax - bx) ** 2 + (ay - by) ** 2) ** 0.5
     sag = max(SAG_FLOOR, SAG_FRACTION * span)
 
@@ -100,7 +101,7 @@ def spec(anim, frames, family, i):
         chain_low_y=round(min(ay, by) - sag, 1),
         travel_near=(dx, dy),
         travel_far=(-dx, -dy) if i else (0, 0),
-        stem_px=STEM_PX, stem_measured=STEM_PX != 0, stem_ratio_of_grip=STEM_RATIO_OF_GRIP,
+        stem_px=round(offset, 1), stem_measured=offset > 0, stem_ratio_of_grip=STEM_RATIO_OF_GRIP,
         inferences=dict(sag_fraction=SAG_FRACTION, sag_floor_px=SAG_FLOOR, lag_frames=LAG_FRAMES,
                         mirror_far=MIRROR_FAR, ground_clearance=GROUND_CLEARANCE),
         body=base,
@@ -121,31 +122,48 @@ def grip_record(family):
     return (d.get("families") or {}).get(family)
 
 
-def anchor_report(family, anim="IDLE", frames=6):
-    """What the measured grip would do to the chain anchors, and whether that is geometrically sane.
+def frame_grip_px(family):
+    """The drawn grip length for the family, from the same place every other family records it.
 
-    A stem longer than the distance between the hands puts each chain eye outside the pair, which cannot be
-    right for a weapon held in two hands. This reports the conflict instead of applying the number.
+    stance_manifest.json carries `haft_px`, measured off a delivered sheet with its derivation written beside
+    it: doom_axe 412 px, void_spear 946 px. A family with no delivered sheet has no such number, and this
+    returns None rather than inventing one from a reference measurement and a scale factor.
     """
+    path = os.path.join(ROOT, "NERO", "manifests", "stance_manifest.json")
+    try:
+        fam = (json.load(open(path)).get("families") or {}).get(family) or {}
+    except (OSError, ValueError):
+        return None
+    v = fam.get("haft_px")
+    try:
+        return float(v) if v is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def anchor_offset_px(family):
+    """(offset, why) for the chain anchor, or (0, reason it is zero)."""
     rec = grip_record(family)
     if not rec:
-        return ["grip record: none for %s" % family]
-    s = spec(anim, frames, family, 0)
-    bx, by = s["body"]["lead_x"], s["body"]["lead_y"]
-    rx, ry = s["body"]["rear_x"], s["body"]["rear_y"]
-    hands = ((bx - rx) ** 2 + (by - ry) ** 2) ** 0.5
-    stem = rec["stem_per_grip"] * rec["grip_px_in_frame"]
-    out = ["grip record for %s: grip %d px on the sheet, stem %d px, %.1f grips, grip/body height %.2f"
-           % (family, rec["grip_px_on_sheet"], rec["stem_px_on_sheet"], rec["stem_per_grip"],
-              rec["grip_per_body_height"]),
-           "  if the frame's grip is %d px the chain eye sits %.0f px from the hand; the two hands are %.0f px apart"
-           % (rec["grip_px_in_frame"], stem, hands)]
-    if stem > hands:
-        out.append("  MISMATCH: the stem is longer than the hand separation, so applying it would put each "
-                   "chain eye outside the pair. Not applied; the frame-side drawn grip length is what has to "
-                   "be settled first.")
-    else:
-        out.append("  consistent: the stem fits inside the hand separation and can be applied")
+        return 0.0, "no grip record for %s" % family
+    grip = frame_grip_px(family)
+    if grip is None:
+        return 0.0, ("the drawn grip length is not recorded: stance_manifest.json has no haft_px for %s, which "
+                     "is measured off a delivered sheet as doom_axe's 412 px and void_spear's 946 px were"
+                     % family)
+    return rec["stem_per_grip"] * grip, "%.1f grips x %.0f px drawn grip" % (rec["stem_per_grip"], grip)
+
+
+def anchor_report(family):
+    """What the stem would be, and why, so the number is never a mystery in a log."""
+    rec = grip_record(family)
+    off, why = anchor_offset_px(family)
+    out = []
+    if rec:
+        out.append("grip record for %s: grip %d px on sheet A, stem %d px, %.1f grips, grip %.2f of the blade chord"
+                   % (family, rec["grip_px_on_sheet"], rec["stem_px_on_sheet"], rec["stem_per_grip"],
+                      rec["grip_per_blade_chord"]))
+    out.append("chain anchor offset from the grip point: %.0f px (%s)" % (off, why))
     return out
 
 
@@ -231,7 +249,7 @@ def main(argv=None):
         import build_family_prompts as B
         rows = [(anim, frames) for fam, anim, frames in B.required_rows() if fam == a.family]
         lines, bad = check(a.family, rows)
-        print("\n".join(anchor_report(a.family, a.anim, a.frames)))
+        print("\n".join(anchor_report(a.family)))
         print("constants: stem ratio of grip %.1f MEASURED (sheet A, lower kama, 1:1); "
               "stem in frame px %d because the frame-side grip length is unrecorded; sag %.0f%% of the "
               "anchor separation, %d px floor, %d-frame lag, mirroring %s all INFERRED"

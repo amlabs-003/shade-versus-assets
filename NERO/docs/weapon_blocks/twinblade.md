@@ -189,18 +189,24 @@ The upper kama is UNSETTLED: its star head sits in a chain mass and the eye cann
 neither confirms nor contradicts the lower one. Sheet B cannot supply a stem or a grip at all, since it
 shows a disc with a chain running straight from the hand.
 
-**The frame-side number, with its assumption named.** Recorded in
-`NERO/manifests/drawn_grip_lengths_2026-12-09.json`: if the family's declared reach of 700 px is the drawn
-blade chord, then the grip draws at 0.25 x 700 = 175 px and the grip is 0.19 of the 900 px body height. That
-conversion rests on one assumption, that reach means the blade chord rather than the pair's whole span, and
-the two readings differ by roughly a factor of two. It is stated rather than buried.
+**Where the frame-side number comes from, and what it is not.** An earlier draft of this section converted the
+grip through the family's declared reach, treating the 700 px as the drawn blade chord, and got a 175 px grip
+at 0.19 of body height. That is withdrawn: read in our own code, `limb_spec.py` states that the weapon head's
+x and y scale with `reach_px` against a 600 px reference, so reach is a scale for where the head is carried,
+not the length of any part of the weapon. It cannot convert a grip measurement, and the number it produced was
+a position scale read as a size.
 
-**And it does not close the gap, which is worth knowing before a draw.** With a 175 px grip and a stem of
-1.7 grips, the chain eye would sit 298 px from the hand, while the frame spec puts the two hands 200 px
-apart. A chain eye outside the pair is not a weapon held in two hands, so one of the two numbers is wrong:
-either the drawn grip is smaller than 175 px, or the declared reach is not the blade chord. The route reads
-this entry and reports the mismatch rather than applying it, and the anchor stays at the grip point until the
-frame-side drawn size is settled. That is a manifest question, not a drawing one.
+The drawn grip length has its own home: `stance_manifest.json` records `haft_px` per family, measured off a
+delivered sheet with the derivation written beside it, 412 px for doom_axe and 946 px for void_spear. Twinblade
+has no delivered sheet, so it has no `haft_px`, and that is the one thing missing. When the family is drawn the
+number is measured the way those two were, and the chain anchor moves to the chain eye by 1.7 x haft_px with no
+new assumption. Until then the route keeps the anchor at the grip point and prints exactly why.
+
+**The chain does not run hand to hand.** It attaches past the butt at the star head and drapes well outside the
+pair, which is why it fills so much of sheet A, so a chain eye far from the hand is normal for this weapon and
+not a contradiction to be explained away. The two questions that actually matter are whether the eye lands on
+the canvas and whether the sag clears the ground, and the route refuses on both by name with the number that
+failed.
 
 **Inferred, not measured**, named as inference wherever the route uses it: the chain sags 8 percent of the
 anchor separation, with a 12 px floor; the far blade trails the near one by one frame of travel; the far

@@ -15,11 +15,9 @@
       "blade_chord_px_on_sheet": 345,
       "stem_per_grip": 1.7,
       "grip_per_blade_chord": 0.25,
-      "grip_px_in_frame": 175,
-      "grip_per_body_height": 0.19,
-      "assumption": "that the family's declared reach_px of 700 is the drawn blade chord. If reach means the pair's whole span instead, the grip converts to a smaller number and this entry must be recomputed. The assumption is stated rather than hidden because the two readings differ by a factor of about 2.",
-      "open_question": "with grip 175 px and stem 1.7 grips, the chain eye lands 298 px from the hand, which is more than the 200 px between the two hands in the frame spec. Either the drawn grip is smaller than 175 px or the declared reach is not the blade chord. Nothing is drawn from this entry until that is settled.",
-      "withdrawn": "an earlier reading of a 44 px grip and a 96 px stem was measured on a chain segment rather than the wrapped grip, and is withdrawn; the corrected numbers are the ones above"
+      "withdrawn": "an earlier reading of a 44 px grip and a 96 px stem was measured on a chain segment rather than the wrapped grip, and is withdrawn; the corrected numbers are the ones above",
+      "reach_px_is_not_a_length": "Read in our own code, not inferred: limb_spec.py line 15 states that the weapon head's x and y scale with the family's reach_px against a 600 px reference. reach_px is therefore a scale for where the head is carried, not the length of any part of the weapon, and it cannot convert a grip measurement. An earlier draft of this entry treated the 700 px as the drawn blade chord and produced a 175 px grip at 0.19 of body height; that derivation is withdrawn, because it read a position scale as a size.",
+      "frame_side_quantity": "The drawn grip length belongs in stance_manifest.json as haft_px, the field doom_axe records at 412 px and void_spear at 946 px, each measured off a delivered sheet with its derivation written beside it. twinblade has no delivered sheet, so the field is absent, the route keeps the chain anchor at the grip point, and it prints that state. When the family is drawn, haft_px is measured the same way the other two were and the anchor moves to the chain eye by stem_per_grip x haft_px with no new assumption."
     }
   }
 }
