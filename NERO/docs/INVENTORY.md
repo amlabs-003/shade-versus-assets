@@ -86,3 +86,27 @@ judge then treats it as already measured, so a sheet that lands later is never j
 verdict_governing.py: a `no_frames` row whose sheet now exists is judged rather than skipped. Both rows are
 judged now and both pass the instrument: DEATH hips 79.4 px against 116.2 and legs 93.1 against 116.2,
 VICTORY hips 19.6 and legs 55.3. Totals after that: 35 pass, 6 fail, 3 unjudged, 62 unmeasurable.
+
+
+## Capacity and the derived method, 2026-12-09 07:50
+
+MEASURED THROUGHPUT. One logged run on 2026-12-09 (`NERO/manifests/prompt_trials.jsonl`): 31 calls, 15 usable
+frames, 16 rejected. That is 2.07 calls per usable frame and 15 usable frames in a run. The pool documented in
+`NERO/docs/gap_audit.md` on 2026-12-08 is 210 calls a night, which is 6 to 7 runs of that size, about 100 usable
+frames a night. The frames logged on disk that day, `NERO/manifests/drawn_frames_2026-12-09.jsonl`, are 95, which
+is consistent with that figure and includes redraws. Both numbers are one night's evidence plus one documented
+pool size, not a long-run average, and the 52 percent rejection rate is the dominant risk in them.
+
+WHAT THE WORK IS. 62 never-drawn rows are 378 frames. 27 unaccepted rows are 164 frames. Together 542 frames,
+which is 5.4 nights at 100 usable frames a night: 3.7 for the missing rows and 1.6 for the unaccepted ones.
+
+WHAT THE DERIVED METHOD COLLAPSES. Demonstrated: BLOCK only, on one row of one family, soul_reaper, where one
+drawn frame plus three resampled cells was accepted by main. Specified but NOT built and not demonstrated: IDLE
+(`NERO/docs/DERIVED_HOLD_SPEC.md`, which needs `NERO/weapons/<family>/master_<family>.png`; masters exist for
+shadow_blade and twin_fangs only) and the held portion of VICTORY. Not derivable by design, because they carry a
+force: ATTACK_1, ATTACK_2, SPECIAL_ATTACK, WALK, RUN, JUMP, FALL, DEATH, GET_UP, HIT.
+
+So of the 13 classes, one is shown to work, two are designed but unproven, and ten are out of scope. Of the 62
+missing rows, 14 are IDLE, BLOCK or VICTORY: 74 frames that would become 14 drawings, taking 378 frames to 318
+frame-equivalents, or 3.7 nights to 3.1. The saving is real and small, because most of what is missing is force
+work that cannot be derived.
