@@ -86,11 +86,8 @@ silhouette. This is a shop and upgrade screen pose.
 
 The weapon, one piece worn on one arm: an armoured forearm gauntlet running from the elbow to a closed
 knuckled hand, dark navy-black plate with a cobalt-blue scale texture. Long angular hexagonal outlines of
-glowing cyan seam run down the length of the shell, joined by thin branching cracks. At the elbow end two
-curved horns: a tall one at the upper right curving up and inward, and a smaller one at the upper left, both
-with glowing cyan edges. The gauntlet is worn on the arm at the right of the image, and at its knuckle end four claws of glowing
-cyan-white crystal emerge, the hooked claw on the outer side away from the body and the three long claws on the
-inner side. The other hand wears the
+glowing cyan seam run down the length of the shell, joined by thin branching cracks. At the elbow end two curved horns with glowing cyan edges. At its knuckle end four claws of glowing cyan-white crystal emerge: the three long claws occupy the left of the
+claw row and the hooked claw the right, its tip curving back toward them, as the reference shows. The other hand wears the
 same plain black plated gauntlet as the rest of the costume and carries no claw assembly.
 
 Colour: deep cobalt and near-black navy plate, cyan to teal glow in the seams, in the horn edges and in the
@@ -105,9 +102,10 @@ shadow with no readable features; spiky black hair with a violet underlayer that
 silhouette; a cap plate with a raised crest and four layered lames below it on each shoulder, four long spikes
 along each pauldron's outer edge, the right pauldron larger; matte black plate with thin gold fracture lines
 on the armour and never on the weapon; black plated gauntlets with no bare skin; a high dark collar with a red
-lining on the near side and a violet lining on the far side; a ragged waist wrap and a torn skirt. Red rim
-light falls on the armour on the near side and violet on the far side, and it stops at the weapon: it lights
-the plate, the pauldron and the gauntlet cuff, and the weapon's own cyan runs unbroken where it meets the arm.
+lining on the left and a violet lining on the right; a ragged waist wrap and a torn skirt. Red rim light
+runs along the left edge of the armour and violet along the right edge, and the light stops at the weapon: it
+lights the plate, the pauldron and the gauntlet cuff, and the weapon's own cyan runs unbroken where it meets the
+arm.
 No other light on the figure.
 
 Background and canvas: a plain pure white studio background, no gradient, no floor, no cast shadow, no

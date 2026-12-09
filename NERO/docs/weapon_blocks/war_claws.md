@@ -33,24 +33,41 @@ Identity test: one forearm gauntlet with two elbow horns and four crystal claws,
 - Horns at the elbow end: two, one taller at the upper right, one smaller at the upper left: read, "Crown or socket".
 - Claws at the fingertips: four, three sweeping down at different lengths plus one hooked claw: read, "Ferrule or butt". The left cluster overlaps, so the three there are counted by their tips and that count is UNSETTLED. The old block called this a pincer of two claws; that was wrong.
 - Seam pattern: long angular hexagonal outlines with thin branching cracks, UNSETTLED how many: read, "Blade or head".
-- Arm and claw row, stated in one sentence (main's ruling, 2026-12-09): "the gauntlet is worn on the arm at the
-  right of the image, and at its knuckle end four claws emerge, the hooked claw on the outer side away from the
-  body and the three long claws on the inner side". The prompt carries it as one sentence, with the crystal
-  colour folded in: four claws of glowing cyan-white crystal.
+- Claw row, stated image-relative (main's ruling, 2026-12-09): "the three long claws occupy the left of the claw
+  row and the hooked claw the right, its tip curving back toward them, as the reference shows". The prompt carries
+  it after the knuckle-end anchor: "At its knuckle end four claws of glowing cyan-white crystal emerge: the three
+  long claws occupy the left of the claw row and the hooked claw the right, its tip curving back toward them, as
+  the reference shows."
 
-  One sentence because one sentence is the only form that has ever held the arm. The fourth draw, the only one
-  of six with the arm on the right, carried a single sentence doing both jobs: the arm, then the hook away from
-  the body, then the three long claws sweeping down from the knuckles. Every version since split those facts
-  across sentences and the arm drifted every time. Splitting them was asked for and it was wrong.
+  Measured on the reference, which is the only thing that can support it: the sheet's ink runs x 173-557,
+  y 16-1165, and the gauntlet's own forearm axis sits at about x 350 (centroid 369.7 in the y 700-760 slice,
+  345.0 at y 760-820, 341.7 at y 820-880). The three long claws are x 173-400 with tips at x 298 y 1156,
+  x 325 y 1164 and x 383 y 1165; the hooked claw is x 400-504 with its lowest point at x 430 y 1143 and its body
+  rising away to x 504. So the row is left-of-the-sheet and right-of-the-sheet, and nothing about a body.
 
-  The knuckle-end anchor is load-bearing and this draw proved it. Replacing "sweep down from the knuckles" with
-  "hanging from the inner side" moved the claws off the fist: the sixth draw hangs the three long claws from the
-  shell's lower rim with the fist beside them carrying no claws, where the reference grows them out of the fist.
-  Claws are anchored at the knuckle end of the gauntlet, never described relative to the hand.
+- **The arm clause is withdrawn, 2026-12-09.** It used to say the gauntlet is worn on the arm at the right of the
+  image, and it had been stated seven times in seven forms across seven draws, losing six of them. There is
+  nothing for it to rest on: w_war_claws.jpg has no figure on it, so the reference cannot state an arm, and the
+  two accepted masters disagree with each other, soul_reaper's lit blade at x 1204-1341 against a body axis of
+  807, right, and void_spear's pale blade mass 11,298 px left of its axis at 813.4 against 2,044 px right, left.
+  No reference and no convention, so it was a fact we invented, and removing it removes one of the three
+  side-facts that kept fighting each other. The knuckle-end anchor stays, because that one is about the gauntlet
+  and draw seven got it right.
 
-  The knuckles-toward-the-viewer presentation clause is gone. It was written to explain the hook's side, it
-  contradicted itself (knuckles toward the viewer puts a thumb on the inner side while the same sentence asked
-  for the outer edge), it needed "rather than a thumb" to patch it, and it was never the thing being controlled.
+- Light, stated positively and image-relative: "Red rim light runs along the left edge of the armour and violet
+  along the right edge, and the light stops at the weapon", with the collar's red lining on the left and violet
+  on the right. That is the one side-fact all three references agree on: the base form carries 733 red px with
+  every one on the left half and 2,025 of its 2,075 violet px on the right, void_spear has 10,784 of its 10,891
+  red px left of the axis, and soul_reaper's violet is 3,387 of 3,682 on the right.
+
+  Draw seven had its light the wrong way round and that was missed in the first read of it: red centroid x 1014
+  and violet centroid x 648 against a body axis of 777.2, so red on the right and violet on the left. That draw
+  was mirrored in its light as well as in its arm, which is why a whole-figure mirror was never the one-operation
+  fix it looked like: it would have restored the arm and the hook and left the light wrong.
+
+- Horns: the prompt says "two curved horns with glowing cyan edges" and nothing else. Both of the last two draws
+  gave three horn points, so the count is the failing part, and the tall horn's place has been right in both, so
+  restating where it goes only adds a sentence that can contradict the rest.
 - Frame: the prompt states only that the whole weapon is inside the picture with white on all four sides and
   nothing touching or crossing an edge. No fraction. Six draws delivered 99.94, 98.2, 96.9, 98.4, one clipped
   and 97.8 against asks of 85, 85, 85, 85, 85 and 65, so the offset grew when the number came down and the

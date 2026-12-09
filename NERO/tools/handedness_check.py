@@ -172,6 +172,15 @@ def measure(path, fam=None, sheet="full-figure"):
 ALL_FAMILIES = ["doom_axe", "shadow_blade", "soul_reaper", "twin_fangs", "twinblade", "void_spear",
                 "war_claws", "war_hammer"]
 
+# A family can also have no side for a reason of its own, and then the run should say that reason rather than the
+# symmetric-weapon one: war_claws' reference sheet is the gauntlet alone with no figure on it, so no arm is stated
+# anywhere, and the block gives the claw row image-relative instead of an arm.
+NO_SIDE_BECAUSE = {
+    "war_claws": "no declared side: w_war_claws.jpg is the gauntlet alone with no figure, so no arm is stated, "
+                 "and the two accepted masters disagree with each other (soul_reaper right, void_spear left). "
+                 "The block states the claw row image-relative instead: three long claws on the left of the row, "
+                 "hooked claw on the right.",
+}
 NO_SIDE = ("no declared side: the weapon is symmetric about the body axis, or one carried in each hand, or "
            "two mirror-image heads, so a drawing of it cannot be mirrored")
 
@@ -210,7 +219,8 @@ def gate_all(quiet=False):
     for fam in ALL_FAMILIES:
         declared = WM.blade_side(fam)
         if declared is None:
-            rows.append({"family": fam, "status": "SKIP", "declared": None, "detail": NO_SIDE, "frames": {}})
+            rows.append({"family": fam, "status": "SKIP", "declared": None,
+                         "detail": NO_SIDE_BECAUSE.get(fam, NO_SIDE), "frames": {}})
             continue
         paths = masters_for(fam)
         if not paths:

@@ -365,6 +365,24 @@ Foundation's method needs no mask and is the one that works: tight crop of the r
 
 On 9b21ea3a two people looked at the same 2x crop and both said the barbs were in proportion. They were 1.5, 1.9 and 2.1 blade widths. Agreement between two eyes on one image is one observation made twice, and it is worth nothing until a number exists.
 
+### A side the reference cannot state is a side you invented
+
+war_claws' arm clause was written, reworded and re-derived seven times across seven draws and lost six of them.
+The eighth answer was to look at what could support it: `w_war_claws.jpg` is the gauntlet alone, ink x 173-557 by
+y 16-1165, with no figure, no arm and no body on it, so the reference cannot state an arm at all; and the two
+accepted masters disagree with each other, soul_reaper's blade right of its body axis and void_spear's blade left
+of its. No reference and no convention means the fact was invented, and an invented fact does not become true by
+being stated more precisely.
+
+So a fact a block states about the image has to name what supports it: the reference, or a measured convention
+across the delivered rows. Where neither exists, state the thing the reference does show. For a weapon on a sheet
+with no body, that is the object's own geometry and the image's own sides: the three long claws occupy the left of
+the claw row and the hooked claw the right, which is checkable in the frame and needs no body at all.
+
+The corollary, learned on the same draw: before reasoning about what a mirror would fix, measure the light on the
+draw you have. Draw seven's red was already on the right and its violet on the left, so it was mirrored in its
+light as well as in its arm, and the mirror was never the one-operation fix it looked like.
+
 ### A field states what it is a fact about, and anything derived says from which field
 
 Three defects in one afternoon, and they are one defect. The rim-light sentence was written for one family

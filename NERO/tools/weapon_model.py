@@ -206,14 +206,17 @@ FAMILIES = {
 BLADE_SIDE = {
     "soul_reaper": "right",   # block: "a single deep curve sweeping right and down to a fine point"
     "doom_axe": "right",      # block: "opening to the right"
-    # war_claws: the side of the ARM that wears the gauntlet, which is a fact about the arm and not about the
-    # hook. Measured on the masters, lit edge against the body axis: soul_reaper right, reach 472 px against
-    # -286; void_spear right, 182 against -88; war_claws' own earlier draw right, 434 against -202; war_claws'
-    # draw of 0b4f8557 left, 524 against -225. Four measurements against one, so the family convention is real
-    # and the outlier is that draw. Ruled 2026-12-09: it is not exempt and it is not to be re-derived from the
-    # block line "one hooked claw on the right curving up and inward like a thumb", which is a statement about
-    # the hook's place in the claw row, not about which arm carries the gauntlet.
-    "war_claws": "right",
+    # war_claws: no entry, and this one is a withdrawal rather than a gap. The entry used to declare the side
+    # of the ARM that wears the gauntlet, on four draw measurements against one. That was a fact the reference
+    # cannot state: w_war_claws.jpg is the gauntlet alone, ink x 173-557 y 16-1165, no figure, no arm, no body,
+    # so there is no midline for an arm to have a side of. And the two accepted masters disagree with each other:
+    # soul_reaper's lit blade sits at x 1204-1341 against a body axis of 807, right, while void_spear's pale blade
+    # mass is 11,298 px left of its axis at 813.4 against 2,044 px right, left. So there is no family convention
+    # either. Withdrawn 2026-12-09 at main's ruling, and the block now states the claw row image-relative
+    # instead: the three long claws on the left of the row and the hooked claw on the right.
+    #
+    # The 182 against -88 that this comment used to give for void_spear was wrong. It was the raven and the
+    # collar glow on the right of the chest, not the blade, because the measure was taken without cropping first.
 }
 
 
