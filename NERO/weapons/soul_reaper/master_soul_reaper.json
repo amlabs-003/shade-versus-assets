@@ -1,7 +1,7 @@
 {
  "family": "soul_reaper",
  "kind": "family_master_candidate",
- "status": "FAILED, fourth block test. The weapon is clipped at the top of the master and the barbs are mounted on the haft as well as the spine. Nothing may derive from this drawing.",
+ "status": "FAILED, fourth block test. One real defect in the drawing, the third chain; the clipping is a fit defect and the haft spikes are a block error, both recorded under rulings_after_the_draw. Nothing may derive from this drawing.",
  "taken_at": "2026-12-09",
  "what_this_is": "Fourth block test, after the character block, the single build authority and the recut canonical reference landed at c13fb000. Drawn from NERO/prompts/weapon_showcase/soul_reaper_t1.txt with the canonical character reference attached and nothing else, one send on a fresh page load.",
  "prompt_verified_before_send": "twelve fragments checked in the composer and all present: waist span 0.189, leg length 0.578, CHARACTER IDENTITY LOCK as a section, four long spikes, four layered lames, clear space above the highest point, about ten backward-swept barbs, and nowhere else, two crescent counter-blades, exactly two charms and no more, no barbs hooks or blades along its length, no gold bronze or cream. Two things to record about the send: the composer read back 8118 characters against a 7248-character flattened file, and the framing sentence appeared twice in the sent prompt, so the opening paragraph was duplicated; the send went ahead because every required fragment was present and the rule is one send per page load with no second attempt.",
@@ -68,5 +68,10 @@
     "mode": "RGBA"
    }
   }
- ]
+ ],
+ "rulings_after_the_draw": {
+  "haft spikes": "block error, not a drawing defect. The reference carries spiked star clusters with glowing red centres at intervals down the haft, wrapped in crimson ribbons, so the clause that called the haft plain and forbade barbs hooks or blades contradicted the reference. Main ruled this on 2026-12-09 and foundation is rewriting the haft line. The eleven hooks found in this drawing are to be read as the model splitting the difference, and on later draws the haft spikes are to be reported as a count and a spacing rather than as a defect.",
+  "clipping": "fit defect, not a framing defect. The raw is complete with 12 px above the crown and 22 below the feet; the master fit then set body height 805 on the 968 baseline and pushed the crown to y 0. Foundation is fixing the fit to keep the whole subject inside the canvas.",
+  "third chain": "a real defect in the drawing. The block is getting a countable line for it: exactly two chains, one charm each, nothing else."
+ }
 }

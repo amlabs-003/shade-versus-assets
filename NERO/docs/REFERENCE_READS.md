@@ -22,8 +22,12 @@ lotus-like blooms winding up the shaft, and a violet flame coil at the butt end.
 agrees on ravens and vines; the lotus blooms, the socket core and the flame coil are additions.*
 
 **soul_reaper** `w_soul_reaper.jpg`: scythe with a long barbed red crescent blade, chains hanging
-from the head carrying dagger and cross charms, red ribbons wound along the shaft. *Assembly line
-agrees in full.*
+from the head carrying dagger and cross charms, red ribbons wound along the shaft, and spiked star
+clusters with glowing red centres mounted on the shaft at intervals down its whole length, five of
+them between the head and the butt with the ribbons streaming between them. *Assembly line agrees in
+full except on the clusters: the first read recorded the ribbons and not the clusters, and main found
+them at 2x on 2026-12-09. The haft is not plain, so a block that calls it plain contradicts the
+reference.*
 
 **war_hammer** `w_war_hammer.jpg`: spiked head of a central block with two outward-flaring side
 flanges carrying spikes, a glowing red core in the head, a red grip section between ringed collars,
