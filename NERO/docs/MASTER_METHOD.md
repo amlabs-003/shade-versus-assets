@@ -169,3 +169,11 @@ its numbers as description; nothing derives drift from them.
 
 The overlay is the part that earned its place. Both waist lines, the marks, the head rows labelled hair: it
 is what let a person see the streamer barbs and count four clusters on a draw whose numbers all looked fine.
+
+### A count needs a structure to hang on
+
+Second clean case on a drawing, alongside the removal rule. The bare count of five failed twice: "five spiked star clusters on the haft" came back with four in two consecutive draws. What held it was not a stronger number but a structure the number could hang on: "one torn crimson ribbon running between each pair of clusters down the whole shaft, so the five clusters are strung on that one ribbon and it shows in every gap between them". With that sentence in, the ribbon appeared in every gap in the next draw.
+
+So a count on a regular feature is worth stating once, and it needs a second, structural sentence that puts the feature in a relation the drawing has to satisfy. The count alone asks the model to keep a tally; the structure gives it something to build, and the tally follows. A negative ("five, not four") is the last resort, not the first.
+
+(The count itself still came back short in the accepted master: four clusters. The structure held and the number did not. Recorded as a known deviation rather than drawn again.)
