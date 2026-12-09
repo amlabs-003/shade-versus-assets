@@ -574,3 +574,39 @@ not sharing one with it.
    at (251,117,84) that are rim highlights rather than gold.
 7. **Not drawn a third time.** The two draws this family is allowed without asking are used, and point 4 is a wording
    decision before it is a drawing one, so the third sheet waits on that.
+
+## Region read: shadow_blade weapon master draw 3, the blade with a point
+
+Raw `NERO/raws/shadow_blade/MASTER/paste_a7e5cf47/01_raw.webp`, served 1600x1600, 216,256 bytes, sha256
+`7f0f2be79d614ef535035a924e94888ac056327c55b4126ad78f30675fc13d1d`. Prompt
+`NERO/prompts/masters/master_shadow_blade.txt` at 2452 characters raw and 2444 flattened, sha1 `a7e5cf47`, the version
+that carries the blade's point, the fuller's diamond and the rod at a quarter, read back identical with an in-page SHA-1
+match before one click, page `https://www.meta.ai/prompt/391b0204-eec3-4f9b-8637-4eb442547dae`. Drawn on its own lease.
+
+1. **The point landed, and so did the diamond.** The blade's tip is 2 px of ink in the prepped frame's first row, 8 px
+   at row 29, 20 px at row 44 and 48 px at row 84, where draw 2's blade began as a flat 118 px edge and widened from
+   there. At 2x a small diamond-shaped recess sits in the blade just below the point, which is the fuller's diamond the
+   block asks for, and the black central fuller runs down from it with the red fissures through the body.
+2. **The crown is still on the hilt side.** Two long horns sweep down along the rod and curve inward over it, the dense
+   crest of shorter curved spikes sits between them, the rod passes between the two horns, and the blade leaves the
+   guard on the opposite side. Same arrangement as draw 2, which is what the block now states.
+3. **One object.** Subject component 240,202 px, 95.6854 % of 251,033 ink px, box x 564-1041, y 16-1597; 409 other
+   components total 10,831 px, 3,937 of them inside the subject box. That is far more speckle than draw 1's 18
+   components at 4 px or draw 2's 11 at 12 px, and it comes from the ground, see point 6. Prep passes it, and the
+   delivered frame carries none of it: measured on the prepped frame, there are 0 pixels above alpha 24 outside the
+   subject box.
+4. **Frame class TIGHT.** Margins 564 left, 558 right, 16 top, 2 bottom; subject 478 by 1582. Prep delivers 343 by
+   1024, aspect 0.3350, subject 295 by 975 at 24,24, margins 24/24/24/25, scale 0.61694. The prepped frame is kept
+   beside the raw as `prepped_shadow_blade.png`. The family slot was not touched: prep ran with `--out`.
+5. **The rod proportion did not move.** The bare rod below the crest runs 130 px of the object's 975, 0.13, and the rod
+   plus the finial 193 px, 0.19. Draw 2 read 0.09 and 0.18 by the same two measures. The block now asks for a quarter
+   for the rod alone, the reference measures 0.225, and the drawing stayed where it was: the number changed and the
+   sheet did not follow it. Stated as a deviation rather than drawn again, because a third draw was the blade's.
+6. **The ground is not pure white for the first time in this family.** The corners read (248,248,248) with a faint
+   texture across the sheet, where draws 1 and 2 came back on white. It keyed cleanly and left nothing in the delivered
+   frame, but it is the reason the raw carries 409 debris components, and a fourth sheet would want the white back.
+7. **Everything else is in place.** A broad straight blade with no teeth, a shield-shaped openwork guard with side wings
+   and pierced voids of irregular size and shape, the red cross-shaped burst at the guard centre, and a small spiked
+   finial at the rod's end. Colour: blade body mean RGB (67,42,52), fissures mean (190,44,46), guard wings (97,95,100)
+   which is the violet-grey the block asks for, 1 violet-light pixel, no teal pixels, and 5 warm pixels at (238,115,85)
+   that are rim highlights rather than gold.
