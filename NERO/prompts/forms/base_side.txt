@@ -12,10 +12,11 @@ front sheet and not a different character: the identity block, the colours, the 
 pauldron handedness and the build are the front sheet's, and only the view changes.
 
 Drawn for a cut-out rig, not for presentation. Each of these is a requirement, not a preference:
-- both legs complete and separated, both shins visible, feet flat, legs apart: at knee height the near leg
-  and the far leg are separated by at least 5 percent of the figure's height of clear white between their
-  outlines, measured at that height and not at the ankles or the hips, so a planted foot can bend at the
-  knee as the pelvis moves;
+- both legs complete and separated, both shins visible, feet flat, legs apart: at knee height and again at
+  90 percent of the figure's height the near leg and the far leg are separated by at least 5 percent of the
+  figure's height of clear white between their outlines, measured as separate ink runs across the figure at
+  those two heights and not at the hips, so a planted foot can bend at the knee as the pelvis moves and a
+  second shin exists all the way down;
 - the far leg offset toward the back of the image with its own complete outline clear of the near leg, so a
   second shin exists to rotate rather than being hidden behind the first;
 - the arms the same way, because an arm can close up against the body exactly as the legs did: the near arm
