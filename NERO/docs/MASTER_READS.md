@@ -1041,3 +1041,32 @@ cannot answer the question at all.
 
 Evidence: `NERO/docs/evidence/cmp_master1024.png`, `cmp_pack256.png`, and `cmp_series.png`, which is the same
 three at 512, 256, 128 and 96 px per figure from the top down, with nothing annotated.
+
+## The feature check: one measure landed, two went back, and the numbers that sent them
+
+Built 2026-12-09 after the phrase check proved it measures the sentence and not the frame: the war_claws eighth
+draw passed twelve text requirements while its drawing came back with the claw row mirrored and the claws off the
+fist. `NERO/tools/feature_check.py` measures a feature in the frame at a named station, and `master_check.py` folds
+its result into the same verdict as the geometry and the background, so a frame with clean margins and the wrong
+claw row fails once and not twice.
+
+**Landed: the claws' attachment at the knuckle.** Station: the claw row, the crystal cluster at the fingertip end,
+against the dark plate mass directly above it. Defined on the reference first, where the claw row x 300-436 sits
+100 percent inside the fist x 205-505. Criterion: at least half the claw row's width overlaps the fist. Run on the
+four draws afterwards, it reproduces the reads exactly: draw four 100 percent, pass; draw six 47 percent, fail;
+draw seven 72 percent, pass; draw eight 0 percent, fail. The accepted master measures 69 percent and passes, with
+the station and the number printed in its notes.
+
+**Went back: the hook's side in the claw row.** The obvious measure, taking the shallowest of the four claws and
+asking which side of the row it sits on, gives the right answer on the reference by 4 px: the hook bottoms at
+y 1143 against the three long claws at 1156, 1164 and 1165. A measure whose separation on the reference is 4 px on
+a 1196 px sheet is noise, and run on the draws it was right on four, six and seven and wrong on eight. It stays a
+read, and the reason is that the reference itself does not separate the two states by more than the measurement
+error.
+
+**Went back: the horn count at the elbow end.** Counting separate cyan edge runs in the top quarter of the weapon
+gives six on the reference, where the read counts two horns, and two to seven across the draws. The seams are the
+same colour as the horn edges, so the components do not correspond to horns, and the count stays a read. A count
+that comes out six where the reference has two is not a measure of the horns.
+
+So the instrument answers one question today, and the two it cannot answer are recorded rather than approximated.

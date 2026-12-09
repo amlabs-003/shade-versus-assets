@@ -33,6 +33,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_prompt_numbers as prompts_lint
+import feature_check
 import handedness_check
 
 try:
@@ -312,6 +313,26 @@ def main():
         flat.paste(im, mask=im.split()[3])
         rgb = np.array(flat)
         res = check_frame(rgb, alpha=np.array(im.split()[3]))
+        # Feature measures report into the same verdict as the geometry and the background, because a frame
+        # with clean margins and the wrong claw row is not a passing frame with a caveat. Each one names the
+        # station it was measured in and the number it failed on, the way the margin failures do.
+        fam = None
+        parts = os.path.normpath(path).split(os.sep)
+        for key in ("weapons", "raws"):
+            if key in parts:
+                i = parts.index(key)
+                if i + 1 < len(parts):
+                    fam = parts[i + 1]
+                break
+        if fam:
+            for row in feature_check.check(fam, rgb, np.array(im.split()[3])):
+                if row["ok"] is False:
+                    res["ok"] = False
+                    res["reasons"].append("feature %s: %s [%s]" % (row["label"], row["reason"], row["station"]))
+                elif row["ok"] is None:
+                    res["notes"].append("feature %s not measured: %s" % (row["label"], row["reason"]))
+                else:
+                    res["notes"].append("feature %s: %s [%s]" % (row["label"], row["reason"], row["station"]))
         res.pop("fig_mask", None)
         lab = res.pop("lab", None)
         res["frame"] = path

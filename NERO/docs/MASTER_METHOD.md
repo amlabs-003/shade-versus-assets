@@ -150,6 +150,20 @@ Limits worth knowing. A literal Ctrl+V keystroke is not available on this route:
 
 `prep_master.py` writes into the family master slot (`NERO/weapons/<family>/master_<family>.png` and its `.fit.json`). Running it on a draw that has not passed the gate overwrites the tracked master with an unaccepted drawing. Run the gate first, and only point `prep_master.py` at a frame that has already passed. If it is run by mistake, `git checkout --` both tracked files and say so.
 
+## A feature is measured in the frame at a station, and the gate owns the one verdict
+
+A phrase check measures the sentence, not the frame. The war_claws eighth draw passed twelve requirements whose
+words were right, and came back with the claw row mirrored, so from 2026-12-09 a feature that can be measured is
+measured: `feature_check.py` takes a station in the frame, measures inside it, and returns a number against a
+criterion that was written down before the measure was run on any draw.
+
+Three rules hold it honest. The measure is defined on the reference first, so it cannot be tuned to a verdict we
+already hold. A measure that cannot be separated on the reference is not a measure and goes back, which is what
+happened to the hook's side, right on the reference by 4 px, and to the horn count, six cyan runs where the read
+counts two horns. And the result goes into the same verdict as the geometry and the background rather than beside
+it: a frame with clean margins and the wrong hook is a failing frame, and every failure names the station it was
+measured in and the number it failed on, the way the margin failures already did.
+
 ## A lane's verdict on a frame is a recommendation, and the close is the ruling
 
 Said once, 2026-12-09, because it has now happened twice in one session that a lane's conclusion about a frame and
