@@ -387,3 +387,39 @@ look afterwards. Built in a staging area, never written over the committed sheet
 That second measure is itself confounded: the cell's ink box runs from the spear's tip to the sole, not from the crown, so it
 carries the weapon's pose as well as the body's. There is no clean second ruler in the tree tonight. The fixed `hand_locator` will
 give one when foundation lands it, because a body box with the weapon removed is exactly the ruler this needs.
+
+### The per-row scale question, resolved: there is no scale defect to fix, 2026-12-10 01:57
+
+Foundation's map-back fix (5364c0f8) arrived, so the body box with the weapon removed is now measurable and the cross-check the
+order asked for exists. `hand_locator.weapon_component` returns a mask that sits on the ink at 0.92 to 0.97 on every row I tested,
+and `ink & ~weapon` gives the character's own crown-to-sole height.
+
+Body height, weapon removed, median per row:
+
+| row | body | head | head/body |
+| --- | --- | --- | --- |
+| VICTORY | 940 | 136 | 0.144 |
+| FALL | 932 | 129 | 0.138 |
+| HIT | 932 | 117 | 0.126 |
+| DEATH | 923 | 116 | 0.126 |
+| JUMP | 923 | 125 | 0.135 |
+| RUN | 922 | 112 | 0.122 |
+| BLOCK | 921 | 124 | 0.135 |
+| WALK | 918 | 137 | 0.149 |
+| GET_UP | 893 | 112 | 0.125 |
+| IDLE | 878 | 132 | 0.150 |
+| ATTACK_2 | 828 | 109 | 0.132 |
+| SPECIAL_ATTACK | 763 | 106 | 0.140 |
+| ATTACK_1 | 753 | 106 | 0.140 |
+
+The eight rows with an upright body box run 917 to 940 px, a spread of **2.4 per cent**. The same eight rows' heads run 112 to 137,
+a spread of **22 per cent**. Bodies identical, heads a fifth apart: the head is the measure that moves, not the drawing. WALK and
+DEATH are the cleanest case, 918 and 923 px of body with heads 137 and 116.
+
+The five short-box rows are crouching, lunging or rising, so their body box is legitimately shorter and cannot be compared this
+way; their head/body proportion sits within -7 to +11 per cent of the family median of 0.135, which is no evidence of a scale error
+either. The burden was on the defect claim and it is not met.
+
+**Verdict: no per-row scale is warranted and none is run.** The 1.29x head spread, like the judging pass's 1.7 to 1.9x, is a
+property of the ruler. The family is already one character at one size to within 2.4 per cent on the rows where that can be
+measured. Nothing was written over the committed sheets; the staged scaled copies are discarded.
