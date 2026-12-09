@@ -4232,5 +4232,7 @@
    },
    "before_head_box": "FAIL"
   }
- ]
+ ],
+ "superseded_by": "motion_verdicts_2026-12-09_aligned.json",
+ "superseded_why": "the governing measure moved to the registration-free aligned measure (foundation a66f7e10); these verdicts were taken on the body box without alignment"
 }
