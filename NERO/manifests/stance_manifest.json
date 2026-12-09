@@ -316,18 +316,23 @@
      }
     }
    },
-   "haft_px": 412.0,
-   "haft_px_basis": "recorded, derivation missing",
-   "haft_px_note": "no derivation is recorded beside this number. The value stands as delivered and is not reconstructed here, and it is not used as a basis for any other family.",
+   "haft_px": 528.0,
+   "haft_px_basis": "master, measured at 1:1 with a grid",
+   "haft_px_provisional": true,
+   "haft_px_supersedes": {
+    "value": 412.0,
+    "reason": "the 412 has no derivation recorded anywhere in the tree, and the 528 has a stated basis, a grid and the pixel run it came from. Main ruled on 2026-12-09 that an untraceable number does not outrank a traceable one because it came first."
+   },
+   "haft_px_rows_note": "doom_axe rows built before this change were derived from the 412 and are not retro-failed by it. They need re-validation the next time this family is built, and until then they are marked as derived from a superseded number rather than as checked against the current one.",
    "haft_px_measured_master": 528.0,
    "haft_px_measured_derivation": "measured off the family master at 1:1 on 2026-12-09, on NERO/weapons/doom_axe/master_doom_axe.png with a 10 px grid on the crop: the shaft runs from the underside of the axe head at y 430 down the figure's centre line to the butt spike tip at x 505, y 903, a 473 px haft, vertical. The master's standing body is 806 px (figure bbox y 162 to y 968, crown to soles), so the frame value is 473 x 900/806 = 528 px. PROVISIONAL, master basis.",
-   "haft_px_disputed": true,
-   "haft_px_dispute": "The recorded 412 px and the measured 528 px disagree by 116 px, and the 412 has no derivation anywhere in the tree. 412 stays the governing number for now, because swapping it would change hand containment on doom_axe rows that are already delivered, and a measurement does not retro-fail a row. What it does mean is that the 412 is now a number with a known rival rather than an unexamined one: main rules on which one governs."
+   "haft_px_dispute_history": "Recorded 2026-12-09 as a dispute while both numbers were live: 412 recorded, 528 measured, no derivation for the 412. Main ruled the measured 528 governs and the 412 is superseded, which is the state above."
   },
   "war_hammer": {
    "haft_px": 509.0,
    "haft_px_basis": "master, not a delivered row sheet",
    "haft_px_provisional": true,
+   "haft_px_known_marginal": "the family's IDLE frames fail hand containment with the rear hand 5 px past the end of this 509 px haft. Main ruled on 2026-12-09 that this stays as a recorded marginal case rather than being closed by re-deriving the carry: 5 px on a haft scaled from a master read with about 3 px precision is inside the error of the measurement, and re-deriving a whole carry class to close it is the mask mistake in another form. The test is what a drawn frame looks like; if the hand lands off the shaft in a drawing, it is fixed then with the picture in front of us.",
    "haft_px_derivation": "measured off the family master at 1:1, on NERO/weapons/war_hammer/master_war_hammer.png: the shaft runs from the pommel spike tip at x 400, y 400 straight down to the collar where it enters the head at x 400, y 855, a 455 px haft with no tilt. The master's standing body is 805 px, so the frame value is 455 x 900/805 = 508.7, written 509. The 900 is the rig contract (rig_manifest: 900 px from crown to sole inside a 1024 px frame), not the library fit target of 804. PROVISIONAL: the basis is a master rather than a delivered row sheet, so a delivered sheet supersedes this number.",
    "status": "own",
    "reason": "a hammer is not an axe. Its own manifest says two hands, very heavy, reach 560, and the idle is a grounded heavy stance with the head resting low and both hands set. The head therefore sits below the hands, which puts the haft past 90 degrees from vertical by construction: hands at waist height, haft running down and forward, head block near the ground in front of the lead foot. Derived from that geometry and not yet validated by a generated row; the first war_hammer row tests it, the way the first doom_axe row tested the shoulder rest.",

@@ -79,6 +79,17 @@ Colour and glow:
 > bright red to crimson gradient, the ribbons crimson, the chains and haft near-black. White appears only
 > as small specular star sparkles on the blade face and the crown.
 
+**Handedness, and the evidence that the prompt fixes the drawing.** The block fixes which side the blade
+sweeps: right and down, with the crescent counter-blades on the left of the socket. Three of the five older
+soul_reaper masters on disk put the blade on the left, and the prompt said nothing about the side, so the flip
+predates the attachment pair. The prompt now carries the side in frame terms ("the blade lies to the right of
+the figure and its point ends low and to the right of the socket"), and `handedness_check.py` measures the side
+from the raw: it compares the horizontal reach of the weapon's lit edge on each side of the body axis. On the
+first draw made from that prompt (paste_e83924e5) the check passes, blade glow x 1035-1390 against a body axis
+at 807.9, reach left -227.1 and right 582.1. The three older masters read exactly as they did before the check
+was changed, so this is the prompt fixing the drawing, not the check being loosened to accept it. One draw is
+not proof; it is the first evidence in the right direction.
+
 **Every barb is continuous with the blade's back edge.** The barbs grow out of the back edge and are part of
 the same object; the white specular star at mid-blade is a highlight lying on the blade surface. It is never a
 burst, a hub or a starburst with spikes floating round it, and it never separates any part of the blade from

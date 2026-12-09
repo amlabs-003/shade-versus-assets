@@ -30,10 +30,10 @@ Three of those numbers are not the same kind of thing, and the table keeps them 
 - void_spear's 946 px comes off a **delivered row sheet**, the strongest basis in the tree.
 - war_hammer's 509 and soul_reaper's 999 come off **masters**, so each is provisional and each says so in its
   own derivation. soul_reaper's is provisional twice over because the fifth master is not an accepted master.
-- doom_axe's 412 px is **delivered but underived**: the number stands, nothing records how it was taken, and it
-  is not used as a basis for any other family. Measured off its own master it comes out at 528 px, and the two
-  are recorded side by side as disputed rather than swapped: 412 governs until main rules, because changing it
-  would change containment on rows already delivered. war_hammer's WALK row still inherits doom_axe's grip line, which
+- doom_axe's 412 px was **delivered but underived**, and it is now **superseded by 528 px** measured off its own
+  master with a grid. Main ruled that an untraceable number does not outrank a traceable one because it came
+  first. Rows built before the change were derived from the 412 and are not retro-failed; they are marked as
+  needing re-validation the next time the family is built. war_hammer's WALK row still inherits doom_axe's grip line, which
   its manifest marks unverified, so the missing derivation is the one real debt left in this table.
 
 Closing that debt is a measurement, not a decision about design: take the haft's drawn length off doom_axe's
@@ -93,7 +93,10 @@ So the re-derivation is a whole-carry job, not a grip job: the grip distance, th
 height and the floor move together, and the number that has to be satisfied is the head-below-hands relation
 in the family's own record. That is a design decision on war_hammer's carry, and it is with main rather than
 taken here. The grip record was reverted rather than shipped, so the tree is where it was: war_hammer's IDLE
-frames still fail containment with the rear hand 5 px past the end of a 509 px haft.
+frames still fail containment with the rear hand 5 px past the end of a 509 px haft. Main ruled it stays that
+way as a recorded marginal case: 5 px on a haft scaled from a master read with about 3 px precision is inside
+the error of the measurement, and re-deriving a carry class to close it is the mask mistake in another form.
+The test is what a drawn frame looks like; if the hand lands off the shaft in a drawing, it is fixed then.
 
 The code change that came out of it is kept, because it is right on its own: `limb_spec.grip_geometry` now
 lets a family's own grip record beat a line resolved from another family, so a family that records its own
