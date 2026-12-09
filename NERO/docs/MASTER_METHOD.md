@@ -11,6 +11,42 @@
    follows the light. A block that states an arm's side must not use near or far for that arm anywhere.
    (Section: "Near and far are lighting terms".)
 
+## The five rules of 2026-12-09, and the case that produced each
+
+Each rule is stated once, in the section named after it. This is the index, with the case, because the case is what
+makes the rule stick and the sections are long.
+
+1. **A check that cannot run is not a check that passed.** The handedness verdict built its list from the MIRRORED
+   rows and left UNTESTABLE out of the expression that decides pass or fail, so a family whose master could not be
+   measured printed PASS while the line above it said UNTESTABLE. A wrong reading can be argued with; a silence
+   cannot. (Section: "A declaration with no test behind it is a gap, and the gap has a name".)
+
+2. **A declaration can be right about its citation and wrong about its meaning.** The doom_axe block quoted the
+   reference phrase "opening to the right" and inferred "cutting edge faces right". The quote was true of the
+   reference; the inference was not, and the band's centroid sits 209 px left of the haft. The inference, not the
+   quote, is what has to be measured. (Section: "A declaration's provenance can be right while its meaning is
+   inverted".)
+
+3. **A measure can answer a question it was not asked.** The chord was asked which side of the haft the crescent's
+   band lies on. On a haft 20.3 degrees off vertical it answered with a position and a confidence on an axis the
+   question did not use: the reference reads 203.9 px left at 18.8 degrees, the draw 476.1 px right at 20.3. Past 25
+   degrees it now refuses, because beyond that the chord's left and right stop meaning the reference's left and
+   right. (Section: "A measure that answers a question it was not asked is indistinguishable from a measure that is
+   right".)
+
+4. **A requirement can be right and still belong to a different stage, or a different kind of sheet.** The 804 px
+   body height is correct for a composed frame and has no referent on a weapon-alone master, where it produced 503 px,
+   63 percent of the convention, on a sheet that was not asking for a figure. And a margin requirement belongs on the
+   prepped frame, not the raw, because a raw with ink on row 0 is clipped and padding cannot restore pixels that were
+   never drawn. (Sections: "A measure and a requirement can each be right and still contradict each other", "The
+   margin floor is a property of the prepped frame, not the raw".)
+
+5. **A rule that names its own exemptions, and prints them every run, cannot quietly grow a third one.** The master
+   prompt read-back refuses a body word in a positive rendering clause, exempts the object description and the
+   "Never:" lists as a class, and prints every exempt body word on every run, so the exemption list is visible at the
+   moment it is used. (Section: "A rule that names its own exemptions and prints them every run cannot quietly grow a
+   third one".)
+
 ## Read this first: a master is a transparent PNG, and measuring it flattened gives a wrong answer that looks like a number
 
 Every master and every delivered row in this library carries an alpha channel, and every instrument that
