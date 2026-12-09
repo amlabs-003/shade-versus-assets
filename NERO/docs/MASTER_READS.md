@@ -393,5 +393,22 @@ percent of the canvas.
     larger, matte black plate with thin gold fracture lines and no gold on the weapon, high collar with red
     lining near and violet far, ragged waist wrap and torn skirt, red rim light near and violet far. Agrees.
 
+**The background clause is the contrast case for the green clause, and it is the cleaner one.** The green
+clause was cut from the lean prompt as a duplicate of "white background" and the draw came back a green screen
+at 80.4 percent of the canvas; restored verbatim, it came back white. So the green case shows a prevention
+clause being removed and the failure arriving. This draw shows the other half of the same rule, which is what
+makes the pair an argument and not an anecdote: the reference for war_claws carries grey smoke and a ground
+shadow, the prompt forbids both by name, the clause was never cut and never needed restoring, and the frame
+came back pure white with zero pixels between 140 and 245 luminance anywhere in it. The thing being forbidden
+was present in the reference and absent from the drawing, which is the only form of evidence that shows a
+clause working rather than a prompt being lucky.
+
+**What this draw says about the count-and-station rule.** The hex seam was described as structure rather than
+counted, and it came back as structure: one long angular hexagonal outline down the shell with branching cracks
+forking off it, measured at 434 px. The horns were stated with stations, tall at the upper right and smaller at
+the upper left, and came back in both places with 270 px between their tops. The claws were stated as a count
+with fingers, and the count held at four with three of them at different lengths. The one thing that failed was
+the thing stated as a side without a frame reference, and that is now the third sentence being changed.
+
 One gate failure and two deviations, all three recorded and none redrawn: the frame clip, the mirrored claw row,
 and the red rim light on the weapon's outer edge.
