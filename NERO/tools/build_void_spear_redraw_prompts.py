@@ -109,7 +109,7 @@ def main():
             block = (row.get("frame_block") or {}).get(str(i + 1))
             check_sizing(anim, i + 1, row, block)
             block = block + "\n" if block else ""
-            framing = (row.get("frame_framing") or {}).get(str(i + 1)) or limb_spec.framing_paragraph(
+            framing = (row.get("frame_framing") or {}).get(str(i + 1)) or limb_spec.size_and_framing(
                 FAMILY, anim, frames)
             s = limb_spec.frame_spec(anim, frames, FAMILY, i)
             limb = limb_spec.limb_line(s, i, frames, family=FAMILY, anim=anim)

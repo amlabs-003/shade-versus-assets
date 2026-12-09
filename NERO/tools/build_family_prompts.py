@@ -315,7 +315,7 @@ weight and leverage, not a generic sword swing.
 
 {CHARACTER_LOCK}
 
-{limb_spec.framing_paragraph(family, anim, frames)}
+{limb_spec.size_and_framing(family, anim, frames)}
 
 {STUDIO}
 

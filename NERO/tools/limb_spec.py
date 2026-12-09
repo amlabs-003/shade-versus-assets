@@ -744,6 +744,19 @@ BAND_PX = int(round(CANVAS_PX * BAND_FRACTION))  # 51
 # A weapon-alone master is not a frame: prep_master.py bottom-anchors it at 968 and scales down until every side
 # has MARGIN px of clear canvas, so its ceiling is 968 - 24. Same shape of rule, its own number, and the number
 # comes from the step that measures it.
+# The figure as a share of the canvas, which is the form of the instruction that held in practice. A px figure
+# height did not bind a model that fits the content to the frame; the share does. The px equivalent is stated beside
+# it and wins where the paste measures, because px is what the paste can check.
+FIGURE_SHARE = 0.70
+FIGURE_SHARE_PX = int(round(CANVAS_PX * FIGURE_SHARE))       # 717
+# The lane's own wording, verbatim: it is the sentence that produced WALK 901 to 938, FALL 934 to 938 and JUMP 910
+# to 942 against the 948 ceiling, so it is carried as text rather than paraphrased.
+SIZE_PARAGRAPH = (
+    "SIZE, and it overrides any other size wording in this prompt: the figure must not fill the canvas. Draw the "
+    "figure at about 70 percent of the canvas height from crown to soles, with the weapon tip well below the top "
+    "edge, leaving wide plain white space above the weapon, below the boots and on both sides. Nothing may touch or "
+    "come near an edge.")
+
 PREP_MARGIN_PX = 24
 OBJECT_CEILING_PX = SOLE_Y - PREP_MARGIN_PX      # 944
 
@@ -768,23 +781,36 @@ def content_rise(family, anim, frames):
 
 
 def figure_height_px(family, anim, frames):
-    """The figure height the prompt asks for: the standing height, lowered by whatever the row's own
-    numbers put above the crown, so the content box is under the ceiling by construction."""
-    return int(round(min(STANDING_FIGURE_PX, CONTENT_CEILING_PX - content_rise(family, anim, frames))))
+    """The figure height the prompt asks for: the share of the canvas, lowered by whatever the row's own numbers
+    put above the crown, so the content box is under the ceiling by construction."""
+    return int(round(min(FIGURE_SHARE_PX, CONTENT_CEILING_PX - content_rise(family, anim, frames))))
+
+
+# Below half the canvas the figure has stopped being the subject of its own frame, so a row whose weapon rises so
+# far above the crown that the share has to be squeezed under this is a row to fix rather than emit.
+FIGURE_FLOOR_PX = int(round(CANVAS_PX * 0.50))       # 512
 
 
 def assert_fits(family, anim, frames):
-    """A row whose figure plus its weapon above the crown plus the top margin cannot fit above the soles is
-    refused at build time, with the numbers in the error, rather than written and discovered at paste."""
+    """A construction guard, and it says so rather than pretending to be the gate.
+
+    The cap in figure_height_px already keeps the arithmetic inside the cell, so the canvas check here is an
+    assertion about the cap, not a report about a row: if it ever trips, the cap was edited, not the row. What can
+    fire on real data is the floor: a row whose weapon rises so far above the crown that the figure would drop under
+    FIGURE_FLOOR_PX is refused with its numbers, because that row needs its weapon head lowered rather than a
+    smaller figure. The refusal that fires on drawings is build_anim_sheets.assert_content_fits, which measures the
+    drawn frame at paste.
+    """
     figure = figure_height_px(family, anim, frames)
     rise = int(round(content_rise(family, anim, frames)))
-    need = figure + rise
-    if need + TOP_MARGIN_PX > SOLE_Y:
+    assert figure + rise + TOP_MARGIN_PX <= SOLE_Y, (
+        f"{family} {anim}: the figure cap no longer fits the cell "
+        f"({figure} + {rise} + {TOP_MARGIN_PX} > {SOLE_Y})")
+    if figure < FIGURE_FLOOR_PX:
         raise SystemExit(
-            f"refusing to write {family} {anim}: a {figure} px figure with {rise} px of weapon above the "
-            f"crown is {need} px of content, and the ceiling is {CONTENT_CEILING_PX} px (soles at y={SOLE_Y} "
-            f"less {TOP_MARGIN_PX} px of plain white). Lower the figure or the row's weapon head; the builder "
-            f"does not emit a frame the cell cannot hold.")
+            f"refusing to write {family} {anim}: the row's weapon rises {rise} px above the crown, so the figure "
+            f"would have to be {figure} px, under the {FIGURE_FLOOR_PX} px floor. Lower that row's weapon head; the "
+            f"builder does not emit a frame whose figure is no longer the subject.")
     return figure
 
 
@@ -803,7 +829,8 @@ def showcase_framing_paragraph(family):
     clause = clause[:1].upper() + clause[1:]
     text = (f"Framing: the highest point of the whole content, weapon included, sits at least {TOP_MARGIN_PX} px "
             f"below the top edge of the {CANVAS_PX} canvas, the soles of both feet at y={SOLE_Y} with no line "
-            f"drawn at them, centred on x=512. {band_clause()} "
+            f"drawn at them, centred on x=512, the figure about 70 percent of the canvas height from crown to "
+            f"soles, about {FIGURE_SHARE_PX} px. {band_clause()} "
             + clause + " " + WM.handedness_clause(family))
     return textwrap.fill(" ".join(text.split()), width=100)
 
@@ -823,10 +850,21 @@ def framing_paragraph(family, anim, frames):
     clause = clause[:1].upper() + clause[1:]
     text = (f"Framing: the highest point of the whole content, weapon included, sits at least {TOP_MARGIN_PX} "
             f"px below the top edge of the {CANVAS_PX} canvas, the soles of both feet at y={SOLE_Y} with no "
-            f"line drawn at them, centred on x=512, the figure about {figure} px from crown to soles. "
+            f"line drawn at them, centred on x=512, the figure about 70 percent of the canvas height from crown "
+            f"to soles, about {figure} px. "
             f"{band_clause()} "
             + clause + " " + WM.handedness_clause(family))
     return textwrap.fill(" ".join(text.split()), width=100)
+
+
+def size_and_showcase_framing(family):
+    """SIZE immediately before the showcase Framing paragraph: a showcase is a figure on the same cell."""
+    return textwrap.fill(SIZE_PARAGRAPH, width=100) + "\n\n" + showcase_framing_paragraph(family)
+
+
+def size_and_framing(family, anim, frames):
+    """SIZE immediately before Framing, which is the pair the lane found holds in practice."""
+    return textwrap.fill(SIZE_PARAGRAPH, width=100) + "\n\n" + framing_paragraph(family, anim, frames)
 
 
 # The canvas every frame has to sit in. A weapon head outside it is not a pose: at x=980 px from the
