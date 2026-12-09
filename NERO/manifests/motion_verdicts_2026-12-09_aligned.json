@@ -180,7 +180,9 @@
     "hips 13.4",
     "head box 3",
     "shoulder 4"
-   ]
+   ],
+   "bucket": "undetermined",
+   "bucket_why": "fails on head box/shoulder, and a wobbling centroid invents reversals"
   },
   {
    "family": "doom_axe",
@@ -294,7 +296,9 @@
    },
    "height_median_px": 867,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "nearest step 38.1 px inside its limit"
   },
   {
    "family": "shadow_blade",
@@ -427,7 +431,9 @@
     "hips 34.8",
     "head box 4",
     "shoulder 3"
-   ]
+   ],
+   "bucket": "real fail",
+   "bucket_why": "step over limit by 17.0 px (hips 21.7 vs 4.7); fails on head box, and a wobbling centroid invents reversals"
   },
   {
    "family": "shadow_blade",
@@ -548,7 +554,9 @@
     "legs 54.4"
    ],
    "raw_verdict_on_this_run": "FAIL",
-   "held_out_why": "frames pasted partly off the left edge of the canvas (body boxes at x=0 and x=19); every band reports 4 to 5 reversals and legs 222.6, which is the clip. Re-paste before a verdict."
+   "held_out_why": "frames pasted partly off the left edge of the canvas (body boxes at x=0 and x=19); every band reports 4 to 5 reversals and legs 222.6, which is the clip. Re-paste before a verdict.",
+   "bucket": "held out",
+   "bucket_why": "step over limit by 168.6 px (legs 222.6 vs 54.0)"
   },
   {
    "family": "soul_reaper",
@@ -658,7 +666,9 @@
    },
    "height_median_px": 721,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "nearest step 49.4 px inside its limit"
   },
   {
    "family": "soul_reaper",
@@ -772,7 +782,9 @@
    },
    "height_median_px": 596,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "nearest step 20.1 px inside its limit"
   },
   {
    "family": "soul_reaper",
@@ -892,7 +904,9 @@
     "hips 97.1",
     "legs 105.1",
     "hips 3"
-   ]
+   ],
+   "bucket": "real fail",
+   "bucket_why": "step over limit by 32.5 px (hips 32.0 vs 20.8, legs 53.3 vs 20.8)"
   },
   {
    "family": "soul_reaper",
@@ -996,7 +1010,9 @@
    },
    "height_median_px": 604,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "no gated step check"
   },
   {
    "family": "soul_reaper",
@@ -1128,7 +1144,9 @@
     "hips 14.7",
     "head box 3",
     "shoulder 2"
-   ]
+   ],
+   "bucket": "undetermined",
+   "bucket_why": "fails on head box, and a wobbling centroid invents reversals"
   },
   {
    "family": "soul_reaper",
@@ -1242,7 +1260,9 @@
    },
    "height_median_px": 894,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "nearest step 29.5 px inside its limit"
   },
   {
    "family": "soul_reaper",
@@ -1360,7 +1380,9 @@
    },
    "height_median_px": 616,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "nearest step 81.4 px inside its limit"
   },
   {
    "family": "soul_reaper",
@@ -1480,7 +1502,9 @@
    "failed_before": [
     "hips 113.4",
     "legs 97.3"
-   ]
+   ],
+   "bucket": "pass",
+   "bucket_why": "nearest step 24.2 px inside its limit"
   },
   {
    "family": "soul_reaper",
@@ -1594,7 +1618,9 @@
    },
    "height_median_px": 768,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "nearest step 24.8 px inside its limit"
   },
   {
    "family": "twin_fangs",
@@ -1712,7 +1738,9 @@
    "verdict_before": "FAIL",
    "failed_before": [
     "legs 103.1"
-   ]
+   ],
+   "bucket": "undetermined",
+   "bucket_why": "within 7.8 px of the limit: hips 78.3 vs 77.3 (margin 1.0)"
   },
   {
    "family": "void_spear",
@@ -1822,7 +1850,9 @@
    },
    "height_median_px": 739,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "nearest step 138.1 px inside its limit"
   },
   {
    "family": "void_spear",
@@ -1936,7 +1966,9 @@
    },
    "height_median_px": 767,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "nearest step 132.2 px inside its limit"
   },
   {
    "family": "void_spear",
@@ -2055,7 +2087,9 @@
    "failed_before": [
     "hips 97.8",
     "legs 92.7"
-   ]
+   ],
+   "bucket": "undetermined",
+   "bucket_why": "fails on hips, and a wobbling centroid invents reversals"
   },
   {
    "family": "void_spear",
@@ -2159,7 +2193,9 @@
    },
    "height_median_px": 765,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "no gated step check"
   },
   {
    "family": "void_spear",
@@ -2291,7 +2327,9 @@
     "hips 46.3",
     "head box 3",
     "shoulder 3"
-   ]
+   ],
+   "bucket": "undetermined",
+   "bucket_why": "within 7.8 px of the limit: legs 12.1 vs 4.8 (margin 7.3); hips 11.9 vs 4.8 (margin 7.1)"
   },
   {
    "family": "void_spear",
@@ -2411,7 +2449,9 @@
    "failed_before": [
     "hips 198.0",
     "legs 92.2"
-   ]
+   ],
+   "bucket": "real fail",
+   "bucket_why": "step over limit by 14.3 px (hips 87.7 vs 73.4)"
   },
   {
    "family": "void_spear",
@@ -2529,7 +2569,9 @@
    },
    "height_median_px": 733,
    "verdict_before": "PASS",
-   "failed_before": []
+   "failed_before": [],
+   "bucket": "pass",
+   "bucket_why": "nearest step 114.4 px inside its limit"
   },
   {
    "family": "void_spear",
@@ -2650,7 +2692,9 @@
     "hips 54.9",
     "legs 50.4",
     "hips 2"
-   ]
+   ],
+   "bucket": "pass",
+   "bucket_why": "nearest step 51.9 px inside its limit"
   },
   {
    "family": "void_spear",
@@ -2767,7 +2811,17 @@
    "failed_before": [
     "hips 71.2",
     "legs 63.0"
-   ]
+   ],
+   "bucket": "undetermined",
+   "bucket_why": "within 7.8 px of the limit: legs 48.6 vs 50.3 (margin -1.7)"
   }
- ]
+ ],
+ "buckets": {
+  "undetermined": 6,
+  "pass": 13,
+  "real fail": 3,
+  "held out": 1
+ },
+ "bucket_rule": "7.8 px, the demonstrated worst mask wobble, taken as the conservative threshold because we cannot yet tell which rows the weapon finder flips on: real fail exceeds its limit by more than 7.8 px; undetermined is within 7.8 px of its limit on either side; pass is under its limit by more than 7.8 px. A row that fails on reversals rather than steps is undetermined by default, because a wobbling centroid invents reversals and there is no reversal noise figure.",
+ "twin_fangs_RUN_note": "78.3 against 77.3, margin 1 px, demonstrated mask wobble 7.8 px, and the finder could not be run on this row to rule the wobble out: UNDETERMINED."
 }
