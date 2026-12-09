@@ -13,7 +13,7 @@ facing +X, 1024x1024, real alpha, feet on y=968. Every frame is generated from i
 - A `LIMB SPEC` line with the numbers for that frame alone: shoulder raise, elbow flexion, the
   gripping hand position, hip and knee flexion, head pitch, foot positions, which foot carries the
   weight, the sword head and the travel in px from the previous frame.
-- The grip and carry clause: the weapon never detaches, floats free, lies on the ground or stands
+- The grip and carry clause: the weapon never detaches, floats free, lies on a surface or stands
   beside him, and there is exactly one weapon (SHADOW BLADE) in the image.
 The sword is carried by the right hand; the left hand stays empty and balances, and the carry clause
 says so, because a free hand that wanders onto the blade is the most common way a one-handed row
