@@ -94,5 +94,61 @@
     "third chain": "a real defect in the drawing. The block is getting a countable line for it: exactly two chains, one charm each, nothing else."
    }
   }
- ]
+ ],
+ "barb_count_measurement": {
+  "ordered_by": "main, 2026-12-09 5:01 pm: settle the barbs-versus-five-teeth disagreement with a count, not a preference",
+  "tool": "NERO/tools/count_edge_bumps.py",
+  "definition": "one edge of the sheet read as a height profile across a column range; a protrusion is a run standing at least --min-prominence px above the edge's own local baseline",
+  "reference": {
+   "path": "NERO/reference/weapons/w_soul_reaper.jpg",
+   "back_edge_range": {
+    "x": [
+     305,
+     700
+    ],
+    "y": [
+     0,
+     460
+    ]
+   },
+   "count_at_10px": 5,
+   "stations_at_10px": [
+    0.35,
+    0.44,
+    0.5,
+    0.67,
+    0.88
+   ],
+   "longest": {
+    "x": 568,
+    "station": 0.67,
+    "stands_px": 30.0
+   },
+   "count_at_6px": 8,
+   "the_extra_three": "at 0.55, 0.77 and 0.81, standing 6 to 7.5 px: the smaller barbs the block describes between the larger ones",
+   "marked_crop": "NERO/docs/reference_crops/soul_reaper_ref_back_edge_counted_2026-12-09.png"
+  },
+  "master": {
+   "path": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+   "back_edge_range": {
+    "x": [
+     345,
+     700
+    ],
+    "y": [
+     40,
+     460
+    ]
+   },
+   "count_at_6px": 0,
+   "what_the_one_bump_is": "x 384, 0.11 of the edge, 16 px: the crown spike at the socket, not a spine barb",
+   "where_the_teeth_are": "on the inner, cutting edge: five clear teeth in a run between the socket and mid-blade plus a small hook at the root, which is where the red cutting edge runs",
+   "marked_crop": "NERO/docs/reference_crops/soul_reaper_master_back_edge_counted_2026-12-09.png"
+  },
+  "finding": "the two descriptions were in conflict, and about the edge rather than the count. The reference's back edge shows five barbs that stand out with three smaller between them, which is exactly what 'thin backward-swept barbs of varying length' and 'five teeth at stations' each describe. The master has no barbs on its back edge: it drew them on the cutting edge, where the block and the model both place them on the back",
+  "what_produced_it": "the model sentence 'whose outer edge runs unbroken from socket to tip, and along that edge ... five teeth' gives one edge two incompatible jobs. The drawing kept the edge unbroken and moved the teeth to the other edge",
+  "stations_compared": "the reference's first barb is at 0.35 (the model's bare first third is right), its run of three sits at 0.44 to 0.55 (around the middle, right), its longest is at 0.67 where the model asks for three quarters, and its last barb at 0.88 sits inside the quarter the model calls smooth",
+  "status": "open, with main. Two numbers, reference 5 and master 0, and the choice between a wording fix that accepts the sheet and a redraw is his",
+  "recorded": "NERO/docs/weapon_blocks/soul_reaper.md, 'The barb count, measured on the reference and on the master (2026-12-09)'"
+ }
 }

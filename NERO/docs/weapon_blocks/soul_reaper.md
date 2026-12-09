@@ -246,3 +246,52 @@ covers both declared families: the side is stated against the haft.
 `master_doom_axe.png` was withdrawn. Noted here, not withdrawn: it is the only soul_reaper sheet there is, it is
 correct on its side, and pulling it before a replacement exists leaves the family with nothing to judge a frame
 against. It is redrawn weapon-alone once the doom_axe master route has shown it works, and not before.
+
+## The barb count, measured on the reference and on the master (2026-12-09)
+
+Main's order was to settle the barbs-versus-five-teeth disagreement with a count rather than a preference, and to
+write one sentence true of both if such a sentence exists. It does not, and the reason is not the number.
+
+**The tool.** `NERO/tools/count_edge_bumps.py` reads one edge of a sheet as a height profile across a column range and
+counts the runs where the edge stands at least `--min-prominence` pixels above its own local baseline. It is honest
+about what it cannot do: it cannot tell a spine barb from a crown spike, and it undercounts on a curved edge, so the
+column range and the threshold are the caller's statement and the marked output is there to be looked at.
+
+**The reference's back edge**, `w_soul_reaper.jpg`, x 305 to 700, y 0 to 460, marked crop
+`NERO/docs/reference_crops/soul_reaper_ref_back_edge_counted_2026-12-09.png`:
+
+| threshold | count | stations along the edge |
+|---|---|---|
+| 10 px of prominence | **5** | 0.35, 0.44, 0.50, 0.67 (the longest, 30 px), 0.88 |
+| 6 px of prominence | 8 | the same five, plus three smaller ones at 0.55, 0.77 and 0.81 standing 6 to 7.5 px |
+
+So the reference's back edge shows **five barbs that stand out, with smaller ones between them**, which is what this
+block has said in words since the corrected spine read: "sparse long thin backward-swept barbs of clearly varying
+length ... larger ones with smaller ones between them". The count of five was never in conflict with that sentence; it
+is that sentence, counted.
+
+**The delivered master's back edge**, `NERO/weapons/soul_reaper/master_soul_reaper.png`, x 345 to 700, y 40 to 460:
+**0 protrusions**. The one bump the measure finds at x 384, 0.11 of the edge, is the crown spike at the socket, which is
+crown and not spine. The master's teeth are not on its back edge at all: they are on the **inner, cutting edge**, five
+clear teeth in a run between the socket and mid-blade plus a small hook at the root, which is where the red cutting edge
+runs.
+
+**That is the conflict, and it is about the edge rather than the count.** This block and `weapon_model` both put the
+barbs on the back edge; the master has a bare back edge and teeth on the cutting edge. Two numbers, same rule as the
+crown on shadow_blade: reference 5, master 0.
+
+**What produced it is a sentence with two jobs.** The model said "a solid crescent of black metal whose outer edge runs
+unbroken from socket to tip, and along that edge ... five teeth". One edge cannot be unbroken and carry teeth unless the
+sentence says how both are true. The drawing resolved it the cheap way: it kept the edge unbroken and moved the teeth to
+the other edge. The wording that would not have allowed that is this block's own: every barb continuous with the back
+edge and growing out of it, with smooth stretches of bare edge between them.
+
+**The stations, measured against the model's.** The model asks for a bare first third, a run around the middle, the
+longest tooth at three quarters, and the last quarter smooth. The reference's first barb is at 0.35, so the bare first
+third is right; its run of three sits at 0.44 to 0.55, around the middle, which is right; its longest is at **0.67**,
+two thirds rather than three quarters; and its last barb at **0.88** sits inside the quarter the model calls smooth. So
+the model's shape is close and its two stations are off by about a twelfth of the edge each.
+
+This goes to main with the two numbers before anything is drawn. The master is placed, the detail is on the back of a
+blade, and the choice between a wording fix that accepts the sheet and a redraw is his.
+

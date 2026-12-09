@@ -970,10 +970,39 @@ window, collar, ferrule, pommel, grip, guard, blade, haft, hilt. Run it on all e
 lands in different families and a pass that stops at the family in hand is how twin_fangs kept its missing point for a
 day while the same class was being fixed two files away.
 
-Two passes over that list on 2026-12-09 found different halves of it, which is the other reason to run it against the
-word list rather than from memory: the lane found twin_fangs' point and flame tongues, the foundation found twin_fangs'
-crest, war_claws' missing arm and its claw row's fingers, and war_hammer's flange, which was ruled a stated deviation
-rather than a lost part.
+Two passes over that list on 2026-12-09 found different halves of it: the lane found twin_fangs' point and flame
+tongues, the foundation found twin_fangs' crest, war_claws' missing arm and its claw row's fingers, and war_hammer's
+flange, which was ruled a stated deviation rather than a lost part.
+
+The reason they found different halves is worth more than the five parts. The lane was asking whether a drawing was
+wrong; the foundation was asking whether two documents disagreed. A drawing pass looks at the sheet and asks what is
+missing from it, and it stops where the sheet looks right. A document pass reads the block against the model and asks
+which sentence one has and the other does not, and it finds the omissions that produced no visible defect at all. One
+pass cannot do both jobs at once, because the question you are holding decides what you can see. So the sweep is run
+twice with the two questions kept apart, not once with a longer list.
+
+## The tree equals what the builder produces, and that is one command
+
+A rebuild report says what you ran. It does not say the tree now matches the builder, because a builder that skips a
+file leaves the file behind and prints a line about a stamp while it does. `build_family_prompts.py` keeps a family's
+frames when the limb stamp is unchanged, which is right for a pass over eight families and wrong as evidence that the
+text is current.
+
+The check is to rebuild everything whether or not it thinks it needs it, and diff:
+
+```
+cp -r NERO/prompts/frames /tmp/frames_before
+python3 NERO/tools/build_family_prompts.py --rewrite
+diff -rq /tmp/frames_before NERO/prompts/frames
+```
+
+No output is the result you want: 640 frame prompts, every one of them already exactly what the current
+`weapon_model` produces. Run it before a row is drawn, and run it after any change to a family's words, because it is
+the difference between "I rebuilt them" and "the tree equals what the builder produces", and only the second one is a
+claim somebody else can re-run instead of trusting.
+
+It proves equality with the model and nothing about whether the model is right. A tree that matches a wrong model
+passes this check, so it goes with the parts sweep rather than instead of it.
 
 ## A rule that names its own exemptions and prints them every run cannot quietly grow a third one
 
