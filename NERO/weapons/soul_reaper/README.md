@@ -8,7 +8,7 @@ each one. It does not restate the 2026-12-08 delivery.
 
 | row | frames | record |
 | --- | --- | --- |
-| `IDLE` | 6 | 2026-12-08 delivery, pack record in `rows.jsonl` |
+| `IDLE` | 6 | 2026-12-08 delivery, pack record in `rows.jsonl`; a derived candidate from the family master is built 2026-12-09 at `anim_soul_reaper_IDLE_6x1024_v02_derived_candidate.png` and awaits main, the 12-08 sheet untouched | derived-row gate: fixed row frame, row weapon mask, foot slide |
 | `WALK` | 8 | 2026-12-08 delivery, pack record in `rows.jsonl` |
 | `RUN` | 8 | 2026-12-08 delivery, pack record in `rows.jsonl` |
 | `BLOCK` | 4 | v01 derived 2026-12-09, accepted by main. See below |
@@ -184,3 +184,27 @@ nothing moved.
 hair spiking, the same armour with gold crackle and red rim light, the scythe solid dark with a violet edge
 rather than a glowing energy blade, and nothing inside the 20 px margin. Repetition of cells 3 to 6 is the
 row design and is not judged.
+
+### IDLE, derived candidate from the master (2026-12-09)
+
+The family master landed at 09:50 (`NERO/weapons/soul_reaper/master_soul_reaper.png`, 1024 square, source
+alpha, one figure component, bbox x 339..794 and y 80..967, figure 888 px tall), and the master is machine
+checked on both gates. Under the class rule a multi-frame IDLE cannot be the row, and the 12-08 delivery is
+a drawn six-frame sheet, so the same method that closed shadow_blade and twin_fangs applies here at no pool
+cost.
+
+Row scale 804 / 888 = 0.9054. Curve 1.0000, 1.0065, 1.0130, 1.0090, 1.0010, 0.9970, arc 0, 0.5, 1, 0.69,
+0.08, 0. Cells 803, 808, 814, 810, 804, 800 tall, sole 968 on all six, crown 166, 161, 155, 159, 165, 169
+so the head rises 14 px at the peak, and the deepest 8 percent of each cell is 290 px wide on every cell.
+
+Gate, `judge(box_mode="fixed", weapon="row")`: PASS. Hips step 0.5 px against 13.8, legs 0.5 against 13.8,
+foot slide 1.1 against 12.5, zero reversals. The row weapon mask came from frame 2 with mean IoU 0.96 and 6
+of 6 frames supporting it, and the band frame is 1144 against the row's own 1152, -0.69 percent. The
+per-frame-box measure passes it too (0.6 and 0.6), so the two frames agree on this row.
+
+Looked at twice: the sheet reads as the scythe held at the same angle with the body breathing, feet planted,
+no drift in the hands; the peak at full size shows the scythe head with its gold fractures and violet
+sheen, the spiked armour, the tatters and the shadowed face intact, boots on the line, no clipping.
+
+This is a candidate, not the row. The 12-08 delivered sheet stays where it is until main rules which one is
+the row, because that sheet went out in a pack.

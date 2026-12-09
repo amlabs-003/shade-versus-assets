@@ -164,6 +164,40 @@
     "row_scale": 0.8923
    },
    "accepted": "main, 2026-12-09 (FINAL)"
+  },
+  "NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v02_derived_candidate.png": {
+   "family": "soul_reaper",
+   "animation": "IDLE",
+   "frames": 6,
+   "derived": true,
+   "derived_from": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+   "params": "NERO/manifests/drafts/soul_reaper_IDLE_derived_params.json",
+   "box_mode": "fixed",
+   "weapon_mask": "row",
+   "why_weapon_row": "one drawing resampled at a percent or two; the row mask came from frame 2 with mean IoU 0.96 and 6 of 6 frames supporting it",
+   "verdict": {
+    "passes": true,
+    "hips_step_px": 0.5,
+    "legs_step_px": 0.5,
+    "foot_slide_px": 1.1,
+    "limits": {
+     "hips_step_px": 13.8,
+     "legs_step_px": 13.8,
+     "foot_slide_px": 12.5
+    }
+   },
+   "band_frame": {
+    "box_height_px": 1144,
+    "row_median_body_height_px": 1152,
+    "delta_pct": -0.69
+   },
+   "scale": {
+    "family_target_figure_height": 804.0,
+    "base_figure_height_px": 888,
+    "row_scale": 0.9054
+   },
+   "status": "candidate: the 12-08 drawn six-frame delivery is untouched and is still the delivered sheet until main rules",
+   "accepted": "not yet"
   }
  },
  "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame. See method_properties: the gates do not measure size, identity or material, so those are review obligations carried beside the verdict.",
@@ -171,5 +205,11 @@
   "A derived row changes one bounded parameter and nothing else, so every property of its single input is inherited silently: size, identity, material and tier arrive unexamined by the gates, which measure motion only.",
   "Size is not gated on a hold class: the row scale must be measured from the base's own figure height (target over base), never taken from the family constant, and the cells' content heights are recorded per cell.",
   "A derived row is not finished on the verdict alone: the row's size is compared against its own family's other rows, and the peak cell is looked at full size for identity and material, with both recorded beside the verdict."
- ]
+ ],
+ "masters": {
+  "shadow_blade": "NERO/weapons/shadow_blade/master_shadow_blade.png, machine checked on both gates as of 2026-12-09 09:50",
+  "twin_fangs": "NERO/weapons/twin_fangs/master_twin_fangs.png, machine checked on both gates as of 2026-12-09 09:50",
+  "soul_reaper": "NERO/weapons/soul_reaper/master_soul_reaper.png, machine checked on both gates as of 2026-12-09 09:50",
+  "doom_axe": "candidate on disk, recorded as unpromoted by foundation at 49f43b94; do not derive from it"
+ }
 }

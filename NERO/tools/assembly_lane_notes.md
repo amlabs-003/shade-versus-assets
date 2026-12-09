@@ -212,3 +212,19 @@ masters are 2.4 percent of one day's pool and they remove 55 frames of drawing, 
 The method already requires the approved master as reference image 2 for every other row in the family
 (`NERO/weapons/*/README.md`), so for a family that has no master yet the marginal cost of the master is
 zero: it has to exist before the first drawn row can be generated at all.
+
+## The writer is one function and the checks are several (main, 2026-12-09)
+
+The derived prompt set was correct all along: `limb_spec.frame_spec` writes it and the numbers in the files
+match it exactly, while the check had been re-deriving against `family_row`, which is not the writer, and
+disagreed on all 160 frames. So the rule for this lane as much as that one: when a tool disagrees with what
+a single writer produced, the tool is the suspect until it is proven otherwise, and a prompt or a sheet is
+never regenerated to satisfy a disagreeing check.
+
+Both instrument faults found today are that shape. The weapon finder disagreed with a drawing that is
+identical in every cell and was wrong; the band frame disagreed with the row's own measured geometry
+because of a unit error and was wrong. In each case the artifact was right and the check was the defect.
+
+Also recorded: the masters for shadow_blade, twin_fangs and soul_reaper are machine checked on both gates as
+of 2026-12-09 09:50, and the doom_axe master candidate on disk is unpromoted, so nothing is derived from it.
+Before 09:50 the master check could not run for part of the night, so no master was machine checked then.
