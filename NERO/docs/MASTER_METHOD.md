@@ -1075,6 +1075,23 @@ Two things this taught, both about where a threshold lives:
 - **A gate is not tuned to let a row through.** The count is read from the family's own declaration, so the way to make
   a two-object family pass is to declare two objects and draw two, not to raise the threshold.
 
+### A character sentence never names a weapon
+
+Found on 2026-12-09 in the form prompts, before the first one was ever drawn. The Base Form's identity checks
+included "long straight blade with a red edge", which is the shadow_blade, and three of the other four forms carried
+variants of it: "same red blade edge", "same blade profile", "red blade edge kept as the constant identity mark". The
+first character sheet would have established that NERO's identity is a blade he does not own, and the whole library
+rests on weapons being swappable between forms and families. The checks now read person-true: the fracture web, the
+pauldron spikes, the red near-side rim.
+
+So a character sentence describes the person and nothing else. A weapon fact belongs in the weapon block, which is
+where the family's construction, finish, colour and lock live and where it is rebuilt when the family changes. A
+character sheet that needs to say what is in the hand says it as a family or says there is nothing in the hand; it
+never says it as part of who the character is. The same rule covers the sentences that only make sense with a weapon
+present: "the gold belongs to the armour and never to the weapon" and a canvas promising "the whole weapon including
+its outermost point" are rules about an object that is not on a character sheet, and the person-only reading of the
+identity paragraph and the lock exists for that case rather than a second copy of the text.
+
 ### The object count is a fragmentation test, not a construction test
 
 Every count in the fit and the gate answers "how many objects are on this sheet", never "is this the right pair". A

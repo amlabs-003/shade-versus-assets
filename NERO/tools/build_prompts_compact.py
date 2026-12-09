@@ -300,7 +300,11 @@ def read_full_values(fam_id, anim, i):
     try:
         with open(path) as fh:
             for line in fh:
-                if line.startswith("LIMB SPEC"):
+                # The heading is the consumer's problem, not the writer's. Two builders spell it "Limb spec"
+                # and "LIMB SPEC", and a reader that demands one of them refuses prompts it did not write:
+                # the twinblade set was unreadable here for a capital letter. So the match is on the words,
+                # any case, any spacing, and "spec"/"specification" both read.
+                if re.match(r"^\s*limb\s+spec(ification)?\b", line, re.I):
                     v = _parse_full(line)
                     # a hand-mounted weapon has no haft angle in the full prompt, so it is not a missing
                     # value there; requiring it would force the generator to state a haft it does not own
