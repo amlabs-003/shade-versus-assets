@@ -499,3 +499,25 @@ manifest entry: it must actually go down, and its settle must not rise again. Th
 has is soul_reaper DEATH, net 109.5 px down with the box height shrinking 215 px, against void_spear
 DEATH's 2.0 px and 6 px, an order of magnitude apart in both quantities, which is why the criterion is
 direction of travel and not a new threshold.
+
+## Weapon material drift in the delivered rows, 2026-12-09 04:42
+
+shadow_blade VICTORY came back with a glowing violet energy blade while JUMP, FALL, GET_UP and DEATH in
+the same family came back with the black blade and thin rim. A modular library cannot have that: the
+weapon has to be the same object in every row, so every prompt now carries a WEAPON IDENTITY LOCK block
+and the delivered rows were measured for the same drift rather than assumed clean.
+
+Method. One frame of each delivered sheet is canonicalised, the weapon component is taken from the weapon
+finder, and the share of that component's own pixels that are bright saturated violet, meaning glow, is
+measured. It is a coarse instrument and it is named as one: the component size ranges from 2,634 to
+103,961 pixels across the library, so a small or partial component makes the share noisier, and the
+number says "this weapon glows" rather than measuring a material.
+
+Result, share of the weapon's own pixels. shadow_blade IDLE 0.176, with every other shadow_blade row
+between 0.000 and 0.007: the IDLE weapon glows and the rest of the family does not. void_spear IDLE 0.154
+against a family median of 0.065, 2.4 times. soul_reaper BLOCK 0.058 against a 0.034 median, 1.7 times,
+inside the normal spread. doom_axe and twin_fangs read 0.000 to 0.001 on every row.
+
+On the redraw list from this measurement: shadow_blade IDLE, and void_spear IDLE less certainly. The row
+the user saw glowing, shadow_blade VICTORY, has no sheet in NERO/anim, so it stays unmeasurable in the
+table and cannot be checked until the sheet lands.
