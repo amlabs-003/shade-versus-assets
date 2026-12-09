@@ -414,6 +414,24 @@ def _parse_full(line):
     )
 
 
+def _haft_or_refuse(line):
+    """The haft angle in degrees, or a refusal that names the disagreement.
+
+    A family with no haft has no haft angle on its limb line. Reaching here with no angle means the
+    compact builder and this parser disagree about what a limb line carries, and the honest result is
+    a refusal that says so, not a traceback and not a default.
+    """
+    if "no haft" in line:
+        return None
+    m = re.search(r"(?:haft|hand angle) ([+-]?[\d.]+)deg", line)
+    if m is None:
+        raise SystemExit(
+            "compact parse refused: the limb line carries no haft or hand angle. Either the builder "
+            "wrote a line for a family with no haft, or the line shape changed. Frames are unjudged "
+            "until the builder and this parser agree.\n  line: " + line)
+    return float(m.group(1))
+
+
 def _parse_compact(line):
     """Named values out of a compact Limb line."""
     hands = re.search(r"lead hand (-?\d+),(-?\d+)", line)
@@ -427,7 +445,7 @@ def _parse_compact(line):
     return dict(
         lead=(int(hands.group(1)), int(hands.group(2))) if hands else None,
         rear=(int(rear.group(1)), int(rear.group(2))) if rear else None,
-        haft=float(re.search(r"(?:haft|hand angle) ([+-]?[\d.]+)deg", line).group(1)),
+        haft=_haft_or_refuse(line),
         sh=float(sh.group(1)), el=float(el.group(1)),
         fsh=float(sh.group(2)), fel=float(el.group(2)),
         hip=float(body.group(1)), knee=float(body.group(2)), head=float(body.group(3)),
@@ -484,7 +502,10 @@ def check():
             lengths.append(len(p))
             if len(p) > LIMIT:
                 problems.append(f"{fam} {anim} f{i + 1}: {len(p)} chars")
-            channels = ("lead hand ", f"{ANGLE_LABEL.get(fam, 'haft')} ", "shoulders ", "elbows ",
+            # a family with no haft has no angle to print; the mount sentence is its channel instead
+            angle_channel = (f"{ANGLE_LABEL.get(fam, 'haft')} " if WM.has_haft(fam)
+                             else "no haft")
+            channels = ("lead hand ", angle_channel, "shoulders ", "elbows ",
                         "hip ", "knee ", "head ", "front foot ", "back foot ", "weight ",
                         f"{HEAD_LABEL.get(fam, 'weapon head')} x=", "Grip:", "Blade:")
             for channel in channels:
