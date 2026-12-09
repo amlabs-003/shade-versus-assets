@@ -1078,6 +1078,25 @@ fragmentation and certifies nothing about the construction. What judges a pair i
 way the read judges every other feature: the two heads, the direction each blade points, the shadow, the meeting point.
 A multi-object family whose read has not been done has not been judged, however clean its components.
 
+The counts and the read go in the record separately, never one standing in for the other: the numbers judge the ink
+and the read judges the construction, and a record that says only "two objects, 99.4 percent" has said nothing about
+whether the pair is the weapon.
+
+**Clipped outranks every count.** A component that reaches the first or last row of the raw means the frame cut the
+object rather than the object ending, so it is a failed draw whatever the components measure: there is no count of
+what is on the sheet that can stand in for the part that is not on it. twin_fangs draw 2 shows the order. Its second
+component is 2,144 px, 0.47 percent of the ink, which the object floor refuses as a fused pair, and its own component
+also reaches the last row of a 1600 px raw, which is the harder verdict: the sheet could not have been placed even if
+the pair had been perfect. This holds for every family and not only for pairs.
+
+### A handback that deletes a check leaves the constant behind
+
+The lane handed prep back on 2026-12-09 with `MIN_OBJECT_SHARE` and the check that used it both deleted. The merge
+restored the constant and not the check, so the floor sat there defined and unused, and the next fit passed a fused
+pair at 99.4 percent of the ink. A constant with no check reads as a rule still in force, which is worse than a
+deleted file, because a deleted file is obviously missing. When a rule arrives as a constant, the test of whether it is
+in force is a search for its name, not a read of the line that declares it.
+
 ## An edge that carries a feature and a statement about its smoothness: void_spear's sentence
 
 The soul_reaper defect of 2026-12-09 was a sentence that gave one edge two jobs, "whose outer edge runs unbroken from
