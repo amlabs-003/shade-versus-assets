@@ -718,3 +718,66 @@ identical with an in-page SHA-1 match before one click, page `https://www.meta.a
 7. **Verdict, as a recommendation.** This is the master. It carries every part the block names, the pair arrangement is
    measured rather than described, and the two defects that cost draws 1 and 2 are both gone. The prepped frame is kept
    beside the raw as `prepped_twin_fangs.png`; the family slot was not touched.
+
+## Region read: NERO Base Form character sheet, draw 1, the first NERO character art
+
+Raw: `NERO/raws/forms/base/paste_1cd86986/01_raw.webp`, served 1600x1600, 229992 bytes, sha256
+`496cbcb4347581b63430addded3aa3ef12238a52d5910a340eecf8278dd8797f`. Prompt `NERO/prompts/forms/base.txt` from
+`NERO/tools/build_prompts.py`, 4601 characters, sha1 `797ed6e2`; as pasted, whitespace flattened, 4593 characters,
+sha1 `1cd86986`, composer read back identical, one paste and one send on a fresh page, page
+`https://www.meta.ai/prompt/eb2dd7c6-3895-49ce-bb64-e7636db61c59`. The request returned two images: this sheet and
+`02_breakdown.webp`, 1920x1280, 230362 bytes, sha256 `b5de3727a5703cf55a3ed53debc4f2989e69f1fcf91f0bf23cb75c4aa4dc5153`.
+
+The send landed on the second config tried, because the first was signed out: there the reply was that image
+generation is available after logging in, and no image came back. No pixel was clamped, no gate was changed and no
+prompt text was edited.
+
+1. **One subject, one speck.** The keyed sheet has 2 ink components: the figure with its blade holds 603,405 px,
+   100.0% of the ink, and the second component is 2 px. Measured with `frameops.key_light` (205 to 242 ramp) at
+   alpha > 24, the same measure that reproduces the twin_fangs draw 3 fit record to within 1 px: it puts that raw's
+   box at 315,21,1260,1556 against the recorded 315,21,1261,1558.
+2. **The margins, and the one under the floor.** Subject box x 145 to 1319, y 7 to 1586: margins left 145, right
+   280, top 7, bottom 13. Nothing touches or crosses an edge, so this is tight and not clipped, but the top margin
+   is 7 px against the 8 px floor, and the floor does not move. There is no form prep: `prep_weapon_master` reads its
+   object count from the weapon family table and its gates are weapon gates, so the frame is left as drawn rather
+   than fitted by a tool that would be measuring the wrong kind of sheet.
+3. **A ground line is drawn under the feet.** A continuous dark line (max channel below 200) runs from x 356 to
+   x 1303 in rows 1555 to 1575, unbroken across 948 columns, under both boots, and its fade is the rightmost ink on
+   the sheet. The studio clause says no floor and no horizon, so this is a defect on the sheet, and it is the
+   prompt's own doing: the pose sentence asks for "feet on the ground line" and the studio clause forbids the line
+   that sentence asks for. The drawn frames carry no such line.
+4. **The build screen fails three of four rows, and that does not separate this sheet from accepted art.**
+   `character_drift.py --frame war_hammer:01_raw_rgba.png` gives head_width 0.166 against 0.134 (+23.9%),
+   head_height 0.198 against 0.175 (+13.1%), waist_span 0.132 against 0.189 (-30.2%), leg_length 0.600 against
+   0.578 (+3.8%). The mask was the figure and its weapon, because the weapon finder refused with a TypeError, so the
+   blade hanging beside the legs is inside every row this reads; and the accepted masters fail the same screen
+   (shadow_blade 3 rows, doom_axe 2, twin_fangs 3). It is a screen that says look at the head, not a verdict.
+5. **The identity list, read at full size.** Bare head with the face in deep shadow and no readable features: holds.
+   Spiky black hair with a violet underlayer along the fringe and the outer spikes, reading as spikes and not as a
+   cap: holds. High dark collar with a red inner lining on the viewer-left and a violet one on the viewer-right:
+   holds. Matte black plate with thin gold fracture lines webbing the chest, the pauldrons and the greaves: holds,
+   and 0 gold-like pixels in the blade box x 150 to 420, y 700 to 1000, so the gold stays on the armour. Ragged
+   waist wrap over a torn skirt whose tears read as tears: holds. Black plated gauntlets with segmented fingers and
+   no bare skin: holds. Red rim light on the viewer-left and violet on the viewer-right and no other light: holds,
+   and the grey clusters on the sheet are that ramp, the largest reading red at (217,51,55). Long straight blade
+   with a red edge, held in the hand at the viewer-left and pointing down-left: holds, no gold on it. No energy
+   beyond the rim light: holds.
+6. **The one identity question this sheet raises.** The viewer-right pauldron is the larger of the two and carries
+   four long spikes; the viewer-left one carries four shorter ones. In a front view the viewer-right shoulder is the
+   character's left, and the block says the right shoulder carries the larger pauldron. On the drawn frames the
+   four-spike pauldron is the one on the viewer-left when the figure faces right. Whether the frames put the larger
+   pauldron on the character's right or left is not settled here: the handedness instrument tests the weapon's
+   declared side, not a pauldron, and I did not run it on a sheet it does not describe.
+7. **The breakdown sheet carries the wrong weapon.** Eleven pieces, no text: the chest and collar plate with the red
+   and violet collar lining, the head in shadow, the hair mass with its violet underlayer, the layered chest plate,
+   a pair of pauldrons with four spikes each, a pair of arms, the ragged waist wrap, the torn skirt, a pair of legs,
+   a pair of shins, and the weapon. The weapon is drawn as a war hammer, not the long straight blade with a red edge
+   that the base form carries and that the first image of the same request draws. The model said so itself in its
+   reply and offered to regenerate the breakdown alone with the blade corrected. Every other piece on the breakdown
+   matches the layers the sheet itself draws.
+8. **Verdict, as a recommendation.** The sheet is the character: every clause of the identity lock holds on it at
+   full size, and it reads as the figure in the drawn frames rather than as a new one. Against it are a drawn ground
+   line the studio clause forbids and a top margin of 7 px. The line is prompt-shaped and the fix belongs in the
+   prompt builder; the margin is a composition fact a second draw can land differently. So: not to be placed as the
+   canonical base form yet, one more draw once the ground-line phrase is settled, and the breakdown sheet's weapon
+   redrawn on its own. The raw and the breakdown are kept as drawn; no prepped frame exists for a form sheet.
