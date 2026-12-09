@@ -754,3 +754,11 @@ Run on draw 5, `prep_master` pads and fits: prepped margins left 245, right 331,
 63% of the convention, because the weapon alone is tall and narrow against a square canvas. So the floor holds, and
 the cost is body height: a weapon-alone master comes out at 503 px of body height unless the canvas or the
 convention changes. That cost is foundation's call, not this lane's.
+
+## Capture is host-dependent on meta.ai
+
+A drawing comes back as a DOM image on either `scontent.xx.fbcdn.net` or `cdn.fbsbx.com`. The second host refuses
+`fetch` and XHR from the page ("TypeError: Failed to fetch") and taints the canvas, so its bytes cannot be read out
+at all. The fix is to re-send the same prompt on a fresh page load until the URL is on scontent, which captures
+cleanly; it is not a screenshot. A screenshot is not the served bytes, and a host that taints the canvas means the
+capture failed, not that the draw is bad.
