@@ -8,7 +8,7 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `doom_axe_ref_head_
 
 Construction:
 
-> one two-handed crescent axe: a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer convex edge a glowing cream-white-cyan band running the whole outer arc from the head's lower tip round the top to where the edge meets the winged head, and a single continuous sheet of teal-cyan flame standing off that band along the same arc, touching it and reaching out about half the head's height beyond it, the upper tip running out into a long flame; the crescent set in a winged gothic dark blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the centre, and on the right a pointed back wing carrying a pedestal with one skull and one spiked finial on top, the back wing with its own teal flame curling off it; below the head a spiked collar boss holding a second skull; a long thin plain dark blue-black shaft with a section of spiral wire wrap and ribbed rings in its lower half; a dark winged cap at the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead
+> one two-handed crescent axe: a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer convex edge a glowing cream-white-cyan band running the whole outer arc from the head's lower tip round the top to where the edge meets the winged head, and a single continuous sheet of teal-cyan flame standing off that band along the same arc, touching it and reaching out about half the head's height beyond it, the upper tip running out into a long flame; the crescent set in a winged gothic dark blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the centre, and on the right a pointed back wing carrying a pedestal with one skull and one spiked finial on top, the back wing with one continuous plume of teal flame curling off it and staying attached to the wing, with no free-floating wisp anywhere off the weapon; below the head a spiked collar boss holding a second skull; a long thin plain dark blue-black shaft with a section of spiral wire wrap and ribbed rings in its lower half; a dark winged cap at the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead
 
 Colour and glow:
 
@@ -70,6 +70,22 @@ y 908-1004.
 What this says about the sentence the master dropped: the block named the edge and never said the band runs the whole
 outer arc, how wide it is, or that the flame touches it. Those three are the numbers above, and they are what a
 prompt needs if the feature is to be drawn rather than described.
+
+## Which side of the haft the blade lies on, measured
+
+Ruled 2026-12-09, after a draw came back as the reference mirrored and the handedness check passed it. The block
+line "opening to the right" is a true statement about the reference and it was read as "the cutting edge faces
+right", which is its opposite: a crescent that opens to the right carries its mass and its cutting edge on the
+left of the haft. Measured on `w_doom_axe.jpg` (736x1308), image terms:
+
+- The band's outer extreme is x 135 at y 409. The haft runs x 412 at y 560, 364 at y 700, 340 at y 800,
+  317 at y 900, 297 at y 980, which puts it at about 428 at y 409. So the outer extreme is **293 px left** of the
+  haft at its own height, and the band's centroid (236.8, 335.7) is **207 px left**.
+- The crescent's tips are at (420,170) and (262,635) with the bulge to x 135, so it **opens right**.
+- The pedestal skull sits at x 478-562, **right** of the haft.
+
+Mass and cutting edge left, opening right, back wing and skull right. The declaration in `weapon_model.py` now reads
+`"left"`, and the prompt sentence states it as a fact about the weapon rather than as a consequence of the opening.
 
 ## Known gap: the master does not carry the edge band
 

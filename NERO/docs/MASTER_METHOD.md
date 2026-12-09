@@ -540,3 +540,22 @@ defects where there is one cause, and each of the three then gets its own prompt
 block ends up saying three things about one fact in the first place. When a side flips, read every feature on
 that side as one finding and fix the cause.
 
+## A declaration's provenance can be right while its meaning is inverted
+
+Said once, 2026-12-09, because it is the sharpest form of the day's theme. doom_axe's declared blade side was
+"right", cited to the block's "opening to the right", which traces to the region read of `w_doom_axe.jpg`. Every
+link in that chain was correct and the value was the opposite of the reference: a crescent that opens to the right
+carries its mass and its cutting edge on the LEFT of the haft, and the prompt turned the phrase into "the cutting
+edge faces right" by way of a "so". The handedness check then passed a draw that was the reference mirrored,
+because it measured the blade's mass against the body axis and the declaration had been stored on the other
+meaning.
+
+So checking where a declaration came from would not have caught this, and a citation is not a verification. What
+catches it is measuring the declaration against the thing it describes: on the reference the band's outer extreme
+is 293 px left of the haft at its own height and its centroid 207 px left, while on the draw the same measures put
+it 513 px and 345 px right. One number per sheet, and the inversion is visible.
+
+The rule: a declaration that names a side is checked against a measurement of the thing it describes, on the sheet
+that is the authority for it, before any frame is judged by it. A phrase carried from a read into a sentence has to
+keep the direction of the fact it came from, and "so" is where a fact about a shape turns into its opposite.
+

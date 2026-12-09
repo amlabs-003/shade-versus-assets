@@ -160,10 +160,13 @@ FAMILIES = {
                 "half the head's height beyond it, the upper tip running out into a long flame; the crescent set in a winged gothic dark "
                 "blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the "
                 "centre, and on the right a pointed back wing carrying a pedestal with one skull and one "
-                "spiked finial on top, the back wing with its own teal flame curling off it; below the head "
+                "spiked finial on top, the back wing with one continuous plume of teal flame curling off it and "
+                "staying attached to the wing, with no free-floating wisp anywhere off the weapon; below the head "
                 "a spiked collar boss holding a second skull, a long thin plain dark blue-black shaft with a "
                 "section of spiral wire wrap and ribbed rings in its lower half, and a dark winged cap at "
                 "the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead"),
+        frame_note=("The frame leaves room above the outer flame's highest tip: that tip sits inside the "
+                    "frame with white above it, clear of the top edge."),
         identity="one large crescent axe in a winged gothic head with two skulls and teal flame off the outer edge and the right wing",
         negatives=[GOLD_VEIN, "red or violet glow", "a double-bit head", "a second blade"],
     ),
@@ -207,7 +210,14 @@ FAMILIES = {
 # it. None means the weapon is symmetric about the body's own axis and a mirrored draw is the same draw.
 BLADE_SIDE = {
     "soul_reaper": "right",   # block: "a single deep curve sweeping right and down to a fine point"
-    "doom_axe": "right",      # block: "opening to the right"
+    # doom_axe was "right" from 88a53e9 until 2026-12-09, cited to the block's "opening to the right".
+    # That phrase is a true statement about the reference and the side was read off it backwards: a
+    # crescent that opens to the right carries its mass and its cutting edge on the LEFT of the haft, and
+    # the prompt sentence turned the phrase into "the cutting edge faces right" by way of a "so". Measured
+    # on w_doom_axe.jpg: the band's outer extreme is 293 px left of the haft at its own height and its
+    # centroid 207 px left, while its tips are at (420,170) and (262,635) with the bulge to x 135, so it
+    # opens right. Mass and cutting edge left, opening right.
+    "doom_axe": "left",
     # war_claws: no entry, and this one is a withdrawal rather than a gap. The entry used to declare the side
     # of the ARM that wears the gauntlet, on four draw measurements against one. That was a fact the reference
     # cannot state: w_war_claws.jpg is the gauntlet alone, ink x 173-557 y 16-1165, no figure, no arm, no body,
@@ -276,6 +286,14 @@ def framing_clause(fam_id):
             "at any edge has lost pixels that no fit can restore, so it is wrong however good the pose.")
 
 
+# A per-family sentence about where the frame has to leave room, for a family whose weapon reaches in a
+# direction the generic framing clause does not name. Stated as a place and not as a size: "the tip sits
+# inside the frame with white above it" survives a change of composition, "leave 40 px" does not.
+def frame_note(fam_id):
+    """The family's own framing sentence, or an empty string when the generic clause covers it."""
+    return FAMILIES[fam_id].get("frame_note", "")
+
+
 # The sentence that carries each declared side into the prompt text. BLADE_SIDE is the machine copy that
 # handedness_check.py tests against; these are the words, taken from the block line each side is read off,
 # because a block that knows the answer and a prompt that does not ask is the one-authority leak.
@@ -283,8 +301,11 @@ BLADE_SIDE_WORDS = {
     "soul_reaper": ("the blade is a single deep curve that sweeps right and down to a fine point, so in the "
                     "frame the blade lies to the right of the figure and its point ends low and to the right "
                     "of the socket, while the two crescent counter-blades both sit on the left of the socket"),
-    "doom_axe": ("the crescent opens to the right, so in the frame the crescent's broad glowing cutting edge "
-                 "faces right and the pointed back wing with its pedestal and skull sits to the left"),
+    # Stated as a fact about the weapon, not as a consequence of the opening: the earlier sentence said
+    # "opens to the right, so in the frame the cutting edge faces right", and the "so" is the whole defect.
+    # This form also survives a change of pose, which "faces right in the frame" does not.
+    "doom_axe": ("with the haft upright and the head at the top, the crescent's mass and its broad glowing "
+                 "cutting edge lie to the left of the haft and the crescent opens to the right"),
     "war_claws": ("three long claws sweep down from the left and middle fingers and one hooked claw curves up "
                   "and inward on the right, so in the frame the hooked claw is the one on the right"),
 }
