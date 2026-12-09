@@ -463,6 +463,38 @@ one rule with two answers depending on how much body was in the frame. The calle
 (`sheet="full-figure"` by default); a weapon-only sheet refuses with "no body axis", because a weapon's side
 is only defined against a body. The refusal is the honest output, not a gap to work around.
 
+### A crescent's side is its own chord's
+
+`handedness_check.py` read every weapon's side against the body axis, and for a crescent that measure cannot state
+the fact it is asked for: a crescent's mass side and its opening side are opposite, so "the side the glow reaches
+further on" is a statement about its opening, not about its mass. On 2026-12-09 it passed a doom_axe draw that was
+the reference mirrored on the declared side, and it would have kept passing it, because in that pose the haft sits
+near the body axis and the two measures agree by coincidence.
+
+So a hafted crescent is measured against its own chord: the two tips of its pale band, and the bulge that is the
+band's farthest point from the line between them, reported as left or right of the chord while the chord is upright.
+It needs no figure and no body, so the same number means the same thing on the painted reference and on a
+white-ground draw. The chord's left and right only mean the reference's left and right while the chord is upright,
+so the tool measures the chord's angle and refuses past 45 degrees rather than answering where the answer has
+stopped meaning anything. A band whose farthest point sits within 8 px of its own chord refuses too: a straight band
+has no bulge, and a bulge that thin is noise.
+
+`CRESCENT` in the tool names the families on this measure, and it is one family: doom_axe. soul_reaper is not on it
+yet, and the reason is measured. Its lit family is the red blade mass rather than an arc, and on `w_soul_reaper.jpg`
+that family is 3,552 px whose two extreme points coincide at x 728 with a bulge 5 px off the chord, so there is no
+chord to take and the tool refuses it by the bulge floor. It stays on the body-axis measure until a mask for its arc
+exists. A shape belongs on the chord measure when its lit family is an arc with two ends, and not before.
+
+The chord measure cannot read doom_axe's accepted master either: `master_doom_axe.png`'s crescent is dark steel with
+gold fracture lines and no pale band, and its largest pale component is 19 px, under the 200 px floor. So the family
+line for doom_axe is read off the newest master the chord can read, and the unreadable one is named beside it rather
+than counted as a pass.
+
+Doom_axe's own numbers, 2026-12-09. Reference `w_doom_axe.jpg`: chord (420,170)-(262,635), 19 degrees off vertical,
+bulge (155,316) 203.9 px left of the chord. Draw `paste_e3bd2682`: chord (655,83)-(1010,1043), 20 degrees off
+vertical, bulge (1275,387) 476.1 px right of the chord. Reference left, draw right, against a declaration that says
+left: the draw is the reference mirrored on the declared side.
+
 ### The family has no arm convention, and a block that states one is inventing it
 
 Settled 2026-12-09, when the war_claws arm clause came out, because the next weapon will raise the same question
