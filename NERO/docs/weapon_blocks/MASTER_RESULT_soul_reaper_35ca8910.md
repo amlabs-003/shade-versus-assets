@@ -1,4 +1,10 @@
-# soul_reaper master, draw at 35ca8910: gate PASS, and the drift measured
+# soul_reaper master, draw at 35ca8910: gate PASS, NOT clean, and the drift measured
+
+> Correction, added after the reference was measured against this draw: this master cleared the frame
+> gate and the handedness check and it is not clean. Its barbs read 1.0 to 1.5 blade widths at the far
+> end where the reference stands 0.33 to 0.55, and it carries four haft clusters where the block states
+> five. See `../MASTER_READS.md`. The drift numbers below stand; they measure the body, and the barbs
+> are on the weapon.
 
 Draw: `NERO/raws/soul_reaper/MASTER/paste_35ca8910/01_raw_rgba.png`, 1600x1600 transparent PNG,
 pasted from the prompt set at 35ca8910. First master of this family to clear the gate: barbs continuous
