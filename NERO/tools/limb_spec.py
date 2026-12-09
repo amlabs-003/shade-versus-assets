@@ -741,6 +741,11 @@ STANDING_FIGURE_PX = 900
 # number stays and wins where the two disagree, because px is what the paste measures.
 BAND_FRACTION = 0.05
 BAND_PX = int(round(CANVAS_PX * BAND_FRACTION))  # 51
+# A weapon-alone master is not a frame: prep_master.py bottom-anchors it at 968 and scales down until every side
+# has MARGIN px of clear canvas, so its ceiling is 968 - 24. Same shape of rule, its own number, and the number
+# comes from the step that measures it.
+PREP_MARGIN_PX = 24
+OBJECT_CEILING_PX = SOLE_Y - PREP_MARGIN_PX      # 944
 
 
 def content_top(family, anim, frames):
@@ -783,6 +788,26 @@ def assert_fits(family, anim, frames):
     return figure
 
 
+def band_clause(subject="content"):
+    """The margin as a share of the canvas, which is what a model that fits content to the frame can honour."""
+    return (f"A clear band of plain white about one twentieth of the canvas height, {BAND_PX} px, runs the full "
+            f"width above the {subject} and again below it.")
+
+
+def showcase_framing_paragraph(family):
+    """The Framing paragraph for a full-body showcase pose. A showcase is a figure holding the weapon on the same
+    1024 cell as a frame, so it carries the same ceiling and the same band."""
+    clause = WM.framing_clause(family)
+    if clause.startswith("Framing: "):
+        clause = clause[len("Framing: "):]
+    clause = clause[:1].upper() + clause[1:]
+    text = (f"Framing: the highest point of the whole content, weapon included, sits at least {TOP_MARGIN_PX} px "
+            f"below the top edge of the {CANVAS_PX} canvas, the soles of both feet at y={SOLE_Y} with no line "
+            f"drawn at them, centred on x=512. {band_clause()} "
+            + clause + " " + WM.handedness_clause(family))
+    return textwrap.fill(" ".join(text.split()), width=100)
+
+
 def framing_paragraph(family, anim, frames):
     """The Framing paragraph for one frame, shared by every builder that writes frame prompts.
 
@@ -798,9 +823,8 @@ def framing_paragraph(family, anim, frames):
     clause = clause[:1].upper() + clause[1:]
     text = (f"Framing: the highest point of the whole content, weapon included, sits at least {TOP_MARGIN_PX} "
             f"px below the top edge of the {CANVAS_PX} canvas, the soles of both feet at y={SOLE_Y} with no "
-            f"line drawn at them, centred on x=512, the figure about {figure} px from crown to soles. A clear "
-            f"band of plain white about one twentieth of the canvas height, {BAND_PX} px, runs the full width "
-            f"above the content and again below the soles. "
+            f"line drawn at them, centred on x=512, the figure about {figure} px from crown to soles. "
+            f"{band_clause()} "
             + clause + " " + WM.handedness_clause(family))
     return textwrap.fill(" ".join(text.split()), width=100)
 

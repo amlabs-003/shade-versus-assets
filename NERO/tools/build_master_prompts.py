@@ -34,6 +34,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import limb_spec
 import weapon_model as WM
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -104,7 +105,23 @@ CANVAS = {
 
 
 def master_canvas(fam=None):
-    """The canvas clause for one object, which is why it is not canvas_clause()."""
+    """The canvas clause for one object, which is why it is not canvas_clause().
+
+    It ends with the same shape of rule the frame prompts carry, at the numbers this surface is measured at:
+    prep_master bottom-anchors a master at 968 and scales it down until every side has PREP_MARGIN_PX of clear
+    canvas, so the number here is the one the prep step enforces, and the band is the share of the canvas a
+    model that fits content to the frame can actually honour.
+    """
+    return _master_canvas_body(fam) + " " + _master_margin_sentence()
+
+
+def _master_margin_sentence():
+    return (f"The whole weapon, from its outermost point on every side, sits at least "
+            f"{limb_spec.PREP_MARGIN_PX} px of plain white inside every edge of the canvas. "
+            + limb_spec.band_clause("object"))
+
+
+def _master_canvas_body(fam=None):
     if fam in CANVAS:
         return CANVAS[fam]
     if fam in TWO_OBJECT:
