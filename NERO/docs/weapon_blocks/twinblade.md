@@ -44,7 +44,10 @@ component**, because the chain joins them. It is also a **dynamic pose**: the us
 2026-12-09, because the weapon has a chain and strikes at a distance, so the master reads as in motion with the
 chain extended and the two blades out in the air, not as two blades standing still. What has to hold is that the
 whole object is inside the frame: both blades and the entire chain, nothing cut. A master composed like its
-reference means the whole object visible and readable, not motionless.
+reference means the whole object visible and readable, not motionless. The hero is not on it: the spin, the throw
+and the catch belong to the animation rows and the showcase frames, which is where the figure appears, not the master.
+Main settled the composition on 2026-12-09: weapon alone like the other two masters, dynamic pose, chain extended,
+wide canvas.
 
 **The canvas will be wide, and that case is tested.** A chain extended sideways makes this the first object in the
 pipeline that is wider than it is tall. `prep_weapon_master.py` derives the canvas from the object's own box and
