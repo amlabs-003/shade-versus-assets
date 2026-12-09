@@ -136,19 +136,25 @@ FAMILIES = {
         connector=None,
         glow="red",
         grip="both hands on the haft with leverage-appropriate spacing",
-        finish=("a heavy dark plum-charcoal head lying across the top of the haft with a red rim light on every "
-                "edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes, "
+        finish=("a heavy dark plum-charcoal head lying across the top of the haft, its long axis at right "
+                "angles to the haft, the haft meeting the head at the centre block and the cap and the "
+                "striking plate pointing to opposite sides with both of them horizontal, with a red rim "
+                "light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes, "
                 "one large pointing up and out, two small close together on top and one pointing outward at "
                 "the lower end; in the centre a carved block of dark relief faces and filigree over a "
                 "glowing red-orange panel with one small spike on top; at the other end a large flat "
-                "striking plate with a curved notched flange standing behind it, a second flared flange "
-                "below it and a large cone spike projecting from the end of the face; a haft with a wide "
+                "striking plate with a curved flange standing behind it, its outer edge cut into visible "
+                "notches rather than drawn as surface lines, a second flared flange below it and a large "
+                "cone spike projecting from the end of the face; a haft with a wide "
                 "flared disc collar at the head, a short dark band set with one red rectangular gem, a ring "
                 "collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a "
                 "dark diamond lattice with thin red lines, a ring collar and faceted conical block, and a "
                 "faceted pommel carrying small spikes and one large arrowhead point at the very end"),
-        identity="one heavy hammer with a flat striking plate between flared flanges, a spiked cap at the other end and a red-glowing centre",
-        negatives=[GOLD_VEIN, "violet or teal light", "a second striking face", "a plain cylindrical pommel"],
+        identity=("one heavy hammer whose head lies across the top of the haft, the cap at one end, the flat "
+                  "striking plate at the other and a red-glowing centre between them"),
+        negatives=[GOLD_VEIN, "violet or teal light", "a second striking face", "a plain cylindrical pommel",
+                   "a head stacked in a column above the plate with the haft leaving from under the plate",
+                   "a flange behind the plate with a smooth outer edge and no notches cut into it"],
     ),
     "doom_axe": dict(
         objects=[dict(name="axe", mount="haft", hands=2)],

@@ -6,7 +6,7 @@ Glow and colour: teal-cyan.
 
 The crescent's outer edge is one continuous cream-white-cyan band: pale cyan cream and never white-hot, its red channel well below white, near 189 of 255 as on the reference sheet, so the band reads as one unbroken band and never as a fringe of separate scallops.
 
-Composition: the weapon alone on a clean pure white studio background, upright and centred, composed the way its reference sheet is composed, with the whole weapon and its flame inside the frame. The sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the image.
+Composition: the weapon alone on a clean pure white studio background, upright and centred, with the whole weapon and its flame inside the frame. The sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the image.
 
 Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object.
 

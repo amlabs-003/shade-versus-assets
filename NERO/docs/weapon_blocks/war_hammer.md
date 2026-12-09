@@ -8,7 +8,7 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `war_hammer_ref_hea
 
 Construction:
 
-> one heavy two-handed hammer: a dark plum-charcoal head lying across the top of the haft with a red rim light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes (one large up and out, two small close together on top, one pointing outward at the lower end); in the centre a carved block of dark relief faces and filigree over a glowing red-orange panel, with one small spike on top; at the other end a large flat striking plate with a curved notched flange standing behind it, a second flared flange below it and a large cone spike projecting from the end of the face. The haft: a wide flared disc collar at the head, a short dark band set with one red rectangular gem, a ring collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a dark diamond lattice with thin red lines, a ring collar and a faceted conical block, and a faceted pommel carrying small spikes and one large arrowhead point at the very end
+> one heavy two-handed hammer: a dark plum-charcoal head lying across the top of the haft, its long axis at right angles to the haft, the haft meeting the head at the centre block, and the cap and the striking plate pointing to opposite sides with both of them horizontal, with a red rim light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes (one large up and out, two small close together on top, one pointing outward at the lower end); in the centre a carved block of dark relief faces and filigree over a glowing red-orange panel, with one small spike on top; at the other end a large flat striking plate with a curved flange standing behind it, its outer edge cut into visible notches rather than drawn as surface lines, a second flared flange below it and a large cone spike projecting from the end of the face. The haft: a wide flared disc collar at the head, a short dark band set with one red rectangular gem, a ring collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a dark diamond lattice with thin red lines, a ring collar and a faceted conical block, and a faceted pommel carrying small spikes and one large arrowhead point at the very end
 
 Colour and glow:
 
@@ -25,7 +25,7 @@ only, and the tier wording below is unmeasured: the reference shows one tier):
 - **tier 2**: the same hammer with the relief faces clear in the centre block and a brighter panel. UNMEASURED.
 - **tier 3**: the same hammer with the full red panel and rim light. UNMEASURED.
 
-Identity test: one heavy hammer with a flat striking plate between flared flanges, a spiked cap at the other end and a red-glowing centre is this weapon; a slab with no flanges is not, and a two-faced maul is not.
+Identity test: one heavy hammer whose head lies across the top of the haft, cap at one end, flat striking plate at the other and a red-glowing centre between them, is this weapon; a slab with no flanges is not, a two-faced maul is not, and a head stacked in a column above the plate, with the haft leaving from under the plate, is not.
 
 ## Counts and where each comes from
 
@@ -53,3 +53,24 @@ A lane reading the prompt should not treat the missing sentence as an omission t
 would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
 these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
 about why.
+
+## Wording change: the head lies across the haft, and the notches are cut into the edge
+
+Two sentences in the construction now say what the reference read has said since it was written, and what the first
+draw missed.
+
+The first names the arrangement geometrically: the head's long axis at right angles to the haft, the haft meeting the
+head at the centre block, and the cap and the striking plate pointing to opposite sides with both of them horizontal.
+The old first sentence said the head "lying across the top of the haft" and left the geometry to be inferred from three
+zones listed in order. Draw 1 (`NERO/raws/war_hammer/MASTER/paste_e9ce87b4/`, read in `MASTER_READS.md`) inferred a
+column instead: cap y 16-350, centre block y 350-500, plate y 650-800, the haft leaving from under the plate, and the
+head's own box 784 tall by 479 wide. That reads as a tower mace, so the identity test now names the stacked head as a
+fail, where before it passed one because every part was present somewhere.
+
+The second says the flange behind the plate has notches cut into its outer edge rather than drawn as surface lines.
+Draw 1's flanges came back smooth at 2x, and that is recorded in its read rather than folded in here silently.
+
+Neither is a fix to the reference read: it says "one heavy head lying across the top" and "a curved flared flange
+standing behind it (notched on its outer edge)". Both are wording changes that put a sentence a lane can act on where
+the old wording left an inference, and both went into `NERO/tools/weapon_model.py` and the regenerated prompt in the
+same pass, so the block and the prompt say the same thing.

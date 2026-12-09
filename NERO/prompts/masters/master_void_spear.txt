@@ -4,7 +4,7 @@ Weapon: a violet spear with a lit diamond window in the blade, two ravens on a f
 
 Glow and colour: violet, with a red-pink glow in the blade window and the collar core, and a violet-pink flame coil on the lower haft.
 
-Composition: the weapon alone on a clean pure white studio background, upright and centred, composed the way its reference sheet is composed, with the whole weapon and its flame inside the frame. The sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the image.
+Composition: the weapon alone on a clean pure white studio background, upright and centred, with the whole weapon and its flame inside the frame. The sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the image.
 
 Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object.
 

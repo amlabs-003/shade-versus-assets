@@ -100,14 +100,29 @@ def master_canvas(fam=None):
             "image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object.")
 
 
+# Two things the composition sentence used to carry are not true of every family, so neither is in it any more.
+#
+# "Composed the way its reference sheet is composed" pulls a family whose reference is inverted against the library
+# back toward the reference's orientation: shadow_blade's reference draws its three tiers point down, and the library
+# is weapon up and hilt or haft down. Orientation is a POSE entry, which is how shadow_blade states it.
+#
+# "And its flame" asks the frame to hold a part four of the eight families do not have: shadow_blade, soul_reaper,
+# war_claws and war_hammer carried the phrase and have no flame. The three that do have one, doom_axe, twin_fangs and
+# void_spear, keep it from FLAME below.
+#
+# Added by the draw lane on 2026-12-09, after the war_hammer draw came back with no flame, and folded into the POSE
+# mechanism that the shadow_blade placement had already introduced for orientation.
+FLAME = {"doom_axe", "twin_fangs", "void_spear"}
+
+
 def master_composition(fam=None):
     """The composition clause: what the sheet is, stated as a place rather than as a size."""
     if fam in POSE:
         return POSE[fam]
-    return ("Composition: the weapon alone on a clean pure white studio background, upright and centred, composed "
-            "the way its reference sheet is composed, with the whole weapon and its flame inside the frame. The "
-            "sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the "
-            "image.")
+    flame = " and its flame" if fam in FLAME else ""
+    return ("Composition: the weapon alone on a clean pure white studio background, upright and centred, with the "
+            "whole weapon%s inside the frame. The sheet is the weapon by itself: one object, white ground on all "
+            "four sides, and nothing else in the image." % flame)
 
 
 def master_prohibition():
