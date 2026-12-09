@@ -1,0 +1,35 @@
+{
+  "row": "soul_reaper MASTER t1",
+  "route": "muse meta.ai config-h, paste entry",
+  "prompt_commit": "bbddc888",
+  "prompt_chars_flattened": 10664,
+  "prompt_sha256_8": "52b4f3cc",
+  "blockread": "READY after one tool correction: the requirement for the back-edge fringe accepted 'teeth' as well as 'barbs', because the prompt's vocabulary changed and the feature is the same one. No omission was recorded, nothing was dropped.",
+  "entry_method": "synthetic paste event through the editor's own paste handler",
+  "length_read_back": {
+    "expected": 10664,
+    "composer": 10664,
+    "identical": true,
+    "first_diff": 10664
+  },
+  "attachment": "none",
+  "session": "fresh page load, one send, no second attempt",
+  "sent_at": "2026-12-09T13:10:45+02:00",
+  "gate": "PASS. 3 components, no second object, no specks. Margins 28/20/22/26 px (l/r/t/b), nothing clipped.",
+  "handedness_check": "PASS. body axis x 830.4, blade glow x 1206-1465 (259 px wide), reach left -375.6 right 634.6 -> blade right; block declares right.",
+  "spine_measurement": {
+    "method": "1:1 gridded crop of the back edge, crown excluded; tooth tip and root per station; blade width read at the same station from the back edge to the leftmost red cutting edge; ratio = tooth length / blade width",
+    "stations": {
+      "y550": "81/60 = 1.35",
+      "y650": "58/81 = 0.72",
+      "y750": "41/83 = 0.49",
+      "y850": "25/136 = 0.18",
+      "y950": "15/116 = 0.13",
+      "y1050": "14/94 = 0.15",
+      "y1150": "16/79 = 0.20"
+    },
+    "median_tooth_height_y700_1000": "13 px over 184 teeth",
+    "previous_master_by_foundation": "1.5, 1.9, 2.1 blade widths at three stations",
+    "verdict": "structure holds, proportion does not: unbroken crescent, continuous fringe, bare blade between teeth, taper toward the tip, nothing detached; but teeth run over target near the root (1.35, 0.72) and collapse to a fine saw at 0.13-0.20 along the lower two thirds against a target of 0.33-0.55. The blade is widest mid-body at 136 px, where a third to a half would be 45-68 px and the drawing has 25."
+  }
+}

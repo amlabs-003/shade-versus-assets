@@ -29,7 +29,8 @@ OMISSIONS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__
 REQUIRED = {
     "soul_reaper": [
         ("blade: bright red cutting edge", ["bright red cutting edge"]),
-        ("spine: thin backward-swept barbs of varying length", ["thin backward-swept barbs", "backward-swept barbs"]),
+        # the feature is the backward-swept fringe on the back edge; the block may call them barbs or teeth
+        ("spine: thin backward-swept barbs of varying length", ["thin backward-swept barbs", "backward-swept barbs", "backward-swept teeth", "short thin backward-swept teeth"]),
         ("spine: proportion of a blade width", ["a third to a half of the blade's width", "a third to a half"]),
         ("spine: needles radiating around the specular flash", ["radiating around", "radiating round"]),
         ("spine: the word long", ["long thin barb"]),

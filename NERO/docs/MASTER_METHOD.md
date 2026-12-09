@@ -185,3 +185,13 @@ Two people looked at the 9b21ea3a blade at 2x and both said the barbs were in pr
 So: before any claim about size or proportion, crop the region, take each feature's tip and root in pixels, measure the blade's width at that same station, and write the ratio down. The verdict follows the number. If there is no number, there is no verdict, and "in proportion" is not a thing anyone is allowed to write.
 
 The measuring mask has to separate the feature from the body it sits on. A plain morphological opening is not enough on a scythe: the blade's own crescent is as thin as the barbs, so the opening eats the blade and the widths come back as 0 and 1 px. That is what happened when I tried to reproduce foundation's numbers with a quick script, and the honest outcome was to drop my number and keep theirs, not to publish a measure the mask could not support.
+
+### Where the feature and its body are the same width, hand the body to the measure
+
+A scythe's own crescent is as thin as its barbs, so no morphological opening can separate them: the opening eats the blade and the "blade width" comes back as 0 or 1 px. That is a fact about the subject, not a bug in a script. When the feature and the body it sits on are the same thickness, the body has to be handed to the measure, not derived from it.
+
+Foundation's method needs no mask and is the one that works: tight crop of the region, crown excluded, tip and root of each feature in pixels, the body's width read at that same station, ratio written down, verdict after. Precision about five pixels, which is enough to tell a third to a half from two.
+
+### Two reads of the same crop are not two pieces of evidence
+
+On 9b21ea3a two people looked at the same 2x crop and both said the barbs were in proportion. They were 1.5, 1.9 and 2.1 blade widths. Agreement between two eyes on one image is one observation made twice, and it is worth nothing until a number exists.
