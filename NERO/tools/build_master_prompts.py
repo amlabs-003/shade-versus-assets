@@ -147,6 +147,17 @@ def master_composition(fam=None):
             "four sides, and nothing else in the image." % flame)
 
 
+def master_ground(fam=None):
+    """The ground clause. True of every family, so it is not a variant: a weapon-alone sheet is on a clean white
+    ground and nothing else. Written after the twin_fangs draw 2 came back with a soft cast shadow under the lower
+    dagger that prep reads as ink, bridging the two daggers into one component and running off the last row."""
+    if fam in TWO_OBJECT:
+        return ("The ground is clean and unshadowed: no cast shadow, no contact shadow where either object meets "
+                "the ground, and no drop shadow under either of them.")
+    return ("The ground is clean and unshadowed: no cast shadow, no contact shadow where the weapon meets the "
+            "ground, and no drop shadow under it.")
+
+
 def master_prohibition():
     """The negative sentence. Exempt from figure_words by name: it names the words it forbids."""
     return ("Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.")
@@ -191,6 +202,7 @@ def render(fam):
         glow,
         BAND_COLOUR.get(fam, ""),
         master_composition(fam),
+        master_ground(fam),
         master_canvas(fam),
         master_prohibition(),
         ("Side: %s" % side) if side else "",

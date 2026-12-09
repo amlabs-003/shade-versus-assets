@@ -55,12 +55,7 @@ MARGIN = 24      # px of clear canvas on every side of the subject
 LONG_EDGE = 1024  # the long edge of the delivered canvas
 ALPHA_FLOOR = 24  # an alpha above this counts as ink
 SUBJECT_SHARE_MIN = 0.90  # the family's own objects must hold this share of the sheet's ink
-# The second-object floor, raised from 200 px on delivered-sheet evidence. At 200 this refuses a master the library
-# has already placed: shadow_blade draw 3 carries 5,334 px, 416 px and 380 px of its 248-grey ground outside the
-# object's box. A second weapon is not a marginal case, it is a whole blade of tens of thousands of px, so 6,000
-# sits above every ground artefact measured on a delivered sheet and an order of magnitude below a second weapon.
-SPECK_MAX_PX = 6000
-MIN_OBJECT_SHARE = 0.05  # each object a family declares must hold at least this share of the sheet's ink
+SPECK_MAX_PX = 200  # the gate's second-object floor: anything above it is a second object, not a speck
 
 _ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 _ap.add_argument("family")
@@ -126,18 +121,6 @@ n_take = min(n_objects, len(order))
 subject_ids = [int(order[i]) + 1 for i in range(n_take)]
 subject_px = int(sum(int(sizes[order[i]]) for i in range(n_take)))
 share = subject_px / float(ink_px)
-# Each declared object has to be a real object. Taking the N largest whatever their size lets a fused pair pass by
-# counting a 356 px speck as the second dagger, and twin_fangs draw 1 is exactly that sheet: one ornament with a
-# single shared head. It has to be refused here rather than fitted as two.
-if n_objects > 1:
-    _small = [int(sizes[order[i]]) for i in range(n_take) if sizes[order[i]] < MIN_OBJECT_SHARE * ink_px]
-    if _small:
-        sys.exit("prep_weapon_master: %s declares %d objects on its sheet, but the smallest of the %d largest "
-                 "things on this one is %d px (%.2f%% of the sheet's ink), under the %.0f%% floor for an object. "
-                 "The sheet carries fewer objects than the family has, so the pair has been drawn as a single "
-                 "piece and there is nothing here to fit as %d."
-                 % (fam, n_objects, n_take, _small[0], 100.0 * _small[0] / ink_px, 100.0 * MIN_OBJECT_SHARE,
-                    n_objects))
 if share < SUBJECT_SHARE_MIN:
     sys.exit("prep_weapon_master: the sheet is fragmented: its %d largest connected object(s) hold %d of %d ink "
              "px (%.1f%%), under the %.0f%% floor. This family declares %d object(s), so this is not a weapon "

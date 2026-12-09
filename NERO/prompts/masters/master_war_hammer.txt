@@ -6,6 +6,8 @@ Glow and colour: red.
 
 Composition: the weapon alone on a clean pure white studio background, upright and centred, with the whole weapon inside the frame. The sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the image.
 
+The ground is clean and unshadowed: no cast shadow, no contact shadow where the weapon meets the ground, and no drop shadow under it.
+
 Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object.
 
 Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.
