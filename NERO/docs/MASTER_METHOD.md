@@ -762,3 +762,30 @@ A drawing comes back as a DOM image on either `scontent.xx.fbcdn.net` or `cdn.fb
 at all. The fix is to re-send the same prompt on a fresh page load until the URL is on scontent, which captures
 cleanly; it is not a screenshot. A screenshot is not the served bytes, and a host that taints the canvas means the
 capture failed, not that the draw is bad.
+
+## The doom_axe reference is a cropped sheet, and the aspect comparison is unanswerable from these two files
+
+`NERO/reference/weapons/w_doom_axe.jpg` is not on a white ground: its border median is RGB (58,81,132), a dark
+blue gradient. The gate's white-ground path refuses it by design ("no silhouette and no white ground"), and the
+fallbacks are degenerate rather than merely imprecise - background distance from the border colour flags 63% of the
+frame at a 25-level tolerance and runs to the left and right edges, and a per-row median background with a distance
+threshold still touches the right and the bottom edge at every tolerance from 20 to 60 (at 60 the box is 689 by 1244
+with margins 47, 0, 64, 0). So the reference's subject touches at least two of its own frame edges and does not
+contain the whole weapon.
+
+Two consequences worth keeping:
+
+- **The family's own reference is a cropped sheet.** The 24 px margin requirement prep_master enforces is already
+  stricter than the sheet the family was derived from. That is worth knowing before anyone writes another
+  requirement against the reference as if it were a composed master.
+- **The weapon aspect ratio cannot be compared between the reference and draw 5.** The reference's box is a lower
+  bound, at best 0.59 and meaning "as much of the weapon as fits the crop". Draw 5's 0.724 is the only aspect number
+  anyone needs, because a canvas should be built from the weapon that will go on it.
+
+Draw 5's box, taken on the gate's own ink rule (`min channel < 245`): 1149 by 1588 px, aspect 0.724, and it
+reproduces the gate's margins exactly (229 left, 222 right, 4 top, 8 bottom). A measure reproduces a known answer
+before its new number is quoted; that is what makes the 0.724 trustworthy and the reference's 0.59 not a number.
+
+The 804 body-height convention is a figure-composition height: it has no referent on a sheet with no figure, so the
+503 px it produced on draw 5 was correct output from the wrong convention. The fix is the canvas for weapon-only
+masters, not the raw and not the step size.
