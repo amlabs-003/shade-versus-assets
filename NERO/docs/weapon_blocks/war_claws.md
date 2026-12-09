@@ -33,6 +33,13 @@ Identity test: one forearm gauntlet with two elbow horns and four crystal claws,
 - Horns at the elbow end: two, one taller at the upper right, one smaller at the upper left: read, "Crown or socket".
 - Claws at the fingertips: four, three sweeping down at different lengths plus one hooked claw: read, "Ferrule or butt". The left cluster overlaps, so the three there are counted by their tips and that count is UNSETTLED. The old block called this a pincer of two claws; that was wrong.
 - Seam pattern: long angular hexagonal outlines with thin branching cracks, UNSETTLED how many: read, "Blade or head".
+- Presentation of the claw hand (main's ruling, 2026-12-09): the hand is seen from the back of the hand with the
+  knuckles toward the viewer, and because the gauntlet is on the arm at the right of the image the hooked claw
+  springs from the outside edge, away from the body, with the three long claws hanging from the inner side.
+  Stated rather than left to the row order because four draws produced both arrangements depending on which arm
+  the weapon was on, and a mirrored hook is a different object rather than the same one seen from elsewhere:
+  the hook is a thumb, and a thumb is chirality. This also answers the anatomy error the fourth draw shows, a
+  right fist seen knuckles-on sitting on the figure's left arm, whose thumb comes out on the inner side.
 - Far hand: carries no claw assembly. That is a ruling from main recorded below, not a fact read off the sheet, which shows one gauntlet on its own.
 
 ## The disagreement, and how it resolves
