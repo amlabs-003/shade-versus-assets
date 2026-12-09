@@ -109,6 +109,22 @@ def main():
     if a.target_body_height is None:
         a.target_body_height = family_target_height(a.family)
 
+    if a.ref_frame and not a.allow_provisional_reference:
+        # A recorded reference that is marked unusable must not be picked up by a later session that
+        # only remembers a number. twin_fangs' 1.0411 was measured in published frame space and is
+        # provisional and unused until a delivered raw settles it. Checked before the raws are read so
+        # the answer is the same whether or not frames have landed.
+        try:
+            rec_ref = (json.load(open(os.path.join(REPO, "NERO", "manifests", "stance_manifest.json")))
+                       .get("families", {}).get(a.family, {}).get("conversion_reference") or {})
+        except Exception:
+            rec_ref = {}
+        if rec_ref.get("usable") is False:
+            raise SystemExit(
+                "%s has a recorded conversion reference marked provisional and unused: %s Measure the factor on a "
+                "delivered raw, or pass --allow-provisional-reference to override that deliberately."
+                % (a.family, rec_ref.get("reason_not_used", "no reason recorded.")))
+
     src = sorted(glob.glob(os.path.join(REPO, "NERO", "raws", a.family, a.anim, "*_raw.png")))
     if len(src) != a.frames:
         raise SystemExit("%s %s: %d raw frames on disk, %d expected. Refusing to build a partial row."
@@ -130,19 +146,6 @@ def main():
     # needs a body mask, and on a paired family the weapon-removed mask removes a blade on one frame
     # and the sash on another, so the per-frame maximum was measuring different things frame to frame.
     if a.ref_frame:
-        # A recorded reference that is marked unusable must not be picked up by a later session that
-        # only remembers a number. twin_fangs' 1.0411 was measured in published frame space and is
-        # provisional and unused until a delivered raw settles it.
-        try:
-            rec_ref = (json.load(open(os.path.join(REPO, "NERO", "manifests", "stance_manifest.json")))
-                       .get("families", {}).get(a.family, {}).get("conversion_reference") or {})
-        except Exception:
-            rec_ref = {}
-        if rec_ref.get("usable") is False and not a.allow_provisional_reference:
-            raise SystemExit(
-                "%s has a recorded conversion reference marked provisional and unused (%s). Measure the factor on a "
-                "delivered raw, or pass --allow-provisional-reference if you are deliberately overriding that."
-                % (a.family, rec_ref.get("reason_not_used", "no reason recorded")))
         if not 1 <= a.ref_frame <= len(keyed):
             raise SystemExit("--ref-frame %d is outside the row's %d frames" % (a.ref_frame, len(keyed)))
         ref = keyed[a.ref_frame - 1]
