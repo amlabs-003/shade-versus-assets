@@ -94,6 +94,10 @@ def main():
     ap.add_argument("--anim", required=True)
     ap.add_argument("--frames", type=int, required=True)
     ap.add_argument("--target-body-height", type=float, default=None)
+    ap.add_argument("--ref-frame", type=int, default=None,
+                    help="1-based frame whose full silhouette sets the row's conversion factor. "
+                         "The frame is chosen by eye as the upright one with the weapons held low, "
+                         "and the frame number is recorded with the factor.")
     ap.add_argument("--date", default="2026-12-09")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -120,7 +124,26 @@ def main():
         keyed.append(arr)
         before.append(body_height(arr))
 
-    factor = a.target_body_height / max(before)
+    # One frame per family sets the factor, chosen by eye and named in the record. A per-frame measure
+    # needs a body mask, and on a paired family the weapon-removed mask removes a blade on one frame
+    # and the sash on another, so the per-frame maximum was measuring different things frame to frame.
+    if a.ref_frame:
+        if not 1 <= a.ref_frame <= len(keyed):
+            raise SystemExit("--ref-frame %d is outside the row's %d frames" % (a.ref_frame, len(keyed)))
+        ref = keyed[a.ref_frame - 1]
+        ys_ref, _xs_ref = np.nonzero(ref[:, :, 3] >= 24)
+        if not len(ys_ref):
+            raise SystemExit("the reference frame is empty; refusing to derive a factor from it")
+        ref_h = int(ys_ref.max() - ys_ref.min() + 1)
+        factor = a.target_body_height / ref_h
+        ref_note = dict(frame=a.ref_frame, full_silhouette_px=ref_h,
+                        measure="full silhouette, alpha>=24, on the keyed raw before conversion")
+    else:
+        ref_h = None
+        factor = a.target_body_height / max(before)
+        ref_note = dict(frame=None, full_silhouette_px=None,
+                        measure="per-row maximum of the weapon-removed body height; superseded where a "
+                                "reference frame is named")
     after = []
     out_dir = os.path.join(REPO, "NERO", "weapons", a.family, "raw")
     for p, arr in zip(src, keyed):
@@ -136,6 +159,7 @@ def main():
             canvas.save(os.path.join(out_dir, "%s_%s_%s.png" % (a.family, a.anim, n)))
 
     report = dict(family=a.family, anim=a.anim, frames=a.frames, factor=round(factor, 4),
+                  reference_frame=ref_note,
                   body_height_before=dict(max=max(before), median=int(np.median(before)), per_frame=before),
                   body_height_after=dict(max=max(after), median=int(np.median(after)), per_frame=after),
                   dry_run=a.dry_run)
@@ -179,6 +203,8 @@ def main():
     report.update(sheet=os.path.relpath(sheet, REPO), widest_cell_px=widest, budget_px=BUDGET,
                   clipped_frames=clipped, cell_heights=heights,
                   body_height_after_remeasured_diagnostic=report.pop("body_height_after", None),
+                  sole_y=feet, sole_y_note="alpha bounding-box bottom per cell; information beside the "
+                                            "strip, not a pass line",
                   centroid_y=cy, vertical_travel_px=round(max(cy) - min(cy), 1),
                   centroid_y_reversals=st["reversals"],
                   centroid_y_steps=st["steps_px"],
@@ -226,7 +252,7 @@ def main():
                    "arithmetic expected heights, and the cell heights measured on the assembled sheet "
                    "(alpha>24 bounding box, weapon included, so larger than body height by design).")
     rec.setdefault("rows", {})[a.anim] = dict(
-        frames=a.frames, factor=round(factor, 4),
+        frames=a.frames, factor=round(factor, 4), reference_frame=ref_note,
         body_height_before=report["body_height_before"],
         expected_body_height_after=dict(max=max(expected),
                                         median=round(float(np.median(expected)), 1),

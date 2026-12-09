@@ -644,3 +644,64 @@ Re-run state. The manifest is being re-judged on the new instrument. 27 of 42 me
 done; 15 still carry the old box and are listed in `rejudge_state.remaining` in the manifest
 header. The manifest must not be pushed until that list is empty: a row judged on the old box is
 a row judged with a different instrument, and the two do not belong in one table.
+
+## Known limitation, 2026-12-09: the head locator does not find the head on Muse raws
+
+This file says the vertical measure is `figure_head` crown and sole. Measured on the frames as they
+are delivered, that measure does not land on the head, on either family. It is recorded here so
+nobody adopts it a second time on the strength of this document.
+
+Measured on the eight twin_fangs RUN frames, with the weapon set passed in so both daggers are cut:
+
+| frame | head box ink fraction | weapon boxes found | crown-to-sole | head box overlapping a weapon box |
+|---|---|---|---|---|
+| 01 | 1.000 | 1 | 643 | 0 |
+| 02 | 0.291 | 0 | 752 | 0 |
+| 03 | 0.291 | 1 | 852 | 0 |
+| 04 | 0.986 | 1 | 645 | 0 |
+| 05 | 0.301 | 0 | 788 | 0 |
+| 06 | 0.427 | 0 | 846 | 0 |
+| 07 | 0.275 | 0 | 750 | 0 |
+| 08 | 0.197 | 0 | 824 | 0 |
+
+Crown-to-sole spreads 643 to 852 across one run cycle, ratio 1.325. The single-weapon control,
+shadow_blade RUN, spreads 587 to 829, ratio 1.412, so the spread does not separate the two cases and
+would not have caught this.
+
+Looked at full size, the returned box is not on the head:
+
+- twin_fangs RUN frames 2, 3 and 6: the box sits on a raised dagger.
+  `evidence/2026-12-09_twin_fangs_head_box_on_blade_fullsize.png`
+- twin_fangs RUN, all eight frames with the returned box:
+  `evidence/2026-12-09_twin_fangs_run_head_boxes.png`
+- shadow_blade GET_UP frames 1 and 4, the single-weapon control: the box sits on a raised forearm on
+  frame 1 and above the hair on frame 4.
+  `evidence/2026-12-09_shadow_blade_getup_head_box_control.png`
+
+On the 1024 rig canvas it lands where it should: shadow_blade IDLE cell 1 gives a 143x129 box at
+fig_h 756, GET_UP cell 1 a 125x113 box at fig_h 659, and the master a 167x150 box at fig_h 880, which
+matches the module's own calibration note of 171x154 on a 901 px figure. So the measure locates the
+head on the rig canvas and not on the delivered frames, in both families: it is not a paired-weapon
+problem and not a twin_fangs problem.
+
+One thing was not tested, because main ruled that no further work goes into this measure: this file
+describes the measurement as taken on the canonical grid, and the frames measured above were taken as
+delivered, before any canonical placement. Whether calling the locator after canonical placement
+fixes it is unknown. Nobody should assume either answer.
+
+The ink fraction is not a usable check either way: a box on a blade and a box on a head are both
+dense, and the control reads 0.94 to 1.00 on frames where its box sits on the shoulder plate.
+
+## What the vertical gate is, after that finding
+
+The vertical judgement on a row is main's eye on the contact strip. The numbers are not.
+
+- The sole-line series is reported beside every strip, per frame, as information: it is what caught
+  the real defect on shadow_blade FALL v02, which rises 98 px into an apex and ends 26 px above where
+  it started. It passes and fails nothing.
+- Looking at the strips caught both defects that mattered: FALL rising into an apex, and VICTORY
+  turning into a guard stance.
+- The numbers caught one real pipeline bug, the pinned soles, and one arguable threshold, doom_axe
+  IDLE.
+
+That is the division of labour, and no instrument is to be built to replace the head measure.
