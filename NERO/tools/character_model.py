@@ -68,6 +68,14 @@ def identity_paragraph(weapon=True):
     text = " ".join(IDENTITY.split())
     if not weapon:
         text = text.replace(", and the gold belongs to the armour and never to the weapon", "")
+        # A form sheet is drawn front on, where near and far have no answer and two draws split on
+        # them: one put the red rim on the viewer's left, the next put it on the right. So the form
+        # wording states the side of the image. The frame prompts keep near and far, because a frame
+        # is drawn facing +X and there the side of the image is the wrong axis.
+        text = text.replace("red inner lining on the near side and a violet inner lining on the far side",
+                            "red inner lining on the viewer's left and a violet inner lining on the viewer's right")
+        text = text.replace("red rim light on the near side and violet rim light on the far side",
+                            "red rim light on the viewer's left and violet rim light on the viewer's right")
     return text
 
 
@@ -84,6 +92,8 @@ def lock_paragraph(weapon=True):
     text = " ".join(LOCK.split())
     if not weapon:
         text = text.replace(", or gold on the weapon", "")
+        text = text.replace("red rim light near and violet rim light far",
+                            "red rim light on the viewer's left and violet rim light on the viewer's right")
     return text
 
 
