@@ -401,6 +401,21 @@ it is the side of the arm that wears the gauntlet, with the four measurements th
 explicitly that it is not to be derived from the hook's row position. A field that cannot say what it is
 about does not go in.
 
+### A prep step that reads a hue has to prove the hue belongs to one thing
+
+The war_claws prep swap was going to move the rim light from the wrong side to the right one by rotating the violet
+family's hue on the untouched raw. It cannot be done on that frame. The violet light and the character's violet
+shadow are the same colour: the light's own core runs to hue 245, below the family's 250 edge, so it stays
+unrotated and lands as a navy blotch inside the new red rim, and widening the band to 235 catches 39,579 px of
+armour shadow, taking the violet family from 58,584 to 98,163 px and gold from 1 to 267. No hue or saturation cut
+separates the two, and the light's dim falloff cannot be told apart from shadow at all. The frame the swap produced
+is committed as `_REJECTED` and is not a candidate.
+
+This is the field-owner rule seen from the pixels rather than from the words: a field that assumes something about
+the pixels it names has to prove the assumption, the same way a field that carries a fact has to say what the fact
+is about. So before any prep step relies on a hue, it has to show that the hue belongs to one object and not to
+two, and the proof is a measurement on the frame, not a threshold that looks right in a crop.
+
 ### A side needs a body, and a weapon-only sheet refuses
 
 `handedness_check.py` takes the body axis from the frame's figure, so on a sheet that is the weapon alone the
