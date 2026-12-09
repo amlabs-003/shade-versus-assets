@@ -20,6 +20,12 @@ What "lean" means here, concretely:
   - no count is stated without a station it can be drawn at, and no station is stated where placement does
     not identify the weapon: an unfitted count is dropped rather than left standing (MASTER_METHOD.md, "a
     count that cannot fit is a count that will be dropped")
+  - repetition is cut, prevention is not. The first lean version dropped the green-screen clause as a
+    restatement of "white background" and the draw came back reaching for a keying green; it was the only
+    sentence stopping that. See MASTER_METHOD.md, "a specific negative prevents and a vague one does not"
+  - the margin is a number, not the phrase "clear margin". Both prompts of the void_spear comparison failed
+    the frame gate with the phrase in them, one with the blade tip 3 px from the top edge and one clipping a
+    tip and a foot
 
 Usage:
   python3 NERO/tools/lean_prompt.py void_spear
@@ -60,7 +66,13 @@ light on the near side and violet on the far side, and no other light on the fig
 the haft and the figure carries the weapon's weight.
 
 Background and canvas: a plain pure white studio background, no gradient, no floor, no cast shadow, no
-vignette, no grid, no text and no border, lit so the edges key cleanly to alpha. 1024x1024, one subject only.
+vignette, no grid, no text and no border. The subject is lit so its edges stay clean against white, ready for
+a straight alpha key: no green screen and no dark backdrop, because green turns the black plate black-on-black
+and a dark key eats the shadowed face and the torso. 1024x1024, one subject only.
+
+Margin, stated as a number: at least 40 px of clear canvas on every side, measured to the outermost pixel of
+the figure and of the weapon, which is the gate's own floor. The blade tip is the highest point in this pose,
+so the headroom is set by the tip and not by the crown, and the soles are the lowest point.
 """
 
 

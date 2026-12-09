@@ -68,8 +68,32 @@ The reference sheet is itself clipped at the top: the blade's tip runs off the t
 a fact about the reference, not about the draw, and it is why the blade's own length is stated as a fraction
 of the spear's height rather than in pixels.
 
+## Result of the comparison, 2026-12-09
+
+Both prompts were drawn from c98e576b, one each, same weapon, same reference.
+
+- **Features: a tie.** Lean produced the same eight identifying features in one draw as standard did. So the
+  2643-character prompt carried as much content as the 8123-character one, and the reading that soul_reaper's
+  twelve draws were caused by prompt length is wrong.
+- **Framing: both failed, differently.** Lean put the blade tip 3 px from the top edge; standard clipped the
+  tip and a foot. Both prompts said "clear margin" and neither said how much, so the phrase bought nothing.
+  The lean prompt now states 40 px on every side, the gate's own floor, and names the blade tip as the highest
+  point and the soles as the lowest.
+- **One sentence mattered, and it was a negative.** The lean prompt cut "no green screen and no dark backdrop,
+  because green turns the black plate black-on-black and a dark key eats the shadowed face and the torso",
+  reading it as a restatement of white background. The draw came back reaching for a keying green. It was the
+  only sentence stopping that, and it is now back in the lean prompt verbatim.
+
+So the conclusion is not that a lean prompt works and not that it fails. It is that length was never the
+variable: which sentences the prompt carries is. Cut repetition, never cut prevention, and see
+`MASTER_METHOD.md` for the two negative cases side by side.
+
+The lean prompt is now 3148 characters and 7 vague-size words, up from 2643 and unchanged in vague words,
+because both sentences added were prevention and a margin rather than adjectives.
+
 ## Status
 
-Nothing has been drawn from this prompt. The numbers above are measured text, not a result. The outcome goes
+The first lean draw and the standard draw are read above. The current lean prompt, with the green clause and
+the margin restored, has not been drawn yet. The outcome goes
 in `MASTER_READS.md` beside the commit the draw comes from, and the question it answers is whether a 2643
 character prompt converges in one or two draws where a 11762 character prompt took twelve.

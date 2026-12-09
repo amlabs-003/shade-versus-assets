@@ -178,28 +178,55 @@ So a count on a regular feature is worth stating once, and it needs a second, st
 
 (The count itself still came back short in the accepted master: four clusters. The structure held and the number did not. Recorded as a known deviation rather than drawn again. Measured against the reference afterwards, the number was unfitted rather than wrong: five clusters exist, but the first is inside the collar, so there were only four stations a drawing could find. See the rule below.)
 
-### A prompt that gets one feature right at the cost of another is full
+### A prompt fails on the sentences it carries, not on the characters it carries
 
 The first conclusion on this project that is about a whole prompt rather than about a sentence in it. Four
 soul_reaper draws in order, as main read them: streamers coming off the blade; then a serration; then five
 teeth in the wrong places with the haft intact; then five teeth in the wrong places with the haft gone.
 
-Each draw satisfies a different subset. That is not four bad clauses, it is a prompt at its capacity: a model
-holds a certain number of simultaneous structural constraints, and this prompt now carries more than that, so
-every fix displaces something else. The haft did not get worse because the haft clause got worse. It got worse
-because the teeth clause got stronger and something had to give. The star motif even survived the loss: five
-clusters went off the shaft and nine pendants appeared on the chains, so the model kept the motif and moved it.
+Each draw satisfied a different subset. The first reading of that was capacity: the prompt carried more
+structural constraints than a model can hold, so every fix displaced another feature, and the haft got worse
+because the teeth clause got stronger rather than because the haft clause did. The star motif even survived
+the loss, five clusters going off the shaft and nine pendants arriving on the chains.
 
-So the fix for a full prompt is fewer clauses, not better ones. When a draw trades one feature for another,
-adding the next structural sentence buys that feature at the price of whichever one is weakest, and the
-weakest one is now the haft you have just stopped watching. The move is to cut the prompt back to the features
-that make the weapon identifiable, state those as structure, and leave secondary placement free.
+**That reading was then tested and it was wrong, at least as a statement about length.** void_spear was drawn
+twice from the same commit: the lean prompt at 2643 characters and the standard one at 8123, against
+soul_reaper's 11762. Both draws produced the same eight features in one draw each. So soul_reaper's twelve
+draws were about soul_reaper, and the number of characters was not what failed them.
 
-**Status of this rule, 2026-12-09: on trial, not settled.** It was written from one weapon. The test is
-running on void_spear: the lean prompt (2643 characters, 7 vague-size words) and the standard one (8123, 16)
-are being drawn on the same weapon from the same commit, one each. If the standard prompt converges just as
-well, then soul_reaper's twelve draws were about soul_reaper and not about prompt length, and this rule needs
-qualifying before anyone builds on it. Do not cite it as settled until that comparison is in.
+What the comparison did show is the useful thing, and it came from the lean draw failing: it lost exactly one
+sentence that mattered, and that sentence was a negative. So the rule is about which sentences a prompt
+carries, not how many:
+
+> Cut repetition, never cut prevention.
+
+When a draw trades one feature for another, the move is still to cut the prompt back to the features that make
+the weapon identifiable, state those as structure, and leave secondary placement free. But the cut is made
+sentence by sentence, and a sentence that stops the model choosing a specific wrong thing is not repetition
+however much it looks like it. See the next rule for how to tell the two apart.
+
+### A specific negative prevents and a vague one does not
+
+Two cases, side by side, because they are the two ends of one rule and either alone will mislead the next
+person.
+
+**The specific negative, which was worth its characters.** From the standard showcase prompt: "no green screen
+and no dark backdrop, because green turns the black plate black-on-black and a dark key eats the shadowed face
+and the torso." The first lean void_spear prompt cut it, because it reads like a restatement of "plain white
+background", and the draw came back reaching for a keying green. It was the only sentence in the prompt
+stopping that choice. What makes it work: it names a concrete thing the model would otherwise pick (a green
+screen), names the specific failure it causes on this subject (black plate on black, the shadowed face eaten),
+and gives the reason in the same breath. A model choosing a background has to pass that sentence to get to
+green.
+
+**The vague negative, which was not.** "never a burst, a hub or a starburst" sat in the soul_reaper prompt
+through every draw of the family, and the hub kept arriving at the star flash. It names qualities rather than
+a choice: nothing in it tells the model what to draw instead, so it costs characters and changes nothing.
+
+So a negative is worth its characters when it names a concrete alternative the model would otherwise choose,
+and says why that alternative fails on this subject. It is worth nothing when it names a quality, forbids a
+thing in the abstract, or restates a positive already in the prompt. Deleting the second kind is part of
+cutting repetition. Deleting the first kind is how a lean prompt fails.
 
 ### A count that cannot fit is a count that will be dropped
 

@@ -28,4 +28,10 @@ light on the near side and violet on the far side, and no other light on the fig
 the haft and the figure carries the weapon's weight.
 
 Background and canvas: a plain pure white studio background, no gradient, no floor, no cast shadow, no
-vignette, no grid, no text and no border, lit so the edges key cleanly to alpha. 1024x1024, one subject only.
+vignette, no grid, no text and no border. The subject is lit so its edges stay clean against white, ready for
+a straight alpha key: no green screen and no dark backdrop, because green turns the black plate black-on-black
+and a dark key eats the shadowed face and the torso. 1024x1024, one subject only.
+
+Margin, stated as a number: at least 40 px of clear canvas on every side, measured to the outermost pixel of
+the figure and of the weapon, which is the gate's own floor. The blade tip is the highest point in this pose,
+so the headroom is set by the tip and not by the crown, and the soles are the lowest point.

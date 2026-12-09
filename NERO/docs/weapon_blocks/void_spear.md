@@ -58,6 +58,14 @@ spear's height" is a floor for the same reason. Nothing in this block should be 
 until a sheet with the whole tip is available. Recorded 2026-12-09 at main's instruction so the next person to
 read this block knows which numbers here are measurements and which are lower bounds.
 
+## The blade's drawn height is a lower bound, not a comparison
+
+Both void_spear draws put the blade at 0.32 of the figure's height, against a reference read of about a
+quarter. That is not a comparison and it must not be used to tighten the spec: both drawings had their tips
+clipped, so neither measured a whole blade, and the reference sheet is itself clipped at the top. Three lower
+bounds in a row are not a measurement. The spec stays at "about a quarter of the spear's height" until a draw
+exists whose tip is inside the frame with margin.
+
 ## Two prompts, one feature list, both drawn from c98e576b
 
 Main ordered both prompts drawn on this weapon, one each, same reference and same commit, so the comparison
