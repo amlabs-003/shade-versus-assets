@@ -834,3 +834,85 @@ stations, and not as how long the claws are.
 The seventh draw's near-equal lengths (145, 155 and 154 px along each claw's axis) are therefore a
 recorded omission and not a failure: the prompt stopped asking and the drawing stopped doing it, and the
 omission is now the intended state until a tip-fan sentence replaces it.
+
+## Region read: war_claws eighth draw, prompt commit eff14d91, draw commit = the commit that adds `NERO/raws/war_claws/MASTER/paste_lean8_eff14d91/`
+
+Raw: `NERO/raws/war_claws/MASTER/paste_lean8_eff14d91/01_raw.png`, served 1600x1600 webp, 243402 bytes, from
+`gallery/image_20261209_150521.webp`. Prompt 2913 characters, sha1 `ec79d023`; flattened 2906, sha1 `1fd8707b`,
+and the composer text hashed inside the page at `1fd8707bc8922aa8461059daa959a699c4138b3a` before the single
+send. One send, on a fresh page load; the first paste attempt returned no contenteditable because the composer
+had not rendered, the page was read, the composer appeared, and the paste ran once on the same page session
+before the click. **Gate FAIL, one reason, by one pixel:** top margin 7 px against the 8 px floor, margins 343
+left, 162 right, 7 top, 15 bottom. Nothing touches an edge, so nothing is cut, but the floor is a floor.
+
+1. **The row, image-relative, and it came back reflected.** The hooked claw is x 1100-1250, y 740-825, on the
+   LEFT of the row, its tip at (1220, 822) curving back toward the claws; the three long claws are x 1290-1430
+   with tips at y 862, y 858 and y 835. The block asks for the three long claws on the left of the row and the
+   hooked claw on the right, as the reference shows, so the tip-curving half held and the sides are swapped.
+   This is the first draw judged on a statement that names no body, and it is the cleanest failure the row has
+   produced: no arm, no midline, no near or far, and the row still came back the other way round.
+2. **The knuckle-end attachment did not hold.** The three long claws emerge from the gauntlet's plated rim at
+   x 1290-1440, y 600-660 and the closed black fist at x 1200-1290, y 670-750 carries no claws. That is the
+   sixth draw's cost back again, and the sentence that repaid it on the seventh draw is still in the block
+   ("At its knuckle end four claws of glowing cyan-white crystal emerge"), so it held once and failed once.
+3. **The light is canonical, and the left/right rewording worked first time.** Red 7880 px centroid x 558,
+   violet 12507 px centroid x 908, against a body axis of 780.8: red on the left, violet on the right. That is
+   the arrangement of the canonical base form and of draws one to six; the seventh draw was the only flip. The
+   prompt now says the collar lining is red on the left and violet on the right, and the rim light runs red
+   along the left edge and violet along the right, which replaced the near and far wording that the seventh
+   draw reversed. **This is the one sentence in eight draws that changed a measured fact in the direction it
+   asked for.**
+4. **The arm is on the right, and it is a measurement now, not a declaration.** Body axis 780.8 px, the
+   weapon's cyan 10781 px with every one of them right of the axis, the glow spanning x 961-1435, so 180 to 654
+   px right of the midline. The family declares no side any more, and `master_check.py` now reports the family
+   as SKIP rather than MIRRORED, so this number is recorded without a pass or a fail attached to it.
+5. **Colour on the weapon.** Station x 1100-1440 by y 520-880, the gauntlet below the pauldron: red 0 px, violet
+   288 px, gold 0 px; widened to x 961-1440 by y 320-880 it reads red 0, violet 937, gold 0. The small violet is
+   the right-edge violet rim light where the shell meets the arm, and the weapon is on the violet-lit side, so
+   red had no route to it. The seventh draw's 2585 violet was the visible symptom of the flipped light and it is
+   gone with it.
+6. **The horns.** Two curved horns with glowing cyan edges at the elbow end, count agrees; their cyan edges sit at
+   x 980-1217 with tips between y 354 and y 415. The block no longer states their placement, so the count and the
+   cyan edges are the only checkable parts and both hold. That placement sentence came out with the arm clause
+   and is a recorded omission, not a loss.
+7. **Shell and seam.** Navy-black plate with a cobalt scale texture reading as surface and not as glow, long
+   angular hexagonal outlines of glowing cyan down the shell with thin branching cracks forking off them. Agrees.
+8. **The far hand.** Plain black plated fist at the image's left, no claw assembly, no bare skin; the frame's only
+   cyan is the weapon's.
+9. **Background.** Clean pure white: 0 near-neutral pixels between 140 and 245 luminance in the left band, 0 in
+   the right band, 0 in the top band, 3 in the bottom band, no grey smoke and no cast shadow. Ninth draw running
+   where the smoke and ground-shadow clause held against a reference that carries both.
+10. **Character.** Bare head with the face in shadow, spiky black hair with a violet underlayer, cap plate with a
+    crest and layered lames, four long spikes along each pauldron's outer edge with the right larger, matte black
+    plate with thin gold fracture lines and no gold on the weapon, high collar with red lining on the left and
+    violet on the right, ragged waist wrap and torn skirt, red rim light along the left edge and violet along the
+    right. Agrees.
+
+**One gate fail by one pixel, the row reflected against the first statement that names no body, and the light
+held.** The row has now been judged every way the block can state it, and this draw is the cleanest case yet:
+with no arm, no midline and no near or far in the sentence, the row still came back the other way round, so the
+row is not being decided by how it is written.
+
+## The war_claws claw row, image-relative, across eight draws
+
+Reference, image terms, from the sheet: three long claws x 181-440 on the left of the row, the hooked claw
+x 385-500 on the right. Judged that way, with no body and no midline, the row has come back:
+
+| draw | prompt commit | row, image-relative |
+| --- | --- | --- |
+| 1 | `4267db42` | matches |
+| 2 | `0b4f8557` | matches |
+| 3 | `35cfe981` | matches |
+| 4 | `a22295b9` | mirrored |
+| 5 | `ded5970a` | matches |
+| 6 | `8340d79d` | mirrored |
+| 7 | `6b9122c3` | matches |
+| 8 | `eff14d91` | mirrored |
+
+Five matches, three mirrors, and **from draw four onward it alternates: mirrored, matches, mirrored, matches,
+mirrored.** The wording changed four times across those five draws, from a frame-relative sentence to a split
+pair of sentences to a joined one to an image-relative one, and the row alternated through all of it. The one
+correlation that survives is with the arm: both draws with the arm on the right, 4 and 8, are mirrored, and the
+six with the arm on the left split four matches to two mirrors. So the row is not tracking the wording, and the
+image-relative statement is the right way to record it because it is the only form that can be measured without
+the arm, but on this evidence the statement is not what decides the drawing.

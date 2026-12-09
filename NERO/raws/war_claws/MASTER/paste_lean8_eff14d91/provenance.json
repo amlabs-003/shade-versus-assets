@@ -1,0 +1,21 @@
+{
+  "family": "war_claws",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "eff14d91",
+  "prompt_file": "NERO/prompts/weapon_showcase_lean/war_claws.txt",
+  "prompt_file_chars": 2913,
+  "prompt_sha1_file": "ec79d023",
+  "prompt_sha1_flattened": "1fd8707b",
+  "pasted_chars": 2906,
+  "composer_readback": "identical:true, 2906 of 2906 characters; the composer text hashed inside the page at sha1 1fd8707bc8922aa8461059daa959a699c4138b3a equals the sha1 of the flattened file, checked before the single click",
+  "route": "meta.ai Muse, config-h, fresh page load from the acquire, ClipboardEvent paste, one send, send clicked 15:05:00. The first paste attempt returned no contenteditable because the composer had not rendered yet; the page was read, the composer appeared, and the paste ran once on the same page session before the single send",
+  "raw": "01_raw.webp from the DOM image src (gallery/image_20261209_150521.webp), 1600x1600 image/webp, 243402 bytes; the prompt asks for 1024x1024 and the route serves 1600x1600",
+  "gate": "FAIL, one reason, and by one pixel: the top margin is 7 px against the 8 px floor (margins 343 left, 162 right, 7 top, 15 bottom). Nothing touches an edge, so nothing is cut, but the floor is a floor. One component, figure 612122 px, 23.9 percent of the canvas, border ring 100 percent white",
+  "composition": "subject box height 1578 px, 98.6 percent of the canvas height, 7 px above and 15 px below. No fraction is stated in this prompt",
+  "arm_side": "RIGHT, for the first time since the fourth draw, and no longer a declaration: the family now declares no side, so this is a measurement only. Body axis 780.8 px. The weapon's cyan is 10781 px and every one of them is right of the axis; the glow spans x 961-1435, so the weapon sits 180 to 654 px right of the midline and nothing is left of it",
+  "lights": "CANONICAL, and the first draw where the prompt stated the light as left and right edges rather than near and far. Red 7880 px centroid x 558, violet 12507 px centroid x 908, against a body axis of 780.8: red on the left, violet on the right, which is the arrangement of the canonical base form and of draws one to six. The seventh draw was the only one flipped, and it was also the only one with violet on the weapon",
+  "claws": "four claws at the knuckle end of the gauntlet, and the row is MIRRORED against the block's image-relative sentence. The hooked claw is x 1100-1250, y 740-825, on the LEFT of the row, with its tip at (1220, 822) curving back toward the claws; the three long claws are x 1290-1430 with tips at y 862 (x 1360), y 858 (x 1400) and y 835 (x 1420). The block asks for the three long claws on the left of the row and the hooked claw on the right, as the reference shows, so the tip-curving half held and the sides are swapped. The knuckle-end attachment did not hold either: the three long claws emerge from the gauntlet's plated rim at x 1290-1440, y 600-660, and the closed black fist at x 1200-1290, y 670-750 carries no claws, which is the sixth draw's cost back again",
+  "horns": "two curved horns with glowing cyan edges at the elbow end, count agrees. The block no longer states their placement, so the count and the cyan edges are the only checkable parts and both hold. Their cyan edges sit at x 980-1217 and the tips reach y 354 to y 415",
+  "colour": "weapon station x 1100-1440 by y 520-880, the gauntlet below the pauldron: red 0 px, violet 288 px, gold 0 px. Widened to x 961-1440 by y 320-880 it reads red 0, violet 937, gold 0. The small violet is the right-edge violet rim light touching where the shell meets the arm, and the weapon is on the violet-lit side; red is 0 because the red edge is on the left. Across eight draws the red on the weapon has run 2431, 499, 907, 0, 1976, 1712, 0, 0 and the violet 0, 22, 0, 39, 0, 0, 2585, 288",
+  "background": "clean pure white: 0 near-neutral pixels between 140 and 245 luminance in the left band, 0 in the right band, 0 in the top band, 3 in the bottom band. No grey smoke and no cast shadow. Ninth draw running where the smoke and ground-shadow clause held against a reference that carries both"
+}
