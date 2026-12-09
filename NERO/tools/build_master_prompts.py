@@ -90,7 +90,10 @@ def render(fam):
     negs = WM.negatives(fam)
     neg = ("Never: %s." % "; ".join(negs)) if negs else ""
     side = WM.handedness_clause(fam)
-    clauses = [master_composition(), master_canvas(), side, neg]
+    # The check reads the positive rendering clauses only. The object's own description and the "Never:" lists
+    # are exempt as a class, because a prohibition names the words it forbids and a weapon's own material can be
+    # described in body words ("wrapped cord grips", a gauntlet's closed knuckled hand) without asking for a body.
+    clauses = [master_composition(), master_canvas(), side]
     text = "\n\n".join(x for x in [
         "NERO weapon master, one weapon only: %s" % WM.identity(fam),
         obj,

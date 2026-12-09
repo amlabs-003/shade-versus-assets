@@ -211,3 +211,27 @@ y 235-530 found four **pendants** at x 255/y 285, x 200/y 340, x 265/y 425 and x
 as four strands. It is not: the fifth strand carries two small star ornaments and ends in a point, so it
 has no pendant to count, and a count of pendants is one short of a count of strands by construction. The
 crops support five strands. Crop: `NERO/docs/reference_crops/ref_head_4x.png`.
+
+## The side sentence, weapon-relative, with the measurement that backs it
+
+Rewritten 2026-12-09 at main's ruling, and the reason is a number rather than a preference:
+
+> with the haft upright and the head at the top, the blade lies to the right of the haft, and its point ends low
+> and to the right of the socket while the two crescent counter-blades both sit on the left of the socket
+
+The measurement: on `w_soul_reaper.jpg` the lit edge's centroid is **+142 px right of the haft** at that height,
+with the haft fitted as the single narrow dark run per row, x = 0.3329y + 98.0 over 373 rows, median dark run
+9 px. The declared side is right, so the measurement and the declaration agree.
+
+The old sentence said "in the frame the blade lies to the right of the figure". That is figure-relative: it puts
+the side in the frame's terms rather than the weapon's, and it cannot go into a weapon-alone master prompt, where
+there is no figure to be to the right of. The rewritten form is the same shape as doom_axe's, so one rule now
+covers both declared families: the side is stated against the haft.
+
+## The accepted master is non-conforming, and stays in place for now
+
+`NERO/raws/soul_reaper/MASTER/paste_f560e3d2/01_raw_rgba.png` has a figure in it, so under the convention ruled
+2026-12-09 (a weapon master is the weapon alone on white ground) it is non-conforming for the same reason
+`master_doom_axe.png` was withdrawn. Noted here, not withdrawn: it is the only soul_reaper sheet there is, it is
+correct on its side, and pulling it before a replacement exists leaves the family with nothing to judge a frame
+against. It is redrawn weapon-alone once the doom_axe master route has shown it works, and not before.

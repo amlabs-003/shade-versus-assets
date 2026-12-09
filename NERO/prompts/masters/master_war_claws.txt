@@ -1,0 +1,15 @@
+NERO weapon master, one weapon only: one forearm gauntlet carrying two elbow horns and four crystal claws, one hooked like a thumb
+
+Weapon: one forearm gauntlet carrying two elbow horns and four crystal claws, one hooked like a thumb. one armoured forearm gauntlet from elbow to a closed knuckled hand, in dark navy-black plate with a cobalt-blue scale texture crossed by long angular hexagonal outlines of glowing cyan seam with thin branching cracks; two curved horns at the elbow end, a tall one at the upper right curving up and inward and a smaller one at the upper left, both with glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, three sweeping down at different lengths and one hooked claw on the right curving up and inward like a thumb
+
+Glow and colour: cyan to teal.
+
+Composition: the weapon alone on a clean pure white studio background, upright and centred, composed the way its reference sheet is composed, with the whole weapon and its flame inside the frame. The sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the image.
+
+Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object.
+
+Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.
+
+Never: gold fracture veins or gold etching anywhere on the weapon; red or violet light; steel claws; a pincer of two claws; a row of three straight spikes; a matching second gauntlet; a haft or handle of any kind; ink smoke or ground shadow.
+
+One weapon, one rendering, one object in the frame.

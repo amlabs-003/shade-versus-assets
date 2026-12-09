@@ -713,3 +713,19 @@ against the reference, and a tolerance would have hidden it.
 The rule is the one already in this document, applied to colour: a check compares the drawing to the reference
 image, never to a ratio carried over from another drawing. A tolerance tuned to draw 2 would have made draw 3 pass
 and told nobody that the band had stopped being the reference's band.
+
+## A rule that names its own exemptions and prints them every run cannot quietly grow a third one
+
+The same idea arrived twice in one afternoon from two different problems, so it is written once here.
+
+This morning the handedness verdict dropped UNTESTABLE out of the expression that decides pass or fail, so a check
+that could not run counted as no defect and a mirrored master printed PASS. The fix was not a new check: it was to
+make the silence an outcome with a name in the same line as the pass and the fail.
+
+This evening the master-prompt read-back refuses a prompt whose rendering clauses name a figure, a hand, an arm or a
+portrait. It has exactly two exemptions, the weapon's own description and the "Never:" prohibition lists, and it
+prints the exempt body words it found every run ("war_claws: arm, forearm, hand, hands"). Nobody has to remember
+them and nobody can add a third without it appearing in the output.
+
+The pattern: a rule with a silent exception is a rule that will acquire exceptions nobody chose. Name the exemptions
+where the rule lives, and print them where the rule runs.

@@ -303,9 +303,14 @@ def frame_note(fam_id):
 # handedness_check.py tests against; these are the words, taken from the block line each side is read off,
 # because a block that knows the answer and a prompt that does not ask is the one-authority leak.
 BLADE_SIDE_WORDS = {
-    "soul_reaper": ("the blade is a single deep curve that sweeps right and down to a fine point, so in the "
-                    "frame the blade lies to the right of the figure and its point ends low and to the right "
-                    "of the socket, while the two crescent counter-blades both sit on the left of the socket"),
+    # Weapon-relative, the same shape as doom_axe's, rewritten 2026-12-09 at main's ruling and on a measurement:
+    # the reference's lit edge centroid is +142 px right of the haft at that height (haft fit x = 0.3329y + 98,
+    # 373 rows, median dark run 9 px), which agrees with the declared side. The old sentence said "in the frame
+    # the blade lies to the right of the figure", which is figure-relative and cannot go into a weapon-alone
+    # master prompt, and it put the side in the frame's terms rather than the weapon's.
+    "soul_reaper": ("with the haft upright and the head at the top, the blade lies to the right of the haft, and "
+                    "its point ends low and to the right of the socket while the two crescent counter-blades both "
+                    "sit on the left of the socket"),
     # Stated as a fact about the weapon, not as a consequence of the opening: the earlier sentence said
     # "opens to the right, so in the frame the cutting edge faces right", and the "so" is the whole defect.
     # This form also survives a change of pose, which "faces right in the frame" does not.
