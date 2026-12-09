@@ -54,3 +54,22 @@ family added later would otherwise inherit the same defect.
 | Void Spear | `w_void_spear.jpg` | not written |
 | War Hammer | `w_war_hammer.jpg` | not written |
 | Doom Axe | `w_doom_axe.jpg` | not written |
+
+## The weapon model, and where it is going
+
+Main's ruling, 2026-12-09: the model becomes a list of one or more weapon objects, each with its own head
+position, grip axis and hand mount, plus an optional connector between objects that carries its own
+per-frame slack. That one shape covers every family:
+
+- one hafted object gripped in two places: the six hafted families, and what the template assumes today
+- one hand-mounted object with no haft: War Claws
+- two hand-mounted objects with no connector, if a paired family ever arrives
+- two objects joined by a connector: Twinblade
+
+So the grip and haft lines moving out of the template and the twinblade two-object case are one change, not
+two, and it is done once as an object list so a ninth family cannot inherit the haft assumption.
+
+A connector introduces a new way to be wrong, and it is a frame-gate failure rather than a style choice: a
+chain that reads as a second component is a broken frame. The chain touches both weapons in every frame and
+never trails off into empty space. That is the same reason the reference README's chain rule exists, and it
+now applies to the generated spec and not only to a prompt sentence.
