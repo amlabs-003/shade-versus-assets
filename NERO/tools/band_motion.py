@@ -418,6 +418,47 @@ def _frames(path, frames):
     return a, w
 
 
+CANON_HEIGHT = 1150       # the figure's own height, in px, on the canonical grid
+CANON_CANVAS = 1400       # the grid every mask is made on
+CANON_TOP = 150           # row the figure's own top is placed at
+
+
+def canonical_frame(fr, name=None):
+    """One frame on the canonical pixel grid, made before any mask, threshold or label exists.
+
+    Integer-radius morphology on artwork that can land anywhere on a sub-pixel grid is unstable by
+    construction. On the void_spear IDLE pair, identical artwork at 0.998 and 0.9994 scale, a
+    boundary pixel crossing reshaped the 22 px body core by a whole pixel, the weapon finder's
+    component ranking swapped two masses of nearly equal area, and the weapon box moved 290 rows
+    while its area changed 1.4 percent. Resampling to one grid first is the only thing that makes the
+    same artwork produce the same mask. The frame is refused rather than measured when there is no
+    figure to put on the grid, for the same reason the builder refuses a cell-edge touch.
+    """
+    fig = fr[:, :, 3] >= ALPHA_MIN
+    ys, xs = np.where(fig)
+    if not len(ys):
+        raise SystemExit("refusing to measure a frame with no figure on it: %s" % (name or "unnamed"))
+    h = int(ys.max() - ys.min() + 1)
+    if h < 200:
+        raise SystemExit("refusing to measure a frame whose figure is only %d px tall: %s" % (h, name or "unnamed"))
+    sc = CANON_HEIGHT / float(h)
+    nw = max(1, int(round(fr.shape[1] * sc))); nh = max(1, int(round(fr.shape[0] * sc)))
+    a = np.asarray(Image.fromarray(fr).resize((nw, nh), Image.LANCZOS))
+    ys2, xs2 = np.where(a[:, :, 3] >= ALPHA_MIN)
+    if not len(ys2):
+        raise SystemExit("refusing: the figure vanished on resampling: %s" % (name or "unnamed"))
+    x0 = int(round(CANON_CANVAS / 2.0 - (xs2.min() + xs2.max()) / 2.0))
+    y0 = int(round(CANON_TOP - ys2.min()))
+    out = np.zeros((CANON_CANVAS, CANON_CANVAS, 4), dtype=np.uint8)
+    sx0, sy0 = max(0, -x0), max(0, -y0)
+    dx0, dy0 = max(0, x0), max(0, y0)
+    cw = min(a.shape[1] - sx0, CANON_CANVAS - dx0); ch = min(a.shape[0] - sy0, CANON_CANVAS - dy0)
+    if cw <= 0 or ch <= 0:
+        raise SystemExit("refusing: the figure does not fit the canonical canvas: %s" % (name or "unnamed"))
+    out[dy0:dy0 + ch, dx0:dx0 + cw] = a[sy0:sy0 + ch, sx0:sx0 + cw]
+    return out
+
+
 def _largest(m):
     from scipy import ndimage as ndi
     lab, n = ndi.label(m)
@@ -680,7 +721,7 @@ def strip_series_aligned(path, frames, family=None):
     can, so it is reported as its own quantity rather than folded into the bands.
     """
     a, w = _frames(path, frames)
-    raw = [a[:, i * w:(i + 1) * w, :] for i in range(frames)]
+    raw = [canonical_frame(a[:, i * w:(i + 1) * w, :], path) for i in range(frames)]
     aligned, shifts, notes = align_frames(raw, family)
     pairs, boxes, groups, shares = [], [], [], []
     for fr in aligned:
