@@ -875,3 +875,46 @@ two 1600x1600 images; the sheet is read here and the breakdown was not captured.
    lost its spikes and the cloth went grey, and both of those are sentences rather than drawing faults. One more
    profile draw with the crown restated in the rig list and a colour sentence for the cloth would answer it; the
    jaw line is a block wording question and belongs to foundation, not to a draw.
+
+## Region read: NERO Base Form profile sheet, draw 2, the crown and the cloth landed and the legs closed up
+
+Raw: `NERO/raws/forms/base_side/paste_e32e10b6/01_raw.webp`, served 1600x1600, 137476 bytes, sha256
+`575d249f757f317e0f1908a7653dbc504b5cc21ef4f9e554984211db09e43677`. Prompt `NERO/prompts/forms/base_side.txt`
+from `NERO/tools/build_prompts.py` at `5ecec863`, file sha1 `6304f6c9`, 8138 characters; as pasted, whitespace
+flattened, 8106 characters, sha1 `e32e10b6`, composer read back identical, one paste and one send on a fresh page,
+page `https://www.meta.ai/prompt/c277f01d-0863-436e-a552-856c23a48dc0`.
+
+Two sentences were rewritten before this draw and nothing else: the rig list now states that the hair reads as
+spikes in silhouette from every angle, profile and crown included, and still hangs as three or four separate tufts
+with a gap to the shoulder; and the skirt bullet now states that the wrap and the strips are the same near-black as
+the plate, with a lit edge on a black strip rather than a pale band, and that if both cannot be drawn the strip is
+black.
+
+1. **The crown came back.** The hair reads as spikes in silhouette at the crown as well as at the fringe, with the
+   violet underlayer along the outer spikes, and the tufts still hang separate with a gap to the shoulder. Both
+   halves of the rewritten sentence are on the sheet, which is the thing draw 1 lost.
+2. **The cloth came back.** The wrap and the strips sample at (45,43,40) and (38,37,35) against the chest plate's
+   (43,40,36), so the cloth now reads as the same near-black as the plate. Draw 1 sampled (59,59,59) against
+   (37,35,33). The pale top edge is gone and the strips read by their outlines.
+3. **The legs closed up, and that is the requirement this draw lost.** Measured as separate ink runs across the
+   figure at fixed heights: draw 1 has two runs at 0.88 of figure height, x 545 to 614 and x 753 to 829, and two at
+   0.92, x 528 to 630 and x 749 to 838. Draw 2 has one run at both heights, x 698 to 824 and x 684 to 850. The two
+   legs read as one column from the knee down, so the rig has no second shin and no planted foot to bend.
+4. **Nothing else moved the wrong way.** Margins left 505, right 581, top 36, bottom 35, the best top margin of the
+   three sheets and nothing near an edge. Nine ink components, the figure holding 100.0 percent and the next five at
+   1 px each. No ground line: the only dark run of 100 columns or more within 25 rows of the lowest ink is 230
+   columns wide and it is the boots' own sole. No baked rim: 4,147 red pixels, all inside the collar lining at the
+   back, with no rim colour along the figure's outer edge. Both hands empty and plated.
+5. **What produced the lost legs, stated as what is known rather than as a guess.** The legs bullet is unchanged
+   between the two draws and still says both legs drawn in full from hip to foot with both shins visible and
+   separated, so this is not a sentence that went silent. The two sentences that did change are about the hair and
+   the cloth, and both were satisfied. So the failure is composition: the draw met the two rewritten requirements
+   and dropped one it had already met, which is the behaviour the lane has recorded before, that a sheet can lose a
+   part the prompt asks for without the prompt changing. Naming a sentence for it would be a guess and the rule is
+   not to redraw on a guess.
+6. **Verdict, as a recommendation.** Two of the three things this draw was for landed and one regressed. The sheet
+   is closer to the front sheet than draw 1 was in the two places the character was wrong, and worse in the one
+   place the rig needs most. The next move is not obvious from here and it is the parent's: either a third profile
+   draw with the legs stated as a number (the gap between the shins in pixels, as the limb specs do), or take
+   draw 1's legs and draw 2's hair and cloth as the two things to hold, which is a sentence the builder can carry
+   by moving the leg gap out of prose and into a figure. I have not drawn again.
