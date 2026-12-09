@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Doom Axe HIT, frame 3 of 3
-Limb spec 0826883dc21e (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 166d1397890d (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block e7fb73cd74c3 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.

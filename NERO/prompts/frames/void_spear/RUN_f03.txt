@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Void Spear RUN, frame 3 of 8
-Limb spec 2a67b1a40d21 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 6ffaa5fb3a4f (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block a4888fe346f8 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.

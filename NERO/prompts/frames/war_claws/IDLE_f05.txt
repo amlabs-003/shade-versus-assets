@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: War Claws IDLE, frame 5 of 6
-Limb spec dd207e515657 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 867c57573302 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block ae11b355cafc (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
