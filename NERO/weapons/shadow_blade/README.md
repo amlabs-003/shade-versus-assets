@@ -25,7 +25,7 @@ tier, which is what keeps the family recognisable.
 
 | animation | frames | status | gate set |
 |---|---|---|---|
-| `IDLE` | 6 | drawn 2026-12-09, FAILS the hips step at 21.7 against a 4.82 limit | clip, scale, blob, aligned band |
+| `IDLE` | 6 | drawn 2026-12-09, PROVISIONAL FAIL at hips 21.7 against a 4.82 limit | clip, scale, blob, aligned band |
 | `WALK` | 8 | delivered | feet on baseline y=968 (+/-2), subject coverage 0.12-0.40, silhouette inside canvas |
 | `RUN` | 8 | drawn, raw only (not delivered) |  |
 | `BLOCK` | 4 | drawn, raw only (not delivered) |  |
@@ -120,10 +120,18 @@ This is a standard, not a per-frame judgement: the same rule holds for every fam
 The arc implies a worst adjacent pelvis step of 4.9 px against a 4.82 px limit, so an idle drawn
 exactly to the arc lands on the gate with no headroom. The drawing came in at hips 21.7 and legs
 7.5, which is 4.4 times what the arc asks for: the model did not hold the near-static pose it was
-given, it swayed. Recorded as a fail. Every cell is one connected component, 55 px from its edge,
-on one baseline.
+given, it swayed. Recorded as a provisional fail, not a final one: the instrument is about to move twice, and a
+near-static pose drawn as six independent generations is what a contaminated instrument produces
+as easily as what a sway produces. It is not redrawn until the instrument is settled. Every cell
+is one connected component, 55 px from its edge, on one baseline.
 
-This row probably needs a method change rather than another pass at the same words: draw one idle
-pose and derive the other five by moving only the chest, shoulders, head and cloth, so the pelvis
-cannot move at all. That is a different pipeline from one generation per frame and it is worth
-agreeing before it is built.
+The method change is approved and it is not a shortcut: the spec asks for 2 to 4 px of travel on a
+near-static pose, and independent generation cannot produce near-identical images, which is why
+every idle row tonight has come back as a sway. One base pose, with the other five derived by
+moving only the chest, shoulders, head and cloth, makes the row measurable.
+
+Two conditions on that method. The figure's vertical travel must still land inside the spec's 2 to
+4 px band, measured on the head top against the sole baseline, and it is reported with the row: a
+row that passes the step limit by having no motion at all has been made static, not passed. And it
+applies to IDLE rows only. Attacks, run cycles and anything with a real pose change are drawn, not
+derived from a base, because there the pose change is the work.
