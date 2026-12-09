@@ -43,6 +43,34 @@ NERO. They are not this weapon's language, which is blue and teal. So the armour
 and this block forbids them on the weapon, and both blocks say so in those terms so nobody "fixes" one of
 them.
 
+## Where the edge band and the flame are, measured on the reference
+
+Read 2026-12-09 on `NERO/reference/weapons/w_doom_axe.jpg` (736x1308), because the block names the band and the
+flame and the master carries neither, and a prompt written from "outer convex edge" is a sentence with no place in
+it. Coordinates are source px. Crops: `qa_doomaxe_head_2x.png` and `qa_doomaxe_band_3x.png`.
+
+**The band is the blade's own outer edge, and it runs the whole outer arc.** Measured as the pale cream-white family
+(value above 0.86, saturation below 0.30): 11,426 px, bbox x 140-447 by y 161-633, centroid (236,335), and 18 px
+thick at its widest. Its extremes are the places a prompt can name: the head's lower tip at (260,633), the leftmost
+point of the arc at (140,409), the top of the arc at (356,161), and the top right at (447,184) where the blade's edge
+meets the winged head. So the edge is a band about 18 px wide running that whole outer arc, not a highlight at one
+point.
+
+**The flame is one connected mass attached to that band, not a set of tongues.** Measured as the teal-cyan family
+(saturation above 0.5, hue 140-185, value above 0.5): the largest component is 22,426 px, spans x 105-681 by
+y 71-468, touches the band at 2 px, and its farthest tip is at (681,290), 256 px out from the band. Because it is
+one connected shape at this threshold, the count of tongues is not measurable, so the block's "about eight to ten"
+stays a read and does not become a requirement, the same way the war_claws horn count did.
+
+**There is a second flame, and it is not on the outer edge.** A plume at x 511-623 by y 475-671 has its nearest
+point 267 px from the band: it rises beside the socket and the haft, which is the block's "back wing with its own
+teal flame curling off it". Two smaller wisps sit further down the haft, at x 266-319 by y 822-907 and x 300-401 by
+y 908-1004.
+
+What this says about the sentence the master dropped: the block named the edge and never said the band runs the whole
+outer arc, how wide it is, or that the flame touches it. Those three are the numbers above, and they are what a
+prompt needs if the feature is to be drawn rather than described.
+
 ## Known gap: the master does not carry the edge band
 
 The block asks for a broad glowing cream-white-cyan band along the outer convex edge with teal-cyan flame

@@ -443,6 +443,18 @@ the pixels it names has to prove the assumption, the same way a field that carri
 is about. So before any prep step relies on a hue, it has to show that the hue belongs to one object and not to
 two, and the proof is a measurement on the frame, not a threshold that looks right in a crop.
 
+### A side the reference separates by less than the measurement error is not a side it states
+
+The war_claws hook is the case that explains an afternoon. The reference does show which side of the claw row the
+hooked claw is on, but only just: the hook bottoms at y 1143 against the three long claws at 1156, 1164 and 1165,
+a separation of 4 px on a 1196 px sheet, which is inside the measurement error. So there was never a fact there to
+be right about, and that is why eight draws and four rewordings never held: a requirement that looks measurable and
+is not will be chased forever, and each chase looks like a wording problem.
+
+So before a side clause is written, measure the separation it depends on, in the reference, and if it is inside the
+error the clause does not go in. The hook's side stays a read, and a block that stated it would be stating a coin
+flip as a fact.
+
 ### A side needs a body, and a weapon-only sheet refuses
 
 `handedness_check.py` takes the body axis from the frame's figure, so on a sheet that is the weapon alone the
