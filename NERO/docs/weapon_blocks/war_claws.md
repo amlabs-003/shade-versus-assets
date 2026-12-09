@@ -8,7 +8,7 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `war_claws_ref_claw
 
 Construction:
 
-> one armoured forearm gauntlet, elbow to a closed knuckled hand, worn on the near hand and forearm: dark navy-black plate with a cobalt-blue scale texture, crossed by long angular hexagonal outlines of glowing cyan seam with thin branching cracks running off them down the forearm; two curved horns at the elbow end, a tall one at the upper right curving up and inward and a smaller one at the upper left, both with glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, three long ones sweeping down from the left and middle fingers at different lengths and one hooked claw on the right curving up and inward like a thumb
+> one armoured forearm gauntlet, elbow to a closed knuckled hand, worn on the arm at the right of the image: dark navy-black plate with a cobalt-blue scale texture, crossed by long angular hexagonal outlines of glowing cyan seam with thin branching cracks running off them down the forearm; two curved horns at the elbow end, a tall one at the upper right curving up and inward and a smaller one at the upper left, both with glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, three long ones sweeping down from the left and middle fingers at different lengths and one hooked claw on the right curving up and inward like a thumb
 
 Colour and glow:
 
@@ -29,7 +29,7 @@ Identity test: one forearm gauntlet with two elbow horns and four crystal claws,
 
 ## Counts and where each comes from
 
-- Gauntlets: one, on the near arm only: read, "Blade or head", and the ruling kept below.
+- Gauntlets: one, on the arm at the right of the image only: read, "Blade or head", and the ruling kept below.
 - Horns at the elbow end: two, one taller at the upper right, one smaller at the upper left: read, "Crown or socket".
 - Claws at the fingertips: four, three sweeping down at different lengths plus one hooked claw: read, "Ferrule or butt". The left cluster overlaps, so the three there are counted by their tips and that count is UNSETTLED. The old block called this a pincer of two claws; that was wrong.
 - Seam pattern: long angular hexagonal outlines with thin branching cracks, UNSETTLED how many: read, "Blade or head".
@@ -61,7 +61,7 @@ ending in a clawed hand, drawn on its own, with no second piece anywhere in the 
 Main's ruling, 2026-12-09: the reference wins. It is a single forearm gauntlet, and the manifest's pair
 assumption changes to match the image.
 
-So this block describes one assembly, worn on one arm. The far hand carries no claw assembly and is the
+So this block describes one assembly, worn on one arm. The other hand carries no claw assembly and is the
 same black plated gauntlet the rest of the costume wears.
 
 ## Why gold on the armour is not a contradiction

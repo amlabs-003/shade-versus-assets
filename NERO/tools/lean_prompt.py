@@ -78,7 +78,7 @@ so the headroom is set by the tip and not by the crown, and the soles are the lo
 
 FAMILIES["war_claws"] = """NERO weapon showcase pose: War Claws, tier 1.
 
-Front-facing, full-body showcase pose of NERO wearing the War Claws on the near hand and forearm, looking
+Front-facing, full-body showcase pose of NERO wearing the War Claws on the arm at the right of the image, looking
 toward the viewer. The whole figure from the crown to both soles, and the whole weapon including the elbow
 horns and the claw tips, are inside the frame together with clear margin on all four sides; nothing touches or
 crosses an edge. The armoured forearm is held forward with the hand closed into a fist so the claws read in
@@ -90,7 +90,7 @@ glowing cyan seam run down the length of the shell, joined by thin branching cra
 curved horns: a tall one at the upper right curving up and inward, and a smaller one at the upper left, both
 with glowing cyan edges. At the fingertip end, four claws of glowing cyan-white crystal. The gauntlet arm is the arm on the right of
 the image. On that hand the hooked claw is the outermost claw, away from the body, curving up and inward like
-a thumb, and the three long claws sweep down from the knuckles at different lengths. The far hand wears the
+a thumb, and the three long claws sweep down from the knuckles at different lengths. The other hand wears the
 same plain black plated gauntlet as the rest of the costume and carries no claw assembly.
 
 Colour: deep cobalt and near-black navy plate, cyan to teal glow in the seams, in the horn edges and in the

@@ -381,3 +381,37 @@ What the drawing does agree with, by mass rather than by glow: the head sits at 
 60 px right of the body axis (506.6) and the haft 7 px left of it. That is the fallback measure for a weapon
 whose edge is not lit, and it is recorded as UNMEASURED until a draw carries the edge band, rather than
 passed on the strength of an eye read.
+
+### Near and far are lighting terms, and this character's lighting is asymmetric
+
+The war_claws block said three things about one fact. "Worn on the near hand and forearm" and "the far hand
+wears the plain black plated gauntlet and carries no claw assembly" both put the weapon on the near side, and
+in this character the near side is the image's left, because `canonical_base_form.png` carries red on the left
+and violet on the right. The third sentence put the arm on the right. The drawing obeyed the two that agreed
+with the character's own light: red 3634 px, centroid 664, left of the axis; violet 8707 px, centroid 989,
+right; the weapon on the red-lit side and the far violet hand bare. Two of the three outvoted the third, and
+the sentence that lost was the one that stated the side.
+
+So near and far are not neutral words. They are lighting terms, this character's lighting is asymmetric by
+measurement, and any block that says "near hand" has already chosen the arm: a later sentence about which side
+the arm is on is arguing with it, and it will lose, because the drawing follows the light. A block that states
+an arm's side must not use near or far for that arm anywhere. war_claws now reads "the gauntlet is worn on the
+arm at the right of the image, and the other hand wears the plain black plated gauntlet and carries no claw
+assembly", with nothing about near or far.
+
+Checked across the weapon blocks the same day: soul_reaper and void_spear do not say near or far about the
+weapon hand at all, both stating a two-handed hold on the haft, so nothing in either block assigns an arm and
+their landing on the right comes from the side words rather than from the block. twinblade uses near and far
+for its two blades in a frame spec, "the far blade trails the near one", which is the same class of word doing
+the same job on a different object: a position in the light, correct there only because both blades are in the
+same frame and nothing else is being declared about them.
+
+### One decision moves every feature on that side, so read them together
+
+On the same draw the arm moved to the left, and the claw row moved with it, the hook's side moved, and the
+horns came back the same way round as the claws, taller on the outer side and smaller inner, against the
+block's tall at upper right. Four features, one decision. Reading them one at a time finds three separate
+defects where there is one cause, and each of the three then gets its own prompt sentence, which is how a
+block ends up saying three things about one fact in the first place. When a side flips, read every feature on
+that side as one finding and fix the cause.
+
