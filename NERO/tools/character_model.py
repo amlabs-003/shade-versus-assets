@@ -58,7 +58,34 @@ is fixed by the ratios above. Never a helm, a hood, a horn, a visor, a mask, a v
 a second character, a different build, or gold on the weapon."""
 
 
-def identity_paragraph(weapon=True):
+# A profile view cannot inherit the front view's side wording, and this is the trap the draw lane named: on a
+# figure facing the right of the image the viewer's left is the side his back is on, so "red on the near side"
+# and "the larger pauldron at the left of the image" both describe a different physical side and a reader who
+# re-derives them lands on the opposite. So the side clauses name the two edges a profile actually has, the
+# front edge and the back edge, and give each one its side of the image in the same breath.
+SIDE_PAULDRON = ("stated by body side and never by side of the image, because this is a profile view and the "
+                 "two sides of the image are the front and the back of the body")
+SIDE_COLLAR = ("a high dark collar whose red inner lining shows at the back of the collar, which is the left "
+               "of the image in this profile, and whose violet inner lining shows at the front of the collar, "
+               "which is the right of the image")
+SIDE_RIM = ("red rim light down the back edge of the silhouette, which is the left of the image in this "
+            "profile, and violet rim light down the front edge, which is the right of the image, and no other "
+            "light on the figure. This is a profile view: the left and right of the image are the back and the "
+            "front of the body and never its near and far sides, and the rim sentence above is meant to be read "
+            "that way only, so the red light stays on the left of the image")
+SIDE_RIM_LOCK = "red rim light on the back edge of the silhouette and violet rim light on the front edge"
+
+# A rig sheet is drawn without any rim at all, and this is the strongest answer to the profile rim trap: a
+# sheet that carries no rim cannot carry the rim on the wrong edge. The rim is composited in code after the
+# cut-out, which is also the only way it stays on the correct edge when a limb rotates, so the production
+# sheet states flat light and the presentation copy gets its rim from the composite.
+FLAT_LIGHT = ("flat, soft, even light across the whole figure, with no baked rim light on any edge, no glowing "
+              "edge highlight, no hard key from one side and no cast shadow from one piece onto another; the red "
+              "and violet rim is added over this sheet in code after the cut-out, so that it stays on the correct "
+              "edge when a limb turns, and this sheet is drawn without it")
+
+
+def identity_paragraph(weapon=True, view="front", rim=True):
     """The character identity paragraph, in one place, so the frames and the forms cannot disagree.
 
     weapon=False drops the one clause in it that is about a weapon rather than the person, because a
@@ -66,6 +93,17 @@ def identity_paragraph(weapon=True):
     nothing on a sheet with no weapon on it.
     """
     text = " ".join(IDENTITY.split())
+    if view == "side":
+        text = text.replace("which is the left of the image on a front-facing figure, so the larger pauldron "
+                            "sits on the viewer's left", SIDE_PAULDRON)
+        text = text.replace("a high dark collar with a red inner lining on the near side and a violet inner "
+                            "lining on the far side", SIDE_COLLAR)
+        text = text.replace("red rim light on the near side and violet rim light on the far side, and no other "
+                            "light on the figure.", SIDE_RIM)
+    if not rim:
+        text = text.replace("red rim light on the near side and violet rim light on the far side, and no other "
+                            "light on the figure.", FLAT_LIGHT + ".")
+        text = text.replace(SIDE_RIM, FLAT_LIGHT + ".")
     if not weapon:
         text = text.replace(", and the gold belongs to the armour and never to the weapon", "")
         # A form sheet is drawn front on, where near and far have no answer and two draws split on
@@ -84,12 +122,18 @@ def build_paragraph():
     return " ".join(BUILD.split())
 
 
-def lock_paragraph(weapon=True):
+def lock_paragraph(weapon=True, view="front", rim=True):
     """The character identity lock, repeated where the rules that matter are repeated.
 
     weapon=False drops the weapon clause from the never-list for the same reason as identity_paragraph.
     """
     text = " ".join(LOCK.split())
+    if view == "side":
+        text = text.replace("the larger pauldron on the character's right shoulder and so at the left of a "
+                            "front-facing image", "the larger pauldron on the character's right shoulder, stated "
+                            "by body side because this is a profile")
+    if not rim:
+        text = text.replace("red rim light near and violet rim light far", "flat even light with no baked rim")
     if not weapon:
         text = text.replace(", or gold on the weapon", "")
         text = text.replace("red rim light near and violet rim light far",

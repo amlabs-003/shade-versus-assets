@@ -176,6 +176,7 @@ FORMS = [
         "progression": "layered matte black plate, gold fracture lines, red near-side rim light, violet far-side rim light, ragged waist wrap and skirt, spiked pauldron on the right shoulder",
         "energy": "none beyond rim light",
         "silhouette_delta": "baseline silhouette",
+        "side_variant": True,   # the profile production sheet is a variant of this form, not a sixth form
         "identity_checks": ["spiky black hair with violet edge", "face in shadow with no readable features", "torn skirt silhouette", "gold fracture lines running gold to orange across the plate"],
     },
     {

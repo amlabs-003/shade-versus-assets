@@ -191,6 +191,78 @@ exists to prove the layers are modular, so no layer may be fused into another.
     n += 1
 counts["forms"] = n
 
+
+# ---------------------------------------------------------------- 2b. the profile production sheet
+# The side form is a production piece, not a presentation one: the rig can only move pixels that exist, so
+# every clause below asks for a piece to be drawn as its own shape with air around it. Each one is a failure
+# the cut-out rig test produced on the front sheet, recorded where it is prevented rather than after a draw.
+SIDE_POSE = """Full-body profile of NERO in the Base Form, standing in profile and facing the right of the
+image, the weight on the back leg and the front foot forward, both feet flat and level with each other, the
+legs apart and both legs drawn in full from hip to foot with both shins visible and separated, the far arm
+and the far leg drawn complete and offset far enough from the body to be seen rather than hidden behind it,
+the near arm hanging clear of the torso and not crossing it. He stands on nothing, so there is no floor, no
+horizon, no line at the soles and no shadow under the feet, and the figure floats on the white with air
+below the boots."""
+
+SIDE_RIG = """Drawn for a cut-out rig, not for presentation. Each of these is a requirement, not a preference:
+- both legs complete and separated, both shins visible, feet flat, legs apart, so a planted foot can bend at
+  the knee as the pelvis moves;
+- the far arm and the far leg complete and offset far enough from the body to be seen, because a limb hidden
+  behind the torso gives the rig nothing to rotate;
+- the hair as three or four separate hanging tufts, each with its own complete outline and a gap between the
+  hair and the shoulder, never one welded mass;
+- the skirt as separate free strips, each with a visible top edge where it leaves the waist wrap, hanging
+  free with air between them, never painted onto the thighs;
+- armour as overlapping segments, each with its own complete outline: thigh plate over knee plate, boot over
+  shin, upper arm plate over forearm plate;
+- no gold fracture line crosses an elbow, a knee, a hip or an ankle;
+- the near pauldron sits on the shoulder and does not swallow the upper arm: the upper arm stays visible
+  below it and its outline stays readable."""
+
+SIDE_LIGHT = """Lighting: flat, soft and even across the whole figure. No baked rim light on any edge, no glowing
+edge highlight, no hard key from one side, no cast shadow from one piece onto another. The red and violet rim
+is composited in code after the cut-out, which is the only way it stays on the correct edge when a limb turns,
+so this sheet is drawn without it and a presentation copy carries the rim instead. Plain white background,
+clean closed outlines, generous margin: no part of the figure touches or crosses an edge."""
+
+n = 0
+for form in D.FORMS:
+    if not form.get("side_variant"):
+        continue
+    text = f"""NERO production form sheet, profile: {form['name']} ({form['id']}) side view
+
+{SIDE_POSE} Both hands are empty and plated: this sheet is the character and the armour, and each family's
+weapon arrives with its own showcase. This is the second form of the same character, a profile variant of the
+front sheet and not a different character: the identity block, the colours, the gold fracture web, the
+pauldron handedness and the build are the front sheet's, and only the view changes.
+
+{SIDE_RIG}
+
+{SIDE_LIGHT}
+
+Progression for this form: {form['progression']}
+Energy: none on this sheet: it carries no rim and no energy effect, by design.
+Silhouette delta against the base form: {form['silhouette_delta']}
+Reference anchor: {form['reference_anchor']}
+Identity checks that must hold: {", ".join(form['identity_checks'])}
+
+Second image in the same request: a breakdown sheet of the same profile form, showing the layers separated
+and labelled by position only (no text in the image): base body, head in shadow, hair mass split into its
+tufts, chest plate, pauldrons, upper arms, forearms, gauntlets, waist wrap, skirt strips, thighs, shins,
+boots. The breakdown exists to prove the layers are modular, so no layer may be fused into another.
+
+{CM.identity_paragraph(weapon=False, view="side", rim=False)}
+{CM.build_paragraph()}
+
+{CM.lock_paragraph(weapon=False, view="side", rim=False)}
+
+{FORM_STUDIO}
+
+{FORM_CANVAS}"""
+    write(f"forms/{form['id']}_side.txt", text)
+    n += 1
+counts["forms_side"] = n
+
 # ---------------------------------------------------------------- 3. weapon showcase poses
 n = 0
 # SHADOW BLADE and TWIN FANGS belong to the other weapons lane; their showcase prompts are theirs
