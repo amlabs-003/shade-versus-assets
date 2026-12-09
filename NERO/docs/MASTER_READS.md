@@ -813,3 +813,23 @@ three are indistinguishable at that size. The reference's three step visibly: ti
 y 1165 at x 200, 250 and 300 of the 736x1196 sheet, 89 px across three claws. Draw 6, the only draw whose
 prompt still carried "the three long claws are of different lengths", measured 68 px between longest and
 shortest.
+
+## Decision: the claw-length sentence stays out, and the tip fan is the thing to state instead
+
+Ruled by main on 2026-12-09, recorded here so nobody re-adds the sentence later thinking it was lost by
+accident when the presentation clause came out.
+
+"the three long claws are of different lengths" came out of the war_claws lean prompt in `6b9122c3` and it
+stays out. The measurement behind the ruling: at pack scale the claw row is 54 by 67 px when the 1600 px
+frame is displayed at 256 px, and the three claws are indistinguishable at that size. A 10 px spread, like
+the seventh draw's, is under a pixel there, and even the 68 px spread the sixth draw delivered would be
+about 5 px. So a length sentence buys nothing visible at the size the row is actually seen at.
+
+What does read in the reference is the tip fan: its three tips reach y 1076, y 1128 and y 1165 at x 200,
+x 250 and x 300 of the 736x1196 sheet, so 89 px across three claws, and the fan is a shape difference and
+not only a length difference. If the fan is ever chased it has to be stated as where the tips end, with
+stations, and not as how long the claws are.
+
+The seventh draw's near-equal lengths (145, 155 and 154 px along each claw's axis) are therefore a
+recorded omission and not a failure: the prompt stopped asking and the drawing stopped doing it, and the
+omission is now the intended state until a tip-fan sentence replaces it.
