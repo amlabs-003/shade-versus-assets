@@ -96,3 +96,13 @@ prompt converged, and if one converged and the other did not, whether the failin
 longer text described at all or described the same feature worse. That distinction is the point of drawing
 both: a feature only the long prompt named says length carries content, a feature both named where the long
 one drew it better says length carries precision.
+
+## Side: none, and the absence is the declaration
+
+This family's master prompt carries no handedness sentence, and that is a declaration rather than a missing
+clause: a long narrow closed spire blade, symmetric about its own axis, and a weapon-alone sheet has no body axis for a side to be taken against. The 11,298 px of pale blade mass left of the body axis in the gate's notes is a carried-weapon measurement against a figure, not a property of the weapon, so it cannot become a declaration.
+
+A lane reading the prompt should not treat the missing sentence as an omission to be repaired. Adding one
+would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
+these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
+about why.

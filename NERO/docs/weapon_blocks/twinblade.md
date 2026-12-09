@@ -297,3 +297,13 @@ in two places, both corrected in `weapon_model`:
 The glow line now states the colours and then states the exclusion, so the two cannot disagree again: blue-white on
 the inner edge, blue on the engraving and the tassels, a small blue light in each star head, no violet and no red.
 The draw lane found this by reading the two clauses against each other rather than drawing around it.
+
+## Side: none, and the absence is the declaration
+
+This family's master prompt carries no handedness sentence, and that is a declaration rather than a missing
+clause: the two heads are mirror images of each other, so the object has no single side. This is also why `handedness_check` skips it: a chain-and-pair weapon cannot be mirrored.
+
+A lane reading the prompt should not treat the missing sentence as an omission to be repaired. Adding one
+would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
+these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
+about why.

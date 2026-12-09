@@ -156,3 +156,13 @@ They are not the weapon's language, and a weapon's language comes from its own r
 block requires gold veins and this block forbids them on the weapon. That is two different objects with
 two different rules, not one fact stated twice. The same paragraph belongs in the armour block so the
 next person does not "fix" one of them.
+
+## Side: none, and the absence is the declaration
+
+This family's master prompt carries no handedness sentence, and that is a declaration rather than a missing
+clause: the declaration was withdrawn on 2026-12-09 rather than left empty. It used to name the side of the arm that wears the gauntlet, on four draw measurements against one, but `w_war_claws.jpg` is the gauntlet alone with no figure and no midline, so the reference cannot state it. The block states the claw row image-relative instead: three long claws on the left of the row and the hooked claw on the right.
+
+A lane reading the prompt should not treat the missing sentence as an omission to be repaired. Adding one
+would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
+these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
+about why.

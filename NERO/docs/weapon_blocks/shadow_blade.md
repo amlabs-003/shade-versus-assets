@@ -46,3 +46,13 @@ Gold fracture veins are the armour's identity in this set: thin glowing cracks t
 NERO. They are not this weapon's language, and this weapon already has a glowing-crack language of its own,
 in red. So the armour block requires gold veins and this block forbids them on the weapon, and both blocks
 say so in those terms so nobody "fixes" one of them.
+
+## Side: none, and the absence is the declaration
+
+This family's master prompt carries no handedness sentence, and that is a declaration rather than a missing
+clause: the blade mirrors onto itself about its own axis at a score of 0.969, so it has no side to declare and a mirrored drawing is the same drawing.
+
+A lane reading the prompt should not treat the missing sentence as an omission to be repaired. Adding one
+would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
+these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
+about why.

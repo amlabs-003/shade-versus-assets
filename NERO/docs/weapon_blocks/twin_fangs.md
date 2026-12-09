@@ -48,3 +48,13 @@ glowing and not cracked. So the armour block requires glowing gold veins and thi
 blade, while allowing gold filigree fittings, which the reference plainly shows. A blanket "no gold on the
 weapon" would delete this family's actual ornament, so the negative sentence has to name the veins and not
 the metal.
+
+## Side: none, and the absence is the declaration
+
+This family's master prompt carries no handedness sentence, and that is a declaration rather than a missing
+clause: one dagger in each hand: the pair has no single side, and a mirror of the pair is the same pair.
+
+A lane reading the prompt should not treat the missing sentence as an omission to be repaired. Adding one
+would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
+these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
+about why.
