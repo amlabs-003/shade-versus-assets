@@ -486,13 +486,13 @@ def stays_clause(fam_id):
     e = entry(fam_id)
     if e["connector"]:
         return ("The two blades stay on the chain in this frame: the chain touches both of them, neither "
-                "detaches, neither floats free, neither lies on the ground, and there is no third blade.")
+                "detaches, neither floats free, neither lies on a surface, and there is no third blade.")
     if not has_haft(fam_id):
         return ("The gauntlet stays on the near arm in this frame: it never detaches, never floats free, "
-                "never lies on the ground, is never left standing beside him, and the far hand carries no "
+                "never lies on a surface, is never left standing beside him, and the far hand carries no "
                 "second assembly.")
     return ("The weapon stays gripped in the hands in this frame: it never detaches, never floats free, "
-            "never lies on the ground, is never left standing beside him, and there is only one weapon in "
+            "never lies on a surface, is never left standing beside him, and there is only one weapon in "
             "the image.")
 
 

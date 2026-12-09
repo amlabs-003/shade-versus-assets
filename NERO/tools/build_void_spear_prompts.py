@@ -152,7 +152,7 @@ weight and leverage, not a generic sword swing.
 
 {IDENTITY}
 
-Framing: figure height 900 px on the 1024 canvas, feet on the ground line at y=968, centred on
+Framing: figure height 900 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them, centred on
 x=512, the whole weapon inside the frame with margin.
 
 {STUDIO}
