@@ -481,6 +481,7 @@ def weapon_component(a, name=None, extend=True):
     leaves behind is short.
     """
     geo = None
+    a_in = a
     if a.shape[0] != CANON_CANVAS or a.shape[1] != CANON_CANVAS:
         a, geo = _canon(a, name)
     fig = figure_mask(a)
@@ -559,11 +560,31 @@ def weapon_component(a, name=None, extend=True):
             # the part must lie wholly beyond one end of the weapon, not beside it: an arm or a leg
             # shares the axis over a stretch and would otherwise be glued on.
             if mt.min() > t1 + tol or mt.max() < t0 - tol:
-                W |= m
+                part = m
+                if ndi.sum(m) > ndi.sum(W):
+                    # A component larger than the weapon already found is not a weapon end: it is the
+                    # rest of the figure reaching past the tip. Taking it whole is what made
+                    # soul_reaper's weapon mask 3.69 times the mask it was chosen from, on JUMP,
+                    # because the cape and skirt that reach past the blade came with it. Keep only the
+                    # slice that runs along the weapon's own axis, which is the part that is an end.
+                    keep = (np.abs(ms) <= corridor) & ((mt > t1 + tol) | (mt < t0 - tol))
+                    part = np.zeros_like(W)
+                    part[my[keep], mx[keep]] = True
+                W |= part
     if geo is not None:
         # everything the caller sees is in the frame that came in: the mask, the figure and the core
         # are mapped back, and the axis origin and the distance transform are recomputed there
         W = _unmap(W, geo); fig = _unmap(fig, geo); core = _unmap(core, geo)
+        # The canonical mask is scaled up on the way back, so it can land on pixels that are not
+        # figure at all: on soul_reaper JUMP the returned mask was 217,665 px against a figure of
+        # 122,957 px in the frame it came in. A weapon is part of the figure by definition, so the
+        # mask is intersected with the figure here rather than trusted across the scale change.
+        W = W & fig
+        # ...and intersected with the frame's own alpha, because the figure the finder carries is the
+        # unmapped canonical figure and it is not the same mask as the ink in the frame that came in:
+        # on soul_reaper JUMP the returned mask was 185,330 px against 122,957 px of ink, so the
+        # subtraction that builds the body box removed more than the weapon and left fragments.
+        W = W & (a_in[:, :, 3] >= ALPHA_MIN)
         D = ndi.distance_transform_edt(fig)
         sc = geo["scale"]; x0, y0, x1, y1 = geo["bbox"]
         # canonical -> input is x_in = figure centre + (x_c - canvas centre) * scale, and

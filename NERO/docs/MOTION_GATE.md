@@ -573,3 +573,28 @@ the weapon by construction. The weapon mask stays for the weapon checks. A morph
 needed at all, is a second step and not the first.
 
 Band-based scoring is frozen until that re-run happens, and the re-run is one pass of 39 rows.
+
+## Weapon finder: the inflation is in the mapping back, and one condition was not enough, 2026-12-09 04:47
+
+Three changes to hand_locator.weapon_component, each measured in the frame it is given and checked by eye.
+
+1. The extend step now takes a joined component whole only when it is comparable in size to the weapon
+   already found, and trims it to the axis corridor when it is much larger. In canonical space this cut
+   soul_reaper GET_UP's weapon mask from 94,430 px to 30,213 px, 0.92 of the rest mask to 0.29. It changed
+   nothing on JUMP, DEATH, VICTORY or either void_spear IDLE frame.
+2. The mask is intersected with the figure it was selected against after the canonical mapping back.
+3. The mask is intersected with the incoming frame's own alpha, because the figure the finder carries is
+   the unmapped canonical figure and not the ink in the frame it was given. This is where the gross
+   inflation was: on soul_reaper JUMP the returned mask was 185,330 px against 122,957 px of ink, so the
+   subtraction that builds the body box removed more than the weapon. After the intersection it is
+   48,001 px, 0.39 of the figure.
+
+The eye check, which is the part that decides whether this is fixed: not fixed. On soul_reaper JUMP, DEATH
+and VICTORY the mask still includes patches of the body, the cape and skirt where the blade crosses the
+dark plate, and on void_spear IDLE it now stops at the blade and drops the shaft. So the extend condition
+and the two intersections remove the gross over-claim, and the component choice underneath still merges
+the scythe into the figure where they touch.
+
+Next step, and it is not another condition in extend: the weapon has to be separated where it crosses the
+plate, which means the component selection itself. Until then band-based scoring stays frozen and the
+table is not re-run.
