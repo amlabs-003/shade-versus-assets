@@ -240,7 +240,7 @@ pauldron handedness and the build are the front sheet's, and only the view chang
 
 {SIDE_LIGHT}
 
-Progression for this form: {form['progression']}
+Progression for this form: {form['progression'].replace("red near-side rim light, violet far-side rim light", "no rim light on this sheet, because the rim is composited later in code")}
 Energy: none on this sheet: it carries no rim and no energy effect, by design.
 Silhouette delta against the base form: {form['silhouette_delta']}
 Reference anchor: {form['reference_anchor']}
