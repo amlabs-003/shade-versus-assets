@@ -10,11 +10,10 @@ The weapon, one piece worn on one arm: an armoured forearm gauntlet running from
 knuckled hand, dark navy-black plate with a cobalt-blue scale texture. Long angular hexagonal outlines of
 glowing cyan seam run down the length of the shell, joined by thin branching cracks. At the elbow end two
 curved horns: a tall one at the upper right curving up and inward, and a smaller one at the upper left, both
-with glowing cyan edges. At the fingertip end, four claws of glowing cyan-white crystal. The clawed gauntlet is worn on the arm at
-the right of the image, and as the image is drawn the hooked claw is on the right of the claw row, the outer
-side away from the body, curving up and inward like a thumb, with the three long claws sweeping down on the
-left of the row at different lengths. The far hand wears the same plain black plated gauntlet as the rest of
-the costume and carries no claw assembly.
+with glowing cyan edges. At the fingertip end, four claws of glowing cyan-white crystal. The gauntlet arm is the arm on the right of
+the image. On that hand the hooked claw is the outermost claw, away from the body, curving up and inward like
+a thumb, and the three long claws sweep down from the knuckles at different lengths. The far hand wears the
+same plain black plated gauntlet as the rest of the costume and carries no claw assembly.
 
 Colour: deep cobalt and near-black navy plate, cyan to teal glow in the seams, in the horn edges and in the
 claw crystal, the blue scale reading as surface colour and not as glow. No gold anywhere on the weapon, no red,
