@@ -951,15 +951,29 @@ and the commit says which files were rebuilt. The builder's final check (`check_
 makes that cheap: it refuses to finish while a frame prompt disagrees with its spec. It does not cover the effects and
 showcase prompts, which is why those are the two that drifted.
 
-**A one-line change to `limb_spec.py` re-stamps every prompt in the library, and that is by design.** The fingerprint
-is a hash of the module's own bytes plus the family's stance block, so any edit to the module, a comment included,
-makes all 640 frame prompts, the 50 redraw prompts, the 160 weapon frame prompts and the two prompt sets built beside
-them stale at once. That is the safe direction (a stale stamp refuses to be drawn from, a wrong-current stamp does
-not), but it means the blast radius of a text change is the whole library: the 2026-12-10 ceiling work touched three
-source files and moved 876 prompt files. Budget for it and say so in the commit rather than discovering it in
-`git status`. A narrower stamp is possible: hash the text the builder emits for a fixed sample of frames rather than
-the module's bytes, so a comment or an unrelated helper moves nothing. That is a change to the instrument, not a
-rewrite, but it re-stamps the library once more when it lands, so it is its own commit and not a footnote to this one.
+**The limb stamp hashes the text a prompt carries, not the module's bytes.** Until 2026-12-10 it hashed
+`limb_spec.py` itself plus the family's stance block, so any edit to the module, a comment included, made all 640
+frame prompts, the 50 redraw prompts, the 160 weapon frame prompts and the two prompt sets built beside them stale at
+once. That was the safe direction (a stale stamp refuses to be drawn from, a wrong-current stamp does not), but it
+made the blast radius of a text change the whole library: the ceiling work touched three source files and moved 876
+prompt files, and a lane could not correct a docstring without forcing every other lane to rebuild before it could
+draw.
+
+The stamp is now `fingerprint(family)`, a hash of what this module emits for that family over a fixed sample:
+every animation in `SAMPLE_ANIMS` at three row lengths, the first and last frame of each, run through `frame_spec`,
+`limb_line` and `framing_paragraph`, plus `camera_paragraph` and `band_clause` once. A row the family does not have is
+recorded in the sample as its exception rather than skipped, so a family that gains or loses a row moves its stamp.
+What that covers is every sentence the builders take from this module: the pose maths, the limb line, the camera
+paragraph, the framing and the size paragraph, and the band clause. What it does not cover is a change to the module
+that no prompt reads.
+
+Proven in both directions on the day it landed: appending a comment to the module moved neither `void_spear` nor
+`doom_axe`; changing `BAND_PX` by one pixel moved both. The re-stamp itself is one commit that moves only the
+provenance line on each prompt (850 files, one line each, no prompt text touched), and the forced rebuild after it
+changes no file.
+
+Budget for the whole-library re-stamp when the emitted text changes, and say so in the commit rather than discovering
+it in `git status`. When only the module's internals change, there is now nothing to budget.
 
 ## The class behind most redraws: a part the block states and the prompt never asks for
 
