@@ -36,6 +36,26 @@ So the honest statement is: on this draw the waist is between 0.133 and 0.158 of
 baseline, and it is outside the tolerance on either reading. That is a real difference between this draw and the
 war_hammer master the baseline came from, and it is not resolved by moving the mark to whichever row passes.
 
+## The baseline is one master's drawing, so this is not yet a fact about the character
+
+The build ratios the draws are judged against were measured on the approved **war_hammer** master, which is one
+drawing. That makes two possibilities live at once, and they are kept apart here rather than one of them quietly
+becoming the truth:
+
+1. **This draw's waist is narrow.** The drawing drifted, the baseline is right, and the character is being drawn
+   thinner at the waist than the spec says. Fix the draw.
+2. **The baseline's waist is wide.** The war_hammer master is an outlier, the character spec's 0.189 is wrong,
+   and these draws are drawing the character consistently. Fix the spec.
+
+Main's rule, recorded on 2026-12-09: if two clean draws agree with each other and disagree with that baseline,
+the baseline is the outlier and the character spec is what is wrong, not the drawings. One clean draw cannot
+separate the two, and this attempt is not even that, since it failed the gate.
+
+The test that separates them: measure the next draw that clears the gate the same way, with the sash row marked
+and the narrowest row reported beside it. If its waist lands near this one, 0.133 to 0.158, the two draws agree
+and possibility 2 is the answer. If it lands near 0.189, this draw was the outlier and possibility 1 is. Until
+then the waist number is recorded as a measurement of one draw, not as a property of the character.
+
 ## The other results on this draw
 
 - Handedness: **passes**. `handedness_check.py` reads the blade glow at x 1035-1390 against a body axis at
