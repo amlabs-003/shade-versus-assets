@@ -108,6 +108,21 @@ correction. It cannot yet, and the reason is the definition rather than the draw
 What is not in doubt is the direction: the spec's 0.134 comes from one master, and the form sheet's
 head is visibly wider than that. The figure is what is in doubt.
 
+Second observation, 2026-12-09: the profile draw 2 build screen
+(`NERO/docs/MASTER_READS.md`, `NERO/raws/forms/base_side/paste_e32e10b6`) reads head_width 0.165 against
+this file's 0.134, +23.1 percent, and head_height 0.150 against 0.175, -14.3 percent, on a full-body
+1600 px frame. It was taken by `character_drift.py`, so it uses the definitions above and it does read a
+head on a full-body frame; the 521 px result recorded above was a hand implementation of the same
+definition over a body mask, and the difference between them is the mask, not the definition.
+
+The two width observations agree: 0.165 from the profile draw, 0.166 from the crop read of the front
+form sheet. Two independent measurements that agree with each other and disagree with the baseline are
+the case this file already names as the one that makes the baseline the outlier. It has not been acted
+on, because main ruled on 2026-12-09 that the baseline stays until the head is measured properly, and a
+build screen is not that measurement. The heights do not agree with each other in the same way: 0.150
+from the build screen is head plus neck, 0.142 from the crop is top of hair to jaw, and neither is
+comparable to 0.175 without one definition being chosen first.
+
 To close it: give the head one definition that works on a full-body frame, with the hair bulge
 rejected, then measure the form sheet and the war_hammer master with that one definition and record
 both numbers here with their sources. Until then the baseline stands at head width 0.134 and head
