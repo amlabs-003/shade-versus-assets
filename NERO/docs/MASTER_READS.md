@@ -525,3 +525,42 @@ character's own lighting rather than the one that named a side.
 **Do not whiten this draw's artefacts if it is ever promoted.** The 18 artefacts the gate reports are glow
 slivers between adjacent claws, not debris. The clean copy whitens them and that removes real glow from the
 weapon. Flag them and leave the pixels alone (ruled 2026-12-09).
+## Region read: war_claws fourth draw, prompt commit a22295b9, draw commit = the commit that adds `NERO/raws/war_claws/MASTER/paste_lean4_a22295b9/`
+
+Raw: `NERO/raws/war_claws/MASTER/paste_lean4_a22295b9/01_raw.png`, served 1600x1600 webp, 232444 bytes, from
+`gallery/image_20261209_143530.webp`. Prompt 3271 characters, sha1 `1345f2be`; flattened 3264, sha1 `c6256d63`,
+composer hashed inside the page at `c6256d6326adfbbc19f034cc2f1de7fc67f0deac` before the single send. One send
+on a fresh page load. **Gate FAIL, one reason:** a second object at or above the 200 px floor, 323 px at box
+[1084, 1202, 1111, 1273], which is the tip of one of the long claws cut off from the claw above it by a band of
+pure white 252 to 255 at x 1097. That is a break in the drawing, not a glow threshold artefact, so this draw
+cannot be a master as it stands. Eleven specks outside the figure, largest 25 px, sit in the same claw region.
+
+1. **The arm. RIGHT, for the first time in four draws.** Body axis 840.0 px, the mean x of the figure's lower 55
+   percent band. The weapon's cyan is 22746 px and **every one of them is right of the axis**; the largest cyan
+   component spans x 1117-1225, so the reach is **385 px right against 277 px left**. On the same measure:
+   soul_reaper 472 right against 286 left, void_spear 182 against 88, war_claws' first draw 434 against 202. With
+   near and far taken out of the gauntlet sentences, the arm sentence is the only thing left choosing, and it
+   chose right. That is the experiment main called for and it answered.
+2. **The lights stay canonical, so the weapon is on the far side.** Red 7322 px centroid x 558, violet 7992 px
+   centroid x 972, against an axis of 840. The character did not flip to follow the arm; the arm moved instead.
+   That is the same arrangement void_spear's accepted master has, and it is the first time this family's arm and
+   its lighting have agreed with the family convention at once.
+3. **The claw row did not follow. Deviation.** Three long claws at x 1084-1228, y 925-1283, sweeping down on the
+   outer side, and the hooked claw at x 950-1000 on the **inner** side toward the body. The row is the
+   reference's arrangement mirrored, and the hook is the innermost claw against "the hooked claw is the
+   outermost claw, away from the body". The cause is not the wording and not the arm: a right fist seen from the
+   knuckles has its thumb on the inner side, which is what the drawing shows. The clause as written asks for the
+   palm to be presented instead of the knuckles, and that is a pose decision, not a phrasing one.
+4. **The horns agree, for the first time in four draws.** The tall one's edge x 1150-1234 with its top at y 342 on
+   the outer side, the smaller x 1149-1200 with its top at y 605 on the inner side, 263 px apart. Once the arm
+   was right, the frame-relative horn clause was satisfied without being changed.
+5. **Colour on the weapon.** Red 0 px, violet 39 px, gold 0 px inside the weapon box. The zero red is not the rim
+   clause winning on its own terms: the weapon is on the far, violet-lit side, so red had no route to it. The red
+   count remains uninterpretable until a draw has the weapon on the near side and the arm on the right at the
+   same time, and no draw has done both.
+6. **The frame.** Margins 326 left, 349 right, 10 top, 16 bottom, nothing cut. Subject height 1574 px, 98.4
+   percent of the canvas. Reported only.
+7. **Background.** Clean pure white, 0 pixels at any luminance between 140 and 245. Fifth draw running.
+
+One gate failure on a broken claw tip, one deviation in the row, and the two things this draw was built to test
+both came back the right way: the arm followed the arm sentence, and the horns followed the arm.

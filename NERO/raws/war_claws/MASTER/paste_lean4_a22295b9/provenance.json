@@ -1,0 +1,21 @@
+{
+  "family": "war_claws",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "a22295b9",
+  "prompt_file": "NERO/prompts/weapon_showcase_lean/war_claws.txt",
+  "prompt_file_chars": 3271,
+  "prompt_sha1_file": "1345f2be",
+  "prompt_sha1_flattened": "c6256d63",
+  "pasted_chars": 3264,
+  "composer_readback": "identical:true, 3264 of 3264 characters; the composer text hashed inside the page at sha1 c6256d6326adfbbc19f034cc2f1de7fc67f0deac equals the sha1 of the flattened file, checked before the single click",
+  "route": "meta.ai Muse, config-h, fresh page load from the acquire, ClipboardEvent paste, one send, send clicked 14:34:57",
+  "raw": "01_raw.webp from the DOM image src (gallery/image_20261209_143530.webp), 1600x1600 image/webp, 232444 bytes; the prompt asks for 1024x1024 and the route serves 1600x1600",
+  "gate": "FAIL, one reason: a second object at or above the 200 px floor, 323 px at box [1084, 1202, 1111, 1273]. It is the tip of one of the long claws, cut off from the claw above it by a band of pure white 252 to 255 at x 1097, so it is a break in the drawing and not a glow threshold artefact. Also 11 specks outside the figure, largest 25 px, in the same claw region, whitened in the clean copy. Margins 326 left, 349 right, 10 top, 16 bottom, clear of the 8 px floor, nothing cut; border ring 100 percent white; 35 components, figure 627504 px, 24.5 percent of the canvas",
+  "composition": "subject box height 1574 px, 98.4 percent of the canvas height, 10 px above and 16 px below. Report only, nothing is cut",
+  "arm_side": "RIGHT, the declared side. Body axis 840.0 px, the mean x of the figure's lower 55 percent band. The weapon's cyan is 22746 px and every one of them is right of the axis; the largest cyan component spans x 1117-1225, so the reach is 385 px right against 277 px left. On the same measure soul_reaper reads 472 right against 286 left, void_spear 182 against 88, war_claws' first draw 434 against 202. This is the first draw in four where the arm sentence won",
+  "lights": "canonical. Red 7322 px centroid x 558, violet 7992 px centroid x 972, against a body axis of 840. The weapon is therefore on the far side of the character, which is what void_spear's accepted master also does",
+  "claws": "three long claws at x 1084-1228, y 925-1283, sweeping down on the outer side of the row. The hooked claw sits at x 950-1000, on the INNER side toward the body, so the row is the reference's arrangement mirrored and the hook is the innermost claw, against 'the hooked claw is the outermost claw, away from the body'. The reason is the hand's presentation: a right fist seen from the knuckles has its thumb on the inner side, so the clause asks for the palm to be shown instead",
+  "horns": "two at the elbow end, the tall one's edge x 1150-1234 with its top at y 342 on the outer side, the smaller x 1149-1200 with its top at y 605 on the inner side, 263 px apart. Agrees with the prompt for the first time in four draws",
+  "colour": "weapon box: red 0 px, violet 39 px, gold 0 px. The zero red is not the clause winning on its own terms: the weapon is on the far, violet-lit side, so red had no route to it",
+  "background": "clean pure white, 0 pixels at any luminance between 140 and 245"
+}
