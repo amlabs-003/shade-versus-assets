@@ -46,6 +46,7 @@ CLEAN_MAX = 40       # px; a speck up to this size is whitened and noted, above 
 FIGURE_SHARE = 0.005 # px share of the canvas that makes a component a figure
 TEXT_MAX_H = 40      # px
 TEXT_MIN_ASPECT = 3.0
+EDGE_MIN = 8          # px; nothing may come closer than this to any canvas edge
 
 
 def _mask(rgb):
@@ -61,9 +62,32 @@ def _label(mask):
     return ndimage.label(mask, structure=np.ones((3, 3), dtype=int))
 
 
-def check_frame(rgb):
+def check_frame(rgb, alpha=None):
+    """Judge one placed frame. rgb is the frame flattened onto white; alpha, when given, is the
+    frame's own alpha channel in the same 0..255 scale, used for the edge-margin check because a
+    clipped weapon can leave a border ring that is still almost entirely white."""
     h, w = rgb.shape[:2]
     reasons, notes = [], []
+
+    # edge margin: a master is the whole weapon, so nothing may run off the canvas
+    if alpha is not None and int(alpha.min()) < 250:
+        obj = alpha > 24
+    else:
+        obj = _mask(rgb)
+    ys, xs = np.where(obj)
+    if len(xs):
+        margins = dict(left=int(xs.min()), right=int(w - 1 - xs.max()),
+                       top=int(ys.min()), bottom=int(h - 1 - ys.max()))
+        tight = {k: v for k, v in margins.items() if v < EDGE_MIN}
+        if tight:
+            reasons.append(
+                "the drawing comes within %d px of the canvas edge on %s (margins %s, %d px required on "
+                "every side), so the weapon is clipped or nearly clipped and this cannot be a master. "
+                "Reframe with headroom above the highest point of the weapon and below the ferrule"
+                % (min(tight.values()), ", ".join(sorted(tight)), margins, EDGE_MIN))
+        else:
+            notes.append("edge margins %d/%d/%d/%d px (l/r/t/b), clear of the %d px floor"
+                         % (margins["left"], margins["right"], margins["top"], margins["bottom"], EDGE_MIN))
 
     # ground
     corners = [rgb[0, 0], rgb[0, -1], rgb[-1, 0], rgb[-1, -1]]
@@ -221,7 +245,7 @@ def main():
         flat = Image.new("RGB", im.size, (255, 255, 255))
         flat.paste(im, mask=im.split()[3])
         rgb = np.array(flat)
-        res = check_frame(rgb)
+        res = check_frame(rgb, alpha=np.array(im.split()[3]))
         res.pop("fig_mask", None)
         lab = res.pop("lab", None)
         res["frame"] = path
