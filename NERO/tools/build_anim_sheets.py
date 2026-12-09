@@ -26,6 +26,9 @@ from key_and_validate import key_out, despill  # same keyer the stills use
 
 FRAME = 1024
 BASELINE = 968
+# The sole band used by --anchor sole: the deepest share of the content height whose alpha centroid is
+# the horizontal anchor. Five percent of a 1500 px figure is 75 px, the boots and nothing else of mass.
+SOLE_BAND_FRACTION = 0.05
 
 # Airborne is a property of the animation class, not of the row. It was a command-line flag, and on
 # 2026-12-09 two rows of the same class went in differently: soul_reaper FALL was assembled airborne and
@@ -210,6 +213,14 @@ def main():
                     help="PATH:FRAMES, repeatable; several rows are concatenated in order")
     ap.add_argument("--airborne", action="store_true")
     ap.add_argument("--tier", default="t1")
+    ap.add_argument("--anchor", choices=("content", "sole"), default="content",
+                    help="horizontal placement of each cell. content, the default and what every row "
+                         "in the repo was pasted under, centres the content box, so a weapon that reaches "
+                         "further on one frame than another drags the character sideways with it. sole "
+                         "centres the sole band instead: the alpha centroid of the deepest 5 percent of "
+                         "the content height, where the boots carry nearly all the mass and a weapon tip "
+                         "that touches the floor is thin enough not to move it. Use sole for a row whose "
+                         "weapon changes its reach frame to frame")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     airborne = airborne_for(a.anim, a.family, asked=a.airborne or None)
@@ -297,6 +308,34 @@ def main():
     rule = contact_rule(a.anim)
     contact, contact_frame = False, None
     last_i = len(cells) - 1
+
+    # One horizontal offset for the whole row when the feet are the anchor. Centring each cell's sole
+    # band on the frame centre can push a frame whose weapon reaches far to one side past the margin, and
+    # clamping that frame alone would undo the alignment the anchor exists for. So the feet go to the
+    # frame centre and the row is then slid by the smallest amount that keeps every cell inside the
+    # margins. A row that still does not fit refuses here rather than being squeezed.
+    sole_shift = 0
+    sole_anchor_px = []
+    if a.anchor == "sole":
+        _place = []
+        for c in cells:
+            _sa = c["seg"][c["y0"]:c["y1"] + 1, c["x0"]:c["x1"] + 1][:, :, 3] > ALPHA_MIN
+            _ylo = max(0, _sa.shape[0] - max(1, int(round(_sa.shape[0] * SOLE_BAND_FRACTION))))
+            _yy, _xx = np.nonzero(_sa[_ylo:, :])
+            _ax = float(_xx.mean()) if len(_xx) else _sa.shape[1] / 2.0
+            sole_anchor_px.append(round(_ax, 1))
+            _place.append((int(round(FRAME / 2 - _ax * family_scale)),
+                           max(1, int(round(_sa.shape[1] * family_scale)))))
+        _lo = min(l for l, _ in _place)
+        _hi = max(l + w for l, w in _place)
+        if _hi - _lo > FRAME - 2 * MARGIN:
+            raise SystemExit(
+                f"refusing to write {a.family} {a.anim}: anchored on the feet the row spans {_hi - _lo} px "
+                f"and one cell holds {FRAME - 2 * MARGIN} px inside the margins")
+        if _lo < MARGIN:
+            sole_shift = MARGIN - _lo
+        elif _hi > FRAME - MARGIN:
+            sole_shift = (FRAME - MARGIN) - _hi
     for i, c in enumerate(cells):
         # One number, unchanged for every frame in the family. The per-frame band of 0.88 to 1.12 of a
         # row scale used to live here; it made one RUN frame 25 percent taller than its neighbour, and it
@@ -328,7 +367,17 @@ def main():
             # every cell between them exactly as drawn, which keeps the lift
             if i == 0 or i == last_i:
                 bottom = BASELINE
-        left = FRAME // 2 - w // 2
+        if a.anchor == "sole":
+            # Where the feet are, in the crop the paste uses. The band is the deepest 5 percent of the
+            # content height, measured on the alpha the paste carries, so it survives the resize.
+            _sa = np.array(sub)[:, :, 3] > ALPHA_MIN
+            _ylo = max(0, _sa.shape[0] - max(1, int(round(_sa.shape[0] * SOLE_BAND_FRACTION))))
+            _yy, _xx = np.nonzero(_sa[_ylo:, :])
+            _ax = float(_xx.mean()) if len(_xx) else sub.width / 2.0
+            # sub is already resized, so the anchor is in cell pixels and is not scaled again.
+            left = int(round(FRAME / 2 - _ax)) + sole_shift
+        else:
+            left = FRAME // 2 - w // 2
         if bottom - h + 1 < MARGIN:
             # A frame this tall cannot sit above the baseline inside the margin. The old code clamped
             # top to MARGIN and let the content hang below the ground line, which reads as a
@@ -358,7 +407,7 @@ def main():
                        "family_scale": family_scale,
                        "out_px": [left, top, left + w, top + h],
                        "blob_count": len(blobs), "blobs": [b["n"] for b in blobs[:4]],
-                       "dropped_fragments": c["dropped"]})
+                       "dropped_fragments": c["dropped"], "anchor": a.anchor})
 
     anim_dir = os.path.join(N, "anim", a.family)
     out = os.path.join(anim_dir, f"anim_{a.family}_{a.anim}_{a.frames}x1024_v01.png")
@@ -374,7 +423,8 @@ def main():
                       "background": how, "split": method, "raws": [p for p, _ in rows],
                       "scales": sorted({r["scale"] for r in report}),
                       "family_scale": family_scale,
-                      "airborne": airborne, "contact_rule": rule,
+                      "airborne": airborne, "contact_rule": rule, "anchor": a.anchor,
+                      "sole_shift_px": sole_shift, "sole_anchor_px": sole_anchor_px,
                       "contact_frame": contact_frame, "out": out, "preview": prev,
                       "written": not a.dry_run, "cells": report}, indent=1))
 

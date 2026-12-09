@@ -50,3 +50,21 @@ the first build. Everything is recorded beside the strip in
 `NERO/manifests/drafts/<family>_<anim>_derived_params.json`, including the source frame's hash, so a
 row can always be traced to the one drawing it came from. Change a number and re-run; nothing is
 redrawn.
+
+## Alignment on the feet, not the content box (2026-12-09)
+
+A row whose weapon changes its reach from frame to frame cannot be pasted by centring the content box: the
+box follows the weapon and the character slides. `build_anim_sheets.py --anchor sole` centres the alpha
+centroid of the deepest 5 percent of the content height instead, where the boots carry the mass and a weapon
+tip that reaches the floor is thin enough not to move it, and it slides the whole row by one offset so a
+frame whose weapon reaches far to one side still fits inside the margins. The default stays `content`, so
+every row already delivered is untouched.
+
+Measured on soul_reaper VICTORY 2026-12-09: feet centre spread 12.9 px with the anchor against 79.0 px of
+content-box spread on the same three drawings. The anchor is the fix for the class of row where the weapon
+moves; it is not a licence to paste anything anywhere, because the feet themselves still have to be drawn
+in the same place.
+
+`assemble_muse_row.py` gained `--cells` and `--src-dir` in the same change: a row may spend one drawing on
+more than one cell, and writing the same converted canvas into each of those cells is what makes a held
+peak pixel-identical instead of three near-copies.

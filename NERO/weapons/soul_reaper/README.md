@@ -20,7 +20,7 @@ each one. It does not restate the 2026-12-08 delivery.
 | `FALL` | 4 | 2026-12-08 delivery, pack record in `rows.jsonl` |
 | `GET_UP` | 5 | 2026-12-08 delivery, pack record in `rows.jsonl` |
 | `DEATH` | 6 | 2026-12-08 delivery, pack record in `rows.jsonl` |
-| `VICTORY` | 6 | rebuilt 2026-12-09 from the stance-clause redraw at `a33e18f8`, assembled and measured, then **REJECTED BY MAIN 2026-12-09 on the stance**: the base oscillates, boot separation 280, 282, 473, 313, 333, 466 px, so the figure bobs in and out rather than holding. A further redraw is coming and `rows.jsonl` is deliberately left untouched until it lands. See below |
+| `VICTORY` | 6 | v03 rebuilt 2026-12-09 from the three-frame redraw at `dffdc396`: cells 1 to 3 are the three drawings and cells 4 to 6 are the peak, drawing 3, held pixel-identically. Factor 0.7537 from the row maximum body height 1559, cells 788, 775, 805, 805, 805 and 805 px, widest 791 against 984, clip gate zero, sole 968 in all six. Aligned on the feet, not the content box: feet centre 517.3, 512.6, 504.4 then flat, a 12.9 px spread where content-box centring would have given 79.0. Instrument: hips step 68.0 against 84.2, legs 74.3 against 84.2, hips reversals 0 against 1, all three pass; foot slide 495.3, unjudged on this class, and it is the contact reference moving from the left boot to the right between cells 2 and 3. See below |
 
 ## BLOCK, derived 2026-12-09
 
@@ -120,3 +120,41 @@ contact reference jumping between the two boots, the same limitation `MOTION_GAT
 So the stance clause did not do what it was added for. Three drawn BLOCK attempts failed the same way and
 the answer there was one frame plus a bounded brace; this row is the same shape of problem with a weapon
 that has six positions instead of one. Recorded, not argued.
+
+## VICTORY, second redraw 2026-12-09: three drawings and a held peak
+
+Main's row design for this one, and the design from here for a victory: three drawn frames, then the peak
+held. Cells 1 to 3 are the drawings at `NERO/raws/soul_reaper/VICTORY/three_frame_attempt/`, cells 4 to 6
+are drawing 3 again. A victory freezes on its last frame, so the hold is the peak rather than a return, and
+the last four cells are one converted canvas written into each cell, not three near-copies: cells 3, 4, 5
+and 6 are pixel-identical, checked by array equality rather than by matching measurements.
+
+**Alignment.** The three drawings sit at content left edges 107, 160 and 32 px on their own canvases, so
+centring the content box would have dragged the character sideways with the scythe. The builder gained
+`--anchor sole`, which centres the alpha centroid of the deepest 5 percent of the content height, where the
+boots carry nearly all the mass, and the assembler gained `--cells` and `--src-dir` so one drawing can be
+spent on several cells. Measured on the delivered sheet, the feet centre runs 517.3, 512.6, 504.4, 504.4,
+504.4, 504.4, a spread of 12.9 px; the content-box centres would have been 540.5, 612.0, 533.0, a spread of
+79.0 px. The anchor is what kept the figure still, and those two spreads are the number to compare.
+
+**The sole line.** 968 in all six cells, which the grounded pin guarantees, so that check cannot fail on
+this row. What it does not say is that only one boot reaches the line in each cell and which one changes:
+the planted boot is the left in cells 1 and 2 and the right in cells 3 to 6, with the other boot 20, 8, 18,
+18, 18 and 18 px above it. That swap is the foot slide number, 495.3 px, and it is the same limitation
+`MOTION_GATE.md` records: one contact group per frame, and here the group moves from one boot to the other.
+It is not a foot travelling across the ground.
+
+**Stance width, and the hump that is not there.** Main expected the middle drawing to be about 15 percent
+wider than the first and the third, a wind-up to be accepted rather than failed. Measured at 140 and 200 px
+above the sole, where the legs are separate runs of alpha, drawings 2 and 3 are the same width to within 2
+percent, 581.5 and 568.5 px at 140, and drawing 1's legs are not separable at those heights at all, so it
+gives no comparable number. On the delivered cells the bottom 12 percent extent runs 485, 448, 533, which
+makes the peak the widest and the middle the narrowest, but that measure picks up the haft end in drawings
+2 and 3 and the blade tip in drawing 1, so it is not a stance width and is recorded as unusable rather than
+passed. What the row actually does between cells 1 and 3 is the scythe coming up from a low diagonal hold
+and the body settling 96 px, hips 646.4, 578.4, 550.1, then holding flat. No hump, so nothing to waive.
+
+**Identity and material.** Checked at full size on the peak cell: face in shadow with no readable features,
+hair spiking, the same armour with gold crackle and red rim light, the scythe solid dark with a violet edge
+rather than a glowing energy blade, and nothing inside the 20 px margin. Repetition of cells 3 to 6 is the
+row design and is not judged.

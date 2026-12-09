@@ -101,6 +101,15 @@ def main():
                          "The frame is chosen by eye as the upright one with the weapons held low, "
                          "and the frame number is recorded with the factor.")
     ap.add_argument("--date", default="2026-12-09")
+    ap.add_argument("--src-dir", default=None,
+                    help="directory holding the row's raws; default NERO/raws/<family>/<anim>")
+    ap.add_argument("--cells", default=None,
+                    help="one 1-based source index per cell, comma separated, for a row that spends one "
+                         "drawing on more than one cell; default one raw per cell")
+    ap.add_argument("--anchor", choices=("content", "sole"), default="content",
+                    help="horizontal placement handed to the builder. content centres the content box, "
+                         "which lets a weapon that reaches further on one frame drag the character "
+                         "sideways; sole centres the feet")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -133,10 +142,20 @@ def main():
                 "delivered raw, or pass --allow-provisional-reference to override that deliberately."
                 % (a.family, rec_ref.get("reason_not_used", "no reason recorded.")))
 
-    src = sorted(glob.glob(os.path.join(REPO, "NERO", "raws", a.family, a.anim, "*_raw.png")))
-    if len(src) != a.frames:
-        raise SystemExit("%s %s: %d raw frames on disk, %d expected. Refusing to build a partial row."
-                         % (a.family, a.anim, len(src), a.frames))
+    src_dir = a.src_dir or os.path.join(REPO, "NERO", "raws", a.family, a.anim)
+    src = sorted(glob.glob(os.path.join(src_dir, "*_raw.png")))
+    if a.cells:
+        cells = [int(x) for x in a.cells.split(",") if x.strip()]
+        if len(cells) != a.frames:
+            raise SystemExit("%d entries in --cells for a %d-cell row. One per cell, 1-based, into the "
+                             "%d raws in %s." % (len(cells), a.frames, len(src), src_dir))
+        if min(cells) < 1 or max(cells) > len(src):
+            raise SystemExit("--cells %s reaches outside the %d raws in %s" % (a.cells, len(src), src_dir))
+    else:
+        cells = list(range(1, a.frames + 1))
+        if len(src) != a.frames:
+            raise SystemExit("%s %s: %d raw frames on disk, %d expected. Refusing to build a partial row."
+                             % (a.family, a.anim, len(src), a.frames))
 
     import frameops as F
 
@@ -172,6 +191,7 @@ def main():
                                 "reference frame is named")
     after = []
     out_dir = os.path.join(REPO, "NERO", "weapons", a.family, "raw")
+    converted = []
     for p, arr in zip(src, keyed):
         im = Image.fromarray(arr)
         w, h = im.size
@@ -179,12 +199,19 @@ def main():
         small = im.resize((nw, nh), Image.LANCZOS)
         canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         canvas.paste(small, ((w - nw) // 2, (h - nh) // 2))
+        converted.append(canvas)
         after.append(body_height(np.asarray(canvas)))
-        if not a.dry_run:
-            n = os.path.basename(p).split("_")[0]
-            canvas.save(os.path.join(out_dir, "%s_%s_%s.png" % (a.family, a.anim, n)))
+    # Cells, not frames. A row may spend one drawing on more than one cell: the victory row freezes on
+    # its last drawn frame, so cells 4 to 6 are that frame again. Writing the same converted canvas into
+    # each of those cells is what makes the hold pixel-identical instead of three near-copies, and it is
+    # why the cells are named by cell index and the source of each cell is recorded below.
+    if not a.dry_run:
+        for i, c in enumerate(cells):
+            converted[c - 1].save(os.path.join(out_dir, "%s_%s_%02d.png" % (a.family, a.anim, i + 1)))
 
     report = dict(family=a.family, anim=a.anim, frames=a.frames, factor=round(factor, 4),
+                  anchor=a.anchor, src_dir=os.path.relpath(src_dir, REPO),
+                  cell_map=dict(cells=cells, source_file=[os.path.basename(src[c - 1]) for c in cells]),
                   reference_frame=ref_note,
                   body_height_before=dict(max=max(before), median=int(np.median(before)), per_frame=before),
                   body_height_after=dict(max=max(after), median=int(np.median(after)), per_frame=after),
@@ -200,7 +227,7 @@ def main():
         shutil.copy2(p, row_dir)
     sub = subprocess.run([sys.executable, os.path.join(REPO, "NERO", "tools", "build_anim_sheets.py"),
                           "--family", a.family, "--anim", a.anim, "--frames", str(a.frames),
-                          "--frames-dir", row_dir, "--tier", "t1"],
+                          "--frames-dir", row_dir, "--tier", "t1", "--anchor", a.anchor],
                          capture_output=True, text=True)
     shutil.rmtree(row_dir, ignore_errors=True)
     if sub.returncode != 0:
