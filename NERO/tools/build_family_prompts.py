@@ -14,6 +14,7 @@ spear's verbs.
 Run from anywhere:  python3 NERO/tools/build_family_prompts.py soul_reaper void_spear
 """
 import hashlib
+import json
 import os
 import re
 import sys
@@ -24,6 +25,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 import limb_spec
+import two_object
 import weapon_model as WM
 import character_model as CM
 import nero_data as D
@@ -211,7 +213,30 @@ def weapon_stamp(family):
     return hashlib.sha256("".join(parts).encode()).hexdigest()[:12]
 
 
+CONFLICTS = os.path.join(N, "manifests", "weapon_conflicts.json")
+
+
+def open_conflict(family):
+    """The OPEN construction conflict for a family, or None.
+
+    A family whose construction the user has not settled is not generated. Picking a reading here would put
+    a guess in 80 prompts, and the guess would be invisible because the prompts look like every other
+    family's.
+    """
+    if not os.path.exists(CONFLICTS):
+        return None
+    for c in json.load(open(CONFLICTS)).get("conflicts", []):
+        if c.get("family") == family and c.get("state") == "OPEN":
+            return c
+    return None
+
+
 def write_family(family, rows):
+    conflict = open_conflict(family)
+    if conflict:
+        print("%-12s REFUSED: construction conflict OPEN between %s; nothing written"
+              % (family, " and ".join(r["id"] for r in conflict["readings"])))
+        return
     fam = next(f for f in D.WEAPONS if f["id"] == family)
     stamp = limb_spec.fingerprint(family)
     wstamp = weapon_stamp(family)
@@ -227,8 +252,13 @@ def write_family(family, rows):
                 if ("Weapon block " + wstamp) in head:
                     skipped += 1
                     continue
-            spec = limb_spec.frame_spec(anim, frames, family, i)
-            limb = limb_spec.limb_line(spec, i, frames, family=family, anim=anim)
+            if family in two_object.families():
+                # two objects joined by a connector: two grips, two heads and a chain, and no haft line
+                spec = two_object.spec(anim, frames, family, i)
+                limb = two_object.line(spec, i, frames)
+            else:
+                spec = limb_spec.frame_spec(anim, frames, family, i)
+                limb = limb_spec.limb_line(spec, i, frames, family=family, anim=anim)
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
 Limb spec {stamp} (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.

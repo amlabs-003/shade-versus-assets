@@ -28,6 +28,46 @@ that put violet light in the soul_reaper block. Every row of this family that is
 generated from the old one-object text and describes a straight bar; those rows are not delivered and are
 rebuilt on the two-object route.
 
+## Grip and stance: the open question, and the only section it changes
+
+**State: OPEN.** The brief and the reference describe two different weapons, and the difference is entirely
+in how the pair is held and how the figure stands with it. Everything else in this block holds either way,
+so this section is the one place the answer lands.
+
+- **Reading R, the reference.** Two curved blades, each on its own short wrapped grip, one hand on each
+  grip, joined by a long chain. The chain is always attached at both ends, always visible, taut enough to
+  read as one weapon and never drawn as a straight bar between them, and the two arms work independently:
+  the lead blade drives and the far blade trails. Never two independent swords: the chain is the weapon.
+  Source: `NERO/reference/weapons/w_twinblade_chained_blades.jpg` read at full size, and
+  `NERO/docs/REFERENCE_READS.md`, "twinblade, read region by region".
+- **Reading B, the brief.** One connected double-ended weapon with both hands on a central grip, both ends
+  connected and visible, never two independent swords. Source: the user's brief,
+  `NERO/docs/NERO_modular_asset_prompts.md`, the twinblade entry, carried in `NERO/tools/nero_data.py` since
+  `e06e7110`.
+
+The conflict is recorded in `NERO/manifests/weapon_conflicts.json` and the decision is the user's. Main put
+it to him on 2026-12-09. Until he answers:
+
+- No prompt carries either reading. The 80 frame prompts and the 80 compact prompts on disk were written
+  under reading B and are marked void in `NERO/manifests/void_rows_2026-12-09.json`, with the commit their
+  text came from (`d853b773`). They are not deleted, so the record reads as a correction.
+- `build_family_prompts.py` refuses to write this family and `build_prompts_compact.py` refuses to write it,
+  both naming the conflict, so no rebuild can quietly pick a side.
+- Nothing draws twinblade.
+
+**What changes if the answer is R:** the construction quote below, the grip sentence, the stance in every
+row (independent arms, chain-led), and the two-object route in `NERO/tools/two_object.py`, which already
+derives two grips, two blade heads and a chain with a stated sag and refuses a frame whose chain would reach
+the ground.
+
+**What changes if the answer is B:** the construction quote below, the grip sentence and the stance revert
+to one shaft held in two hands, the two-object route is not used for this family, and `nero_data`'s
+`construction`/`grip`/`balance` stay as they are.
+
+**What holds either way:** the two crescent blades, the blue-white inner edge, the hooked rear spur, the
+rune on each flat, the cord-wrapped grips over a violet-blue core, the spiked star heads with blue tassels,
+the chain's existence, the black-and-blue palette, the no-gold rule, the tiers and the identity test.
+
 ## What the reference shows, read off the image
 
 - **Two blades**, one composition: each a deep crescent kama blade, black, with a bright blue-white
@@ -44,7 +84,8 @@ rebuilt on the two-object route.
 
 ## The block
 
-Construction:
+Construction. **This quote is written for reading R and is not generated while the conflict is open.** The
+one line to change if the answer is B is the grip clause in the second sentence.
 
 > two matched crescent kama blades joined by long chains: each blade a deep black crescent with a bright
 > blue-white cutting edge along the inner curve, a hooked spur at the back and a small blue rune on the
@@ -109,6 +150,18 @@ glowing blue core, of slightly varying length, short ones between the long ones,
 the stem enters carrying no spike; never a fixed number of identical spikes and never a plain ball.
 A count here would turn a star of varying spikes into a wheel of equal ones, which is the soul_reaper spine
 defect again.
+
+## Stance, row by row, under reading R
+
+Every row keeps its own body numbers from `limb_spec`; what changes is that the arms are independent and the
+chain leads the action rather than a rigid bar:
+
+- **IDLE**: weight even, one blade held low and forward, the far blade hanging back on the chain.
+- **WALK / RUN**: the pair carried so the chain swings but never crosses the face or the legs.
+- **BLOCK**: the lead blade braced, the far blade trailing on a taut chain.
+- **ATTACK_1 / ATTACK_2**: one blade drives, the other follows the chain; the arc is the chain's arc.
+- **SPECIAL_ATTACK**: both blades thrown in turn, the chain reading as one continuous path.
+- **VICTORY**: both blades presented, the chain visible between them, never hidden behind the figure.
 
 ## What has to change in the manifest
 

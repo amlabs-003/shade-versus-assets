@@ -1,0 +1,26 @@
+{
+  "what_this_is": "Construction conflicts between the brief and the reference, kept as an open record so that no prompt carries a reading the user has not chosen.",
+  "rule": "A family with an OPEN conflict is not generated. build_family_prompts.py reads this file and refuses to write that family, naming the conflict, rather than picking a reading. Rows already written under either reading are marked void in void_rows_2026-12-09.json and are not deleted.",
+  "written": "2026-12-09",
+  "conflicts": [
+    {
+      "family": "twinblade",
+      "state": "OPEN",
+      "scope": "the grip and stance section only; every other section of the block holds under either reading",
+      "readings": [
+        {
+          "id": "reference",
+          "says": "two curved blades, each on its own short wrapped grip, joined to each other by a long chain, with a spiked star head and a blue tassel at each butt",
+          "source": "NERO/reference/weapons/w_twinblade_chained_blades.jpg, read at full size by main and by the drawing lane; NERO/docs/REFERENCE_READS.md, 'twinblade, read region by region'"
+        },
+        {
+          "id": "brief",
+          "says": "one connected double-ended weapon, both hands on a central grip, both ends connected and visible, never two independent swords",
+          "source": "the user's brief, NERO/docs/NERO_modular_asset_prompts.md, the twinblade entry; carried in NERO/tools/nero_data.py as construction and grip, written at e06e7110"
+        }
+      ],
+      "decided_by": "the user. Main put the conflict to him on 2026-12-09. Nothing in the prompt set may carry either reading until he answers.",
+      "prompt_state": "no twinblade prompt is current: the 80 frame prompts and the 80 compact prompts were written under the brief's one-object reading and are marked void"
+    }
+  ]
+}

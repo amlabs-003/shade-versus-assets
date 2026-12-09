@@ -71,7 +71,28 @@ CARRY_FAMILIES = ("doom_axe", "war_hammer")
 # without losing a count, a colour or a part name. On the measured arithmetic that is twinblade alone; the
 # other three go to the longer route. Their compact files were hand-written text beside the model, they are
 # removed rather than left to look produced, and the provenance ledger records which route each family takes.
+def _open_conflict_families():
+    """Families whose construction the user has not settled, read from the conflicts manifest.
+
+    The compact channel is the twinblade's alone, and the twinblade is the family with an open conflict, so
+    this guard currently empties the channel. That is the honest state: the compact prompts on disk were
+    written under one of two readings, they are marked void, and rebuilding them would either repeat the
+    guess or pick the other one. Nothing is compressed and nothing is split; the channel simply carries
+    nothing current until the user answers.
+    """
+    import json
+    here = os.path.dirname(os.path.abspath(__file__))
+    q = os.path.join(here, "..", "manifests", "weapon_conflicts.json")
+    if not os.path.exists(q):
+        return set()
+    return {c["family"] for c in json.load(open(q)).get("conflicts", []) if c.get("state") == "OPEN"}
+
+
 FAMILIES = ["twinblade"]
+_OPEN = _open_conflict_families()
+for _f in sorted(set(FAMILIES) & _OPEN):
+    print("compact: %s REFUSED, construction conflict OPEN; its compact prompts on disk are void" % _f)
+FAMILIES = [f for f in FAMILIES if f not in _OPEN]
 LONG_ROUTE = ["doom_axe", "war_hammer", "war_claws"]
 
 # fixed header: identity and surface rules in as few words as will hold. The grip and blade clauses
@@ -509,6 +530,10 @@ def print_fit_table(rows):
 
 def check():
     """Report character stats and whether every compact file matches the full prompt it came from."""
+    if not FAMILIES:
+        print("compact: no family is eligible, so there is nothing to check. "
+              "The prompts on disk are void (NERO/manifests/void_rows_2026-12-09.json).")
+        return 0
     fit = fit_table()
     if not all(r["fits"] for r in fit):
         print_fit_table(fit)

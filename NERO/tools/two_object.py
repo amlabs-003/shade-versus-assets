@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""The two-object route: limb numbers for a weapon that is two objects joined by a connector.
+
+Why this exists. Every other family in the set is one rigid object held on a haft, and the frame prompt
+says so in one sentence: "lead hand x=.. y=.., rear hand x=.. y=.., hands a forearm apart on the haft, haft
+N degrees from vertical; weapon head at x=.. y=..". A chained pair is not that object. It is two short
+grips, two independent blade heads and a chain between them, and the chain's shape changes every frame.
+Writing haft language for it describes a weapon the family does not own, which is the same defect as
+calling a hand-mounted gauntlet two-handed.
+
+Coordinate space, stated once and used everywhere below: frame pixels of the 1024x1024 canvas, x measured
+from the body centre line, positive toward the direction the figure faces (viewer's right, since the figure
+faces right), y measured up from the ground line, so the feet are at y=0 and the crown at about y=900. This
+is the same space limb_spec.frame_spec uses, and every number this module prints is in it.
+
+What is derived and what is assumed, so nothing is silently invented:
+
+  near blade   grip at the lead hand, head at the frame's weapon head, both read from limb_spec
+  far blade    grip at the rear hand, head mirrored about the body centre line and lagged one frame of
+               travel, because a chained blade trails the one being driven
+  chain        runs between the two butts, sagging 8 percent of the anchor separation with a 12 px floor
+  anchor       the grip point itself, because the stem between the grip and the chain eye has NOT been
+               measured on the reference; this is the one unmeasured constant and the check prints it
+
+It refuses rather than clamps. A frame whose chain would reach the ground, whose blade head would leave
+the canvas, or whose numbers would put a blade behind the figure's own head is a frame the route cannot
+describe, and it says so with the frame number and the number that failed.
+"""
+import argparse
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+import limb_spec
+import weapon_model as WM
+
+CANVAS_HALF = 512          # px from the centre line to the canvas edge
+GROUND_CLEARANCE = 30      # px above the ground line the chain may not come below
+CROWN_Y = 900              # the figure's crown in the prompt's framing
+SAG_FRACTION = 0.08
+SAG_FLOOR = 12
+STEM_PX = 0                # UNMEASURED: the chain eye sits at the grip point until the stem is measured
+
+
+def families():
+    """Every family whose weapon model declares a connector: the families this route owns."""
+    return sorted(f for f in WM.FAMILIES if WM.entry(f).get("connector"))
+
+
+def spec(anim, frames, family, i):
+    """Two-object numbers for one frame, in the frame's own pixel space.
+
+    Returns a dict with the body numbers under "body" and, for the weapon, near_grip / near_head /
+    far_grip / far_head / chain_sag_px / chain_low_y / chain_span_px, plus the travel of each head.
+    """
+    if family not in families():
+        raise SystemExit("two_object: %r is not a two-object family. Its model declares no connector, so "
+                         "it belongs on the haft route and this module would invent a second object." % family)
+    base = limb_spec.frame_spec(anim, frames, family, i)
+    dx, dy = base.get("travel") or (0, 0)
+
+    near_grip = (base["lead_x"], base["lead_y"])
+    far_grip = (base["rear_x"], base["rear_y"])
+    near_head = (base["wx"], base["wy"])
+    far_head = (-(base["wx"] - dx), base["wy"] - dy)
+
+    ax, ay = near_grip[0], near_grip[1] - STEM_PX
+    bx, by = far_grip[0], far_grip[1] - STEM_PX
+    span = ((ax - bx) ** 2 + (ay - by) ** 2) ** 0.5
+    sag = max(SAG_FLOOR, SAG_FRACTION * span)
+
+    out = dict(
+        frame=i + 1, of=frames, anim=anim, family=family,
+        near_grip=near_grip, far_grip=far_grip, near_head=near_head, far_head=far_head,
+        chain_anchor_near=(round(ax, 1), round(ay, 1)), chain_anchor_far=(round(bx, 1), round(by, 1)),
+        chain_span_px=round(span, 1), chain_sag_px=round(sag, 1),
+        chain_low_y=round(min(ay, by) - sag, 1),
+        travel_near=(dx, dy),
+        travel_far=(-dx, -dy) if i else (0, 0),
+        stem_px=STEM_PX, stem_measured=STEM_PX != 0,
+        body=base,
+    )
+    problems = refusals(out)
+    if problems:
+        raise SystemExit("two_object: %s %s frame %d cannot be described: %s"
+                         % (family, anim, i + 1, "; ".join(problems)))
+    return out
+
+
+def refusals(s):
+    """Every number in one frame that the route cannot stand behind, named with its value."""
+    out = []
+    for tag in ("near_head", "far_head"):
+        x, y = s[tag]
+        if abs(x) > CANVAS_HALF - 40:
+            out.append("%s x=%d is outside the canvas (limit %d)" % (tag, x, CANVAS_HALF - 40))
+        if y > CROWN_Y + 60:
+            out.append("%s y=%d is above the figure's crown line (limit %d)" % (tag, y, CROWN_Y + 60))
+        if y < 0:
+            out.append("%s y=%d is below the ground line" % (tag, y))
+    if s["chain_low_y"] < GROUND_CLEARANCE:
+        out.append("the chain's lowest point would be %s px above the ground (floor %d)"
+                   % (s["chain_low_y"], GROUND_CLEARANCE))
+    if s["chain_span_px"] <= 0:
+        out.append("the two chain anchors coincide, so there is no chain to draw")
+    return out
+
+
+def line(s, i, frames):
+    """The TWO-OBJECT SPEC sentence that goes into the prompt, in place of the haft line."""
+    nx, ny = s["near_grip"]
+    fx, fy = s["far_grip"]
+    nhx, nhy = s["near_head"]
+    fhx, fhy = s["far_head"]
+    if i == 0:
+        travel = "the first frame of the row, so these positions set the row"
+    else:
+        dnx, dny = s["travel_near"]
+        dfx, dfy = s["travel_far"]
+        travel = ("near blade travelling %+d px horizontally and %+d px vertically from the previous frame, "
+                  "far blade %+d and %+d" % (dnx, dny, dfx, dfy))
+    return (
+        "TWO-OBJECT SPEC, for this frame only, side view facing right, x from the body centre line and "
+        "every y up from the ground line: near grip at x=%d y=%d in the lead hand, far grip at x=%d y=%d in "
+        "the rear hand, each grip short and its own, and there is no shared shaft and no central grip "
+        "anywhere in the frame; near blade head at x=%d y=%d, far blade head at x=%d y=%d; the chain runs "
+        "between the two butts and sags %s px, its lowest point %s px above the ground line, always "
+        "visible and never trailing into empty space; %s."
+        % (nx, ny, fx, fy, nhx, nhy, fhx, fhy, s["chain_sag_px"], s["chain_low_y"], travel))
+
+
+def check(family, rows):
+    """Every frame of every row for one family, with the numbers and any refusal, as text lines."""
+    out, bad = [], 0
+    for anim, frames in rows:
+        for i in range(frames):
+            try:
+                s = spec(anim, frames, family, i)
+            except SystemExit as e:
+                bad += 1
+                out.append("  %s f%02d REFUSED: %s" % (anim, i + 1, e))
+                continue
+            out.append("  %s f%02d near grip %s head %s | far grip %s head %s | chain sag %s low y %s"
+                       % (anim, i + 1, s["near_grip"], s["near_head"], s["far_grip"], s["far_head"],
+                          s["chain_sag_px"], s["chain_low_y"]))
+    return out, bad
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--family")
+    ap.add_argument("--anim", default="IDLE")
+    ap.add_argument("--frames", type=int, default=6)
+    ap.add_argument("--check", action="store_true", help="every row of the family from the brief")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args(argv)
+
+    fams = families()
+    if not fams:
+        print("two_object: no family declares a connector, so this route owns nothing")
+        return 0
+    print("two-object families: %s" % ", ".join(fams))
+    if not a.family:
+        a.family = fams[0]
+    if a.family not in fams:
+        raise SystemExit("two_object: %r is not a two-object family (%s)" % (a.family, ", ".join(fams)))
+
+    if a.check:
+        import build_family_prompts as B
+        rows = [(anim, frames) for fam, anim, frames in B.required_rows() if fam == a.family]
+        lines, bad = check(a.family, rows)
+        print("STEM_PX %d (measured: %s)" % (STEM_PX, STEM_PX != 0))
+        print("\n".join(lines))
+        print("%d frames refused" % bad)
+        return 1 if bad else 0
+
+    s = spec(a.anim, a.frames, a.family, 0)
+    if a.json:
+        print(json.dumps(s, indent=2, default=str))
+    else:
+        print(line(s, 0, a.frames))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

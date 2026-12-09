@@ -1,0 +1,29 @@
+{
+  "what_this_is": "Rows and prompts marked void rather than deleted, with the commit their text came from, so the ledger reads as a correction and not as a gap.",
+  "rule": "A void row stays in the tree and stays listed here. It is not drawn from, not delivered and not counted as missing. The commit that produced its text is recorded so the correction can be audited against what was actually used.",
+  "written": "2026-12-09",
+  "void": [
+    {
+      "family": "twinblade",
+      "state": "void",
+      "why": "written from the one-object construction (central grip, both hands, both ends connected), which is one of the two readings of an open conflict in weapon_conflicts.json; the reference shows two short grips and a chain",
+      "text_commit": "d853b773",
+      "prompts_rebuilt_in": "2c045c7b",
+      "voided_in": "this commit",
+      "frame_prompts": 80,
+      "frame_prompt_files": "NERO/prompts/frames/twinblade/",
+      "compact_prompts": 80,
+      "compact_prompt_files": "NERO/prompts/compact/frames/twinblade/",
+      "sample_rows": [
+        "ATTACK_1_f01.txt",
+        "ATTACK_1_f02.txt",
+        "ATTACK_1_f03.txt",
+        "...",
+        "WALK_f07.txt",
+        "WALK_f08.txt"
+      ],
+      "not_deleted": true,
+      "generator": "build_family_prompts.py refuses to write this family while the conflict is OPEN"
+    }
+  ]
+}
