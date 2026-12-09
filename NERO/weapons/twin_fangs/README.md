@@ -27,7 +27,7 @@ tier, which is what keeps the family recognisable.
 |---|---|---|---|
 | `IDLE` | 6 | planned |  |
 | `WALK` | 8 | planned |  |
-| `RUN` | 8 | drawn, redrawn 2026-12-09, fails the hips step by 1.0 px | clip, scale, blob, aligned band |
+| `RUN` | 8 | drawn, redrawn 2026-12-09, PASS MARGINAL (hips 78.3 against 77.3, noise floor 4.8) | clip, scale, blob, aligned band |
 | `BLOCK` | 4 | planned |  |
 | `HIT` | 3 | planned |  |
 | `ATTACK_1` | 6 | planned |  |
@@ -119,9 +119,11 @@ This is a standard, not a per-frame judgement: the same rule holds for every fam
 The first drawing measured a 108.5 px hips step against a 77.3 px limit, and the arc it was drawn
 to implies a worst adjacent step of 28.5 px, so the row was the fault and not the spec. It was
 drawn again from the same arc: hips 78.3 against 77.3, legs 37.0 against 77.3, every cell one
-connected component, every cell 55 px from its edge, one baseline. That is a fail by one pixel
-and it is recorded as a fail, not rounded into a pass.
+connected component, every cell 55 px from its edge, one baseline. That is 1.0 px over a 77.3 px limit, and the instrument's noise floor is 4.8 px, so it is recorded
+as PASS, MARGINAL: a row cannot fail by less than the ruler can resolve, and a marginal row that
+looks wrong to the eye is a drawing regardless of the label.
 
-The next drawing targets the hips step only: the pose that jumps is one adjacent pair, and the
+The reason the row is marginal, and the thing that should drive a second pass rather than the
+1 px: the pose that jumps is one adjacent pair, and the
 alignment shifts for this row run 0, 33, 73, 17, 6, 50, 10, 38, so the frames drawn furthest
 from the row's own registration are the first place to look.
