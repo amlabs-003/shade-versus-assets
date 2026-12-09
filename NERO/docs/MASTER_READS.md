@@ -139,3 +139,50 @@ right, 17 top, 13 bottom, nothing on an edge. No figure, no hands, no arm, white
 Recommendation: the sheet is TIGHT and reads right on the declared side with one detached shard of ribbon. The shard
 is a candidate for the detached-component clean that the doom_axe master went through, not for a redraw, because it
 is a separate component with nothing inside the weapon touching it. That is a call for the close, not for this lane.
+
+## Weapon-alone master: soul_reaper, `paste_637d6bc9`, delivered
+
+Prepared by `NERO/tools/prep_weapon_master.py`, the same path as doom_axe: canvas from the weapon's own box,
+24 px margin floor, no figure height.
+
+| | |
+|---|---|
+| raw | `NERO/raws/soul_reaper/MASTER/paste_637d6bc9/01_raw_rgba.png` (1600x1600, subject box x 240-1385, y 17-1586, margins 240/214/17/13) |
+| canvas | 760 x 1024, aspect 0.7422, long edge 1024 px |
+| scale | 0.62166 |
+| margins | 24 / 24 / 24 / 24 px |
+| subject | 712 x 976 px, 95.3 percent of the canvas height |
+| delivered | `NERO/weapons/soul_reaper/master_soul_reaper.png` sha256 4b423127fd5e7034 |
+
+Gate on the prepped frame: PASS, margins clear the 8 px floor, handedness reads on the right, the declared
+side. The accepted figure portrait is preserved beside it as
+`master_soul_reaper_figure_2026-12-09.png` with its own fit record; it stays in the tree, non-conforming and
+not withdrawn, per main's ruling.
+
+**One component removed, as a named exception.** The sheet came back with a detached shard of red-black ribbon,
+396 px at box [786,412,817,445] on the raw, joined to nothing. `clean_master_specks.py --weapon-alone` removes
+every component other than the weapon's main one and prints each removal; here that was one component, 153 px
+at [364,270,383,290] on the prepped frame, which is the same shard at the 0.62166 scale. Nothing inside the
+weapon's component changed: the diff is 153 px, all of them that component, all to alpha 0. Confirmed by eye
+before delivery on a 5x crop of the master and a 3x crop of the raw: a sliver floating in white, not part of
+the ribbon it resembles. The flag is a named exception for weapon-alone masters, not a rule, because a design
+with an intentional floating element would lose it silently; the printed list and the look are what make it
+safe.
+
+**The keying rule changed on this sheet.** The fit's white-ground ramp started at luminance 250, and this raw's
+border ring carries a pixel at 247, so the fit measured a subject box reaching row 0 and column 0 and refused a
+clean raw as clipped. The ramp now starts at the gate's own ink rule, smallest channel under 245, so the fit and
+the gate agree on the subject. Verified: under the old ramp this raw gave a box of 0-1523 x 0-1596, under the new
+one 240-1385 x 17-1586, which is the gate's box. doom_axe is unaffected, because its raw carries a real alpha
+channel and never used the ramp.
+
+**Two things for the family's record.** The reference cannot calibrate this family either: its ground median is
+241, below the ink rule's 245, so its white-ground box is a lower bound, it is cropped inside its own frame with
+the weapon reaching row 0 and the last row, and its own chord refuses at 31 degrees, past the 25 degree limit.
+That is the second family reference in a row that is a cropped sheet. The pattern to carry: **the family
+references are cropped illustrations and the masters are now composed better than the sheets they came from**, so
+a master will always look more generous at the edges than its reference, and that is not drift.
+
+**Style departure, stated and not fixed.** The blade is deeper, with scalloped inner hooks, against the
+reference's slimmer barbed sweep. This sits beside doom_axe's flame rise of 1.7 times the reference's
+proportional rise as a departure the next reader should not rediscover.

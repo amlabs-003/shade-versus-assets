@@ -14,6 +14,17 @@ wins and the model is corrected, never the other way round.
 
 Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper.md`.
 
+## The family's master
+
+`NERO/weapons/soul_reaper/master_soul_reaper.png`, 760 x 1024, from `paste_637d6bc9` prepared by
+`prep_weapon_master.py`: the weapon alone on white ground, canvas from the weapon's own box, 24 px margins, 976 px
+of subject height. Gate: PASS, handedness on the right, the declared side. The numbers, the removed shard and the
+two record notes are in `docs/MASTER_READS.md`, "Weapon-alone master: soul_reaper".
+
+The accepted figure portrait that preceded it stays in the tree as `master_soul_reaper_figure_2026-12-09.png`,
+non-conforming and not withdrawn. It is the sheet main ruled on at 15:55 on 2026-12-09: blade correct, haft wrong,
+kept as the record of what twelve draws produced.
+
 ## What the reference shows, read off the image
 
 - One scythe, whole, on a plain light ground, no figure and no aura.

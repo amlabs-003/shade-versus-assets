@@ -1,16 +1,62 @@
 {
   "family": "soul_reaper",
-  "raw": "NERO/raws/soul_reaper/MASTER/pair_session3/01_raw.png",
+  "raw": "NERO/raws/soul_reaper/MASTER/paste_637d6bc9/01_raw_rgba.png",
   "master": "NERO/weapons/soul_reaper/master_soul_reaper.png",
-  "scale": 0.58647,
-  "body_height_px": 751,
-  "convention_body_height_px": 804,
+  "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
+  "scale": 0.621656,
+  "canvas": [
+    760,
+    1024
+  ],
+  "canvas_aspect": 0.74219,
+  "raw_box_aspect": 0.72994,
+  "long_edge_px": 1024,
   "margin_required_px": 24,
   "margins": {
-    "left": 189,
-    "right": 51,
-    "top": 31,
-    "bottom": 55
+    "left": 24,
+    "right": 24,
+    "top": 24,
+    "bottom": 24
   },
-  "fit": "scaled down from the 804 px convention (scale 0.61367) to body height 751 px to keep the whole weapon with 24 px margin"
+  "raw_box": [
+    240,
+    17,
+    1385,
+    1586
+  ],
+  "raw_size": [
+    1600,
+    1600
+  ],
+  "subject_px": [
+    712,
+    976
+  ],
+  "clean": {
+    "tool": "NERO/tools/clean_master_specks.py --weapon-alone (named exception, main ruling 2026-12-09)",
+    "removed_count": 1,
+    "removed_px": 153,
+    "removed_boxes": [
+      [
+        364,
+        270,
+        383,
+        290
+      ]
+    ],
+    "raw_equivalent": "396 px at [786,412,817,445] of the 1600 raw, scaled by 0.62166",
+    "weapon_component_pixels_changed": 0,
+    "visual_check": "looked at the 5x crop of the master and the 3x crop of the raw: a detached red-black sliver in white, joined to nothing, not part of the ribbon it resembles"
+  },
+  "margins_after_clean": {
+    "left": 24,
+    "right": 24,
+    "top": 24,
+    "bottom": 24
+  },
+  "subject_px_after_clean": [
+    712,
+    976
+  ],
+  "sha256_after_clean": "4b423127fd5e7034"
 }

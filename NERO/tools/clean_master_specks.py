@@ -35,6 +35,14 @@ _ap.add_argument("master")
 _ap.add_argument("--out", default=None, help="default: overwrite the master in place")
 _ap.add_argument("--floor", type=int, default=200, help="the second-object floor, in pixels")
 _ap.add_argument("--json", action="store_true")
+_ap.add_argument("--weapon-alone", action="store_true",
+                 help="NAMED EXCEPTION, weapon-alone masters only: remove every component other than the "
+                      "weapon's main one, whatever its size. Main's ruling of 2026-12-09: on a weapon-alone "
+                      "master the weapon is one connected object, so a component that is not it is debris. "
+                      "It prints every removal with its box and size, and it is safe only because a person "
+                      "then looks at the raw and confirms each removed piece is not part of the design. It is "
+                      "not a general rule: a design with an intentional floating element would lose it "
+                      "silently, so do not use it without that look.")
 _args = _ap.parse_args()
 
 a = np.array(Image.open(_args.master).convert("RGBA"))
@@ -65,8 +73,12 @@ for y in range(H):
 if not sizes:
     sys.exit("clean_master_specks: no ink on %s" % _args.master)
 main = max(sizes, key=lambda k: sizes[k])
-removed = [k for k, n in sizes.items() if k != main and n < _args.floor]
-kept_small = [k for k, n in sizes.items() if k != main and n >= _args.floor]
+if _args.weapon_alone:
+    removed = [k for k in sizes if k != main]
+    kept_small = []
+else:
+    removed = [k for k, n in sizes.items() if k != main and n < _args.floor]
+    kept_small = [k for k, n in sizes.items() if k != main and n >= _args.floor]
 
 boxes = []
 for k in removed:
@@ -80,7 +92,7 @@ Image.fromarray(a, "RGBA").save(out)
 report = dict(master=_args.master, out=out, components=len(sizes),
               main_component_px=int(sizes[main]), floor_px=_args.floor,
               removed_count=len(removed), removed_px=int(sum(sizes[k] for k in removed)),
-              removed=boxes, kept_above_floor=kept_small,
+              removed=boxes, kept_above_floor=kept_small, weapon_alone=bool(_args.weapon_alone),
               main_component_touched=False)
 print("clean: %d component(s), weapon %d px; removed %d speck(s), %d px, largest %d px; "
       "the weapon's own component was not edited"

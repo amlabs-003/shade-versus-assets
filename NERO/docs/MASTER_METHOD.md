@@ -750,6 +750,26 @@ The rule is the one already in this document, applied to colour: a check compare
 image, never to a ratio carried over from another drawing. A tolerance tuned to draw 2 would have made draw 3 pass
 and told nobody that the band had stopped being the reference's band.
 
+## A weapon-alone master is one connected object, and removing anything else is a named exception
+
+On a weapon-alone master the weapon is one connected component. So a second component on the sheet is either debris
+or a defect in the drawing, and the second-object floor does not settle which: soul_reaper's came back with a
+detached 396 px shard of ribbon at box [786,412,817,445], above the 200 px floor, joined to nothing. `master_check`
+was right to call it a second object and fail the sheet for it.
+
+Main's ruling of 2026-12-09: remove every component other than the weapon's main one, list each removal with its box
+and its size, and confirm the result by eye against the raw before delivering. On that sheet it was one component,
+153 px on the prepped frame, and nothing inside the weapon's component changed.
+
+This is a named exception, not the rule "keep the largest component". A design with an intentional floating element
+would lose it silently under that rule, and nothing in the gate would say so. What makes the exception safe is the
+printed list and the look, both of which are required every time it is used: `clean_master_specks.py
+--weapon-alone` prints every removal, and its docstring says why it must not be generalised.
+
+Related, because it bit the same sheet: a white-ground key has to agree with the gate's ink rule. The fit keyed from
+luminance 250 and soul_reaper's border ring carries a pixel at 247, so a clean raw measured as clipped. The key now
+starts at the gate's own rule, smallest channel under 245.
+
 ## A rule that names its own exemptions and prints them every run cannot quietly grow a third one
 
 The same idea arrived twice in one afternoon from two different problems, so it is written once here.

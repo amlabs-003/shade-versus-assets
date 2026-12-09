@@ -53,8 +53,13 @@ def load(path):
         return a[:, :, :3], a[:, :, 3]
     rgb = im.convert("RGB")
     arr = np.array(rgb).astype(np.int16)
-    L = arr.mean(axis=2)
-    alpha = np.clip((250.0 - L) / (250.0 - 238.0) * 255.0, 0, 255).astype(np.uint8)
+    # Key on the gate's own ink rule: a pixel is ink when its smallest channel is under 245. A luminance
+    # ramp from 250 was picking up single-pixel noise on the white ground (soul_reaper's border ring carries
+    # a 247), which reported a whole-weapon subject box reaching row 0 and made a clean raw look clipped.
+    # The min channel is what the gate already measures boxes with, so the fit and the gate agree on the
+    # subject rather than disagreeing by a few pixels of haze.
+    mn = arr.min(axis=2)
+    alpha = np.clip((245.0 - mn) / (245.0 - 232.0) * 255.0, 0, 255).astype(np.uint8)
     return np.array(rgb), alpha
 
 

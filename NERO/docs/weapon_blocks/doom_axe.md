@@ -122,8 +122,11 @@ Withdrawn at main's ruling, not deleted and not hidden. The three numbers that d
    85 px right of its haft with the pointed back wing on the left, and the reference's back wing is on the
    right. The accepted declaration is left. Crops: the audit pair sent to main, 2026-12-09.
 
-What this sheet is instead: a character portrait that contains the weapon. The accepted soul_reaper master is
-also a full figure holding its weapon, so a figure in a weapon master is normal; the difference is scale.
+What this sheet is instead: a character portrait that contains the weapon. When this was written the accepted
+soul_reaper master was also a full figure holding its weapon, so a figure in a weapon master was normal; the
+difference was scale. That has since been superseded: soul_reaper's master is now a weapon-alone sheet
+(`docs/MASTER_READS.md`, "Weapon-alone master: soul_reaper"), and the figure portrait it replaced is kept in the
+tree as `master_soul_reaper_figure_2026-12-09.png`.
 There the blade runs most of the right half and the weapon is the subject; here the head is a fifth of the
 frame with the figure as the subject. A weapon master at this size cannot carry a band at 19 percent.
 
