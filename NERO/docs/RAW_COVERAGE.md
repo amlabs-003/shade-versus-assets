@@ -27,6 +27,11 @@ Three tiers, because "rebuildable" is not one thing:
 | shadow_blade | IDLE | 6 | 6 | A | `NERO/weapons/shadow_blade/raw/` |
 | shadow_blade | SPECIAL_ATTACK | 10 | 10 | A | `NERO/weapons/shadow_blade/raw/` |
 | shadow_blade | WALK | 8 | 8 | A | `NERO/weapons/shadow_blade/raw/` |
+| shadow_blade | ATTACK_1 | 6 | 6 | A | `NERO/weapons/shadow_blade/raw/` |
+| shadow_blade | ATTACK_2 | 8 | 8 | A | `NERO/weapons/shadow_blade/raw/` |
+| shadow_blade | RUN | 8 | 8 | A | `NERO/weapons/shadow_blade/raw/` |
+| shadow_blade | HIT | 3 | 3 | A | `NERO/weapons/shadow_blade/raw/` |
+| shadow_blade | BLOCK | 4 | 4 | A | `NERO/weapons/shadow_blade/raw/` |
 | twin_fangs | RUN | 8 | 8 | A | `NERO/weapons/twin_fangs/raw/` |
 | void_spear | ATTACK_1 | 6 | 6 | A | `NERO/raws/void_spear/ATTACK_1/` |
 | void_spear | ATTACK_2 | 8 | 8 | A | `NERO/raws/void_spear/ATTACK_2/` |
@@ -55,9 +60,11 @@ Three tiers, because "rebuildable" is not one thing:
 | soul_reaper | DEATH | 6 | 0 | **B** | none |
 | soul_reaper | VICTORY | 6 | 0 | **B** | none |
 
-32 rows, 206 frames. Tier A is 18 rows and 120 frames; tier B is 14 rows and 86 frames with no raw
-at all. There are 155 raw files in the tree, of which 126 belong to a row counted above and the
-remaining 29 belong to shadow_blade rows drawn but not yet shipped.
+37 rows, 235 frames, after five shadow_blade rows were assembled from raws that were drawn and never
+built. Tier A is 23 rows and 149 frames; tier B is 14 rows and 86 frames with no raw at all. All 155
+raw files in the tree now belong to a shipped row: the 29 that had no sheet (shadow_blade ATTACK_1,
+ATTACK_2, RUN, HIT and BLOCK) are those five rows. Against the brief's 640 frames that is 36.7
+percent, up from 32.2, at zero image cost.
 
 ## What this costs
 
@@ -96,8 +103,9 @@ sheet is not a second row of the library: it is a previous attempt at the same r
 inflates completion by 1.9 points of the brief. For "what has ever been drawn", 218 is the number.
 
 Confirmed by row name, which is what the earlier inference was missing. The 29 shadow_blade raw
-files that belong to no shipped row are five animations with no sheet at all: ATTACK_1 6, ATTACK_2 8,
-RUN 8, HIT 3, BLOCK 4. They contribute nothing to either total. The whole 12 frame gap is the two
+files that belonged to no shipped row were five animations with no sheet at all: ATTACK_1 6,
+ATTACK_2 8, RUN 8, HIT 3, BLOCK 4. They contributed nothing to either total then; all five are
+assembled as of 70a7f518 and are counted now. The whole 12 frame gap in the earlier audit was the two
 doom_axe IDLE sheets above.
 
 **Rule that follows: a row is rebuildable only from the raw set matching its sheet version.** For

@@ -26,13 +26,13 @@ tier, which is what keeps the family recognisable.
 | animation | frames | status | gate set |
 |---|---|---|---|
 | `IDLE` | 6 | drawn 2026-12-09, PROVISIONAL FAIL at hips 21.7 against a 4.82 limit | clip, scale, blob, aligned band |
-| `WALK` | 8 | delivered | feet on baseline y=968 (+/-2), subject coverage 0.12-0.40, silhouette inside canvas |
-| `RUN` | 8 | drawn, raw only (not delivered) |  |
-| `BLOCK` | 4 | drawn, raw only (not delivered) |  |
-| `HIT` | 3 | drawn, raw only (not delivered) |  |
-| `ATTACK_1` | 6 | drawn, raw only (not delivered) |  |
-| `ATTACK_2` | 8 | drawn, raw only (not delivered) |  |
-| `SPECIAL_ATTACK` | 10 | drawn, raw only (not delivered) |  |
+| `WALK` | 8 | re-pasted from its raws 2026-12-09: the shipped paste was clipped at the left edge, widest cell now 771 against the 984 budget, clip gate zero | clip, scale, blob, aligned band |
+| `RUN` | 8 | sheet built 2026-12-09 from raws drawn earlier, widest cell 825, clip gate zero, unjudged on the instrument and unjudged for repetition | clip, scale, blob |
+| `BLOCK` | 4 | sheet built 2026-12-09 from raws drawn earlier, widest cell 730, clip gate zero, unjudged on the instrument and unjudged for repetition | clip, scale, blob |
+| `HIT` | 3 | sheet built 2026-12-09 from raws drawn earlier, widest cell 700, clip gate zero, unjudged on the instrument and unjudged for repetition | clip, scale, blob |
+| `ATTACK_1` | 6 | sheet built 2026-12-09 from raws drawn earlier, widest cell 829, clip gate zero, unjudged on the instrument and unjudged for repetition | clip, scale, blob |
+| `ATTACK_2` | 8 | sheet built 2026-12-09 from raws drawn earlier, widest cell 839, clip gate zero, unjudged on the instrument and unjudged for repetition. The eight frames read closer to each other on the strip than ATTACK_1's six, and a step measure cannot detect that: repetition is the one failure no limit here catches | clip, scale, blob |
+| `SPECIAL_ATTACK` | 10 | sheet built 2026-12-09, f06 and f08 rebuilt from their unkeyed renders, verdict provisional pending the re-paste | clip, scale, blob, aligned band |
 | `JUMP` | 6 | planned |  |
 | `FALL` | 4 | planned |  |
 | `GET_UP` | 5 | planned |  |
