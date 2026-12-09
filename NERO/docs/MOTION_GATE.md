@@ -911,3 +911,26 @@ are now marked `superseded`, with the ruling date, the reason and a note that th
 Nothing was deleted. A record of a delivery that was later rejected is worth keeping, and a record that silently
 disappears is how a later session concludes the row was never drawn. shadow_blade BLOCK has no delivered record
 in the file at all, so there was nothing to mark there.
+
+
+## 2026-12-09 06:30 - soul_reaper BLOCK leaves the redraw queue: it is derived now, not drawn
+
+The six-row queue in this record listed soul_reaper BLOCK for its foot slide. That row has since been rebuilt
+by the drawing lane as a derived row: one drawn frame, the other three cells resampled from it by
+NERO/tools/derive_held_row.py, uniform whole-layer scale per axis, vertical anchored on the sole line. The
+reason it was rebuilt is that three drawn attempts could not hold a stance: the model treats every frame as a
+new pose and alternated the scythe up behind the shoulder in frames 1 and 3 with the weapon low across the
+body in frames 2 and 4.
+
+It is not a redraw any more. v01 passes every check the instrument can make: hips 1.0 px against 27.1, legs 1.7
+against 27.1, hips reversals 0 against 1, foot slide 7.7 against 13.0, contact band centroid within 0.9 px
+across the row. The main agent read the strip on 2026-12-09 and accepted it.
+
+The queue is therefore five rows, not six: doom_axe IDLE v01, shadow_blade BLOCK, shadow_blade IDLE,
+soul_reaper VICTORY, void_spear RUN.
+
+The pack record is a new line in NERO/manifests/rows.jsonl dated 2026-12-09 carrying a `supersedes` field that
+names the 2026-12-08 delivery at the same sheet path. The old line is kept, and it points at the new one, so a
+reader cannot take the delivery as the current state of the row. One open question is recorded there: the
+delivered v01 peak is 0.970 / 1.020 and the 0.955 / 1.030 peak is a candidate rendered beside it and awaiting
+the main agent's choice.
