@@ -24,7 +24,12 @@ whether it can carry a specific weapon on its own.
    the frame gate does not catch it because it checks components and placement rather than the canvas edge.
    This is the check that was missing on the first two soul_reaper block tests; it now sits here so it is
    not missed again on any family.
-5. Inspect at full size, and read the whole weapon at 12x crown to ferrule rather than the blade alone.
+5. Inspect at full size, then read every region of the weapon at 12x, not the blade alone. The regions are:
+   the crown and its spikes and counter-blades, the blade's spine, the haft over its whole length (both its
+   finish and anything mounted on it), the ferrule, the chains and every charm on them, and the grip where
+   the hands meet the haft. Twice on soul_reaper a defect sat in a region the read skipped, once cream-gold
+   veining on the lower haft and once a row of barbs mounted on the haft instead of the spine, so the list is
+   the check rather than the blade.
 6. Compare against the family reference under `NERO/reference/weapons/` at full size, and answer
    four questions yes or no, each with what differs:
 
