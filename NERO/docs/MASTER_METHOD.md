@@ -1324,6 +1324,13 @@ The rule is enforced on both sides, and a refusal that cannot fire is not an enf
   frame, do not paste it". Before this, the paste clamped the top into the margin and let the content hang below the
   ground line, which is how six delivered cells came to sit at 949 to 964 px with their tops pinned at row 21.
 
+The bill this produced on the delivered library is recorded rather than remembered:
+`NERO/manifests/content_ceiling_2026-12-10.json` carries every cell's box, its height, its verdict and the
+instrument that measured it, so a disagreement is settled by rerunning the measurement rather than by quoting a
+message. On the 44 delivered v01 sheets, 272 cells, four are over (void_spear FALL cells 2 and 3 at 964 and 960,
+JUMP cell 1 at 955, HIT cell 3 at 950) and three sit at the line at 948 and 949. The instrument reads about a pixel
+tighter than the raw records, so a 949 is at the line rather than over it and is not in the bill.
+
 What it does not do: it bounds the content box, not the composition. A frame inside the ceiling can still be badly
 composed, and the finding that a margin is a number while a pose is a shape still stands ("A stated margin buys
 clearance from the floor, and does not compose"). The ceiling is the floor under the paste, and nothing more.
