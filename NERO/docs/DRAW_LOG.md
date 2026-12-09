@@ -57,6 +57,19 @@ at frame 4. The canvas held at 1600x1600 across all six, where prompt-only had w
 tall portrait. Cost: about 2.2 minutes a frame against 1.5 prompt-only, because the first fill after an
 attachment comes back short (~1100 characters) and has to be cleared and refilled once.
 
+**Two attempts at void_spear RUN, both recorded, neither promoted.** Frame 1 was redrawn with frame 2
+attached, because frame 1 was the only cell drawn without a reference and sat smaller in its canvas than the
+other seven. It came back at figure box y 195 to 1514 against y 48 to 1548 for the referenced frames, so the
+mismatch narrowed and did not close. Frame 8 was then redrawn against that new frame 1, asking for the step
+before frame 1: it is not a duplicate of frame 1, but its spear is carried up where frame 1 carries it low, so
+it sits further from the loop point than the existing frame 8 does.
+
+Both alternates are kept at `NERO/raws/void_spear/RUN/01b_raw.*` and `08b_raw.*` and are not part of the row.
+The row as drawn stands at 01, 02 to 07, 08, with the loop seam recorded. Two things this run taught, worth
+keeping: the reference method explains defects by what it does not carry, and this is the third time it has,
+and a scale mismatch between cells is caught by measuring the figure box rather than by eye on a strip. It is
+also a thing assembly can normalise per cell, which is cheaper than asking the model again.
+
 **void_spear RUN does not close its loop.** Eight frames drawn on the reference method, frame 1 prompt-only
 and 2 to 8 with frame 1 attached. The rule for this row is that the last frame lands where the first sits, and
 it does not: frame 8 is a different phase of the run from frame 1, with the spear at a different angle and the
