@@ -221,4 +221,4 @@ box, so there is no prepped frame and no family slot. The raw stays as drawn and
 | form | view | placed raw | prompt | state |
 | --- | --- | --- | --- | --- |
 | base | profile | `NERO/raws/forms/base_side/paste_e32e10b6/01_raw.webp` | `base_side.txt` at `5ecec863` | **placed as the side form, Main's ruling 2026-12-09**; draw 2 of 3; draws 1 and 3 not placed |
-| base | front | not placed | `base.txt` at `09a80060` | draws 1 and 3 read at `061f9126` and `3a1d13fc`; draw 4 at `NERO/raws/forms/base/paste_c1e0121a/01_raw.webp` puts the rim on the stated side, and is not placed because it arrived rendered where the side sheet is flat |
+| base | front | `NERO/raws/forms/base/paste_c1e0121a/01_raw.webp` | `base.txt` at `09a80060` | **placed as the front form, Main's ruling 2026-12-09**; draw 4 of 4; carries two recorded differences beside it, not defects: fan 0.572 of body height, kept as drawn because no approved front sheet carries shorter spikes, and a rendered finish where the side sheet is flat, deliberate and unresolved |

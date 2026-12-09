@@ -1064,3 +1064,38 @@ opposite sides of a front-facing figure. Nothing else in the prompt moved.
    first two are block questions and belong to foundation; the third is a sentence the prompt does not have. On the
    strength of the rim alone this is the best front draw so far, and I would not place it until the finish question is
    settled, because placing it fixes a rendered front sheet against a flat side sheet.
+
+## Placement: the NERO Base Form character sheet is draw 4
+
+Main ruled on 2026-12-09 that the front form stops at four draws and that draw 4 is the front sheet. Recorded here so
+the close is not a conversation anyone has to remember.
+
+**Placed: draw 4.** Raw `NERO/raws/forms/base/paste_c1e0121a/01_raw.webp`, 1600x1600, 223624 bytes, sha256
+`0ef61fb5c2c26b20ef6dd100308484c55e6f2e295bc77a35bbed6b2ad02c02f2`, drawn from `NERO/prompts/forms/base.txt` at
+`09a80060`, page `https://www.meta.ai/prompt/87ee060b-ddd7-4431-9a6c-c7b7588610d3`. It is the best of the four on the
+things that were asked for: the rim is red on the viewer's left and violet on the viewer's right at the silhouette on
+both edges, the legs separate by 14.12 and 13.79 percent of figure height against a 5 percent floor, both hands are
+empty and plated, there is no ground line, and the margins are 250, 371, 23 and 35 px, the best top of the four.
+
+**Two differences recorded beside the sheet, not as defects.**
+
+1. **The fan stays as drawn.** The widest ink extent in the top 30 percent of the figure is 881 px, 0.572 of body
+   height, against draw 1's 0.482. There is no approved front sheet with the shorter spikes, so 0.572 is not a
+   regression from anything the user signed off; it is the only front sheet he will have seen. Main ruled on
+   2026-12-09 that it stays, and that if he wants the spikes shorter he will say so, which settles it by his eye on a
+   picture rather than by a number in a block. No spike length has been added to the block.
+2. **The finish is deliberate and unresolved.** The mid-tone share of the figure is 0.237, against draw 3's 0.193 and
+   draw 1's 0.148, with speculars along the plate edges: this sheet is rendered where the side sheet is flat. Main
+   ruled on 2026-12-09 that this is not a defect and that no flat-light clause is to be added to `base.txt`, because
+   the front sheet is the character master and the reference every frame is judged against while the side sheet is the
+   cut-out, and the two are different jobs that do not need the same light. If a later decision needs them to match,
+   that is when the clause gets written, with a reason.
+
+**Also on the record.** The gold web reads 15,885 warm pixels against draw 3's 22,993 and draw 1's 9,164, and the gold
+sentence is byte-identical across all three draws, so the heat is draw-to-draw spread rather than a sentence landing.
+The sheet is placed by record and not by prep: a form sheet has no object box, so there is no prepped frame, no family
+slot and no manifest row, and the raw stays as drawn.
+
+**Where the form work stands.** Both base form sheets are placed: the profile at draw 2 from `5ecec863`, the front at
+draw 4 from `09a80060`. The five-frame twin_fangs test is unspent and now unblocked, and it is not started until Main
+asks for it.
