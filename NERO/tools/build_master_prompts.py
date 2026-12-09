@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Write one weapon-master prompt per family: the weapon alone on white ground.
+
+Why this exists, and what it is not
+-----------------------------------
+A showcase frame is a figure holding the weapon, and that is what a showcase frame is for, so those prompts keep
+describing a figure. What went wrong until 2026-12-09 is that the showcase prompt was also used to produce the
+master, so the master inherited the figure and every measure written against a weapon-alone reference was then
+applied to a portrait: four doom_axe draws failed four different ways, all of them where the weapon met the body.
+
+The fix is a split, not a strip. Same block, two renderings:
+
+  prompts/frames/<fam>/       the figure and the weapon together, judged against the master for the weapon
+  prompts/weapon_showcase/    the figure holding the weapon, the showcase pose
+  prompts/masters/master_<fam>.txt   this file: the weapon by itself, which is what a master is
+
+So a master prompt carries the weapon's own clauses and nothing that puts a body in the frame: no grip sentence,
+no hands, no arm, no figure, no portrait, and a canvas clause written for one object rather than for a figure.
+
+Read-back, before the draw rather than after it
+-----------------------------------------------
+`figure_words(text)` returns every rendering word in the prompt that names a body, and the builder refuses to
+write a prompt that has one. It is the check main ordered after four draws were spent learning this. The object's
+own description is exempt by construction, not by a loophole: a gauntlet is described as a gauntlet with a closed
+knuckled hand in it, and that is the object, while a sentence telling the renderer to put a hand in the frame is
+the defect. So the check runs over the clauses this builder composes for rendering, and the block's own text is
+passed in with the object paragraph marked exempt.
+
+Run:  python3 NERO/tools/build_master_prompts.py [family ...]
+      python3 NERO/tools/build_master_prompts.py --check-only
+"""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import weapon_model as WM
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+OUT = os.path.join(ROOT, "NERO", "prompts", "masters")
+
+# Rendering words that put a body in the frame. Word-boundary matched, and the weapon's own class words are
+# removed first: a "two-handed" axe is a class of weapon, not an instruction to draw two hands.
+BODY_WORDS = (r"\b(figure|figures|character|characters|portrait|portraits|hands?|arms?|wearing|wears|"
+              r"held|holds?|holding|grips?|gripped|wields?|wielding|body|torso|shoulders?|forearms?|"
+              r"fists?|knuckles?)\b")
+CLASS_EXEMPT = (r"two-handed", r"handle", r"handful", r"armou?red", r"armed", r"armour")
+
+
+def _strip_class_words(text):
+    out = text
+    for pat in CLASS_EXEMPT:
+        out = re.sub(pat, " ", out, flags=re.I)
+    return out
+
+
+def figure_words(text):
+    """Every rendering word in `text` that names a body, in the order they appear."""
+    return sorted({m.group(1).lower() for m in re.finditer(BODY_WORDS, _strip_class_words(text), re.I)})
+
+
+def master_canvas():
+    """The canvas clause for one object, which is why it is not canvas_clause()."""
+    return ("Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is "
+            "inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a "
+            "draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the "
+            "image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object.")
+
+
+def master_composition():
+    """The composition clause: what the sheet is, stated as a place rather than as a size."""
+    return ("Composition: the weapon alone on a clean pure white studio background, upright and centred, composed "
+            "the way its reference sheet is composed, with the whole weapon and its flame inside the frame. The "
+            "sheet is the weapon by itself: one object, white ground on all four sides, and nothing else in the "
+            "image.")
+
+
+def master_prohibition():
+    """The negative sentence. Exempt from figure_words by name: it names the words it forbids."""
+    return ("Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.")
+
+
+def render(fam):
+    """The whole master prompt for one family, as (text, clauses the check reads)."""
+    fam_obj = WM.FAMILIES.get(fam)
+    if not fam_obj:
+        raise SystemExit("build_master_prompts: no weapon_model entry for %r" % fam)
+    obj = "Weapon: %s. %s" % (WM.identity(fam), WM.finish(fam))
+    glow = "Glow and colour: %s." % WM.glow(fam)
+    negs = WM.negatives(fam)
+    neg = ("Never: %s." % "; ".join(negs)) if negs else ""
+    side = WM.handedness_clause(fam)
+    clauses = [master_composition(), master_canvas(), side, neg]
+    text = "\n\n".join(x for x in [
+        "NERO weapon master, one weapon only: %s" % WM.identity(fam),
+        obj,
+        glow,
+        master_composition(),
+        master_canvas(),
+        master_prohibition(),
+        ("Side: %s" % side) if side else "",
+        neg,
+        "One weapon, one rendering, one object in the frame.",
+    ] if x)
+    return text + "\n", clauses
+
+
+def main(argv):
+    check_only = "--check-only" in argv
+    fams = [a for a in argv if not a.startswith("-")] or sorted(WM.FAMILIES)
+    if not os.path.isdir(OUT) and not check_only:
+        os.makedirs(OUT)
+    written = 0
+    for fam in fams:
+        text, clauses = render(fam)
+        bad = figure_words("\n".join(clauses))
+        if bad:
+            raise SystemExit("MASTER PROMPT REFUSED for %s: the rendering clauses name %s. A master is the weapon "
+                             "alone; a prompt that asks for a body is the defect that cost four draws."
+                             % (fam, ", ".join(bad)))
+        # the object paragraph is the weapon's own description and is exempt by name, so the whole-prompt read-back
+        # reports what it finds there instead of failing on it
+        obj_only = figure_words(text) and [w for w in figure_words(text) if w in ("hands", "hand", "arm", "arms",
+                                                                                  "forearm", "forearms", "fist",
+                                                                                  "fists", "knuckle", "knuckles")]
+        p = os.path.join(OUT, "master_%s.txt" % fam)
+        if not check_only:
+            with open(p, "w") as fh:
+                fh.write(text)
+            written += 1
+        print("%-12s %4d chars  object-description body words (exempt): %s"
+              % (fam, len(text), ", ".join(obj_only) if obj_only else "none"))
+    if not check_only:
+        print("wrote %d master prompt(s) to NERO/prompts/masters/" % written)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

@@ -114,6 +114,9 @@ CRESCENT = {"doom_axe"}
 # draw whose diagonal haft put the chord 31 degrees off vertical, inside the limit, and returned a confident
 # 268.5 px on the wrong axis. A refusal is visible and a confident wrong number is not, so the limit is the
 # reference's own angle plus a third of it, and a haft that is not upright is refused rather than answered.
+# Untested between 21 and 31 degrees, and left that way on purpose: no sheet on disk sits in that band, and
+# drawing one to exercise the limit would be manufacturing the case rather than finding it. The first real
+# draw that lands in the band is the test.
 CHORD_MAX_TILT = 25.0
 MIN_BULGE_OFFSET = 8.0
 # A band is a stroke, and a mass is not. Measured on the two sheets where both masks can read: the painted

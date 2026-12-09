@@ -143,6 +143,11 @@ axe centred, the whole head and the whole haft and the flame inside the frame wi
 hands, no arm holding it. Ruled 2026-12-09 for every family, after four doom_axe draws failed four different ways
 and every one of them was where the weapon met the body.
 
-A prompt that describes a figure for this master is a prompt error, not a judgement call. The gameplay frames carry
+The master is drawn from its own prompt, `NERO/prompts/masters/master_doom_axe.txt`, written by
+`build_master_prompts.py` from this same block: the weapon's own clauses only, no grip sentence, no hands, no arm,
+and a canvas clause written for one object. The showcase prompts keep their figure, because a showcase frame is a
+figure holding the weapon; what went wrong was one prompt doing both jobs.
+
+A prompt that asks for a figure for this master is a prompt error, not a judgement call. The gameplay frames carry
 the figure and are judged against this master for the weapon, which is the only sheet where the weapon is the
 subject.

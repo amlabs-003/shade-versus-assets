@@ -676,9 +676,16 @@ inconsistency is why four doom_axe draws failed four different ways, every one o
 body.
 
 So a weapon master is the weapon alone on a clean white ground, composed the way its reference sheet is composed.
-No figure, no hands, no arm, no portrait with a weapon in it. A prompt that describes a figure for a weapon master
+No figure, no hands, no arm, no portrait with a weapon in it. A prompt that asks for a figure for a weapon master
 is a prompt error, not a judgement call, and it is caught by reading the prompt back before the draw rather than by
 judging the frame afterwards.
+
+The fix is a split, not a strip. A showcase frame is a figure holding the weapon and those prompts keep describing a
+figure, because that is what a showcase frame is for. What was wrong is that the showcase prompt also produced the
+master, so the master inherited the figure. Same block, three renderings: `prompts/frames/` for the figure and the
+weapon together, `prompts/weapon_showcase/` for the showcase pose, and `prompts/masters/master_<fam>.txt` for the
+weapon by itself, which is the only one a master is drawn from. `build_master_prompts.py` writes the third and
+refuses to write one whose rendering clauses name a body.
 
 This also settles what a frame master is not. A gameplay frame carries the figure and the weapon together and is
 judged against its weapon master for the weapon and against its row master for the figure; the two jobs were being
