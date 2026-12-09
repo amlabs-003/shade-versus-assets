@@ -80,6 +80,18 @@ def master_prohibition():
     return ("Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.")
 
 
+# The band's colour, measured against the reference and not against the last draw. The doom_axe draws came out
+# with a band whose red channel sat near 220 where the reference's sits near 189, and the gate's white predicate
+# then cut the band into pieces: the reference keeps 91% of its band as one component, draw 3 kept 57% as seven
+# pieces of 200 px or more. Added by the draw lane on 2026-12-09 with those numbers, in a table so a regenerate
+# cannot drop it silently.
+BAND_COLOUR = {
+    "doom_axe": ("The crescent's outer edge is one continuous cream-white-cyan band: pale cyan cream and never "
+                 "white-hot, its red channel well below white, near 189 of 255 as on the reference sheet, so the "
+                 "band reads as one unbroken band and never as a fringe of separate scallops."),
+}
+
+
 def render(fam):
     """The whole master prompt for one family, as (text, clauses the check reads)."""
     fam_obj = WM.FAMILIES.get(fam)
@@ -98,6 +110,7 @@ def render(fam):
         "NERO weapon master, one weapon only: %s" % WM.identity(fam),
         obj,
         glow,
+        BAND_COLOUR.get(fam, ""),
         master_composition(),
         master_canvas(),
         master_prohibition(),

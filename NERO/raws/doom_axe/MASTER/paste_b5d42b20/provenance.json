@@ -1,0 +1,33 @@
+{
+ "family": "doom_axe",
+ "kind": "weapon_master_draw_under_review",
+ "drawn_at": "2026-12-09T15:56 EET",
+ "route": "meta.ai Muse, config-h, fresh page load, one ClipboardEvent paste, in-page SHA-1 verified before one click on Send",
+ "page": "https://www.meta.ai/prompt/2c4f9044-e398-479a-bf1a-e56d9cf5c943",
+ "prompt": {
+  "path": "NERO/prompts/masters/master_doom_axe.txt",
+  "builder": "NERO/tools/build_master_prompts.py",
+  "chars_flat": 3209,
+  "sha1_flat": "b5d42b2007d0b05a46ea8ea84496d2e624962d81",
+  "band_colour_clause": "added by the draw lane from the measured drift: reference band mean red 189 against 220 in draws 1-4"
+ },
+ "read_back": "no body word in any rendering clause; figure, character, body, hands, arm, portrait appear only in the Never: prohibition",
+ "raw": {
+  "file": "01_raw.webp",
+  "bytes": 258562,
+  "sha256": "7249f836b113187e3c9eb480b5139ac662dd2ff1921900b1dd76df61e24a4c57",
+  "mime": "image/webp",
+  "size": [
+   1600,
+   1600
+  ]
+ },
+ "composer_readback": {
+  "expLen": 3209,
+  "gotLen": 3209,
+  "identical": true,
+  "gotSha1": "b5d42b2007d0b05a46ea8ea84496d2e624962d81",
+  "shaMatch": true
+ },
+ "alpha_key": "white-keyed at min channel >= 245"
+}
