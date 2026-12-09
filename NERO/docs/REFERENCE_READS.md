@@ -300,3 +300,31 @@ of the plate, so nothing here is a backdrop-free weapon crop.
 
 What the two sheets share is the chain and a dark palette. They are not two views of one weapon.
 
+## soul_reaper spine, corrected 2026-12-09 from the fifth block test
+
+The earlier read, and the block written from it, said the spine is "a dense row of small backward-swept
+teeth, roughly eighteen to twenty of them, with three or four longer spikes near the blade root". That is
+wrong, and the fifth draw is what showed it: the block turned the number into a regular even comb of about
+29 teeth.
+
+Read again at 6x to 8x in three overlapping segments, crops saved beside the block:
+`ref_sr_spine_root_crop.png` (source 150,25 to 330,200), `ref_sr_spine_mid_crop.png` (source 320,35 to
+480,200) and `ref_sr_spine_flash_crop.png` (source 460,50 to 640,215).
+
+- There is no dense row of small teeth. The upper edge carries **sparse, long, thin spikes of clearly
+  varying length**, unevenly spaced, with smooth stretches of edge between them.
+- The largest are near the blade root and around the mid-blade white-red star flash, where a group of long
+  thin spikes radiates from the flash.
+- Across the whole span I count roughly fifteen to eighteen spikes, but the number is not the feature and
+  must not go into a block: the feature is that no two are the same length and no two are evenly spaced.
+- What a block must say: barbs of clearly varying size along the whole top edge, larger ones with smaller
+  ones between, unevenly spaced, largest near the root and around the mid-blade flash. What it must forbid:
+  an even comb, evenly spaced teeth, a row of similar teeth. No count.
+
+## soul_reaper haft star clusters, fifth draw
+
+On `master_soul_reaper.png` at 2x (source 430,270 to 760,880): four star clusters with glowing red centres
+along the haft between the top of the grip and the butt, and a fifth at the butt itself. Regular elements,
+evenly spaced, so a count is right for these. The read's earlier "star clusters" with no count is what let
+the drawing place them where it liked.
+
