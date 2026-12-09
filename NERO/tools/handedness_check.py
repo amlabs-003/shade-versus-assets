@@ -19,7 +19,7 @@ The measure
    the frame.
 2. Body axis = mean x of the figure mask's bottom 55 % of height. That band is legs and hips, which do not
    move when a weapon is attached.
-3. Blade glow = the largest bright coloured component (every channel above GLOW_MIN on its brightest channel
+3. Blade glow = the widest bright coloured component (every channel above GLOW_MIN on its brightest channel
    and at least GLOW_CHROMA between brightest and darkest, closed 5x5) whose bounding box is at least 200 px
    wide and whose centroid sits above the figure's mid-height. The cutting edge is the only lit feature that
    wide; the socket star, the counter-blade tips and the armour's gold fracture lines are compact or thin.
@@ -110,14 +110,14 @@ def measure(path, fam=None):
             continue
         comp = rlab[sl] == i
         size = int(comp.sum())
-        comp_y = sl[0].start + float(np.nonzero(comp)[0].mean())
-        if comp_y > mid_y:
-            continue
-        if best is None or size > best[0]:
-            best = (size, sl[1].start, sl[1].stop, bw)
+        # Widest wins, not largest: the blade's lit edge is the widest lit feature on the sheet, and on a
+        # draw whose sweep runs from the upper right down past the mid-line its centroid sits below
+        # mid-height, so a vertical band rejected exactly the blade it was meant to find.
+        if best is None or bw > best[4]:
+            best = (size, sl[1].start, sl[1].stop, bw, bw)
     if best is None:
-        return {"refused": "no red blade glow %d px wide or wider above the figure's mid-height" % MIN_BLADE_W}
-    size, gx0, gx1, glow_w = best
+        return {"refused": "no lit blade edge %d px wide or wider in this frame" % MIN_BLADE_W}
+    size, gx0, gx1, glow_w = best[0], best[1], best[2], best[3]
     left_reach = body_axis - gx0
     right_reach = gx1 - body_axis
     fig_w = xs.max() - xs.min()
