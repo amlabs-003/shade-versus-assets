@@ -86,6 +86,11 @@ in, so that every count a block states for this family can be traced to a region
   them, the largest near the root and a group round the flash. This measurement does not support calling
   them short: long is the right word for them, and what a drawing can get wrong is the proportion and
   where they sit, not the word.
+  Two tips sit either side of the flash, at x=476 and x=562 with the flash at about x=520, which is
+  what makes the barbs read denser there. The earlier phrasing for this region, "a group of long thin
+  barbs radiating around the white specular star flash", is superseded: the barbs are denser round the
+  flash and every one of them grows out of the back edge, and a prompt that said radiating produced a
+  hub with detached spikes. Density is what the picture shows; radiating is what the drawing invented.
 - **Haft, top to bottom.** Dark red-black shaft carrying five spiked star clusters with glowing red
   cores, spaced roughly a hand apart down its length, one of them at the butt end.
 - **Ferrule.** The lowest cluster: a spiked star with a red core and a tapering point below it.

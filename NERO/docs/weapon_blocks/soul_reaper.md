@@ -69,9 +69,10 @@ Construction:
 > a long-handled scythe: one deep single-curved blade tapering to a fine point, black at the spine with
 > red veining across the face and a bright red cutting edge along the inner curve; a top edge carrying
 > sparse long thin backward-swept barbs of clearly varying length, larger ones with smaller ones between
-> them, unevenly spaced with smooth stretches of bare edge between them, the largest near the blade root
-> and a group of long thin barbs radiating around the white specular star flash at mid-blade, and never an
-> even comb of evenly spaced teeth of similar size; at the blade root a four-pointed bright red star core, the same star the pendants use, with one very
+> them, unevenly spaced with smooth stretches of bare edge between them, the longest near the blade root
+> and shorter toward the tip, none longer than the blade's width at the station it grows from, denser
+> round the white specular star flash at mid-blade, every one of them continuous with the back edge and
+> none growing out of the flash itself, and never an even comb of evenly spaced teeth of similar size; at the blade root a four-pointed bright red star core, the same star the pendants use, with one very
 > long thin spike sweeping up and away from it, several short spikes round the core, and two crescent
 > counter-blades both on the left of the socket, one large hook below and one smaller hook above it; five
 > thin dark chain strands hanging from the crown, every pendant a four-pointed spiked star with a ring

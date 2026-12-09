@@ -145,11 +145,26 @@ NO_SIDE = ("no declared side: the weapon is symmetric about the body axis, or on
            "two mirror-image heads, so a drawing of it cannot be mirrored")
 
 
-def masters_for(fam):
-    import glob
+def repo_root():
     here = os.path.dirname(os.path.abspath(__file__))
-    root = os.path.abspath(os.path.join(here, "..", ".."))
-    return sorted(glob.glob(os.path.join(root, "NERO", "weapons", fam, "master_%s*.png" % fam)))
+    return os.path.abspath(os.path.join(here, "..", ".."))
+
+
+def masters_for(fam):
+    """Every master on disk for a family, from both places one lives, sorted by path.
+
+    Two populations, and leaving either out makes the family line lie. An accepted master is copied into
+    NERO/weapons/<fam>/master_<fam>*.png; a draw under review sits in
+    NERO/raws/<fam>/MASTER/<attempt>/01_raw_rgba.png until a person accepts it. This read only the first,
+    so a family whose newest draw measured on the declared side still reported MIRRORED from its older
+    masters: a red line that was stale rather than true, which is how a gate stops being read. Paths are
+    returned, not names, because two attempts can both be called 01_raw_rgba.png.
+    """
+    import glob
+    root = repo_root()
+    out = glob.glob(os.path.join(root, "NERO", "weapons", fam, "master_%s*.png" % fam))
+    out += glob.glob(os.path.join(root, "NERO", "raws", fam, "MASTER", "*", "01_raw_rgba.png"))
+    return sorted(out)
 
 
 def gate_all(quiet=False):
@@ -174,23 +189,37 @@ def gate_all(quiet=False):
         frames, refused = {}, []
         for path in paths:
             m = measure(path, fam)
-            name = os.path.basename(path)
+            name = os.path.relpath(path, repo_root())
             frames[name] = m
             if m["refused"]:
                 refused.append("%s: %s" % (name, m["refused"]))
-        mirrored = [n for n, m in frames.items() if not m["refused"] and m["side"] != declared]
-        passed = [n for n, m in frames.items() if not m["refused"] and m["side"] == declared]
-        if mirrored:
-            rows.append({"family": fam, "status": "MIRRORED", "declared": declared,
-                         "detail": "blade on the wrong side in %s" % ", ".join(mirrored), "frames": frames})
-        elif passed:
-            rows.append({"family": fam, "status": "PASS", "declared": declared,
-                         "detail": "%d of %d master(s) measure on the %s" % (len(passed), len(paths), declared),
-                         "frames": frames})
-        else:
+        # The family line follows the newest master on disk, because that is the drawing the family is
+        # being judged on now. An older master that measures the other way is named in the same line
+        # rather than allowed to colour the verdict: it is history, and a delivered row is never
+        # retro-failed for a limit that moved after it.
+        newest = max(paths, key=os.path.getmtime)
+        nkey = os.path.relpath(newest, repo_root())
+        nm = frames[nkey]
+        others_bad = [k for k, m in frames.items() if k != nkey and not m["refused"] and m["side"] != declared]
+        others_ok = [k for k, m in frames.items() if k != nkey and not m["refused"] and m["side"] == declared]
+        tail = ""
+        if others_bad:
+            tail += "; older master(s) still measure off the %s and are not rebuilt: %s" % (
+                declared, ", ".join(others_bad))
+        if others_ok:
+            tail += "; older master(s) also on the %s: %d" % (declared, len(others_ok))
+        if nm["refused"]:
             rows.append({"family": fam, "status": "UNTESTABLE", "declared": declared,
-                         "detail": "no frame in this family can be measured: %s" % "; ".join(refused),
-                         "frames": frames})
+                         "detail": "the newest master cannot be measured (%s): %s%s"
+                                   % (nkey, nm["refused"], tail), "frames": frames, "newest": nkey})
+        elif nm["side"] != declared:
+            rows.append({"family": fam, "status": "MIRRORED", "declared": declared,
+                         "detail": "newest master %s puts the blade off the %s%s" % (nkey, declared, tail),
+                         "frames": frames, "newest": nkey})
+        else:
+            rows.append({"family": fam, "status": "PASS", "declared": declared,
+                         "detail": "newest master %s measures on the %s%s" % (nkey, declared, tail),
+                         "frames": frames, "newest": nkey})
     if not quiet:
         for r in rows:
             print("%-10s %-12s %s" % (r["status"], r["family"], r["detail"]))

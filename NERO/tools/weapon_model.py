@@ -94,9 +94,12 @@ FAMILIES = {
         finish=("a black scythe blade with red veining and a bright red cutting edge along the inner curve, "
                 "a top edge carrying sparse long thin backward-swept barbs of clearly varying length, "
                 "larger ones with smaller ones between them, unevenly spaced with smooth stretches of bare "
-                "edge between them, the largest near the blade root, and the barbs at mid-blade are the "
-                "same barbs as the rest of the top edge, every one of them continuous with the blade's back "
-                "edge and growing out of it, with the white specular star flash lying on the blade surface "
+                "edge between them, the longest near the blade root and shorter toward the tip, none longer "
+                "than the blade's width at the station it grows from, denser round the white specular star "
+                "flash at mid-blade, and the barbs at mid-blade are the same barbs as the rest of the top "
+                "edge, every one of them continuous with the blade's back edge and growing out of it, no "
+                "barb growing out of the flash itself, with the white specular star flash lying on the "
+                "blade surface "
                 "as a highlight, never a burst, a hub or a starburst, and never separating any part of the "
                 "blade from the blade, "
                 "a four-pointed bright red star core at the blade root, the same star the pendants use, "
@@ -119,7 +122,7 @@ FAMILIES = {
         identity="one deep-curved scythe with a barbed spine, chains and crimson ribbons",
         negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade",
                    "an even comb of evenly spaced teeth of similar size", "a dense row of small teeth",
-                   "a regular saw edge"],
+                   "a regular saw edge", "a starburst hub at the flash with barbs radiating out of it"],
     ),
     "war_hammer": dict(
         objects=[dict(name="hammer", mount="haft", hands=2)],
