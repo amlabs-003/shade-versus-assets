@@ -1,17 +1,23 @@
 NERO weapon showcase pose: War Hammer tier 3
 
 Front-facing, full-body showcase pose of NERO holding the War Hammer at tier 3, looking
-toward the viewer. Framing: the highest point of the whole content, weapon included, sits at least 20 px below the top
+toward the viewer. SIZE, and it overrides any other size wording in this prompt: the figure must not fill the canvas.
+Draw the figure at about 70 percent of the canvas height from crown to soles, with the weapon tip
+well below the top edge, leaving wide plain white space above the weapon, below the boots and on
+both sides. Nothing may touch or come near an edge.
+
+Framing: the highest point of the whole content, weapon included, sits at least 20 px below the top
 edge of the 1024 canvas, the soles of both feet at y=968 with no line drawn at them, centred on
-x=512. A clear band of plain white about one twentieth of the canvas height, 51 px, runs the full
-width above the content and again below it. The whole figure from the crown to the soles of both
-feet, and the whole weapon including its outermost point, inside the frame together, with clear
-margin on all four sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no
-blade tip, no chain pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe
-or a claw rig reaches higher or wider than the figure carrying it, so the frame is sized around the
-pair as one silhouette, not around the figure with the weapon overflowing it. Nothing is enlarged at
-the figure's expense: the figure keeps its build and its footing, and the weapon gets its headroom
-by the frame being sized around both. A drawing cropped at any edge has lost pixels that no fit can
+x=512, the figure about 70 percent of the canvas height from crown to soles, about 717 px. A clear
+band of plain white about one twentieth of the canvas height, 51 px, runs the full width above the
+content and again below it. The whole figure from the crown to the soles of both feet, and the whole
+weapon including its outermost point, inside the frame together, with clear margin on all four
+sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no blade tip, no chain
+pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe or a claw rig
+reaches higher or wider than the figure carrying it, so the frame is sized around the pair as one
+silhouette, not around the figure with the weapon overflowing it. Nothing is enlarged at the
+figure's expense: the figure keeps its build and its footing, and the weapon gets its headroom by
+the frame being sized around both. A drawing cropped at any edge has lost pixels that no fit can
 restore, so it is wrong however good the pose. 
 Both hands on the haft with leverage-appropriate spacing. This is a shop and upgrade screen pose.
 
