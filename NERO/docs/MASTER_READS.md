@@ -569,3 +569,80 @@ cannot be a master as it stands. Eleven specks outside the figure, largest 25 px
 
 One gate failure on a broken claw tip, one deviation in the row, and the two things this draw was built to test
 both came back the right way: the arm followed the arm sentence, and the horns followed the arm.
+
+## Region read: war_claws fifth draw, prompt commit ded5970a, draw commit = the commit that adds `NERO/raws/war_claws/MASTER/paste_lean5_ded5970a/`
+
+Raw: `NERO/raws/war_claws/MASTER/paste_lean5_ded5970a/01_raw.png`, served 1600x1600 webp, 254452 bytes, from
+`gallery/image_20261209_144059.webp`. Prompt 3455 characters, sha1 `ab02094d`; flattened 3448, sha1 `48122c85`,
+and the composer text hashed inside the page at `48122c852425af8e4fc6df875157616870d6f4d3` before the single
+send. One send, on a fresh page load. **This raw cannot be a master: the frame gate fails twice.** The drawing
+reaches the bottom edge, so both shins and the near boot are cut off by the frame floor; margins 268 left, 369
+right, 0 top, 0 bottom against the 8 px floor, and the border ring is 96.6 percent white against the 99.5
+percent required. Two components, the second 1 px at x 948 y 181, figure 712822 px, 27.7 percent of the canvas.
+**No second object at or above the 200 px floor**, so the broken claw tip that failed the fourth draw is gone:
+all three long claws run continuous to their tips.
+
+1. **The arm. LEFT, against the declared right, and the arm sentence was stated three times.** Body axis 735.6
+   px, the mean x of the figure's lower 55 percent band. The weapon's cyan is 12534 px and **every one of them is
+   left of the axis**; the glow spans x 274-599, so the whole weapon sits 136 to 461 px left of the axis and
+   nothing at all sits right of it. On the same measure: soul_reaper 472 right against 286 left, void_spear 182
+   against 88, war_claws' first draw 434 against 202, the fourth draw 385 right against 277 left. This prompt
+   says the arm is the arm on the right in the pose line, in its own sentence at the start of the weapon block,
+   and again inside the presentation clause, and the draw put it on the left. The fourth draw obeyed the same
+   sentence with one statement of it. **The difference between the two prompts is the presentation clause, and
+   the clause contains a third statement of the arm's side.** That is the only change, so either the repetition
+   added nothing or the conditional form it took in the clause ("because it is the hand of the arm at the right
+   of the image") weakened the plain sentence it was attached to.
+2. **The claw row. Deviation, and the clause asks for two things that cannot both hold.** Three long claws at
+   x 275-413, y 930-1310, tips at y 1283, y 1307 and y 1298, so 343, 367 and 358 px from the knuckle line at
+   y 940: different lengths, all three continuous. The hooked claw is x 500-600, y 783-1000, springing from the
+   fist's edge toward the body. In frame terms the row is the reference's arrangement, three long on the left and
+   the hook on the right, which is the second draw to hold that order (the second draw held it too). With the arm
+   on the left the hook is the innermost claw, against "the hooked claw springs from the outside edge, away from
+   the body".
+   **The presentation half of the clause was obeyed and it is what put the hook there.** The fist is knuckles-on:
+   the scaled knuckle plates face the viewer and the fingers curl away, which is exactly what the clause asks
+   for. A hand presented knuckles-on has its thumb on the inner side, and the hook springs from that side. So the
+   clause's two halves cannot both be satisfied by any drawing of a hand: "knuckles toward the viewer" fixes the
+   thumb on the inner edge, and "the hook springs from the outside edge" asks it to be on the outer one. The
+   fourth draw reached the same reading from the arm being on the right; this draw reaches it with the arm on the
+   left and the same result, which makes it a fact about the hand and not about the arm. **The row is not a
+   wording problem. It needs a pose decision: either the palm is presented, or the hook is declared a gauntlet
+   blade that springs from the shell's outer edge rather than a thumb that springs from the hand.**
+3. **The horns.** Two at the elbow end. The curved one on the outer side, cyan edge x 354-409 with its top at
+   y 372; the straight blade on the inner side, cyan edge x 458-497 with its top at y 372 and its dark tip
+   reaching about y 340, taller than the curved one. Taller on the inner side is the upper right in frame terms,
+   so the horn clause reads satisfied, as it did on the fourth draw and against the third. Count agrees, and the
+   horns followed the frame rather than the arm on both draws, which is what a frame-relative clause does.
+4. **Colour on the weapon.** Weapon station x 275-600 by y 340-1310, the gauntlet's own column, clear of the
+   body whose left edge is x 628 at every row sampled: **red 1976 px, violet 0 px, gold 2 px.** 1360 of the 1976
+   red pixels sit in one band on the shell's inner edge at x 340-400, y 600-850, and the claw region x 270-420 by
+   y 930-1310 carries **0 red**. The band is the near-side rim light landing on the shell where the light meets
+   the weapon's inner edge, and the lights stayed canonical: red 6076 px centroid x 582, violet 16035 px centroid
+   x 967, against an axis of 735.6. **The count has now run 2431, 499, 907, 0, 1976 across five draws and has
+   followed the side every time**, because the weapon is on the red-lit near side on four of the five. It
+   measures where the light is, not whether the clause held, and it is not a standing failure.
+5. **Shell and seam.** Navy-black plate with a cobalt scale texture reading as surface and not as glow, one long
+   angular hexagonal seam of glowing cyan running down the shell with thin branching cracks forking off it.
+   Agrees.
+6. **The far hand.** Plain black plated fist with no claw assembly and no bare skin, at the image's right. The
+   frame's only cyan is the weapon's, 0 px at x above 900. Agrees.
+7. **Background.** Clean pure white. Outside the figure's own box there are 0 near-neutral pixels between 140 and
+   245 luminance in either side band, so no grey smoke and no cast shadow; the 11886 neutral mid-tones in the
+   frame are specular highlights on the armour. Sixth draw running where the smoke and ground-shadow clause held
+   against a reference that carries both.
+8. **The frame.** Not a composition reading this time, because the figure is cut: subject box y 0-1599, 100.0
+   percent of the canvas height, both shins and the near boot running off the bottom edge and a hair spike
+   touching the top. The 85 percent fraction is far from what arrived, and the fourth draw's 98.4 percent with
+   10 px of headroom is the best this clause has done across five draws.
+9. **Character.** Bare head with the face in shadow, spiky black hair with a violet underlayer, cap plate with a
+   raised crest and layered lames, four long spikes along each pauldron's outer edge, matte black plate with thin
+   gold fracture lines and no gold on the weapon, high collar with red lining near and violet far, ragged waist
+   wrap and torn skirt, red rim light near and violet far. Agrees.
+
+**What this draw settles.** The row came back the same way it has on four of five draws with the presentation
+clause in, and the clause's own two halves are the reason: a knuckles-on hand has its thumb inner, so "hook on
+the outside edge" and "knuckles toward the viewer" cannot both be drawn. The arm went left as well, which is the
+third draw out of five to drop a sentence stated three times in the prompt, and the only change since the draw
+that obeyed it was the clause carrying a fourth mention of the side in conditional form. Two gate failures and
+one deviation, recorded, nothing redrawn.
