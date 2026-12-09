@@ -381,3 +381,30 @@ has no void_spear entry, and `handedness_clause` returns empty for it by design.
 5. **No side claim, and none is available.** Nothing in the drawing is mirrored or off-axis about the weapon's own axis:
    the blade, the window, the collar, the ring sleeve and the ferrule are all centred on the haft, and the two ravens are
    placed one each side. That is what makes the family's absent side clause honest rather than unmeasured.
+
+## Region read: shadow_blade weapon master draw 1
+
+Raw `NERO/raws/shadow_blade/MASTER/paste_65958a93/01_raw.webp`, served 1600x1600, 147,804 bytes, sha256
+`2ead1c96b07e7c3d02fb14447f77677d0ddb3254b430f60b963cc4810e8f80c3`. Prompt
+`NERO/prompts/masters/master_shadow_blade.txt` at 2097 characters raw and 2089 flattened, sha1 `65958a93`, the version
+with "mirror-identical pair of crests" in place of "symmetric", read back identical with an in-page SHA-1 match before
+one click, page `https://www.meta.ai/prompt/6c26cee9-ee1b-4c15-8f95-ff1686e51367`. No side clause, by design: the
+blade mirrors onto itself at 0.969.
+
+1. **One object.** 19 components; the subject is one of 253,479 px with a box of x 540-1059, y 23-1578. The other 18
+   are 4 px or smaller. Prep's own rule: subject 253,189 px, 99.9976% of all ink, four other components totalling 6 px.
+2. **Frame class TIGHT.** Margins 540 left, 540 right, 23 top, 21 bottom; subject 520 by 1556, aspect 0.334. Prep
+   delivers 374 by 1024, aspect 0.3652, subject 326 by 976 at 24,24, margins 24 on all four sides, scale 0.62725. The
+   prepped frame is kept beside the raw as `prepped_shadow_blade.png`; the family slot was restored byte-identical to
+   its commit (sha256 `4af7c0220250b36a900c2bfe484c017e764eeaff8514a1febc0c69930528f08e`).
+3. **The parts are present.** One broad straight greatsword with no teeth; charcoal-violet and black steel with a black
+   central fuller and glowing red fissures through the blade; a broad shield-shaped openwork guard with side wings,
+   pierced voids of irregular size, and a red cross-shaped burst at its centre; two long horns curving up and inward
+   with a dense crest of shorter curved spikes between them, of clearly varying length and uneven spacing; a long
+   slender near-black textured hilt rod ending in a small spiked finial. No pair of blades, no second object.
+4. **One orientation difference from the reference, and it is a decision rather than a defect.** `w_shadow_blade.jpg`
+   draws its three tiers **point down**: hilt rod at the top, blade below it, which is why the block says the hilt rod
+   rises "from the top of the guard". This draw is blade up and hilt down, the way the doom_axe, soul_reaper and
+   void_spear masters are all composed. So the sheet is consistent with the library and inverted against its own
+   reference sheet. The block's wording is correct for the reference and reads backwards for this master; whether the
+   library wants weapon-up or reference-up is a convention call, not a drawing fault.

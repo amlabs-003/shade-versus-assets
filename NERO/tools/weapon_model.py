@@ -194,7 +194,12 @@ FAMILIES = {
         objects=[dict(name="crescent kama", mount="haft", hands=1),
                  dict(name="crescent kama", mount="haft", hands=1)],
         connector=dict(kind="chain", between=[0, 1],
-                       rule="the chain touches both blades in every frame and never trails into empty space"),
+                       rule=("the chain touches both blades in every frame and never trails into empty space, "
+                             "and its length is about one blade's own width: the two blades hang close together "
+                             "with the chain falling between them in a slack arc, never pulled straight across a "
+                             "wide gap, so the distance between the two blade boxes is under half a blade's "
+                             "width and the chain's arc from grip to grip, taken through its lowest point, is "
+                             "between 0.8 and 1.2 of one blade's width")),
         # Main's ruling of 2026-12-09, after the delivered master came back with the right-hand star end
         # weight threaded on the chain past the grip while the left one sat on the butt: where a weapon
         # carries the same part at both ends, the text says it attaches at the same point on both, in the

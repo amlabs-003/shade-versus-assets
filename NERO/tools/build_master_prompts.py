@@ -64,8 +64,11 @@ def figure_words(text):
 # sideways makes the canvas wider than it is tall, which prep_weapon_master derives from the object's own box.
 POSE = {
     "twinblade": ("Composition: the weapon alone on a clean pure white studio background, caught in motion: the two "
-                  "crescent blades out in the air and the chain extended between them, the whole pair and the entire "
-                  "chain inside the frame. The sheet is the weapon by itself: one object made of two blades and the "
+                  "crescent blades out in the air and the chain falling slack between them, the two blades close "
+                  "together rather than far apart, the whole pair and the entire chain inside the frame. The chain "
+                  "is about one blade's own width long: it hangs in a slack arc between the two blades and is never "
+                  "pulled straight across a wide gap, so the gap between the two blades is under half a blade's "
+                  "width. The sheet is the weapon by itself: one object made of two blades and the "
                   "chain that joins them, white ground on all four sides, and nothing else in the image."),
 }
 CANVAS = {

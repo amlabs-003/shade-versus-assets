@@ -320,3 +320,32 @@ A lane reading the prompt should not treat the missing sentence as an omission t
 would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
 these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
 about why.
+
+## Chain length: a proportion, with the rejected sheet's numbers beside it
+
+The chain was described but never given a length, and the delivered master came back with the two blades held far
+apart and the chain taut across the gap. The user's note on it was that the chain is too long, and the master is
+being replaced rather than kept, so the clause now carries a number.
+
+Definitions, so the next lane can check a sheet rather than judge it by eye:
+
+- **blade width** is the width of one kama's blade box, the tip-to-spine extent of a single blade, averaged over the
+  two blades.
+- **the gap** is the horizontal distance between the two blades' boxes, the nearest facing edge of one to the nearest
+  facing edge of the other.
+- **the chain's arc** is the path from one blade to the other through the chain's lowest point, taken as the two
+  straight segments of that path. A chain pulled taut has an arc equal to the gap; a slack chain has an arc longer
+  than the gap, which is why both numbers are stated.
+
+The rejected sheet, `paste_248ea815`, 1920x1280: blade boxes 530 px and 550 px wide, so blade width 540 px. Gap 611 px,
+which is **1.13 blade widths**. Chain arc 856 px, which is **1.59 blade widths**. That is the sheet the user called
+too long.
+
+The clause now asks for a gap under half a blade width and a chain arc between 0.8 and 1.2 blade widths, which is a
+chain about one blade long hanging slack rather than a span. Both numbers are in the prompt text, in
+`build_master_prompts.py`'s POSE entry for this family, so a regenerated prompt carries them.
+
+One caveat, stated because the number was quoted to this lane as 1.7: no measure I could reproduce gave 1.7 for the
+rejected sheet. Arc over blade width gives 1.59, gap over blade width 1.13, arc over the blade box diagonal 0.95, and
+gap over the diagonal 0.54. The 1.7 is closest to arc over blade width, so blade width is the definition taken here;
+if it was measured another way, the clause's numbers are the ones to correct, not the sheet's.
