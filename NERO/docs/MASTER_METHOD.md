@@ -107,3 +107,22 @@ The supported way, found on the fifth block test:
 - Clear with an empty `mode=value` fill and confirm the length reads zero before the first chunk.
 - A whole prompt of this size lands at exactly its file length. Anything else is a defect in the fill,
   not a rounding difference, and the draw must not be sent.
+
+## Entry method, settled 2026-12-09: paste, not typing
+
+Typing is dead on this route. A prompt goes in as a paste event, and that path is the one a person's Ctrl+V takes: the editor's own paste handler consumes the event and inserts the text.
+
+Procedure, once per draw:
+
+1. Flatten the generated prompt to one line (`' '.join(text.split())`) and record its character count and sha256.
+2. On the page, focus the composer and dispatch a paste event carrying the text as `text/plain` (a `ClipboardEvent` with a `DataTransfer`). The handler consuming it shows as `dispatchEvent` returning `false`.
+3. Read the composer's `innerText` back and compare it character for character against the source string. Report the count and the first differing index. Send only when they are identical end to end; a short or duplicated prompt is a wrong drawing and a wasted lease.
+4. One send, fresh page load, no second attempt.
+
+Evidence at master length: 9780 characters in, 9780 in the composer, identical, no repeated tail, send enabled, and the submit went through and produced the image (commit 8fdd2ff3). Entry cost fell from about five minutes of typing to about a second.
+
+Limits worth knowing. A literal Ctrl+V keystroke is not available on this route: the keyboard action sends named keys only (enter, tab, backspace, escape, arrows, page up/down, home, end) with no modifier combinations. The paste event above is the same code path, not a substitute for it. And the programmatic `form-input --mode value` remains broken; do not go back to it.
+
+## Rule: a tool that writes a master slot only ever sees a passed draw
+
+`prep_master.py` writes into the family master slot (`NERO/weapons/<family>/master_<family>.png` and its `.fit.json`). Running it on a draw that has not passed the gate overwrites the tracked master with an unaccepted drawing. Run the gate first, and only point `prep_master.py` at a frame that has already passed. If it is run by mistake, `git checkout --` both tracked files and say so.

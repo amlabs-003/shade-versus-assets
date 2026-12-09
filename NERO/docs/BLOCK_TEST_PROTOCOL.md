@@ -74,3 +74,7 @@ skipped without the omission being visible in the report itself:
 
 The two soul_reaper misses that led to this both sat in step 4, because the read covered the part named in the
 question and not the whole object.
+
+## Framing: tight is acceptable, clipped is the only failure
+
+Ruling of 2026-12-09. A raw whose subject sits inside the canvas with a small margin (measured at 18/49/13/16 px on the 1600 sheet at commit 8fdd2ff3) is tight, not defective: the fit rescales to the body height and nothing was lost. Clipping is the failure, because those pixels were never drawn. Do not spend a draw on margin, and do not record a tight raw as a defect. The 102 px quantity clause is dropped.
