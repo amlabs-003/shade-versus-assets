@@ -421,7 +421,12 @@
     "measure": "full silhouette, alpha>=24, on the frame as delivered, weapons included",
     "factor_to_family_height": 1.0411,
     "chosen_because": "the most upright of the eight with both daggers held at chest height and no blade above the crown; frames 3, 6 and 8 carry a blade above the crown and would measure the weapon instead of the figure",
-    "caveat": "no Muse original exists for twin_fangs yet: these frames are already at the recorded family scale 0.8138, so the factor applies within the published frame space and must be re-measured on a delivered raw before it is applied to one"
+    "caveat": "no Muse original exists for twin_fangs yet: these frames are already at the recorded family scale 0.8138, so the factor applies within the published frame space and must be re-measured on a delivered raw before it is applied to one",
+    "status": "provisional_unused",
+    "usable": false,
+    "used": false,
+    "reason_not_used": "measured in published frame space, on the already-scaled keyed frames; the raw-space factor is unmeasured and the two differ by the family scale 0.8138. Nothing is blocked by waiting because there are no twin_fangs raws to assemble, so the only thing a provisional factor could do is put a wrong number in the record and a wrongly sized row in the library.",
+    "rule": "when the first delivered twin_fangs raw exists, measure the factor on that raw and use it; if the two disagree the raw wins and this value is marked withdrawn."
    }
   },
   "void_spear": {

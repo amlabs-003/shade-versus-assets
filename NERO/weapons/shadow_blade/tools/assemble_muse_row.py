@@ -94,6 +94,8 @@ def main():
     ap.add_argument("--anim", required=True)
     ap.add_argument("--frames", type=int, required=True)
     ap.add_argument("--target-body-height", type=float, default=None)
+    ap.add_argument("--allow-provisional-reference", action="store_true",
+                    help="use a family reference frame the manifest marks provisional and unused")
     ap.add_argument("--ref-frame", type=int, default=None,
                     help="1-based frame whose full silhouette sets the row's conversion factor. "
                          "The frame is chosen by eye as the upright one with the weapons held low, "
@@ -128,6 +130,19 @@ def main():
     # needs a body mask, and on a paired family the weapon-removed mask removes a blade on one frame
     # and the sash on another, so the per-frame maximum was measuring different things frame to frame.
     if a.ref_frame:
+        # A recorded reference that is marked unusable must not be picked up by a later session that
+        # only remembers a number. twin_fangs' 1.0411 was measured in published frame space and is
+        # provisional and unused until a delivered raw settles it.
+        try:
+            rec_ref = (json.load(open(os.path.join(REPO, "NERO", "manifests", "stance_manifest.json")))
+                       .get("families", {}).get(a.family, {}).get("conversion_reference") or {})
+        except Exception:
+            rec_ref = {}
+        if rec_ref.get("usable") is False and not a.allow_provisional_reference:
+            raise SystemExit(
+                "%s has a recorded conversion reference marked provisional and unused (%s). Measure the factor on a "
+                "delivered raw, or pass --allow-provisional-reference if you are deliberately overriding that."
+                % (a.family, rec_ref.get("reason_not_used", "no reason recorded")))
         if not 1 <= a.ref_frame <= len(keyed):
             raise SystemExit("--ref-frame %d is outside the row's %d frames" % (a.ref_frame, len(keyed)))
         ref = keyed[a.ref_frame - 1]
