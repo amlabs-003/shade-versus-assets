@@ -628,3 +628,41 @@ opens, and which arc carries the lit edge, are the only facts that flip.
 So on a crescent a mass or position measure is a screen and never a verdict. It can say where a head sits; it cannot
 say the head is the reference's head. What decides it is the chord across the arc, or the band's side against the
 haft measured in the reference and in the frame by the same method and compared as a sign.
+
+## A measure and a requirement can each be right and still contradict each other
+
+2026-12-09, on `master_doom_axe.png`, and it is worth its own section because both halves were correct and nobody
+had put them next to each other. The band measure asks the glowing edge band to run 19 percent of the frame height,
+194 px on a 1024 sheet. That is right, measured on a reference where the band does run 36 percent of a 1308 px
+sheet. The master was right about itself too: its head is 199 px on the frame. The two cannot both hold, because a
+band that runs the head's whole outer arc cannot be longer than the head. The sheet failed three measures for three
+different-looking reasons, and none of them said "this drawing is a portrait with a weapon in it".
+
+So when a measure and a requirement disagree, check the sheet before checking either of them. The order that finds
+this in one step is: what size is the object the requirement is about, on this sheet? Here it is 199 px, the
+requirement needs 194 px of band inside it, and the argument is over before any colour is thresholded.
+
+The fix is to derive the size requirement from the feature requirement and state it in the block, so a sheet that
+cannot carry the feature is refused on composition with one number. The band runs the head's whole outer arc, so
+the head must run at least 19 percent of the frame height. That line is in `weapon_blocks/doom_axe.md`.
+
+## A measure that answers a question it was not asked is indistinguishable from a measure that is right
+
+Two cases from 2026-12-09, both found by running the measure on the painted reference rather than on a draw.
+
+The chord took a pale flame for a crescent. On a draw whose flame core is white-hot, the pale family swallowed the
+flame, the chord's upper tip landed on the flame's tip at y 9 instead of on the crescent's, and the number came
+back 160.1 px where the reference gives 203.9. The answer was still right by eye, which is exactly the danger: a
+number that would have been trusted and should not have been. A band is a stroke and a mass is not, so the measure
+now reports the shape it measured in the station line (thickness over chord length) and refuses past a ratio of
+0.12, which is twice the reference's own 0.061. A number quoted without the shape it came from cannot be checked.
+
+The second-object test was suspected of flagging the reference's scalloped band fringe as the weapon coming apart.
+Run on the painted references it does not: `w_doom_axe.jpg` is one 962,659 px component covering the whole painted
+sheet, and `w_war_claws.jpg` is one 295,444 px component plus a single 59 px speck at box (380,992)-(383,1007), both
+under the 200 px floor. The fringe is connected by design. But the run also shows the test cannot judge a painted
+sheet at all, because the ground and the weapon are one component there, so its silence on a reference is not a pass.
+
+The rule both cases give: run the measure on the reference before it judges a draw, and make it say what it measured.
+A measure answering a question nobody asked reads exactly like a measure that is right until the reference is put in
+front of it.

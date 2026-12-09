@@ -111,6 +111,12 @@ REACH_RATIO = 1.3
 CRESCENT = {"doom_axe"}
 CHORD_MAX_TILT = 45.0
 MIN_BULGE_OFFSET = 8.0
+# A band is a stroke, and a mass is not. Measured on the two sheets where both masks can read: the painted
+# reference's band is 30 px thick over a 491 px chord, 0.061, and the draw's is 53 px over 1024 px, 0.052. A
+# flame that has merged into the pale family reads as a much thicker shape over the same chord, so the ratio is
+# what tells a band from a mass, and the limit is twice the reference's own value rather than a number picked
+# here. It is also the reason the station now carries the shape: a number quoted without it cannot be checked.
+BAND_MAX_THICKNESS_RATIO = 0.12
 
 
 def crescent_mask(a, fam):
@@ -121,6 +127,48 @@ def crescent_mask(a, fam):
     s = hsv[:, :, 1] / 255.0
     v = hsv[:, :, 2] / 255.0
     return (v > 0.86) & (s > 0.05) & (s < 0.32)
+
+
+def steel_mask(a, chroma_max=60, dark_floor=25):
+    """The same crescent found by material instead of by the pale family. Validated, and it has no caller.
+
+    Built for a master whose crescent is bare dark steel, where the pale family finds 19 px of it. This takes the
+    low-chroma material brighter than the sheet's own low-chroma median, the split taken by Otsu on that sheet's
+    values rather than by a number chosen here, with the ground excluded, and runs the same chord and the same
+    bulge on it. It is not a looser window on the pale family: the property is chroma plus the sheet's own
+    brightness split. The gold fracture lines are saturated and fall outside the chroma gate, and the closing in
+    chord_side bridges them.
+
+    Validated on the two sheets where both masks can read:
+      w_doom_axe.jpg   this mask 201.5 px left of the chord at 20.7 deg; pale band 203.9 px left at 18.8
+      paste_e3bd2682   this mask 430.7 px right at 15.2 deg;                 pale band 476.1 px right at 20.3
+    Two independent masks agreeing on the painted reference to 2.4 px and 1.9 degrees is the only cross-check the
+    chord measure has, which is why this stays in the tree with nothing to run it on.
+
+    It must not be given a caller on master_doom_axe.png. That sheet was withdrawn as a weapon master on
+    2026-12-09: its whole head is 199 px on a 1024 frame, and the block asks the band alone to run 19 percent of
+    the frame height, 194 px, which cannot fit inside a 199 px head. On that master this mask does not find the
+    crescent at all, it finds the armour's bright chest plate and the fracture lines, because the head sits
+    inside the figure's silhouette and the plate in front of it is the brightest low-chroma structure in the
+    frame. Numbers and the withdrawal: docs/weapon_blocks/doom_axe.md.
+    """
+    mx = a.max(axis=2)
+    mn = a.min(axis=2)
+    ch = mx - mn
+    val = mx
+    ground = (val >= 246) & (ch <= 10)
+    lowc = (ch <= chroma_max) & ~ground & (val >= dark_floor)
+    if not lowc.any():
+        return np.zeros(lowc.shape, bool)
+    hist, _ = np.histogram(val[lowc], bins=256, range=(0, 256))
+    p = hist / max(1, hist.sum())
+    om = np.cumsum(p)
+    mu = np.cumsum(p * np.arange(256))
+    mt = mu[-1]
+    den = om * (1 - om)
+    den[den <= 0] = 1e-9
+    t = int(np.argmax((mt * om - mu) ** 2 / den))
+    return lowc & (val >= t)
 
 
 def chord_side(a, fam):
@@ -145,6 +193,8 @@ def chord_side(a, fam):
         return {"refused": "the largest crescent in the family's colour runs %d px, under the %d px floor"
                            % (ext, MIN_BLADE_EXTENT)}
     yy, xx = np.nonzero(lab == i)
+    comp = lab == i
+    half = float(ndimage.distance_transform_edt(comp).max())
     pts = np.stack([xx, yy], 1).astype(float)
     mu = pts.mean(0)
     X = pts - mu
@@ -164,6 +214,12 @@ def chord_side(a, fam):
                            "sheet is not judged on its side" % (tilt, CHORD_MAX_TILT)}
     if abs(dy) < 1e-6:
         return {"refused": "the chord is horizontal, so there is no left and right to report"}
+    ratio = 2.0 * half / L
+    if ratio > BAND_MAX_THICKNESS_RATIO:
+        return {"refused": "the shape on the chord is %.0f px thick over a %.0f px chord, %.3f, past the %.2f limit: "
+                           "that is a mass and not a band, which is what a pale flame merged into the band reads as. "
+                           "The reference's own band is 0.061 and the draw's is 0.052, so this sheet is not judged "
+                           "on its side" % (2 * half, L, ratio, BAND_MAX_THICKNESS_RATIO)}
     nx, ny = -dy / L, dx / L
     d = (pts[:, 0] - p1[0]) * nx + (pts[:, 1] - p1[1]) * ny
     k = int(np.argmax(np.abs(d)))
@@ -175,8 +231,9 @@ def chord_side(a, fam):
                            "the band is straight, so it has no bulge and no side" % (off, floor)}
     chord_x = p1[0] + dx * (bulge[1] - p1[1]) / dy
     side = "left" if bulge[0] < chord_x else "right"
-    station = ("chord (%d,%d)-(%d,%d) %.0f deg off vertical, bulge (%d,%d) %.1f px %s of the chord"
-               % (p1[0], p1[1], p2[0], p2[1], tilt, bulge[0], bulge[1], off, side))
+    station = ("chord (%d,%d)-(%d,%d) %.0f deg off vertical, bulge (%d,%d) %.1f px %s of the chord, band %.0f px "
+               "thick on a %.0f px chord (%.3f)"
+               % (p1[0], p1[1], p2[0], p2[1], tilt, bulge[0], bulge[1], off, side, 2 * half, L, ratio))
     return {"side": side, "number": off, "station": station, "refused": None, "tilt": tilt,
             "tips": [[int(p1[0]), int(p1[1])], [int(p2[0]), int(p2[1])]],
             "bulge": [int(bulge[0]), int(bulge[1])], "chord_len": L}

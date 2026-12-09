@@ -95,3 +95,43 @@ highlight, the largest pale run 53 px long and desaturated. The handedness test 
 reason, which is the feature's absence showing up as a measurement and not a threshold to move. Recorded
 with the crop and the numbers in `NERO/docs/MASTER_READS.md`, "Known gaps against a family".
 
+
+## The minimum head size, derived from the band requirement
+
+The band requirement says the glowing edge band runs the whole outer arc of the head. The band measure asks
+that arc to run 19 percent of the frame height, 194 px on a 1024 sheet. If the band runs the head's whole
+outer arc then the head's own extent cannot be smaller than the band's, so:
+
+> the weapon's head must run at least 19 percent of the frame height, 194 px on a 1024 sheet.
+
+That is not a second requirement with its own number: it is the band requirement read as a size, and it is
+what refuses a master on composition with one number instead of failing three measures for three
+different-looking reasons.
+
+## master_doom_axe.png is withdrawn as a weapon master, 2026-12-09
+
+Withdrawn at main's ruling, not deleted and not hidden. The three numbers that did it:
+
+1. **The band runs 11 px, 1 percent of the frame height, against a floor of 19 percent (194 px).** Station:
+   the largest pale component, 19 px, x 502-513 y 350-351, 2 px thick.
+2. **The whole head is 199 px on a 1024 frame**, which is 19 percent of the frame and one pixel under the
+   200 px floor the chord measure needs. The band cannot be 194 px inside a 199 px head, so the sheet fails
+   the composition before any measure can read it.
+3. **The head is the reference mirrored.** The reference's band centroid is 209 px left of its haft at the
+   band's own height (fit x = -0.1056y + 481.7 over 36 strict rows); the master's flat steel face sits 70 to
+   85 px right of its haft with the pointed back wing on the left, and the reference's back wing is on the
+   right. The accepted declaration is left. Crops: the audit pair sent to main, 2026-12-09.
+
+What this sheet is instead: a character portrait that contains the weapon. The accepted soul_reaper master is
+also a full figure holding its weapon, so a figure in a weapon master is normal; the difference is scale.
+There the blade runs most of the right half and the weapon is the subject; here the head is a fifth of the
+frame with the figure as the subject. A weapon master at this size cannot carry a band at 19 percent.
+
+The file is renamed in place, `NERO/weapons/doom_axe/withdrawn_master_doom_axe.png`, so it is not deleted and
+not hidden and the family's master glob no longer picks it up; gated directly it still fails on both numbers
+above. `manifests/stance_manifest.json` and `manifests/prompt_provenance_2026-12-09.json` still name the old
+path because they record what was measured and when, and history is not rewritten.
+
+The family's master is whatever the draw lane lands next. It will carry a pale band because the block asks
+for one, so the pale-band chord reads it and the steel mask in `handedness_check.steel_mask` has nothing to
+do. That mask stays in the tree, validated and unused, with its numbers in its docstring.

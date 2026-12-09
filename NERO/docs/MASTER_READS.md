@@ -1127,3 +1127,27 @@ outer flame's tip stands 7 px from the top edge, and the wing flame floats free 
 Both are answered by a sentence about the frame and about the flame staying attached, not by moving the floor. If a
 draw clips, it clips, and the answer is a composition sentence or another draw. Recommendation, not a close: do
 not take this as the master, write the two sentences and draw once more.
+
+## Withdrawn: doom_axe `master_doom_axe.png`, 2026-12-09
+
+Withdrawn as a weapon master at main's ruling. Not deleted, not hidden, and no measure was moved to make it
+pass. Three numbers, in the order they were found:
+
+- **Band:** the largest pale component is 19 px, 2 px thick, at x 502-513 y 350-351, so the edge band runs
+  11 px and 1 percent of the frame height against a floor of 19 percent (194 px on 1024).
+- **Head:** the whole head measures 199 px on the 1024 frame, one pixel under the chord measure's 200 px
+  floor. The band requirement asks the band alone for 194 px, so the band cannot fit inside this head. That
+  contradiction is the finding: the requirement was written against a weapon-only reference and this sheet is
+  a portrait, so the sheet fails on composition before any measure reaches it.
+- **Side:** the head is the reference mirrored. The reference's band centroid is 209 px left of its haft at
+  the band's own height (fit x = -0.1056y + 481.7, 36 strict rows, median run 12 px); the master's steel face
+  sits 70 to 85 px right of its haft with the back wing on the left, and the reference's back wing is on the
+  right. The declaration says left.
+
+The gate now fails it on the band feature and on handedness, with both numbers in the failing lines. The
+family's master is the next draw the lane lands. Block record: `NERO/docs/weapon_blocks/doom_axe.md`,
+including the minimum head size derived from the band requirement.
+
+Also recorded here, from the same audit: the chord measure was validated twice on the painted reference that
+day, 203.9 px left at 18.8 degrees from the pale band and 201.5 px left at 20.7 degrees from an independent
+low-chroma mask. Two masks agreeing to 2.4 px and 1.9 degrees is the only cross-check the chord has.
