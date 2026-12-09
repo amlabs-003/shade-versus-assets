@@ -42,3 +42,12 @@ Gold fracture veins are the armour's identity in this set: thin glowing cracks t
 NERO. They are not this weapon's language, which is blue and teal. So the armour block requires gold veins
 and this block forbids them on the weapon, and both blocks say so in those terms so nobody "fixes" one of
 them.
+
+## Known gap: the master does not carry the edge band
+
+The block asks for a broad glowing cream-white-cyan band along the outer convex edge with teal-cyan flame
+tongues standing off it, and the family's master has neither: the head is dark steel with one short pale
+highlight, the largest pale run 53 px long and desaturated. The handedness test refuses on it for that
+reason, which is the feature's absence showing up as a measurement and not a threshold to move. Recorded
+with the crop and the numbers in `NERO/docs/MASTER_READS.md`, "Known gaps against a family".
+

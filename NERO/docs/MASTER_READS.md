@@ -460,3 +460,15 @@ figure 633314 px, 24.7 percent of the canvas, border ring 100 percent white.
 
 One gate pass, one handedness failure and two deviations, all recorded and none redrawn: the mirror, the
 unobeyed fraction, and the hook on the inner side. The rim light is the one fix with a measurement behind it.
+
+## Known gaps against a family, and what would close each one
+
+A gap here is a stated block feature the family's master does not carry, or a declaration with no test
+behind it. It is not a defect in a delivered row and it is not a tolerance to adjust: the feature gets drawn
+or the gap stands.
+
+| family | gap | evidence | what closes it |
+| --- | --- | --- | --- |
+| doom_axe | the master does not carry the block's outer edge: "its outer convex edge a broad glowing cream-white-cyan band with teal-cyan flame tongues standing off it". The head on the master is dark steel with one short pale highlight. Its declared side is therefore UNTESTABLE: no lit edge reaches the 200 px floor, and the test is right to refuse. | `NERO/docs/evidence/2026-12-09_doom_axe_master_head_3x.png`, the head at 3x with a 20 px grid. Measured on the 1024 sheet: largest pale run 53 px long and desaturated, 711 pale px in the head window, 257 px for the cyan rule over the whole canvas. By mass the head sits at x 530-605, centroid 566.8, 60 px right of the body axis at 506.6, and the haft 7 px left of it. | a doom_axe draw that carries the band and the flame. Then the existing glow test reads the side on the drawn feature, with nothing changed in the tool. A mass-based fallback was considered and refused: measuring the head's mass instead of its edge would let a master pass on a substitute for the feature the block asks for. |
+| soul_reaper | the accepted master's haft: no star clusters, chains from the socket rather than the crown, a counter-crescent at the butt, nine pendants. The blade is accepted as it stands. | the read at the acceptance above, and the master itself. | a haft redraw, or the row stays accepted gate only with the deviation named. |
+
