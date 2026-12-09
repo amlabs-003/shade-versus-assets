@@ -164,6 +164,13 @@ BAND_COLOUR = {
 }
 
 
+def master_closing(fam=None):
+    """The last line of the prompt, which is the line with the most recency weight on it."""
+    if fam in TWO_OBJECT:
+        return "One weapon, one rendering, both of its objects in the frame."
+    return "One weapon, one rendering, one object in the frame."
+
+
 def render(fam):
     """The whole master prompt for one family, as (text, clauses the check reads)."""
     fam_obj = WM.FAMILIES.get(fam)
@@ -188,7 +195,7 @@ def render(fam):
         master_prohibition(),
         ("Side: %s" % side) if side else "",
         neg,
-        "One weapon, one rendering, one object in the frame.",
+        master_closing(fam),
     ] if x)
     return text + "\n", clauses
 
