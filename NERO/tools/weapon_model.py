@@ -66,8 +66,9 @@ FAMILIES = {
                 "small crest and one blue eye at the handle end"),
         identity="two S-shaped flame daggers with gilt crescent handles and a blue cabochon at the blade base",
         negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a glowing vein)",
-                   "red, violet or teal light", "a third blade", "wrapped cord grips",
-                   "a regular row of identical blue enamel panels", "an unadorned gold handle"],
+                   "red, violet or teal light", "dark steel or white metal", "a third blade",
+                   "wrapped cord grips", "a regular row of identical blue enamel panels",
+                   "an unadorned gold handle"],
     ),
     "void_spear": dict(
         objects=[dict(name="spear", mount="haft", hands=2)],

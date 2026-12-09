@@ -67,3 +67,25 @@ blade and never for its point or its tongues. Found on 2026-12-09 by the check t
 restored in the model in the same pass, worded against the handle rather than the page: the blade narrows to a sharp
 point at its end away from the handle, with the small tongues standing off the edge and off that point.
 
+
+## Wording change: the beast head's crest and the dark steel negative
+
+Found by reading the generated prompt back before the draw rather than after it, which is the check the shadow_blade
+sheet provoked. The construction quote above carries three sentences the model had not carried: the blade's point and its
+flame tongues, restored first, and the beast head's **small crest**, which the same pass missed. On the tree as it stood
+at 17:01 on 2026-12-09 the model read "a gold beast or bird head with one blue eye at the handle end" and the prompt
+therefore asked for two of the three.
+
+The crest was repaired upstream while this pass was in flight: commit `eb706d03`, the audit of parts the prompts never
+asked for, puts "a small crest" into the model in the same wording. So the model now carries it once, the prompt asks
+for all three, and the conflict was resolved in upstream's favour. Recorded this way because the order matters: the gap
+was found here and closed by foundation, and a note claiming the repair would hide that the audit had already caught it.
+
+The block's colour sentence also forbids dark steel and white metal, and the family's negative list carried neither. That
+one is the weaker of the two and is recorded as such: a missing negative is a weaker class than a missing part, because
+it does not delete a feature so much as leave a plausible wrong sheet open. It was added anyway, on the ground that a
+pair of daggers coming back in dark steel is exactly what a negative is for and the change costs nothing. This is the
+part of the pass that is this lane's own.
+
+Measured after both changes: prompt 2168 characters raw, sha1 `de2653ef`, all eight regenerated with twin_fangs the only
+file that differs from origin.
