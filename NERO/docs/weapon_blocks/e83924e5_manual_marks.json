@@ -1,0 +1,9 @@
+{
+ "head_top": [669, 45],
+ "head_widest": [567, 205, 792],
+ "chin": [690, 295],
+ "shoulder": [700, 330],
+ "waist": [535, 660, 774],
+ "feet": [863, 1558],
+ "note": "soul_reaper attempt draw paste_e83924e5, 1600x1600 raw at NERO/raws/soul_reaper/MASTER/paste_e83924e5/01_raw_rgba.png. Read at 1:1 on two grid crops with a 10 px grid (x 560-1060 y 20-820, and x 560-1060 y 780-1600). Head top is the highest hair spike at x 669 y 45. Head widest is the hair mass at the fringe row y 205, 567 to 792, pauldron spikes excluded. Chin is the jaw under the shadow at y 295. Shoulder line is the row where the collar meets the arms, y 330. Waist is the sash row y 660, 535 to 774; the row is the soft spot: the narrowest row of the torso in this draw is y 620 at 552 to 753, so the waist ratio moves from 0.158 at the row marked to 0.133 at the narrowest row, and the narrowest row sits under the haft and the hands, which is why the sash row was marked instead. Feet is the lower boot sole at x 863 y 1558. This is an attempt draw that failed the gate on detached barbs; the measure is recorded as information and is not a baseline for anything."
+}
