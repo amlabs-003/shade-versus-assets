@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Twin Fangs WALK, frame 7 of 8
-Limb spec dd207e515657 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec c04c47f9c33e (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block 575dd51f0c0e (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.

@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Shadow Blade DEATH, frame 5 of 6
-Limb spec 7482f25f3c44 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec d6ba4186888f (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block 5ec7c3bf4191 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
