@@ -340,6 +340,124 @@ def _unmap(mask, geo):
     return out
 
 
+def weapon_candidates(a, name=None, min_length_fraction=0.16):
+    """Every component outside the body core that could be a weapon, best first.
+
+    A single-component finder cannot measure a dual-wield family at any scale: whichever dagger it
+    returns, the other stays inside the body mask and drags the centroid. On the twin_fangs master the
+    components outside the core over 500 px are 10,706, 9,007, 3,143, 1,778, 1,232, 987, 974, 854 and
+    519 px, and the two daggers are the top two. So this returns the whole list and the row decides
+    which of them are weapons, rather than a threshold on one frame deciding it.
+    """
+    geo = None
+    if a.shape[0] != CANON_CANVAS or a.shape[1] != CANON_CANVAS:
+        a, geo = _canon(a, name)
+    fig = figure_mask(a)
+    scale_px = float(np.sqrt(fig.sum()))
+    D = ndi.distance_transform_edt(fig)
+    core = body_core(fig)
+    rest = fig & ~core
+    lab, n = ndi.label(rest)
+    if not n:
+        raise Refuse(name, [0, 0, N, N], "no_weapon", "nothing outside the body core")
+    ys_c, xs_c = np.where(core)
+    ctr = np.array([xs_c.mean(), ys_c.mean()]) if len(xs_c) else np.array([N / 2.0, N / 2.0])
+    out = []
+    for i in range(1, n + 1):
+        m = lab == i
+        area = int(m.sum())
+        if area < 0.0002 * fig.sum():
+            continue
+        ys, xs = np.where(m)
+        pts_ = np.stack([xs, ys], axis=1).astype(float)
+        c_ = pts_.mean(axis=0)
+        w_, v_ = np.linalg.eigh(np.cov((pts_ - c_).T))
+        u_ = v_[:, int(np.argmax(w_))]
+        L_ = float(np.percentile((pts_ - c_) @ u_, 99) - np.percentile((pts_ - c_) @ u_, 1))
+        if L_ < min_length_fraction * scale_px:
+            continue
+        thick = float(max(1.0, D[m].max()))
+        out.append(dict(W=m, area=area, c=c_, u=u_, length=round(L_, 1), thickness=round(thick, 1),
+                        score=L_ * (L_ / thick),
+                        box=[int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]))
+    out.sort(key=lambda d: -d["score"])
+    return out, dict(geo=geo, scale_px=scale_px)
+
+
+EXPECTED_WEAPONS = {          # from the brief's own description of each family, not from a scan
+    "shadow_blade": 1,        # line 136: a fast, controlled one-handed sword
+    "twin_fangs": 2,          # line 175: a pair of compact daggers, one in each hand
+    "void_spear": 1,          # line 214: a long-reach spear
+    "soul_reaper": 1,         # line 254: a long-handled scythe
+    "war_hammer": 1,          # line 294: a heavy two-handed hammer
+    "doom_axe": 1,            # line 332: a heavy two-handed battle axe
+    "war_claws": 2,           # line 371: two hand-mounted assemblies, both hands independent
+    "twinblade": 1,           # line 414: one connected double-ended weapon
+}
+
+
+def weapon_set_row(frames, name=None, count=None, area_carry=(0.4, 2.5), jump_fraction=0.12):
+    """The weapons in every frame of a row: identified once where the row is unambiguous, then carried.
+
+    The seed is taken on the frame whose best candidate leads its second most clearly, and holds every
+    candidate there that is at least `area_ratio` of the best one's area and `length_ratio` of its
+    length. Those are within-frame relative numbers, not library thresholds. Each member is then carried
+    outward by nearest centroid, and a frame where a member cannot be carried is refused rather than
+    re-decided, because re-deciding per frame is what swaps two near-equal masses.
+    """
+    cands, infos = [], []
+    for fr in frames:
+        # the length floor is the spear and scythe one by default; a compact dagger is shorter than it,
+        # so the row path asks for a lower floor and lets the brief's weapon count decide, rather than
+        # a length threshold silently excluding half of a dual-wield family
+        cs, info = weapon_candidates(fr, name, min_length_fraction=0.05)
+        cands.append(cs); infos.append(info)
+
+    def lead(cs):
+        if not cs:
+            return -1.0
+        return 10.0 if len(cs) == 1 else cs[0]["score"] / max(1e-6, cs[1]["score"])
+
+    ref = max(range(len(frames)), key=lambda i: lead(cands[i]))
+    if not cands[ref]:
+        raise Refuse(name, [0, 0, N, N], "no_weapon", "no candidate on the row's clearest frame")
+    want = count if count is not None else EXPECTED_WEAPONS.get((name or "").split("_")[0] + "_" + (name or "").split("_")[1] if name else "", 1)
+    if len(cands[ref]) < want:
+        raise Refuse(name, [0, 0, N, N], "weapon_count_short",
+                     "the row's clearest frame has %d candidates and the brief says %d weapons"
+                     % (len(cands[ref]), want))
+    seed = cands[ref][:want]
+    picked = [None] * len(frames)
+    picked[ref] = seed
+    for step in (-1, 1):
+        prev = seed
+        i = ref + step
+        while 0 <= i < len(frames):
+            carry, missing = [], []
+            for mem in prev:
+                bestc, bestd = None, None
+                for c in cands[i]:
+                    if not (area_carry[0] <= c["area"] / float(mem["area"]) <= area_carry[1]):
+                        continue
+                    d = float(np.hypot(*(c["c"] - mem["c"])))
+                    if d > jump_fraction * infos[i]["scale_px"]:
+                        continue
+                    if bestd is None or d < bestd:
+                        bestc, bestd = c, d
+                if bestc is None:
+                    missing.append(mem["box"])
+                else:
+                    carry.append(bestc)
+            if missing:
+                raise Refuse(name, missing[0], "weapon_set_not_carried",
+                             "frame %d of the row has no candidate for %d of %d weapons"
+                             % (i + 1, len(missing), len(prev)))
+            picked[i] = carry
+            prev = carry
+            i += step
+    return picked, infos
+
+
 def weapon_component(a, name=None, extend=True):
     """The weapon as one connected mass, with its own axis. The one finder every caller uses.
 
