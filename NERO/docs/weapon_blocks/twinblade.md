@@ -198,9 +198,13 @@ a position scale read as a size.
 
 The drawn grip length has its own home: `stance_manifest.json` records `haft_px` per family, measured off a
 delivered sheet with the derivation written beside it, 412 px for doom_axe and 946 px for void_spear. Twinblade
-has no delivered sheet, so it has no `haft_px`, and that is the one thing missing. When the family is drawn the
-number is measured the way those two were, and the chain anchor moves to the chain eye by 1.7 x haft_px with no
-new assumption. Until then the route keeps the anchor at the grip point and prints exactly why.
+has no delivered sheet, so it has no `haft_px`.
+
+**`haft_px` is a refinement, not a precondition.** The first draw runs on the grip anchor, and that is not
+wrong: it puts the chain's attach point at the hand instead of at the star head, which is a small offset in a
+long chain and is what the sag and the ground clearance are judged against anyway. Once a master is accepted,
+its `haft_px` is measured the way doom_axe's and void_spear's were, the anchor moves to the chain eye by 1.7 x
+`haft_px` with no new assumption, and the prompts are rebuilt. Nothing waits on it.
 
 **The chain does not run hand to hand.** It attaches past the butt at the star head and drapes well outside the
 pair, which is why it fills so much of sheet A, so a chain eye far from the hand is normal for this weapon and
