@@ -313,3 +313,18 @@ void_spear: its frame prompts carry limb_spec stamp `16c449b1309b` against the c
 evidence of it is `build_prompts.py` refusing at 00:36 with the same 80 files, before any edit of mine touched the tree.
 `build_void_spear_prompts.py` carries its own copy of the GET_UP step table, which I kept in step with the one above,
 and that duplication is the same two-writers problem the repo has already recorded once.
+
+### Held, 2026-12-10 01:32, on Main's order
+
+Drawing stopped: the void_spear judging pass failed all thirteen rows on things prompt-per-frame generation cannot fix
+frame by frame (weapon scale 1.7 to 1.9 times between rows, four different butt ends, a hundred pixels of foot slide in
+one frame, consecutive frames 4 to 13 percent apart after best-fit alignment), so more frames is money on the wrong
+method. Nothing is running, no lease is held, no wake is scheduled, and the tree is clean at `ab91a2ea`.
+
+State, so a resumed lane cannot mistake an old file for new work: `NERO/raws/shadow_blade/DEATH/` and `VICTORY/` each
+still hold six `_raw.webp` files from 2026-12-09. Those are the old draws and the prompt text has changed twice since
+(18:06 and `186d8849`), so their presence is not a sign that the row is drawn. Drawn tonight from the current text:
+JUMP 6, FALL 4, GET_UP 5 including the f03 redraw.
+
+Parked, not cancelled, and owed whenever Main lifts the hold: the four hand redraws (JUMP f01 and f06, FALL f01 and f03,
+rear hand off the haft), then DEATH six, VICTORY six, then twin_fangs.
