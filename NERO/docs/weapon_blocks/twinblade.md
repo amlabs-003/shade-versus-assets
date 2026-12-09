@@ -369,3 +369,8 @@ rides with whatever redraw his answer produces:
 
 Recorded in `NERO/weapons/twinblade/master_twinblade.json` under `candidates`, with the as-drawn prompt text
 kept beside the live one as `NERO/prompts/masters/master_twinblade_as_drawn_short_chain_c0cf7bb7.txt`.
+
+**2026-12-09, later the same evening: the user picked the medium chain, so this candidate is closed.** He was given the
+choice in metres and chose about 1.0 m of chain with the blades about 0.7 m apart, which is the delivered slot file's
+own proportion. The candidate stays unplaced and will not be placed; the two defects above are recorded against it and
+do not exist on the delivered sheet. The full record is in `CHAIN_CLAUSE_twinblade.md`.

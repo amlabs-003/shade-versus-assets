@@ -70,3 +70,37 @@ the pair or two lengths, which the loop crossings make hard to trace without a h
 
 The family is not blocked: `build_family_prompts.open_conflict("twinblade")` is None, so its prompts can be built. What
 is missing is only the length, which the prompts do not state.
+
+## Settled: the user picked the medium chain, 2026-12-09
+
+Main put three options to him in metres on the rig's own scale (character 2.0 m at 450 px per metre, one kama blade
+about 0.6 m wide), and he picked the middle one:
+
+> B. Medium: about 1.0 m of chain, blades about 0.7 m apart. A visible arc between the blades and the far blade lags the
+> lead by a beat, so the pair reads as one linked weapon. Fits the frame as drawn.
+
+That is the delivered slot file's own proportion, measured on the block's definitions: gap 1.13 blade widths (0.72 m),
+chain arc 1.59 blade widths (1.01 m), arc over gap 1.40. So the sheet that was called too long is the sheet he chose,
+and the answer to the question this file has been holding since 16:39 is "the length it already is".
+
+What this settles:
+
+- No redraw is needed to answer the chain question. `paste_248ea815` is the sheet at the chosen length, it is delivered
+  at `NERO/weapons/twinblade/master_twinblade.png`, it passed the gate at margins 24/24/24/24, and its read records the
+  colour clause holding: lilac cord over a dark core, blue-white inner edge, blue tassels, no violet.
+- The two defects recorded against the unplaced candidate `paste_c0cf7bb7` (the left blade's tip crossing the right
+  blade's body, and a pale blue-grey grip cord at mean 99,124,145) do not exist on the delivered sheet: its two blade
+  boxes are 530 and 550 px wide with a 611 px gap between them, and the cord was read at full size as lilac.
+- The candidate stays unplaced and will not be placed. It was drawn before the answer and the answer is the sheet it
+  was meant to replace.
+
+What it does not settle, and is not a defect: the delivered sheet's right-hand star end weight reads as threaded on the
+chain beyond the grip rather than set on the butt. `weapon_model.py` carries a `both_ends_rule` asking for the weight at
+the butt on both blades, and Main ruled on 2026-12-09 that the delivered master is the stated deviation rather than a
+redraw. That ruling stands; the only draw that would change it is one he asks for.
+
+The clause text this supports, handed to foundation rather than written here, because the block is their file:
+
+> the chain touches both blades in every frame and never trails into empty space, and it hangs as a short arc rather
+> than a taut span or a coil: the two blade boxes stand about 0.7 m apart on the rig scale, and the chain's path from
+> grip to grip, taken through its lowest point, is about 1.0 m, so the arc is about 1.4 times the gap
