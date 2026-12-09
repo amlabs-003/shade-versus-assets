@@ -1,0 +1,150 @@
+{
+ "_what": "1:1 identity verdict for the three void_spear tier sprites, judged part by part on the shipped 1024x1024 files.",
+ "_authority": "identity_parts from NERO/tools/weapon_model.py identity_parts('void_spear'); tier lines from NERO/docs/component_breakdown_weapons.md; the brief's tier rule as rewritten on 2026-12-10, which lets a tier change a part its own tier line names.",
+ "_rule": "Judged at 1:1 on the shipped file. No resample, no thumbnail, no contact sheet. A part is called ambiguous only where the file or the brief does not settle it, and the reason is written down.",
+ "family": "void_spear",
+ "identity_parts": [
+  "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+  "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+  "two short pointed flares at the blade base",
+  "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+  "two ravens on the collar, one each side, facing inward, wings raised and spread",
+  "thin straight mauve haft with a small ornate silver ring sleeve at its top",
+  "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms",
+  "small ornate spiked ferrule low on the haft"
+ ],
+ "tier_line": {
+  "t1": "plain dark shaft, matte iron head, single thin red edge",
+  "t2": "segmented shaft with dark bands, gold fracture lines on the head, violet socket light",
+  "t3": "black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards"
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/void_spear/t1/weapon_void_spear_t1_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "thin straight haft (present as a thin straight shaft, but dark brown-black with two red cord wraps, not mauve)",
+    "small ornate spiked ferrule low on the haft (a dark spiked ferrule with two barbs is there)"
+   ],
+   "absent": [
+    "long narrow closed spire blade, pale lavender-pink",
+    "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+    "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+    "two ravens on the collar, one each side",
+    "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+     "drawn": "a broad leaf-shaped faceted steel arrowhead, dark matte grey, with a stepped socket base and a single thin red line along one edge; it is about a fifth of the weapon's length and its widest point is near the socket, where a spire blade's is not"
+    },
+    {
+     "part": "two short pointed flares at the blade base",
+     "drawn": "the head meets the socket in two small angular steps; they read as a socket shoulder rather than as pointed flares"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "two short pointed flares at the blade base",
+     "why": "there are two small angular projections at the base, but at 1:1 they are the same grey as the socket and do not read as separate pointed flares; the file does not settle whether that was the intent"
+    }
+   ],
+   "tier_delta_visible": true,
+   "tier_delta_note": "The T1 line is legible on the file: plain dark shaft, matte iron head, one thin red edge. The sprite matches its own tier line and fails the family's identity set, which is the whole defect in one frame."
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/void_spear/t2/weapon_void_spear_t2_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "thin straight haft (dark with gold bands, not mauve)",
+    "small ornate spiked ferrule low on the haft (gold-trimmed, spiked)",
+    "two short pointed flares at the blade base (two small rear-pointing hooks are present)"
+   ],
+   "absent": [
+    "long narrow closed spire blade, pale lavender-pink",
+    "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
+    "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+    "two ravens on the collar, one each side",
+    "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "long narrow closed spire blade, pale lavender-pink",
+     "drawn": "a faceted dark grey blade, widest near the socket, with gold fracture lines over its flat and a violet gem in the collar beneath it; it is a conventional spear blade, not a closed spire"
+    },
+    {
+     "part": "long diamond-shaped window with glowing red-pink lightning-crack lines",
+     "drawn": "gold fracture lines lie on a solid blade; there is no window through it and no red-pink light in the lines"
+    },
+    {
+     "part": "dark violet openwork filigree collar with a keyhole core and claw hooks",
+     "drawn": "a solid gold-and-dark collar with a violet gem; no openwork curls, no keyhole, no claw hooks"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T2's own line is visible and correct: segmented shaft with dark bands, gold fracture lines on the head, violet socket light. The tier ladder from T1 to T2 reads clearly. What is missing is the family, not the tier."
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/void_spear/t3/weapon_void_spear_t3_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "two short pointed flares at the blade base (two curved swept flares, the closest of the three tiers to the described part)",
+    "thin straight haft (black with gold-etched bands, not mauve)",
+    "small ornate spiked ferrule low on the haft (spiked, with a violet gem)"
+   ],
+   "absent": [
+    "long narrow closed spire blade, pale lavender-pink",
+    "two ravens on the collar, one each side",
+    "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "long narrow closed spire blade, pale lavender-pink",
+     "drawn": "a long flat black blade with a bright red edge, a wide swept base and a violet glowing channel; it is the nearest of the three to a spire, and still a flat blade rather than a closed spire, in black and red rather than pale lavender-pink"
+    },
+    {
+     "part": "long diamond-shaped window with glowing red-pink lightning-crack lines",
+     "drawn": "a straight violet glowing channel runs down the blade centre, not a diamond-shaped window, and there are no lightning-crack lines"
+    },
+    {
+     "part": "dark violet openwork filigree collar with a keyhole core and one claw hook at each lower side",
+     "drawn": "an ornate dark-and-gold collar with gold tracery and red-violet hooks below the blade; the tracery is not openwork, there is no keyhole core, and the hooks sit under the blade rather than at the collar's lower sides"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "dark violet openwork filigree collar with a keyhole core and claw hooks",
+     "why": "the T3 collar is the most ornate of the three and carries gold tracery that could be read as openwork at 1:1; it does not carry the keyhole core or the paired claw hooks, so the part is judged wrong in shape rather than absent"
+    }
+   ],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T3's own line is fully visible: black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards. As with T1 and T2 the tier is right and the family is wrong."
+  }
+ ],
+ "family_verdict": "fail",
+ "missing_in_every_tier": [
+  "two ravens on the collar, one each side, facing inward, wings raised and spread",
+  "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
+ ],
+ "what_the_tiers_show_instead": "three conventional spears on a dark shaft with a red or purple cord wrap: a matte leaf head, a faceted blade with gold cracks and a violet socket gem, and a black blade with a violet slit and red edges. The tier ladder is legible and correct in all three; the family's own construction is absent in all three.",
+ "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it."
+}

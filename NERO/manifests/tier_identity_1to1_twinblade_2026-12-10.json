@@ -1,0 +1,135 @@
+{
+ "_what": "1:1 identity verdict for the three twinblade tier sprites, judged part by part on the shipped 1024x1024 files.",
+ "_authority": "identity_parts from NERO/tools/weapon_model.py identity_parts('twinblade'); tier lines from NERO/docs/component_breakdown_weapons.md; the brief's tier rule as rewritten on 2026-12-10.",
+ "_rule": "Judged at 1:1 on the shipped file. No resample, no thumbnail, no contact sheet. A part is called ambiguous only where the file or the brief does not settle it, and the reason is written down.",
+ "family": "twinblade",
+ "identity_parts": [
+  "two black crescent kama blades with a bright blue-white inner edge",
+  "hooked rear spur on each blade",
+  "faint blue floral engraving on each upper flat",
+  "short grip of lilac cord wrapped over a dark core on each blade",
+  "spiked star head end weights with blue tassels",
+  "dark link chains between them"
+ ],
+ "tier_line": {
+  "t1": "two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin red edge lines",
+  "t2": "gold fracture lines on both blades, reinforced grip collars, violet light at the chain's anchor rings",
+  "t3": "black steel blades with gold-etched fullers, ornate grip collars, red edges, violet mist along the chain"
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/twinblade/t1/weapon_twinblade_t1_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [],
+   "absent": [
+    "two black crescent kama blades with a bright blue-white inner edge",
+    "hooked rear spur on each blade",
+    "faint blue floral engraving on each upper flat",
+    "short grip of lilac cord wrapped over a dark core on each blade",
+    "spiked star head end weights with blue tassels",
+    "dark link chains between them"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "the construction itself: a chained pair of two separate crescent kama",
+     "drawn": "one straight double-ended staff, two long spear-like blades on a single central wrapped grip, with an ornate collar at each blade base. It is one object, not two joined by a chain, and neither end is a crescent"
+    },
+    {
+     "part": "short grip of lilac cord wrapped over a dark core on each blade",
+     "drawn": "one shared dark cord grip in the middle of the staff, not a grip on each blade"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T1's own line is visible on what was drawn: plain dark blades, a thin red edge line, a plain dark wrap. It is the correct T1 for a weapon this family is not."
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/twinblade/t2/weapon_twinblade_t2_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [],
+   "absent": [
+    "two black crescent kama blades with a bright blue-white inner edge",
+    "hooked rear spur on each blade",
+    "faint blue floral engraving on each upper flat",
+    "short grip of lilac cord wrapped over a dark core on each blade",
+    "spiked star head end weights with blue tassels",
+    "dark link chains between them"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "the construction itself: a chained pair of two separate crescent kama",
+     "drawn": "the same straight double-ended staff, now with gold fracture lines on both blades and ornate collars; still one object, still no crescent, still no chain"
+    },
+    {
+     "part": "violet light at the chain's anchor rings",
+     "drawn": "a violet gem set in the middle of the shared grip, where no chain exists to anchor"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "hooked rear spur on each blade",
+     "why": "each blade base carries a small barbs-and-hook collar at 1:1; it reads as a decorative collar rather than a spur on the blade, and the brief does not say which side of the grip the spur sits on"
+    }
+   ],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T2's own line is partly visible: gold fracture lines on both blades, yes; reinforced grip collars, yes; violet light at the chain's anchor rings, no, because there is no chain. The tier ladder reads; the construction does not."
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/twinblade/t3/weapon_twinblade_t3_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [],
+   "absent": [
+    "two black crescent kama blades with a bright blue-white inner edge",
+    "faint blue floral engraving on each upper flat",
+    "short grip of lilac cord wrapped over a dark core on each blade",
+    "spiked star head end weights with blue tassels",
+    "dark link chains between them"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "the construction itself: a chained pair of two separate crescent kama",
+     "drawn": "the same straight double-ended staff in black steel with gold-etched fullers, ornate collars and a magenta-violet aura along the blades; one object, no crescent, no chain"
+    },
+    {
+     "part": "violet mist along the chain",
+     "drawn": "a heavy magenta-violet aura along both blades and the collars, with no chain for it to lie along"
+    },
+    {
+     "part": "hooked rear spur on each blade",
+     "drawn": "ornate gold hooks sit under each blade at the collar; they are collar ornament, not a spur on the blade"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T3's own line is mostly visible: black steel blades with gold-etched fullers, ornate grip collars, red edges, and a violet aura that would read as mist if there were a chain. The tier is legible on a weapon of the wrong construction."
+  }
+ ],
+ "family_verdict": "fail",
+ "missing_in_every_tier": [
+  "two black crescent kama blades with a bright blue-white inner edge",
+  "faint blue floral engraving on each upper flat",
+  "short grip of lilac cord wrapped over a dark core on each blade",
+  "spiked star head end weights with blue tassels",
+  "dark link chains between them"
+ ],
+ "what_the_tiers_show_instead": "three finishes of one straight double-ended staff: two long spear-like blades on a single central cord grip, plain in T1, gold-cracked with collars in T2, black steel with gold fullers and a violet aura in T3. Both the identity set and the brief's own tier lines describe two crescent kama joined by a chain, so the sprite is a third construction that neither source names.",
+ "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it."
+}

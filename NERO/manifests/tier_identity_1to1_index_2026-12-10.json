@@ -1,0 +1,69 @@
+{
+ "_what": "Index of the 1:1 identity pass on the 24 weapon tier sprites. Two families are judged: void_spear and twinblade, as ordered. The other six are pending.",
+ "_authority": "identity_parts from NERO/tools/weapon_model.py; tier lines from NERO/docs/component_breakdown_weapons.md; the brief's tier rule as rewritten 2026-12-10. This index summarises and never restates the parts: the per-family record carries them.",
+ "_rule": "Judged at 1:1 on the shipped 1024x1024 file. No resample, no thumbnail, no contact sheet. Foundation's contact-sheet pass settled presence; this pass settles shape and the tier delta, part by part.",
+ "_why_these_two_first": "void_spear because foundation found a different blade shape outright, twinblade because its tiers are a straight double-ended staff with no crescents and no chain, a third construction on top of the two already in conflict.",
+ "families": {
+  "void_spear": {
+   "verdict": "fail",
+   "per_sprite": {
+    "t1": "fail",
+    "t2": "fail",
+    "t3": "fail"
+   },
+   "identity_parts": 8,
+   "parts_absent_in_every_tier": [
+    "two ravens on the collar, one each side, facing inward, wings raised and spread",
+    "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
+   ],
+   "record": "NERO/manifests/tier_identity_1to1_void_spear_2026-12-10.json",
+   "sprites": [
+    "NERO/weapons/void_spear/t1/weapon_void_spear_t1_sprite_v01.png",
+    "NERO/weapons/void_spear/t2/weapon_void_spear_t2_sprite_v01.png",
+    "NERO/weapons/void_spear/t3/weapon_void_spear_t3_sprite_v01.png"
+   ]
+  },
+  "twinblade": {
+   "verdict": "fail",
+   "per_sprite": {
+    "t1": "fail",
+    "t2": "fail",
+    "t3": "fail"
+   },
+   "identity_parts": 6,
+   "parts_absent_in_every_tier": [
+    "two black crescent kama blades with a bright blue-white inner edge",
+    "faint blue floral engraving on each upper flat",
+    "short grip of lilac cord wrapped over a dark core on each blade",
+    "spiked star head end weights with blue tassels",
+    "dark link chains between them"
+   ],
+   "record": "NERO/manifests/tier_identity_1to1_twinblade_2026-12-10.json",
+   "sprites": [
+    "NERO/weapons/twinblade/t1/weapon_twinblade_t1_sprite_v01.png",
+    "NERO/weapons/twinblade/t2/weapon_twinblade_t2_sprite_v01.png",
+    "NERO/weapons/twinblade/t3/weapon_twinblade_t3_sprite_v01.png"
+   ]
+  }
+ },
+ "summary": {
+  "families_judged": 2,
+  "sprites_judged": 6,
+  "fails": [
+   "void_spear",
+   "twinblade"
+  ],
+  "passes": [],
+  "tier_delta_visible_in_all_judged_sprites": true,
+  "finding": "In both families every tier is a legible, correct tier of the wrong weapon: the ladder from plain to ornate reads at 1:1, and the family's own construction is what is missing. That is one defect class, and it is not a materials or finish problem.",
+  "pending": [
+   "shadow_blade",
+   "twin_fangs",
+   "soul_reaper",
+   "war_hammer",
+   "doom_axe",
+   "war_claws"
+  ]
+ },
+ "next": "Judge the remaining six families at 1:1 the same way, one JSON per family, then index them here."
+}
