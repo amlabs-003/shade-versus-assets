@@ -1211,6 +1211,14 @@ def limits_markdown():
                "depend on the fist stage are a method limit and not a defect, and the reason code says the "
                "hand is merged into the haft.")
     out.append("")
+    out.append("The consequence is wider than one row: if the hand is never separable by a profile bump, then hand "
+               "and grip placement is not measurable by this method on any frame in the library, not only on the "
+               "frames measured above. The drawing prompts are not changed to make it measurable, because "
+               "consistency with the frames already drawn outranks measurability, and a set whose last twelve "
+               "frames use a different hand convention from the first two hundred is worse than a column nobody "
+               "can check. The avenue not yet tried, recorded so it is not lost: the hand may be findable by "
+               "something other than a profile bump, such as a distinct tone or the terminus of the arm.")
+    out.append("")
     out.append("## Coordinate space, per function")
     out.append("")
     out.append("figure_head.find is space-free: it derives the axis, the sole and the crown from the frame it "
