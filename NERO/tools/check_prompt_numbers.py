@@ -225,22 +225,11 @@ def check_compact():
     return checked, bad
 
 
-# Families whose prompt text is written by the weapons lane's own generator. Their gripping hand
-# and blade head are not in limb_spec: the generator derives them from the joints. The patterns
-# below read what the file states for them, and check_derived re-derives it from the file's own
-# joints with the generator's own function.
+# Families whose prompt text is re-checked against limb_spec by reading the numbers back out of the
+# sentence rather than out of the shared spec. Both are written by build_family_prompts like every
+# other family; the weapons lane's own generator no longer writes prompt text, so the check reads the
+# canonical sentence and re-derives the frame with frame_spec.
 DERIVED_FAMILIES = ("shadow_blade", "twin_fangs")
-DERIVED_RE = {
-    "shadow_blade": re.compile(
-        r"sword head at x=(-?\d+) px from the body centre line, y=(-?\d+) px above the ground line, "
-        r"the gripping hand at x=(-?\d+) y=(-?\d+)"),
-    "twin_fangs": re.compile(
-        r"right-hand blade head at x=(-?\d+) px from the body centre line, y=(-?\d+) px above the "
-        r"ground line, the gripping hand at x=(-?\d+) y=(-?\d+)"),
-}
-LEFT_RE = re.compile(
-    r"left-hand blade head at x=(-?\d+) y=(-?\d+) above the ground line, carried by the other hand "
-    r"at x=(-?\d+) y=(-?\d+)")
 JOINT_RES = {
     "sh": r"shoulder \+(-?\d+\.?\d*) raised forward",
     "el": r"elbow (-?\d+\.?\d*) flexed",
@@ -277,7 +266,7 @@ def check_derived():
 
     lead_re = re.compile(r"lead hand x=(-?\d+) y=(-?\d+)")
     head_re = re.compile(r"weapon head at x=(-?\d+) px from the body centre line, "
-                         r"y=(-?\d+) px above the ground line")
+                         r"y=(-?\d+) px above that level")
     bad = []
     checked = 0
     unparsed = 0
