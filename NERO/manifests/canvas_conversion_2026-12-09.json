@@ -111,6 +111,35 @@
     ]
    },
    "widest_cell_px": 770
+  },
+  "VICTORY": {
+   "frames": 6,
+   "factor": 0.7507,
+   "body_height_before": {
+    "max": 1532,
+    "median": 1476,
+    "per_frame": [
+     1321,
+     1532,
+     1386,
+     1453,
+     1499,
+     1503
+    ]
+   },
+   "body_height_after": {
+    "max": 1125,
+    "median": 1089,
+    "per_frame": [
+     676,
+     1022,
+     1090,
+     1091,
+     1125,
+     1089
+    ]
+   },
+   "widest_cell_px": 649
   }
  }
 }
