@@ -47,7 +47,7 @@ Every form is assembled from the same slots:
 - Energy: none beyond rim light.
 - Silhouette delta from Base: baseline silhouette.
 - Reference anchor: matches the approved reference most closely; establishes the canonical rig.
-- Identity checks that must pass in every frame: spiky black hair with violet edge, face in shadow with no readable features, torn skirt silhouette, long straight blade with a red edge.
+- Identity checks that must pass in every frame: spiky black hair with violet edge, face in shadow with no readable features, torn skirt silhouette, gold fracture lines running gold to orange across the plate.
 
 ### Awakened (`awakened`)
 
@@ -63,7 +63,7 @@ Every form is assembled from the same slots:
 - Energy: medium, channeled through the inlay.
 - Silhouette delta from Base: taller collar, longer skirt panel.
 - Reference anchor: same character, refined advanced detail.
-- Identity checks that must pass in every frame: same hair, same face shadow, same red blade edge.
+- Identity checks that must pass in every frame: same hair, same face shadow, same fracture-line web, now faintly lit.
 
 ### Elite (`elite`)
 
@@ -71,7 +71,7 @@ Every form is assembled from the same slots:
 - Energy: medium-high, fracture lines fully lit.
 - Silhouette delta from Base: broader shoulders, two-layer skirt.
 - Reference anchor: same character, premium battle-ready finish.
-- Identity checks that must pass in every frame: same hair, same face shadow, same blade profile.
+- Identity checks that must pass in every frame: same hair, same face shadow, same pauldron spikes.
 
 ### Eclipse Form (`eclipse`)
 
@@ -79,7 +79,7 @@ Every form is assembled from the same slots:
 - Energy: high, dominant violet with red on the near side.
 - Silhouette delta from Base: eclipse ring behind the shoulders, otherwise the Base silhouette is preserved.
 - Reference anchor: same character, most advanced state; cohesive eclipse and void language.
-- Identity checks that must pass in every frame: same hair silhouette, same face shadow, torn skirt kept, red blade edge kept as the constant identity mark.
+- Identity checks that must pass in every frame: same hair silhouette, same face shadow, torn skirt kept, red near-side rim kept as the constant identity mark.
 
 ## Build order for a form
 

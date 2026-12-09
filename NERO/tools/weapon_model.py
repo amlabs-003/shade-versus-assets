@@ -301,7 +301,7 @@ def entry(fam_id):
                          "came back in the armour's palette." % fam_id)
 
 
-def canvas_clause():
+def canvas_clause(weapon=True, second_image=False):
     """The canvas sentence, in one place, because two generators carried two copies and they drifted.
 
     Two versions were tried before this one and both are recorded here so nobody re-adds them. "Generous
@@ -312,10 +312,21 @@ def canvas_clause():
     body height and loses nothing. So this asks for nothing but the whole subject inside the frame and
     nothing touching an edge.
     """
-    return ("Canvas: 1024x1024. The whole figure from the crown to the soles of both feet, and the whole "
-            "weapon including its outermost point, are inside the frame: no part of the subject touches or "
-            "crosses an edge, because a draw clipped at an edge has lost pixels no fit can restore. One "
-            "subject only, nothing from another pose or another variant anywhere in the image.")
+    return _canvas(weapon=weapon, second_image=second_image)
+
+
+def _canvas(weapon=True, second_image=False):
+    if weapon:
+        subject = ("The whole figure from the crown to the soles of both feet, and the whole weapon including "
+                   "its outermost point, are inside the frame")
+    else:
+        subject = "The whole figure from the crown to the soles of both feet is inside the frame"
+    tail = ("One subject only, nothing from another pose or another variant anywhere in the image.")
+    if second_image:
+        tail = ("One figure only in the first image, nothing from another pose or another variant in it; the "
+                "breakdown sheet is a second image in the same request and is not part of the first.")
+    return ("Canvas: 1024x1024. " + subject + ": no part of the subject touches or crosses an edge, because a "
+            "draw clipped at an edge has lost pixels no fit can restore. " + tail)
 
 
 def framing_clause(fam_id):

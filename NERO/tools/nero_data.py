@@ -176,7 +176,7 @@ FORMS = [
         "progression": "layered matte black plate, gold fracture lines, red near-side rim light, violet far-side rim light, ragged waist wrap and skirt, spiked pauldron on the right shoulder",
         "energy": "none beyond rim light",
         "silhouette_delta": "baseline silhouette",
-        "identity_checks": ["spiky black hair with violet edge", "face in shadow with no readable features", "torn skirt silhouette", "long straight blade with a red edge"],
+        "identity_checks": ["spiky black hair with violet edge", "face in shadow with no readable features", "torn skirt silhouette", "gold fracture lines running gold to orange across the plate"],
     },
     {
         "id": "awakened",
@@ -194,7 +194,7 @@ FORMS = [
         "progression": "articulated plate seams, gold inlay channels, a taller collar, segmented greaves, the skirt lengthened by one torn panel",
         "energy": "medium, channeled through the inlay",
         "silhouette_delta": "taller collar, longer skirt panel",
-        "identity_checks": ["same hair", "same face shadow", "same red blade edge"],
+        "identity_checks": ["same hair", "same face shadow", "same fracture-line web, now faintly lit"],
     },
     {
         "id": "elite",
@@ -203,7 +203,7 @@ FORMS = [
         "progression": "full plate coverage with polished facets, reinforced joints, a two-layer skirt, a heavier pauldron with a second spike",
         "energy": "medium-high, fracture lines fully lit",
         "silhouette_delta": "broader shoulders, two-layer skirt",
-        "identity_checks": ["same hair", "same face shadow", "same blade profile"],
+        "identity_checks": ["same hair", "same face shadow", "same pauldron spikes"],
     },
     {
         "id": "eclipse",
@@ -212,7 +212,7 @@ FORMS = [
         "progression": "black-violet gradient plate, an eclipse ring motif behind the shoulders, void light bleeding from every seam, the ragged skirt kept as the identity signature",
         "energy": "high, dominant violet with red on the near side",
         "silhouette_delta": "eclipse ring behind the shoulders, otherwise the Base silhouette is preserved",
-        "identity_checks": ["same hair silhouette", "same face shadow", "torn skirt kept", "red blade edge kept as the constant identity mark"],
+        "identity_checks": ["same hair silhouette", "same face shadow", "torn skirt kept", "red near-side rim kept as the constant identity mark"],
     },
 ]
 

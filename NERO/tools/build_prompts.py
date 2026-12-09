@@ -58,20 +58,33 @@ GUARD_GRIP_ONE = ("one hand closed on the haft under the head, haft behind the f
                   "the palm, every finger curled over the front, thumb on the near side, the other hand free")
 
 # ---------------------------------------------------------------- shared blocks
-STUDIO = """Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
+EFFECTS_LINE = """Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
 Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.
 This is a standard, not a per-frame judgement: the same rule holds for every family.
-Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
+"""
+
+BACKGROUND = """Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
 border. The subject is lit so its edges stay clean against white, ready for a straight alpha key:
 no green screen and no dark backdrop, because green turns the black plate black-on-black and a
 dark key eats the shadowed face and the torso."""
 
+# A form preview has no frame and no weapon on it, so it carries the background and not the frame-effects
+# sentence: the effects rule is about a weapon's blade and would be a rule about nothing here.
+STUDIO = EFFECTS_LINE + BACKGROUND
+FORM_STUDIO = BACKGROUND
+
 IDENTITY = CM.identity_paragraph()
 BUILD = CM.build_paragraph()
 CHARACTER_LOCK = CM.lock_paragraph()
 
+# The form previews draw NERO alone: the character sheet is the person, and each family's weapon arrives with
+# its own showcase. So they read the person-only identity text and a canvas that does not promise a weapon.
+IDENTITY_PERSON = CM.identity_paragraph(weapon=False)
+CHARACTER_LOCK_PERSON = CM.lock_paragraph(weapon=False)
+
 CANVAS = WM.canvas_clause()
+FORM_CANVAS = WM.canvas_clause(weapon=False, second_image=True)
 
 def write(rel, text):
     p = os.path.join(PROMPTS, rel)
@@ -140,8 +153,9 @@ for form in D.FORMS:
     text = f"""NERO form preview and breakdown: {form['name']} ({form['id']})
 
 Full-body, front-facing assembled showcase pose of NERO in the {form['name']}, looking toward the
-viewer, the whole figure and the weapon visible, feet on the ground line. This is a selection and
-inventory screen pose, not a gameplay frame.
+viewer, the whole figure visible, feet on the ground line, and no weapon in the hands: this sheet is
+the character and the armour, and each family's weapon arrives with its own showcase. This is a
+selection and inventory screen pose, not a gameplay frame.
 
 Progression for this form: {form['progression']}
 Energy: {form['energy']}
@@ -151,17 +165,17 @@ Identity checks that must hold: {", ".join(form['identity_checks'])}
 
 Second image in the same request: a breakdown sheet of the same form, showing the layers separated
 and labelled by position only (no text in the image): base body, head in shadow, hair mass, chest
-plate, pauldrons, arms, waist wrap, skirt, legs, shins, and the weapon held clear of the hand. The
-breakdown exists to prove the layers are modular, so no layer may be fused into another.
+plate, pauldrons, arms, gauntlets, waist wrap, skirt, legs, shins, boots. The breakdown exists to
+prove the layers are modular, so no layer may be fused into another.
 
-{IDENTITY}
+{IDENTITY_PERSON}
 {BUILD}
 
-{CHARACTER_LOCK}
+{CHARACTER_LOCK_PERSON}
 
-{STUDIO}
+{FORM_STUDIO}
 
-{CANVAS}"""
+{FORM_CANVAS}"""
     write(f"forms/{form['id']}.txt", text)
     n += 1
 counts["forms"] = n

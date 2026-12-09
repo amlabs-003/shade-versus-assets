@@ -3279,7 +3279,7 @@
         "spiky black hair with violet edge",
         "face in shadow with no readable features",
         "torn skirt silhouette",
-        "long straight blade with a red edge"
+        "gold fracture lines running gold to orange across the plate"
       ],
       "reference_anchor": "matches the approved reference most closely; establishes the canonical rig",
       "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",
@@ -3309,7 +3309,7 @@
       "identity_checks": [
         "same hair",
         "same face shadow",
-        "same red blade edge"
+        "same fracture-line web, now faintly lit"
       ],
       "reference_anchor": "same character, refined advanced detail",
       "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",
@@ -3324,7 +3324,7 @@
       "identity_checks": [
         "same hair",
         "same face shadow",
-        "same blade profile"
+        "same pauldron spikes"
       ],
       "reference_anchor": "same character, premium battle-ready finish",
       "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",
@@ -3340,7 +3340,7 @@
         "same hair silhouette",
         "same face shadow",
         "torn skirt kept",
-        "red blade edge kept as the constant identity mark"
+        "red near-side rim kept as the constant identity mark"
       ],
       "reference_anchor": "same character, most advanced state; cohesive eclipse and void language",
       "armor_pairing": "any armor family or tier; form and armor are independent layers on the same rig",

@@ -35,7 +35,8 @@ no mouth, no jaw line; spiky black hair with a violet underlayer along the fring
 reading as spikes in silhouette and never as a smooth cap; a cap plate with a raised crest and four layered lames
 below it on each shoulder, each pauldron carrying four long spikes along its outer edge with the
 outermost pointing away from the body, the right shoulder carrying the larger pauldron; matte black plate carrying thin gold fracture lines in a web across the
-chest, the pauldrons and the greaves, and the gold belongs to the armour and never to the weapon; a high
+chest, the pauldrons and the greaves, each line running gold at the edge of the crack and warmer orange
+where it crosses, and the gold belongs to the armour and never to the weapon; a high
 dark collar with a red inner lining on the near side and a violet inner lining on the far side; black
 plated gauntlets with fingers segmented in plate and no bare skin anywhere; a ragged waist wrap and a
 torn skirt whose tears read as tears and not as a hem; red rim light on the near side and violet rim
@@ -50,15 +51,23 @@ waist's position. The figure keeps those ratios within {int(round(RATIO_TOLERANC
 drawing: a drawing outside them is a different build, not a different pose."""
 
 LOCK = """CHARACTER IDENTITY LOCK. It is the same character in every family and every row: a bare head with
-the face in shadow and no readable features, spiky black hair with a violet underlayer, a cap plate with four layered lames and four long spikes on each pauldron, matte black plate with thin gold fracture lines, black
+the face in shadow and no readable features, spiky black hair with a violet underlayer, a cap plate with four layered lames and four long spikes on each pauldron, matte black plate with thin gold fracture lines running gold to orange, black
 plated gauntlets with no bare skin, a torn skirt, red rim light near and violet rim light far. The build
 is fixed by the ratios above. Never a helm, a hood, a horn, a visor, a mask, a visible face, a bare hand,
 a second character, a different build, or gold on the weapon."""
 
 
-def identity_paragraph():
-    """The identity paragraph as one line, for a prompt."""
-    return " ".join(IDENTITY.split())
+def identity_paragraph(weapon=True):
+    """The character identity paragraph, in one place, so the frames and the forms cannot disagree.
+
+    weapon=False drops the one clause in it that is about a weapon rather than the person, because a
+    form preview draws NERO alone and a sentence that forbids gold on the weapon is a sentence about
+    nothing on a sheet with no weapon on it.
+    """
+    text = " ".join(IDENTITY.split())
+    if not weapon:
+        text = text.replace(", and the gold belongs to the armour and never to the weapon", "")
+    return text
 
 
 def build_paragraph():
@@ -66,9 +75,15 @@ def build_paragraph():
     return " ".join(BUILD.split())
 
 
-def lock_paragraph():
-    """The character identity lock, repeated where the rules that matter are repeated."""
-    return " ".join(LOCK.split())
+def lock_paragraph(weapon=True):
+    """The character identity lock, repeated where the rules that matter are repeated.
+
+    weapon=False drops the weapon clause from the never-list for the same reason as identity_paragraph.
+    """
+    text = " ".join(LOCK.split())
+    if not weapon:
+        text = text.replace(", or gold on the weapon", "")
+    return text
 
 
 if __name__ == "__main__":
