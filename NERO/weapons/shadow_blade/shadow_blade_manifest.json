@@ -1,19 +1,19 @@
 {
-    "weapon_form": "hilt",
-    "hilt": {
-      "anchor_px": [
-        201.1,
-        802.7
-      ],
-      "tip_px": [
-        959.0,
-        93.0
-      ],
-      "guard_px": 175.1,
-      "blade_width_px": 59.6,
-      "sprite": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v01.png",
-      "derivation": "sprite pixels, measured on the t1 sprite's single sword: grip centre as the midpoint between the pommel end and the guard along the principal axis, guard as the width profile's single spike (274 px against a 55 px median), tip as the far extreme of the tapered end, blade_width as the median width perpendicular to the axis between 10 and 85 percent of the guard-to-tip span. All three points confirmed by eye on a marked render before the record was written."
-    },
+ "weapon_form": "hilt",
+ "hilt": {
+  "anchor_px": [
+   201.1,
+   802.7
+  ],
+  "tip_px": [
+   959.0,
+   93.0
+  ],
+  "guard_px": 175.1,
+  "blade_width_px": 59.6,
+  "sprite": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v01.png",
+  "derivation": "sprite pixels, measured on the t1 sprite's single sword: grip centre as the midpoint between the pommel end and the guard along the principal axis, guard as the width profile's single spike (274 px against a 55 px median), tip as the far extreme of the tapered end, blade_width as the median width perpendicular to the axis between 10 and 85 percent of the guard-to-tip span. All three points confirmed by eye on a marked render before the record was written."
+ },
  "schema": "nero/weapons-family-fragment/1",
  "family": "shadow_blade",
  "display_name": "SHADOW BLADE",
@@ -150,6 +150,12 @@
       "passed": true
      }
     ]
+   },
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png",
+    "note": "PROVISIONAL FAIL at hips 21.7 against a 4.82 limit"
    }
   },
   {
@@ -287,6 +293,12 @@
       "passed": true
      }
     ]
+   },
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png",
+    "note": "re-pasted from its raws; widest cell 771 against the 984 budget, clip gate zero"
    }
   },
   {
@@ -294,77 +306,143 @@
    "frames": 8,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_RUN_8x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_RUN_8x1024_v01.png",
+    "note": "widest cell 825, clip gate zero, unjudged on the instrument"
+   }
   },
   {
    "animation": "BLOCK",
    "frames": 4,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png",
+    "note": "widest cell 730, clip gate zero, unjudged"
+   }
   },
   {
    "animation": "HIT",
    "frames": 3,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_HIT_3x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_HIT_3x1024_v01.png",
+    "note": "widest cell 700, clip gate zero, unjudged"
+   }
   },
   {
    "animation": "ATTACK_1",
    "frames": 6,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_ATTACK_1_6x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_ATTACK_1_6x1024_v01.png",
+    "note": "widest cell 829, clip gate zero, unjudged"
+   }
   },
   {
    "animation": "ATTACK_2",
    "frames": 8,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_ATTACK_2_8x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_ATTACK_2_8x1024_v01.png",
+    "note": "widest cell 839, clip gate zero, unjudged"
+   }
   },
   {
    "animation": "SPECIAL_ATTACK",
    "frames": 10,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png",
+    "note": "f06 and f08 rebuilt from their unkeyed renders, verdict provisional pending the re-paste"
+   }
   },
   {
    "animation": "JUMP",
    "frames": 6,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_JUMP_6x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_JUMP_6x1024_v01.png",
+    "note": "converted 0.7381, widest 785, clip gate zero, unjudged"
+   }
   },
   {
    "animation": "FALL",
    "frames": 4,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_FALL_4x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_FALL_4x1024_v01.png",
+    "note": "v02 converted 0.8031, widest 698, clip gate zero, DIRECTION GATE FAIL, going back for redraw"
+   }
   },
   {
    "animation": "GET_UP",
    "frames": 5,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_GET_UP_5x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_GET_UP_5x1024_v01.png",
+    "note": "converted 0.7703, widest 798, clip gate zero, unjudged"
+   }
   },
   {
    "animation": "DEATH",
    "frames": 6,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_DEATH_6x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_DEATH_6x1024_v01.png",
+    "note": "v02 converted 0.7718, widest 770, clip gate zero, FINAL, passed by main 2026-12-09"
+   }
   },
   {
    "animation": "VICTORY",
    "frames": 6,
    "sheet_path": "anim/shadow_blade/anim_shadow_blade_VICTORY_6x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets.",
+   "assembly": {
+    "state": "assembled",
+    "assembled": "2026-12-09",
+    "sheet_path": "anim/shadow_blade/anim_shadow_blade_VICTORY_6x1024_v01.png",
+    "note": "converted 0.7507, widest 649, clip gate zero, motion flagged: settles in one stance"
+   }
   }
  ],
  "effects": [
@@ -414,7 +492,8 @@
  "notes": [
   "frames are authored on the family master: NERO base form, side view facing +X, 1024x1024, transparent",
   "one animation set per family, reused across the three tiers as the brief requires",
-  "rows are generated per frame from the approved reference plus the family master, then keyed, scaled to 900 px and grounded on y=968"
+  "rows are generated per frame from the approved reference plus the family master, then keyed, scaled to 900 px and grounded on y=968",
+  " 2026-12-09: the animation `status` values here are drawing states and are left as they were. Assembly state is recorded separately, per animation, in `assembly`, so the record says both what the art needs and what has been built."
  ],
  "generated": "2026-12-08",
  "tiers_detail": {
