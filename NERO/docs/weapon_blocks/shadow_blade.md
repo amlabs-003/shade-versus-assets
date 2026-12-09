@@ -8,7 +8,7 @@ marks UNSETTLED is marked UNMEASURED here. Crops and method: `shadow_blade_ref_h
 
 Construction:
 
-> one greatsword, one hand on the hilt with the free hand balancing: one long broad straight blade tapering to a fine point, leaving the guard on the side opposite the hilt rod, charcoal-violet steel with a black central fuller and glowing red through the blade body, no teeth or serration, the fuller ending near the tip in a small diamond shape; a broad shield-shaped openwork guard with side wings, black with violet-grey highlights, carrying on its hilt side two long horns sweeping along the hilt rod and curving inward over it, with a dense crest of shorter curved spikes between them, of varying length and unevenly spaced, a red cross-shaped burst at its centre; a long slender near-black textured hilt rod set in the guard on the side away from the blade and passing between the two horns, about a fifth of the sword's total length, ending in a small spiked finial
+> one greatsword, one hand on the hilt with the free hand balancing: one long broad straight blade narrowing to a point at its end away from the guard, leaving the guard on the side opposite the hilt rod, charcoal-violet steel with a black central fuller and glowing red through the blade body, no teeth or serration, the fuller ending near that point in a small diamond shape; a broad shield-shaped openwork guard with side wings, black with violet-grey highlights, carrying on its hilt side two long horns sweeping along the hilt rod and curving inward over it, with a dense crest of shorter curved spikes between them, of varying length and unevenly spaced, a red cross-shaped burst at its centre; a long slender near-black textured hilt rod set in the guard on the side away from the blade and passing between the two horns, about a quarter of the sword's total length, ending in a small spiked finial
 
 Colour and glow:
 
@@ -37,7 +37,8 @@ Identity test: one broad straight greatsword with an openwork winged guard, two 
   voids of varying size and shape, not four equal ovals. The one central diamond at the guard centre is a
   single object and stays..
 - Fuller diamond near the tip, one or two, UNSETTLED which.
-- Hilt rod: one, long and slender, about a fifth of the sword's total length (measured 155 px of 690 on stage 1): read, "Haft". The old block said "a short dark grip"; the measured rod is long and the old wording was wrong. A one-hand grip on that rod is the manifest's own holding rule, not read off the picture, and is UNMEASURED.
+- Hilt rod: one, long and slender, about a quarter of the sword's total length. Measured 155 px of 690 on stage 1,
+  0.225, and 400 px of 1543 on draw 2, 0.26, so a quarter, 0.25, sits inside both. Read, "Haft". The old block said "a short dark grip"; the measured rod is long and the old wording was wrong. A one-hand grip on that rod is the manifest's own holding rule, not read off the picture, and is UNMEASURED.
 - Diagonal red streaks in stage 3, UNSETTLED how many.
 
 ## Why gold on the armour is not a contradiction
@@ -103,3 +104,30 @@ reference's arrangement ("carrying above it two long horns"), and it is left as 
 drawing: which side the crown belongs on is a structural question, not a decorative count that follows the sheet, so it
 is main's to rule. Recorded as open in `NERO/weapons/shadow_blade/master_shadow_blade.json` and reported to main with
 the two crops read side by side.
+
+## Wording change: the blade's point, the fuller's diamond, and the rod's length
+
+The construction now says the blade narrows to a point at its end away from the guard and that the fuller ends near
+that point in a small diamond. Both were in this block already, worded as "tapering to a fine point" and "the fuller
+ending near the tip in a small diamond shape", and neither was in `NERO/tools/weapon_model.py`, so the generated prompt
+never asked for either: it contained no "taper" at all. Draw 2 delivered what it was asked for and came back with a
+flat-topped rectangle, a blade 118 px wide at its top edge and widening to 144 px at the guard, where draw 1 had tapered
+to 4 px of ink in its top row.
+
+This is the one direction of defect that hides itself: a missing clause does not produce a broken sheet, it produces a
+confident one. The wording now names the end of the blade against the guard rather than against the page, so it stays
+true in a held pose.
+
+The rod's proportion changed in the same pass, from "about a fifth" to "about a quarter". The reference measures 0.225
+(155 px of 690 on stage 1), draw 2 measured 0.26 (400 px of 1543), and a quarter sits inside both, so the number the
+prompt carries is one the sheet can hit rather than one only the reference could.
+
+The same class was checked across the other seven families on 2026-12-09, by comparing each block's construction quote
+against that family's finish text for the parts a sheet can lose: point, taper, tip, finial, spike, barb, tongue, notch,
+hook, diamond, gem, cord, ribbon, chain, cluster, pendant, fuller, window, collar, ferrule, pommel, grip, guard, blade,
+haft, hilt. twin_fangs had lost its blade's sharp point and its small flame tongues off the edge and the tip, and those
+were restored in the same pass. twinblade's model names neither the blade's point nor the pointed pommel its block
+carries; that is recorded here as a lower-confidence gap rather than changed, because its model text is a deliberate
+compression and its delivered master reads as the block describes. soul_reaper's "thin backward-swept barbs" are
+specified in the model as five measured teeth, which is the class ruling of 2026-12-09 and not a loss. doom_axe,
+void_spear, war_claws and war_hammer lost nothing.

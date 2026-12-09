@@ -58,3 +58,12 @@ A lane reading the prompt should not treat the missing sentence as an omission t
 would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
 these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
 about why.
+
+## Wording change: the blade's point and its small flame tongues restored to the model
+
+The construction has said since it was written that each blade carries "a sharp point and a few small flame tongues off
+the edge and the tip". `NERO/tools/weapon_model.py` did not, so the generated master prompt asked for an S-shaped flame
+blade and never for its point or its tongues. Found on 2026-12-09 by the check the shadow_blade sheet provoked, and
+restored in the model in the same pass, worded against the handle rather than the page: the blade narrows to a sharp
+point at its end away from the handle, with the small tongues standing off the edge and off that point.
+

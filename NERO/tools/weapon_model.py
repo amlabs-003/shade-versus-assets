@@ -41,8 +41,10 @@ FAMILIES = {
                 "between them, never a row of similar spikes and never a mirror-identical pair of crests, a red "
                 "cross-shaped burst at the guard centre, a long slender "
                 "near-black textured hilt rod set in the guard on the side away from the blade and passing "
-                "between the two horns, about a fifth of the sword's length, ending in a small spiked finial, and a "
-                "straight blade with no teeth, leaving the guard on the side opposite the hilt rod"),
+                "between the two horns, about a quarter of the sword's length, ending in a small spiked finial, and a "
+                "straight blade with no teeth narrowing to a point at its end away from the guard, the fuller "
+                "ending near that point in a small diamond shape, leaving the guard on the side opposite the hilt "
+                "rod"),
         identity="one broad straight greatsword with a horned winged guard and red fissures",
         negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red",
                    "an even row of similar spikes on the crown", "a mirror-identical pair of crests",
@@ -55,7 +57,8 @@ FAMILIES = {
         grip="one dagger in each hand, each hand on its own grip",
         finish=("two matched daggers, the same dagger twice with the second turned half a way round, each an "
                 "S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame "
-                "band along its edges, a round gold boss at the blade base holding one large swirled blue "
+                "band along its edges, narrowing to a sharp point at its end away from the handle with a few "
+                "small flame tongues standing off the edge and off that point, a round gold boss at the blade base holding one large swirled blue "
                 "cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on "
                 "the blade base, a crescent-curved gold filigree handle set with small blue enamel inlays "
                 "of clearly varying size and shape scattered unevenly through the scrollwork with bare gold "
