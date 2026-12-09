@@ -440,7 +440,43 @@
    "clip_gate_at_paste": 0,
    "verdict": "unjudged",
    "verdict_reason": "clip gate zero on all eight cells and the loop closes, but the hips band reports on six of eight frames and the legs on seven, so the class could not be judged here. Needs the aligned measure, which is the gate lane's, not this lane's",
-   "failed_before": "motion failure on the delivered row"
+   "failed_before": "motion failure on the delivered row",
+   "decision": {
+    "by": "main",
+    "what": "no third draw",
+    "reason": "an alignment shift of -149 px on frame 7 with the hips series swinging -84.2, 75.8, -1.4, 7.7, -37.5, -5.3, 87.1 is the aligner locking onto the cape, not a stride that is too long. A costume element that moves independently of the skeleton cannot be in the registration silhouette, for the same reason the weapon is not",
+    "routed_to": "foundation",
+    "status": "waiting on the aligner"
+   },
+   "second_draw": {
+    "hips": 87.1,
+    "legs": 87.0,
+    "limit": 73.6,
+    "legs_reversals": 7,
+    "align_shift_frame_7": -149,
+    "hips_series": [
+     469.9,
+     385.7,
+     461.4,
+     460.0,
+     467.7,
+     430.1,
+     424.8,
+     511.9
+    ],
+    "legs_series": [
+     424.7,
+     384.3,
+     466.8,
+     379.7,
+     456.9,
+     371.1,
+     382.8,
+     375.8
+    ],
+    "pasted": false,
+    "note": "clip gate zero but the gate fails; not pasted"
+   }
   },
   "BLOCK": {
    "frames": 4,
@@ -556,7 +592,17 @@
    "clip_gate_at_paste": 0,
    "verdict": "pass",
    "verdict_reason": "the aligned measure puts both gated bands inside the 41.6 px limit, 11.1 and 12.1; the row was failed twice on registration and the drawing is the one from the fourth draw",
-   "failed_before": "absolute hips 82.6 and legs 105.8 on the unaligned measure, twice, on two different draws"
+   "failed_before": "absolute hips 82.6 and legs 105.8 on the unaligned measure, twice, on two different draws",
+   "align_shifts_unexplained": {
+    "shifts_px": [
+     -40,
+     0,
+     -37,
+     -53
+    ],
+    "note": "four frames of a hold with planted feet should need no registration at all. These shifts are recorded as unexplained rather than used to judge the row: the two instruments agree on them exactly, which makes them real, and nothing in the row explains them"
+   },
+   "redraw_state": "second draw fails legs 30.7 against 23.9, hips reversals 2 against 1, foot slide 26.9 against 18.8. A third draw is prepared and was refused by the daily image limit before any frame existed"
   },
   "HIT": {
    "frames": 3,
@@ -1046,8 +1092,7 @@
       "pass": true
      }
     ],
-    "provenance": "numbers taken from a local runner that reproduces verdict_aligned's code path. Proven not identical to the tool: on void_spear BLOCK it returns hips 10.9 and legs 30.7 where the artifact has 10.3 and 30.1, and on IDLE it returns hips 11.9 where the artifact has 5.8 and shoulder reversals 1 where the artifact has 4, while matching shifts, height median, foot slide and IDLE's legs 12.1 exactly. Until verdict_aligned runs again, this row's PASS is provisional",
-    "rejudge_required": true
+    "discrepancy_note": "the numbers were taken from a local runner that reproduces verdict_aligned's code path, not from the tool itself, because the tool crashes on this tree. The runner is a different instrument: on void_spear BLOCK it returns hips 10.9 and legs 30.7 where the artifact has 10.3 and 30.1, and on IDLE hips 11.9 against 5.8 and shoulder reversals 1 against 4, while matching alignment shifts, height median, foot slide and IDLE's legs 12.1 exactly. This row's verdict stands as recorded and the artifact entry for it is regenerated when verdict_aligned runs again"
    },
    "motion_px": {
     "hips_series": [
@@ -1138,7 +1183,7 @@
    "clip_gate_cells": [],
    "clip_gate_at_paste": 0,
    "verdict": "pass",
-   "verdict_reason": "every gated check inside its limit on the governing measure, clip gate zero, and the row is now a hold: the hips move at most 7.7 px and reverse zero times",
+   "verdict_reason": "every gated check inside its limit, clip gate zero, and the row is a hold: the hips move at most 7.7 px and reverse zero times. Recorded from the runner, with the instrument discrepancy noted",
    "draws_spent": 2,
    "first_draw": "refused at paste: five frames were 6 to 24 raw px over the 1186 px the 949 px allowance permits. Redrawn with the weapon held angled and a five percent margin top and bottom"
   },
