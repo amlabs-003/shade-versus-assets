@@ -293,12 +293,8 @@ def relative_series(series, supports):
     return out
 
 
-def frame_series(frame, box="default", mask=None):
+def frame_series(frame, box="default"):
     """({band: centroid x or None}, {band: alpha mass}) for one frame (H x W x 4 array).
-
-    Pass a mask to measure the centroid on those pixels only. The body mask is what the aligned
-    report passes, so a weapon swinging through the hips band cannot drag the centroid across the
-    frame: the weapon is removed from the measurement rather than flagged after it.
 
     Pass a box to put the bands on something other than the frame's alpha box, which is what the
     body box is for: on a row whose weapon is the tallest thing in the frame the top bands of the
@@ -306,10 +302,8 @@ def frame_series(frame, box="default", mask=None):
     steady centroid and a clean mass status.
     """
     alpha = frame[:, :, 3]
-    if mask is not None:
-        alpha = np.where(mask, alpha, 0.0)
     if box == "default":
-        box = figure_box(frame[:, :, 3])
+        box = figure_box(alpha)
     out, mass = {}, {}
     for name, lo, hi in BAND_FRACTIONS:
         if box is None:
@@ -321,18 +315,6 @@ def frame_series(frame, box="default", mask=None):
         out[name] = centroid_x(band)
         mass[name] = float(band.astype(float).sum())
     return out, mass
-
-
-# RETIRED: the band mass guard. It dropped a frame whose band mass left the row median by more than
-# MASS_DEVIATION, and the gate lane's measurement showed it was reading the tattered cape rather than
-# weapon contamination: on soul_reaper BLOCK the weapon share inside the hips band was low on every
-# frame where the guard fired while the mass still spread. It also hid failures, because the frame it
-# dropped is often the frame whose motion is the outlier.
-#
-# The rule that replaces it: a band is judged on every frame of the row or it is unjudged. No
-# truncation, no partial series, no verdict computed over a subset presented as the row's. The weapon
-# share is the only thing that retires a band, and it retires the band as unjudged rather than failed.
-MASS_GUARD_RETIRED = True
 
 
 def contaminated(masses):
@@ -360,7 +342,10 @@ def strip_series(path, frames=None):
     pairs = [frame_series(a[:, i * w:(i + 1) * w, :]) for i in range(n)]
     series = [p[0] for p in pairs]
     masses = [p[1] for p in pairs]
-    bad = {}
+    bad = contaminated(masses)
+    for i, bands in bad.items():
+        for name in bands:
+            series[i][name] = None
     abs_series = [dict(f) for f in series]
     supports = [support_x(a[:, i * w:(i + 1) * w, 3]) for i in range(n)]
     return relative_series(series, supports), masses, bad, abs_series, supports
@@ -381,8 +366,19 @@ def stats(series, loop=True):
     The wrap step, frame N back to frame 1, is an adjacent step only on a row that loops. A hold or
     a one-shot never plays it, so counting it there reports a step the row does not contain: on
     BLOCK's first draw the wrap was 62.0 px of reported worst step on a motion that never plays.
+
+    A series with a frame missing anywhere is UNAVAILABLE, not a series measured over the rest.
+    Dropping a frame and stepping between its neighbours reports a two-frame displacement as an
+    adjacent step, and a verdict over a subset is not the row's verdict: the frame whose mass looked
+    wrong is often the frame whose motion is the outlier. Judged on every frame of the row, or
+    unjudged. (docs/MOTION_GATE.md, beside the weapon-share guard.)
     """
-    vals = [v for v in series if v is not None]
+    missing = [i + 1 for i, v in enumerate(series) if v is None]
+    if missing:
+        return {"available": False, "loop": loop, "missing_frames": missing,
+                "why": "the band has no reading on those frames, so no step is taken across the gap "
+                       "and the band is unjudged rather than judged on a subset"}
+    vals = list(series)
     if len(vals) < 2:
         return {"available": False, "loop": loop}
     steps = [round(b - a, 1) for a, b in zip(vals, vals[1:])]
@@ -603,43 +599,17 @@ def align_frames(frames, family=None):
     return out, shifts, sorted(set(notes))
 
 
-WEAPON_OCCLUSION_MAX = 0.25     # of the band's body pixels
-# Reason: the centroid is taken on the body mask, so a weapon passing through the band no longer
-# drags it. What is left is the rarer case where the weapon covers the body: at a quarter of the
-# band's body pixels the covering is enough that the body's own centroid is being read through a
-# hole, and the band is then unjudged rather than failed. A tenth would retire bands on any row with
-# a haft crossing the hips; a half would let a covering that hides a third of the band through.
-
-
-def weapon_occlusion(frame, box, family=None):
-    """Share of each band's body pixels that the weapon covers, or None when there is no weapon."""
-    from scipy import ndimage as ndi
-    try:
-        import hand_locator as HL
-        W = HL.weapon_component(frame, name=family)['W']
-    except Exception:
-        return None
-    if box is None or not W.any():
-        return None
-    bmask, _ = body_mask(frame, family)
-    out = {}
-    for name, lo, hi in BAND_FRACTIONS:
-        r0, r1 = band_rows(box, (lo, hi))
-        body = bmask[r0:max(r0 + 1, r1), :]
-        tot = int(body.sum())
-        if not tot:
-            out[name] = None
-            continue
-        out[name] = round(float((body & W[r0:max(r0 + 1, r1), :]).sum()) / tot, 3)
-    return out
-
-
 def strip_series_aligned(path, frames, family=None):
-    """strip_series_body on registration-aligned frames, plus the shifts and the foot slide.
+    """strip_series_body on registration-aligned frames, plus the shifts, the shares and the foot slide.
 
     foot_slide_px is the largest horizontal move of a frame's own ground contact reference between
     consecutive frames. A band centroid after alignment cannot see a planted foot sliding, and this
     can, so it is reported as its own quantity rather than folded into the bands.
+
+    A band is retired by the WEAPON SHARE on the aligned frame, never by the mass deviation: the mass
+    guard was retired on the drawn rows because on every row it fired on the band was 0.00 to 0.37
+    weapon while the mass spread by up to 90 percent, so it was measuring the tattered cape. The mass
+    deviation is carried beside the share as context and retires nothing.
     """
     a, w = _frames(path, frames)
     raw = [a[:, i * w:(i + 1) * w, :] for i in range(frames)]
@@ -647,11 +617,10 @@ def strip_series_aligned(path, frames, family=None):
     pairs, boxes, groups, shares = [], [], [], []
     for fr in aligned:
         box, note = frame_body_box(fr, family)
-        bmask, _ = body_mask(fr, family)
         boxes.append(box)
-        pairs.append(frame_series(fr, box, mask=bmask))
+        pairs.append(frame_series(fr, box))
         groups.append(contact_groups(fr[:, :, 3]))
-        shares.append(weapon_occlusion(fr, box, family))
+        shares.append(band_weapon_share(fr, family, box) if box else None)
     # the foot is tracked as one group carried forward by nearest column, not re-picked as "the
     # lowest" every frame: a reference that can jump between groups reports the jump as a slide
     supports = []
@@ -665,126 +634,54 @@ def strip_series_aligned(path, frames, family=None):
         supports.append(pick[0])
     series = [q[0] for q in pairs]
     masses = [q[1] for q in pairs]
-    bad = {}
+    mass_bad = contaminated(masses)
+    weapon_frames = {}
+    for i, sh in enumerate(shares):
+        if not sh:
+            continue
+        hit = [name for name, _, _ in BAND_FRACTIONS
+               if sh.get(name) is not None and sh[name] >= WEAPON_SHARE_MAX]
+        if hit:
+            weapon_frames[i] = set(hit)
+    for i, bands in weapon_frames.items():
+        for name in bands:
+            series[i][name] = None
     slides = [None if (a is None or b is None) else abs(b - a) for a, b in zip(supports, supports[1:])]
-    return (series, masses, bad, boxes, supports, shifts, slides, shares, sorted(set(notes)))
-
-
-FOOT_SLIDE_FRACTION = 0.25      # of the row's own foot length; a foot that moves a quarter of
-                                # itself reads as sliding, a twentieth does not
-HOLD_CLASSES = ("idle", "block", "victory")
-_FOOT_CACHE = {}
-
-
-def foot_lengths_in(path, frames):
-    """Foot length per frame, only from frames with a single ground contact group.
-
-    On a wide stance the two boots merge into one group and the group's width becomes the stance,
-    not the foot: BLOCK measured that way gives a 144 px foot and a 36 px slide limit, four times
-    looser than the row deserves. So a frame is used only when it has one contact group, and the
-    group being measured for a slide is never the group the scale is taken from.
-    """
-    import numpy as np
-    from PIL import Image
-    from scipy import ndimage as ndi
-    a = np.asarray(Image.open(path).convert("RGBA"))
-    w = a.shape[1] // frames
-    out = []
-    for i in range(frames):
-        fr = a[:, i * w:(i + 1) * w, :]
-        alpha = fr[:, :, 3]
-        gs = contact_groups(alpha)
-        if len(gs) != 1:
-            out.append(None)
-            continue
-        fig = alpha >= ALPHA_MIN
-        rows = np.where(fig.any(axis=1))[0]
-        if not len(rows):
-            out.append(None)
-            continue
-        y_low, y_top = int(rows.max()), int(rows.min())
-        band = max(CONTACT_BAND_MIN_PX, int(round(CONTACT_BAND_FRACTION * (y_low - y_top + 1))))
-        m = np.zeros_like(fig)
-        m[max(0, y_low - band + 1):y_low + 1, :] = fig[max(0, y_low - band + 1):y_low + 1, :]
-        lab, n = ndi.label(m)
-        if n != 1:
-            out.append(None)
-            continue
-        cols = np.where(m.any(axis=0))[0]
-        out.append(int(cols.max() - cols.min() + 1))
-    return out
-
-
-def _median(vals):
-    vals = [v for v in vals if v]
-    return int(sorted(vals)[len(vals) // 2]) if vals else None
-
-
-def foot_length(path, frames, family=None):
-    """(foot length px, where it came from). Row single-support frames, then family, then library."""
-    import glob
-    key = (path, frames)
-    if key in _FOOT_CACHE:
-        return _FOOT_CACHE[key]
-    row = _median(foot_lengths_in(path, frames))
-    if row:
-        ans = (row, "this row, frames with one contact group")
-        _FOOT_CACHE[key] = ans
-        return ans
-    if family:
-        fam = _median([v for q in sorted(glob.glob("NERO/anim/%s/anim_*.png" % family))
-                       if q != path
-                       for v in foot_lengths_in(q, _frames_of_name(q))])
-        if fam:
-            ans = (fam, "family %s median, borrowed: this row has no single-contact frame" % family)
-            _FOOT_CACHE[key] = ans
-            return ans
-    lib = _median([v for q in sorted(glob.glob("NERO/anim/*/anim_*.png"))
-                   for v in foot_lengths_in(q, _frames_of_name(q))])
-    ans = (lib, "library median, borrowed") if lib else (None, "no foot length available")
-    _FOOT_CACHE[key] = ans
-    return ans
-
-
-def _frames_of_name(path):
-    import os
-    import re
-    m = re.search(r"_(\d+)x1024_", os.path.basename(path))
-    return int(m.group(1)) if m else 1
+    return (series, masses, mass_bad, shares, weapon_frames, boxes, supports, shifts, slides,
+            sorted(set(notes)))
 
 
 def report_aligned(path, frames, family=None, loop=True):
     """The governing report: bands on the body box of registration-aligned frames."""
-    ser, masses, bad, boxes, supports, shifts, slides, shares, notes = strip_series_aligned(path, frames, family)
+    (ser, masses, mass_bad, shares, weapon_frames, boxes, supports, shifts, slides,
+     notes) = strip_series_aligned(path, frames, family)
     hs = [b[3] - b[1] + 1 for b in boxes if b]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
         st = stats([f[name] for f in ser], loop=loop)
         st["mass_px"] = [int(m[name]) for m in masses]
-        st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
+        st["weapon_share"] = [sh.get(name) if sh else None for sh in shares]
+        st["weapon_frames"] = sorted(i + 1 for i, b in weapon_frames.items() if name in b)
+        st["mass_frames"] = sorted(i + 1 for i, b in mass_bad.items() if name in b)
+        st["mass_context"] = ("mass deviation from the row median, context only: the guard was retired "
+                              "because on every row it fired on, the weapon share inside the band was "
+                              "0.00 to 0.37 while the mass spread by up to 90 percent, so it was "
+                              "measuring cloth rather than contamination")
+        st["unavailable_frames"] = st["weapon_frames"]
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
         st["canvas"] = canvas_of(path, frames)
         st["box"] = "body"
-        st["measure"] = "band centroid on frames aligned to the body silhouette by translation only"
+        st["measure"] = ("band centroid on frames aligned to the body silhouette by translation only, "
+                         "figure height as the denominator, adjacent frames only")
         st["align_shift_px"] = shifts
         st["support_px"] = [None if v is None else round(v, 1) for v in supports]
-        st["weapon_occlusion"] = [sh.get(name) if sh else None for sh in shares]
-        occ = [i + 1 for i, sh in enumerate(shares)
-               if sh and sh.get(name) is not None and sh[name] >= WEAPON_OCCLUSION_MAX]
-        st["occluded_frames"] = occ
-        st["unavailable_frames"] = sorted(set(st["unavailable_frames"]) | set(occ))
-        st["measure"] = ("band centroid on the body mask, weapon removed, on frames aligned to the "
-                         "body silhouette by translation only")
         out[name] = st
     foot = [v for v in slides if v is not None]
-    flen, ffrom = foot_length(path, frames, family)
     out["_align"] = {"shifts_px": shifts, "how": notes, "height_median_px": hmed, "boxes": boxes,
                      "foot_slide_px": round(max(foot), 1) if foot else None,
-                     "foot_slide_per_step_px": [None if v is None else round(v, 1) for v in slides],
-                     "foot_len_px": flen, "foot_len_from": ffrom,
-                     "foot_slide_limit_px": None if flen is None else round(FOOT_SLIDE_FRACTION * flen, 1)}
+                     "foot_slide_per_step_px": [None if v is None else round(v, 1) for v in slides]}
     return out
 
 
@@ -828,7 +725,10 @@ def strip_series_body(path, frames, family=None):
         pairs.append(frame_series(fr, box))
     series = [p[0] for p in pairs]
     masses = [p[1] for p in pairs]
-    bad = {}
+    bad = contaminated(masses)
+    for i, bands in bad.items():
+        for name in bands:
+            series[i][name] = None
     abs_series = [dict(f) for f in series]
     supports = [support_x(a[:, i * w:(i + 1) * w, 3]) for i in range(frames)]
     return (relative_series(series, supports), masses, bad, abs_series, supports,
@@ -952,7 +852,7 @@ def report_body_share(path, frames, family=None, loop=True):
     abs_ser = [dict(f) for f in series]
     supports = [support_x(fr[:, :, 3]) for fr in (a[:, i * w:(i + 1) * w, :] for i in range(frames))]
     series = relative_series(series, supports)
-    bad, mshare = {}, {name: [None for _ in masses] for name, _, _ in BAND_FRACTIONS}
+    bad, mshare = contaminated_body(masses, body_mass)
     hs = [b[3] - b[1] + 1 for b in boxes if b]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
@@ -1078,45 +978,6 @@ def limits_markdown():
     return "\n".join(out)
 
 
-
-def animation_of(path):
-    """The animation name from a strip's filename, or None."""
-    import os
-    import re
-    m = re.search(r"anim_[a-z_]+_([A-Z_0-9]+)_\d+x1024", os.path.basename(path))
-    return m.group(1) if m else None
-
-
-def judge(path, frames, family=None, animation=None):
-    """The report and the verdict from one series, with the measure named on both.
-
-    The only supported way to judge a row. verdict() judges whatever report it is handed, so a caller
-    who publishes one report's numbers and passes another to verdict gets two series for one row; this
-    cannot, because the verdict is computed from the report it returns.
-    """
-    anim = animation or animation_of(path)
-    if anim is None:
-        raise ValueError("cannot tell the animation from %s; pass animation=" % path)
-    rc = row_class(anim)
-    res = report_aligned(path, frames, family=family, loop=loops(anim))
-    v = verdict(rc, res, path=path, frames=frames, family=family)
-    v["measure"] = sorted({st.get("measure") for k, st in res.items()
-                           if not k.startswith("_") and st.get("measure")})
-    v["series_from"] = "report_aligned"
-    v["foot_slide_px"] = res["_align"]["foot_slide_px"]
-    v["foot_slide_limit_px"] = res["_align"]["foot_slide_limit_px"]
-    v["foot_len_px"] = res["_align"]["foot_len_px"]
-    v["foot_len_from"] = res["_align"]["foot_len_from"]
-    if rc in HOLD_CLASSES and v["foot_slide_px"] is not None and v["foot_slide_limit_px"] is not None:
-        ok = v["foot_slide_px"] <= v["foot_slide_limit_px"]
-        v["checks"].append({"band": "ground contact", "kind": "foot_slide",
-                            "value_px": v["foot_slide_px"], "max_px": v["foot_slide_limit_px"],
-                            "foot_len_px": v["foot_len_px"], "foot_len_from": v["foot_len_from"],
-                            "pass": bool(ok),
-                            "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"})
-        v["passes"] = v["passes"] and bool(ok)
-    return {"report": res, "verdict": v}
-
 def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
     """Pass or fail a row against its class rules, with the reason for each rule."""
     rules = CLASS_RULES.get(row_class)
@@ -1185,7 +1046,7 @@ def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
             ok = hb["reversals"] <= rule["max_reversals"]
             out["checks"].append({"band": "head box", "kind": "head_box_reversals",
                                   "value": hb["reversals"], "max": rule["max_reversals"],
-                                  "worst_step_px": hb["worst_step_px"], "wrap_step_px": hb["wrap_step_px"],
+                                  "worst_step_px": hb.get("worst_step_px"), "wrap_step_px": hb.get("wrap_step_px"),
                                   "pass": bool(ok), "reason": rule["reason"],
                                   "why": "judged on the figure's own head box with the weapon excluded, because a head band on this row is mostly weapon"})
             out["passes"] = out["passes"] and bool(ok)

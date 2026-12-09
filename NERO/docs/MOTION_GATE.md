@@ -230,6 +230,42 @@ into a pass or a pass into a failure: six passes lost their judgement to a band 
 weapon, and two failures (twin_fangs RUN and void_spear VICTORY) lost their judgement the same way.
 The rows that still fail fail on bands that are the body.
 
+## Judged on every frame of the row, or unjudged
+
+The share guard is exactly the thing that will tempt the next person to truncate: drop the frame the
+guard retired and report the row over the rest. That is not a verdict. A frame whose band looked
+wrong is often the frame whose motion is the outlier, so the dropped frame is the one the tolerance
+was there to catch, and a step taken between its neighbours is a two-frame displacement compared
+against an adjacent-frame allowance.
+
+The rule for every band: judged on every frame of the row, or unjudged. No truncation, no partial
+series, no verdict over a subset presented as the row's. In the instrument, `stats()` returns the
+band unavailable the moment any frame is missing, names the missing frames, and takes no step across
+the gap; a band that is unjudged is not judged on its reversals either.
+
+BLOCK's pass on the first draw was computed over three of four frames. It was not a pass, it was a
+subset verdict, and it is withdrawn on that ground as well as on the re-draw.
+
+## One table of limits, and the measure it is written against
+
+The limits live in one place, `docs/CLASS_LIMITS.md`, generated from `band_motion.CLASS_RULES`:
+twenty-two rows, every limit a fraction of the figure height or a reversal count, each with its
+source named, and the one pixel limit retired. The measure they are applied to is named in
+`band_motion.MEASURE`. A lane does not keep a second table.
+
+A limit is only meaningful on the measure it was derived on. The pixel limits this gate first used
+were 0.03 of a 900 px figure; carried onto a row of a different height, or onto a measure with a
+different denominator, the same number is a different requirement. The denominator here is the
+figure height on the body box of the aligned frames, taken as the row median.
+
+A figure quoted for soul_reaper BLOCK, 41.6 px, does not follow from this table on the aligned
+measure: that row's aligned figure height is 694 px, so the block fraction 0.03 gives 20.8 px and
+the body-box figure gave 25.2. 41.6 is 0.06 of 694, the walk fraction, and it is looser than the
+body-box limit rather than tighter, which is the wrong direction: the aligned denominator is
+smaller, so the aligned limit on the same fraction is smaller too. That figure is context until
+foundation settles the table; any verdict that rests on it is marked as resting on a disputed
+limit.
+
 ## Bands belong on the body, and the guard belongs on the body's own mass
 
 Bands are measured on the body box. There is no frame-box variant of this measure, and a band taken
