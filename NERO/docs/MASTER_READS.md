@@ -8,6 +8,8 @@ claims and this file never lets one stand in for the other.
 From 2026-12-09, a commit that records a master says in its title which of the two it is: "gate only" or
 "clean".
 
+Two ids per entry, never one. The **prompt commit** is the text that was drawn; the **draw commit** is the commit that added the raw and the read. They are different commits and a reader needs both. A raw directory is named for the prompt commit (`paste_<prompt commit>/`), which is a convention, not an identity: the drawing is the commit, not the directory.
+
 ## The drift test: two ratios, advisory, and why the other two went
 
 Ruled 2026-12-09, after the head was read at 3x and 4x on the war_hammer master and both soul_reaper
@@ -96,7 +98,9 @@ baseline drawing the four drift ratios were taken from; it is a master, not a ba
 drift ratios taken off it are being re-measured by hand because the original measurement was made by a
 different hand with conventions nobody has checked.
 
-## soul_reaper MASTER t1, prompt 9b21ea3a, raw NERO/raws/soul_reaper/MASTER/paste_9b21ea3a/01_raw.png (2026-12-09) — the master
+## Region read: soul_reaper master, prompt commit 9b21ea3a, draw commit 5fa9dbd8
+
+Raw: `NERO/raws/soul_reaper/MASTER/paste_9b21ea3a/01_raw.png`. Accepted by main 2026-12-09 13:04.
 
 Gate PASS, handedness PASS (blade right, block declares right). Drawn past a blockread STOP on main's explicit authority; the stop was a false positive, recorded in the provenance file.
 
