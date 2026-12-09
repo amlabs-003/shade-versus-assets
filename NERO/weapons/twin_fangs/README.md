@@ -28,7 +28,7 @@ tier, which is what keeps the family recognisable.
 | `IDLE` | 6 | derived, ACCEPTED FINAL by main 2026-12-09 (sheet `anim_twin_fangs_IDLE_6x1024_v01.png`) | derived-row gate: aligned band on the fixed row frame, weapon mask from the row, foot slide |
 | `WALK` | 8 | planned |  |
 | `RUN` | 8 | drawn, redrawn 2026-12-09, PASS MARGINAL (hips 78.3 against 77.3, inside the measured 3.7 px repeatability floor, floor provisional pending the canonical grid) | clip, scale, blob, aligned band |
-| `BLOCK` | 4 | planned |  |
+| `BLOCK` | 4 | **derived** 2026-12-09 from the family master `master_twin_fangs.png` on the standard brace, awaiting main's look (`anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png`) | derived-row gate: fixed row frame, row weapon mask, foot slide |
 | `HIT` | 3 | planned |  |
 | `ATTACK_1` | 6 | planned |  |
 | `ATTACK_2` | 8 | planned |  |
@@ -166,3 +166,27 @@ The six drawn raws `raws/twin_fangs/IDLE/01..06` are rejected and stay as compar
 
 Accepted final by main on 2026-12-09: sole 968 across the six cells, crown rise 13 px, foot stretch
 under a percent, and the full-size look at cell 3 rather than the sheet alone. This is the row.
+
+### BLOCK, derived from the master (2026-12-09)
+
+The master `NERO/weapons/twin_fangs/master_twin_fangs.png` is a guard stance with both daggers up and both
+boots planted, so it carries a block without a drawing. 1024 square, source alpha, one figure component of
+196,639 px, crown row 68, content bottom 968, figure 901 px tall, row scale 804 / 901 = 0.8923.
+
+Derived on the standard brace: 1.000:1.000, 0.9775:1.015, 0.955:1.030, 0.9775:1.015, arc 0, 0.5, 1, 0.5.
+Cells heights 803, 785, 766, 785, sole 968 on all four, crown 166, 184, 203, 184 so the peak drops the head
+37 px. The deepest 8 percent of each cell runs 494 to 509 px wide as the stance widens.
+
+Gate, `judge(box_mode="fixed", weapon="row")`: PASS. Hips step 3.3 px against 33.4, legs 6.0 against 33.4,
+zero reversals. **Foot slide 14.3 against a 17.5 limit, 82 percent of it, and that is the number to watch**:
+the 3 percent widening moves each boot about 7 px, exactly as it did on shadow_blade where the same brace
+spent 19.5 of 20.8. The per-frame-box measure also passes (hips 14.7, legs 21.2, one reversal at the limit
+of one), which is worth knowing: on this row the two frames of reference are not interchangeable even
+though both pass.
+
+Looked at twice: the contact sheet reads as the body sinking and the stance widening with the daggers held
+in the same guard, no drift in the hands or the blades; the peak cell at full size shows both blades, the
+gold fractures, the tatters and the shadowed face intact, boots on the line, no clipping, no fused grip.
+
+Main's ruling on strength carries over from shadow_blade: a derived BLOCK is a brace, not a drop, and the
+widening this method can express is capped by foot slide rather than by what a block should look like.

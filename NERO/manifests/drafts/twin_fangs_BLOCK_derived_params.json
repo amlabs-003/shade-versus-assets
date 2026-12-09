@@ -1,0 +1,146 @@
+{
+ "family": "twin_fangs",
+ "anim": "BLOCK",
+ "derived_from": "NERO/weapons/twin_fangs/master_twin_fangs.png",
+ "derived_from_sha256": "be53928a7c98010c8fe8a21ab1b2c39f1885aa9045a1283ab4e374f8460d6ff7",
+ "keying": "source alpha, not re-keyed",
+ "frames": 4,
+ "method": "uniform whole-layer scale per BLOCK_DERIVATION.md",
+ "brace": [
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.9775,
+   1.015
+  ],
+  [
+   0.955,
+   1.03
+  ],
+  [
+   0.9775,
+   1.015
+  ]
+ ],
+ "params": {
+  "compress": 0.02,
+  "drop": 0.03,
+  "widen": 0.015,
+  "arc": [
+   0.0,
+   0.5,
+   1.0,
+   0.5
+  ],
+  "hip_fraction": 0.45,
+  "ankle_fraction": 0.08
+ },
+ "scale": 0.8923,
+ "scale_from": "target_figure_height 804.0 / base figure height 901",
+ "family_scale": 0.8138,
+ "figure_height_px": 901,
+ "content_box_source": [
+  181,
+  68,
+  786,
+  968
+ ],
+ "baseline_px": 968,
+ "cells": [
+  {
+   "cell": 1,
+   "arc": 0.0,
+   "brace": [
+    1.0,
+    1.0
+   ],
+   "drop_px": 0.0,
+   "compress_px": 0.0,
+   "widen_fraction": 0.0,
+   "drop_out_px": 0.0,
+   "compress_out_px": 0.0,
+   "content_px": [
+    541,
+    804
+   ],
+   "paste": [
+    242,
+    165,
+    783,
+    969
+   ]
+  },
+  {
+   "cell": 2,
+   "arc": 0.5,
+   "brace": [
+    0.9775,
+    1.015
+   ],
+   "drop_px": 13.51,
+   "compress_px": 9.01,
+   "widen_fraction": 0.015,
+   "drop_out_px": 12.06,
+   "compress_out_px": 8.04,
+   "content_px": [
+    549,
+    786
+   ],
+   "paste": [
+    238,
+    183,
+    787,
+    969
+   ]
+  },
+  {
+   "cell": 3,
+   "arc": 1.0,
+   "brace": [
+    0.955,
+    1.03
+   ],
+   "drop_px": 27.03,
+   "compress_px": 18.02,
+   "widen_fraction": 0.03,
+   "drop_out_px": 24.12,
+   "compress_out_px": 16.08,
+   "content_px": [
+    557,
+    767
+   ],
+   "paste": [
+    234,
+    202,
+    791,
+    969
+   ]
+  },
+  {
+   "cell": 4,
+   "arc": 0.5,
+   "brace": [
+    0.9775,
+    1.015
+   ],
+   "drop_px": 13.51,
+   "compress_px": 9.01,
+   "widen_fraction": 0.015,
+   "drop_out_px": 12.06,
+   "compress_out_px": 8.04,
+   "content_px": [
+    549,
+    786
+   ],
+   "paste": [
+    238,
+    183,
+    787,
+    969
+   ]
+  }
+ ],
+ "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run."
+}

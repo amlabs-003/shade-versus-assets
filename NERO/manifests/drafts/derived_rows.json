@@ -130,6 +130,40 @@
     }
    },
    "accepted": "main, 2026-12-09 (FINAL)"
+  },
+  "NERO/anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png": {
+   "family": "twin_fangs",
+   "animation": "BLOCK",
+   "frames": 4,
+   "derived": true,
+   "derived_from": "NERO/weapons/twin_fangs/master_twin_fangs.png",
+   "params": "NERO/manifests/drafts/twin_fangs_BLOCK_derived_params.json",
+   "box_mode": "fixed",
+   "weapon_mask": "row",
+   "why_weapon_row": "one drawing resampled on the brace, so the finder's per-frame pick is not a stable signal; the row mask came from frame 2 with mean IoU 0.68 and 4 of 4 frames supporting it",
+   "verdict": {
+    "passes": true,
+    "hips_step_px": 3.3,
+    "legs_step_px": 6.0,
+    "foot_slide_px": 14.3,
+    "limits": {
+     "hips_step_px": 33.4,
+     "legs_step_px": 33.4,
+     "foot_slide_px": 17.5
+    },
+    "watch": "foot slide at 82 percent of its limit, the same brace cost shadow_blade 94 percent"
+   },
+   "band_frame": {
+    "box_height_px": 1178,
+    "row_median_body_height_px": 1114,
+    "delta_pct": 5.75
+   },
+   "scale": {
+    "family_target_figure_height": 804.0,
+    "base_figure_height_px": 901,
+    "row_scale": 0.8923
+   },
+   "accepted": "not yet: awaiting main's look"
   }
  },
  "note": "A row listed here is measured in the mode given, not in judge() defaults. Rows not listed are drawn rows and keep the defaults, which is the measure they were accepted on; do not re-judge them onto the fixed frame. See method_properties: the gates do not measure size, identity or material, so those are review obligations carried beside the verdict.",
