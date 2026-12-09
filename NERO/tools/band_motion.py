@@ -934,32 +934,37 @@ def report_aligned(path, frames, family=None, loop=True):
 
 
 def frame_body_box(frame, family=None, grow=6):
-    """(x0, y0, x1, y1) of the body in one frame, with the weapon taken out, and how it was found."""
-    from scipy import ndimage as ndi
-    try:
-        import hand_locator as HL
-    except Exception:
-        HL = None
-    fig = frame[:, :, 3] >= ALPHA_MIN
-    body = fig
-    note = 'no weapon found, the body box is the figure box'
-    if HL is not None:
-        try:
-            geo = HL.weapon_component(frame, name=family)
-            W = ndi.binary_dilation(geo['W'], iterations=grow)
-            cand = fig & ~W
-            if cand.sum() > 0.05 * fig.sum():
-                body = _largest(cand)
-                note = 'weapon removed'
-            else:
-                note = 'weapon removal left too little, the body box is the figure box'
-        except Exception as e:
-            note = 'weapon finder refused (%s), the body box is the figure box' % type(e).__name__
-    ys, xs = np.where(body)
-    if not len(ys):
-        return None, note
-    return (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())), note
+    """(x0, y0, x1, y1) of the figure itself, and how it was found.
 
+    Vertical extent is the figure's own crown and sole as figure_head measures them: the topmost ink on
+    the body axis and the lowest ink on that axis. Horizontal extent is the silhouette between those two
+    rows. The weapon finder is not consulted, not even as a fallback, because that coupling is what
+    caused the defect this replaces.
+
+    What it replaces, and why the largest connected component was not enough: the box used to be the
+    figure minus the top-ranked weapon, so a frame holding several detached weapon sprites kept the ones
+    that were not ranked and the box top became a spear tip above the crown, 84 to 161 px above it on
+    void_spear IDLE. The largest connected component is also wrong on that row, because the held weapon
+    touches the detached sprites in the hand and pulls the component up to the tip as well. The library
+    draws weapon sprites detached beside the figure (the brief's "keep weapon separate from hand/body"),
+    so a frame is a small layout of separate objects that can also touch, and the only extent that means
+    the figure is the one figure_head measures from the axis.
+    """
+    try:
+        import figure_head as FH
+        f = FH.find(frame)
+    except Exception:
+        return None, "no head finder"
+    box, sole = f.get("box"), f.get("sole")
+    if not box or sole is None:
+        return None, "no crown or sole"
+    crown = int(box[1]); sole = int(sole)
+    fig = frame[:, :, 3] >= ALPHA_MIN
+    rows = fig[crown:sole + 1, :]
+    xs = np.where(rows.any(axis=0))[0]
+    if not len(xs):
+        return None, "nothing between crown and sole"
+    return (int(xs.min()), crown, int(xs.max()), sole), "crown to sole on the figure axis"
 
 def strip_series_body(path, frames, family=None):
     """strip_series with the bands on the body box, plus the body box per frame."""
