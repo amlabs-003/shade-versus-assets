@@ -140,6 +140,12 @@ DIRECTION = {
                 "end. The last two frames must read as victory, not as a ready-guard and not as a "
                 "defensive stance, with no leaning back. The figure stays facing the camera and the "
                 "weapon stays up."),
+    "GET_UP": ("DIRECTION OF TRAVEL. Frame 1 is on the ground. The last frame is standing upright and "
+               "fully extended. The row never settles back down: no frame after the figure starts rising "
+               "may end lower than the frame before it, and the row may not finish in a crouch."),
+    "BLOCK": ("DIRECTION OF TRAVEL. The feet do not move between frames. The row braces in place: the "
+              "weight shifts but the contact points stay where they are, and no frame shows a foot "
+              "sliding to a new position. The block is a held stance under load, not a step."),
 }
 
 
