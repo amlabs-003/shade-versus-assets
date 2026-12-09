@@ -33,9 +33,10 @@ kept as the record of what twelve draws produced.
 - **Spine** (REFERENCE_READS.md, "soul_reaper spine, corrected 2026-12-09"; supersedes the "Spine" entry
   at 83022e54): sparse long thin backward-swept barbs of clearly varying length along the top edge, larger
   ones with smaller ones between them, unevenly spaced, with smooth stretches of bare edge between them.
-  The largest sit near the blade root, and a group of long thin barbs radiates around the white specular
-  star flash at mid-blade. This is an irregular feature: it carries a description and a negative, and no
-  count. The earlier "eighteen to twenty small teeth" was a summary of that variation and the fifth block
+  The largest sits at about **two thirds** of the way along, not near the root, and a group of thinner
+  barbs sits around the white specular star flash at mid-blade. Counted on 2026-12-09: five barbs stand
+  out at a 10 px threshold, with three smaller ones between them at 6 px. The tool and the numbers are in
+  "The barb count, measured" below. The earlier "eighteen to twenty small teeth" was a summary of that variation and the fifth block
   test drew it as an even comb, which is the defect this block now forbids.
 - **Crown** (read, "Crown or socket"): a four-pointed bright red star core at the blade root, the same star
   shape the pendants use; one very long thin spike sweeping up and away from it; two crescent
@@ -91,12 +92,15 @@ because two copies of a rule is the same failure as stating a limit twice in a p
 Construction:
 
 > a long-handled scythe: one deep single-curved blade tapering to a fine point, black at the spine with
-> red veining across the face and a bright red cutting edge along the inner curve; a top edge carrying
-> thin backward-swept barbs of varying length, a third to a half of the blade's width at the station each
-> one grows from, the longest near the blade root and shorter toward the tip, unevenly spaced with
-> smooth stretches of bare edge between them, denser round the white specular star flash at mid-blade,
-> every one of them continuous with the back edge and growing out of it, no barb growing out of the
-> flash, and never an even comb of evenly spaced teeth of similar size; at the blade root a four-pointed bright red star core, the same star the pendants use, with one very
+> red veining across the face; the blade has two edges and they are not the same edge, so they are stated
+> apart: the back edge carries the barbs, and the inner curve is the cutting edge, a bright red edge
+> running clean from socket to tip with no barb, no tooth and no notch anywhere on it; the back edge
+> carries five thin backward-swept barbs of varying length, a third to a half of the blade's width at the
+> station each one grows from, unevenly spaced with smooth stretches of bare edge between them, one barb
+> at a third of the way along, a run of two around the middle of the blade, the longest at about two
+> thirds, and one more inside the final quarter with the point itself bare, denser round the white
+> specular star flash at mid-blade, every one of them continuous with the back edge and growing out of
+> it, no barb growing out of the flash, and never an even comb of evenly spaced teeth of similar size; at the blade root a four-pointed bright red star core, the same star the pendants use, with one very
 > long thin spike sweeping up and away from it, several short spikes round the core, and two crescent
 > counter-blades both on the left of the socket, one large hook below and one smaller hook above it; five
 > thin dark chain strands hanging from the crown, every pendant a four-pointed spiked star with a ring
@@ -294,4 +298,42 @@ the model's shape is close and its two stations are off by about a twelfth of th
 
 This goes to main with the two numbers before anything is drawn. The master is placed, the detail is on the back of a
 blade, and the choice between a wording fix that accepts the sheet and a redraw is his.
+
+## The barbs were on the wrong edge: main's ruling, and the sentence that allowed it
+
+Main ruled on 2026-12-09 at 5:04 pm, after reading both marked crops: **redraw, one draw.** His words for why the
+numbers alone were not enough: the reference carries its barbs on the outer, back edge and the blade's inner curve is
+clean, while the delivered master has a smooth outer edge and five teeth on the inner one, which on a scythe is the
+cutting edge. "That is not a detail on the back of a blade, it is a saw on the wrong side of the tool, and it is the
+same class as the crown: structural, in the block, and about to be carried into eighty frames."
+
+**The sentence that allowed it.** `weapon_model` said "a solid crescent of black metal whose outer edge runs unbroken
+from socket to tip, and along that edge ... five teeth". One edge cannot be unbroken and carry teeth unless the
+sentence says how both are true, so the drawing satisfied the half it could and moved the teeth to the other edge. The
+rewrite states both edges and says which carries what: the back edge carries the barbs, each one continuous with it and
+growing out of it, and the inner curve is the cutting edge, a bright red edge running clean from socket to tip with no
+barb, no tooth and no notch on it. The inner edge is now said to be clean in as many words, because the failure mode was
+a drawing that kept one edge unbroken and put the teeth on the other.
+
+**The stations are the measured ones**, since four of the five agreed with the reference and only the disagreement was
+worth touching: one barb at a third of the way along, a run of two around the middle, the longest at about two thirds,
+and one more inside the final quarter with the point itself bare, five in all. What moved is the first barb, which the
+model had at a tenth of the way along, and the longest, which it had at three quarters.
+
+**What is still not measured: the heights.** The block says the barbs stand "a third to a half of the blade's width",
+and the model says the longest is half a width and the others a tenth. Measuring the barbs against the blade's width at
+their own stations was attempted on 2026-12-09 and **failed**: the barbs stand clear of the edge, so a column scan cannot
+tell where the barb ends and the blade's face begins, and the ratios it returned were nonsense, 16.0 and 8.5. What the
+same pass could measure is the barbs' relative prominence above the edge, which runs 17.5, 17.0, 12.5, 30.0 and 16.0 px,
+so the longest stands about twice the others rather than the five times "half a width against a tenth" implies. Recorded
+as an open question for main rather than changed, because a proportion nobody can measure is not a reason to rewrite a
+sentence that agrees with the reference everywhere it can be checked.
+
+**The class was swept.** A sentence that calls an edge unbroken while placing features along it is the class. Across all
+eight families the only other instances of the words are doom_axe's "one continuous sheet of teal-cyan flame", which is
+about a flame standing off a band rather than an edge carrying features, and void_spear's "edges mostly smooth with a few
+small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge", which is the form that avoids
+the defect: it names both edges, says which one carries the nicks, and forbids the comb. soul_reaper was the only
+instance, and void_spear is now the family to copy when an edge needs both a feature and a description of its
+smoothness.
 

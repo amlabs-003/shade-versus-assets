@@ -148,7 +148,18 @@
   "finding": "the two descriptions were in conflict, and about the edge rather than the count. The reference's back edge shows five barbs that stand out with three smaller between them, which is exactly what 'thin backward-swept barbs of varying length' and 'five teeth at stations' each describe. The master has no barbs on its back edge: it drew them on the cutting edge, where the block and the model both place them on the back",
   "what_produced_it": "the model sentence 'whose outer edge runs unbroken from socket to tip, and along that edge ... five teeth' gives one edge two incompatible jobs. The drawing kept the edge unbroken and moved the teeth to the other edge",
   "stations_compared": "the reference's first barb is at 0.35 (the model's bare first third is right), its run of three sits at 0.44 to 0.55 (around the middle, right), its longest is at 0.67 where the model asks for three quarters, and its last barb at 0.88 sits inside the quarter the model calls smooth",
-  "status": "open, with main. Two numbers, reference 5 and master 0, and the choice between a wording fix that accepts the sheet and a redraw is his",
-  "recorded": "NERO/docs/weapon_blocks/soul_reaper.md, 'The barb count, measured on the reference and on the master (2026-12-09)'"
+  "status": "ruled: redraw, one draw (main, 2026-12-09 5:04 pm). The sentence is rewritten and the sheet is owed",
+  "recorded": "NERO/docs/weapon_blocks/soul_reaper.md, 'The barb count, measured on the reference and on the master (2026-12-09)'",
+  "ruling": "main, 2026-12-09 5:04 pm: redraw, one draw. The reference carries its barbs on the outer, back edge and the inner curve is clean; the delivered master has a smooth outer edge and five teeth on the inner one, which on a scythe is the cutting edge. Structural, in the block, and about to be carried into eighty frames",
+  "what_changed_in_the_text": "weapon_model and the block's construction now state both edges apart: the back edge carries five barbs, each continuous with it and growing out of it, and the inner curve is the cutting edge running clean from socket to tip with no barb, tooth or notch on it. The stations are the measured ones: a third, a run of two around the middle, the longest at about two thirds, one inside the final quarter. The model's first barb moved from a tenth to a third and its longest from three quarters to two thirds",
+  "open": "the barbs' heights as a fraction of the blade's width. Measuring them against the width at their own stations failed on 2026-12-09, because the barbs stand clear of the edge and a column scan cannot separate barb from blade face; the relative prominence measures 17.5, 17.0, 12.5, 30.0, 16.0 px, so the longest is about twice the others, not five times as 'half a width against a tenth' implies",
+  "class_swept": "one sentence calling an edge unbroken while placing features along it: soul_reaper was the only instance in the eight. void_spear's 'edges mostly smooth with a few small nicks on the upper left edge, never a regular saw edge' is the form that avoids it"
+ },
+ "redraw_owed": {
+  "ordered_by": "main, 2026-12-09 5:04 pm",
+  "how_many": "one draw",
+  "what_it_must_show": "the five barbs on the blade's outer back edge, each continuous with it and growing out of it, and the inner curve as a clean cutting edge with no tooth on it from socket to tip",
+  "prompt": "NERO/prompts/masters/master_soul_reaper.txt, rebuilt after the rewrite",
+  "then": "prep, gate with master_check, and place over the delivered master, which is kept under its hash"
  }
 }
