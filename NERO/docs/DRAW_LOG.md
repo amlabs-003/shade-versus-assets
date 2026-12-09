@@ -36,3 +36,16 @@ composer length is read back and must be about 4900 characters, and only then is
 
 Every frame came back 1600x1600, RGB, no alpha channel: the background is white and has to be keyed
 before the frame can be pasted into a strip.
+
+## Deviations from the brief, recorded so the assembly lane is not surprised
+
+**Canvas is 1600x1600, not 1376x1824.** Every frame this route has returned on 2026-12-09 came back
+1600x1600, RGB, no alpha. `docs/generation_routes.md` records 1376x1824 as the Muse output and notes the
+output aspect is not a function of the prompt, with 1632x1344 and 1600x1600 both seen from one template;
+1600x1600 is what this account is getting now. Rather than fight the route for the documented size, the
+frames are kept exactly as delivered and the canvas difference is recorded here. Anything that pastes
+these frames into a strip must crop and key to one consistent canvas rather than assuming a row's raws
+match the delivered sheets' frame size.
+
+**Background is white, no alpha.** Keying has to survive a thin purple and red rim light on a near-black
+figure. Whoever keys a row should check the rim on a light background before the row is accepted.
