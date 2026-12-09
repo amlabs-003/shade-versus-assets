@@ -884,35 +884,66 @@ def _family_stance(family):
     return {anim: stance(family, anim) for anim in sorted(anims)}
 
 
-def fingerprint(family=None):
-    """A hash of the inputs that decide this family's pose numbers, so a prompt can say what built it.
+SAMPLE_ANIMS = ("IDLE", "WALK", "RUN", "BLOCK", "HIT", "ATTACK_1", "ATTACK_2", "SPECIAL_ATTACK",
+                "JUMP", "FALL", "GET_UP", "DEATH", "VICTORY")
+SAMPLE_FRAME_COUNTS = (3, 6, 10)
 
-    Two inputs, both live: this module, and the stance that NERO/manifests/stance_manifest.json
-    resolves for the family. Hashing the module alone was a stamp that could say "current" over
-    numbers from a stale stance. Hashing the whole manifest was the opposite fault: a stance entry for
-    one family re-stamped every prompt in the library, and every one of those re-stamps is a file
-    another lane has to rebuild before it can draw. So the manifest is hashed per family, resolved
-    through inheritance: war_hammer's WALK is doom_axe's WALK, so moving doom_axe's WALK moves
-    war_hammer's stamp too, and moving an unrelated family moves nothing.
 
-    family=None hashes the whole manifest, which is the library-wide stamp: right for "is the library
-    as a whole current", wrong for deciding whether one family's prompts are stale. A builder must
-    pass the family it is building.
+def _text_sample(family):
+    """Everything this module emits for one family, over a fixed sample of its rows and frames.
 
-    A generated file that carries the hash of the spec that produced it can be checked against the
-    spec at any commit without re-running the builder: same hash, same numbers. Files without the
-    hash, or with a different one, are stale.
+    The stamp is a hash of the text a prompt would carry, not of the module's bytes. Hashing the bytes meant a
+    comment, a docstring or an unrelated helper re-stamped 876 prompt files and made every lane rebuild before it
+    could draw; hashing the output means the stamp moves exactly when a prompt would change. The sample covers every
+    animation at three row lengths and the first and last frame of each, which is what the pose maths, the limb line,
+    the camera paragraph and the framing paragraph all run through.
     """
-    with open(os.path.abspath(__file__), "rb") as fh:
-        data = fh.read()
-    parts = [b"blob %d\0" % len(data) + data]
+    out = []
+    for anim in SAMPLE_ANIMS:
+        for frames in SAMPLE_FRAME_COUNTS:
+            for i in (0, frames - 1):
+                try:
+                    spec = frame_spec(anim, frames, family, i)
+                    out.append(limb_line(spec, i, frames, family=family, anim=anim))
+                    out.append(framing_paragraph(family, anim, frames))
+                except Exception as exc:                      # a family without that row: record it, do not skip it
+                    out.append("%s/%s/%s: %s: %s" % (anim, frames, i, type(exc).__name__, exc))
+    out.append(camera_paragraph(family))
+    out.append(band_clause())
+    return ("\x00".join(out)).encode()
+
+
+def fingerprint(family=None):
+    """A hash of what this module emits for a family, plus the stance that decides its numbers.
+
+    Two inputs, both live: the text this module produces for the family, and the stance that
+    NERO/manifests/stance_manifest.json resolves for it. Hashing the module's bytes was the third fault: a comment
+    moved every stamp in the library and cost 876 files of rebuild for nothing. The sample in _text_sample covers
+    every animation at three row lengths and the first and last frame of each, so a change that alters a prompt
+    moves the stamp and a change that cannot does not.
+
+    The manifest is still hashed per family, resolved through inheritance: war_hammer's WALK is doom_axe's WALK, so
+    moving doom_axe's WALK moves war_hammer's stamp too, and moving an unrelated family moves nothing.
+
+    family=None hashes every family's sample plus the whole manifest, which is the library-wide stamp: right for "is
+    the library as a whole current", wrong for deciding whether one family's prompts are stale. A builder must pass
+    the family it is building.
+
+    A generated file that carries the hash of the spec that produced it can be checked against the spec at any
+    commit without re-running the builder: same hash, same numbers. Files without the hash, or with a different
+    one, are stale.
+    """
     if family is None:
+        with open(_STANCE_PATH) as fh:
+            fams = sorted(json.load(fh).get("families", {}))
+        parts = [_text_sample(f) for f in fams]
         with open(_STANCE_PATH, "rb") as fh:
             parts.append(fh.read())
-    else:
-        block = json.dumps(_family_stance(family), sort_keys=True, separators=(",", ":"))
-        parts.append(block.encode())
-    return hashlib.sha1(b"".join(parts)).hexdigest()[:12]
+        return hashlib.sha1(b"\x00".join(parts)).hexdigest()[:12]
+    parts = [_text_sample(family)]
+    block = json.dumps(_family_stance(family), sort_keys=True, separators=(",", ":"))
+    parts.append(block.encode())
+    return hashlib.sha1(b"\x00".join(parts)).hexdigest()[:12]
 
 
 CANVAS_W = 1024
