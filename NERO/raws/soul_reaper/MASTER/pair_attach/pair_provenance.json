@@ -1,0 +1,35 @@
+{
+ "family": "soul_reaper",
+ "kind": "attachment_pair_test",
+ "status": "Two draws from one prompt at e5e87192, one variable between them: the canonical character image attached or not. Both gated: the attached draw passes with margins 301/153/29/56 and six specks under the 200 px floor whitened; the unattached draw passes with margins 174/273/33/55 and one 7 px speck whitened. Not compared or graded here: foundation does the comparison.",
+ "taken_at": "2026-12-09",
+ "prompt": "NERO/prompts/weapon_showcase/soul_reaper_t1.txt at e5e87192, 8835 characters flattened, sha c851519d. Verified in the composer before each send: 8835 characters exactly, one copy, no count in the spine line, all fragments present. Typed with mode=keystrokes in 21 chunks with the cumulative length checked after every chunk.",
+ "draws": [
+  {
+   "name": "attached",
+   "raw": {
+    "webp": "NERO/raws/soul_reaper/MASTER/pair_attach/01_raw.webp",
+    "sha": "368b7d8c0a7e4ce4cae77d23534de46eeb6528ea06469081f5145d85f84c19e6"
+   },
+   "master": "NERO/weapons/soul_reaper/master_soul_reaper_pair_attach.png",
+   "raw_margins": "L250 R389 T4 B13 on the 1600 canvas",
+   "attachment": "NERO/reference/character/canonical_base_form.png uploaded at the start of the page load, 131957 bytes, consumed_by_page true. The file chip was photographed in the composer immediately after the upload. At send time the composer had scrolled to the end of the text and the chip was out of frame, and the prompt page shows no attachment thumbnail afterwards, so the page confirms the upload and the chip, not the send.",
+   "spine_read": "sparse long thin backward-swept barbs of clearly varying length, larger and smaller mixed, unevenly spaced with bare stretches between them, the largest near the root, a group radiating round the white star flash at mid-blade. No even comb.",
+   "crown_read": "four-pointed bright red star core at the root, one long thin spike sweeping up, and the two crescent counter-blades read on the right of the socket in this drawing rather than the left"
+  },
+  {
+   "name": "unattached",
+   "raw": {
+    "webp": "NERO/raws/soul_reaper/MASTER/pair_noattach/01_raw.webp",
+    "sha": "171767ff3a67f7915d56d4db1652578da76e8b7995833deaf4d0d3a6d1a1bbe4"
+   },
+   "master": "NERO/weapons/soul_reaper/master_soul_reaper_pair_noattach.png",
+   "raw_margins": "L236 R402 T19 B21 on the 1600 canvas",
+   "attachment": "nothing attached, fresh page load, one send",
+   "spine_read": "the same sparse long thin irregular barbs with bare stretches between them, no comb",
+   "crown_read": "four-pointed star core with the two crescent counter-blades on the left of the socket, matching the block"
+  }
+ ],
+ "what_is_plainly_visible": "Both are standing full-body figures with both hands on the haft and the weapon gripped. Both carry the star core, the sparse irregular spine, the five-strand chain rig with star pendants, the haft clusters with glowing red cores and the star point at the butt. The builds are close but not identical, and the blade sweeps the opposite way in the two drawings, which puts the crown on the opposite side of the figure in each.",
+ "build_ratios": "not measured: manual_drift.py needs landmarks placed by hand on each drawing and there was not time in this run. This is the one thing the pair was also meant to answer, so it is the first thing to do next."
+}
