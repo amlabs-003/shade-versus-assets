@@ -981,3 +981,36 @@ separate ink runs across the figure. The hair and cloth bullets are byte-identic
 
 The keyed copy beside the raw, `01_raw_rgba.png`, is my own white-to-alpha key for the matte check and not the gate's
 output; prep and the gate are foundation's files and I have not touched them.
+
+## Placement: the NERO Base Form profile sheet is draw 2
+
+Main ruled on 2026-12-09 that the profile stops at three draws and that draw 2 is the side form. Recorded here so the
+close is not a conversation anyone has to remember.
+
+**Placed: draw 2.** Raw `NERO/raws/forms/base_side/paste_e32e10b6/01_raw.webp`, 1600x1600, 137476 bytes, sha256
+`575d249f757f317e0f1908a7653dbc504b5cc21ef4f9e554984211db09e43677`, drawn from `NERO/prompts/forms/base_side.txt` at
+`5ecec863`. It carries the crown as spikes in silhouette with the tufts clear, the wrap and skirt at the plate's
+near-black, the gold fracture web, the profile, empty plated hands, no baked rim, no ground line, and margins of 505,
+581, 36 and 35 px. It has no prepped frame and no family slot, on the convention already recorded for form sheets: a
+form sheet has no object box, so `prep_weapon_master` measures the wrong kind of sheet and the raw is kept as drawn.
+
+**Not placed.** Draw 1, at `a95b45c1`: separated legs at 8.99 and 7.77 percent, but a smooth crown cap and grey cloth.
+Draw 3, at `cff999c4`: crown and cloth held, legs still one column at every height from 0.60 to 0.95, and the gold
+fracture web lost entirely, zero gold pixels against draw 2's 4,476.
+
+**What the third draw proved, in Main's words and in mine.** The legs bullet was written three ways. At `a95b45c1` and
+unchanged at `5ecec863` it read "both legs complete and separated, both shins visible, feet flat, legs apart", and that
+one unchanged line produced draw 1's separation and draw 2's merge. The numbered bullet at `cff999c4`, which states a
+floor of 5 percent of figure height at knee height and again at 90 percent, produced draw 3's merge and cost the gold
+web. So the wording is not the variable, and the numbered bullet did not produce a separated far leg on a pure profile.
+
+**The numbered bullet stays in the prompt.** It is right, and it will matter for any front or three-quarter sheet, where
+the two legs are side by side and a gap between them is a thing the picture can hold. It will not be tested by another
+profile draw.
+
+**The far shin is a rig problem with a rig answer.** Two-dimensional cut-out animation synthesizes a far limb from the
+near one, darkened and offset, so the sheet does not need a drawn far shin to animate. That is what the lane will do,
+and it is why the missing shin does not hold the sheet back.
+
+**What is still open on this form.** Nothing for the profile. The five-frame twin_fangs test stays unspent on Main's
+order until the sheet is placed, and the sheet is now placed.

@@ -212,3 +212,13 @@ upload to the Click to browse target with the browser's upload-file action. The 
 the accessibility tree, so the dialog's browse button is the target that works.
 
 The method applies forward from here and to the redraws. It does not license redrawing accepted rows.
+
+## Form sheets
+
+Form sheets are drawn on the same route as frames and are placed by record, not by prep: a form sheet has no object
+box, so there is no prepped frame and no family slot. The raw stays as drawn and the row below names the bytes.
+
+| form | view | placed raw | prompt | state |
+| --- | --- | --- | --- | --- |
+| base | profile | `NERO/raws/forms/base_side/paste_e32e10b6/01_raw.webp` | `base_side.txt` at `5ecec863` | **placed as the side form, Main's ruling 2026-12-09**; draw 2 of 3; draws 1 and 3 not placed |
+| base | front | not placed | `base.txt` at `09a80060` | draw 3 read at `3a1d13fc`; the fourth draw is owed on the current spec |
