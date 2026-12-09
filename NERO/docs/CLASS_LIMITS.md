@@ -24,3 +24,11 @@
 | victory | hips | reversals | 1 | requirement of the animation: one settle |
 
 Measure: band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only
+
+## Instrument noise floor
+
+Measured on the repaired instrument: 25 perturbations of one frame, five scales from 0.998 to 1.002 crossed with zero and one pixel of translation on each axis. Band centroid spread on the relative series, which is what the verdicts read: head 1.56 px, shoulder 0.92, torso 0.89, hips 0.78, legs 0.63. The reversal deadband is 0.006 of figure height, about 6.9 px on a 1150 px figure, which is roughly four times that floor, so the deadband catches genuine idle movement rather than covering for the ruler. The earlier 3.7 px floor was measured on the instrument before the canonical grid and the alpha weighting and is superseded.
+
+## Coordinate space, per function
+
+figure_head.find is space-free: it derives the axis, the sole and the crown from the frame it is given, so it accepts a 1254 raw, a sheet cell or a canonical frame. head_box.find is fixed-cell: BODY_X 512, BASELINE 968 and SHOULDER_Y 228 assume a 1024 cell, so it must be given a frame in that space, and on a canonical frame it answers nothing at all. Every measuring function states the space it expects in its own docstring and the caller converts. The two head finders should eventually be one; until then the fixed-cell one is the one that lies when it is handed the wrong frame.
