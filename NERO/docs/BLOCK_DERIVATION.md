@@ -68,6 +68,11 @@ Rules the assembler must hold to:
   be costs one edit rather than a redraw.
 - **Output** 1600x1600 RGB, white ground, no alpha, same canvas as the base and as the rest of the library.
 
+## A BLOCK row is one drawn frame and no drawn row
+
+The standard for every BLOCK row from here: draw one frame with the guard up and the weapon set, then derive
+the cells as above. No drawn multi-frame BLOCK row. That is what makes the row cost a single frame.
+
 ## Status
 
 The four-frame drawn BLOCK rows are superseded. For soul_reaper the drawn row at
