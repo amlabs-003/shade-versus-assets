@@ -1,0 +1,32 @@
+{
+ "family": "doom_axe",
+ "kind": "master_draw_under_review",
+ "drawn_at": "2026-12-09T15:51 EET",
+ "route": "meta.ai Muse, config-h, fresh page load, one ClipboardEvent paste, in-page SHA-1 verified before one click on Send",
+ "page": "https://www.meta.ai/prompt/1552d65b-d8a8-4f11-990d-b8af4a5ccb4d",
+ "prompt": {
+  "path": "NERO/prompts/weapon_showcase/doom_axe_t1.txt",
+  "chars_flat": 8989,
+  "sha1_flat": "123ae5ec2853b5b435e8cebf32799dcd7489d789",
+  "sentences": "headroom sentences removed; one new sentence: the flame stays inside the head's silhouette and does not rise above the crescent's highest point (approved 15:51); wing-flame sentence kept"
+ },
+ "raw": {
+  "file": "01_raw.webp",
+  "bytes": 257680,
+  "sha256": "b8c842f7e847e2a13018bdec8bca2ee51d6be84c0df663b2e81089442d0f3447",
+  "mime": "image/webp",
+  "size": [
+   1600,
+   1600
+  ]
+ },
+ "composer_readback": {
+  "expLen": 8989,
+  "gotLen": 8989,
+  "identical": true,
+  "gotSha1": "123ae5ec2853b5b435e8cebf32799dcd7489d789",
+  "shaMatch": true,
+  "send_disabled": false
+ },
+ "alpha_key": "white-keyed at min channel >= 245, saved as 01_raw_rgba.png"
+}

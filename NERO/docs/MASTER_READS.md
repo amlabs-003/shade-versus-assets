@@ -1203,3 +1203,76 @@ still refuse it: the outer flame's tip sits on the top edge at 0 px, and the win
 floating free of it in white space. Both are composition, both take a sentence, and neither takes a floor.
 Recommendation, not a close: do not take this as the master, put a named white gap above the flame's tip and say
 the wing's flame may only leave the wing where the wing ends, then draw once more.
+
+## Region read: doom_axe master draw 3, prompt commit = the commit that adds the flame sentence and the wing-flame sentence, draw commit = the commit that adds `NERO/raws/doom_axe/MASTER/paste_de7eb712/`
+
+Raw: `NERO/raws/doom_axe/MASTER/paste_de7eb712/01_raw.webp`, served 1600x1600, 220608 bytes, sha256
+`153991cecb69adf3980368582dd74e708dd095c829c49d7c47c0fb55e5aea50a`. Prompt sha1 `de7eb712`, 9195 characters
+flattened, composer read back identical, one paste and one send on a fresh page, page
+`https://www.meta.ai/prompt/86793b43-c8d1-4c36-a468-0d63dd6681a3`. This is the draw with the approved composition
+sentence (five sixths of the image height) and the approved wing-flame sentence. **Gate FAIL, two reasons:** the top
+margin is 7 px (margins 435 left, 468 right, 7 top, 29 bottom) and there are two second objects, 1388 px at box
+[472, 657, 531, 734] and 503 px at [526, 730, 556, 762].
+
+1. **The composition sentence did not move the subject.** Subject box height is 1563 px, 97.7% of the canvas, the
+   same number as draws 1 and 2 under different composition words. The sentence moved the top margin by 7 px and
+   nothing else. Three draws at one subject height is the evidence that the words are not the lever on this route.
+2. **The side is on the declaration, and the chord number is not comparable with the reference's.** Chord
+   (639,9)-(570,810), 5.0 degrees off vertical, bulge (437,489) 160.1 px left of the chord. The caveat is load
+   bearing: this draw's flame core is white-hot, the pale family swallowed it, and the chord's upper tip is the
+   flame's tip at y 9 rather than the crescent's. So 160.1 is a measurement of a different shape than the
+   reference's 203.9 px left, and the two numbers must not be quoted against each other.
+3. **The free-floating pieces moved from the flame to the band.** The two second objects are pieces of the
+   crescent's glowing band fringe on its lower-left arc, not flame wisps, and the wing-flame sentence held on the
+   large plume (four small flecks of 113, 16, 15 and 5 px remain off the wing at x 1065-1103, y 297-449).
+4. **Why the band fragments, with the reference as the control.** The gate's ink predicate is (max channel < 245)
+   or (chroma > 26), so a near-white low-chroma pixel is ground. Applied to the band's own pixels: the reference's
+   band is 15333 px and the gate keeps 13971 of them, 91%, as ONE piece of 13954 px. Draw 2 keeps 61% as one piece
+   of 10792 px. This draw keeps 57% and splits into SEVEN pieces at or above 200 px: 3654 px at [467,418,693,822],
+   2525, 2393, then 748 px at [472,657,531,734] and 320 px at [557,751,597,780], which are the gate's two objects.
+   The cause is the band's colour: mean RGB (189,240,218) on the reference, (220,253,234) in draw 2 and (219,244,229)
+   here, with near-white pixels inside the band at 0.0%, 0.3% and 1.0%. The reference does not trip the same boxes,
+   so the fringe is a draw defect and the lever is the band's colour, not a gate tolerance.
+5. **The flame is at the reference's proportion on this draw.** Flame top y 13, band top y 125, so the flame rises
+   112 px above the crescent's top, against the reference's 97 px on a 1308 px sheet. Against the weapon head's
+   height, hand-read from the finial's tip (y 275) to where the head's mass ends (y 560), that is 112/285 = 0.39,
+   against the reference's 97/302 = 0.32 and draw 2's 222/395 = 0.56. So this draw's flame is not oversized, and
+   the flame is not the mechanism behind the band fringe.
+6. **Band, colour and ground.** Band runs 696 px, 44% of the frame height (floor 19%), largest pale component
+   17204 px, 28 px thick. No gold anywhere on the frame (0 gold pixels). The butt cap's cyan diamond is 595 px at
+   x 772-798, y 1413-1474. Nine artefacts under the 200 px floor, logged in `ARTEFACT_LOG.md`.
+
+**Refused, and the two failures are different in kind.** The frame failure is a route property: three draws, one
+subject height, and the words do not touch it. The band failure is this draw's own: its band is whiter than the
+reference's and the gate's white predicate cuts it into pieces, where the reference stays in one piece at 91%.
+Recommendation: do not take this as the master; the band's colour is the lever for the fringe, and the frame needs
+a different mechanism than a composition sentence.
+
+
+## Region read: doom_axe master draw 4, draw commit = the commit that adds `NERO/raws/doom_axe/MASTER/paste_123ae5ec/`
+
+Raw: `NERO/raws/doom_axe/MASTER/paste_123ae5ec/01_raw.webp`, served 1600x1600, 257680 bytes, sha256
+`b8c842f7e847e2a13018bdec8bca2ee51d6be84c0df663b2e81089442d0f3447`. Prompt sha1 `123ae5ec`, 8989 characters
+flattened, composer read back identical, one paste and one send on a fresh page, page
+`https://www.meta.ai/prompt/1552d65b-d8a8-4f11-990d-b8af4a5ccb4d`. This draw carries the approved sentence "The
+flame stays inside the head's silhouette and does not rise above the crescent's highest point" in place of the
+headroom sentences, with the wing-flame sentence kept. **Gate FAIL, one reason, plus a mirrored side:** it clips at
+0 px on the right (margins 281 left, 0 right, 21 top, 53 bottom), and the chord puts the weapon on the right of the
+declaration.
+
+1. **The new sentence worked at the top and the frame moved its failure to the right.** Top margin went from 7 px
+   to 21 px and the subject box came down from 1563 px to 1525 px, 95.3% of the canvas, so the topmost ink is no
+   longer the flame. The clip is now the weapon's own outer point on the right edge at 0 px.
+2. **The side flipped, and it is the haft that moved.** Chord (1247,280)-(904,852), 31.0 degrees off vertical,
+   bulge (1322,677) 268.5 px RIGHT of the chord, against a declaration of left. The haft runs diagonally across the
+   body with the head at the top right, which is also why the chord sits 31 degrees off vertical: inside the 45
+   degree limit, so the measure answered rather than refused, and the answer is right and the drawing is wrong.
+3. **No second object.** One speck of 11 px at box [1203, 774, 1207, 777], under the floor and logged. Band runs
+   666 px, 42% of the frame height, largest pale component 23570 px, 30 px thick.
+4. **The character's head is covered.** The figure wears a spiked helm or hood with the face hidden, against the
+   identity lock's bare head. That is `character_drift.py`'s measure and foundation's lane, recorded here because
+   it is on this sheet and it is not the weapon's failure.
+
+**Refused on the side and on the frame.** The side was settled on draw 2 and a composition change moved it, so on
+this route the side is not stable across composition changes and every draw has to be measured rather than assumed.
+Recommendation: do not take this as the master.

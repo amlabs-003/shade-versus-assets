@@ -161,12 +161,14 @@ FAMILIES = {
                 "blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the "
                 "centre, and on the right a pointed back wing carrying a pedestal with one skull and one "
                 "spiked finial on top, the back wing with one continuous plume of teal flame curling off it and "
-                "staying attached to the wing, with no free-floating wisp anywhere off the weapon; below the head "
+                "staying attached to the wing, with no free-floating wisp anywhere off the weapon; the flame off the "
+                "back wing leaves the wing only where the wing itself ends, and no part of that flame is "
+                "separated from the wing by white anywhere along its length; below the head "
                 "a spiked collar boss holding a second skull, a long thin plain dark blue-black shaft with a "
                 "section of spiral wire wrap and ribbed rings in its lower half, and a dark winged cap at "
                 "the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead"),
-        frame_note=("The frame leaves room above the outer flame's highest tip: that tip sits inside the "
-                    "frame with white above it, clear of the top edge."),
+        frame_note=("The flame stays inside the head's silhouette and does not rise above the crescent's "
+                    "highest point."),
         identity="one large crescent axe in a winged gothic head with two skulls and teal flame off the outer edge and the right wing",
         negatives=[GOLD_VEIN, "red or violet glow", "a double-bit head", "a second blade"],
     ),
@@ -287,8 +289,11 @@ def framing_clause(fam_id):
 
 
 # A per-family sentence about where the frame has to leave room, for a family whose weapon reaches in a
-# direction the generic framing clause does not name. Stated as a place and not as a size: "the tip sits
-# inside the frame with white above it" survives a change of composition, "leave 40 px" does not.
+# direction the generic framing clause does not name. A place alone is not always enough: doom_axe drew
+# at 7 px and then at 0 px above the flame tip with the place stated both times, because the subject was
+# filling 97.7 % of the canvas at BOTH ends and the overflow simply moved. So the note may state the
+# subject's share of the frame height as one number that fixes both ends, with the place as the reason
+# underneath it. A bare size with no place in it is still not a note.
 def frame_note(fam_id):
     """The family's own framing sentence, or an empty string when the generic clause covers it."""
     return FAMILIES[fam_id].get("frame_note", "")
