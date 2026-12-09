@@ -1054,3 +1054,50 @@ recorded beside it with its limits named.
 On the number itself: 495 px of slide against a 33 px limit on a row whose slide is a support swap is exactly
 why slide is unjudged for the class. That is fine. What was not fine was a reader taking the pass at face
 value, which is what the field now prevents.
+
+## 09:30, the queue: masters first, and the arithmetic behind it
+
+Main's ruling 2026-12-09, and this document is the queue's only home.
+
+**Order.** The five masters go at the front, ahead of everything except the two redraws already committed:
+soul_reaper, doom_axe, war_hammer, war_claws, twinblade. Then the two redraws, soul_reaper ATTACK_1 at six
+frames and shadow_blade SPECIAL_ATTACK at ten. Then the victories, then the rest family by family, finishing
+a family before starting one.
+
+**The arithmetic.** A family's three hold classes are sixteen cells: IDLE six, BLOCK four, VICTORY six. With
+an approved master in place, IDLE comes from the master at no further drawing, BLOCK costs one drawing and
+VICTORY costs two, with the master as frame one and the peak held. So one master frame plus three drawings
+closes sixteen cells.
+
+Main's figure for it: one pool frame per family closes the three hold classes, thirteen pool frames saved per
+family, and five masters at five frames, 2.4 percent of a 210-image day, remove fifty-five frames of drawing.
+The per-family rate and the five-family total do not multiply (five times thirteen is sixty-five, not
+fifty-five), and the ten-frame difference is not explained by anything in the tree, so both figures are
+recorded here as stated rather than adjusted to agree. A later session should re-derive the total from the
+per-class cells rather than trust either.
+
+**The stronger reason, which outranks the ratio.** A master is a prerequisite, not an optimisation: the
+reference method needs a family's approved master as reference image two for every other row in that family.
+For a family with no master, the hold classes are not the only thing blocked, and the marginal cost of the
+master is zero against work that cannot start without it.
+
+**Where the pack stands, measured from the artifact at 09:30, not counted by hand.** 107 rows: 41 pass, 3
+fail, 3 unjudged, 60 unmeasurable. 47 rows have a sheet, holding 290 of the brief's 640 frames. Hold classes
+by family: shadow_blade IDLE, BLOCK and VICTORY all pass, so shadow_blade is closed at thirteen rows; twin_fangs
+IDLE and BLOCK pass with VICTORY still to draw; doom_axe IDLE passes with BLOCK and VICTORY to draw; the other
+five families have none of the three.
+
+twin_fangs BLOCK was built on the derived method at 09:28 and judged in its recorded mode, fixed box and row
+mask: pass, hips 3.3 px and legs 6.0 px against 13.8, foot slide 14.3 against 17.5. It had been sitting in the
+artifact as `no_frames` while its sheet was on disk, which the write gate now refuses.
+
+**The drawn_frames log cannot corroborate capacity.** `NERO/manifests/drawn_frames_2026-12-09.jsonl` holds 95
+frame records and only 6 of them carry a timestamp, so it cannot say when the other 89 were drawn. It was cited
+once as evidence for a frames-a-night figure and that citation is withdrawn. The fix belongs to the lane that
+writes the log, and until records carry their time no capacity question can be answered from it.
+
+**The capacity figure, on one leg.** 210 images a day divided by a 31-call run is about 6.8 runs, times the 15
+usable frames a run measured on 2026-12-09 is about 100 usable frames a night. The 31 calls all landed between
+00:02 and 00:28, which is what shows the cap is a daily balance rather than Muse's two-per-35-minute window:
+thirty-one calls passed in twenty-five minutes. What is unmeasured is the Shorts lane's share of the day, and
+there is no meter for it in reach, so the remaining balance is closed only by a test call.

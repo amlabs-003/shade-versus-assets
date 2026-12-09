@@ -110,3 +110,28 @@ So of the 13 classes, one is shown to work, two are designed but unproven, and t
 missing rows, 14 are IDLE, BLOCK or VICTORY: 74 frames that would become 14 drawings, taking 378 frames to 318
 frame-equivalents, or 3.7 nights to 3.1. The saving is real and small, because most of what is missing is force
 work that cannot be derived.
+
+## State and queue, 2026-12-09 09:30
+
+The per-cell table above was written when 42 rows had a sheet. It is now 47 rows holding 290 of the 640
+frames, and several cells have moved, so **the authority for a row's state is the governing artifact**
+(`NERO/manifests/motion_verdicts_governing_2026-12-09.json`), not this table. The table is kept because it
+shows the shape of what is missing by class, and it should be regenerated rather than hand-patched when the
+next batch of sheets lands.
+
+Measured from the artifact: 107 rows, 41 pass, 3 fail, 3 unjudged, 60 unmeasurable. Hold classes: shadow_blade
+IDLE, BLOCK and VICTORY all pass, so that family is closed at thirteen rows; twin_fangs IDLE and BLOCK pass,
+VICTORY to draw; doom_axe IDLE passes, BLOCK and VICTORY to draw; soul_reaper and void_spear have VICTORY and
+BLOCK respectively, with their other hold classes unjudged or failed; the remaining four families have none.
+
+**Queue, main's ruling 2026-12-09.** Five character masters first, because a master closes a family's three
+hold classes for one pool frame and because the reference method needs it as reference image two for every
+other row in that family: soul_reaper, doom_axe, war_hammer, war_claws, twinblade. Then the two committed
+redraws, soul_reaper ATTACK_1 at six frames and shadow_blade SPECIAL_ATTACK at ten. Then the victories, then
+the rest family by family, finishing a family before starting one. The arithmetic and the reason are in
+`NERO/docs/MOTION_GATE.md` at 09:30.
+
+**Capacity correction, 2026-12-09.** The earlier note here cited 95 frames drawn in a day as corroboration for
+about 100 usable frames a night. That citation is withdrawn: only 6 of the log's 95 records carry a timestamp,
+so the log cannot say when those frames were drawn. The figure now rests on the 210-image day divided by a
+31-call run and the 15 usable frames a run measured, which is still about 100 and is one leg rather than two.

@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the full silhouette with the weapon in it, on frames aligned by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked",
- "instrument_commit": "01ddb4ff",
+ "instrument_commit": "fcf872a7",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -3852,38 +3852,6 @@
     "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
    }
   },
-  "anim_twin_fangs_BLOCK_4x1024_v01.png": {
-   "result": "unmeasurable",
-   "reason_code": "no_frames",
-   "reason": "the brief requires this row and no sheet exists for it",
-   "family": "twin_fangs",
-   "animation": "BLOCK",
-   "frames": 4,
-   "class": "block",
-   "passes": null,
-   "unjudged_checks": [
-    "row"
-   ],
-   "unjudged": [
-    "row"
-   ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.03,
-     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
-    },
-    "legs": {
-     "fraction": 0.03,
-     "source": "requirement of the animation: planted"
-    }
-   },
-   "figure_box": {
-    "recorded": false,
-    "source": "not recorded: this artifact carries no box_mode field, so nothing in it says whether the box was one per frame or a fixed row box. The measure line says bands as fractions of the figure box and the box is the shipped silhouette with the weapon in it, so a wrong figure measurement is inside the box and the band-position check cannot see it",
-    "raw_box_file": null,
-    "raw_box_note": "no raw box file: nothing measured this row's figure box off the raw take"
-   }
-  },
   "anim_twin_fangs_HIT_3x1024_v01.png": {
    "result": "unmeasurable",
    "reason_code": "no_frames",
@@ -6159,17 +6127,118 @@
     "weapon_mask": "row",
     "basis": "backfilled 2026-12-09 from NERO/manifests/drafts/derived_rows.json, which is the mode this row was judged in on this run"
    }
+  },
+  "anim_twin_fangs_BLOCK_4x1024_v01.png": {
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
+   "family": "twin_fangs",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
+   ],
+   "hips": {
+    "worst_step_px": 3.3,
+    "reversals": 0,
+    "figure_height_px": 1114,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 6.0,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 14.3,
+    "limit_px": 17.5,
+    "length_px": 70,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    3,
+    0,
+    -2,
+    0
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 3.3,
+     "max_px": 33.4,
+     "fraction": 0.03,
+     "figure_height_px": 1114,
+     "pass": true,
+     "reason": "a block is a hold with the feet planted: the weight shifts inside a guard, a small share of the figure, and the amplitude is what distinguishes it from idle"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 6.0,
+     "max_px": 33.4,
+     "fraction": 0.03,
+     "figure_height_px": 1114,
+     "pass": true,
+     "reason": "same: planted"
+    },
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "one small settle, no oscillation"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 14.3,
+     "max_px": 17.5,
+     "foot_len_px": 70,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": true,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   },
+   "unjudged": [],
+   "sheet_sha256": "b847ad870d73ec905aa1ab2d72e555c38c681749e7ceeebcc2a1bd39577eab6e",
+   "box_mode": "fixed",
+   "weapon_mask": "row",
+   "instrument": {
+    "box_mode": "fixed",
+    "weapon_mask": "row",
+    "why_both": "the box mode and the weapon mask are two different questions and a row can pass one and fail the other: twin_fangs IDLE passes at 0.6 px in the row mask and fails at 31.5 px in the frame mask, so a re-run in the default mode would write a failure that never happened"
+   },
+   "figure_box": {
+    "recorded": true,
+    "source": "box_mode carried out of band_motion.judge(): fixed"
+   }
   }
  },
  "summary": {
   "by_result": {
    "fail": 3,
-   "pass": 40,
+   "pass": 41,
    "unjudged": 3,
-   "unmeasurable": 61
+   "unmeasurable": 60
   },
   "by_reason": {
-   "no_frames": 61
+   "no_frames": 60
   },
   "passing_rows_with_an_unjudged_check": 18,
   "rows_accepted_by_user": 4,
