@@ -4,6 +4,10 @@ Built from the record on 2026-12-09 07:45. The brief is `NERO/docs/NERO_modular_
 
 Legend: **A-M** accepted final under the reference method (recorded as the standard drawing procedure at 2026-12-09 05:52:58); **A-P** accepted final before it; **R** rejected, on the redraw queue; **D** drawn or delivered with no acceptance in the record; **M** missing, never drawn; **?** ambiguous in the record.
 
+**This table is a dated reading of 2026-12-09 07:45, not the authority.** The authority for a row's state is
+`NERO/manifests/motion_verdicts_governing_2026-12-09.json`; this table is a copy and is regenerated, never
+hand-patched. See `NERO/README.md`, "One authority per fact".
+
 | family | IDLE | WALK | RUN | BLOCK | HIT | ATTACK_1 | ATTACK_2 | SPECIAL_ATTACK | JUMP | FALL | GET_UP | DEATH | VICTORY |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | shadow_blade | R | D | A-P | R | D | D | D | D | A-P | A-P | D | A-P | A-P |
