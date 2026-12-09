@@ -88,10 +88,26 @@ def summarise(rows):
         if res == "unmeasurable":
             c = v.get("reason_code") or "unknown"
             by_reason[c] = by_reason.get(c, 0) + 1
+    passing_unjudged = sum(1 for v in rows.values()
+                           if (v.get("result") or ("pass" if v.get("passes") else "fail")) == "pass"
+                           and (v.get("unjudged") or v.get("unjudged_checks")))
     return {"by_result": by_result, "by_reason": by_reason,
+            "passing_rows_with_an_unjudged_check": passing_unjudged,
+            "display_rule": ("no number appears without the limit it was compared against, the class it "
+                             "was judged under and whether it was judged at all: an attack row's limits "
+                             "are loose because an attack is supposed to move, and a recorded but unjudged "
+                             "number is not a verdict"),
             "rule": ("a defect row is not a result and is never counted as one; method_limit means the "
                      "method cannot measure it and the row is waiting on nothing; no_frames means the "
                      "frames do not exist")}
+
+
+def class_limits(cls):
+    rule = BM.CLASS_RULES.get(cls) or {}
+    out = {}
+    for band, spec in (rule.get("gated") or {}).items():
+        out[band] = {"fraction": spec.get("max_step_fraction"), "source": spec.get("source")}
+    return out
 
 
 def main(families):
@@ -146,6 +162,14 @@ def main(families):
                      "length_px": v["foot_len_px"], "length_from": v["foot_len_from"]},
             "align_shift_px": rep["_align"]["shifts_px"],
             "checks": v["checks"],
+            # every number in a row carries the class it was judged under and that class's own limits,
+            # because an attack is supposed to move and its limits are loose on purpose: 184 px of hip
+            # travel on a 1150 px figure is 16 percent of stature, which passes an attack and would fail
+            # an idle. A reader who is skimming must not be able to compare the two by accident.
+            "class_limits": class_limits(v["class"]),
+            # a check that exists is judged; anything recorded but not judged is named here so a large
+            # number on a passing row is visibly not a verdict on that number
+            "unjudged": v.get("unjudged_checks") or [],
         }
         json.dump(data, open(OUT, "w"), indent=1)
         json.dump({"rows": data["rows"]}, open(CACHE, "w"), indent=1)
