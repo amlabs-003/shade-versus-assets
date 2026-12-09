@@ -826,3 +826,52 @@ had already been replaced.
    it. My recommendation is a fourth draw with the spike length stated in the block rather than another edit to the
    prompt, and that the rim side be stated as a side rather than as near and far, since two consecutive draws split
    on it. The parent owns the close and the placement; the raw is kept as drawn and no family slot was written.
+
+## Region read: NERO Base Form profile sheet, draw 1, the rig requirements and the two things that broke
+
+Raw: `NERO/raws/forms/base_side/paste_992c7a28/01_raw.webp`, served 1600x1600, 136982 bytes, sha256
+`bbe70619010634c2dce437071efafb7858e7a01da683e6eca93a30a23ee3ad31`. Prompt `NERO/prompts/forms/base_side.txt`
+from `NERO/tools/build_prompts.py` at `b8e94cf5` (side_variant flag on the base form), file sha1 `42cf88f7`;
+as pasted, whitespace flattened, 7515 characters, sha1 `992c7a28`, composer read back identical, one paste and one
+send on a fresh page, page `https://www.meta.ai/prompt/24ae4269-3237-43fc-b180-d8347d0518c4`. The request returned
+two 1600x1600 images; the sheet is read here and the breakdown was not captured.
+
+1. **Fit and one subject.** Margins left 507, right 534, top 19, bottom 20, so nothing touches an edge and the top
+   margin is 19 px against draw 1's 7. Ten ink components, the figure holding 100.0 percent, the next five at 5, 2,
+   1, 1 and 1 px.
+2. **No ground line, and the one dark run is a boot.** The only continuous dark run of 100 columns or more within
+   25 rows of the lowest ink is 205 columns wide, from x 746 to x 950, which is the near boot's own sole. Draw 1's
+   ground line was 812 columns and reached past both boots. No line, no floor, no shadow.
+3. **No baked rim.** The edges carry no glowing rim on either side. 1,437 red pixels sit inside the collar lining at
+   the back, which the prompt asks for, and no rim colour appears along the figure's outer edge. The rim sentence
+   was obeyed.
+4. **The rig requirements that hold.** Both legs drawn in full with both shins visible and the feet flat and level;
+   the far arm and the far leg complete and offset, both readable; the near arm hanging clear of the torso; the
+   armour in overlapping segments with the thigh plate over the knee plate and the boot over the shin; the near
+   pauldron on the shoulder with the upper arm visible below it; the skirt as separate free strips with visible top
+   edges and air between them, not painted onto the thighs.
+5. **The hair is the failure that matters.** The crown reads as one smooth cap with four tufts hanging behind it.
+   The tufts are separate and have a gap to the shoulder, so the "never one welded mass" half of the sentence was
+   obeyed, but the cap broke "reading as spikes in silhouette and never as a smooth cap", which the front sheet
+   holds. The likely cause is in the rig list: "the hair as three or four separate hanging tufts, each with its own
+   complete outline and a gap between the hair and the shoulder" is the only hair sentence in the profile prompt's
+   rig list, and it describes the tufts without restating the spiked crown, so the crown was left as a shape with
+   nothing asked of it. The identity block still carries the spiked hair, so the two sentences disagree and the
+   rig list won.
+6. **The cloth reads grey.** The waist wrap and the skirt strips sample at a mean of (59,59,59) against the chest
+   plate's (37,35,33), and the pale "visible top edge" the prompt asks for on each strip is what makes the wrap and
+   skirt read grey rather than black at a glance. The cloth has no colour sentence of its own: "matte black plate"
+   covers plate, and the front sheet's skirt is black because the whole figure is drawn dark, not because a
+   sentence says so.
+7. **A sentence that cannot be obeyed in profile.** The identity block says the face has no jaw line, and a profile
+   silhouette has a nose and a chin by definition. This sheet draws them. That is not a drawing fault and not a
+   defect to fix with another draw: the block needs the profile wording to say the face is in shadow with no
+   readable features and let the silhouette carry the profile.
+8. **The build screen.** head_width 0.165 against 0.134 (+23.1%), head_height 0.150 against 0.175 (-14.3%),
+   leg_length 0.581 against 0.578 (+0.5%), waist_span 0.071 which is not a reading on this figure either and is
+   not quoted as one.
+9. **Verdict, as a recommendation.** For the rig this sheet is close: every limb is separate and complete, nothing
+   is welded, there is no rim and no line. It is not yet the same character as the front sheet, because the crown
+   lost its spikes and the cloth went grey, and both of those are sentences rather than drawing faults. One more
+   profile draw with the crown restated in the rig list and a colour sentence for the cloth would answer it; the
+   jaw line is a block wording question and belongs to foundation, not to a draw.
