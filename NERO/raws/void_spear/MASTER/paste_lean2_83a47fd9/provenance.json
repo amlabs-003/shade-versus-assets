@@ -1,0 +1,16 @@
+{
+  "family": "void_spear",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "83a47fd9",
+  "prompt_file": "NERO/prompts/weapon_showcase_lean/void_spear.txt",
+  "prompt_file_chars": 3148,
+  "pasted_chars": 3141,
+  "prompt_sha1_file": "68e02613",
+  "composer_readback": "identical:true expLen 3141 gotLen 3141; composer sha1 7a91cf36d5e44b417b75ef7b8302ba850e01e381 equals the sha1 of the flattened file text, checked in the page before the click",
+  "route": "meta.ai Muse, config-h, fresh page load, ClipboardEvent paste, one send",
+  "raw": "01_raw.webp from the DOM image src, 1600x1600 image/webp, 189328 bytes",
+  "gate": "PASS, margins 511/474/13/13 px, 5 components, figure 402345 px 15.7% of the canvas",
+  "handedness": "void_spear declares no side, so the tool cannot test it",
+  "frame": "40 px asked for in the prompt, 13 px delivered at top and bottom, 511 and 474 at the sides",
+  "blade": "512 px tall (tip y14 to base y526); figure 1303 px (crown y283 to soles y1586); 0.39 of the figure, 0.33 of the spear's 1529 px"
+}
