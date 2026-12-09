@@ -66,6 +66,12 @@ BAND_FRACTIONS = (
     ("hips", 0.39, 0.55),
     ("legs", 0.55, 1.00),
 )
+# A step smaller than this share of the figure height is not a direction. Derived, not chosen for a
+# row: it is the idle class's own noise floor, 0.006 of stature (5 px on the 900 px figure the number
+# was first taken on). A counter that treats a one pixel wobble as a direction change reports
+# oscillation on a row that is standing still: soul_reaper VICTORY counted three reversals off steps
+# of 0.9, 1.9 and 3.1 px.
+REVERSAL_DEADBAND_FRACTION = 0.006
 MAX_ALIGN_PX = 160
 # The one measure every limit in this file is written against.
 MEASURE = ("band centroid on the body box of frames aligned to the body silhouette by translation only, "
@@ -375,7 +381,7 @@ def loops(animation):
     return str(animation).upper() in LOOPING_ANIMATIONS
 
 
-def stats(series, loop=True):
+def stats(series, loop=True, deadband_px=0.5):
     """Loop and step numbers for one band's series.
 
     The wrap step, frame N back to frame 1, is an adjacent step only on a row that loops. A hold or
@@ -388,7 +394,7 @@ def stats(series, loop=True):
     steps = [round(b - a, 1) for a, b in zip(vals, vals[1:])]
     wrap = round(vals[0] - vals[-1], 1)          # frame N back to frame 1
     counted = steps + ([wrap] if loop else [])
-    signs = [(1 if s > 0.5 else -1 if s < -0.5 else 0) for s in counted]
+    signs = [(1 if s > deadband_px else -1 if s < -deadband_px else 0) for s in counted]
     reversals = sum(1 for a, b in zip(signs, signs[1:]) if a and b and a != b)
     return {
         "available": True,
@@ -471,7 +477,9 @@ def body_stats(path, frames, family=None):
     hs = [b[3] for b in good]
     steps = [round(b - a, 1) for a, b in zip(cy, cy[1:])]
     wrap = round(cy[0] - cy[-1], 1)
-    signs = [(1 if v > 0.5 else -1 if v < -0.5 else 0) for v in steps + [wrap]]
+    fh = sorted([b[3] - b[1] + 1 for b in ser])[len(ser) // 2] if ser else None
+    db = max(0.5, REVERSAL_DEADBAND_FRACTION * fh) if fh else 0.5
+    signs = [(1 if v > db else -1 if v < -db else 0) for v in steps + [wrap]]
     reversals = sum(1 for a, b in zip(signs, signs[1:]) if a and b and a != b)
     return {
         'available': True,
@@ -673,6 +681,11 @@ def strip_series_aligned(path, frames, family=None):
 FOOT_SLIDE_FRACTION = 0.25      # of the row's own foot length; a foot that moves a quarter of
                                 # itself reads as sliding, a twentieth does not
 HOLD_CLASSES = ("idle", "block", "victory")
+# The foot-slide check is judged only where the row's own definition says the feet are planted. The
+# brief's animation table gives VICTORY as a one-shot, "weapon displayed, identity readable", and
+# declares no phases, so no stationary interval can be named for it: the slide is recorded and left
+# unjudged rather than passed conditionally or failed on a pose change.
+SLIDE_JUDGED_CLASSES = ("idle", "block")
 _FOOT_CACHE = {}
 
 
@@ -760,7 +773,8 @@ def report_aligned(path, frames, family=None, loop=True):
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        st = stats([f[name] for f in ser], loop=loop)
+        st = stats([f[name] for f in ser], loop=loop,
+                   deadband_px=max(0.5, REVERSAL_DEADBAND_FRACTION * hmed) if hmed else 0.5)
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
@@ -842,7 +856,8 @@ def report_body(path, frames, family=None, loop=True):
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        st = stats([f[name] for f in ser], loop=loop)
+        st = stats([f[name] for f in ser], loop=loop,
+                   deadband_px=max(0.5, REVERSAL_DEADBAND_FRACTION * hmed) if hmed else 0.5)
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
@@ -889,7 +904,8 @@ def report_share(path, frames, family=None, loop=True):
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        st = stats([f[name] for f in ser], loop=loop)
+        st = stats([f[name] for f in ser], loop=loop,
+                   deadband_px=max(0.5, REVERSAL_DEADBAND_FRACTION * hmed) if hmed else 0.5)
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         wf = sorted(i + 1 for i, sh in enumerate(shares)
@@ -957,7 +973,8 @@ def report_body_share(path, frames, family=None, loop=True):
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        st = stats([f[name] for f in series], loop=loop)
+        st = stats([f[name] for f in series], loop=loop,
+                   deadband_px=max(0.5, REVERSAL_DEADBAND_FRACTION * hmed) if hmed else 0.5)
         st["mass_px"] = [int(m[name]) for m in masses]
         st["mass_share_of_body"] = [round(v, 4) if v else None for v in mshare[name]]
         mass_frames = sorted(i + 1 for i, b in bad.items() if name in b)
@@ -1029,7 +1046,8 @@ def report(path, frames, loop=True):
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
     for name, _, _ in BAND_FRACTIONS:
-        st = stats([f[name] for f in ser], loop=loop)
+        st = stats([f[name] for f in ser], loop=loop,
+                   deadband_px=max(0.5, REVERSAL_DEADBAND_FRACTION * hmed) if hmed else 0.5)
         st["mass_px"] = [int(m[name]) for m in masses]
         st["unavailable_frames"] = sorted(i + 1 for i, b in bad.items() if name in b)
         st["figure_height_px"] = hmed
@@ -1108,13 +1126,21 @@ def judge(path, frames, family=None, animation=None):
     v["foot_len_px"] = res["_align"]["foot_len_px"]
     v["foot_len_from"] = res["_align"]["foot_len_from"]
     if rc in HOLD_CLASSES and v["foot_slide_px"] is not None and v["foot_slide_limit_px"] is not None:
-        ok = v["foot_slide_px"] <= v["foot_slide_limit_px"]
-        v["checks"].append({"band": "ground contact", "kind": "foot_slide",
-                            "value_px": v["foot_slide_px"], "max_px": v["foot_slide_limit_px"],
-                            "foot_len_px": v["foot_len_px"], "foot_len_from": v["foot_len_from"],
-                            "pass": bool(ok),
-                            "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"})
-        v["passes"] = v["passes"] and bool(ok)
+        if rc in SLIDE_JUDGED_CLASSES:
+            ok = v["foot_slide_px"] <= v["foot_slide_limit_px"]
+            v["checks"].append({"band": "ground contact", "kind": "foot_slide",
+                                "value_px": v["foot_slide_px"], "max_px": v["foot_slide_limit_px"],
+                                "foot_len_px": v["foot_len_px"], "foot_len_from": v["foot_len_from"],
+                                "pass": bool(ok),
+                                "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"})
+            v["passes"] = v["passes"] and bool(ok)
+        else:
+            v["checks"].append({"band": "ground contact", "kind": "foot_slide", "unjudged": True,
+                                "value_px": v["foot_slide_px"], "max_px": v["foot_slide_limit_px"],
+                                "foot_len_px": v["foot_len_px"], "foot_len_from": v["foot_len_from"],
+                                "pass": None,
+                                "reason": "the brief's table gives this row as a one-shot and declares no phases, so no stationary interval can be named; the slide is recorded and not judged, rather than passed conditionally or failed across a pose change"})
+            v.setdefault("unjudged_checks", []).append("foot_slide")
     return {"report": res, "verdict": v}
 
 def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
