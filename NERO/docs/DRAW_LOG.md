@@ -1,0 +1,38 @@
+# Draw log
+
+One file that survives a lost session: what has been drawn, on which route, by which rule, and where
+the bytes are. The machine-readable rows are `NERO/manifests/drawn_frames_2026-12-09.jsonl`, one line per
+frame with the sha256 of the webp, its byte size, dimensions, the CDN url it was captured from and the
+prompt file it was drawn from.
+
+## Route
+
+Muse, at `https://www.meta.ai/`, signed in as the account the saving browser carries. Cloud browser on
+config-h, the saving browser, because the account login lives there.
+
+**One send per fresh page load.** Navigate to the root before every frame, wait for the composer, let the
+page settle, fill, then send. This is the measured rule from `docs/generation_routes.md`: the full-size
+original appears reliably on the first send after a fresh page load and has not appeared on a later send
+in the same page session, and once a message has swapped to the 900x1200 render the original is not
+reachable from the page again.
+
+**Capture from the DOM, never from the canvas.** Read the `img` element's `currentSrc` with
+`cloud_browser execute-js`, keep the url whose path contains `t39.105495-1` (the original) and whose
+`naturalWidth` is at least 1000, write the url to a file, `tools workspace put` it, then `curl` it from
+the workspace box. The CDN returns the original bytes. The `t0.71334-21` path is the in-thread 900x1200
+render and cannot be upscaled back.
+
+**The prompt must be filled as one line.** A fill whose text contains newlines submits the message at the
+first newline: two frames were drawn on 2026-12-09 with 1032-character prefixes of a 3900-character prompt
+before this was noticed, and the composer then read back 683 characters with the tab already at
+`/prompt/<id>`. The prompts are therefore flattened (`tr '\n' ' '`) into `/tmp/pf/` before filling, the
+composer length is read back and must be about 4900 characters, and only then is Send clicked.
+
+## Frames drawn on 2026-12-09
+
+| family | row | frames | raws | state |
+| --- | --- | --- | --- | --- |
+| shadow_blade | JUMP | 6 of 6 | `NERO/raws/shadow_blade/JUMP/01..06_raw.webp` and `.png` | drawn, not yet pasted or judged |
+
+Every frame came back 1600x1600, RGB, no alpha channel: the background is white and has to be keyed
+before the frame can be pasted into a strip.
