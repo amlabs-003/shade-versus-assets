@@ -17,12 +17,32 @@ import nero_data as D
 MEASURED_PATH = os.path.join(HERE, "measured.json")
 MEASURED = json.load(open(MEASURED_PATH)) if os.path.exists(MEASURED_PATH) else {}
 
+def existing_indent(path):
+    """The indent the file already uses, so a regeneration does not reformat a file it barely changes.
+
+    The manifests in the tree were written at different times and one of them is one-space indented. Writing
+    every file at two spaces turns a one-line text change into a 6000-line diff that nobody can review, which
+    is its own way of hiding a change.
+    """
+    if not os.path.exists(path):
+        return 2
+    with open(path) as f:
+        next(f, None)
+        second = next(f, "")
+    return max(1, len(second) - len(second.lstrip(" ")))
+
 def w(rel, obj):
     p = os.path.join(N, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    indent = existing_indent(p)
+    trailing = True
+    if os.path.exists(p):
+        with open(p, "rb") as f:
+            trailing = f.read().endswith(b"\n")
     with open(p, "w") as f:
-        json.dump(obj, f, indent=2, sort_keys=False)
-        f.write("\n")
+        json.dump(obj, f, indent=indent, sort_keys=False)
+        if trailing:
+            f.write("\n")
     return p
 
 def wtxt(rel, text):
@@ -81,6 +101,71 @@ def sheet_measure(fam, anim, frames):
 
 def fx_path(fam, fx):
     return f"effects/{fam}/fx_{fx}_v01.png"
+
+
+# ---------------------------------------------------------------- record fields
+# Two kinds of field live in these manifests. Descriptive text comes from the model: nero_data, weapon_model
+# and the blocks behind them, and a regeneration is meant to rewrite it. The record of what is actually on
+# disk comes from the manifest and is written by whoever measured the file. A regeneration may rewrite the
+# first and must not touch the second, or it silently flips a delivered row back to planned and rewrites a
+# measurement. The fields are listed here explicitly rather than guessed at runtime, and a node is a file
+# record when it carries a path field beside them.
+RECORD_FIELDS = ("status", "measured", "reason", "showcase_status", "measured_note")
+RECORD_OWNERS = ("path", "showcase_path")
+
+def _is_record(node):
+    return isinstance(node, dict) and any(isinstance(node.get(k), str) for k in RECORD_OWNERS)
+
+def _ident(node):
+    if not isinstance(node, dict):
+        return None
+    for k in ("id", "path"):
+        if isinstance(node.get(k), str):
+            return node[k]
+    return None
+
+def carry_record(old, new):
+    """Copy the record fields of every file record in old onto the matching record in new.
+
+    Matching is by id, then by path, never by position: a new asset inserted in the middle must not shift
+    every later record onto its neighbour's status.
+    """
+    if isinstance(new, dict) and isinstance(old, dict):
+        if _is_record(new) and _is_record(old):
+            for f in RECORD_FIELDS:
+                if f in old:
+                    new[f] = old[f]
+            # Anything else hand-written on a record node is an annotation about that file, not text the
+            # generator owns, so it is carried too. A generator that drops a note someone wrote is the same
+            # defect as one that drops a section of the README.
+            for k, v in old.items():
+                if k not in new:
+                    new[k] = v
+        for k, v in list(new.items()):
+            if k in old:
+                new[k] = carry_record(old[k], v)
+        return new
+    if isinstance(new, list) and isinstance(old, list):
+        oldmap = {}
+        for x in old:
+            i = _ident(x)
+            if i is not None:
+                oldmap[i] = x
+        out = []
+        for x in new:
+            i = _ident(x)
+            out.append(carry_record(oldmap[i], x) if i is not None and i in oldmap else x)
+        return out
+    return new
+
+def preserve(rel, obj):
+    """Merge the committed manifest's record fields into a freshly generated one."""
+    p = os.path.join(N, rel)
+    if not os.path.exists(p):
+        return obj
+    with open(p) as f:
+        old = json.load(f)
+    return carry_record(old, obj)
 
 # ---------------------------------------------------------------- rig manifest
 rig = {
@@ -212,6 +297,20 @@ for form in D.FORMS:
         reason="assembled preview needs the layer set for that form, which is not produced yet",
         description=f"{form['name']} assembled front preview", measured=None)
 
+# The asset list is merged inside a one-key object: preserve() compares like with like, and the committed
+# file is a manifest object while this list is not.
+assets = preserve("manifests/asset_manifest.json", {"assets": assets})["assets"]
+
+# A preserved record that the tree contradicts is named here rather than silently resolved in either
+# direction: the record is kept, and the disagreement is printed so the lane can settle it. The generator
+# does not get to decide which one is right.
+_disagree = []
+for a in assets:
+    if a["category"] != "animation_sheet":
+        continue
+    on_disk = os.path.exists(os.path.join(N, a["path"]))
+    if on_disk != (a["status"] == "delivered"):
+        _disagree.append((a["id"], a["status"], "file exists" if on_disk else "no file"))
 delivered = [a for a in assets if a["status"] == "delivered"]
 asset_manifest = {
     "schema": "nero.asset_manifest/v1",
@@ -307,7 +406,7 @@ armor_manifest = {
     "counts": {"families": 5, "tiers_per_family": 3, "sets": len(armor_sets),
                "component_slots_per_set": len(D.ARMOR_COMPONENTS)},
 }
-w("manifests/armor_manifest.json", armor_manifest)
+w("manifests/armor_manifest.json", preserve("manifests/armor_manifest.json", armor_manifest))
 
 # ---------------------------------------------------------------- weapon manifest
 weapon_families = []
@@ -367,7 +466,7 @@ weapon_manifest = {
                "sheets": len(D.WEAPONS) * len(D.ANIMATIONS),
                "effect_layers": sum(len(f["effects"]) for f in D.WEAPONS)},
 }
-w("manifests/weapon_manifest.json", weapon_manifest)
+w("manifests/weapon_manifest.json", preserve("manifests/weapon_manifest.json", weapon_manifest))
 
 # ---------------------------------------------------------------- compatibility matrix
 STATUS = ["supported", "supported_with_override", "restricted", "unsupported"]
@@ -399,10 +498,14 @@ for form in D.FORMS:
                     "tier": 3, "status": status, "notes": reasons,
                 })
 
+# Readiness is read off the asset manifest's records, not re-measured from disk. Two measurements of the same
+# row are how the matrix came to say a family was playable while the asset manifest still recorded its sheets
+# as planned: both were "measured", and the friendlier one won by being printed last.
+sheet_status = {a["path"]: a["status"] for a in assets if a["category"] == "animation_sheet"}
 anim_readiness = []
 for f in D.WEAPONS:
-    got = [a[0] for a in D.ANIMATIONS if sheet_measure(f["id"], a[0], a[1])]
-    missing = [a[0] for a in D.ANIMATIONS if not sheet_measure(f["id"], a[0], a[1])]
+    got = [a[0] for a in D.ANIMATIONS if sheet_status.get(anim_path(f["id"], a[0], a[1])) == "delivered"]
+    missing = [a[0] for a in D.ANIMATIONS if sheet_status.get(anim_path(f["id"], a[0], a[1])) != "delivered"]
     anim_readiness.append({
         "weapon_family": f["id"],
         "delivered": got,
@@ -447,7 +550,7 @@ matrix = {
     },
     "combinations": combos,
 }
-w("manifests/compatibility_matrix.json", matrix)
+w("manifests/compatibility_matrix.json", preserve("manifests/compatibility_matrix.json", matrix))
 
 # ---------------------------------------------------------------- JSON Schemas
 def schema(title, required, props, defs=None):
@@ -525,5 +628,9 @@ for name, s in schemas.items():
     w(f"schemas/{name}.schema.json", s)
 
 print("wrote manifests + schemas")
+if _disagree:
+    print(f"WARNING: {len(_disagree)} preserved records disagree with the tree (record kept, not resolved):")
+    for i, st, d in _disagree:
+        print(f"  {i}: record {st}, {d}")
 print("assets", len(assets), "delivered", len(delivered))
 print("combos", len(combos))

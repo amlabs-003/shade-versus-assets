@@ -22,7 +22,7 @@
    "reach_px": 620,
    "mass": "light",
    "balance": "neutral, slightly forward",
-   "construction": "fast one-handed sword, clean dark silhouette, straight slightly tapered blade, short crossguard, wrapped grip, plain pommel",
+   "construction": "charcoal-violet and black steel with a black central fuller and glowing red through the blade body, a broad shield-shaped openwork guard with side wings in black with violet-grey highlights carrying above it two long horns curving up and inward with about four shorter spikes between them, a red cross-shaped burst at the guard centre, a long slender near-black textured hilt rod rising from the top of the guard, about a fifth of the sword's length, ending in a small spiked finial, and a straight blade with no teeth",
    "reference": {
     "files": [
      "reference/weapons/w_shadow_blade.jpg"
@@ -354,7 +354,7 @@
    "reach_px": 300,
    "mass": "very light",
    "balance": "tip-forward, fast recovery",
-   "construction": "matched pair of compact daggers, curved single-edged blades, short wrapped grips, small round pommels",
+   "construction": "two matched daggers, the same dagger twice with the second turned half a way round, each an S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame band along its edges, a round gold boss at the blade base holding one large swirled blue cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on the blade base, a crescent-curved gold filigree handle with about eight small blue enamel panels, and a gold beast or bird head with one blue eye at the handle end",
    "reference": {
     "files": [
      "reference/weapons/w_twin_fangs.jpg"
@@ -675,7 +675,7 @@
    "reach_px": 900,
    "mass": "medium",
    "balance": "long, momentum at the tip",
-   "construction": "long-reach two-handed spear, straight tapered head with a central ridge, long dark shaft with two wrapped grip sections, spiked butt cap",
+   "construction": "a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, smooth edges with two small nicks on the upper left edge and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying five purple lotus-like blooms, three near the top, one in the middle and one low; a small ornate spiked ferrule low on the haft",
    "reference": {
     "files": [
      "reference/weapons/w_void_spear.jpg"
@@ -1067,7 +1067,7 @@
    "reach_px": 780,
    "mass": "heavy at the head",
    "balance": "top-heavy, circular momentum",
-   "construction": "long-handled scythe with a clearly readable curved blade, straight dark shaft, two wrapped grip sections",
+   "construction": "a black scythe blade with red veining and a bright red cutting edge along the inner curve, a dense irregular row of small backward-swept teeth along the whole top edge, about eighteen to twenty of them, with three or four longer spikes near the blade root, the long ones at the root and the small teeth running on toward the tip, a four-pointed bright red star core at the blade root, the same star the pendants use, one very long thin spike sweeping up and away from it, several short spikes round the core, and two crescent counter-blades both on the left of the socket, one large hook below and one smaller hook above it, five thin dark chain strands hanging from the crown, every pendant the same object, a four-pointed spiked star in red and black with a ring link above it and one long tapering spike below, and no dagger and no cross anywhere: from left to right a short strand from the left horn ending in a small spiked star, two long strands, left and centre, each ending in the large pendant, a right-hand strand carrying two small star ornaments along its length and ending in a point, and a lower right strand ending in a small star, every chain attached to the weapon, torn crimson ribbons that begin at the crown and wrap the haft, torn and still, a dark haft carrying five spiked star clusters with glowing red cores spaced roughly a hand apart down its length, the lowest at the butt with a tapering point below it as the ferrule, the crimson ribbons wrapping the haft between them, with no gold, bronze or cream veining or etching on it",
    "reference": {
     "files": [
      "reference/weapons/w_soul_reaper.jpg"
@@ -1469,7 +1469,7 @@
    "reach_px": 560,
    "mass": "very heavy",
    "balance": "head-heavy, needs counterweight",
-   "construction": "heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections",
+   "construction": "a heavy dark plum-charcoal head lying across the top of the haft with a red rim light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes, one large pointing up and out, two small close together on top and one pointing outward at the lower end; in the centre a carved block of dark relief faces and filigree over a glowing red-orange panel with one small spike on top; at the other end a large flat striking plate with a curved notched flange standing behind it, a second flared flange below it and a large cone spike projecting from the end of the face; a haft with a wide flared disc collar at the head, a short dark band set with one red rectangular gem, a ring collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a dark diamond lattice with thin red lines, a ring collar and faceted conical block, and a faceted pommel carrying small spikes and one large arrowhead point at the very end",
    "reference": {
     "files": [
      "reference/weapons/w_war_hammer.jpg"
@@ -1806,7 +1806,7 @@
    "reach_px": 600,
    "mass": "heavy",
    "balance": "edge-forward, wide arc",
-   "construction": "one heavy two-handed battle axe: a single thick dark haft, a broad single-bit crescent head at one end and a spike butt at the far end of that same haft; the butt is the end of the haft, not a second weapon",
+   "construction": "a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer convex edge a broad glowing cream-white-cyan band with teal-cyan flame tongues standing off it and the upper tip running out into a long flame; the crescent set in a winged gothic dark blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the centre, and on the right a pointed back wing carrying a pedestal with one skull and one spiked finial on top, the back wing with its own teal flame curling off it; below the head a spiked collar boss holding a second skull, a long thin plain dark blue-black shaft with a section of spiral wire wrap and ribbed rings in its lower half, and a dark winged cap at the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead",
    "reference": {
     "files": [
      "reference/weapons/w_doom_axe.jpg"
@@ -2148,7 +2148,7 @@
    "reach_px": 220,
    "mass": "light",
    "balance": "close-range, wrist-led",
-   "construction": "matched pair of hand-mounted claw assemblies, forearm brace with three long curved blades extending past the fingers",
+   "construction": "one armoured forearm gauntlet from elbow to a closed knuckled hand, in dark navy-black plate with a cobalt-blue scale texture crossed by long angular hexagonal outlines of glowing cyan seam with thin branching cracks; two curved horns at the elbow end, a tall one at the upper right curving up and inward and a smaller one at the upper left, both with glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, three sweeping down at different lengths and one hooked claw on the right curving up and inward like a thumb",
    "reference": {
     "files": [
      "reference/weapons/w_war_claws.jpg"
@@ -2485,7 +2485,7 @@
    "reach_px": 700,
    "mass": "medium",
    "balance": "balanced at the centre, rotational",
-   "construction": "one connected double-ended weapon, two identical straight blades joined by a central wrapped grip",
+   "construction": "two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a glowing blue rune on each flat, purple-wrapped grips over a violet-blue core, spiked star head end weights with blue tassels, and dark link chains between them",
    "reference": {
     "files": [
      "reference/weapons/w_twinblade_chained_blades.jpg",
