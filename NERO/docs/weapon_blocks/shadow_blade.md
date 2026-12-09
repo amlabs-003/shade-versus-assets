@@ -56,3 +56,16 @@ A lane reading the prompt should not treat the missing sentence as an omission t
 would put a side into the prompt that the gate cannot measure on a weapon-alone sheet, which is the failure
 these sheets exist to catch. The field is stated as unmeasurable here rather than left empty and silent
 about why.
+
+## Wording change: "mirror-identical", not "symmetric"
+
+The crown prohibition used to read "never a symmetric pair of crests" in the construction and "a symmetric pair of
+crests" in the Never list. Both now read "mirror-identical pair of crests", in `NERO/tools/weapon_model.py` and in the
+regenerated prompt.
+
+This is a wording change, not a fix: the drawing instruction was never wrong. The reason is that this file now opens
+with a section saying the absent side clause is a declaration because the blade mirrors onto itself about its own axis,
+and a prohibition three paragraphs later that says "never a symmetric" is the one sentence here that could teach a lane
+the opposite of the section above it. The word meant the crests must not be a matched pair; it read as a statement
+about the weapon's own symmetry. "Mirror-identical" says the crest fact exactly and cannot be read as a claim about the
+blade's axis.

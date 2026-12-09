@@ -37,13 +37,13 @@ FAMILIES = {
                 "highlights, pierced by openwork voids of irregular size and shape, carrying above it two "
                 "long horns curving up and inward with a dense crest of shorter curved spikes between them, "
                 "those spikes of clearly varying length, unevenly spaced, larger ones with smaller ones "
-                "between them, never a row of similar spikes and never a symmetric pair of crests, a red "
+                "between them, never a row of similar spikes and never a mirror-identical pair of crests, a red "
                 "cross-shaped burst at the guard centre, a long slender "
                 "near-black textured hilt rod rising from the top of the guard, about a fifth of the "
                 "sword's length, ending in a small spiked finial, and a straight blade with no teeth"),
         identity="one broad straight greatsword with a horned winged guard and red fissures",
         negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red",
-                   "an even row of similar spikes on the crown", "a symmetric pair of crests",
+                   "an even row of similar spikes on the crown", "a mirror-identical pair of crests",
                    "a crown with a fixed small number of identical spikes"],
     ),
     "twin_fangs": dict(
