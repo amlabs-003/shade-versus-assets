@@ -92,8 +92,9 @@ that sha1, so the sheet's provenance is unchanged by this edit.
 
 The master prompt's composition sentence used to say the weapon is "composed the way its reference sheet is
 composed", which for this family pulls toward the point-down arrangement. `build_master_prompts.py` now carries a POSE
-entry for shadow_blade that composes it point up. It is a per-family entry, so the other seven master prompts are
-untouched: the generic sentence stays generic.
+entry for shadow_blade that composes it point up, and the generic sentence no longer names the reference sheet at all,
+so no family is pulled toward its reference's orientation by default. The same sentence stopped asking for "its
+flame", which four of the eight families do not have: `FLAME` lists the three that do.
 
 **The crown is on a different side of the guard, and that is not orientation.** In the reference the crown sits on the
 **hilt** side, the rod rising up between the two horns. On this master the crown sits on the **blade** side, the blade
