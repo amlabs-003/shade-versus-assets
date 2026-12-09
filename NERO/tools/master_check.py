@@ -143,6 +143,32 @@ def check_frame(rgb):
                 textish=textish[:10], border_white=round(ring_white, 4), fig_mask=fig_mask, lab=lab)
 
 
+def _prompt_check():
+    """check_prompt_numbers.check_all(), with the contract asserted instead of assumed.
+
+    This tool unpacks the result, so a change to the shape used to kill it before a single frame was
+    checked, and a killed check is indistinguishable from a check that found nothing. It now refuses
+    loudly, names the contract it expected, and refuses again if the prompt set turns out to be empty,
+    because "0 mismatches" out of 0 files is not a pass.
+    """
+    try:
+        res = prompts_lint.check_all()
+    except Exception as e:
+        raise SystemExit("master_check: check_prompt_numbers.check_all() raised %s: %s. The prompt set was "
+                         "not checked, so no frame is judged against it." % (type(e).__name__, e))
+    try:
+        checked, bad, skipped = res
+    except (TypeError, ValueError):
+        raise SystemExit("master_check: check_prompt_numbers.check_all() no longer returns "
+                         "(checked, mismatches, skipped); it returned %r of length %s. Refusing to run a "
+                         "frame check on a prompt set that was not checked."
+                         % (type(res).__name__, len(res) if hasattr(res, "__len__") else "unknown"))
+    if checked == 0:
+        raise SystemExit("master_check: the prompt check read 0 frame prompts. That is not a pass: there is "
+                         "nothing to check against, so no frame can be judged.")
+    return checked, bad, skipped
+
+
 def check_prompt_set():
     """The prompt set has to be in step with the spec before any frame is judged.
 
@@ -151,16 +177,17 @@ def check_prompt_set():
     weapons lane derives recomputed from the row's own joints and compared with the stated value. This
     is the same lint as check_prompt_numbers.py, called here so it cannot be the check nobody ran.
     """
-    checked, bad = prompts_lint.check_all()
+    checked, bad, skipped = _prompt_check()
     compact_checked, compact_bad = prompts_lint.check_compact()
     derived_checked, derived_bad = prompts_lint.check_derived()
     problems = [f"frame prompt {f[0]}/{f[1]}: {f[2]} is {f[3]}, spec says {f[4]}" for f in bad[:10]]
     problems += [f"compact prompt {f[0]}/{f[1]}: {f[2]} {f[3]} {f[4]}" for f in compact_bad[:10]]
     problems += [f"derived value {f[0]}/{f[1]}: {f[2]} stated {f[3]}, derived {f[4]}"
                  for f in derived_bad[:10]]
-    return dict(ok=not (bad or compact_bad or derived_bad),
+    problems += [f"frame prompt {f[0]}/{f[1]}: skipped, {f[2]}" for f in skipped[:10]]
+    return dict(ok=not (bad or compact_bad or derived_bad or skipped),
                 spec_hash="per family",
-                frames_checked=checked, frame_mismatches=len(bad),
+                frames_checked=checked, frame_mismatches=len(bad), frames_skipped=len(skipped),
                 compact_checked=compact_checked, compact_mismatches=len(compact_bad),
                 derived_checked=derived_checked, derived_mismatches=len(derived_bad),
                 problems=problems)

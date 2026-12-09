@@ -56,8 +56,17 @@ PATTERNS = [
 ]
 
 def check_all():
+    """(frames checked, mismatches, skipped) for every frame prompt on disk.
+
+    An empty mismatch list means every file matches its family's limb_spec stamp. `skipped` holds the
+    files that could not be checked at all, which is not the same as checked and passing: a caller that
+    reports only the first two numbers is reporting a population it has not named.
+
+    Three values, and the arity is part of the contract. A caller that unpacks two raises rather than
+    measuring a smaller set than it thinks: master_check.py and build_prompts.py both unpack all three
+    and both refuse to continue if the shape changes.
+    """
     skipped = []
-    """(frames checked, mismatches). Empty mismatch list means every file matches the spec."""
     bad = []
     checked = 0
     for fam in sorted(os.listdir(FRAMES_DIR)):
@@ -207,6 +216,7 @@ def check_derived():
 
     bad = []
     checked = 0
+    nomatch = 0
     for fam in DERIVED_FAMILIES:
         d = os.path.join(FRAMES_DIR, fam)
         if not os.path.isdir(d):
@@ -228,7 +238,10 @@ def check_derived():
                     break
                 m = DERIVED_RE[fam].search(line)
                 if not m:
-                    bad.append((fam, fn, "hand and head", "absent", "not stated in the LIMB SPEC line"))
+                    # a pattern that matches nothing is a broken instrument, not a row of mismatches:
+                    # 640 "absent" lines read as 640 findings when the truth is that the check never
+                    # ran. Count them and report once, with the phrasing the pattern expects.
+                    nomatch += 1
                     complete = False
                     break
                 j = {k: _num(p, line) for k, p in JOINT_RES.items()}
@@ -264,6 +277,12 @@ def check_derived():
             if len(set(pts)) == 1 or travel < 12:
                 bad.append((fam, f"{anim} (row)", "head travel", travel,
                             "the row's derived blade head does not move"))
+    if nomatch:
+        bad.append(("derived", "(pattern)", "DERIVED_RE",
+                    "%d row(s) unparsed" % nomatch,
+                    "the LIMB SPEC line no longer carries the phrasing DERIVED_RE expects for this family, "
+                    "so the hand and the head were not checked at all; fix the pattern, do not read this as "
+                    "a pass"))
     return checked, bad
 
 

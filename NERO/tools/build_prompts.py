@@ -359,7 +359,18 @@ print("total prompt files:", sum(counts.values()))
 
 # ---------------------------------------------------------------- last: refuse to finish stale
 import check_prompt_numbers
-_checked, _bad = check_prompt_numbers.check_all()
+_res = check_prompt_numbers.check_all()
+try:
+    _checked, _bad, _skipped = _res
+except (TypeError, ValueError):
+    raise SystemExit("BUILD FAILED: check_prompt_numbers.check_all() no longer returns "
+                     "(checked, mismatches, skipped); got %r. The value check did not run, so the build "
+                     "cannot claim the prompts match their spec." % (type(_res).__name__,))
+if _skipped:
+    print(f"BUILD FAILED: {len(_skipped)} frame prompts could not be checked at all")
+    for row in _skipped[:20]:
+        print("  ", row)
+    raise SystemExit(1)
 if _bad:
     print(f"BUILD FAILED: {len(_bad)} frame prompt values disagree with limb_spec")
     for row in _bad[:20]:
