@@ -200,6 +200,22 @@ counts two horns. And the result goes into the same verdict as the geometry and 
 it: a frame with clean margins and the wrong hook is a failing frame, and every failure names the station it was
 measured in and the number it failed on, the way the margin failures already did.
 
+## A crop is named for the state it shows, because the name is read as evidence
+
+Said once, 2026-12-09, after it nearly cost a delivery. Two crops went out supporting a removal: one of the prepped
+frame with the debris still on it, and one of the raw. Both were named for the removal, so the reader saw a red shard
+in a file whose name said the shard had gone and had no way to tell which state he was looking at. The delivered file
+was clean, and the record was the thing that lied.
+
+A crop that supports a change has to be named for the state it shows, not for the claim it supports: `_before_`,
+`_delivered_`, `_on_raw_`. And the claim is measured on the delivered file rather than asserted from the before
+state, in the same box, with the numbers written down. soul_reaper's box [364,270,383,290] held 158 ink px in two
+components before the clean; the delivered frame is measured in that same box and holds 5 ink px, which are the
+weapon's own edge crossing its corner, because the whole frame is a single component of 124,732 px.
+
+The general shape, which is the afternoon's lesson one layer up: a record that says the work happened is not
+evidence that it happened. The artefact is the evidence, and the record has to describe the artefact.
+
 ## A lane's verdict on a frame is a recommendation, and the close is the ruling
 
 Said once, 2026-12-09, because it has now happened twice in one session that a lane's conclusion about a frame and
