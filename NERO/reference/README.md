@@ -69,7 +69,7 @@ Notes
 
 | File | What it is | Provenance |
 | --- | --- | --- |
-| `character/canonical_base_form.png` | the canonical character reference: head, hair, both pauldrons and upper chest of the NERO Base Form, weapon out of frame | cut from the approved `war_hammer` master, `NERO/weapons/war_hammer/master_war_hammer.png`, on 2026-12-09 |
+| `character/canonical_base_form.png` | the canonical character reference: head, hair, both pauldrons and upper chest of the NERO Base Form, weapon out of frame | cut from the approved `war_hammer` master, `NERO/weapons/war_hammer/master_war_hammer.png`, on 2026-12-09; 340x276 px, alpha box x 10..323 y 8..275, no opaque pixel on the top, left or right border, bottom edge a deliberate cut through the upper chest below the last lame of both pauldrons |
 
 This is the only canonical character image. It is a cutout on purpose: the armour showcase renders under
 `armor/` are the five alternative armour sets, not this character, and they carry poses, backdrops and

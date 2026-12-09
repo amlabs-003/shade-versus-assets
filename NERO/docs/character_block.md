@@ -1,8 +1,8 @@
 # Character block, NERO Base Form
 
-The character every weapon family is drawn on. Written from the Base Form in
-`NERO/tools/nero_data.py` (`FORMS[0]`), from the canonical image
-`NERO/reference/character/canonical_base_form.png`, and from the measurements recorded in
+The character every weapon family is drawn on. Written from the canonical image
+`NERO/reference/character/canonical_base_form.png`, from the approved
+`NERO/weapons/war_hammer/master_war_hammer.png` master it was cut from, and from the measurements in
 `NERO/docs/character_drift_baseline.json`.
 
 Why this file exists: on 2026-12-09 the same nine-line identity paragraph produced three different
@@ -11,67 +11,106 @@ cannot pin a character. This block is written the way the weapon blocks are: eve
 is countable or measurable, and everything that matters is said more than once, once in the identity
 paragraph and again in the identity lock.
 
+One authority: the counts and ratios below are generated from `NERO/tools/character_model.py`, which
+reads the ratios from `NERO/docs/character_drift_baseline.json` and holds no copy of them. The prompt
+generators take their text from the same module. If a number here disagrees with the module, the module
+is right and this file is stale.
+
 ## Canonical image
 
-`NERO/reference/character/canonical_base_form.png`. It is a cutout of the character region, head and
-pauldrons, taken from the approved `war_hammer` master with the weapon out of frame. It is the file to
-attach to an anchor draw. It is not the armour showcase renders in `NERO/reference/armor/`: those are
-the five alternative armour sets, not this character.
+`NERO/reference/character/canonical_base_form.png`, 340x276 px, transparent ground. It is a cutout of
+the character region, head and both pauldrons with margin, taken from the approved `war_hammer` master
+at master box x 248..588, y 154..430. In the crop's own pixels the alpha box is x 10..323, y 8..275; the
+top, left and right borders carry no opaque pixels at all, and the bottom edge is a deliberate cut
+through the upper chest at master y 430, which is below the last lame of both pauldrons, so no part of
+either pauldron is cut.
+
+It is the file to attach to an anchor draw, and it is the only attachment: the weapon comes from the
+weapon block and no weapon reference is attached. It is not the armour showcase renders in
+`NERO/reference/armor/`; those are the five alternative armour sets, not this character.
+
+It carries no legs, so nothing about waist span or leg length can be read from it: those two are
+measured on the master named in the baseline, and the baseline is the record.
+
+## What was counted on the picture, and how
+
+Pauldrons, counted on 2026-12-09 by eye on a 6x nearest-neighbour zoom of `NERO/weapons/war_hammer/master_war_hammer.png`
+(left pauldron from master box x 240..400, y 240..520; right from x 400..600, y 240..520), and again
+on the same zooms taken from the canonical crop:
+
+- one cap plate with a raised crest on each shoulder;
+- four layered lames below the cap plate on each pauldron;
+- four long spikes along the outer edge of each pauldron, the outermost pointing away from the body;
+- the right pauldron, the one on the viewer's left, is the larger of the two and carries the red inner
+  lining; the left carries the violet.
+
+The earlier version of this block said three plates and three spikes. That was a plausible number
+written from a description, not a counted one, and the picture shows four of each. The picture is the
+authority here: the block follows it, not the other way round.
 
 ## The block
 
 Identity paragraph:
 
-> Character identity, fixed by the canonical reference: a bare head, no hood, no helm, no horn, no
-> visor and no mask, with the face in deep shadow under the fringe and no readable features, no eyes, no
-> mouth, no jaw line; spiky black hair with a violet underlayer along the fringe and the outer spikes,
-> reading as spikes in silhouette and never as a smooth cap; three layered plates on each shoulder, each
-> pauldron carrying three long spikes with the outermost pointing away from the body, the right shoulder
-> carrying the larger pauldron; matte black plate carrying thin gold fracture lines in a web across the
-> chest, the pauldrons and the greaves, and the gold belongs to the armour and never to the weapon; a
-> high dark collar with a red inner lining on the near side and a violet inner lining on the far side;
-> black plated gauntlets with fingers segmented in plate and no bare skin anywhere; a ragged waist wrap
-> and a torn skirt whose tears read as tears and not as a hem; red rim light on the near side and violet
-> rim light on the far side, and no other light on the figure.
+> Character identity, fixed by the canonical reference: a bare head, no hood, no helm, no horn, no visor and no mask, with the face in deep shadow under the fringe and no readable features, no eyes, no mouth, no jaw line; spiky black hair with a violet underlayer along the fringe and the outer spikes, reading as spikes in silhouette and never as a smooth cap; a cap plate with a raised crest and four layered lames below it on each shoulder, each pauldron carrying four long spikes along its outer edge with the outermost pointing away from the body, the right shoulder carrying the larger pauldron; matte black plate carrying thin gold fracture lines in a web across the chest, the pauldrons and the greaves, and the gold belongs to the armour and never to the weapon; a high dark collar with a red inner lining on the near side and a violet inner lining on the far side; black plated gauntlets with fingers segmented in plate and no bare skin anywhere; a ragged waist wrap and a torn skirt whose tears read as tears and not as a hem; red rim light on the near side and violet rim light on the far side, and no other light on the figure.
 
-Build, as ratios of body height, measured on the canonical image:
+Build, as ratios of body height:
 
-> body height 1.000; head width 0.134; head height 0.175; waist span 0.422; leg length 0.811. The
-> figure keeps those ratios within 12 percent in every drawing. A drawing outside them is a different
-> build, not a different pose.
+> Build, as ratios of body height, measured on the approved war_hammer master with the instrument in character_drift.py: body height 1.000, head width 0.134, head height 0.175, waist span 0.189, leg length 0.578. Waist span is the narrowest width of the figure between 40 and 52 percent of its height and leg length runs from that waist row to the lowest point of the figure, so the two are not interchangeable with the waist's position. The figure keeps those ratios within 12 percent in every drawing: a drawing outside them is a different build, not a different pose.
 
 Identity lock, repeated wherever the other rules that matter are repeated:
 
-> CHARACTER IDENTITY LOCK. It is the same character in every family and every row: a bare head with the
-> face in shadow and no readable features, spiky black hair with a violet underlayer, three layered
-> plates and three long spikes on each pauldron, matte black plate with thin gold fracture lines, black
-> plated gauntlets with no bare skin, a torn skirt, red rim light near and violet rim light far. The
-> build is fixed by the ratios above. Never a helm, a hood, a horn, a visor, a mask, a visible face, a
-> bare hand, a second character, a different build, or gold on the weapon.
+> CHARACTER IDENTITY LOCK. It is the same character in every family and every row: a bare head with the face in shadow and no readable features, spiky black hair with a violet underlayer, a cap plate with four layered lames and four long spikes on each pauldron, matte black plate with thin gold fracture lines, black plated gauntlets with no bare skin, a torn skirt, red rim light near and violet rim light far. The build is fixed by the ratios above. Never a helm, a hood, a horn, a visor, a mask, a visible face, a bare hand, a second character, a different build, or gold on the weapon.
+
+## How each ratio is measured
+
+All four are taken by `NERO/tools/character_drift.measure` on a frame's own pixels after its alpha is
+read, and each is divided by the figure's body height, which is the vertical extent of the body mask.
+
+- **head width**: the widest single row of the figure within the top 12 percent of its height.
+- **head height**: the row where the figure first reaches 1.6 times the head width, which is the
+  shoulder row, measured down from the top of the figure. It is head plus neck, and it is the
+  instrument's stand-in for head height.
+- **waist span**: the narrowest widest row of the figure between 40 and 52 percent of its height.
+- **leg length**: from the waist row found above to the lowest point of the figure.
+
+Waist span and leg length are not each other's complement and neither is the waist's position: the
+waist row sits at 0.422 of body height, which is what the old prompt called "waist span 0.422"
+and what this file called leg length 0.811. Both of those numbers were wrong labels on a right
+measurement, which is how the prompt and the gate came to disagree. There is now one definition, one
+derivation and one file: the baseline.
+
+Baseline record: `NERO/docs/character_drift_baseline.json`, measured on `NERO/weapons/war_hammer/master_war_hammer.png`, body
+height 805 px, ratios head width 0.134, head height 0.175,
+waist span 0.189, leg length 0.578, tolerance 0.12 relative.
 
 ## What may not change, and what may
 
-- Hair, head, pauldron count and spike count, gauntlet plating, skirt tears, rim light colours: fixed.
+- Hair, head, pauldron count, lame count and spike count, gauntlet plating, skirt tears, rim light
+  colours: fixed.
 - Pose, framing, which hand holds what: free, and every family differs.
 - The armour sets in `NERO/reference/armor/` are alternative looks for the same character, not this
   block. A family drawn in another set is a decision for main, not a drift.
 
 ## How it is checked
 
-`NERO/tools/character_drift.py` measures head width, head height, waist span and leg length as ratios of
-body height on any drawn frame and compares them to `NERO/docs/character_drift_baseline.json`. Its
-history file records every run, starting with the three block tests that motivated it.
+`NERO/tools/character_drift.py` measures the four ratios on any drawn frame and compares them to the
+baseline. It is a screen, not a gate: a three-quarter turn narrows the shoulders and a raised arm moves
+the waist minimum, so a failing frame is worth looking at by eye and a passing frame is not certified.
+Its history file, `NERO/docs/character_drift_history.csv`, records every run, starting with the three
+block tests that motivated it.
 
 ## The full-body canonical, attempted and not produced
 
 Main asked for a full-body canonical derived by masking the weapon out with `band_motion.body_mask`.
 Attempted on 2026-12-09 on five approved masters and it does not work with this instrument: the mask
-removed 0.9 % of the opaque pixels on war_hammer, 0.7 % on shadow_blade, 1.2 % on doom_axe, 1.5 % on
-twin_fangs and 0.9 % on the first soul_reaper block test, and the rendered result still shows the whole
-weapon, hammer head and haft included. That is the same weapon-finder defect recorded for the finish
-gate: on this art the weapon is fused into the body, so a component-based finder returns fragments
-rather than the weapon.
+removed 0.9 percent of the opaque pixels on war_hammer, 0.7 percent on shadow_blade, 1.2 percent on
+doom_axe, 1.5 percent on twin_fangs and 0.9 percent on the first soul_reaper block test, and the
+rendered result still shows the whole weapon, hammer head and haft included. That is the same
+weapon-finder defect recorded for the finish gate: on this art the weapon is fused into the body, so a
+component-based finder returns fragments rather than the weapon.
 
-So the crop, `canonical_base_form.png`, is the canonical character image for now, as the fallback main
-named. A full-body canonical needs a weapon mask someone stands behind, drawn by hand on one approved
-master, not a finder's pick; that is its own piece of work.
+So the crop is the canonical character image for now, as the fallback main named. A full-body canonical
+needs a weapon mask someone stands behind, drawn by hand on one approved master, not a finder's pick;
+that is its own piece of work. When it is cut, its own alpha box goes beside it so the next person can
+tell at a glance whether it is whole.

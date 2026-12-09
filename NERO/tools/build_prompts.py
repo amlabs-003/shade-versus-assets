@@ -195,6 +195,10 @@ the figure carries its weight, and it is never resting on the ground or propped 
 
 {IDENTITY}
 
+{BUILD}
+
+{CHARACTER_LOCK}
+
 {STUDIO}
 
 {CANVAS}"""

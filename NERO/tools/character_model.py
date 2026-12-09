@@ -10,31 +10,47 @@ generators produced three different builds across three block tests on 2026-12-0
 counts and the ratios are here rather than in prose alone.
 """
 
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+BASELINE = os.path.join(REPO, "NERO", "docs", "character_drift_baseline.json")
+
 CANONICAL_IMAGE = "NERO/reference/character/canonical_base_form.png"
 
-# body-height ratios measured on the canonical image; the drift gate holds drawings to these
-RATIOS = dict(head_width=0.134, head_height=0.175, waist_span=0.422, leg_length=0.811)
-RATIO_TOLERANCE = 0.12
+# One authority for the build: the baseline JSON, which is also the file character_drift.py measures
+# against. Nothing here restates a ratio and nothing here keeps its own copy of one, because two copies
+# of a number always diverge and the copy in the prompt is the one a drawing gets built to. The numbers
+# in BUILD and in LOCK are formatted from this dict, so a prompt and the gate cannot disagree.
+_BASE = json.load(open(BASELINE))
+RATIOS = dict(_BASE["ratios"])
+RATIO_TOLERANCE = _BASE["tolerance"]
+MEASURED_ON = _BASE["source"]
+MEASURED_ON_NAME = os.path.basename(MEASURED_ON).replace("master_", "").replace(".png", "")
 
 IDENTITY = """Character identity, fixed by the canonical reference: a bare head, no hood, no helm, no horn,
 no visor and no mask, with the face in deep shadow under the fringe and no readable features, no eyes,
 no mouth, no jaw line; spiky black hair with a violet underlayer along the fringe and the outer spikes,
-reading as spikes in silhouette and never as a smooth cap; three layered plates on each shoulder, each
-pauldron carrying three long spikes with the outermost pointing away from the body, the right shoulder
-carrying the larger pauldron; matte black plate carrying thin gold fracture lines in a web across the
+reading as spikes in silhouette and never as a smooth cap; a cap plate with a raised crest and four layered lames
+below it on each shoulder, each pauldron carrying four long spikes along its outer edge with the
+outermost pointing away from the body, the right shoulder carrying the larger pauldron; matte black plate carrying thin gold fracture lines in a web across the
 chest, the pauldrons and the greaves, and the gold belongs to the armour and never to the weapon; a high
 dark collar with a red inner lining on the near side and a violet inner lining on the far side; black
 plated gauntlets with fingers segmented in plate and no bare skin anywhere; a ragged waist wrap and a
 torn skirt whose tears read as tears and not as a hem; red rim light on the near side and violet rim
 light on the far side, and no other light on the figure."""
 
-BUILD = """Build, as ratios of body height, measured on the canonical image: body height 1.000, head width
-0.134, head height 0.175, waist span 0.422, leg length 0.811. The figure keeps those ratios within 12
-percent in every drawing: a drawing outside them is a different build, not a different pose."""
+BUILD = f"""Build, as ratios of body height, measured on the approved {MEASURED_ON_NAME} master with the
+instrument in character_drift.py: body height 1.000, head width {RATIOS['head_width']:.3f}, head height
+{RATIOS['head_height']:.3f}, waist span {RATIOS['waist_span']:.3f}, leg length {RATIOS['leg_length']:.3f}.
+Waist span is the narrowest width of the figure between 40 and 52 percent of its height and leg length
+runs from that waist row to the lowest point of the figure, so the two are not interchangeable with the
+waist's position. The figure keeps those ratios within {int(round(RATIO_TOLERANCE * 100))} percent in every
+drawing: a drawing outside them is a different build, not a different pose."""
 
 LOCK = """CHARACTER IDENTITY LOCK. It is the same character in every family and every row: a bare head with
-the face in shadow and no readable features, spiky black hair with a violet underlayer, three layered
-plates and three long spikes on each pauldron, matte black plate with thin gold fracture lines, black
+the face in shadow and no readable features, spiky black hair with a violet underlayer, a cap plate with four layered lames and four long spikes on each pauldron, matte black plate with thin gold fracture lines, black
 plated gauntlets with no bare skin, a torn skirt, red rim light near and violet rim light far. The build
 is fixed by the ratios above. Never a helm, a hood, a horn, a visor, a mask, a visible face, a bare hand,
 a second character, a different build, or gold on the weapon."""

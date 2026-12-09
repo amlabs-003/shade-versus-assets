@@ -9,9 +9,12 @@ measured: head width, head height, waist span and leg length, each as a ratio of
 with the ratios measured on the canonical image.
 
 Coordinate space: every measurement is taken on the frame as drawn, in its own pixels, after the frame's
-alpha is read; the weapon is removed from the mask by band_motion.body_mask, which is the instrument that
-already owns that separation. Nothing here converts between frame sizes, and a frame of any size is
-measured in its own space and compared as ratios.
+alpha is read. band_motion.body_mask supplies the figure mask, and on this art it does not separate the
+weapon from the figure: measured on five approved masters on 2026-12-09 it removed 0.7 to 1.5 percent of
+the opaque pixels, so the weapon stays inside the mask and its silhouette counts toward every row this
+measure reads. That is one more reason the ratios are a screen and not a verdict, and it is why a raised
+weapon head can move the head-width row. Nothing here converts between frame sizes, and a frame of any
+size is measured in its own space and compared as ratios.
 
 What this measure can and cannot see
 ------------------------------------
