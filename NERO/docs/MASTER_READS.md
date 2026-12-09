@@ -773,3 +773,43 @@ knuckle-end clause worked and the claw lengths went out with the presentation cl
 removal pattern the green clause and the claw-tip sentence showed: a sentence that stops naming a fact takes the
 fact with it. The arm and the row have now moved between draws whose sentences said the same thing, so on this
 route neither is being decided by the sentence that names it.
+
+## The war_claws handedness pairing across seven draws, and which draw a mirror would fix
+
+Measured off the raws, arm side from the cyan against the body axis and the hook's side from its
+distance to the same axis. The hook has been inboard of the three long claws on six of seven draws and
+outboard on one, and the arm has been left on six of seven and right on one, and the two exceptions are
+different draws:
+
+| draw | arm | hook | hook against the body |
+| --- | --- | --- | --- |
+| 1 `4267db42` | left | inboard | wrong |
+| 2 `0b4f8557` | left | inboard | wrong |
+| 3 `35cfe981` | left | inboard | wrong |
+| 4 `a22295b9` | **right** | inboard | wrong |
+| 5 `ded5970a` | left | inboard | wrong |
+| 6 `8340d79d` | left | **outboard** | **right** |
+| 7 `6b9122c3` | left | inboard | wrong |
+
+**The pair has never occurred: no draw has had the arm on the right and the hook outboard at once.** The
+arm came right once with the hook inboard, and the hook came outboard once with the arm left, and the two
+never met. Draw 7 is draw 4 mirrored whole: both are hook inboard with the three long claws outboard, and
+only the arm differs. Draw 6 is the other combination, arm left with the hook outboard.
+
+**A mirror preserves which side of the fist the hook sits on relative to the body**, so a whole-figure
+mirror moves the arm and leaves the row exactly where it was. Mirroring draw 7 therefore returns draw 4,
+which is the draw already ruled out as mirrored. Mirroring draw 6 returns arm right with the hook
+outboard and the three long claws inboard, which is the reference's arrangement under the convention that
+the reference's arm is on the right. So if a mirror is the plan, draw 6 is the draw to mirror. What that
+costs, from draw 6's own read: its horns satisfy the frame-relative horn clause (tall one inner, upper
+right) and a mirror would put them tall and outer, against it, and its three long claws hang from the
+shell's rim rather than from the fist.
+
+**Claw lengths, measured along each claw's own axis from the line where the three separate at y 960, on
+draw 7:** 145 px outer, 155 px middle, 154 px inner, so the outer claw is 6.5 percent short and the other
+two are equal within a pixel. Read by eye the three tips are one short and two equal, not a set that
+steps down. At pack scale the claw row is 54 by 67 px when the 1600 frame is shown at 256 px, and the
+three are indistinguishable at that size. The reference's three step visibly: tips at y 1076, y 1128 and
+y 1165 at x 200, 250 and 300 of the 736x1196 sheet, 89 px across three claws. Draw 6, the only draw whose
+prompt still carried "the three long claws are of different lengths", measured 68 px between longest and
+shortest.
