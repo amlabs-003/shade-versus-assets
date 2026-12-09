@@ -46,30 +46,19 @@ family added later would otherwise inherit the same defect.
 
 | Family | Reference | State |
 | --- | --- | --- |
-| Soul Reaper | `w_soul_reaper.jpg` | draft for review |
-| War Claws | `w_war_claws.jpg` | draft for review, approved by main 2026-12-09 |
-| Twinblade | `w_twinblade_chained_blades.jpg`, `w_twinblade_ring_blade.jpg` | draft for review, two-object model needed |
-| Twin Fangs | `w_twin_fangs.jpg` | not written |
-| Shadow Blade | `w_shadow_blade.jpg` | not written |
-| Void Spear | `w_void_spear.jpg` | not written |
-| War Hammer | `w_war_hammer.jpg` | not written |
-| Doom Axe | `w_doom_axe.jpg` | not written |
+| Soul Reaper | `w_soul_reaper.jpg` | draft, approved by main 2026-12-09 |
+| War Claws | `w_war_claws.jpg` | draft, approved by main, pincer correction applied |
+| Twinblade | `w_twinblade_chained_blades.jpg`, `w_twinblade_ring_blade.jpg` | draft, needs the weapon-object model |
+| Twin Fangs | `w_twin_fangs.jpg` | draft, cross-check corrections applied |
+| Shadow Blade | `w_shadow_blade.jpg` | draft, cross-check corrections applied |
+| Void Spear | `w_void_spear.jpg` | draft |
+| War Hammer | `w_war_hammer.jpg` | draft |
+| Doom Axe | `w_doom_axe.jpg` | draft |
 
-## The weapon model, and where it is going
+All eight are written. The shared read they are written from is `NERO/docs/REFERENCE_READS.md`, which is the
+source when a block and a lane note disagree.
 
-Main's ruling, 2026-12-09: the model becomes a list of one or more weapon objects, each with its own head
-position, grip axis and hand mount, plus an optional connector between objects that carries its own
-per-frame slack. That one shape covers every family:
-
-- one hafted object gripped in two places: the six hafted families, and what the template assumes today
-- one hand-mounted object with no haft: War Claws
-- two hand-mounted objects with no connector, if a paired family ever arrives
-- two objects joined by a connector: Twinblade
-
-So the grip and haft lines moving out of the template and the twinblade two-object case are one change, not
-two, and it is done once as an object list so a ninth family cannot inherit the haft assumption.
-
-A connector introduces a new way to be wrong, and it is a frame-gate failure rather than a style choice: a
-chain that reads as a second component is a broken frame. The chain touches both weapons in every frame and
-never trails off into empty space. That is the same reason the reference README's chain rule exists, and it
-now applies to the generated spec and not only to a prompt sentence.
+Still to do before any row is derived: the weapon-object model in the generator, so the grip, haft and
+hand-count lines come from the block and are dropped where a family has no haft, and the block test main
+described (one drawing, nothing attached, compared to the reference at full size on construction,
+silhouette, ornament and glow colour).

@@ -33,7 +33,7 @@ Construction:
 > a long-handled scythe: one deep single-curved blade tapering to a fine point, black at the spine with
 > red veining across the face and a bright red cutting edge; a row of backward-swept barbs along the
 > spine from the crown to two thirds along the blade; a jagged black spiked crown at the head with a red
-> core; two thin dark chains hanging from the crown along the haft, carrying a four-point star charm and
+> core; two thin dark chains hanging from the crown along the haft, carrying a dagger charm and
 > a cross charm; torn crimson ribbons streaming along and across the haft; a thin near-black haft with
 > small red thorn nodes and a spiked star ferrule at the butt
 
@@ -45,7 +45,7 @@ Colour and glow:
 > gold, no white metal rim, no aura, no background and no cast light.
 
 Ornament vocabulary, allowed: backward-swept spine barbs, star-shaped gems at crown and butt, hanging
-chains with a star charm and a cross charm, torn crimson ribbons, small red thorn nodes along the haft.
+chains with a dagger charm and a cross charm, torn crimson ribbons, small red thorn nodes along the haft.
 
 Ornament vocabulary, forbidden: gold fracture lines on the weapon, gold etching, violet light or void
 slits, gems other than the red star, clean symmetrical cloth, a second blade or a second weapon.
@@ -53,9 +53,9 @@ slits, gems other than the red star, clean symmetrical cloth, a second blade or 
 Tier progression, on the `w_shadow_blade.jpg` model (same core construction, growing mass and detail,
 restrained effect escalation):
 
-- **tier 1**: plain dark haft, black blade with a thin red edge, one chain with the star charm, short
+- **tier 1**: plain dark haft, black blade with a thin red edge, one chain with the dagger charm, short
   ribbons, no sparkle.
-- **tier 2**: reinforced crown with a red core gem, barbs along the spine, two chains with the star and
+- **tier 2**: reinforced crown with a red core gem, barbs along the spine, two chains with the dagger and
   the cross charm, longer crimson ribbons.
 - **tier 3**: heavy spiked crown, dense spine barbs, red veining across the blade face, ribbons wrapping
   the haft, spiked star ferrule, restrained red motes at the edge and no aura.
