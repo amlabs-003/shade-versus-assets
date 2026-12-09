@@ -38,6 +38,7 @@ composer length is read back and must be about 4900 characters, and only then is
 | shadow_blade | DEATH | 6 of 6 | `NERO/raws/shadow_blade/DEATH/01..06_raw.webp` and `.png` | redrawn from the PROGRESSION prompt with the weapon lock; the earlier raws at these paths were replaced |
 | shadow_blade | VICTORY | 6 of 6 | `NERO/raws/shadow_blade/VICTORY/01..06_raw.webp` and `.png` | drawn from the PROGRESSION prompts |
 
+| soul_reaper | VICTORY | 3 drawn, peak held for 3 | `NERO/raws/soul_reaper/VICTORY/three_frame_attempt/01..03_raw.webp` and `.png` | **accepted final at dffdc396**; low guard, lift, peak; cells 4 to 6 are the peak held |
 | shadow_blade | BLOCK | 1 drawn, 4 derived | `NERO/raws/shadow_blade/BLOCK/base/01_base_raw.webp` and `.png` | base frame only, drawn on the derived method; the four cells come from `BLOCK_DERIVATION.md` |
 | soul_reaper | BLOCK | 4 of 4 | `NERO/raws/soul_reaper/BLOCK/01..04_raw.webp` and `.png` | redrawn on the reference method, BLOCK prompts unchanged as the stance test |
 | soul_reaper | VICTORY | 6 of 6 | `NERO/raws/soul_reaper/VICTORY/01..06_raw.webp` and `.png` | **accepted final at 8373355d**; redrawn on the reference method with the stance clause (v3); frame 01 prompt-only, 02..06 drawn with 01 attached; the v2 raws at these paths were replaced |
@@ -54,6 +55,24 @@ the same shin. What it did not pin: the stance, which opened wider at frame 3 an
 at frame 4. The canvas held at 1600x1600 across all six, where prompt-only had wandered between square and
 tall portrait. Cost: about 2.2 minutes a frame against 1.5 prompt-only, because the first fill after an
 attachment comes back short (~1100 characters) and has to be cleared and refilled once.
+
+**The three-frame VICTORY, and the hump that is a wind-up.** soul_reaper VICTORY was accepted final at
+dffdc396 as three drawn frames, the low across-body guard, the lift, and the overhead peak, with the assembly
+lane holding the peak for cells 4 to 6. The brief's frame count is untouched at six cells; what changed is
+only how many drawings the row costs, which is the owner's call and not a spec change.
+
+Boot-centre separation across the three reads 555, 638 and 562 px. That is a single hump, not an
+oscillation: the body drops into the lift and comes back up to the peak, and the peak sits within one percent
+of the guard, so the character ends where it started only higher. The six-frame attempt before it went 280,
+282, 473, 313, 333, 466 and read as bobbing at six cells.
+
+Read the numbers with their caveat. The measure takes a bottom band the weapon also crosses, the blade tip in
+frames 1 and 3 and the shaft end in frame 2, so the feet were read on the sheet as well and **the sheet
+reading is the primary one**: the same footing in all three, with frame 2 a little wider and lower. The
+fifteen percent is what that partly-crossed measure says about the middle frame, not what the eye sees.
+
+The canvas does move: figure left edge at 107, 160 and 32 px across the three. Whoever assembles this row
+aligns on the sole line, not on the content box, or the figure slides in the strip.
 
 **The stance clause held a stance, once.** soul_reaper VICTORY was redrawn with the stance clause in the
 prompts and accepted final at 8373355d: the scythe travels from a low across-body guard up and over to the
