@@ -42,7 +42,15 @@ Build, as ratios of body height, measured on the approved war_hammer master with
 
 CHARACTER IDENTITY LOCK. It is the same character in every family and every row: a bare head with the face in shadow and no readable features, spiky black hair with a violet underlayer, a cap plate with four layered lames and four long spikes on each pauldron, the larger pauldron on the character's right shoulder and so at the left of a front-facing image, matte black plate with thin gold fracture lines running gold to orange, black plated gauntlets with no bare skin, a torn skirt, red rim light near and violet rim light far. The build is fixed by the ratios above. Never a helm, a hood, a horn, a visor, a mask, a visible face, a bare hand, a second character, a different build, or gold on the weapon.
 
-Framing: figure height 900 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,
+DOWN, NOT KNEELING, and this is the whole point of this frame: the row ends with him on the ground.
+The hips are 40 degrees flexed and the knee 61 flexed, so the body is folded down onto the floor and the
+torso is not propped up. The shoulder and the head sit low, close to the level of the ground, the upper
+body slumped forward and down over the folded leg, the weight taken by the ground and not held up on a
+knee. Nothing stands him up: no upright back, no lifted chest, no head held high, no knee planted under
+him with the torso vertical above it, no sitting back on the heels. He occupies about half the height in
+the canvas that the standing frames of this row occupy, because he is down.
+Framing: the figure is down, so he is drawn about 430 to 480 px tall on the 1024 canvas, not the 900 px of a
+standing frame; the lowest part of his body, not the soles, sits at y=968 and no line is drawn at it,
 centred on x=512, the whole weapon inside the frame with margin.
 
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no

@@ -75,6 +75,15 @@ def main():
         for i in range(frames):
             note = (row.get("frame_notes") or {}).get(str(i + 1))
             note = f"FRAME NOTE: {note}\n" if note else ""
+            # A row's own sizing or body instruction for one frame, and its own framing line when the figure
+            # is not standing at full height. Both come from the manifest so a rebuild reproduces them: these
+            # were hand edits in the prompt files once, and a rebuild silently dropped them.
+            block = (row.get("frame_block") or {}).get(str(i + 1))
+            block = block + "\n" if block else ""
+            framing = (row.get("frame_framing") or {}).get(str(i + 1)) or (
+                f"Framing: figure height {spec['figure_height_px']} px on the 1024 canvas, the soles of both "
+                f"feet at y=968 and no line drawn at them,\ncentred on x=512, the whole weapon inside the "
+                f"frame with margin.")
             s = limb_spec.frame_spec(anim, frames, FAMILY, i)
             limb = limb_spec.limb_line(s, i, frames, family=FAMILY, anim=anim)
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
@@ -114,8 +123,7 @@ weight and leverage, not a generic sword swing.
 
 {BFP.CHARACTER_LOCK}
 
-Framing: figure height {spec['figure_height_px']} px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,
-centred on x=512, the whole weapon inside the frame with margin.
+{block}{framing}
 
 {BFP.STUDIO}
 
