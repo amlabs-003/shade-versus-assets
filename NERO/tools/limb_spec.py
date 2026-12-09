@@ -1045,7 +1045,10 @@ def limb_line(spec, i, frames, compact=False, family=None, anim=None):
     # a chained pair still has a haft: two of them, one per blade, so the haft angle stays and describes the
     # lead blade. Only a family with no haft at all loses the clause.
     no_haft = not WM.has_haft(family)
-    if no_haft:
+    # a family whose hands hold two objects is not a two-handed carry on one haft either, and the shared
+    # stance table is exactly that carry: the clause has to come from the weapon, as it does for a gauntlet
+    multi_grip = WM.multi_grip(family)
+    if no_haft or multi_grip:
         hands = WM.hands_clause(family, spec['lead_x'], spec['lead_y'],
                                 spec.get('rear_x'), spec.get('rear_y'))
     elif spec["hands"] == 2:
@@ -1059,8 +1062,17 @@ def limb_line(spec, i, frames, compact=False, family=None, anim=None):
                  f"rear hand free")
     # a weapon with no haft has no haft angle to state: leaving the clause in describes an object the family
     # does not own, which is the same defect as calling a gauntlet two-handed
-    haft_clause = "" if no_haft else f", haft {spec['haft']:+.1f} deg from vertical"
-    haft_clause_long = "" if no_haft else f", haft {spec['haft']:+.1f} degrees from vertical"
+    if no_haft:
+        haft_clause = haft_clause_long = ""
+    elif multi_grip:
+        # two grips: the angle describes the lead object's own haft, and saying "haft" bare would name the
+        # one haft this family does not have
+        lead = WM.entry(family)['objects'][0]['name']
+        haft_clause = f", the first {lead}'s haft {spec['haft']:+.1f} deg from vertical"
+        haft_clause_long = f", the first {lead}'s haft {spec['haft']:+.1f} degrees from vertical"
+    else:
+        haft_clause = f", haft {spec['haft']:+.1f} deg from vertical"
+        haft_clause_long = f", haft {spec['haft']:+.1f} degrees from vertical"
     if compact:
         return (
             f"Limb: {hands}{haft_clause}; "

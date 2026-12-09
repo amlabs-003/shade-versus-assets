@@ -462,12 +462,23 @@ def grip_sentence(fam_id):
     return e["grip"] + "."
 
 
+def multi_grip(fam_id):
+    """True when the two hands hold two objects, so "both hands on the haft" is false about the weapon.
+
+    A chained pair has two grips, one per blade, and a paired-dagger family has a dagger in each hand. Both
+    are two objects with a hand on each, and the shared per-animation stance, which is a two-handed carry on
+    one haft, describes neither. The class is a hand sentence that names a grip the object does not have.
+    """
+    e = entry(fam_id)
+    return bool(e["connector"]) or len(e["objects"]) > 1
+
+
 def hands_clause(fam_id, lead_x, lead_y, rear_x, rear_y):
     """The limb-spec clause for where the hands are, in the terms the weapon actually has.
 
-    A hafted family keeps the forearm-apart-on-the-haft phrasing. A hand-mounted family has no haft, and a
-    chained pair has two grips, so the clause changes rather than the family being described with a haft it
-    does not own.
+    A hafted family keeps the forearm-apart-on-the-haft phrasing. A hand-mounted family has no haft, a
+    chained pair has two grips and a paired family a dagger in each hand, so the clause changes rather than
+    the family being described with one haft it does not own.
     """
     e = entry(fam_id)
     if e["connector"]:
@@ -476,6 +487,10 @@ def hands_clause(fam_id, lead_x, lead_y, rear_x, rear_y):
     if not has_haft(fam_id):
         return (f"lead hand x={lead_x} y={lead_y} inside the gauntlet, rear hand x={rear_x} y={rear_y} "
                 f"free at the side, and no haft anywhere in the frame")
+    if len(e["objects"]) > 1 and rear_x is not None:
+        a, b = e["objects"][0]["name"], e["objects"][1]["name"]
+        return (f"lead hand x={lead_x} y={lead_y} on the first {a}'s grip, rear hand x={rear_x} y={rear_y} "
+                f"on the second {b}'s grip, one in each hand")
     if rear_x is None:
         return f"lead hand x={lead_x} y={lead_y}, one hand only on the haft"
     return f"lead hand x={lead_x} y={lead_y}, rear hand x={rear_x} y={rear_y}, hands a forearm apart on the haft"
