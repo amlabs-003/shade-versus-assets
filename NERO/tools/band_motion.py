@@ -738,6 +738,40 @@ def weapon_occlusion(frame, box, family=None):
     return out
 
 
+PLACEMENT_MAX_ABOVE_HEAD = 0.02     # of figure height: how far the body box top may sit above the
+                                     # head box top before the bands are indexed off the wrong rows.
+                                     # Set from data: on void_spear IDLE the body box top sat 84 px and
+                                     # 92 px above the crown on frames 1 and 2, 7.3 and 8.0 percent of a
+                                     # 1150 px figure, and 0 to 1 px on frames 3 to 6.
+
+
+def placement_defect(frame, box, family=None, name=None):
+    """Refuse a frame whose band box is not on the figure, rather than measuring the wrong rows.
+
+    The head band is the top tenth of the body box. If that box reaches well above the crown, the band
+    is empty sky and shaft on some frames and head on others, and its centroid then steps by hundreds of
+    px on a hold that does not move. That is a placement defect and it is reported as one here, at the
+    frame where it happens, instead of as a 350 px step three stages later.
+    """
+    if box is None:
+        return
+    try:
+        import figure_head as FH
+        hb = FH.find(frame).get("box")
+    except Exception:
+        return
+    if not hb:
+        return
+    fig_h = float(box[3] - box[1] + 1)
+    gap = float(hb[1] - box[1])
+    if gap > PLACEMENT_MAX_ABOVE_HEAD * fig_h:
+        from hand_locator import Refuse
+        raise Refuse(name or "row", box, "body_box_above_head",
+                     "the body box top row %d is %.0f px (%.1f percent of figure height) above the head "
+                     "box top row %d, so the bands are not on the figure"
+                     % (box[1], gap, 100.0 * gap / max(1.0, fig_h), hb[1]))
+
+
 def strip_series_aligned(path, frames, family=None):
     """strip_series_body on registration-aligned frames, plus the shifts and the foot slide.
 
@@ -751,6 +785,7 @@ def strip_series_aligned(path, frames, family=None):
     pairs, boxes, groups, shares = [], [], [], []
     for fr in aligned:
         box, note = frame_body_box(fr, family)
+        placement_defect(fr, box, family, name=path)
         bmask, _ = body_mask(fr, family)
         boxes.append(box)
         pairs.append(frame_series(fr, box, mask=bmask))
