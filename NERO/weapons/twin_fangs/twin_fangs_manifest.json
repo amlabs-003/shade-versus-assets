@@ -1,34 +1,34 @@
 {
-    "weapon_form": "hilt",
-    "hilt": {
-      "near": {
-        "anchor_px": [
-          460.9,
-          791.8
-        ],
-        "tip_px": [
-          961.0,
-          147.0
-        ],
-        "guard_px": 181.0,
-        "blade_width_px": 94.0,
-        "sprite": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png"
-      },
-      "far": {
-        "anchor_px": [
-          197.3,
-          690.9
-        ],
-        "tip_px": [
-          711.0,
-          86.0
-        ],
-        "guard_px": 179.2,
-        "blade_width_px": 96.8,
-        "sprite": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png"
-      },
-      "note": "near is the dagger on the right of the sprite, far the one on the left; both are the same dagger, so either hand may take either. blade_width was measured both perpendicular to the pommel-to-tip chord and against the local blade direction at each station, and the two agree within 3 px, so the curve is not inflating it: these blades are broad."
-    },
+ "weapon_form": "hilt",
+ "hilt": {
+  "near": {
+   "anchor_px": [
+    460.9,
+    791.8
+   ],
+   "tip_px": [
+    961.0,
+    147.0
+   ],
+   "guard_px": 181.0,
+   "blade_width_px": 94.0,
+   "sprite": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png"
+  },
+  "far": {
+   "anchor_px": [
+    197.3,
+    690.9
+   ],
+   "tip_px": [
+    711.0,
+    86.0
+   ],
+   "guard_px": 179.2,
+   "blade_width_px": 96.8,
+   "sprite": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png"
+  },
+  "note": "near is the dagger on the right of the sprite, far the one on the left; both are the same dagger, so either hand may take either. blade_width was measured both perpendicular to the pommel-to-tip chord and against the local blade direction at each station, and the two agree within 3 px, so the curve is not inflating it: these blades are broad."
+ },
  "schema": "nero/weapons-family-fragment/1",
  "family": "twin_fangs",
  "display_name": "TWIN FANGS",
@@ -75,91 +75,93 @@
    "frames": 6,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "WALK",
    "frames": 8,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_WALK_8x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "RUN",
    "frames": 8,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png",
-   "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "status": "delivered",
+   "reason": "drawn earlier and assembled 2026-12-09; the eight keyed frames sit at NERO/weapons/twin_fangs/raw/twin_fangs_RUN_01..08.png",
+   "assembled": "2026-12-09",
+   "instrument_verdict": "PASS MARGINAL: hips 78.3 against a 77.3 limit, inside the measured 3.7 px repeatability floor, floor provisional pending the canonical grid"
   },
   {
    "animation": "BLOCK",
    "frames": 4,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "HIT",
    "frames": 3,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_HIT_3x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "ATTACK_1",
    "frames": 6,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_ATTACK_1_6x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "ATTACK_2",
    "frames": 8,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_ATTACK_2_8x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "SPECIAL_ATTACK",
    "frames": 10,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_SPECIAL_ATTACK_10x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "JUMP",
    "frames": 6,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_JUMP_6x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "FALL",
    "frames": 4,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_FALL_4x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "GET_UP",
    "frames": 5,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_GET_UP_5x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "DEATH",
    "frames": 6,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_DEATH_6x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   },
   {
    "animation": "VICTORY",
    "frames": 6,
    "sheet_path": "anim/twin_fangs/anim_twin_fangs_VICTORY_6x1024_v01.png",
    "status": "planned",
-   "reason": "blocked: the platform image generator hit its daily cap of 210 images (message: 'daily image limit reached (210 per day); resets at the user's local midnight') after the first two rows were generated. The prompt files for every frame exist and the pipeline is proven; generation resumes when the cap resets."
+   "reason": "no raws on disk as of 2026-12-09: the earlier block was the platform daily image cap, and Muse has not delivered this row yet. Prompt files exist for every frame at NERO/prompts/frames/twin_fangs/. The assembly path is ready apart from the conversion measure: family scale 0.8138 and family figure height 988 are both recorded, but crown-to-sole from figure_head lands on a blade on this family because head_box.find returns one weapon and Twin Fangs carries two."
   }
  ],
  "effects": [
@@ -209,7 +211,8 @@
  "notes": [
   "frames are authored on the family master: NERO base form, side view facing +X, 1024x1024, transparent",
   "one animation set per family, reused across the three tiers as the brief requires",
-  "rows are generated per frame from the approved reference plus the family master, then keyed, scaled to 900 px and grounded on y=968"
+  "rows are generated per frame from the approved reference plus the family master, then keyed, scaled to 900 px and grounded on y=968",
+  "2026-12-09 assembly scan: 12 rows to build, 72 frames, no raws delivered; RUN is the only assembled row. The single-weapon finder removes a blade on one frame and the sash on another, so the weapon-removed body mask is not usable for this family, and crown-to-sole from figure_head lands on the second blade (head box on a raised dagger in 6 of 8 RUN frames, weapon_box absent on 4 of 8). See NERO/manifests/drafts/twin_fangs_assembly_scan_2026-12-09.md."
  ],
  "generated": "2026-12-08",
  "tiers_detail": {

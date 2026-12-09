@@ -62,3 +62,40 @@ can be assembled and gated tonight. It does mean the body-height measure needs a
 a conversion factor or a centroid number anyone should trust. That is the next piece of scaffolding,
 and it belongs in the assembler or a family-local measure, not in `hand_locator`, which the instrument
 shares with every other family's verdicts.
+
+## Crown-to-sole from figure_head, tested on the RUN raws (main's instruction)
+
+Main directed that the governing measure is crown-to-sole from `figure_head`, weapon-independent by
+construction, and that it be proved on the RUN raws before it enters any record. It was tested and it
+fails on this family.
+
+`figure_head.find` returns `fig_h` = sole minus crown, with the weapon cut out before the crown is
+read. On the eight RUN raws:
+
+| frame | crown_to_sole | crown | sole | content height (weapon included) | head box ink fraction |
+|---|---|---|---|---|---|
+| 01 | 643 | 318 | 961 | 932 | 1.000 |
+| 02 | 752 | 192 | 944 | 961 | 0.291 |
+| 03 | 852 | 81 | 933 | 1064 | 0.291 |
+| 04 | 645 | 302 | 947 | 938 | 0.986 |
+| 05 | 788 | 193 | 981 | 948 | 0.301 |
+| 06 | 846 | 130 | 976 | 1108 | 0.427 |
+| 07 | 750 | 174 | 924 | 949 | 0.275 |
+| 08 | 824 | 124 | 948 | 1026 | 0.197 |
+
+Crown-to-sole spreads 643 to 852 across one run cycle, a ratio of 1.325. Drawn over the frames, the
+head box lands on a raised dagger in six of the eight (frames 2, 3, 5, 6, 7, 8) and on the forearm in
+frames 1 and 4, where the box is 100 percent ink, which no head box is.
+
+The cause is the same one the body mask hit: `head_box.find` returns at most one weapon box, so on a
+paired family only one blade is cut before the crown is read and the other blade becomes the crown.
+Supporting numbers: the weapon box came back absent on four of the eight frames, and the remaining
+thin component overlaps the returned head box by 3220 to 21168 px on four frames.
+
+Control on a single-weapon family, shadow_blade GET_UP: crown-to-sole 1224, 1343, 1305, 1485, 1282
+across five frames of a rising animation, which is the pose changing rather than the measure, and zero
+blade overlap on every frame. The measure is sound where the figure carries one weapon; the pair is
+what breaks it.
+
+So crown-to-sole is not usable for twin_fangs until the head locator can be told about both blades.
+That is a decision about the shared finder, not a measurement to invent, and it is with main.
