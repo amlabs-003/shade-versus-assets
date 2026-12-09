@@ -64,6 +64,36 @@ comparison is between unlike things and this file says so.
   barbs and the clusters were measured against the reference. It is left in the history rather than
   rewritten, and this file is the correction.
 
+**`NERO/raws/soul_reaper/MASTER/paste_9b21ea3a/01_raw_rgba.png`, draw commit 5fa9dbd8, prompt commit
+9b21ea3a. ACCEPTED by main. Gate only on the cluster count; clean on everything measured here.**
+
+- Passed: frame gate (1600x1600, edge margins 9/117/26/34 px, and the left margin of 9 px is one pixel above
+  the 8 px floor, so this master sits at the edge of the framing rule rather than comfortably inside it),
+  prompt set, handedness (body axis x 730.3, blade glow x 1113 to 1356, 243 px wide, blade on the right).
+- Barbs: main's read and the lane's read both say in proportion, and main accepted the master on that. My
+  own read of the 1:1 blade crop does not separate the crown's long spike, which the block asks for, from the
+  back-edge barbs well enough to put a number on them, so the barb proportion on this master is UNSETTLED by
+  me rather than confirmed. Recording that is the honest state: two reads say in proportion, one lane's read
+  says it cannot tell, and nobody has the tip and root coordinates.
+- Clusters: four on the haft where the block states five. Recorded as the known deviation on an accepted
+  master, not a defect to fix.
+
+**Hair, and what the prompt actually says.** The prompt does describe the hair, twice, in the character
+identity: "spiky black hair with a violet underlayer along the fringe and the outer spikes, reading as spikes
+in silhouette and never as a smooth cap", with "the face in deep shadow under the fringe". The canonical
+reference at `NERO/reference/character/canonical_base_form.png` shows exactly that: spiky black hair with a
+violet underlayer, spikes in silhouette, a violet fringe over a shadowed face, the hair reaching about the
+collar. It is not long flowing hair past the shoulders. The drawing matches the description: a spiky crown
+with a violet fringe over the face. So this is not a prompt failure of the described-wrong kind.
+
+What the prompt never states is the hair's LENGTH, and the drawing's spikes radiate further out than the
+canonical's, which is the part the prompt leaves open. That is a style note, not a tolerance: the frame stage
+has to pin the hair's length and fringe reach, because nothing in the prompt does.
+
+The drawing also carries a metal brow plate across the forehead. Neither the prompt nor the canonical
+reference has one, so it is an ornament the model added on its own. It is small, it does not touch the
+silhouette rules, and it is recorded here rather than treated as a defect.
+
 **`NERO/raws/soul_reaper/MASTER/paste_aa39a3be/01_raw_rgba.png`, draw commit 5ef9dd0d, prompt commit
 aa39a3be. Gate only, not clean.**
 
