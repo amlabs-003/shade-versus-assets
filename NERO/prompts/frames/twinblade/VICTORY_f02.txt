@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Twinblade VICTORY, frame 2 of 6
-Limb spec 4d74ba8df9ca (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 6fa584b21c8b (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block d7880a02c9b1 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
