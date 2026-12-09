@@ -99,3 +99,36 @@ what breaks it.
 
 So crown-to-sole is not usable for twin_fangs until the head locator can be told about both blades.
 That is a decision about the shared finder, not a measurement to invent, and it is with main.
+
+## Second test, after figure_head was given the full weapon set
+
+`figure_head.find` now accepts an optional set of weapon boxes (`weapon=`) and cuts every one of
+them. Empty or "auto" leaves today's behaviour exactly as it was, so no recorded number moves; that
+was checked against a shadow_blade frame before and after the change (same box, same fig_h).
+
+The set is built by `figure_head.weapon_boxes(a, family, passes=2)`, which asks the same finder again
+on the frame with the first weapon removed. On the eight RUN frames it returned one box on frames 1,
+3 and 4 and none at all on frames 2, 5, 6, 7 and 8. No box it returned contains the raised blade, so
+the head box still lands on a blade: checked at full size on frames 2, 3 and 6, the green box sits on
+the dagger in all three.
+
+Spread comparison, as asked:
+- twin_fangs RUN: crown-to-sole 643 to 852, ratio 1.325
+- shadow_blade RUN, single weapon, same animation class: 587 to 829, ratio 1.412
+
+So the paired family's spread is not larger than the single-weapon control's, and the spread alone
+would not have caught the defect. The full-size look caught it.
+
+## The control fails the same test, which is the bigger finding
+
+The shadow_blade control was checked by eye too, and the head box is not on the head there either: on
+shadow_blade RUN frame 2 it sits on the shoulder spikes and on frame 5 on the plate beside the neck; on
+the GET_UP raws it sits on a raised forearm (frame 1) and above the hair (frame 4).
+
+On the rig canvas it lands where it should: IDLE cell 1 gives a 143x129 box at fig_h 756, GET_UP cell 1
+a 125x113 box at fig_h 659, and the master gives a 167x150 box at fig_h 880, which matches the module's
+own calibration note (171x154 on a 901 px figure). The measure locates the head on the 1024 rig canvas
+and does not locate it on the Muse raws, in both families.
+
+That is not the paired-weapon problem this file opened with, and it is not something to fix by tuning
+the constants. It is with main.
