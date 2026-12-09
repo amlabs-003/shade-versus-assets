@@ -56,3 +56,31 @@ tassels are additions.*
 Every addition above is an ornament or a colour, and those are exactly what the drawings dropped on
 2026-12-09. The one exception is war_claws, where the difference is a count, and a count is what
 changes the silhouette rather than the finish.
+
+## soul_reaper, read region by region
+
+Read on 2026-12-09 at 3x to 4x on `w_soul_reaper.jpg`, in the same fixed order the drawings are read
+in, so that every count a block states for this family can be traced to a region.
+
+- **Blade or head.** One long crescent, deep red over black with a brighter red cutting edge along the
+  inner curve and a black upper mass. One star-shaped flash of white-red light at mid-blade, which is
+  the family's glow and not an ornament.
+- **Spine.** A dense row of small backward-swept teeth along the whole top edge, roughly eighteen to
+  twenty of them at this resolution, irregular in size, with three or four longer spikes near the
+  blade root. The teeth are not ten large barbs spaced along the spine.
+- **Crown or socket.** A four-pointed star core in bright red at the blade root, the same star shape
+  the pendants use; one very long thin spike sweeping up and away from it; two crescent counter-blades
+  on the left, one large hook below and one smaller above; several short spikes radiating around the
+  core.
+- **Haft, top to bottom.** Dark red-black shaft carrying five spiked star clusters with glowing red
+  cores, spaced roughly a hand apart down its length, one of them at the butt end.
+- **Ferrule.** The lowest cluster: a spiked star with a red core and a tapering point below it.
+- **Chains.** Five strands hanging from the head, all red-black.
+- **Charms and pendants.** Every pendant is a four-pointed spiked star with a ring link above it and a
+  long tapering spike below. Two are large, on the two long left and centre strands; the rest are
+  small. There is no dagger and no cross on this weapon.
+- **Ribbons.** Crimson, torn, streaming from the head and wound down the shaft between the clusters.
+- **Glow.** Red throughout, with the bright star flash at mid-blade named above.
+
+Where a block for this family disagrees with the list above, the block is the thing to fix and the
+draw is not to be failed for matching the reference.
