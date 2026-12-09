@@ -39,7 +39,7 @@ composer length is read back and must be about 4900 characters, and only then is
 | shadow_blade | VICTORY | 6 of 6 | `NERO/raws/shadow_blade/VICTORY/01..06_raw.webp` and `.png` | drawn from the PROGRESSION prompts |
 
 | soul_reaper | BLOCK | 4 of 4 | `NERO/raws/soul_reaper/BLOCK/01..04_raw.webp` and `.png` | redrawn on the reference method, BLOCK prompts unchanged as the stance test |
-| soul_reaper | VICTORY | 6 of 6 | `NERO/raws/soul_reaper/VICTORY/01..06_raw.webp` and `.png` | redrawn on the reference method with the stance clause (v3); frame 01 prompt-only, 02..06 drawn with 01 attached; the v2 raws at these paths were replaced |
+| soul_reaper | VICTORY | 6 of 6 | `NERO/raws/soul_reaper/VICTORY/01..06_raw.webp` and `.png` | **accepted final at 8373355d**; redrawn on the reference method with the stance clause (v3); frame 01 prompt-only, 02..06 drawn with 01 attached; the v2 raws at these paths were replaced |
 
 Every frame came back 1600x1600, RGB, no alpha channel: the background is white and has to be keyed
 before the frame can be pasted into a strip.
@@ -53,6 +53,14 @@ the same shin. What it did not pin: the stance, which opened wider at frame 3 an
 at frame 4. The canvas held at 1600x1600 across all six, where prompt-only had wandered between square and
 tall portrait. Cost: about 2.2 minutes a frame against 1.5 prompt-only, because the first fill after an
 attachment comes back short (~1100 characters) and has to be cleared and refilled once.
+
+**The stance clause held a stance, once.** soul_reaper VICTORY was redrawn with the stance clause in the
+prompts and accepted final at 8373355d: the scythe travels from a low across-body guard up and over to the
+overhead presentation, the peak is reached by frame 4 and held, nothing drops or lowers the hips, and the
+stance is one wide planted stance from frame 2 onward. Frame 1 is the narrowest of the six and the row
+settles slightly wider than it and stays, which reads as the figure planting as it raises. The clause is
+therefore a real tool for a row that changes pose. It is not the answer for a held row: a held row is one
+drawn frame with the cells derived, per BLOCK_DERIVATION.md.
 
 **The reference and the prompt do different jobs.** The A/B test showed the attached reference holds who
 the character is. This row showed it does not hold where the feet are: with a big change of pose the
