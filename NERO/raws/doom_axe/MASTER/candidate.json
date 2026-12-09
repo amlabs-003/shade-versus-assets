@@ -1,0 +1,15 @@
+{
+ "family": "doom_axe",
+ "kind": "family_master_candidate",
+ "status": "not promoted",
+ "taken_at": "2026-12-09",
+ "candidate": "NERO/raws/doom_axe/MASTER/candidate_01_axe_head_occluded.png",
+ "source_raw": {
+  "path": "NERO/raws/doom_axe/MASTER/01_raw.webp",
+  "sha256_webp": "3b5aa6c81199adf228817cf204744df66c85874532bda21457abd856294b5b0a"
+ },
+ "drawn_from": "NERO/prompts/weapon_showcase/doom_axe_t1.txt with NERO/raws/doom_axe/IDLE_v01/base/01_base_raw.png attached as the identity reference",
+ "defect": "the axe is carried head-down in front of the body and the crescent head sits against the chest, so the weapon silhouette is occluded and unreadable. The showcase prompt asks for the whole weapon visible from butt to tip and this does not deliver it. A master is copied into every cell of every row derived from it, so this was not promoted to NERO/weapons/doom_axe/master_doom_axe.png.",
+ "second_attempt": "a second send of the same prompt came back with edit suggestions rather than a new image; no second drawing exists",
+ "placement_if_promoted": "body height 805 px, body bottom on the 968 baseline, centred at 512, 1024 RGBA"
+}
