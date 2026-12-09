@@ -877,6 +877,24 @@ who finds the block saying five knows something moved without being recorded.
 
 Where it applies it is written where the count lives, in the block's own count list, not only here.
 
+## A sheet can pass every gate and still come back on a look
+
+The twinblade master of 2026-12-09 passed the fit, the component count, the gate's margins and figure share, and
+the prompt set, with the whole chain drawn continuous and inside the frame. The user looked at it and said the
+chain was too long. So it is being redrawn, and the accepted sheet is superseded rather than final.
+
+That is a different kind of entry from every other one in this tree, and it is worth being explicit about, because
+the tools here measure what can be measured and a look is not one of them. A proportion that reads wrong to the
+person the library is for is a real defect even when every number passes, and the record has to say so in those
+terms: accepted, then superseded on the user's eye, not a defect list and not a failed master.
+
+Two things follow. The record of the superseded sheet stays in the tree, because the acceptance and the look are
+both part of what happened. And the thing the eye caught gets a clause with a number in it before the redraw, so
+the next draw is not asked to guess a proportion: the twinblade block gains a chain length clause, and its number
+comes from a measure defined on the reference rather than from an impression. An automatic chain-span measure that
+returns 0.42 of the blade's column height while the eye says 1.7 blade lengths is not a measure yet; it is the
+reason the clause's definition is written down before its number is used.
+
 ## A rule that names its own exemptions and prints them every run cannot quietly grow a third one
 
 The same idea arrived twice in one afternoon from two different problems, so it is written once here.

@@ -83,5 +83,14 @@
   "block": "NERO/docs/weapon_blocks/twinblade.md",
   "read": "NERO/docs/MASTER_READS.md, 'Region read: twinblade weapon master draw 2'",
   "fit_tool": "NERO/tools/prep_weapon_master.py"
+ },
+ "supersession": {
+  "state": "accepted, then superseded on the user's eye rather than on a check",
+  "when": "2026-12-09, 4:37 pm: main relayed the user's own note after he saw the sheet",
+  "what_he_said": "the chain is too long. It should span about one blade length, not the roughly 1.7 blade lengths this sheet spans, and it should hang slack rather than taut. That also pulls the canvas back toward the square shape the other masters have, which was only wide because the chain was",
+  "why_this_entry_reads_differently": "every gate this family has passed: the fit, the component count, the gate's margins and figure share, the prompt set, and the whole chain drawn continuous and inside the frame. A sheet can pass all of them and still come back on a look, because the look is the one check no tool in this tree makes. So this is not a defect list and the master is not failed: the drawing is what the user asked for less of, and the record says so in those terms",
+  "what_stands": "everything else here stands as measured: the components, the fit at 1024x512, the one-pixel refusal that produced the fit change, and the both-ends deviation on the star end weights. The redraw is about the chain's proportion and nothing else",
+  "what_happens_next": "the family is redrawn with a chain about one blade length long and hanging slack. When that sheet lands, this master is replaced as the slot's frame, this record stays in the tree as the record of the first master, and the block gains a chain length clause with a number in it so the next draw is not asked to guess a proportion",
+  "the_clause_owes_a_defined_measure": "the number in that clause has to come from a measure defined on the reference, not from an impression. My first automatic attempt at a chain-span measure on this master returned 0.42 of the taller blade's column height, which does not agree with the 1.7 blade lengths main quotes, so the measure is not settled yet: the chain's endpoints are the two grip attachment points, and the blade's length is the kama's own longest extent. It gets defined on w_twinblade_chained_blades.jpg before it is used on a draw"
  }
 }
