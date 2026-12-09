@@ -19,12 +19,13 @@ Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper
 - One scythe, whole, on a plain light ground, no figure and no aura.
 - **Blade**: a single deep curve sweeping right and down to a fine point, black at the spine with red
   veining across the face, and a bright red to crimson gradient along the cutting edge.
-- **Spine** (REFERENCE_READS.md 83022e54, "Spine"): a dense irregular row of small backward-swept teeth
-  along the whole top edge, about eighteen to twenty at 3x, with three or four longer spikes near the
-  blade root. The long ones are at the root and the small ones run on toward the tip. Count status: the
-  eighteen to twenty is the read's estimate at 3x and is approximate; I looked at the crop and it is
-  consistent with a dense row but I did not count teeth one by one. UNMEASURED beyond "dense, irregular,
-  more than ten, long ones at the root".
+- **Spine** (REFERENCE_READS.md, "soul_reaper spine, corrected 2026-12-09"; supersedes the "Spine" entry
+  at 83022e54): sparse long thin backward-swept barbs of clearly varying length along the top edge, larger
+  ones with smaller ones between them, unevenly spaced, with smooth stretches of bare edge between them.
+  The largest sit near the blade root, and a group of long thin barbs radiates around the white specular
+  star flash at mid-blade. This is an irregular feature: it carries a description and a negative, and no
+  count. The earlier "eighteen to twenty small teeth" was a summary of that variation and the fifth block
+  test drew it as an even comb, which is the defect this block now forbids.
 - **Crown** (read, "Crown or socket"): a four-pointed bright red star core at the blade root, the same star
   shape the pendants use; one very long thin spike sweeping up and away from it; two crescent
   counter-blades, both on the left of the socket, one large hook below and one smaller above it;
@@ -49,10 +50,11 @@ Tested against a drawing on 2026-12-09: `NERO/docs/BLOCK_TEST_RESULT_soul_reaper
 Construction:
 
 > a long-handled scythe: one deep single-curved blade tapering to a fine point, black at the spine with
-> red veining across the face and a bright red cutting edge along the inner curve; a dense irregular row
-> of small backward-swept teeth along the whole top edge, about eighteen to twenty, with three or four
-> longer spikes near the blade root, the long ones at the root and the small ones running on toward the
-> tip; at the blade root a four-pointed bright red star core, the same star the pendants use, with one very
+> red veining across the face and a bright red cutting edge along the inner curve; a top edge carrying
+> sparse long thin backward-swept barbs of clearly varying length, larger ones with smaller ones between
+> them, unevenly spaced with smooth stretches of bare edge between them, the largest near the blade root
+> and a group of long thin barbs radiating around the white specular star flash at mid-blade, and never an
+> even comb of evenly spaced teeth of similar size; at the blade root a four-pointed bright red star core, the same star the pendants use, with one very
 > long thin spike sweeping up and away from it, several short spikes round the core, and two crescent
 > counter-blades both on the left of the socket, one large hook below and one smaller hook above it; five
 > thin dark chain strands hanging from the crown, every pendant a four-pointed spiked star with a ring
@@ -63,11 +65,13 @@ Construction:
 > tapering point below it as the ferrule, the crimson ribbons wrapping the haft between them; no gold,
 > bronze or cream veining or etching anywhere on it
 
-Provenance, each count to its line in REFERENCE_READS.md (83022e54): teeth and longer spikes, "Spine";
+Provenance, each count to its line in REFERENCE_READS.md (83022e54): barbs (no count, irregular),
+"soul_reaper spine, corrected 2026-12-09";
 star core, long spike, crescents, short spikes, "Crown or socket"; five clusters and the lowest as ferrule,
 "Haft" and "Ferrule"; five strands, "Chains"; star pendants, two large, no dagger or cross, "Charms and
-pendants"; ribbons, "Ribbons". Soft: the tooth count, the number of short crown spikes, the cluster count
-(four to five below the crown by my own count, five by the read) and the strand count by one.
+pendants"; ribbons, "Ribbons". Soft: the number of short crown spikes and the strand count by one. The haft star
+clusters are counted at five (four along the haft, one at the butt) in "soul_reaper haft star clusters,
+fifth draw". The spine carries no count by design.
 
 Colour and glow:
 
@@ -76,16 +80,17 @@ Colour and glow:
 > as small specular star sparkles on the blade face and the crown. There is no violet, no purple, no
 > gold, no white metal rim, no aura, no background and no cast light.
 
-Ornament vocabulary, allowed: backward-swept spine barbs, long thin crown spikes, two crescent
+Ornament vocabulary, allowed: sparse backward-swept spine barbs of varying length, long thin crown spikes, two crescent
 counter-blades at the crown, star-shaped gems at crown and butt, five hanging chains ending in four-pointed spiked star pendants, torn crimson ribbons that begin at the crown and wrap the haft, spiked star clusters with glowing red
 centres along the haft.
 
-Ornament vocabulary, forbidden: gold fracture lines on the weapon, gold etching, violet light or void
-slits, gems other than the red star, clean symmetrical cloth, a second blade or a second weapon.
+Ornament vocabulary, forbidden: an even comb or a regular saw edge on the spine, evenly spaced teeth of
+similar size, gold fracture lines on the weapon, gold etching, violet light or void slits, gems other than
+the red star, clean symmetrical cloth, a second blade or a second weapon.
 
 Tier progression, on the `w_shadow_blade.jpg` model (same core construction, growing mass and detail,
 restrained effect escalation). The ladder escalates finish and ornament density only: at every tier it is
-one scythe with the construction above, the same barb span, the same crown spikes and counter-blades and
+one scythe with the construction above, the same barb run, the same crown spikes and counter-blades and
 the same five chain strands, and the plainer wording at tier 1 describes that same weapon carrying less ornament,
 never a weapon with fewer parts:
 
@@ -93,7 +98,7 @@ never a weapon with fewer parts:
   ribbons, no sparkle.
 - **tier 2**: reinforced crown with a red core gem, barbs along the spine, five chain strands with the star pendants and
   longer crimson ribbons.
-- **tier 3**: heavy spiked crown, dense spine barbs, red veining across the blade face, ribbons wrapping
+- **tier 3**: heavy spiked crown, the same sparse varying-length spine barbs, red veining across the blade face, ribbons wrapping
   the haft, spiked star ferrule, restrained red motes at the edge and no aura.
 
 ## Constraints that belong in the same block

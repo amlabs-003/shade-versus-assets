@@ -82,9 +82,10 @@ FAMILIES = {
         glow="red",
         grip="both hands on the haft, a forearm apart",
         finish=("a black scythe blade with red veining and a bright red cutting edge along the inner curve, "
-                "a dense irregular row of small backward-swept teeth along the whole top edge, about eighteen "
-                "to twenty of them, with three or four longer spikes near the blade root, the long ones at "
-                "the root and the small teeth running on toward the tip, "
+                "a top edge carrying sparse long thin backward-swept barbs of clearly varying length, "
+                "larger ones with smaller ones between them, unevenly spaced with smooth stretches of bare "
+                "edge between them, the largest near the blade root and a group of long thin barbs "
+                "radiating around the white specular star flash at mid-blade, "
                 "a four-pointed bright red star core at the blade root, the same star the pendants use, "
                 "one very long thin spike sweeping up and away from it, several short spikes round the core, "
                 "and two crescent counter-blades both on the left of the socket, one large hook below and "
@@ -101,7 +102,9 @@ FAMILIES = {
                 "tapering point below it as the ferrule, the crimson ribbons wrapping the haft between "
                 "them, with no gold, bronze or cream veining or etching on it"),
         identity="one deep-curved scythe with a barbed spine, chains and crimson ribbons",
-        negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade"],
+        negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade",
+                   "an even comb of evenly spaced teeth of similar size", "a dense row of small teeth",
+                   "a regular saw edge"],
     ),
     "war_hammer": dict(
         objects=[dict(name="hammer", mount="haft", hands=2)],
