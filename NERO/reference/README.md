@@ -76,3 +76,17 @@ This is the only canonical character image. It is a cutout on purpose: the armou
 effects that would leak into a master draw exactly the way an attached weapon reference leaked its
 framing into the doom_axe draw. Attach this file, never a showcase render, and never a master with a
 weapon in it.
+
+## The full-body canonical, attempted and not produced
+
+Main asked for a full-body canonical derived by masking the weapon out with `band_motion.body_mask`.
+Attempted on 2026-12-09 on five approved masters and it does not work with this instrument: the mask
+removed 0.9 % of the opaque pixels on war_hammer, 0.7 % on shadow_blade, 1.2 % on doom_axe, 1.5 % on
+twin_fangs and 0.9 % on the first soul_reaper block test, and the rendered result still shows the whole
+weapon, hammer head and haft included. That is the same weapon-finder defect recorded for the finish
+gate: on this art the weapon is fused into the body, so a component-based finder returns fragments
+rather than the weapon.
+
+So the crop, `canonical_base_form.png`, is the canonical character image for now, as the fallback main
+named. A full-body canonical needs a weapon mask someone stands behind, drawn by hand on one approved
+master, not a finder's pick; that is its own piece of work.
