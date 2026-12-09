@@ -1,16 +1,16 @@
 {
   "family": "soul_reaper",
-  "raw": "NERO/raws/soul_reaper/MASTER/pair_noattach/01_raw.png",
+  "raw": "NERO/raws/soul_reaper/MASTER/pair_session3/01_raw.png",
   "master": "NERO/weapons/soul_reaper/master_soul_reaper.png",
-  "scale": 0.59936,
-  "body_height_px": 722,
+  "scale": 0.58647,
+  "body_height_px": 751,
   "convention_body_height_px": 804,
   "margin_required_px": 24,
   "margins": {
-    "left": 174,
-    "right": 273,
-    "top": 33,
+    "left": 189,
+    "right": 51,
+    "top": 31,
     "bottom": 55
   },
-  "fit": "scaled down from the 804 px convention (scale 0.66624) to body height 722 px to keep the whole weapon with 24 px margin"
+  "fit": "scaled down from the 804 px convention (scale 0.61367) to body height 751 px to keep the whole weapon with 24 px margin"
 }

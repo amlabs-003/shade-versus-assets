@@ -1,0 +1,16 @@
+{
+ "family": "soul_reaper",
+ "kind": "attachment_pair_test_draw3",
+ "status": "Third draw of the attachment question: fresh browser session, new lease, same prompt at e5e87192 (8835 characters, sha c851519d), nothing attached, one send. FAILED on the alpha box: the raw subject box runs to y 0 and y 1599 of 1600, so the drawing touches the top and bottom edges and is clipped. The fit then scaled it to margins 189/51/31/55 and the gate passes, which is exactly the case the alpha box stop exists for: the gate is not the stop, the raw is.",
+ "taken_at": "2026-12-09",
+ "raw": {
+  "path": "NERO/raws/soul_reaper/MASTER/pair_session3/01_raw.webp",
+  "sha": "0c110b11aa9081a0cad25260c272358473277735f30347926a9a039e91b24523"
+ },
+ "master": "NERO/weapons/soul_reaper/master_soul_reaper_session3.png",
+ "raw_margins": "L247 R232 T0 B0 on the 1600 canvas",
+ "attachment": "nothing attached, fresh session, one send",
+ "spine_read": "sparse long thin barbs of varying length, unevenly spaced with bare stretches, no comb",
+ "handedness": "blade sweeps right with the two crescent counter-blades left of the socket, the same as the unattached draw of the earlier session and the opposite of the attached one",
+ "character": "same character as the other two on hair, shadowed face, pauldron spikes and gold fracture lines"
+}
