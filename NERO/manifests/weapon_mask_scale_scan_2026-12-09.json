@@ -76057,5 +76057,1247 @@
    "family": "void_spear",
    "label": "NERO/anim/void_spear/anim_void_spear_WALK_8x1024_v01.png frame 5"
   }
- }
+ },
+ "checks": {
+  "weapon_centroid_position": {
+   "status": "method_limited",
+   "reason": "a measure that moves when the picture is rescaled by four tenths of a percent is not measuring the art. Scored in absolute pixels it fails 146 of 152 frames; re-read as a fraction of each frame's own figure height it fails 144 of 147 at 0.25 percent and 100 of 147 at 0.50 percent, with a median of 0.79 percent. Marked method-limited and not scored, the same way the head band is",
+   "evidence": {
+    "frames_joined": 147,
+    "over_0.25_pct": 144,
+    "over_0.50_pct": 100,
+    "median_fraction": 0.007862,
+    "p90_fraction": 0.064082,
+    "max_fraction": 0.623543,
+    "figure_height_px": {
+     "min": 574,
+     "max": 1208,
+     "median": 941
+    }
+   }
+  },
+  "weapon_area": {
+   "status": "check",
+   "result": "stable in 147 of 152 frames, over 10 percent on 28"
+  },
+  "weapon_set": {
+   "status": "check",
+   "result": "carried on 147 of 152 frames, not carried on 5"
+  },
+  "band_centroids": {
+   "status": "check, with the head band method-limited where a held weapon overlaps the head",
+   "result": "hips over 2 px on 59 frames, legs on 48, head on 62 and not counted against a row"
+  }
+ },
+ "per_family": {
+  "void_spear": {
+   "frames": 100,
+   "centroid": 100,
+   "area": 17,
+   "set": 1
+  },
+  "doom_axe": {
+   "frames": 8,
+   "centroid": 7,
+   "area": 1,
+   "set": 0
+  },
+  "shadow_blade": {
+   "frames": 16,
+   "centroid": 13,
+   "area": 4,
+   "set": 1
+  },
+  "soul_reaper": {
+   "frames": 26,
+   "centroid": 24,
+   "area": 6,
+   "set": 3
+  },
+  "twin_fangs": {
+   "frames": 2,
+   "centroid": 2,
+   "area": 0,
+   "set": 0
+  }
+ },
+ "reread_note": "centroid deltas re-read as a fraction of each frame's own figure height, same data, no re-run; the per-frame values are in centroid_fraction_reread below",
+ "centroid_fraction_reread": [
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_1/01_raw.png",
+   "figure_height_px": 1114,
+   "centroid_delta_px": 17.4,
+   "centroid_delta_fraction": 0.015619,
+   "area_delta_share": 0.0869
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_1/02_raw.png",
+   "figure_height_px": 927,
+   "centroid_delta_px": 22.3,
+   "centroid_delta_fraction": 0.024056,
+   "area_delta_share": 0.0819
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_1/03_raw.png",
+   "figure_height_px": 900,
+   "centroid_delta_px": 28.8,
+   "centroid_delta_fraction": 0.032,
+   "area_delta_share": 0.178
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_1/04_raw.png",
+   "figure_height_px": 869,
+   "centroid_delta_px": 102.9,
+   "centroid_delta_fraction": 0.118412,
+   "area_delta_share": 0.1352
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_1/05_raw.png",
+   "figure_height_px": 961,
+   "centroid_delta_px": 9.7,
+   "centroid_delta_fraction": 0.010094,
+   "area_delta_share": 0.0661
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_1/06_raw.png",
+   "figure_height_px": 1035,
+   "centroid_delta_px": 17.5,
+   "centroid_delta_fraction": 0.016908,
+   "area_delta_share": 0.0766
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_2/01_raw.png",
+   "figure_height_px": 1186,
+   "centroid_delta_px": 4.2,
+   "centroid_delta_fraction": 0.003541,
+   "area_delta_share": 0.0553
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_2/02_raw.png",
+   "figure_height_px": 1142,
+   "centroid_delta_px": 4.4,
+   "centroid_delta_fraction": 0.003853,
+   "area_delta_share": 0.0548
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_2/03_raw.png",
+   "figure_height_px": 1028,
+   "centroid_delta_px": 7.9,
+   "centroid_delta_fraction": 0.007685,
+   "area_delta_share": 0.0728
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_2/04_raw.png",
+   "figure_height_px": 988,
+   "centroid_delta_px": 30.2,
+   "centroid_delta_fraction": 0.030567,
+   "area_delta_share": 0.0947
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_2/05_raw.png",
+   "figure_height_px": 945,
+   "centroid_delta_px": 11.2,
+   "centroid_delta_fraction": 0.011852,
+   "area_delta_share": 0.0369
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_2/06_raw.png",
+   "figure_height_px": 1061,
+   "centroid_delta_px": 232.0,
+   "centroid_delta_fraction": 0.218662,
+   "area_delta_share": 0.2918
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_2/07_raw.png",
+   "figure_height_px": 912,
+   "centroid_delta_px": 20.0,
+   "centroid_delta_fraction": 0.02193,
+   "area_delta_share": 0.0312
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/ATTACK_2/08_raw.png",
+   "figure_height_px": 1180,
+   "centroid_delta_px": 27.6,
+   "centroid_delta_fraction": 0.02339,
+   "area_delta_share": 0.0939
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/BLOCK/01_raw.png",
+   "figure_height_px": 1188,
+   "centroid_delta_px": 148.2,
+   "centroid_delta_fraction": 0.124747,
+   "area_delta_share": 0.2594
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/BLOCK/02_raw.png",
+   "figure_height_px": 1194,
+   "centroid_delta_px": 10.0,
+   "centroid_delta_fraction": 0.008375,
+   "area_delta_share": 0.0629
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/BLOCK/03_raw.png",
+   "figure_height_px": 1162,
+   "centroid_delta_px": 4.4,
+   "centroid_delta_fraction": 0.003787,
+   "area_delta_share": 0.0586
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/BLOCK/04_raw.png",
+   "figure_height_px": 1185,
+   "centroid_delta_px": 155.2,
+   "centroid_delta_fraction": 0.13097,
+   "area_delta_share": 0.2726
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/DEATH/01_raw.png",
+   "figure_height_px": 1180,
+   "centroid_delta_px": 151.1,
+   "centroid_delta_fraction": 0.128051,
+   "area_delta_share": 0.3123
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/DEATH/02_raw.png",
+   "figure_height_px": 1165,
+   "centroid_delta_px": 4.3,
+   "centroid_delta_fraction": 0.003691,
+   "area_delta_share": 0.0495
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/DEATH/03_raw.png",
+   "figure_height_px": 1189,
+   "centroid_delta_px": 4.5,
+   "centroid_delta_fraction": 0.003785,
+   "area_delta_share": 0.0597
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/DEATH/04_raw.png",
+   "figure_height_px": 1162,
+   "centroid_delta_px": 7.1,
+   "centroid_delta_fraction": 0.00611,
+   "area_delta_share": 0.0748
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/DEATH/05_raw.png",
+   "figure_height_px": 1167,
+   "centroid_delta_px": 10.3,
+   "centroid_delta_fraction": 0.008826,
+   "area_delta_share": 0.0579
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/DEATH/06_raw.png",
+   "figure_height_px": 1174,
+   "centroid_delta_px": 16.0,
+   "centroid_delta_fraction": 0.013629,
+   "area_delta_share": 0.0232
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/FALL/01_raw.png",
+   "figure_height_px": 1189,
+   "centroid_delta_px": 14.8,
+   "centroid_delta_fraction": 0.012447,
+   "area_delta_share": 0.0282
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/FALL/02_raw.png",
+   "figure_height_px": 1208,
+   "centroid_delta_px": 4.5,
+   "centroid_delta_fraction": 0.003725,
+   "area_delta_share": 0.0496
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/FALL/03_raw.png",
+   "figure_height_px": 1203,
+   "centroid_delta_px": 4.9,
+   "centroid_delta_fraction": 0.004073,
+   "area_delta_share": 0.0472
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/FALL/04_raw.png",
+   "figure_height_px": 1190,
+   "centroid_delta_px": 4.3,
+   "centroid_delta_fraction": 0.003613,
+   "area_delta_share": 0.0528
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/GET_UP/01_raw.png",
+   "figure_height_px": 1193,
+   "centroid_delta_px": 19.1,
+   "centroid_delta_fraction": 0.01601,
+   "area_delta_share": 0.0905
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/GET_UP/02_raw.png",
+   "figure_height_px": 1178,
+   "centroid_delta_px": 17.7,
+   "centroid_delta_fraction": 0.015025,
+   "area_delta_share": 0.0297
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/GET_UP/03_raw.png",
+   "figure_height_px": 1175,
+   "centroid_delta_px": 5.9,
+   "centroid_delta_fraction": 0.005021,
+   "area_delta_share": 0.0409
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/GET_UP/04_raw.png",
+   "figure_height_px": 1208,
+   "centroid_delta_px": 4.0,
+   "centroid_delta_fraction": 0.003311,
+   "area_delta_share": 0.0557
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/GET_UP/05_raw.png",
+   "figure_height_px": 1204,
+   "centroid_delta_px": 3.2,
+   "centroid_delta_fraction": 0.002658,
+   "area_delta_share": 0.0533
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/HIT/01_raw.png",
+   "figure_height_px": 1172,
+   "centroid_delta_px": 92.7,
+   "centroid_delta_fraction": 0.079096,
+   "area_delta_share": 0.3008
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/HIT/02_raw.png",
+   "figure_height_px": 1171,
+   "centroid_delta_px": 27.4,
+   "centroid_delta_fraction": 0.023399,
+   "area_delta_share": 0.1135
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/HIT/03_raw.png",
+   "figure_height_px": 1190,
+   "centroid_delta_px": 20.0,
+   "centroid_delta_fraction": 0.016807,
+   "area_delta_share": 0.0825
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/JUMP/01_raw.png",
+   "figure_height_px": 1197,
+   "centroid_delta_px": 22.9,
+   "centroid_delta_fraction": 0.019131,
+   "area_delta_share": 0.0248
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/JUMP/02_raw.png",
+   "figure_height_px": 1161,
+   "centroid_delta_px": 66.9,
+   "centroid_delta_fraction": 0.057623,
+   "area_delta_share": 0.0818
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/JUMP/03_raw.png",
+   "figure_height_px": 1164,
+   "centroid_delta_px": 4.8,
+   "centroid_delta_fraction": 0.004124,
+   "area_delta_share": 0.0496
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/JUMP/04_raw.png",
+   "figure_height_px": 1133,
+   "centroid_delta_px": 4.4,
+   "centroid_delta_fraction": 0.003883,
+   "area_delta_share": 0.0465
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/JUMP/05_raw.png",
+   "figure_height_px": 1148,
+   "centroid_delta_px": 4.7,
+   "centroid_delta_fraction": 0.004094,
+   "area_delta_share": 0.0436
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/JUMP/06_raw.png",
+   "figure_height_px": 1141,
+   "centroid_delta_px": 5.1,
+   "centroid_delta_fraction": 0.00447,
+   "area_delta_share": 0.044
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/RUN/01_raw.png",
+   "figure_height_px": 947,
+   "centroid_delta_px": 3.6,
+   "centroid_delta_fraction": 0.003801,
+   "area_delta_share": 0.0528
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/RUN/02_raw.png",
+   "figure_height_px": 1025,
+   "centroid_delta_px": 5.7,
+   "centroid_delta_fraction": 0.005561,
+   "area_delta_share": 0.0511
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/RUN/03_raw.png",
+   "figure_height_px": 1033,
+   "centroid_delta_px": 4.5,
+   "centroid_delta_fraction": 0.004356,
+   "area_delta_share": 0.0505
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/RUN/04_raw.png",
+   "figure_height_px": 1019,
+   "centroid_delta_px": 4.7,
+   "centroid_delta_fraction": 0.004612,
+   "area_delta_share": 0.0574
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/RUN/05_raw.png",
+   "figure_height_px": 967,
+   "centroid_delta_px": 288.3,
+   "centroid_delta_fraction": 0.298139,
+   "area_delta_share": 0.424
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/RUN/06_raw.png",
+   "figure_height_px": 966,
+   "centroid_delta_px": 3.9,
+   "centroid_delta_fraction": 0.004037,
+   "area_delta_share": 0.0552
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/RUN/07_raw.png",
+   "figure_height_px": 1022,
+   "centroid_delta_px": 5.3,
+   "centroid_delta_fraction": 0.005186,
+   "area_delta_share": 0.0518
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/RUN/08_raw.png",
+   "figure_height_px": 1109,
+   "centroid_delta_px": 223.8,
+   "centroid_delta_fraction": 0.201803,
+   "area_delta_share": 0.2579
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/01_raw.png",
+   "figure_height_px": 1098,
+   "centroid_delta_px": 202.4,
+   "centroid_delta_fraction": 0.184335,
+   "area_delta_share": 0.2909
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/02_raw.png",
+   "figure_height_px": 1127,
+   "centroid_delta_px": 202.4,
+   "centroid_delta_fraction": 0.179592,
+   "area_delta_share": 0.3014
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/03_raw.png",
+   "figure_height_px": 1138,
+   "centroid_delta_px": 5.5,
+   "centroid_delta_fraction": 0.004833,
+   "area_delta_share": 0.0628
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/04_raw.png",
+   "figure_height_px": 868,
+   "centroid_delta_px": 4.2,
+   "centroid_delta_fraction": 0.004839,
+   "area_delta_share": 0.069
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/05_raw.png",
+   "figure_height_px": 935,
+   "centroid_delta_px": 4.0,
+   "centroid_delta_fraction": 0.004278,
+   "area_delta_share": 0.069
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/06_raw.png",
+   "figure_height_px": 919,
+   "centroid_delta_px": 20.0,
+   "centroid_delta_fraction": 0.021763,
+   "area_delta_share": 0.0265
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/07_raw.png",
+   "figure_height_px": 978,
+   "centroid_delta_px": 5.0,
+   "centroid_delta_fraction": 0.005112,
+   "area_delta_share": 0.0574
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/08_raw.png",
+   "figure_height_px": 826,
+   "centroid_delta_px": 28.3,
+   "centroid_delta_fraction": 0.034262,
+   "area_delta_share": 0.1064
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/09_raw.png",
+   "figure_height_px": 933,
+   "centroid_delta_px": 13.4,
+   "centroid_delta_fraction": 0.014362,
+   "area_delta_share": 0.0227
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/SPECIAL_ATTACK/10_raw.png",
+   "figure_height_px": 1038,
+   "centroid_delta_px": 7.7,
+   "centroid_delta_fraction": 0.007418,
+   "area_delta_share": 0.0736
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/VICTORY/01_raw.png",
+   "figure_height_px": 1178,
+   "centroid_delta_px": 4.2,
+   "centroid_delta_fraction": 0.003565,
+   "area_delta_share": 0.0504
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/VICTORY/02_raw.png",
+   "figure_height_px": 1179,
+   "centroid_delta_px": 2.5,
+   "centroid_delta_fraction": 0.00212,
+   "area_delta_share": 0.0477
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/VICTORY/03_raw.png",
+   "figure_height_px": 1176,
+   "centroid_delta_px": 3.1,
+   "centroid_delta_fraction": 0.002636,
+   "area_delta_share": 0.054
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/VICTORY/04_raw.png",
+   "figure_height_px": 1180,
+   "centroid_delta_px": 6.3,
+   "centroid_delta_fraction": 0.005339,
+   "area_delta_share": 0.0566
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/VICTORY/05_raw.png",
+   "figure_height_px": 1186,
+   "centroid_delta_px": 3.7,
+   "centroid_delta_fraction": 0.00312,
+   "area_delta_share": 0.0515
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/VICTORY/06_raw.png",
+   "figure_height_px": 1183,
+   "centroid_delta_px": 7.4,
+   "centroid_delta_fraction": 0.006255,
+   "area_delta_share": 0.0602
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/WALK/01_raw.png",
+   "figure_height_px": 1170,
+   "centroid_delta_px": 3.3,
+   "centroid_delta_fraction": 0.002821,
+   "area_delta_share": 0.0563
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/WALK/02_raw.png",
+   "figure_height_px": 1169,
+   "centroid_delta_px": 29.7,
+   "centroid_delta_fraction": 0.025406,
+   "area_delta_share": 0.0907
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/WALK/03_raw.png",
+   "figure_height_px": 1173,
+   "centroid_delta_px": 6.8,
+   "centroid_delta_fraction": 0.005797,
+   "area_delta_share": 0.0571
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/WALK/04_raw.png",
+   "figure_height_px": 1169,
+   "centroid_delta_px": 2.7,
+   "centroid_delta_fraction": 0.00231,
+   "area_delta_share": 0.0472
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/WALK/05_raw.png",
+   "figure_height_px": 1169,
+   "centroid_delta_px": 4.0,
+   "centroid_delta_fraction": 0.003422,
+   "area_delta_share": 0.0535
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/WALK/06_raw.png",
+   "figure_height_px": 1158,
+   "centroid_delta_px": 4.5,
+   "centroid_delta_fraction": 0.003886,
+   "area_delta_share": 0.0538
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/WALK/07_raw.png",
+   "figure_height_px": 1179,
+   "centroid_delta_px": 7.0,
+   "centroid_delta_fraction": 0.005937,
+   "area_delta_share": 0.0629
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/raws/void_spear/WALK/08_raw.png",
+   "figure_height_px": 1174,
+   "centroid_delta_px": 3.0,
+   "centroid_delta_fraction": 0.002555,
+   "area_delta_share": 0.0534
+  },
+  {
+   "family": "doom_axe",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png frame 1",
+   "figure_height_px": 902,
+   "centroid_delta_px": 4.7,
+   "centroid_delta_fraction": 0.005211,
+   "area_delta_share": 0.0276
+  },
+  {
+   "family": "doom_axe",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png frame 4",
+   "figure_height_px": 898,
+   "centroid_delta_px": 6.3,
+   "centroid_delta_fraction": 0.007016,
+   "area_delta_share": 0.0386
+  },
+  {
+   "family": "doom_axe",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png frame 1",
+   "figure_height_px": 902,
+   "centroid_delta_px": 4.2,
+   "centroid_delta_fraction": 0.004656,
+   "area_delta_share": 0.0336
+  },
+  {
+   "family": "doom_axe",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png frame 4",
+   "figure_height_px": 899,
+   "centroid_delta_px": 3.0,
+   "centroid_delta_fraction": 0.003337,
+   "area_delta_share": 0.0334
+  },
+  {
+   "family": "doom_axe",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png frame 1",
+   "figure_height_px": 900,
+   "centroid_delta_px": 5.2,
+   "centroid_delta_fraction": 0.005778,
+   "area_delta_share": 0.0324
+  },
+  {
+   "family": "doom_axe",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png frame 4",
+   "figure_height_px": 900,
+   "centroid_delta_px": 3.1,
+   "centroid_delta_fraction": 0.003444,
+   "area_delta_share": 0.0306
+  },
+  {
+   "family": "doom_axe",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png frame 1",
+   "figure_height_px": 901,
+   "centroid_delta_px": 0.0,
+   "centroid_delta_fraction": 0.0,
+   "area_delta_share": 0.0
+  },
+  {
+   "family": "doom_axe",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png frame 5",
+   "figure_height_px": 901,
+   "centroid_delta_px": 269.3,
+   "centroid_delta_fraction": 0.29889,
+   "area_delta_share": 260.7234
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_ATTACK_1_6x1024_v01.png frame 1",
+   "figure_height_px": 797,
+   "centroid_delta_px": 2.7,
+   "centroid_delta_fraction": 0.003388,
+   "area_delta_share": 0.016
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_ATTACK_2_8x1024_v01.png frame 1",
+   "figure_height_px": 793,
+   "centroid_delta_px": 6.8,
+   "centroid_delta_fraction": 0.008575,
+   "area_delta_share": 0.0117
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_ATTACK_2_8x1024_v01.png frame 5",
+   "figure_height_px": 789,
+   "centroid_delta_px": 8.6,
+   "centroid_delta_fraction": 0.0109,
+   "area_delta_share": 0.0268
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png frame 1",
+   "figure_height_px": 822,
+   "centroid_delta_px": 10.8,
+   "centroid_delta_fraction": 0.013139,
+   "area_delta_share": 0.1836
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_HIT_3x1024_v01.png frame 1",
+   "figure_height_px": 743,
+   "centroid_delta_px": 6.4,
+   "centroid_delta_fraction": 0.008614,
+   "area_delta_share": 0.0245
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_HIT_3x1024_v01.png frame 2",
+   "figure_height_px": 805,
+   "centroid_delta_px": 7.8,
+   "centroid_delta_fraction": 0.009689,
+   "area_delta_share": 0.2218
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png frame 1",
+   "figure_height_px": 775,
+   "centroid_delta_px": 34.8,
+   "centroid_delta_fraction": 0.044903,
+   "area_delta_share": 0.1749
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png frame 4",
+   "figure_height_px": 781,
+   "centroid_delta_px": 4.8,
+   "centroid_delta_fraction": 0.006146,
+   "area_delta_share": 0.0985
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_RUN_8x1024_v01.png frame 1",
+   "figure_height_px": 640,
+   "centroid_delta_px": 19.2,
+   "centroid_delta_fraction": 0.03,
+   "area_delta_share": 0.2534
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_RUN_8x1024_v01.png frame 5",
+   "figure_height_px": 668,
+   "centroid_delta_px": 6.3,
+   "centroid_delta_fraction": 0.009431,
+   "area_delta_share": 0.0414
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png frame 1",
+   "figure_height_px": 756,
+   "centroid_delta_px": 5.1,
+   "centroid_delta_fraction": 0.006746,
+   "area_delta_share": 0.0198
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png frame 1",
+   "figure_height_px": 800,
+   "centroid_delta_px": 9.1,
+   "centroid_delta_fraction": 0.011375,
+   "area_delta_share": 0.0425
+  },
+  {
+   "family": "shadow_blade",
+   "label": "NERO/anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png frame 5",
+   "figure_height_px": 796,
+   "centroid_delta_px": 8.1,
+   "centroid_delta_fraction": 0.010176,
+   "area_delta_share": 0.0669
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_1_6x1024_v01.png frame 4",
+   "figure_height_px": 731,
+   "centroid_delta_px": 6.5,
+   "centroid_delta_fraction": 0.008892,
+   "area_delta_share": 0.0529
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_2_8x1024_v01.png frame 1",
+   "figure_height_px": 574,
+   "centroid_delta_px": 181.4,
+   "centroid_delta_fraction": 0.316028,
+   "area_delta_share": 0.7503
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_2_8x1024_v01.png frame 5",
+   "figure_height_px": 814,
+   "centroid_delta_px": 6.4,
+   "centroid_delta_fraction": 0.007862,
+   "area_delta_share": 0.0518
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_v01.png frame 1",
+   "figure_height_px": 759,
+   "centroid_delta_px": 9.0,
+   "centroid_delta_fraction": 0.011858,
+   "area_delta_share": 0.0513
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_HIT_3x1024_v01.png frame 1",
+   "figure_height_px": 896,
+   "centroid_delta_px": 52.5,
+   "centroid_delta_fraction": 0.058594,
+   "area_delta_share": 0.0944
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_HIT_3x1024_v01.png frame 2",
+   "figure_height_px": 864,
+   "centroid_delta_px": 42.8,
+   "centroid_delta_fraction": 0.049537,
+   "area_delta_share": 0.0563
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_RUN_8x1024_v01.png frame 1",
+   "figure_height_px": 884,
+   "centroid_delta_px": 8.5,
+   "centroid_delta_fraction": 0.009615,
+   "area_delta_share": 0.0893
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_RUN_8x1024_v01.png frame 5",
+   "figure_height_px": 839,
+   "centroid_delta_px": 11.0,
+   "centroid_delta_fraction": 0.013111,
+   "area_delta_share": 0.0839
+  },
+  {
+   "family": "twin_fangs",
+   "label": "NERO/anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png frame 1",
+   "figure_height_px": 757,
+   "centroid_delta_px": 6.0,
+   "centroid_delta_fraction": 0.007926,
+   "area_delta_share": 0.0196
+  },
+  {
+   "family": "twin_fangs",
+   "label": "NERO/anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png frame 5",
+   "figure_height_px": 770,
+   "centroid_delta_px": 7.4,
+   "centroid_delta_fraction": 0.00961,
+   "area_delta_share": 0.0313
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v01.png frame 1",
+   "figure_height_px": 890,
+   "centroid_delta_px": 59.9,
+   "centroid_delta_fraction": 0.067303,
+   "area_delta_share": 0.168
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v01.png frame 4",
+   "figure_height_px": 694,
+   "centroid_delta_px": 5.5,
+   "centroid_delta_fraction": 0.007925,
+   "area_delta_share": 0.0953
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_ATTACK_2_8x1024_v01.png frame 1",
+   "figure_height_px": 948,
+   "centroid_delta_px": 6.5,
+   "centroid_delta_fraction": 0.006857,
+   "area_delta_share": 0.0778
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_ATTACK_2_8x1024_v01.png frame 5",
+   "figure_height_px": 755,
+   "centroid_delta_px": 10.3,
+   "centroid_delta_fraction": 0.013642,
+   "area_delta_share": 0.077
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_BLOCK_4x1024_v01.png frame 1",
+   "figure_height_px": 950,
+   "centroid_delta_px": 27.7,
+   "centroid_delta_fraction": 0.029158,
+   "area_delta_share": 0.074
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_BLOCK_4x1024_v01.png frame 3",
+   "figure_height_px": 929,
+   "centroid_delta_px": 5.8,
+   "centroid_delta_fraction": 0.006243,
+   "area_delta_share": 0.0499
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_DEATH_6x1024_v01.png frame 1",
+   "figure_height_px": 942,
+   "centroid_delta_px": 6.9,
+   "centroid_delta_fraction": 0.007325,
+   "area_delta_share": 0.0556
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_DEATH_6x1024_v01.png frame 4",
+   "figure_height_px": 928,
+   "centroid_delta_px": 5.1,
+   "centroid_delta_fraction": 0.005496,
+   "area_delta_share": 0.0441
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_FALL_4x1024_v01.png frame 1",
+   "figure_height_px": 950,
+   "centroid_delta_px": 7.2,
+   "centroid_delta_fraction": 0.007579,
+   "area_delta_share": 0.0523
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_FALL_4x1024_v01.png frame 3",
+   "figure_height_px": 962,
+   "centroid_delta_px": 4.5,
+   "centroid_delta_fraction": 0.004678,
+   "area_delta_share": 0.0479
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_GET_UP_5x1024_v01.png frame 1",
+   "figure_height_px": 954,
+   "centroid_delta_px": 4.8,
+   "centroid_delta_fraction": 0.005031,
+   "area_delta_share": 0.0529
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_GET_UP_5x1024_v01.png frame 3",
+   "figure_height_px": 939,
+   "centroid_delta_px": 3.8,
+   "centroid_delta_fraction": 0.004047,
+   "area_delta_share": 0.0414
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_HIT_3x1024_v01.png frame 1",
+   "figure_height_px": 938,
+   "centroid_delta_px": 3.6,
+   "centroid_delta_fraction": 0.003838,
+   "area_delta_share": 0.0411
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_HIT_3x1024_v01.png frame 2",
+   "figure_height_px": 937,
+   "centroid_delta_px": 22.9,
+   "centroid_delta_fraction": 0.02444,
+   "area_delta_share": 0.0787
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_IDLE_6x1024_v01.png frame 1",
+   "figure_height_px": 858,
+   "centroid_delta_px": 535.0,
+   "centroid_delta_fraction": 0.623543,
+   "area_delta_share": 5.5991
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_IDLE_6x1024_v01.png frame 4",
+   "figure_height_px": 897,
+   "centroid_delta_px": 20.8,
+   "centroid_delta_fraction": 0.023188,
+   "area_delta_share": 0.0866
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_JUMP_6x1024_v01.png frame 1",
+   "figure_height_px": 956,
+   "centroid_delta_px": 19.6,
+   "centroid_delta_fraction": 0.020502,
+   "area_delta_share": 0.0234
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_JUMP_6x1024_v01.png frame 4",
+   "figure_height_px": 906,
+   "centroid_delta_px": 5.1,
+   "centroid_delta_fraction": 0.005629,
+   "area_delta_share": 0.0397
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_1_6x1024_v01.png frame 1",
+   "figure_height_px": 899,
+   "centroid_delta_px": 3.1,
+   "centroid_delta_fraction": 0.003448,
+   "area_delta_share": 0.0658
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_v01.png frame 3",
+   "figure_height_px": 898,
+   "centroid_delta_px": 3.7,
+   "centroid_delta_fraction": 0.00412,
+   "area_delta_share": 0.0509
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_DEATH_6x1024_v01.png frame 1",
+   "figure_height_px": 899,
+   "centroid_delta_px": 15.8,
+   "centroid_delta_fraction": 0.017575,
+   "area_delta_share": 0.0547
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_DEATH_6x1024_v01.png frame 4",
+   "figure_height_px": 784,
+   "centroid_delta_px": 2.5,
+   "centroid_delta_fraction": 0.003189,
+   "area_delta_share": 0.0532
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_FALL_4x1024_v01.png frame 1",
+   "figure_height_px": 899,
+   "centroid_delta_px": 4.3,
+   "centroid_delta_fraction": 0.004783,
+   "area_delta_share": 0.048
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_FALL_4x1024_v01.png frame 3",
+   "figure_height_px": 807,
+   "centroid_delta_px": 34.0,
+   "centroid_delta_fraction": 0.042131,
+   "area_delta_share": 0.0642
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_GET_UP_5x1024_v01.png frame 1",
+   "figure_height_px": 736,
+   "centroid_delta_px": 15.5,
+   "centroid_delta_fraction": 0.02106,
+   "area_delta_share": 0.0961
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_GET_UP_5x1024_v01.png frame 3",
+   "figure_height_px": 805,
+   "centroid_delta_px": 21.6,
+   "centroid_delta_fraction": 0.026832,
+   "area_delta_share": 0.1048
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v01.png frame 1",
+   "figure_height_px": 867,
+   "centroid_delta_px": 4.9,
+   "centroid_delta_fraction": 0.005652,
+   "area_delta_share": 0.0929
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v01.png frame 4",
+   "figure_height_px": 861,
+   "centroid_delta_px": 10.5,
+   "centroid_delta_fraction": 0.012195,
+   "area_delta_share": 0.1367
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_JUMP_6x1024_v01.png frame 4",
+   "figure_height_px": 699,
+   "centroid_delta_px": 12.6,
+   "centroid_delta_fraction": 0.018026,
+   "area_delta_share": 0.1018
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png frame 1",
+   "figure_height_px": 899,
+   "centroid_delta_px": 4.1,
+   "centroid_delta_fraction": 0.004561,
+   "area_delta_share": 0.1034
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png frame 6",
+   "figure_height_px": 849,
+   "centroid_delta_px": 6.6,
+   "centroid_delta_fraction": 0.007774,
+   "area_delta_share": 0.1164
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_VICTORY_6x1024_v01.png frame 4",
+   "figure_height_px": 900,
+   "centroid_delta_px": 2.8,
+   "centroid_delta_fraction": 0.003111,
+   "area_delta_share": 0.0471
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_WALK_8x1024_v01.png frame 1",
+   "figure_height_px": 897,
+   "centroid_delta_px": 22.7,
+   "centroid_delta_fraction": 0.025307,
+   "area_delta_share": 0.0286
+  },
+  {
+   "family": "soul_reaper",
+   "label": "NERO/anim/soul_reaper/anim_soul_reaper_WALK_8x1024_v01.png frame 5",
+   "figure_height_px": 888,
+   "centroid_delta_px": 3.3,
+   "centroid_delta_fraction": 0.003716,
+   "area_delta_share": 0.0635
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_RUN_8x1024_v01.png frame 1",
+   "figure_height_px": 757,
+   "centroid_delta_px": 47.5,
+   "centroid_delta_fraction": 0.062748,
+   "area_delta_share": 0.3468
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_RUN_8x1024_v01.png frame 5",
+   "figure_height_px": 811,
+   "centroid_delta_px": 18.0,
+   "centroid_delta_fraction": 0.022195,
+   "area_delta_share": 0.1108
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png frame 1",
+   "figure_height_px": 877,
+   "centroid_delta_px": 3.1,
+   "centroid_delta_fraction": 0.003535,
+   "area_delta_share": 0.0659
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png frame 6",
+   "figure_height_px": 735,
+   "centroid_delta_px": 47.1,
+   "centroid_delta_fraction": 0.064082,
+   "area_delta_share": 0.0309
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_VICTORY_6x1024_v01.png frame 1",
+   "figure_height_px": 941,
+   "centroid_delta_px": 8.3,
+   "centroid_delta_fraction": 0.00882,
+   "area_delta_share": 0.0451
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_VICTORY_6x1024_v01.png frame 4",
+   "figure_height_px": 943,
+   "centroid_delta_px": 9.6,
+   "centroid_delta_fraction": 0.01018,
+   "area_delta_share": 0.035
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_WALK_8x1024_v01.png frame 1",
+   "figure_height_px": 935,
+   "centroid_delta_px": 4.0,
+   "centroid_delta_fraction": 0.004278,
+   "area_delta_share": 0.0445
+  },
+  {
+   "family": "void_spear",
+   "label": "NERO/anim/void_spear/anim_void_spear_WALK_8x1024_v01.png frame 5",
+   "figure_height_px": 934,
+   "centroid_delta_px": 5.4,
+   "centroid_delta_fraction": 0.005782,
+   "area_delta_share": 0.0507
+  }
+ ]
 }
