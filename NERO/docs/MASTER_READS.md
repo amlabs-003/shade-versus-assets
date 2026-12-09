@@ -473,6 +473,8 @@ or the gap stands.
 | doom_axe | the master does not carry the block's outer edge: "its outer convex edge a broad glowing cream-white-cyan band with teal-cyan flame tongues standing off it". The head on the master is dark steel with one short pale highlight. Its declared side is therefore UNTESTABLE: no lit edge reaches the 200 px floor, and the test is right to refuse. | `NERO/docs/evidence/2026-12-09_doom_axe_master_head_3x.png`, the head at 3x with a 20 px grid. Measured on the 1024 sheet: largest pale run 53 px long and desaturated, 711 pale px in the head window, 257 px for the cyan rule over the whole canvas. By mass the head sits at x 530-605, centroid 566.8, 60 px right of the body axis at 506.6, and the haft 7 px left of it. | a doom_axe draw that carries the band and the flame. Then the existing glow test reads the side on the drawn feature, with nothing changed in the tool. A mass-based fallback was considered and refused: measuring the head's mass instead of its edge would let a master pass on a substitute for the feature the block asks for. |
 | war_claws (prep) | the clean copy whitens glow slivers inside the weapon's own glow: 18 artefacts under the 200 px second-object floor, largest 31 px, removed by the clean path. Between the claws those slivers are real glow, so whitening them takes the glow away. | Muse's read of the 35cfe981 draw, `g_claws.png` and the clean copy beside it. | check the clean copy against the raw before any draw is used as a master: a whitened sliver inside the weapon's glow is a defect to look for, not a stray to accept. |
 | war_claws (frame language) | the prompt does not speak one language: the weapon paragraph and the light are image-relative now, but the character paragraph still names body sides, "the right pauldron larger" and "four long spikes along each pauldron's outer edge". On a front-facing figure the character's right shoulder is the image's left, so the first is true but says it in the other language. | the generated prompt, read back with the side words enumerated: two body-side phrases remain in the character paragraph and none in the weapon paragraph. | after the master is accepted, convert every body-side side-fact in the character paragraph to image terms in one pass, so the prompt speaks one language. Not before: it is true as written, no draw has ever deviated on it, and changing it during a draw whose job is to show whether the light holds would put a third variable into that draw. |
+| war_claws (coin flips) | the claw-row sentence and the knuckle-end anchor both land about three times in five, and no wording has moved either. Neither is a sentence that works, and neither is broken | the row, judged image-relative with no body, matched the reference on draws 1, 2, 3, 5 and 7 and came out mirrored on 4, 6 and 8 through four separate rewordings; the anchor held on draw seven and failed on draw eight with the same sentence in the prompt both times | nothing on the prompt side closes these. Accept the toss at the gate, or change what decides the side; another reword is the one thing the eight draws have already ruled out |
+| war_claws (horns) | the prompt asks for "two curved horns with glowing cyan edges" and nothing about where they go, so count and edges are the only checkable parts left | the placement sentence went out with the arm clause; both of the last two draws gave three horn points | deliberate omission, recorded the way the claw lengths are. It closes only if a horn sentence is written that carries a station and does not contradict the count |
 | soul_reaper | the accepted master's haft: no star clusters, chains from the socket rather than the crown, a counter-crescent at the butt, nine pendants. The blade is accepted as it stands. | the read at the acceptance above, and the master itself. | a haft redraw, or the row stays accepted gate only with the deviation named. |
 
 
@@ -916,3 +918,25 @@ correlation that survives is with the arm: both draws with the arm on the right,
 six with the arm on the left split four matches to two mirrors. So the row is not tracking the wording, and the
 image-relative statement is the right way to record it because it is the only form that can be measured without
 the arm, but on this evidence the statement is not what decides the drawing.
+## Decision: war_claws closes on the seventh draw, with its rim light corrected in prep
+
+Ruled by main on 2026-12-09. The master is draw seven, `paste_lean7_6b9122c3`, with the light swapped in prep
+rather than chased on a ninth draw. Muse does the swap with the original raw kept, the step recorded as
+reproducible, and the result verified by re-measuring the two centroids and the weapon's cyan count.
+
+Draw eight, `paste_lean8_eff14d91`, is recorded as a read and not as the master: it failed the gate by one pixel,
+a 7 px top margin against the 8 px floor, and it repeated both coin flips, the row reflected and the knuckle-end
+attachment gone, while the light came right for the first time. So the eighth draw is evidence about the light and
+about the two tosses, not a candidate.
+
+Why it closes there. The two defects still open on this weapon are coin flips, not sentences: the claw row lands
+about three times in five across eight draws and four rewordings, and the knuckle-end anchor held on seven and
+failed on eight under the same text. A ninth draw buys another toss of both, and the block is not what is wrong,
+so it should not be rewritten again. The one real deviation left on draw seven, the light being mirrored (red
+centroid x 1014, violet 648, against a body axis of 777.2), is a prep operation on the raw and needs no draw at
+all. The row's own record on that draw is the reference's arrangement, judged image-relative with no body.
+
+Three things are recorded with this ruling so they are not rebuilt later: the row sentence stays as the only
+frame the reference supports, the knuckle-end anchor is a coin flip and not a fix, and the horns' placement
+sentence is a deliberate omission alongside the claw lengths. The rows are in the known-gaps table above; the
+instances are in `NERO/docs/weapon_blocks/war_claws.md`.

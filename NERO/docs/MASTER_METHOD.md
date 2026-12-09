@@ -409,6 +409,22 @@ one rule with two answers depending on how much body was in the frame. The calle
 (`sheet="full-figure"` by default); a weapon-only sheet refuses with "no body axis", because a weapon's side
 is only defined against a body. The refusal is the honest output, not a gap to work around.
 
+### The family has no arm convention, and a block that states one is inventing it
+
+Settled 2026-12-09, when the war_claws arm clause came out, because the next weapon will raise the same question
+and the answer should not have to be worked out again.
+
+`w_war_claws.jpg` is the gauntlet alone on white, with no figure anywhere in the image, so there was never an arm
+for that block to match: "worn on the arm at the right of the image" was a fact we invented and then stated seven
+times in seven forms across seven draws, losing six of them. The two accepted masters do not supply the missing
+convention either. They disagree with each other, and neither block declares a side: soul_reaper's lit blade sits
+at x 1204-1341 against a body axis of 807, right, and void_spear's pale blade mass is 11,298 px left of its axis
+at 813.4 against 2,044 px right, left.
+
+So the family has no arm convention. No block states an arm side unless its own reference shows a body, and a
+weapon-only reference supports only the weapon's side against the sheet, which is what the block may say.
+`handedness_check.py` refusing a weapon-only sheet with "no body axis" is the same rule seen from the tool side.
+
 ### A declaration with no test behind it is a gap, and the gap has a name
 
 `doom_axe` declares its side right, and the tool refuses on its master because no lit edge reaches the 200 px

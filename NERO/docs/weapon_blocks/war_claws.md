@@ -45,14 +45,28 @@ Identity test: one forearm gauntlet with two elbow horns and four crystal claws,
   x 325 y 1164 and x 383 y 1165; the hooked claw is x 400-504 with its lowest point at x 430 y 1143 and its body
   rising away to x 504. So the row is left-of-the-sheet and right-of-the-sheet, and nothing about a body.
 
+  **The statement form is right and the drawing under it is a coin flip.** Judged image-relative with no body
+  anywhere in the judgement, the row matched the reference on draws 1, 2, 3, 5 and 7 and came out mirrored on
+  4, 6 and 8, through four separate rewordings of the sentence. That is the strongest evidence there is that the
+  sentence is stated in the only frame the reference supports and that what moves underneath it is the drawing,
+  not the wording: it lands about three times in five. So this sentence is not to be rewritten again. A fifth
+  wording would be chasing a coin flip with text, and the last four bought nothing.
+
 - **The arm clause is withdrawn, 2026-12-09.** It used to say the gauntlet is worn on the arm at the right of the
   image, and it had been stated seven times in seven forms across seven draws, losing six of them. There is
   nothing for it to rest on: w_war_claws.jpg has no figure on it, so the reference cannot state an arm, and the
   two accepted masters disagree with each other, soul_reaper's lit blade at x 1204-1341 against a body axis of
   807, right, and void_spear's pale blade mass 11,298 px left of its axis at 813.4 against 2,044 px right, left.
   No reference and no convention, so it was a fact we invented, and removing it removes one of the three
-  side-facts that kept fighting each other. The knuckle-end anchor stays, because that one is about the gauntlet
-  and draw seven got it right.
+  side-facts that kept fighting each other. There was never an arm to match: the reference carries no figure, so
+  the clause was a fact we invented and stated seven times. The family has no arm convention, and none of the
+  three references supplies one; the rule is in MASTER_METHOD, "The family has no arm convention, and a block that
+  states one is inventing it".
+
+- **The knuckle-end anchor is a coin flip, recorded as one and not as a fix.** It held on draw seven and failed on
+  draw eight with the same sentence in the prompt both times, so it is not a sentence that works and nothing
+  should be built on it later as though it were solved. It stays in the prompt because it is true of the object
+  and does no harm, but its record says coin flip, not anchor.
 
 - Light, stated positively and image-relative: "Red rim light runs along the left edge of the armour and violet
   along the right edge, and the light stops at the weapon", with the collar's red lining on the left and violet
@@ -65,9 +79,12 @@ Identity test: one forearm gauntlet with two elbow horns and four crystal claws,
   was mirrored in its light as well as in its arm, which is why a whole-figure mirror was never the one-operation
   fix it looked like: it would have restored the arm and the hook and left the light wrong.
 
-- Horns: the prompt says "two curved horns with glowing cyan edges" and nothing else. Both of the last two draws
-  gave three horn points, so the count is the failing part, and the tall horn's place has been right in both, so
-  restating where it goes only adds a sentence that can contradict the rest.
+- Horns: the prompt says "two curved horns with glowing cyan edges" and nothing else. Count and edges are the
+  only checkable parts left, and that is a deliberate omission rather than something lost: the placement sentence
+  went out with the arm clause, because the tall horn's place had been right in both of the draws that still
+  carried it, so a sentence restating it only adds one that can contradict the rest. Both of the last two draws
+  gave three horn points, so the count is the failing part. Recorded here the way the claw lengths are, so nobody
+  re-adds a placement sentence later thinking it fell out by accident.
 - Frame: the prompt states only that the whole weapon is inside the picture with white on all four sides and
   nothing touching or crossing an edge. No fraction. Six draws delivered 99.94, 98.2, 96.9, 98.4, one clipped
   and 97.8 against asks of 85, 85, 85, 85, 85 and 65, so the offset grew when the number came down and the
