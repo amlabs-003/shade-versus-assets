@@ -335,13 +335,17 @@ works, composition is the second feature the positive form has fixed and the met
 not, composition is not promptable on this route, and the answer is to crop and accept the pose, which is a
 different decision and worth knowing either way.
 
-**Composition as a shape was tried too, and it also over-delivered.** With the clause asking a subject height
-of 85 percent of the canvas, five draws delivered 99.94, 98.2, 96.9, 98.4 and then one clipped at both ends.
-The number moved the fraction by 1.7 points at best, and the ask of 85 was bought back by fifteen to twenty
-points every time. So the clause is now a calibrated offset rather than an aspiration: ask 65 and expect about
-85. The asked-for and the delivered number are both written in the family block, because an offset that lives
-only in someone's memory gets rediscovered as a mystery and then "fixed" by raising the ask, which is the
-mistake this section already records twice.
+**Composition is not promptable on this route, and six draws are the evidence.** Asked for a subject height of
+85 percent of the canvas, the draws delivered 99.94, 98.2, 96.9, 98.4 and then one clipped at both ends; asked
+for 65 percent on the sixth, it delivered 97.8. The offset grew when the number came down, which means the
+clause is measuring something other than the number it states, and a clause that gets worse when you correct it
+is not a lever.
+
+So the fraction is out of the prompt. What stays is the one sentence that has ever corresponded to anything:
+white showing on all four sides, nothing touching or crossing an edge, the whole weapon inside the picture. A
+clipped draw is the gate's job to catch, and the gate does catch it. Composition is a decision for the crop, not
+a sentence for the prompt, and this is the third feature after the margin and the shape where a limit set in
+words lost to the pose.
 
 ### A proportion is a number or it is nothing
 
