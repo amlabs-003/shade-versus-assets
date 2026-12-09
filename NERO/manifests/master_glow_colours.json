@@ -12,19 +12,19 @@
       "read_on": "2026-12-09"
     },
     "shadow_blade": {
-      "colour": null,
+      "colour": "red",
       "reference": "NERO/reference/weapons/w_shadow_blade.jpg",
-      "read_on": null
+      "read_on": "2026-12-09"
     },
     "twin_fangs": {
-      "colour": null,
+      "colour": "orange-white",
       "reference": "NERO/reference/weapons/w_twin_fangs.jpg",
-      "read_on": null
+      "read_on": "2026-12-09"
     },
     "void_spear": {
-      "colour": null,
+      "colour": "violet-pink",
       "reference": "NERO/reference/weapons/w_void_spear.jpg",
-      "read_on": null
+      "read_on": "2026-12-09"
     },
     "war_hammer": {
       "colour": "red-orange",
@@ -32,14 +32,14 @@
       "read_on": "2026-12-09"
     },
     "war_claws": {
-      "colour": null,
+      "colour": "cyan",
       "reference": "NERO/reference/weapons/w_war_claws.jpg",
-      "read_on": null
+      "read_on": "2026-12-09"
     },
     "twinblade": {
-      "colour": null,
+      "colour": "blue",
       "reference": "NERO/reference/weapons/w_twinblade_chained_blades.jpg",
-      "read_on": null
+      "read_on": "2026-12-09"
     }
   }
 }
