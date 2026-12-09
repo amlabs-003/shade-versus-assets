@@ -1,0 +1,20 @@
+{
+  "family": "war_claws",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "0b4f8557",
+  "prompt_file": "NERO/prompts/weapon_showcase_lean/war_claws.txt",
+  "prompt_file_chars": 3319,
+  "prompt_sha1_file": "3fd6f872",
+  "prompt_sha1_flattened": "2692244b",
+  "pasted_chars": 3312,
+  "composer_readback": "identical:true, 3312 of 3312 characters; the composer text hashed inside the page at sha1 2692244babf0b2555caac3c250b96e4e4a28be69 equals the sha1 of the flattened file, checked before the single click",
+  "route": "meta.ai Muse, config-h, fresh page load from the acquire, ClipboardEvent paste, one send, send clicked 13:58:51",
+  "raw": "01_raw.webp from the DOM image src (gallery/image_20261209_135920.webp), 1600x1600 image/webp, 254868 bytes; the prompt asks for 1024x1024 and the route serves 1600x1600",
+  "gate": "PASS, margins left 263 right 352 top 10 bottom 19 px, clear of the 8 px floor, nothing cut. 3 components, the extra two being glow slivers between the claws rather than separate objects, figure 633314 px, 24.7 percent of the canvas, border ring 100 percent white",
+  "composition": "subject box height 1571 px, 98.2 percent of the canvas height, 10 px above and 19 px below. The prompt asks for about 85 percent, so the fraction clause was not obeyed; nothing is cut, which is the job main gave the clause",
+  "handedness": "MIRRORED. The weapon and its glow sit on the left of the image (cyan bbox x 261-631) against the family's declared right, and the near-side red rim light is on the left too (red centroid x 741 against a body spanning 263 to 1247, violet centroid x 1012), so the whole figure is mirrored rather than the arm alone",
+  "claws": "four, all on the near hand. Hooked claw x 529-635 y 773-951, 107 by 179 px, on the right of the claw row and so on the inner side. Three long claws x 257-561 with tips at y 1213, 1246 and 1234, so 278, 311 and 299 px from the knuckle line at y 935. The row's internal order now matches the reference, hook on the right and three long on the left; the outer-side-away-from-the-body half of the same sentence did not hold",
+  "horns": "two at the elbow end, the tall one's glowing edge spanning x 496-545 with its top at y 322, the smaller x 385-458 with its top at y 413, so 91 px apart, both curving up and inward",
+  "colour": "inside the weapon box: red 499 px, down from 2431 on the previous draw measured on the same station with the weapon on the near red side, violet 22 px, gold 0 px. The scale reads as surface, the seam and cracks as glow",
+  "background": "clean pure white, 0 pixels at any luminance between 140 and 245, both side bands pure white beside the boots, no cast shadow"
+}

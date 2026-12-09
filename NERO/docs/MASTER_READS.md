@@ -412,3 +412,51 @@ the thing stated as a side without a frame reference, and that is now the third 
 
 One gate failure and two deviations, all three recorded and none redrawn: the frame clip, the mirrored claw row,
 and the red rim light on the weapon's outer edge.
+
+## Region read: war_claws redraw, prompt commit 0b4f8557, draw commit = the commit that adds `NERO/raws/war_claws/MASTER/paste_lean2_0b4f8557/` (see `git log -- NERO/raws/war_claws/MASTER/paste_lean2_0b4f8557`)
+
+Raw: `NERO/raws/war_claws/MASTER/paste_lean2_0b4f8557/01_raw.png`, served 1600x1600 webp, 254868 bytes, from
+`gallery/image_20261209_135920.webp`. Prompt 3319 characters, sha1 `3fd6f872`; flattened 3312, sha1 `2692244b`,
+and the composer text hashed inside the page at `2692244babf0b2555caac3c250b96e4e4a28be69` before the single
+send. One send on a fresh page load. **Gate PASS:** margins 263 left, 352 right, 10 top, 19 bottom, nothing cut,
+three components of which the two small ones are glow slivers between the claws rather than separate objects,
+figure 633314 px, 24.7 percent of the canvas, border ring 100 percent white.
+
+1. **The frame.** Subject box height 1571 px, **98.2 percent of the canvas height**, with 10 px above it and
+   19 px below. The prompt asks for about 85 percent. **Deviation: the fraction clause was not obeyed**, and the
+   gap is 13 points. The clause did the job it was given, which is not the same as being obeyed: nothing is cut,
+   so there are pixels for prep to key. Two draws now sit above the clause, this one at 98.2 and void_spear's
+   accepted master at 98.4, and the clause has not moved either of them.
+2. **The claw row.** Four claws, all on the near hand. Hooked claw x 529-635, y 773-951, 107 by 179 px, on the
+   **right of the claw row**. Three long claws x 257-561 with tips at y 1213, 1246 and 1234, so 278, 311 and
+   299 px from the knuckle line at y 935. **The row's internal order now matches the reference**: hook on the
+   right, three long sweeping down on the left. The previous draw had it the other way round, so the frame-terms
+   sentence moved the row.
+3. **The arm. Deviation: mirrored.** The whole figure is mirrored, not just the arm. The weapon and its glow sit
+   at x 261-631, on the left of the image, against the family's declared right. The near-side red rim light is on
+   the left as well (red centroid x 741 against a body spanning 263 to 1247, violet centroid x 1012), so the
+   near side itself moved. The sentence that fixed the row states two things that are true together only on the
+   declared side: "worn on the arm at the right of the image" and "the hooked claw on the right of the row, the
+   outer side away from the body". The drawing satisfied the row's right and broke the arm's right, and because
+   the arm is on the left the hook now sits on the **inner** side, against "the outer side away from the body".
+   Frame terms beat body terms, exactly as the character clause beat the weapon clause on the red rim light.
+4. **The rim light. Measured, and it held.** Inside the weapon box on this draw: **red 499 px, against 2431 px
+   on the previous draw measured on the same station**. This is a fair comparison because the weapon is on the
+   near red side again, so the light had every reason to land on it. Violet 22 px, gold 0 px. The sentence that
+   names where the light stops did better than the prohibition it replaced, and it is the only one of the three
+   fixes that shows a number moving in the right direction.
+5. **Horns.** Two at the elbow end, the tall one's glowing edge spanning x 496-545 with its top at y 322, the
+   smaller x 385-458 with its top at y 413, so 91 px apart, both curving up and inward. Count and relative
+   position agree.
+6. **Shell and colour.** Navy-black plate with a cobalt scale texture reading as surface and not as glow, one
+   long angular hexagonal seam running down the shell with thin branching cracks forking off it. Agrees.
+7. **Background.** Clean pure white again, 0 pixels at any luminance between 140 and 245, both side bands white
+   beside the boots, no cast shadow. Third draw in a row where the smoke and ground-shadow clause held against a
+   reference that carries both.
+8. **Character.** Bare head, face in shadow, spiky black hair with a violet underlayer, cap plate with crest and
+   layered lames, four long spikes on each pauldron, matte black plate with gold fracture lines on the armour and
+   none on the weapon, high collar with red lining near and violet far, ragged wrap and torn skirt. Agrees, with
+   the whole figure mirrored as noted in point 3.
+
+One gate pass, one handedness failure and two deviations, all recorded and none redrawn: the mirror, the
+unobeyed fraction, and the hook on the inner side. The rim light is the one fix with a measurement behind it.
