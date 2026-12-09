@@ -126,3 +126,21 @@ Limits worth knowing. A literal Ctrl+V keystroke is not available on this route:
 ## Rule: a tool that writes a master slot only ever sees a passed draw
 
 `prep_master.py` writes into the family master slot (`NERO/weapons/<family>/master_<family>.png` and its `.fit.json`). Running it on a draw that has not passed the gate overwrites the tracked master with an unaccepted drawing. Run the gate first, and only point `prep_master.py` at a frame that has already passed. If it is run by mistake, `git checkout --` both tracked files and say so.
+
+## Editing a prompt: removal works, addition does not
+
+Rule, from the soul_reaper master draws of 2026-12-09. Prefer deleting the wrong word to adding a right one, and never state a limit twice, because the earlier statement is the one that wins.
+
+What moved a drawing, every time:
+- Deleting the count from the spine line. The 29-tooth even comb went and the sparse irregular edge came back.
+- Deleting the phrase about barbs radiating around the specular flash. The detached hub went and the barbs came back continuous with the back edge.
+- Deleting "long" is the pending case; it is the last word standing between the drawing and the reference proportion, and it is the word the sentence opens with.
+
+What did nothing, every time:
+- Adding "generous margin" and later a 102 px quantity: the third draw still came back clipped, the fourth tight at 13 px.
+- Adding a bare count ("five spiked star clusters"): two draws in a row came back with four.
+- Adding a cap ("none longer than the blade's width at the station it grows from") while the same sentence still opened with "sparse long thin backward-swept barbs": the barbs got longer, not shorter.
+
+What did work, stated once: a plain fact in the drawing's own terms. "The blade lies to the right of the figure" held the side on three consecutive draws. "Every barb is continuous with the blade's back edge and grows out of it" held the continuity. Both are facts about the picture, not limits on it, and neither repeats anything said earlier in the prompt.
+
+So: one statement per property, in the form of what the picture shows. If a property is wrong, find the word causing it and remove it. Do not cap it later, do not restate it, do not add a number where the feature is irregular.
