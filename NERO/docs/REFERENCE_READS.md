@@ -84,3 +84,66 @@ in, so that every count a block states for this family can be traced to a region
 
 Where a block for this family disagrees with the list above, the block is the thing to fix and the
 draw is not to be failed for matching the reference.
+
+## war_hammer, read region by region
+
+Read 2026-12-09 on `w_war_hammer.jpg` (736x736) at 2.4x, in two crops saved beside the block:
+`NERO/docs/weapon_blocks/war_hammer_ref_head_crop.png` (source box 200,20 to 660,430) and
+`war_hammer_ref_haft_crop.png` (source box 0,230 to 420,730). Counts are by eye; anything marked
+UNSETTLED is not a number I stand behind. The sheet carries red splinters flying around the head; they
+are effect and are not read as weapon.
+
+- **Head.** One heavy head lying across the top, dark plum-charcoal plate with a red rim light on its
+  edges. Three zones. Left end: a stacked armoured cap of angular plates. Centre: an ornate carved block
+  with dark relief faces and filigree over a glowing red-orange panel. Right end: a large flat striking
+  plate facing the viewer, with a curved flared flange standing behind it at the top (notched on its
+  outer edge) and a second flared flange below it, and a large cone spike projecting from the end of the
+  face with a red rim.
+- **Spine or edge.** The striking plate is blunt, flat and heavy, with a red rim along its edges; there
+  is no blade edge.
+- **Crown or socket.** The cap at the left end carries spikes: one large pointing up and left, two
+  small close together on top, one pointing left at the lower end, so four, UNSETTLED beyond four
+  because the far side is hidden. One more small spike stands on the centre block pointing up and right.
+  A cluster of small dark claws or thorns sits at the junction where the head meets the haft collar.
+- **Haft, top to bottom.** (1) A wide flared dark disc collar at the head. (2) Below it a short
+  cylinder in a dark band set with one red rectangular gem. (3) A ring collar. (4) A crimson cord-wrapped
+  grip, one section, the only red wrap on the haft. (5) A flared disc collar below the grip. (6) A lower
+  shaft with a diamond lattice pattern, thin red lines on dark. (7) A ring collar and a faceted conical
+  block above the pommel. So five or six collar and flange elements, UNSETTLED because two overlap near the head.
+- **Ferrule or butt.** A faceted dark pommel built of angular plates, carrying small spikes (about three
+  on the upper left and two on the right, UNSETTLED) and one large arrowhead point at the very end.
+- **Chains.** None.
+- **Pendants.** None. One red rectangular gem on the haft collar (item 2 above).
+- **Ribbons.** None.
+- **Glow.** Red-orange panel in the centre of the head, red rim light on every edge of the head, a
+  red-lit cone spike. The red wrap on the grip is cloth colour, not glow. No other glow colour.
+
+## doom_axe, read region by region
+
+Read 2026-12-09 on `w_doom_axe.jpg` (736x1308) at 1.6x for the head and 1.3x for the haft, crops saved
+beside the block: `doom_axe_ref_head_crop.png` (source rows 0 to 560) and `doom_axe_ref_haft_crop.png`
+(source rows 540 to 1308). The balcony, sky, castle and columns are backdrop and are not read as weapon.
+
+- **Blade or head.** A very large crescent, deep blue filled with pale blue scrollwork, opening to the
+  right, its outer convex edge a broad glowing cream-white-cyan band. It is not a plain blade: it sits
+  inside a winged gothic head. The head is wider than the crescent alone: the crescent's inner side
+  joins an ornate dark blue winged plate, and on the right of the haft a pointed back wing balances it.
+- **Spine or edge.** The cutting edge is the outer convex edge of the crescent, a pale glowing band
+  with teal-cyan flame standing off it as a row of long flame tongues, about eight to ten, UNSETTLED.
+  The crescent's lower tip points down and right and ends in a point; its upper tip sweeps up and over
+  and runs out into a long flame streaming to the right.
+- **Crown or socket.** The winged plate: on the blade side a cut-out trefoil (three-lobed hole), one; below
+  the centre an arched keyhole notch between the wings, one. On the right wing a stone-like pedestal
+  carries one skull, with one spiked finial standing on top of it. The right wing ends in a spiked point
+  and has its own teal flame curling off it and down, which the earlier block did not record.
+- **Haft, top to bottom.** (1) Below the head a spiked collar boss holding a second skull, so two skulls
+  in all. (2) A short ribbed neck. (3) A long thin dark blue-black shaft, plain. (4) A section of
+  spiral wire wrap with ribbed rings, in the lower half. (5) Flame wisps wind round the lower shaft.
+- **Ferrule or butt.** A dark ornate winged cap, flared to both sides, holding one diamond-shaped bright
+  cyan gem pointing down as an arrowhead.
+- **Chains.** None.
+- **Pendants.** None.
+- **Ribbons.** None; the flame trails are fire, not cloth.
+- **Glow.** Teal-cyan: the flame on the outer edge, the pale cyan-white edge band, the right-wing flame,
+  the low wisps, and the cyan butt gem. Blue scrollwork on the blade face is paint, not glow.
+

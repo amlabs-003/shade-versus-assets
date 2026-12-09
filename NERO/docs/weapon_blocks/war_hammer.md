@@ -1,80 +1,41 @@
 # Weapon prompt block, War Hammer
 
-Written from `NERO/reference/weapons/w_war_hammer.jpg`, which `NERO/reference/README.md` names as the
-authority for construction, plate shapes, glow colour and ornament.
-
-Status: draft for main's review. Not wired into `NERO/tools/nero_data.py` yet.
-
-## What the reference shows, read off the image
-
-- **Head**: one massive blocky head in dark plum-charcoal metal. On one side a **large blunt octagonal
-  striking face** with a red rim; on the other a **cluster of dark spikes** forming a crown on the poll end;
-  on the cheek, **outward-flaring plated flanges** carrying their own spikes. The three are joined by an
-  ornate centre block.
-- **Centre**: a **glowing red core** behind dark filigree in the middle of the head, with a snarling beast
-  or face motif worked into the metal around it. It is the brightest point of the weapon.
-- **Cracks**: red glowing fissures run across the head's plates and around the striking face.
-- **Haft**: thick, with a **crimson cord-wrapped grip section** at the middle, dark metal collars above and
-  below it, and a lower shaft in a dark diamond-pattern wrap.
-- **Butt**: a faceted dark metal pommel carrying **short dark spikes**.
-- **Colour**: dark plum and charcoal metal, crimson wrap, red glow in the cracks and the core. There is no
-  gold, no violet, no teal and no white metal rim.
-- **Atmosphere on the sheet**: a white backdrop and red splinter shards flying around the head. The shards
-  are effect, not weapon; neither enters a frame.
+Written from the region-by-region read of `w_war_hammer.jpg` in `NERO/docs/REFERENCE_READS.md` (section
+"war_hammer, read region by region"), not from a description. Every count below traces to a line in that read; a count the read
+marks UNSETTLED is marked UNMEASURED here. Crops and method: `war_hammer_ref_head_crop.png` and `war_hammer_ref_haft_crop.png` in this folder, 2.4x, read by eye.
 
 ## The block
 
 Construction:
 
-> one heavy two-handed hammer: a massive blocky head in dark plum-charcoal metal, a large blunt octagonal
-> striking face on one side with a red rim, a cluster of dark spikes forming a crown on the poll end, and
-> outward-flaring plated flanges on the cheek carrying their own spikes; an ornate centre block between them
-> with a snarling beast motif worked into the metal and a red core behind filigree; a thick haft with a
-> crimson cord-wrapped grip section at its middle, dark metal collars above and below, and a lower shaft in
-> a dark diamond-pattern wrap; a faceted dark metal pommel with short dark spikes at the butt
+> one heavy two-handed hammer: a dark plum-charcoal head lying across the top of the haft with a red rim light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes (one large up and out, two small close together on top, one pointing outward at the lower end); in the centre a carved block of dark relief faces and filigree over a glowing red-orange panel, with one small spike on top; at the other end a large flat striking plate with a curved notched flange standing behind it, a second flared flange below it and a large cone spike projecting from the end of the face. The haft: a wide flared disc collar at the head, a short dark band set with one red rectangular gem, a ring collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a dark diamond lattice with thin red lines, a ring collar and a faceted conical block, and a faceted pommel carrying small spikes and one large arrowhead point at the very end
 
 Colour and glow:
 
-> Dark plum and charcoal metal, a crimson cord wrap, and **red** as the only glow: red fissures across the
-> head's plates and a red core burning behind the filigree in the centre of the head. There is no gold, no
-> violet, no teal, no white metal rim, no aura, no background, no flying shards and no cast light.
+> Dark plum and charcoal metal, a crimson cord wrap, and red as the only glow: the red-orange panel in the centre of the head, the red rim light on every edge of the head and the red-lit cone spike. No gold, no violet, no teal, no white metal rim, no aura, no background, no flying red splinters and no cast light.
 
-Ornament vocabulary, allowed: octagonal striking face with a red rim, spiked crown on the poll,
-outward-flaring plated cheek flanges carrying spikes, ornate centre block, beast motif in the head, red core
-behind filigree, red fissures in the plates, crimson cord wrap, metal collars, diamond-pattern lower wrap,
-spiked faceted pommel.
+Ornament vocabulary, allowed: cap spikes, carved relief centre block, red-orange panel, flat striking plate, notched flange, lower flange, cone spike from the face, disc collars, ring collars, red rectangular gem, crimson cord grip, diamond lattice shaft with thin red lines, faceted spiked pommel with an arrowhead point.
 
-All three head nouns are named on purpose. The face and the poll are what a drawing keys on, and the cheek
-flanges are what make the head wide and asymmetric rather than a lump; a block that names only one angle of
-this head draws a slab.
+Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon**, violet or teal light, a second glow colour besides red, a smooth undecorated head, a plain cylindrical pommel, chains, ribbons, a second striking plate, flying red splinters as part of the weapon.
 
-Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon**, violet or
-teal light, a second glow colour besides red, a smooth undecorated head, a plain cylindrical pommel, chains,
-ribbons, a second striking face.
+Tier progression (same core construction at every tier; tiers raise material, finish and restrained effect
+only, and the tier wording below is unmeasured: the reference shows one tier):
 
-Tier progression, on the `w_shadow_blade.jpg` model (same core construction, growing mass and detail,
-restrained effect escalation):
+- **tier 1**: the same hammer in plainer metal, the same three zones and haft parts, a dim red panel. UNMEASURED.
+- **tier 2**: the same hammer with the relief faces clear in the centre block and a brighter panel. UNMEASURED.
+- **tier 3**: the same hammer with the full red panel and rim light. UNMEASURED.
 
-- **tier 1**: the same hammer: plain dark head with a blunt face and a few poll spikes, a plain dark haft
-  with one collar, a plain faceted pommel, no glow.
-- **tier 2**: the beast motif in the centre block, a dim red core, red fissures starting across the head, a
-  crimson cord wrap, collars above and below, spiked pommel.
-- **tier 3**: a dense spiked crown on the poll, a bright red core behind the filigree, red fissures over the
-  whole head, a crimson wrap and a diamond-pattern lower shaft, restrained red embers at the face and no
-  aura.
+Identity test: one heavy hammer with a flat striking plate between flared flanges, a spiked cap at the other end and a red-glowing centre is this weapon; a slab with no flanges is not, and a two-faced maul is not.
 
-Identity test: one heavy hammer with a blocky head, a blunt octagonal face, a spiked poll and a red core is
-this weapon; a slab with no face and no poll is not, and a maul with two faces is not.
+## Counts and where each comes from
 
-## What has to change in the manifest
-
-- `construction` says "massive rectangular head with a blunt face and a short reverse spike, thick dark haft
-  with two wrapped grip sections". The reverse is a **cluster** of spikes, not one spike; the head carries a
-  beast motif and a red core; the haft has one crimson wrap plus a diamond-pattern lower section, not two
-  grip wraps; and the butt has a spiked pommel. Replace from the block.
-- Tier summaries name "plain iron head with chipped edges" and later gold and violet. The head is plum
-  charcoal with red fissures, and there is no gold and no violet on it.
-- `class`, `hands` and `reach_px` are right: heavy bludgeon, two hands, 560.
+- Cap spikes, four: read, "Crown or socket". Four is what I could see; the far side is hidden, so more than four is possible. UNMEASURED beyond four.
+- Centre block spike, one: read, "Crown or socket".
+- Haft elements, in order, seven: read, "Haft, top to bottom". Five to six disc, ring and cone collar elements, UNSETTLED because two overlap near the head.
+- Red rectangular gem, one, on the band under the head collar: read, "Pendants".
+- Grip, one crimson cord section: read, "Haft".
+- Pommel spikes, about three on the upper left and two on the right, UNSETTLED; one large arrowhead point: read, "Ferrule or butt".
+- Not in the read and removed from the old block: "octagonal striking face" (the plate is a flat blunt plate, the octagon was a guess), "cluster of spikes crowning the poll" (the spikes are on a cap at the other end, four, not a cluster on the poll) and "snarling beast motif" (the centre carries dark relief faces, not a measured beast).
 
 ## Why gold on the armour is not a contradiction
 

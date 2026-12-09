@@ -92,11 +92,18 @@ FAMILIES = {
         connector=None,
         glow="red",
         grip="both hands on the haft with leverage-appropriate spacing",
-        finish=("dark plum-charcoal head with a blunt octagonal striking face, a cluster of dark spikes "
-                "crowning the poll, outward-flaring plated flanges on the cheek carrying their own spikes, "
-                "a snarling beast motif with a red core behind filigree, a crimson cord-wrapped grip between "
-                "collars, and a spiked faceted pommel"),
-        identity="one heavy hammer with a blunt octagonal face, a spiked poll and a red core",
+        finish=("a heavy dark plum-charcoal head lying across the top of the haft with a red rim light on every "
+                "edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes, "
+                "one large pointing up and out, two small close together on top and one pointing outward at "
+                "the lower end; in the centre a carved block of dark relief faces and filigree over a "
+                "glowing red-orange panel with one small spike on top; at the other end a large flat "
+                "striking plate with a curved notched flange standing behind it, a second flared flange "
+                "below it and a large cone spike projecting from the end of the face; a haft with a wide "
+                "flared disc collar at the head, a short dark band set with one red rectangular gem, a ring "
+                "collar, one crimson cord-wrapped grip, a flared disc collar below it, a lower shaft in a "
+                "dark diamond lattice with thin red lines, a ring collar and faceted conical block, and a "
+                "faceted pommel carrying small spikes and one large arrowhead point at the very end"),
+        identity="one heavy hammer with a flat striking plate between flared flanges, a spiked cap at the other end and a red-glowing centre",
         negatives=[GOLD_VEIN, "violet or teal light", "a second striking face", "a plain cylindrical pommel"],
     ),
     "doom_axe": dict(
@@ -104,11 +111,16 @@ FAMILIES = {
         connector=None,
         glow="teal-cyan",
         grip="both hands on the haft for leverage",
-        finish=("a deep blue-steel single-bit crescent with pale teal-cyan filigree scrollwork and a pale "
-                "cyan-white edge, teal-cyan flame licking off the outer edge, a skull collar with a spiked "
-                "finial, a second skull boss at the haft top, a thin blue-black haft, and a faceted butt cap "
-                "holding a diamond blue gem"),
-        identity="one single-bit crescent axe with a skull collar and teal flame off the outer edge",
+        finish=("a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer "
+                "convex edge a broad glowing cream-white-cyan band with teal-cyan flame tongues standing off "
+                "it and the upper tip running out into a long flame; the crescent set in a winged gothic dark "
+                "blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the "
+                "centre, and on the right a pointed back wing carrying a pedestal with one skull and one "
+                "spiked finial on top, the back wing with its own teal flame curling off it; below the head "
+                "a spiked collar boss holding a second skull, a long thin plain dark blue-black shaft with a "
+                "section of spiral wire wrap and ribbed rings in its lower half, and a dark winged cap at "
+                "the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead"),
+        identity="one large crescent axe in a winged gothic head with two skulls and teal flame off the outer edge and the right wing",
         negatives=[GOLD_VEIN, "red or violet glow", "a double-bit head", "a second blade"],
     ),
     "war_claws": dict(
