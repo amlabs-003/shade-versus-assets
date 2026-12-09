@@ -977,3 +977,61 @@ the record, 3 are ambiguous, and 62 were never drawn.
 The defect it found: a `no_frames` filler row shadows a sheet that lands later, so shadow_blade DEATH and
 VICTORY read as never drawn while their sheets sat on disk. Fixed in verdict_governing.py and both are judged
 now, both passing.
+
+## 08:10, main's rulings on the 27 D strips, the two full-size judgements, and the capacity correction
+
+**The acceptance standard, as main stated it and as it is to be read from here on:** a row is accepted on
+instrument plus main's eye on the contact sheet, not at full size. It is an honest standard rather than a
+perfect one and it is the only way through 640 frames. Where a row was judged at full size, the record
+says which scale.
+
+**Accepted, 24 rows**, on instrument and contact-sheet eye: soul_reaper IDLE, void_spear IDLE,
+void_spear BLOCK, void_spear VICTORY; the four WALKs (shadow_blade, soul_reaper, void_spear, doom_axe);
+the three HITs (shadow_blade, soul_reaper, void_spear); shadow_blade ATTACK_1, void_spear ATTACK_1,
+shadow_blade ATTACK_2, soul_reaper ATTACK_2, soul_reaper SPECIAL_ATTACK; the three GET_UPs
+(shadow_blade, soul_reaper, void_spear); soul_reaper JUMP, void_spear JUMP; soul_reaper FALL,
+void_spear FALL; soul_reaper DEATH.
+
+**Redraw, 2 rows**, main's ruling. soul_reaper ATTACK_1: frame 4 carries a bright red horizontal smear
+across the figure, a broken frame inside a row the instrument passed, which is why the eye check exists.
+shadow_blade SPECIAL_ATTACK: the shaft changes width between frames, a weapon identity failure, the
+defect the reference method was built to stop.
+
+**Full-size judgements made by the motion gate, 2 rows.**
+
+doom_axe WALK: accepted on instrument and full size. Loop closure 4.0 px against a 69.1 px limit, pass,
+which is the check that gates a walk; hips 16.5 and legs 16.6 recorded and not gating under the 05:21
+ruling; foot slide 36.9 against 22.5 unjudged, because slide is judged on idle and block only. At full
+size at least one boot is on the ground in every frame, lowest opaque pixel 963 to 968 against a 966
+baseline, so no float and no pop. The white sliver is a thin bright ground-contact line under one or both
+boots, 2 to 5 px, under both in f1 and under the right boot in f8: cosmetic, not the sole painted white,
+and it is in the alpha so where it appears it sets the frame's lowest pixel. Recorded as cosmetic.
+
+void_spear DEATH: queued for redraw, 6 frames. First reason: the class's own gating check is unjudged.
+Death gates on figure-box reversals of 1 or less; the recorded value is 2 and the check is marked
+unjudged because the crown-and-sole series does not hold on the raw frames, so the row's pass rests on
+hips 50.2 px with 1 reversal and legs 88.3 px with 2 reversals, and death gates on neither. A row with no
+verdict on its class requirement, wearing a pass, is worse than a fail. Second reason: the ground plane
+does not hold. f1 has the front boot 49 px above the rear boot's contact; f6 has both boots 16 to 29 px
+above the baseline with the spear butt as the lowest pixel, so the character floats about 30 px upward on
+the last frame of a death. Measured in the raw cells as well (raw cell 1's lowest ink is a 27 px sliver at
+the toe, raw cell 6's is a 4 px sliver at the spear butt), so it is in the drawing, not the matte or the
+assembler. Everything else reads correctly: monotonic sink, the spear plants as a prop, the head bows, the
+last frame is a kneel. The redraw fixes the ground plane, not the motion.
+
+**Capacity correction.** Masters exist for shadow_blade and twin_fangs only, so IDLE can be derived for
+two families today; the other six families each need one master drawn first, which buys five frames per
+row rather than six. Six drawings for 30 frames saved is worth it and is not free. The derived method is a
+shortcut through two classes, not a shortcut through the library: of the 13 classes one is proven (BLOCK),
+two are designed and unproven (IDLE, the held portion of VICTORY), and ten are out of scope by the spec's
+own rule, and 304 of the 378 missing frames are force work that must be drawn frame by frame.
+
+**A generator defect found while making the box_mode change.** Running `verdict_governing.py` today merges
+its cache back in and re-inserts the three pre-rename doom_axe IDLE keys (v01 fail, v02 and v03 pass), two
+of which name sheets that no longer exist. So a regeneration today would restore paths that are gone, which
+is the fifth record-and-disk disagreement of the night and the only one inside a generator. The box_mode
+passthrough was reverted with it rather than shipped untested: the change is one line in the record
+assembly, and `judge()` does return `box_mode`, but the run that was meant to prove it never re-judged the
+row because `--force` was not in the arguments, so the field is still unproven. All 106 rows stay marked
+`figure_box.recorded: false` with the reason, which is the honest state: 16 rows have a raw box file and 90
+have none, and no row records whether its verdict used one.

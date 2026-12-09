@@ -245,6 +245,37 @@ anywhere else must name the line it came from.
 The motion and identity measures, and what each one would miss, are in
 `docs/motion_and_identity_spec.md`.
 
+## Record and disk
+
+One rule, because the same disagreement happened four times in one night and each time it was treated as
+an incident:
+
+**Anything that names a file is checked against the tree when it is written and again when the tree
+changes, and anything generated is regenerated rather than edited.**
+
+In practice:
+
+- A path written into a record, a manifest or a doc is verified with an existence check at the moment it
+  is written. Not remembered, not inferred from a previous file.
+- When a file is renamed or replaced, every reference to it is swept in the same change: `git grep` for
+  the old basename across the tree, then each hit either repointed or marked as measuring what it
+  measured. A reference that pointed at the old file and would silently point at the new one is the
+  dangerous case, so it is repointed to the renamed file and annotated, never left to resolve by luck.
+- A generated artifact is regenerated from its source, never hand-edited. Where the generator cannot be
+  rerun (a retired instrument, a superseded measure), the artifact is annotated with what it measured and
+  which commit produced it, and that annotation says the numbers do not describe the current file.
+- A record that has to keep a delivered-but-superseded file names the path that still holds those frames,
+  and says what the canonical path means now. `superseded` means the delivery is not the current state of
+  the row, never that the file is gone.
+- A row, sheet or artifact whose status cannot be established is marked unknown with the reason. A field
+  that says honestly unknown is worth more than a field that says measured because measured was the
+  default.
+
+The four that produced this rule: a `no_frames` filler row that shadowed a sheet which landed later; a
+canonical path pointing at a version that was not the row; measurements of drawn sheets that stayed
+readable as measurements of the row after the drawn sheets became comparison material; and a generator
+whose cache re-inserts keys for files that no longer exist.
+
 ## Regenerating
 
 ```
