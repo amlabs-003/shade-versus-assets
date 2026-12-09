@@ -632,6 +632,71 @@ def body_mask(frame, family=None, grow=6):
     return fig, 'no weapon finder, the body mask is the figure mask'
 
 
+def body_mask_row(frame, W, grow=6):
+    """The body mask with one weapon mask for the whole row taken out.
+
+    Same contract as body_mask, but the weapon is the row's, not the frame's. It exists because the
+    weapon finder ranks components by area, and on a derived row the cells are one drawing resampled
+    at scales a percent or two apart: the ranking then swaps two masses of nearly equal area. On
+    twin_fangs IDLE cell 5 it picked the skirt tatters on the left hip instead of the dagger, and the
+    hips x-centroid moved 33.2 px on a drawing that is identical in every cell. A weapon that is the
+    same object in every cell cannot create motion, so its mask belongs to the row.
+    """
+    from scipy import ndimage as ndi
+    fig = frame[:, :, 3] >= ALPHA_MIN
+    if W is None or not W.any():
+        return fig, 'no row weapon mask, the body mask is the figure mask'
+    Wd = ndi.binary_dilation(W, iterations=grow)
+    cand = fig & ~Wd
+    if cand.sum() > 0.05 * fig.sum():
+        return _largest(cand), 'row weapon removed'
+    return fig, 'row weapon removal left too little, the body mask is the figure mask'
+
+
+def row_weapon_mask(aligned, family, iou_min=0.5):
+    """(mask or None, note): the weapon mask the row's frames agree on, for reuse on every frame.
+
+    The frame is not chosen by area or by median: on a derived row the weapon is one object drawn
+    once and resampled, so the mask most frames agree on is the row's weapon and a frame the finder
+    picked something else on is the outlier. The pick is the mask with the highest mean IoU against
+    the other frames' masks, and support is how many frames reach iou_min with it. Choosing the
+    median-area frame instead put twin_fangs IDLE's row mask on frame 5, the one frame whose pick was
+    the skirt tatters, and the mask then carried a constant cloth bias into every cell.
+    """
+    import numpy as np
+    masks = []
+    for fr in aligned:
+        try:
+            import hand_locator as HL
+            W = HL.weapon_component(fr, name=family)['W']
+            masks.append(W if W.any() else None)
+        except Exception:
+            masks.append(None)
+    good = [i for i, W in enumerate(masks) if W is not None]
+    if not good:
+        return None, 'no frame gave a weapon mask, frame masks used'
+    best = None
+    for i in good:
+        sc = []
+        for j in good:
+            if j == i:
+                continue
+            inter = int(np.logical_and(masks[i], masks[j]).sum())
+            uni = int(np.logical_or(masks[i], masks[j]).sum())
+            if uni:
+                sc.append(inter / float(uni))
+        mean = sum(sc) / len(sc) if sc else 0.0
+        cand = (mean, int(masks[i].sum()), i)
+        if best is None or cand[:2] > best[:2]:
+            best = cand
+    mean, area, i = best
+    support = 1 + sum(1 for j in good if j != i and
+                      int(np.logical_and(masks[i], masks[j]).sum()) /
+                      max(1, int(np.logical_or(masks[i], masks[j]).sum())) >= iou_min)
+    return masks[i], ('row weapon mask from frame %d, mean IoU %.2f, %d of %d frames support it, used on every frame'
+                      % (i + 1, mean, support, len(masks)))
+
+
 def align_offset(ref_mask, mask, max_shift=MAX_ALIGN_PX):
     """Integer column shift that puts this mask onto the reference, by least disagreement.
 
@@ -714,17 +779,19 @@ WEAPON_OCCLUSION_MAX = 0.25     # of the band's body pixels
 # a haft crossing the hips; a half would let a covering that hides a third of the band through.
 
 
-def weapon_occlusion(frame, box, family=None):
+def weapon_occlusion(frame, box, family=None, W=None, bmask=None):
     """Share of each band's body pixels that the weapon covers, or None when there is no weapon."""
     from scipy import ndimage as ndi
-    try:
-        import hand_locator as HL
-        W = HL.weapon_component(frame, name=family)['W']
-    except Exception:
-        return None
+    if W is None:
+        try:
+            import hand_locator as HL
+            W = HL.weapon_component(frame, name=family)['W']
+        except Exception:
+            return None
     if box is None or not W.any():
         return None
-    bmask, _ = body_mask(frame, family)
+    if bmask is None:
+        bmask, _ = body_mask(frame, family)
     out = {}
     for name, lo, hi in BAND_FRACTIONS:
         r0, r1 = band_rows(box, (lo, hi))
@@ -771,7 +838,47 @@ def placement_defect(frame, box, family=None, name=None):
                      % (box[1], gap, 100.0 * gap / max(1.0, fig_h), hb[1]))
 
 
-def strip_series_aligned(path, frames, family=None):
+def family_target_height(family):
+    """The family's figure height from the stance manifest, or None."""
+    try:
+        import json
+        import os
+        d = json.load(open(os.path.join("NERO", "manifests", "stance_manifest.json")))
+        return (d.get("families", {}).get(family) or {}).get("target_figure_height")
+    except Exception:
+        return None
+
+
+def fixed_row_box(boxes, family):
+    """One band frame of reference for the whole row, anchored on the sole line and the family height.
+
+    Main's ruling, 2026-12-09. Bands taken as fractions of each frame's own body box measure the box as
+    much as the body: on a row whose only change is a one percent vertical scale the crown and sole move
+    a pixel or two, every band boundary moves with them, and a thin weapon crossing a boundary swings a
+    centroid by tens of pixels. Here the frame of reference is fixed for the row, so the same measure
+    reads a drawn row and a derived one without knowing which it is.
+
+    The sole line comes from the row's own median body-box bottom, which on every row in this library is
+    the line the builder or the derivation pasted against. The height comes from the family's recorded
+    target_figure_height, the same number the conversion record uses.
+    """
+    good = [b for b in boxes if b]
+    if not good:
+        return None, "no body box to anchor on"
+    soles = sorted(int(b[3]) for b in good)
+    sole = soles[len(soles) // 2]
+    h = family_target_height(family)
+    src = "family target_figure_height %s" % h
+    if not h:
+        hs = sorted(int(b[3] - b[1] + 1) for b in good)
+        h = hs[len(hs) // 2]
+        src = "row median body height %d, no family target recorded" % h
+    x0 = min(int(b[0]) for b in good)
+    x1 = max(int(b[2]) for b in good)
+    return (x0, int(sole - h + 1), x1, int(sole)), "sole %d and %s" % (sole, src)
+
+
+def strip_series_aligned(path, frames, family=None, box_mode="frame", weapon="frame"):
     """strip_series_body on registration-aligned frames, plus the shifts and the foot slide.
 
     foot_slide_px is the largest horizontal move of a frame's own ground contact reference between
@@ -782,14 +889,26 @@ def strip_series_aligned(path, frames, family=None):
     raw = [canonical_frame(a[:, i * w:(i + 1) * w, :], path) for i in range(frames)]
     aligned, shifts, notes = align_frames(raw, family)
     pairs, boxes, groups, shares = [], [], [], []
+    per_frame = []
     for fr in aligned:
         box, note = frame_body_box(fr, family)
         placement_defect(fr, box, family, name=path)
-        bmask, _ = body_mask(fr, family)
+        per_frame.append(box)
+    rowbox, rownote = fixed_row_box(per_frame, family) if box_mode == "fixed" else (None, None)
+    Wrow, wnote = (None, None)
+    if weapon == "row":
+        Wrow, wnote = row_weapon_mask(aligned, family)
+    for fr, box in zip(aligned, per_frame):
+        if weapon == "row":
+            bmask, _ = body_mask_row(fr, Wrow)
+        else:
+            bmask, _ = body_mask(fr, family)
         boxes.append(box)
-        pairs.append(frame_series(fr, box, mask=bmask))
+        use = rowbox if box_mode == "fixed" else box
+        pairs.append(frame_series(fr, use, mask=bmask))
         groups.append(contact_groups(fr[:, :, 3]))
-        shares.append(weapon_occlusion(fr, box, family))
+        shares.append(weapon_occlusion(fr, use, family, W=(Wrow if weapon == "row" else None), bmask=bmask))
+    notes = list(notes) + ([rownote] if rownote else []) + ([wnote] if wnote else [])
     # the foot is tracked as one group carried forward by nearest column, not re-picked as "the
     # lowest" every frame: a reference that can jump between groups reports the jump as a slide
     supports = []
@@ -896,9 +1015,14 @@ def _frames_of_name(path):
     return int(m.group(1)) if m else 1
 
 
-def report_aligned(path, frames, family=None, loop=True):
-    """The governing report: bands on the body box of registration-aligned frames."""
-    ser, masses, bad, boxes, supports, shifts, slides, shares, notes = strip_series_aligned(path, frames, family)
+def report_aligned(path, frames, family=None, loop=True, box_mode="frame", weapon="frame"):
+    """The governing report: bands on the body box of registration-aligned frames.
+
+    box_mode "frame" is the historical measure, one box per frame. "fixed" puts every frame's bands on
+    one frame of reference for the row, anchored on the sole line and the family figure height.
+    """
+    ser, masses, bad, boxes, supports, shifts, slides, shares, notes = strip_series_aligned(
+        path, frames, family, box_mode=box_mode, weapon=weapon)
     hs = [b[3] - b[1] + 1 for b in boxes if b]
     hmed = int(sorted(hs)[len(hs) // 2]) if hs else None
     out = {}
@@ -910,7 +1034,8 @@ def report_aligned(path, frames, family=None, loop=True):
         st["figure_height_px"] = hmed
         st["alpha_min"] = ALPHA_MIN
         st["canvas"] = canvas_of(path, frames)
-        st["box"] = "body"
+        st["box"] = "body" if box_mode == "frame" else "fixed row frame"
+        st["weapon_mask"] = "row" if weapon == "row" else "frame"
         st["measure"] = "band centroid on frames aligned to the body silhouette by translation only"
         st["align_shift_px"] = shifts
         st["support_px"] = [None if v is None else round(v, 1) for v in supports]
@@ -1278,7 +1403,7 @@ def animation_of(path):
     return m.group(1) if m else None
 
 
-def judge(path, frames, family=None, animation=None):
+def judge(path, frames, family=None, animation=None, box_mode="frame", weapon="frame"):
     """The report and the verdict from one series, with the measure named on both.
 
     The only supported way to judge a row. verdict() judges whatever report it is handed, so a caller
@@ -1289,11 +1414,13 @@ def judge(path, frames, family=None, animation=None):
     if anim is None:
         raise ValueError("cannot tell the animation from %s; pass animation=" % path)
     rc = row_class(anim)
-    res = report_aligned(path, frames, family=family, loop=loops(anim))
+    res = report_aligned(path, frames, family=family, loop=loops(anim), box_mode=box_mode, weapon=weapon)
     v = verdict(rc, res, path=path, frames=frames, family=family)
     v["measure"] = sorted({st.get("measure") for k, st in res.items()
                            if not k.startswith("_") and st.get("measure")})
     v["series_from"] = "report_aligned"
+    v["box_mode"] = box_mode
+    v["weapon_mask"] = weapon
     v["foot_slide_px"] = res["_align"]["foot_slide_px"]
     v["foot_slide_limit_px"] = res["_align"]["foot_slide_limit_px"]
     v["foot_len_px"] = res["_align"]["foot_len_px"]
