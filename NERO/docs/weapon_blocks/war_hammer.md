@@ -8,8 +8,9 @@ Status: draft for main's review. Not wired into `NERO/tools/nero_data.py` yet.
 ## What the reference shows, read off the image
 
 - **Head**: one massive blocky head in dark plum-charcoal metal. On one side a **large blunt octagonal
-  striking face** with a red rim; on the other a **cluster of dark spikes** forming a crown on the poll end.
-  The two are joined by an ornate centre block.
+  striking face** with a red rim; on the other a **cluster of dark spikes** forming a crown on the poll end;
+  on the cheek, **outward-flaring plated flanges** carrying their own spikes. The three are joined by an
+  ornate centre block.
 - **Centre**: a **glowing red core** behind dark filigree in the middle of the head, with a snarling beast
   or face motif worked into the metal around it. It is the brightest point of the weapon.
 - **Cracks**: red glowing fissures run across the head's plates and around the striking face.
@@ -26,8 +27,9 @@ Status: draft for main's review. Not wired into `NERO/tools/nero_data.py` yet.
 Construction:
 
 > one heavy two-handed hammer: a massive blocky head in dark plum-charcoal metal, a large blunt octagonal
-> striking face on one side with a red rim, a cluster of dark spikes forming a crown on the poll end, and an
-> ornate centre block between them with a snarling beast motif worked into the metal; a thick haft with a
+> striking face on one side with a red rim, a cluster of dark spikes forming a crown on the poll end, and
+> outward-flaring plated flanges on the cheek carrying their own spikes; an ornate centre block between them
+> with a snarling beast motif worked into the metal and a red core behind filigree; a thick haft with a
 > crimson cord-wrapped grip section at its middle, dark metal collars above and below, and a lower shaft in
 > a dark diamond-pattern wrap; a faceted dark metal pommel with short dark spikes at the butt
 
@@ -37,9 +39,14 @@ Colour and glow:
 > head's plates and a red core burning behind the filigree in the centre of the head. There is no gold, no
 > violet, no teal, no white metal rim, no aura, no background, no flying shards and no cast light.
 
-Ornament vocabulary, allowed: octagonal striking face with a red rim, spiked crown on the poll, ornate
-centre block, beast motif in the head, red fissures in the plates, crimson cord wrap, metal collars,
-diamond-pattern lower wrap, spiked faceted pommel.
+Ornament vocabulary, allowed: octagonal striking face with a red rim, spiked crown on the poll,
+outward-flaring plated cheek flanges carrying spikes, ornate centre block, beast motif in the head, red core
+behind filigree, red fissures in the plates, crimson cord wrap, metal collars, diamond-pattern lower wrap,
+spiked faceted pommel.
+
+All three head nouns are named on purpose. The face and the poll are what a drawing keys on, and the cheek
+flanges are what make the head wide and asymmetric rather than a lump; a block that names only one angle of
+this head draws a slab.
 
 Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon**, violet or
 teal light, a second glow colour besides red, a smooth undecorated head, a plain cylindrical pommel, chains,

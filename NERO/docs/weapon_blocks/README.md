@@ -26,7 +26,11 @@ it, and a hand-written line that names a colour, a shape or an ornament is a def
 6. **The tier-1 test is recognition, not detail count.** The brief's rule is that the tiers preserve one
    recognizable weapon identity, so tier 1 asks "would he still recognise this as the same weapon", not
    "does it show less".
-7. **Gold veins are the armour's identity, not the weapon's.** The armour block may require gold fracture
+7. **Built gold or glowing gold: that is the test for any gold on a weapon.** Gilt fillet, scrollwork and a
+   bezel are shapes that were built, so they are construction and they are allowed; a gold fracture vein is
+   the armour's texture bleeding into a weapon, and it is forbidden. Twin Fangs is the family this rule was
+   written for, and the next family does not have to rediscover which side of the line its gold is on.
+8. **Gold veins are the armour's identity, not the weapon's.** The armour block may require gold fracture
    veins and a weapon block forbids them. Two objects, two rules, and both blocks say so in those terms so
    nobody "fixes" one of them.
 
