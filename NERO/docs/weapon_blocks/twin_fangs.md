@@ -87,5 +87,6 @@ it does not delete a feature so much as leave a plausible wrong sheet open. It w
 pair of daggers coming back in dark steel is exactly what a negative is for and the change costs nothing. This is the
 part of the pass that is this lane's own.
 
-Measured after both changes: prompt 2168 characters raw, sha1 `de2653ef`, all eight regenerated with twin_fangs the only
-file that differs from origin.
+Measured after both changes: prompt 2168 characters raw, sha1 `de2653ef`; as pasted, flattened to 2160 characters, sha1
+`058b5702`, which is the form the archive records for every family. All eight regenerated with twin_fangs the only file
+that differs from origin.
