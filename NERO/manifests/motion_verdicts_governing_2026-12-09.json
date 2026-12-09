@@ -1,0 +1,2979 @@
+{
+ "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the body mask with the weapon removed, on frames aligned to the body silhouette by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
+ "measure": "band centroid on the body box of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only",
+ "instrument_commit": "ba1a7cc8",
+ "alpha_min": 64,
+ "canvas": 1024,
+ "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
+ "reversal_deadband": "0.006 of figure height, the idle class noise floor",
+ "foot_slide": "a quarter of the row's own foot length, taken from frames with one contact group, then the family median, then the library median marked borrowed; judged on idle and block only, recorded and unjudged elsewhere",
+ "no_truncation_rule": "every band is judged on every frame of the row or unjudged",
+ "rows": {
+  "anim_doom_axe_IDLE_6x1024_v01.png": {
+   "result": "fail",
+   "family": "doom_axe",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 28.6,
+    "reversals": 1,
+    "figure_height_px": 1151,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 67.0,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 150.3,
+    "limit_px": 37.2,
+    "length_px": 149,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -19,
+    19,
+    -31,
+    0,
+    4,
+    1
+   ],
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 67.0,
+     "max_px": 6.9,
+     "fraction": 0.006,
+     "figure_height_px": 1151,
+     "pass": false,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 28.6,
+     "max_px": 6.9,
+     "fraction": 0.006,
+     "figure_height_px": 1151,
+     "pass": false,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "a breath goes out and comes back, which is one direction change"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 150.3,
+     "max_px": 37.2,
+     "foot_len_px": 149,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": false,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_doom_axe_IDLE_6x1024_v02.png": {
+   "result": "fail",
+   "family": "doom_axe",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 6.9,
+    "reversals": 0,
+    "figure_height_px": 1151,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 8.1,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 10.9,
+    "limit_px": 21.5,
+    "length_px": 86,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -8,
+    -6,
+    0,
+    7,
+    11,
+    -8
+   ],
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 8.1,
+     "max_px": 6.9,
+     "fraction": 0.006,
+     "figure_height_px": 1151,
+     "pass": false,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 6.9,
+     "max_px": 6.9,
+     "fraction": 0.006,
+     "figure_height_px": 1151,
+     "pass": true,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "a breath goes out and comes back, which is one direction change"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 10.9,
+     "max_px": 21.5,
+     "foot_len_px": 86,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": true,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_doom_axe_IDLE_6x1024_v03.png": {
+   "result": "fail",
+   "family": "doom_axe",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 5.1,
+    "reversals": 0,
+    "figure_height_px": 1150,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 5.9,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 7.3,
+    "limit_px": 22.2,
+    "length_px": 89,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    4,
+    0,
+    -15,
+    2,
+    -10,
+    6
+   ],
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 5.9,
+     "max_px": 6.9,
+     "fraction": 0.006,
+     "figure_height_px": 1150,
+     "pass": true,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 5.1,
+     "max_px": 6.9,
+     "fraction": 0.006,
+     "figure_height_px": 1150,
+     "pass": true,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "reversals",
+     "value": 3,
+     "max": 1,
+     "pass": false,
+     "reason": "a breath goes out and comes back, which is one direction change"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 3,
+     "max": 1,
+     "pass": false,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 7.3,
+     "max_px": 22.2,
+     "foot_len_px": 89,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": true,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_doom_axe_WALK_8x1024_v01.png": {
+   "result": "pass",
+   "family": "doom_axe",
+   "animation": "WALK",
+   "frames": 8,
+   "class": "walk",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 8.5,
+    "reversals": 0,
+    "figure_height_px": 1151,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 9.6,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 26.9,
+    "limit_px": 22.5,
+    "length_px": 90,
+    "length_from": "family doom_axe median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    16,
+    17,
+    -1,
+    -12,
+    -10,
+    8,
+    5,
+    0
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 8.5,
+     "max_px": 69.1,
+     "fraction": 0.06,
+     "figure_height_px": 1151,
+     "pass": true,
+     "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 9.6,
+     "max_px": 69.1,
+     "fraction": 0.06,
+     "figure_height_px": 1151,
+     "pass": true,
+     "reason": "same basis: the legs band follows the hips in a walk"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.06,
+     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
+    },
+    "legs": {
+     "fraction": 0.06,
+     "source": "gait kinematics, doubled for the silhouette"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_shadow_blade_ATTACK_1_6x1024_v01.png": {
+   "result": "pass",
+   "family": "shadow_blade",
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "class": "attack",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 78.7,
+    "reversals": 3,
+    "figure_height_px": 1016,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 55.4,
+    "reversals": 1,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 269.5,
+    "limit_px": 19.0,
+    "length_px": 76,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -37,
+    24,
+    0,
+    45,
+    -28,
+    45
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 78.7,
+     "max_px": 254.0,
+     "fraction": 0.25,
+     "figure_height_px": 1016,
+     "pass": true,
+     "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 55.4,
+     "max_px": 254.0,
+     "fraction": 0.25,
+     "figure_height_px": 1016,
+     "pass": true,
+     "reason": "same basis: the stance drives the swing"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_shadow_blade_ATTACK_2_8x1024_v01.png": {
+   "result": "pass",
+   "family": "shadow_blade",
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "class": "attack",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 93.4,
+    "reversals": 5,
+    "figure_height_px": 895,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 40.9,
+    "reversals": 4,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 30.6,
+    "limit_px": 18.8,
+    "length_px": 75,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -3,
+    0,
+    53,
+    -16,
+    13,
+    53,
+    26,
+    19
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 93.4,
+     "max_px": 223.8,
+     "fraction": 0.25,
+     "figure_height_px": 895,
+     "pass": true,
+     "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 40.9,
+     "max_px": 223.8,
+     "fraction": 0.25,
+     "figure_height_px": 895,
+     "pass": true,
+     "reason": "same basis: the stance drives the swing"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_shadow_blade_BLOCK_4x1024_v01.png": {
+   "result": "fail",
+   "family": "shadow_blade",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 51.9,
+    "reversals": 1,
+    "figure_height_px": 989,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 25.0,
+    "reversals": 1,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 116.0,
+    "limit_px": 19.8,
+    "length_px": 79,
+    "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    -52,
+    -61,
+    -25,
+    0
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 51.9,
+     "max_px": 29.7,
+     "fraction": 0.03,
+     "figure_height_px": 989,
+     "pass": false,
+     "reason": "a block is a hold with the feet planted: the weight shifts inside a guard, a small share of the figure, and the amplitude is what distinguishes it from idle"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 25.0,
+     "max_px": 29.7,
+     "fraction": 0.03,
+     "figure_height_px": 989,
+     "pass": true,
+     "reason": "same: planted"
+    },
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "one small settle, no oscillation"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 116.0,
+     "max_px": 19.8,
+     "foot_len_px": 79,
+     "foot_len_from": "family shadow_blade median, borrowed: this row has no single-contact frame",
+     "pass": false,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_shadow_blade_HIT_3x1024_v01.png": {
+   "result": "pass",
+   "family": "shadow_blade",
+   "animation": "HIT",
+   "frames": 3,
+   "class": "hit",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 29.1,
+    "reversals": 1,
+    "figure_height_px": 1073,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 12.1,
+    "reversals": 1,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 27.5,
+    "limit_px": 19.8,
+    "length_px": 79,
+    "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    45,
+    0,
+    56
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "a hit is one displacement and a return: exactly one direction change"
+    },
+    {
+     "band": "legs",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "same"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    },
+    "legs": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_shadow_blade_IDLE_6x1024_v01.png": {
+   "result": "fail",
+   "family": "shadow_blade",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 32.7,
+    "reversals": 2,
+    "figure_height_px": 1130,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 31.4,
+    "reversals": 2,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 24.9,
+    "limit_px": 19.8,
+    "length_px": 79,
+    "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    16,
+    -7,
+    -11,
+    0,
+    -19,
+    -6
+   ],
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 31.4,
+     "max_px": 6.8,
+     "fraction": 0.006,
+     "figure_height_px": 1130,
+     "pass": false,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 32.7,
+     "max_px": 6.8,
+     "fraction": 0.006,
+     "figure_height_px": 1130,
+     "pass": false,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "a breath goes out and comes back, which is one direction change"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 3,
+     "max": 1,
+     "pass": false,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 24.9,
+     "max_px": 19.8,
+     "foot_len_px": 79,
+     "foot_len_from": "family shadow_blade median, borrowed: this row has no single-contact frame",
+     "pass": false,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_shadow_blade_RUN_8x1024_v01.png": {
+   "result": "fail",
+   "family": "shadow_blade",
+   "animation": "RUN",
+   "frames": 8,
+   "class": "run",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 179.1,
+    "reversals": 5,
+    "figure_height_px": 814,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 42.4,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 658.3,
+    "limit_px": 41.5,
+    "length_px": 166,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    0,
+    47,
+    55,
+    12,
+    51,
+    59,
+    24,
+    29
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 179.1,
+     "max_px": 81.4,
+     "fraction": 0.1,
+     "figure_height_px": 814,
+     "pass": false,
+     "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 42.4,
+     "max_px": 81.4,
+     "fraction": 0.1,
+     "figure_height_px": 814,
+     "pass": true,
+     "reason": "same basis"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.1,
+     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
+    },
+    "legs": {
+     "fraction": 0.1,
+     "source": "gait kinematics, doubled; provisional"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png": {
+   "result": "pass",
+   "family": "shadow_blade",
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "class": "attack",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 111.2,
+    "reversals": 7,
+    "figure_height_px": 951,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 116.9,
+    "reversals": 5,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 1014.9,
+    "limit_px": 20.8,
+    "length_px": 83,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    82,
+    -140,
+    0,
+    32,
+    13,
+    80,
+    16,
+    7,
+    -38,
+    54
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 111.2,
+     "max_px": 237.8,
+     "fraction": 0.25,
+     "figure_height_px": 951,
+     "pass": true,
+     "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 116.9,
+     "max_px": 237.8,
+     "fraction": 0.25,
+     "figure_height_px": 951,
+     "pass": true,
+     "reason": "same basis: the stance drives the swing"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_shadow_blade_WALK_8x1024_v01.png": {
+   "result": "pass",
+   "family": "shadow_blade",
+   "animation": "WALK",
+   "frames": 8,
+   "class": "walk",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 33.0,
+    "reversals": 3,
+    "figure_height_px": 1147,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 62.0,
+    "reversals": 2,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 237.3,
+    "limit_px": 19.8,
+    "length_px": 79,
+    "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    1,
+    -34,
+    -1,
+    -14,
+    15,
+    -83,
+    0,
+    -38
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 33.0,
+     "max_px": 68.8,
+     "fraction": 0.06,
+     "figure_height_px": 1147,
+     "pass": true,
+     "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 62.0,
+     "max_px": 68.8,
+     "fraction": 0.06,
+     "figure_height_px": 1147,
+     "pass": true,
+     "reason": "same basis: the legs band follows the hips in a walk"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.06,
+     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
+    },
+    "legs": {
+     "fraction": 0.06,
+     "source": "gait kinematics, doubled for the silhouette"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_soul_reaper_ATTACK_1_6x1024_v01.png": {
+   "result": "pass",
+   "family": "soul_reaper",
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "class": "attack",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 184.3,
+    "reversals": 3,
+    "figure_height_px": 1031,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 134.5,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 800.0,
+    "limit_px": 33.5,
+    "length_px": 134,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -160,
+    -160,
+    0,
+    -1,
+    -63,
+    -129
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 184.3,
+     "max_px": 257.8,
+     "fraction": 0.25,
+     "figure_height_px": 1031,
+     "pass": true,
+     "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 134.5,
+     "max_px": 257.8,
+     "fraction": 0.25,
+     "figure_height_px": 1031,
+     "pass": true,
+     "reason": "same basis: the stance drives the swing"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_soul_reaper_ATTACK_2_8x1024_v01.png": {
+   "result": "pass",
+   "family": "soul_reaper",
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "class": "attack",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 74.9,
+    "reversals": 3,
+    "figure_height_px": 972,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 162.7,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 913.9,
+    "limit_px": 13.0,
+    "length_px": 52,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    40,
+    72,
+    134,
+    160,
+    160,
+    0,
+    99,
+    160
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 74.9,
+     "max_px": 243.0,
+     "fraction": 0.25,
+     "figure_height_px": 972,
+     "pass": true,
+     "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 162.7,
+     "max_px": 243.0,
+     "fraction": 0.25,
+     "figure_height_px": 972,
+     "pass": true,
+     "reason": "same basis: the stance drives the swing"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_soul_reaper_BLOCK_4x1024_v01.png": {
+   "result": "fail",
+   "family": "soul_reaper",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 29.4,
+    "reversals": 1,
+    "figure_height_px": 1071,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 32.8,
+    "reversals": 1,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 62.8,
+    "limit_px": 6.8,
+    "length_px": 27,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    109,
+    124,
+    0,
+    0
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 29.4,
+     "max_px": 32.1,
+     "fraction": 0.03,
+     "figure_height_px": 1071,
+     "pass": true,
+     "reason": "a block is a hold with the feet planted: the weight shifts inside a guard, a small share of the figure, and the amplitude is what distinguishes it from idle"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 32.8,
+     "max_px": 32.1,
+     "fraction": 0.03,
+     "figure_height_px": 1071,
+     "pass": false,
+     "reason": "same: planted"
+    },
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "one small settle, no oscillation"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 62.8,
+     "max_px": 6.8,
+     "foot_len_px": 27,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": false,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_soul_reaper_DEATH_6x1024_v01.png": {
+   "result": "fail",
+   "family": "soul_reaper",
+   "animation": "DEATH",
+   "frames": 6,
+   "class": "death",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 107.4,
+    "reversals": 2,
+    "figure_height_px": 1113,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 62.0,
+    "reversals": 2,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 169.2,
+    "limit_px": 13.0,
+    "length_px": 52,
+    "length_from": "family soul_reaper median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    0,
+    49,
+    112,
+    157,
+    160,
+    -160
+   ],
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 3,
+     "max": 1,
+     "net_py": 109.5,
+     "steps_px": [
+      35.0,
+      37.0,
+      33.5,
+      -25.5,
+      29.5
+     ],
+     "height_change_px": -215,
+     "frame_box_net_px": 183.0,
+     "how": [
+      "weapon removed"
+     ],
+     "pass": false,
+     "reason": "a death goes down and stays down: one settle, and no direction change after it"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
+  },
+  "anim_soul_reaper_FALL_4x1024_v01.png": {
+   "result": "fail",
+   "family": "soul_reaper",
+   "animation": "FALL",
+   "frames": 4,
+   "class": "fall",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 98.8,
+    "reversals": 1,
+    "figure_height_px": 1145,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 119.7,
+    "reversals": 2,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 145.3,
+    "limit_px": 13.0,
+    "length_px": 52,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -38,
+    0,
+    32,
+    -71
+   ],
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 2,
+     "max": 1,
+     "net_py": 42.5,
+     "steps_px": [
+      -78.5,
+      58.0,
+      63.0
+     ],
+     "height_change_px": 25,
+     "frame_box_net_px": 177.0,
+     "how": [
+      "weapon removed"
+     ],
+     "pass": false,
+     "reason": "a fall is one direction down"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
+  },
+  "anim_soul_reaper_GET_UP_5x1024_v01.png": {
+   "result": "pass",
+   "family": "soul_reaper",
+   "animation": "GET_UP",
+   "frames": 5,
+   "class": "get_up",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 34.9,
+    "reversals": 0,
+    "figure_height_px": 1132,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 42.9,
+    "reversals": 1,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 162.5,
+    "limit_px": 13.0,
+    "length_px": 52,
+    "length_from": "family soul_reaper median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    -14,
+    12,
+    26,
+    58,
+    0
+   ],
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 1,
+     "max": 1,
+     "net_py": -135.0,
+     "steps_px": [
+      -28.0,
+      -32.5,
+      -48.0,
+      -26.5
+     ],
+     "height_change_px": 268,
+     "frame_box_net_px": -84.0,
+     "how": [
+      "weapon removed"
+     ],
+     "pass": true,
+     "reason": "a get-up is the mirror of a death: one direction up, one settle"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
+  },
+  "anim_soul_reaper_HIT_3x1024_v01.png": {
+   "result": "pass",
+   "family": "soul_reaper",
+   "animation": "HIT",
+   "frames": 3,
+   "class": "hit",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 97.7,
+    "reversals": 0,
+    "figure_height_px": 731,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 99.5,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 44.3,
+    "limit_px": 13.0,
+    "length_px": 52,
+    "length_from": "family soul_reaper median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    -45,
+    0,
+    142
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "a hit is one displacement and a return: exactly one direction change"
+    },
+    {
+     "band": "legs",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "same"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    },
+    "legs": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_soul_reaper_IDLE_6x1024_v01.png": {
+   "result": "fail",
+   "family": "soul_reaper",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 11.1,
+    "reversals": 1,
+    "figure_height_px": 1134,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 6.8,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 20.4,
+    "limit_px": 13.0,
+    "length_px": 52,
+    "length_from": "family soul_reaper median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    -13,
+    0,
+    18,
+    5,
+    2,
+    -1
+   ],
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 6.8,
+     "max_px": 6.8,
+     "fraction": 0.006,
+     "figure_height_px": 1134,
+     "pass": true,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 11.1,
+     "max_px": 6.8,
+     "fraction": 0.006,
+     "figure_height_px": 1134,
+     "pass": false,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "unjudged",
+     "pass": false,
+     "unavailable": true,
+     "reason": "the band is unjudged on this row, so its reversal count is not judged either"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 20.4,
+     "max_px": 13.0,
+     "foot_len_px": 52,
+     "foot_len_from": "family soul_reaper median, borrowed: this row has no single-contact frame",
+     "pass": false,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_soul_reaper_JUMP_6x1024_v01.png": {
+   "result": "pass",
+   "family": "soul_reaper",
+   "animation": "JUMP",
+   "frames": 6,
+   "class": "jump",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 59.8,
+    "reversals": 2,
+    "figure_height_px": 1143,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 180.3,
+    "reversals": 2,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 432.2,
+    "limit_px": 6.8,
+    "length_px": 27,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    160,
+    1,
+    -1,
+    0,
+    113,
+    160
+   ],
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 2,
+     "max": 2,
+     "net_py": 27.0,
+     "steps_px": [
+      -112.5,
+      -36.5,
+      -24.5,
+      13.0,
+      187.5
+     ],
+     "height_change_px": -32,
+     "frame_box_net_px": 26.5,
+     "how": [
+      "weapon finder refused (Refuse), the body box is the figure box",
+      "weapon removed"
+     ],
+     "pass": true,
+     "reason": "up then down is one reversal; two allows the take-off and landing settle"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
+  },
+  "anim_soul_reaper_RUN_8x1024_v01.png": {
+   "result": "fail",
+   "family": "soul_reaper",
+   "animation": "RUN",
+   "frames": 8,
+   "class": "run",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 179.5,
+    "reversals": 5,
+    "figure_height_px": 765,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 223.0,
+    "reversals": 5,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 717.6,
+    "limit_px": 12.5,
+    "length_px": 50,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -10,
+    47,
+    25,
+    -41,
+    -16,
+    0,
+    -23,
+    -50
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 179.5,
+     "max_px": 76.5,
+     "fraction": 0.1,
+     "figure_height_px": 765,
+     "pass": false,
+     "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 223.0,
+     "max_px": 76.5,
+     "fraction": 0.1,
+     "figure_height_px": 765,
+     "pass": false,
+     "reason": "same basis"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.1,
+     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
+    },
+    "legs": {
+     "fraction": 0.1,
+     "source": "gait kinematics, doubled; provisional"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png": {
+   "result": "pass",
+   "family": "soul_reaper",
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "class": "attack",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 259.1,
+    "reversals": 7,
+    "figure_height_px": 1072,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 211.6,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 458.9,
+    "limit_px": 25.5,
+    "length_px": 102,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    82,
+    0,
+    13,
+    106,
+    160,
+    50,
+    160,
+    20,
+    160,
+    160
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 259.1,
+     "max_px": 268.0,
+     "fraction": 0.25,
+     "figure_height_px": 1072,
+     "pass": true,
+     "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 211.6,
+     "max_px": 268.0,
+     "fraction": 0.25,
+     "figure_height_px": 1072,
+     "pass": true,
+     "reason": "same basis: the stance drives the swing"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_soul_reaper_VICTORY_6x1024_v01.png": {
+   "result": "fail",
+   "family": "soul_reaper",
+   "animation": "VICTORY",
+   "frames": 6,
+   "class": "victory",
+   "passes": false,
+   "unjudged_checks": [
+    "foot_slide"
+   ],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 189.2,
+    "reversals": 2,
+    "figure_height_px": 1127,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 135.4,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 27.6,
+    "limit_px": 13.0,
+    "length_px": 52,
+    "length_from": "family soul_reaper median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    -116,
+    -86,
+    -81,
+    -25,
+    0,
+    -15
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 189.2,
+     "max_px": 90.2,
+     "fraction": 0.08,
+     "figure_height_px": 1127,
+     "pass": false,
+     "reason": "a victory is a hold with the feet planted but a larger gesture than a block, so the same rule with a bigger amplitude"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 135.4,
+     "max_px": 90.2,
+     "fraction": 0.08,
+     "figure_height_px": 1127,
+     "pass": false,
+     "reason": "same"
+    },
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 2,
+     "max": 1,
+     "pass": false,
+     "reason": "one settle into the pose"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "value_px": 27.6,
+     "max_px": 13.0,
+     "foot_len_px": 52,
+     "foot_len_from": "family soul_reaper median, borrowed: this row has no single-contact frame",
+     "pass": null,
+     "reason": "the brief's table gives this row as a one-shot and declares no phases, so no stationary interval can be named; the slide is recorded and not judged, rather than passed conditionally or failed across a pose change"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
+    },
+    "legs": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: planted, larger gesture"
+    }
+   },
+   "unjudged": [
+    "foot_slide"
+   ]
+  },
+  "anim_soul_reaper_WALK_8x1024_v01.png": {
+   "result": "pass",
+   "family": "soul_reaper",
+   "animation": "WALK",
+   "frames": 8,
+   "class": "walk",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 18.5,
+    "reversals": 3,
+    "figure_height_px": 1146,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 18.1,
+    "reversals": 1,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 287.5,
+    "limit_px": 34.0,
+    "length_px": 136,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -22,
+    -15,
+    0,
+    6,
+    11,
+    19,
+    16,
+    -4
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 18.5,
+     "max_px": 68.8,
+     "fraction": 0.06,
+     "figure_height_px": 1146,
+     "pass": true,
+     "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 18.1,
+     "max_px": 68.8,
+     "fraction": 0.06,
+     "figure_height_px": 1146,
+     "pass": true,
+     "reason": "same basis: the legs band follows the hips in a walk"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.06,
+     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
+    },
+    "legs": {
+     "fraction": 0.06,
+     "source": "gait kinematics, doubled for the silhouette"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_twin_fangs_RUN_8x1024_v01.png": {
+   "result": "fail",
+   "family": "twin_fangs",
+   "animation": "RUN",
+   "frames": 8,
+   "class": "run",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 108.5,
+    "reversals": 3,
+    "figure_height_px": 911,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 48.1,
+    "reversals": 5,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 92.2,
+    "limit_px": 26.5,
+    "length_px": 106,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -45,
+    0,
+    10,
+    7,
+    -3,
+    21,
+    -18,
+    -4
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 108.5,
+     "max_px": 91.1,
+     "fraction": 0.1,
+     "figure_height_px": 911,
+     "pass": false,
+     "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 48.1,
+     "max_px": 91.1,
+     "fraction": 0.1,
+     "figure_height_px": 911,
+     "pass": true,
+     "reason": "same basis"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.1,
+     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
+    },
+    "legs": {
+     "fraction": 0.1,
+     "source": "gait kinematics, doubled; provisional"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_void_spear_ATTACK_1_6x1024_v01.png": {
+   "result": "pass",
+   "family": "void_spear",
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "class": "attack",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 72.9,
+    "reversals": 2,
+    "figure_height_px": 895,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 78.7,
+    "reversals": 1,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 926.5,
+    "limit_px": 16.2,
+    "length_px": 65,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -160,
+    -20,
+    0,
+    -43,
+    -59,
+    -113
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 72.9,
+     "max_px": 223.8,
+     "fraction": 0.25,
+     "figure_height_px": 895,
+     "pass": true,
+     "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 78.7,
+     "max_px": 223.8,
+     "fraction": 0.25,
+     "figure_height_px": 895,
+     "pass": true,
+     "reason": "same basis: the stance drives the swing"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_void_spear_ATTACK_2_8x1024_v01.png": {
+   "result": "pass",
+   "family": "void_spear",
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "class": "attack",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 166.4,
+    "reversals": 3,
+    "figure_height_px": 889,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 90.9,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 91.2,
+    "limit_px": 18.8,
+    "length_px": 75,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -47,
+    -31,
+    0,
+    49,
+    74,
+    46,
+    115,
+    -25
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 166.4,
+     "max_px": 222.2,
+     "fraction": 0.25,
+     "figure_height_px": 889,
+     "pass": true,
+     "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 90.9,
+     "max_px": 222.2,
+     "fraction": 0.25,
+     "figure_height_px": 889,
+     "pass": true,
+     "reason": "same basis: the stance drives the swing"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_void_spear_BLOCK_4x1024_v01.png": {
+   "result": "fail",
+   "family": "void_spear",
+   "animation": "BLOCK",
+   "frames": 4,
+   "class": "block",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 29.8,
+    "reversals": 1,
+    "figure_height_px": 910,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 45.5,
+    "reversals": 2,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 36.8,
+    "limit_px": 18.5,
+    "length_px": 74,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    10,
+    66,
+    23,
+    0
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 29.8,
+     "max_px": 27.3,
+     "fraction": 0.03,
+     "figure_height_px": 910,
+     "pass": false,
+     "reason": "a block is a hold with the feet planted: the weight shifts inside a guard, a small share of the figure, and the amplitude is what distinguishes it from idle"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 45.5,
+     "max_px": 27.3,
+     "fraction": 0.03,
+     "figure_height_px": 910,
+     "pass": false,
+     "reason": "same: planted"
+    },
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "one small settle, no oscillation"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 36.8,
+     "max_px": 18.5,
+     "foot_len_px": 74,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": false,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: a hold, not a move. The amplitude is a convention chosen to sit above idle"
+    },
+    "legs": {
+     "fraction": 0.03,
+     "source": "requirement of the animation: planted"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_void_spear_DEATH_6x1024_v01.png": {
+   "result": "fail",
+   "family": "void_spear",
+   "animation": "DEATH",
+   "frames": 6,
+   "class": "death",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 44.4,
+    "reversals": 1,
+    "figure_height_px": 860,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 89.0,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 151.6,
+    "limit_px": 16.5,
+    "length_px": 66,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    0,
+    46,
+    -63,
+    -126,
+    -108,
+    -141
+   ],
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 2,
+     "max": 1,
+     "net_py": 2.0,
+     "steps_px": [
+      5.0,
+      -7.5,
+      9.5,
+      -1.5,
+      -3.5
+     ],
+     "height_change_px": -6,
+     "frame_box_net_px": 11.5,
+     "how": [
+      "weapon removed"
+     ],
+     "pass": false,
+     "reason": "a death goes down and stays down: one settle, and no direction change after it"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
+  },
+  "anim_void_spear_FALL_4x1024_v01.png": {
+   "result": "pass",
+   "family": "void_spear",
+   "animation": "FALL",
+   "frames": 4,
+   "class": "fall",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 71.7,
+    "reversals": 0,
+    "figure_height_px": 896,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 101.0,
+    "reversals": 1,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 420.3,
+    "limit_px": 7.8,
+    "length_px": 31,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    0,
+    53,
+    50,
+    -19
+   ],
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 1,
+     "max": 1,
+     "net_py": -58.5,
+     "steps_px": [
+      -51.0,
+      -2.5,
+      -5.0
+     ],
+     "height_change_px": 147,
+     "frame_box_net_px": -3.5,
+     "how": [
+      "weapon removed"
+     ],
+     "pass": true,
+     "reason": "a fall is one direction down"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
+  },
+  "anim_void_spear_GET_UP_5x1024_v01.png": {
+   "result": "pass",
+   "family": "void_spear",
+   "animation": "GET_UP",
+   "frames": 5,
+   "class": "get_up",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 88.7,
+    "reversals": 1,
+    "figure_height_px": 805,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 124.1,
+    "reversals": 2,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 455.6,
+    "limit_px": 16.8,
+    "length_px": 67,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -139,
+    -120,
+    -87,
+    -1,
+    0
+   ],
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 0,
+     "max": 1,
+     "net_py": 4.0,
+     "steps_px": [
+      1.5,
+      1.5,
+      3.5,
+      -2.5
+     ],
+     "height_change_px": 8,
+     "frame_box_net_px": -9.0,
+     "how": [
+      "weapon removed"
+     ],
+     "pass": true,
+     "reason": "a get-up is the mirror of a death: one direction up, one settle"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
+  },
+  "anim_void_spear_HIT_3x1024_v01.png": {
+   "result": "pass",
+   "family": "void_spear",
+   "animation": "HIT",
+   "frames": 3,
+   "class": "hit",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 82.0,
+    "reversals": 1,
+    "figure_height_px": 863,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 60.9,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 75.4,
+    "limit_px": 18.5,
+    "length_px": 74,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -61,
+    -6,
+    0
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 1,
+     "max": 1,
+     "pass": true,
+     "reason": "a hit is one displacement and a return: exactly one direction change"
+    },
+    {
+     "band": "legs",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "same"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    },
+    "legs": {
+     "fraction": null,
+     "source": "requirement of the animation"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_void_spear_IDLE_6x1024_v01.png": {
+   "result": "fail",
+   "family": "void_spear",
+   "animation": "IDLE",
+   "frames": 6,
+   "class": "idle",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 8.6,
+    "reversals": 0,
+    "figure_height_px": 1005,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 17.6,
+    "reversals": 3,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 10.3,
+    "limit_px": 14.0,
+    "length_px": 56,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -47,
+    -29,
+    0,
+    14,
+    6,
+    8
+   ],
+   "checks": [
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 17.6,
+     "max_px": 6.0,
+     "fraction": 0.006,
+     "figure_height_px": 1005,
+     "pass": false,
+     "reason": "the feet are planted in an idle, so the legs do not move at all"
+    },
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 8.6,
+     "max_px": 6.0,
+     "fraction": 0.006,
+     "figure_height_px": 1005,
+     "pass": false,
+     "reason": "the body's weight does not shift in an idle"
+    },
+    {
+     "band": "head",
+     "kind": "reversals",
+     "value": 3,
+     "max": 1,
+     "pass": false,
+     "reason": "a breath goes out and comes back, which is one direction change"
+    },
+    {
+     "band": "shoulder",
+     "kind": "reversals",
+     "value": 3,
+     "max": 1,
+     "pass": false,
+     "reason": "same as the head: the breath carries the shoulder with it"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "value_px": 10.3,
+     "max_px": 14.0,
+     "foot_len_px": 56,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": true,
+     "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
+    }
+   ],
+   "class_limits": {
+    "legs": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+    },
+    "hips": {
+     "fraction": 0.006,
+     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_void_spear_JUMP_6x1024_v01.png": {
+   "result": "pass",
+   "family": "void_spear",
+   "animation": "JUMP",
+   "frames": 6,
+   "class": "jump",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 113.6,
+    "reversals": 2,
+    "figure_height_px": 831,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 68.2,
+    "reversals": 2,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 25.6,
+    "limit_px": 6.2,
+    "length_px": 25,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    0,
+    -12,
+    58,
+    141,
+    104,
+    108
+   ],
+   "checks": [
+    {
+     "band": "body box",
+     "kind": "box_reversals",
+     "value": 2,
+     "max": 2,
+     "net_py": 14.0,
+     "steps_px": [
+      -14.0,
+      1.5,
+      -12.5,
+      9.5,
+      29.5
+     ],
+     "height_change_px": -44,
+     "frame_box_net_px": 5.5,
+     "how": [
+      "weapon removed"
+     ],
+     "pass": true,
+     "reason": "up then down is one reversal; two allows the take-off and landing settle"
+    }
+   ],
+   "class_limits": {},
+   "unjudged": []
+  },
+  "anim_void_spear_RUN_8x1024_v01.png": {
+   "result": "fail",
+   "family": "void_spear",
+   "animation": "RUN",
+   "frames": 8,
+   "class": "run",
+   "passes": false,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 122.3,
+    "reversals": 5,
+    "figure_height_px": 740,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 282.3,
+    "reversals": 7,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 718.4,
+    "limit_px": 7.2,
+    "length_px": 29,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -26,
+    0,
+    2,
+    25,
+    67,
+    -2,
+    20,
+    46
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 122.3,
+     "max_px": 74.0,
+     "fraction": 0.1,
+     "figure_height_px": 740,
+     "pass": false,
+     "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 282.3,
+     "max_px": 74.0,
+     "fraction": 0.1,
+     "figure_height_px": 740,
+     "pass": false,
+     "reason": "same basis"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.1,
+     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
+    },
+    "legs": {
+     "fraction": 0.1,
+     "source": "gait kinematics, doubled; provisional"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png": {
+   "result": "pass",
+   "family": "void_spear",
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "class": "attack",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 99.7,
+    "reversals": 5,
+    "figure_height_px": 943,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 115.6,
+    "reversals": 7,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 1014.6,
+    "limit_px": 16.0,
+    "length_px": 64,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -145,
+    -149,
+    -68,
+    18,
+    -28,
+    20,
+    -76,
+    27,
+    0,
+    70
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 99.7,
+     "max_px": 235.8,
+     "fraction": 0.25,
+     "figure_height_px": 943,
+     "pass": true,
+     "reason": "a full-body swing carries the hips through about a quarter of the figure height between adjacent frames, and the swing is the point of the animation"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 115.6,
+     "max_px": 235.8,
+     "fraction": 0.25,
+     "figure_height_px": 943,
+     "pass": true,
+     "reason": "same basis: the stance drives the swing"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.25,
+     "source": "the reach of a body-driven swing: convention, not measured on a row"
+    },
+    "legs": {
+     "fraction": 0.25,
+     "source": "convention, as the hips band"
+    }
+   },
+   "unjudged": []
+  },
+  "anim_void_spear_VICTORY_6x1024_v01.png": {
+   "result": "pass",
+   "family": "void_spear",
+   "animation": "VICTORY",
+   "frames": 6,
+   "class": "victory",
+   "passes": true,
+   "unjudged_checks": [
+    "foot_slide"
+   ],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 6.7,
+    "reversals": 0,
+    "figure_height_px": 972,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 17.2,
+    "reversals": 0,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 9.8,
+    "limit_px": 15.8,
+    "length_px": 63,
+    "length_from": "this row, frames with one contact group"
+   },
+   "align_shift_px": [
+    -43,
+    0,
+    -3,
+    -13,
+    8,
+    -23
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 6.7,
+     "max_px": 77.8,
+     "fraction": 0.08,
+     "figure_height_px": 972,
+     "pass": true,
+     "reason": "a victory is a hold with the feet planted but a larger gesture than a block, so the same rule with a bigger amplitude"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 17.2,
+     "max_px": 77.8,
+     "fraction": 0.08,
+     "figure_height_px": 972,
+     "pass": true,
+     "reason": "same"
+    },
+    {
+     "band": "hips",
+     "kind": "reversals",
+     "value": 0,
+     "max": 1,
+     "pass": true,
+     "reason": "one settle into the pose"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "value_px": 9.8,
+     "max_px": 15.8,
+     "foot_len_px": 63,
+     "foot_len_from": "this row, frames with one contact group",
+     "pass": null,
+     "reason": "the brief's table gives this row as a one-shot and declares no phases, so no stationary interval can be named; the slide is recorded and not judged, rather than passed conditionally or failed across a pose change"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: a hold with a larger gesture. The amplitude is a convention chosen between block and attack"
+    },
+    "legs": {
+     "fraction": 0.08,
+     "source": "requirement of the animation: planted, larger gesture"
+    }
+   },
+   "unjudged": [
+    "foot_slide"
+   ]
+  },
+  "anim_void_spear_WALK_8x1024_v01.png": {
+   "result": "pass",
+   "family": "void_spear",
+   "animation": "WALK",
+   "frames": 8,
+   "class": "walk",
+   "passes": true,
+   "unjudged_checks": [],
+   "measure": [
+    "band centroid on the body mask, weapon removed, on frames aligned to the body silhouette by translation only"
+   ],
+   "hips": {
+    "worst_step_px": 34.2,
+    "reversals": 4,
+    "figure_height_px": 1032,
+    "unavailable_frames": [],
+    "occluded_frames": []
+   },
+   "legs": {
+    "worst_step_px": 60.2,
+    "reversals": 4,
+    "unavailable_frames": []
+   },
+   "foot": {
+    "slide_px": 50.1,
+    "limit_px": 15.2,
+    "length_px": 61,
+    "length_from": "family void_spear median, borrowed: this row has no single-contact frame"
+   },
+   "align_shift_px": [
+    9,
+    -1,
+    49,
+    87,
+    81,
+    59,
+    31,
+    0
+   ],
+   "checks": [
+    {
+     "band": "hips",
+     "kind": "step",
+     "value_px": 34.2,
+     "max_px": 61.9,
+     "fraction": 0.06,
+     "figure_height_px": 1032,
+     "pass": true,
+     "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"
+    },
+    {
+     "band": "legs",
+     "kind": "step",
+     "value_px": 60.2,
+     "max_px": 61.9,
+     "fraction": 0.06,
+     "figure_height_px": 1032,
+     "pass": true,
+     "reason": "same basis: the legs band follows the hips in a walk"
+    }
+   ],
+   "class_limits": {
+    "hips": {
+     "fraction": 0.06,
+     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
+    },
+    "legs": {
+     "fraction": 0.06,
+     "source": "gait kinematics, doubled for the silhouette"
+    }
+   },
+   "unjudged": []
+  }
+ },
+ "summary": {
+  "by_result": {
+   "fail": 17,
+   "pass": 22
+  },
+  "by_reason": {},
+  "passing_rows_with_an_unjudged_check": 1,
+  "display_rule": "no number appears without the limit it was compared against, the class it was judged under and whether it was judged at all: an attack row's limits are loose because an attack is supposed to move, and a recorded but unjudged number is not a verdict",
+  "rule": "a defect row is not a result and is never counted as one; method_limit means the method cannot measure it and the row is waiting on nothing; no_frames means the frames do not exist"
+ }
+}
