@@ -64,3 +64,15 @@ Notes
   two-weapon frame.
 - Plate shape, glowing cores, and chained and spiked construction come from this set. Build
   nothing from a different visual language.
+
+## Character, `character/`
+
+| File | What it is | Provenance |
+| --- | --- | --- |
+| `character/canonical_base_form.png` | the canonical character reference: head, hair, both pauldrons and upper chest of the NERO Base Form, weapon out of frame | cut from the approved `war_hammer` master, `NERO/weapons/war_hammer/master_war_hammer.png`, on 2026-12-09 |
+
+This is the only canonical character image. It is a cutout on purpose: the armour showcase renders under
+`armor/` are the five alternative armour sets, not this character, and they carry poses, backdrops and
+effects that would leak into a master draw exactly the way an attached weapon reference leaked its
+framing into the doom_axe draw. Attach this file, never a showcase render, and never a master with a
+weapon in it.
