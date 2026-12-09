@@ -795,3 +795,46 @@ The rows that stayed failed after that cross-check: doom_axe IDLE v01 and v02, s
 and RUN, soul_reaper BLOCK, RUN and VICTORY, twin_fangs RUN, void_spear RUN. Nine of those ten are the
 RUN rows and the two holds whose weapon is not on the ground, which is the RUN distribution question the
 main agent asked for, not a planting question.
+
+
+## 2026-12-09 05:33 - the rulings, the five redraws, and the RUN rule
+
+IDLE. Limit raised from 0.006 to 0.012 of figure height by the main agent's ruling, on the labelled contact
+sheet of every measurable IDLE row. The number is a proxy and the record says so: the real question on an idle
+is whether the weapon arm holds steady, and that is judged on the strip. What the sheet decided: doom_axe v02
+at 8.9 px is a slow sway and passes; doom_axe v01 at 27.2 px has the weapon arm going from raised to fully down
+and back across six frames, which is a gesture and fails.
+
+RUN AND WALK. Hips and legs travel do not gate locomotion. Vertical oscillation of the pelvis is what a run
+cycle is, and a gate that says the hips must not travel is a stance-holding check applied to locomotion. The
+travel numbers stay on the row as information and are marked unjudged. What gates a locomotion row instead,
+as the main agent named it:
+- the loop closes. Judged as the wrap step, frame N back to frame 1, against the class's own adjacent tolerance,
+  which is 0.10 of figure height for run and 0.06 for walk. No new threshold was introduced for it.
+- at least one foot on the ground in every frame with none floating: RECORDED AND UNJUDGED. The assembler pins
+  the lowest pixel of every grounded frame to the baseline, so a frame cannot float by construction and the
+  check cannot fail on this instrument. Unjudged, not passed.
+- the grounded foot does not slide: RECORDED AND UNJUDGED. The slide measure compares each frame's own support
+  reference with the next frame's, so on locomotion a change of support foot reads as a slide, and a run changes
+  feet every stride. A per-contact-interval measure does not exist yet. Unjudged, not passed, and not replaced
+  by a second threshold.
+
+What the loop check found, hips and legs wrap step against the class tolerance:
+    soul_reaper RUN   6.1 px against 76.5, closes, PASS
+    shadow_blade RUN 85.1 px against 81.4, does not close, FAIL
+    twin_fangs RUN  108.4 px against 91.1, does not close, FAIL
+    void_spear RUN  152.8 px against 74.0, does not close, FAIL
+    all four WALK rows close: doom_axe 4.0 against 69.1, shadow_blade 37.1 against 68.8, soul_reaper 10.3
+    against 68.8, void_spear 13.0 against 61.9
+
+THE REDRAW LIST, FIVE ROWS, as the main agent ruled:
+- doom_axe IDLE v01, the weapon arm gesturing across the six frames
+- shadow_blade BLOCK, foot slide 116.0 px against 22.2
+- shadow_blade IDLE, weapon identity (bright silver blade where the family carries black with a thin rim) and
+  weapon arm drift
+- soul_reaper BLOCK, foot slide 62.8 px against 6.8
+- soul_reaper VICTORY, already rejected by eye for turning into a guard stance; 189.2 px of hip travel agrees
+
+Rows that are failing and are NOT on that list, so the two lists are not confused: shadow_blade RUN,
+twin_fangs RUN and void_spear RUN fail the loop-closure check the ruling introduced, and none of the three is a
+drawing verdict yet because the loop tolerance has never been tested against a row the eye has approved.

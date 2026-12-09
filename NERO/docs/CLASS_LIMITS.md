@@ -1,13 +1,11 @@
 | class | band | quantity | limit | source |
 | --- | --- | --- | --- | --- |
-| idle | legs | step fraction of figure height | 0.006 | the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid. |
-| idle | hips | step fraction of figure height | 0.006 | the idle noise floor, for the same reason and with the same withdrawn proposal as the legs |
+| idle | legs | step fraction of figure height | 0.012 | the main agent's ruling of 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02, a slow sway at 8.9 px, which passes, from doom_axe v01, where the weapon arm goes from raised to fully down and back across six frames at 27.2 px, which fails. THE NUMBER IS A PROXY: the real question on an idle is whether the weapon arm holds steady, and that is judged on the strip, not by this number. The earlier 0.006 was the idle noise floor; it was withdrawn because it failed a sway the eye calls an idle |
+| idle | hips | step fraction of figure height | 0.012 | the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the contact sheet, not derived from a row |
 | idle | head | reversals | 1 | requirement of the animation: one breath, one direction change |
 | idle | shoulder | reversals | 1 | requirement of the animation, as the head |
-| walk | hips | step fraction of figure height | 0.06 | gait kinematics (3 percent of stature per half cycle), doubled for the silhouette |
-| walk | legs | step fraction of figure height | 0.06 | gait kinematics, doubled for the silhouette |
-| run | hips | step fraction of figure height | 0.1 | gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it |
-| run | legs | step fraction of figure height | 0.1 | gait kinematics, doubled; provisional |
+| walk | hips and legs | step fraction of figure height | 0.06, recorded and NOT gating | main agent's ruling 2026-12-09: travel does not gate locomotion. The numbers stay on the row as information. What gates a WALK row: the loop closes, judged against this same 0.06 as an adjacent step. Ground contact and foot slide are recorded and unjudged, and the reasons are named on the row |
+| run | hips and legs | step fraction of figure height | 0.10, recorded and NOT gating | main agent's ruling 2026-12-09: vertical oscillation of the pelvis is what a run cycle is, and a gate that says the hips must not travel is a stance-holding check applied to locomotion. The numbers stay on the row. What gates a RUN row: the loop closes, judged against this same 0.10 as an adjacent step |
 | attack | hips | step fraction of figure height | 0.25 | the reach of a body-driven swing: convention, not measured on a row |
 | attack | legs | step fraction of figure height | 0.25 | convention, as the hips band |
 | death | figure box | reversals | 1 | requirement of the animation |

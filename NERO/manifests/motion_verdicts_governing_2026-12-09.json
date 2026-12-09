@@ -1,7 +1,7 @@
 {
  "what": "The governing motion verdicts. Regenerated from band_motion.judge() at the instrument commit below: band centroid on the full silhouette with the weapon in it, on frames aligned by translation only, limits from docs/CLASS_LIMITS.md, reversal deadband at 0.006 of figure height, foot slide judged only where the brief plants the feet. Supersedes every earlier verdict artifact: same rows, current build.",
  "measure": "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked",
- "instrument_commit": "115d12df",
+ "instrument_commit": "d5749d84",
  "alpha_min": 64,
  "canvas": 1024,
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
@@ -13,6 +13,8 @@
  "rows": {
   "anim_doom_axe_IDLE_6x1024_v01.png": {
    "result": "fail",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "doom_axe",
    "animation": "IDLE",
    "frames": 6,
@@ -55,8 +57,8 @@
      "band": "legs",
      "kind": "step",
      "value_px": 66.0,
-     "max_px": 6.9,
-     "fraction": 0.006,
+     "max_px": 13.8,
+     "fraction": 0.012,
      "figure_height_px": 1151,
      "pass": false,
      "reason": "the feet are planted in an idle, so the legs do not move at all"
@@ -65,8 +67,8 @@
      "band": "hips",
      "kind": "step",
      "value_px": 27.2,
-     "max_px": 6.9,
-     "fraction": 0.006,
+     "max_px": 13.8,
+     "fraction": 0.012,
      "figure_height_px": 1151,
      "pass": false,
      "reason": "the body's weight does not shift in an idle"
@@ -87,6 +89,7 @@
      "value": 1,
      "max": 1,
      "pass": true,
+     "gating": false,
      "reason": "same as the head: the breath carries the shoulder with it"
     },
     {
@@ -102,12 +105,12 @@
    ],
    "class_limits": {
     "legs": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+     "fraction": 0.012,
+     "source": "main agent's ruling 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02's slow sway (8.9 px, passes) from doom_axe v01's weapon-arm gesture (27.2 px, fails). A PROXY: the real test is whether the weapon arm holds steady, judged on the strip."
     },
     "hips": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+     "fraction": 0.012,
+     "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
     }
    },
    "unjudged": [
@@ -115,12 +118,14 @@
    ]
   },
   "anim_doom_axe_IDLE_6x1024_v02.png": {
-   "result": "fail",
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "doom_axe",
    "animation": "IDLE",
    "frames": 6,
    "class": "idle",
-   "passes": false,
+   "passes": true,
    "unjudged_checks": [
     "head"
    ],
@@ -158,20 +163,20 @@
      "band": "legs",
      "kind": "step",
      "value_px": 7.1,
-     "max_px": 6.9,
-     "fraction": 0.006,
+     "max_px": 13.8,
+     "fraction": 0.012,
      "figure_height_px": 1151,
-     "pass": false,
+     "pass": true,
      "reason": "the feet are planted in an idle, so the legs do not move at all"
     },
     {
      "band": "hips",
      "kind": "step",
      "value_px": 8.9,
-     "max_px": 6.9,
-     "fraction": 0.006,
+     "max_px": 13.8,
+     "fraction": 0.012,
      "figure_height_px": 1151,
-     "pass": false,
+     "pass": true,
      "reason": "the body's weight does not shift in an idle"
     },
     {
@@ -191,6 +196,7 @@
      "value": 0,
      "max": 1,
      "pass": true,
+     "gating": false,
      "reason": "same as the head: the breath carries the shoulder with it"
     },
     {
@@ -206,12 +212,12 @@
    ],
    "class_limits": {
     "legs": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+     "fraction": 0.012,
+     "source": "main agent's ruling 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02's slow sway (8.9 px, passes) from doom_axe v01's weapon-arm gesture (27.2 px, fails). A PROXY: the real test is whether the weapon arm holds steady, judged on the strip."
     },
     "hips": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+     "fraction": 0.012,
+     "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
     }
    },
    "unjudged": [
@@ -227,6 +233,8 @@
   },
   "anim_doom_axe_IDLE_6x1024_v03.png": {
    "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "doom_axe",
    "animation": "IDLE",
    "frames": 6,
@@ -267,8 +275,8 @@
      "band": "legs",
      "kind": "step",
      "value_px": 6.4,
-     "max_px": 6.9,
-     "fraction": 0.006,
+     "max_px": 13.8,
+     "fraction": 0.012,
      "figure_height_px": 1150,
      "pass": true,
      "reason": "the feet are planted in an idle, so the legs do not move at all"
@@ -277,8 +285,8 @@
      "band": "hips",
      "kind": "step",
      "value_px": 4.0,
-     "max_px": 6.9,
-     "fraction": 0.006,
+     "max_px": 13.8,
+     "fraction": 0.012,
      "figure_height_px": 1150,
      "pass": true,
      "reason": "the body's weight does not shift in an idle"
@@ -314,24 +322,31 @@
    ],
    "class_limits": {
     "legs": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+     "fraction": 0.012,
+     "source": "main agent's ruling 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02's slow sway (8.9 px, passes) from doom_axe v01's weapon-arm gesture (27.2 px, fails). A PROXY: the real test is whether the weapon arm holds steady, judged on the strip."
     },
     "hips": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+     "fraction": 0.012,
+     "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
     }
    },
    "unjudged": []
   },
   "anim_doom_axe_WALK_8x1024_v01.png": {
    "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "doom_axe",
    "animation": "WALK",
    "frames": 8,
    "class": "walk",
    "passes": true,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -367,35 +382,64 @@
     {
      "band": "hips",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 16.5,
      "max_px": 69.1,
      "fraction": 0.06,
      "figure_height_px": 1151,
-     "pass": true,
-     "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
     },
     {
      "band": "legs",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 16.6,
      "max_px": 69.1,
      "fraction": 0.06,
      "figure_height_px": 1151,
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
+    },
+    {
+     "band": "loop",
+     "kind": "loop_closure",
+     "value_px": 4.0,
+     "max_px": 69.1,
+     "fraction": 0.06,
+     "figure_height_px": 1151,
      "pass": true,
-     "reason": "same basis: the legs band follows the hips in a walk"
+     "reason": "a locomotion cycle must close: the wrap step from the last frame back to the first is an adjacent step and is judged against the class's own adjacent tolerance"
+    },
+    {
+     "band": "ground contact",
+     "kind": "contact_every_frame",
+     "unjudged": true,
+     "pass": null,
+     "frames_without_contact": [],
+     "gating": false,
+     "reason": "the assembler pins the lowest pixel of every grounded frame to the baseline, so a frame cannot float by construction and this check cannot fail on this instrument; it is unjudged, not passed"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "pass": null,
+     "value_px": 36.9,
+     "max_px": 22.5,
+     "gating": false,
+     "reason": "the slide measure compares each frame's own support reference with the next frame's, so on locomotion a change of support foot reads as a slide; a per-contact-interval measure does not exist yet, so this is unjudged rather than failed or passed on a number that means something else"
     }
    ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.06,
-     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
-    },
-    "legs": {
-     "fraction": 0.06,
-     "source": "gait kinematics, doubled for the silhouette"
-    }
-   },
-   "unjudged": []
+   "class_limits": {},
+   "unjudged": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ]
   },
   "anim_shadow_blade_ATTACK_1_6x1024_v01.png": {
    "result": "pass",
@@ -694,6 +738,8 @@
   },
   "anim_shadow_blade_IDLE_6x1024_v01.png": {
    "result": "fail",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "shadow_blade",
    "animation": "IDLE",
    "frames": 6,
@@ -717,8 +763,8 @@
    },
    "foot": {
     "slide_px": 23.9,
-    "limit_px": 22.2,
-    "length_px": 89,
+    "limit_px": 22.8,
+    "length_px": 91,
     "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
    },
    "align_shift_px": [
@@ -734,8 +780,8 @@
      "band": "legs",
      "kind": "step",
      "value_px": 31.4,
-     "max_px": 6.8,
-     "fraction": 0.006,
+     "max_px": 13.6,
+     "fraction": 0.012,
      "figure_height_px": 1130,
      "pass": false,
      "reason": "the feet are planted in an idle, so the legs do not move at all"
@@ -744,8 +790,8 @@
      "band": "hips",
      "kind": "step",
      "value_px": 26.6,
-     "max_px": 6.8,
-     "fraction": 0.006,
+     "max_px": 13.6,
+     "fraction": 0.012,
      "figure_height_px": 1130,
      "pass": false,
      "reason": "the body's weight does not shift in an idle"
@@ -756,6 +802,7 @@
      "value": 0,
      "max": 1,
      "pass": true,
+     "gating": false,
      "reason": "a breath goes out and comes back, which is one direction change"
     },
     {
@@ -764,14 +811,15 @@
      "value": 1,
      "max": 1,
      "pass": true,
+     "gating": false,
      "reason": "same as the head: the breath carries the shoulder with it"
     },
     {
      "band": "ground contact",
      "kind": "foot_slide",
      "value_px": 23.9,
-     "max_px": 22.2,
-     "foot_len_px": 89,
+     "max_px": 22.8,
+     "foot_len_px": 91,
      "foot_len_from": "family shadow_blade median, borrowed: this row has no single-contact frame",
      "pass": false,
      "reason": "a planted foot that slides is the defect a hold class is for, and a band centroid cannot see it"
@@ -779,24 +827,31 @@
    ],
    "class_limits": {
     "legs": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."
+     "fraction": 0.012,
+     "source": "main agent's ruling 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02's slow sway (8.9 px, passes) from doom_axe v01's weapon-arm gesture (27.2 px, fails). A PROXY: the real test is whether the weapon arm holds steady, judged on the strip."
     },
     "hips": {
-     "fraction": 0.006,
-     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"
+     "fraction": 0.012,
+     "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"
     }
    },
    "unjudged": []
   },
   "anim_shadow_blade_RUN_8x1024_v01.png": {
    "result": "fail",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "shadow_blade",
    "animation": "RUN",
    "frames": 8,
    "class": "run",
    "passes": false,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -832,35 +887,64 @@
     {
      "band": "hips",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 179.1,
      "max_px": 81.4,
      "fraction": 0.1,
      "figure_height_px": 814,
-     "pass": false,
-     "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
     },
     {
      "band": "legs",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 42.4,
      "max_px": 81.4,
      "fraction": 0.1,
      "figure_height_px": 814,
-     "pass": true,
-     "reason": "same basis"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
+    },
+    {
+     "band": "loop",
+     "kind": "loop_closure",
+     "value_px": 85.1,
+     "max_px": 81.4,
+     "fraction": 0.1,
+     "figure_height_px": 814,
+     "pass": false,
+     "reason": "a locomotion cycle must close: the wrap step from the last frame back to the first is an adjacent step and is judged against the class's own adjacent tolerance"
+    },
+    {
+     "band": "ground contact",
+     "kind": "contact_every_frame",
+     "unjudged": true,
+     "pass": null,
+     "frames_without_contact": [],
+     "gating": false,
+     "reason": "the assembler pins the lowest pixel of every grounded frame to the baseline, so a frame cannot float by construction and this check cannot fail on this instrument; it is unjudged, not passed"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "pass": null,
+     "value_px": 658.3,
+     "max_px": 41.5,
+     "gating": false,
+     "reason": "the slide measure compares each frame's own support reference with the next frame's, so on locomotion a change of support foot reads as a slide; a per-contact-interval measure does not exist yet, so this is unjudged rather than failed or passed on a number that means something else"
     }
    ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.1,
-     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
-    },
-    "legs": {
-     "fraction": 0.1,
-     "source": "gait kinematics, doubled; provisional"
-    }
-   },
-   "unjudged": [],
+   "class_limits": {},
+   "unjudged": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "user_accepted": {
     "on": "2026-12-09",
     "at": "04:14 EET",
@@ -946,12 +1030,19 @@
   },
   "anim_shadow_blade_WALK_8x1024_v01.png": {
    "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "shadow_blade",
    "animation": "WALK",
    "frames": 8,
    "class": "walk",
    "passes": true,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -969,8 +1060,8 @@
    },
    "foot": {
     "slide_px": 237.3,
-    "limit_px": 22.2,
-    "length_px": 89,
+    "limit_px": 22.8,
+    "length_px": 91,
     "length_from": "family shadow_blade median, borrowed: this row has no single-contact frame"
    },
    "align_shift_px": [
@@ -987,35 +1078,64 @@
     {
      "band": "hips",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 33.0,
      "max_px": 68.8,
      "fraction": 0.06,
      "figure_height_px": 1147,
-     "pass": true,
-     "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
     },
     {
      "band": "legs",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 62.0,
      "max_px": 68.8,
      "fraction": 0.06,
      "figure_height_px": 1147,
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
+    },
+    {
+     "band": "loop",
+     "kind": "loop_closure",
+     "value_px": 37.1,
+     "max_px": 68.8,
+     "fraction": 0.06,
+     "figure_height_px": 1147,
      "pass": true,
-     "reason": "same basis: the legs band follows the hips in a walk"
+     "reason": "a locomotion cycle must close: the wrap step from the last frame back to the first is an adjacent step and is judged against the class's own adjacent tolerance"
+    },
+    {
+     "band": "ground contact",
+     "kind": "contact_every_frame",
+     "unjudged": true,
+     "pass": null,
+     "frames_without_contact": [],
+     "gating": false,
+     "reason": "the assembler pins the lowest pixel of every grounded frame to the baseline, so a frame cannot float by construction and this check cannot fail on this instrument; it is unjudged, not passed"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "pass": null,
+     "value_px": 237.3,
+     "max_px": 22.8,
+     "gating": false,
+     "reason": "the slide measure compares each frame's own support reference with the next frame's, so on locomotion a change of support foot reads as a slide; a per-contact-interval measure does not exist yet, so this is unjudged rather than failed or passed on a number that means something else"
     }
    ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.06,
-     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
-    },
-    "legs": {
-     "fraction": 0.06,
-     "source": "gait kinematics, doubled for the silhouette"
-    }
-   },
-   "unjudged": []
+   "class_limits": {},
+   "unjudged": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ]
   },
   "anim_soul_reaper_ATTACK_1_6x1024_v01.png": {
    "result": "pass",
@@ -1605,7 +1725,15 @@
    },
    "unjudged": [
     "shoulder"
-   ]
+   ],
+   "main_decision": {
+    "on": "2026-12-09",
+    "at": "04:17 EET",
+    "by": "main",
+    "decision": "accepted, no redraw, reopenable",
+    "the_number": "hips 11.1 px against a 6.8 px limit, a smooth two-sided sway of 2, 1, 3, 8 and 11 px rather than a displaced frame; a one percent sway in an idle was judged acceptable",
+    "reopen_if": "the user ever says the idle looks dead"
+   }
   },
   "anim_soul_reaper_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -1671,13 +1799,20 @@
    "unjudged": []
   },
   "anim_soul_reaper_RUN_8x1024_v01.png": {
-   "result": "fail",
+   "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "soul_reaper",
    "animation": "RUN",
    "frames": 8,
    "class": "run",
-   "passes": false,
-   "unjudged_checks": [],
+   "passes": true,
+   "unjudged_checks": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -1713,35 +1848,64 @@
     {
      "band": "hips",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 179.5,
      "max_px": 76.5,
      "fraction": 0.1,
      "figure_height_px": 765,
-     "pass": false,
-     "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
     },
     {
      "band": "legs",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 223.0,
      "max_px": 76.5,
      "fraction": 0.1,
      "figure_height_px": 765,
-     "pass": false,
-     "reason": "same basis"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
+    },
+    {
+     "band": "loop",
+     "kind": "loop_closure",
+     "value_px": 6.1,
+     "max_px": 76.5,
+     "fraction": 0.1,
+     "figure_height_px": 765,
+     "pass": true,
+     "reason": "a locomotion cycle must close: the wrap step from the last frame back to the first is an adjacent step and is judged against the class's own adjacent tolerance"
+    },
+    {
+     "band": "ground contact",
+     "kind": "contact_every_frame",
+     "unjudged": true,
+     "pass": null,
+     "frames_without_contact": [],
+     "gating": false,
+     "reason": "the assembler pins the lowest pixel of every grounded frame to the baseline, so a frame cannot float by construction and this check cannot fail on this instrument; it is unjudged, not passed"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "pass": null,
+     "value_px": 717.6,
+     "max_px": 12.5,
+     "gating": false,
+     "reason": "the slide measure compares each frame's own support reference with the next frame's, so on locomotion a change of support foot reads as a slide; a per-contact-interval measure does not exist yet, so this is unjudged rather than failed or passed on a number that means something else"
     }
    ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.1,
-     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
-    },
-    "legs": {
-     "fraction": 0.1,
-     "source": "gait kinematics, doubled; provisional"
-    }
-   },
-   "unjudged": [],
+   "class_limits": {},
+   "unjudged": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "user_accepted": {
     "on": "2026-12-09",
     "at": "04:14 EET",
@@ -1921,12 +2085,19 @@
   },
   "anim_soul_reaper_WALK_8x1024_v01.png": {
    "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "soul_reaper",
    "animation": "WALK",
    "frames": 8,
    "class": "walk",
    "passes": true,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -1962,44 +2133,80 @@
     {
      "band": "hips",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 18.5,
      "max_px": 68.8,
      "fraction": 0.06,
      "figure_height_px": 1146,
-     "pass": true,
-     "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
     },
     {
      "band": "legs",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 18.1,
      "max_px": 68.8,
      "fraction": 0.06,
      "figure_height_px": 1146,
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
+    },
+    {
+     "band": "loop",
+     "kind": "loop_closure",
+     "value_px": 10.3,
+     "max_px": 68.8,
+     "fraction": 0.06,
+     "figure_height_px": 1146,
      "pass": true,
-     "reason": "same basis: the legs band follows the hips in a walk"
+     "reason": "a locomotion cycle must close: the wrap step from the last frame back to the first is an adjacent step and is judged against the class's own adjacent tolerance"
+    },
+    {
+     "band": "ground contact",
+     "kind": "contact_every_frame",
+     "unjudged": true,
+     "pass": null,
+     "frames_without_contact": [],
+     "gating": false,
+     "reason": "the assembler pins the lowest pixel of every grounded frame to the baseline, so a frame cannot float by construction and this check cannot fail on this instrument; it is unjudged, not passed"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "pass": null,
+     "value_px": 287.5,
+     "max_px": 34.0,
+     "gating": false,
+     "reason": "the slide measure compares each frame's own support reference with the next frame's, so on locomotion a change of support foot reads as a slide; a per-contact-interval measure does not exist yet, so this is unjudged rather than failed or passed on a number that means something else"
     }
    ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.06,
-     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
-    },
-    "legs": {
-     "fraction": 0.06,
-     "source": "gait kinematics, doubled for the silhouette"
-    }
-   },
-   "unjudged": []
+   "class_limits": {},
+   "unjudged": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ]
   },
   "anim_twin_fangs_RUN_8x1024_v01.png": {
    "result": "fail",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "twin_fangs",
    "animation": "RUN",
    "frames": 8,
    "class": "run",
    "passes": false,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -2035,35 +2242,64 @@
     {
      "band": "hips",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 108.5,
      "max_px": 91.1,
      "fraction": 0.1,
      "figure_height_px": 911,
-     "pass": false,
-     "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
     },
     {
      "band": "legs",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 48.1,
      "max_px": 91.1,
      "fraction": 0.1,
      "figure_height_px": 911,
-     "pass": true,
-     "reason": "same basis"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
+    },
+    {
+     "band": "loop",
+     "kind": "loop_closure",
+     "value_px": 108.4,
+     "max_px": 91.1,
+     "fraction": 0.1,
+     "figure_height_px": 911,
+     "pass": false,
+     "reason": "a locomotion cycle must close: the wrap step from the last frame back to the first is an adjacent step and is judged against the class's own adjacent tolerance"
+    },
+    {
+     "band": "ground contact",
+     "kind": "contact_every_frame",
+     "unjudged": true,
+     "pass": null,
+     "frames_without_contact": [],
+     "gating": false,
+     "reason": "the assembler pins the lowest pixel of every grounded frame to the baseline, so a frame cannot float by construction and this check cannot fail on this instrument; it is unjudged, not passed"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "pass": null,
+     "value_px": 92.2,
+     "max_px": 26.5,
+     "gating": false,
+     "reason": "the slide measure compares each frame's own support reference with the next frame's, so on locomotion a change of support foot reads as a slide; a per-contact-interval measure does not exist yet, so this is unjudged rather than failed or passed on a number that means something else"
     }
    ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.1,
-     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
-    },
-    "legs": {
-     "fraction": 0.1,
-     "source": "gait kinematics, doubled; provisional"
-    }
-   },
-   "unjudged": [],
+   "class_limits": {},
+   "unjudged": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "user_accepted": {
     "on": "2026-12-09",
     "at": "04:14 EET",
@@ -2769,12 +3005,19 @@
   },
   "anim_void_spear_RUN_8x1024_v01.png": {
    "result": "fail",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "void_spear",
    "animation": "RUN",
    "frames": 8,
    "class": "run",
    "passes": false,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -2810,35 +3053,64 @@
     {
      "band": "hips",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 128.3,
      "max_px": 74.0,
      "fraction": 0.1,
      "figure_height_px": 740,
-     "pass": false,
-     "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
     },
     {
      "band": "legs",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 288.3,
      "max_px": 74.0,
      "fraction": 0.1,
      "figure_height_px": 740,
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
+    },
+    {
+     "band": "loop",
+     "kind": "loop_closure",
+     "value_px": 152.8,
+     "max_px": 74.0,
+     "fraction": 0.1,
+     "figure_height_px": 740,
      "pass": false,
-     "reason": "same basis"
+     "reason": "a locomotion cycle must close: the wrap step from the last frame back to the first is an adjacent step and is judged against the class's own adjacent tolerance"
+    },
+    {
+     "band": "ground contact",
+     "kind": "contact_every_frame",
+     "unjudged": true,
+     "pass": null,
+     "frames_without_contact": [],
+     "gating": false,
+     "reason": "the assembler pins the lowest pixel of every grounded frame to the baseline, so a frame cannot float by construction and this check cannot fail on this instrument; it is unjudged, not passed"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "pass": null,
+     "value_px": 739.2,
+     "max_px": 7.2,
+     "gating": false,
+     "reason": "the slide measure compares each frame's own support reference with the next frame's, so on locomotion a change of support foot reads as a slide; a per-contact-interval measure does not exist yet, so this is unjudged rather than failed or passed on a number that means something else"
     }
    ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.1,
-     "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"
-    },
-    "legs": {
-     "fraction": 0.1,
-     "source": "gait kinematics, doubled; provisional"
-    }
-   },
-   "unjudged": [],
+   "class_limits": {},
+   "unjudged": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "user_accepted": {
     "on": "2026-12-09",
     "at": "04:14 EET",
@@ -3018,12 +3290,19 @@
   },
   "anim_void_spear_WALK_8x1024_v01.png": {
    "result": "pass",
+   "planted_weapon": null,
+   "reason_code": null,
    "family": "void_spear",
    "animation": "WALK",
    "frames": 8,
    "class": "walk",
    "passes": true,
-   "unjudged_checks": [],
+   "unjudged_checks": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ],
    "measure": [
     "band centroid on the full silhouette, weapon included, bands as fractions of the figure box, frames aligned by translation only, figure height as the denominator, adjacent frames only. Bands whose alpha mass is contaminated by the weapon are reported unjudged by name, not masked"
    ],
@@ -3059,35 +3338,64 @@
     {
      "band": "hips",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 31.0,
      "max_px": 61.9,
      "fraction": 0.06,
      "figure_height_px": 1032,
-     "pass": true,
-     "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double"
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
     },
     {
      "band": "legs",
      "kind": "step",
+     "unjudged": true,
+     "pass": null,
      "value_px": 55.2,
      "max_px": 61.9,
      "fraction": 0.06,
      "figure_height_px": 1032,
+     "gating": false,
+     "reason": "travel is recorded as information and does not gate a locomotion row: the pelvis oscillates because the animation is doing its job. Main agent's ruling 2026-12-09"
+    },
+    {
+     "band": "loop",
+     "kind": "loop_closure",
+     "value_px": 13.0,
+     "max_px": 61.9,
+     "fraction": 0.06,
+     "figure_height_px": 1032,
      "pass": true,
-     "reason": "same basis: the legs band follows the hips in a walk"
+     "reason": "a locomotion cycle must close: the wrap step from the last frame back to the first is an adjacent step and is judged against the class's own adjacent tolerance"
+    },
+    {
+     "band": "ground contact",
+     "kind": "contact_every_frame",
+     "unjudged": true,
+     "pass": null,
+     "frames_without_contact": [],
+     "gating": false,
+     "reason": "the assembler pins the lowest pixel of every grounded frame to the baseline, so a frame cannot float by construction and this check cannot fail on this instrument; it is unjudged, not passed"
+    },
+    {
+     "band": "ground contact",
+     "kind": "foot_slide",
+     "unjudged": true,
+     "pass": null,
+     "value_px": 45.1,
+     "max_px": 15.2,
+     "gating": false,
+     "reason": "the slide measure compares each frame's own support reference with the next frame's, so on locomotion a change of support foot reads as a slide; a per-contact-interval measure does not exist yet, so this is unjudged rather than failed or passed on a number that means something else"
     }
    ],
-   "class_limits": {
-    "hips": {
-     "fraction": 0.06,
-     "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"
-    },
-    "legs": {
-     "fraction": 0.06,
-     "source": "gait kinematics, doubled for the silhouette"
-    }
-   },
-   "unjudged": []
+   "class_limits": {},
+   "unjudged": [
+    "hips_travel",
+    "legs_travel",
+    "contact_every_frame",
+    "foot_slide"
+   ]
   },
   "anim_shadow_blade_JUMP_6x1024_v01.png": {
    "result": "pass",
@@ -4760,15 +5068,15 @@
  },
  "summary": {
   "by_result": {
-   "fail": 10,
-   "pass": 29,
+   "fail": 8,
+   "pass": 31,
    "unjudged": 3,
    "unmeasurable": 64
   },
   "by_reason": {
    "no_frames": 64
   },
-  "passing_rows_with_an_unjudged_check": 7,
+  "passing_rows_with_an_unjudged_check": 13,
   "rows_accepted_by_user": 4,
   "accepted_by_user": [
    "anim_shadow_blade_RUN_8x1024_v01.png",

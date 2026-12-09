@@ -96,13 +96,32 @@ MASS_GUARD_GATES = False
 # Per-class rules. Each entry says whether its numbers come from what the animation must do or
 # from what we have shipped, because those two age differently: a requirement holds until the
 # animation changes, a calibration holds until a better row exists. See docs/MOTION_GATE.md.
+LOCOMOTION_CLASSES = ("run", "walk")
+# The main agent's ruling of 2026-12-09: hips and legs travel do not gate RUN or WALK. Vertical
+# oscillation of the pelvis is what a run cycle is, and a gate that says the hips must not travel is a
+# stance-holding check applied to locomotion, which measures the animation for doing its job. The travel
+# numbers stay on the row as information. What gates a locomotion row instead: the loop closes (the wrap
+# step, frame N to frame 1, is an adjacent step and is judged against the class's own adjacent tolerance),
+# at least one foot is on the ground in every frame with none floating, and the grounded foot does not
+# slide. The last two are recorded and NOT judged on this instrument, and the reason is named on the row:
+# the assembler pins the lowest pixel of every grounded frame to the baseline, so a frame cannot float by
+# construction and the contact check cannot fail; and the slide measure compares each frame's own support
+# reference with the next frame's, so a change of support foot reads as a slide and a run changes feet
+# every stride. Neither is replaced by a second threshold.
+LOCOMOTION_TRAVEL_NOTE = ("travel is recorded as information and does not gate a locomotion row: the pelvis "
+                          "oscillates because the animation is doing its job. Main agent's ruling 2026-12-09")
 CLASS_RULES = {
     "idle": {
+        # RAISED TO 0.012 by the main agent's ruling of 2026-12-09, on the labelled contact sheet of every
+        # measurable IDLE row. It separates a slow sway from a gesture: doom_axe v02 at 8.9 px passes and
+        # doom_axe v01 at 27.2 px, where the weapon arm goes from raised to fully down and back across six
+        # frames, fails. THE NUMBER IS A PROXY. The real question on an idle is whether the weapon arm holds
+        # steady, and that is judged on the strip by eye, not by this number.
         "gated": {
-            "legs": {"max_step_fraction": 0.006, "reason": "the feet are planted in an idle, so the legs do not move at all",
-                     "source": "the idle noise floor, unchanged tonight. It was briefly raised to 0.012 as twice the idle arc's worst adjacent step, 4.9 px on an 804 px figure, because a limit one tenth of a pixel above a correct arc is a coin flip rather than a limit. That arc was measured by a weapon finder now known to flip between components under a sub-pixel scale change, so the derivation is recorded here as a proposal and not as a limit: a limit moved on top of an unstable instrument is a limit tuned to a bug. Re-derive it on the canonical pixel grid."},
-            "hips": {"max_step_fraction": 0.006, "reason": "the body's weight does not shift in an idle",
-                     "source": "the idle noise floor, for the same reason and with the same withdrawn proposal as the legs"},
+            "legs": {"max_step_fraction": 0.012, "reason": "the feet are planted in an idle, so the legs do not move at all",
+                     "source": "main agent's ruling 2026-12-09 on the labelled IDLE contact sheet: 0.012 separates doom_axe v02's slow sway (8.9 px, passes) from doom_axe v01's weapon-arm gesture (27.2 px, fails). A PROXY: the real test is whether the weapon arm holds steady, judged on the strip."},
+            "hips": {"max_step_fraction": 0.012, "reason": "the body's weight does not shift in an idle",
+                     "source": "the same ruling and the same proxy note as the legs: 0.012 of figure height, chosen on the sheet, not derived from a row"},
         },
         "counted": {
             "head": {"max_reversals": 1, "reason": "a breath goes out and comes back, which is one direction change", "source": "requirement of the animation: one breath, one direction change"},
@@ -111,18 +130,24 @@ CLASS_RULES = {
         "derived_from": "the requirement of the animation, not from any shipped row. An idle whose legs move is not an idle with a tolerance problem",
     },
     "walk": {
-        "gated": {
-            "hips": {"max_step_fraction": 0.06, "reason": "pelvis lateral sway in human gait is about 3 percent of stature per half cycle; the hips band is a silhouette centroid that also carries skirt and plate, so the requirement allows double", "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"},
-            "legs": {"max_step_fraction": 0.06, "reason": "same basis: the legs band follows the hips in a walk", "source": "gait kinematics, doubled for the silhouette"},
+        # travel does not gate locomotion: see LOCOMOTION_TRAVEL_NOTE
+        "gated": {},
+        "travel_ungated": {
+            "hips": {"max_step_fraction": 0.06, "reason": "recorded as information, not gated: a walk is locomotion and the pelvis oscillates as part of doing the job", "source": "gait kinematics (3 percent of stature per half cycle), doubled for the silhouette"},
+            "legs": {"max_step_fraction": 0.06, "reason": "recorded as information, not gated, as the hips", "source": "gait kinematics, doubled for the silhouette"},
         },
+        "loop_fraction": 0.06,
         "counted": {},
         "derived_from": "gait kinematics doubled for the silhouette, not calibrated on a row. The 30 px band it replaces was calibrated on doom_axe WALK at 22.6 px on a 900 px figure, which is the quietest walk in the library",
     },
     "run": {
-        "gated": {
-            "hips": {"max_step_fraction": 0.10, "reason": "pelvis displacement in running is about 5 percent of stature, doubled for the silhouette as for the walk", "source": "gait kinematics (5 percent of stature), doubled for the silhouette; provisional until run rows are measured against it"},
-            "legs": {"max_step_fraction": 0.10, "reason": "same basis", "source": "gait kinematics, doubled; provisional"},
+        # travel does not gate locomotion: see LOCOMOTION_TRAVEL_NOTE
+        "gated": {},
+        "travel_ungated": {
+            "hips": {"max_step_fraction": 0.10, "reason": "recorded as information, not gated: vertical oscillation of the pelvis is what a run cycle is", "source": "gait kinematics (5 percent of stature), doubled for the silhouette"},
+            "legs": {"max_step_fraction": 0.10, "reason": "recorded as information, not gated, as the hips", "source": "gait kinematics, doubled"},
         },
+        "loop_fraction": 0.10,
         "counted": {},
         "derived_from": "gait kinematics doubled for the silhouette; provisional until run rows are measured against it",
     },
@@ -1465,6 +1490,56 @@ def verdict(row_class, res, path=None, frames=None, family=None, scale=None):
         out["checks"].append({"band": band, "kind": "reversals", "value": val,
                               "max": rule["max_reversals"], "pass": bool(ok), "reason": rule["reason"]})
         out["passes"] = out["passes"] and bool(ok)
+    for band, rule in rules.get("travel_ungated", {}).items():
+        st = res.get(band, {})
+        h = st.get("figure_height_px")
+        val = st.get("worst_step_px")
+        limit = round(rule["max_step_fraction"] * h, 1) if h else None
+        out["checks"].append({"band": band, "kind": "step", "unjudged": True, "pass": None,
+                              "value_px": val, "max_px": limit,
+                              "fraction": rule["max_step_fraction"], "figure_height_px": h,
+                              "gating": False, "reason": LOCOMOTION_TRAVEL_NOTE})
+        out.setdefault("unjudged_checks", []).append(band + "_travel")
+        out.setdefault("unjudged_bands", []).append(band)
+    if rules.get("loop_fraction"):
+        ser = res.get("hips", {}).get("series_px") or []
+        h = res.get("hips", {}).get("figure_height_px")
+        if len(ser) >= 2 and h:
+            wraps = [abs(ser[0] - ser[-1])]
+            lser = res.get("legs", {}).get("series_px") or []
+            if len(lser) >= 2:
+                wraps.append(abs(lser[0] - lser[-1]))
+            worst = round(max(wraps), 1)
+            limit = round(rules["loop_fraction"] * h, 1)
+            ok = worst <= limit
+            out["checks"].append({"band": "loop", "kind": "loop_closure", "value_px": worst,
+                                  "max_px": limit, "fraction": rules["loop_fraction"],
+                                  "figure_height_px": h, "pass": bool(ok),
+                                  "reason": "a locomotion cycle must close: the wrap step from the last frame back to the first is an adjacent step and is judged against the class's own adjacent tolerance"})
+            out["passes"] = out["passes"] and bool(ok)
+        else:
+            out["checks"].append({"band": "loop", "kind": "loop_closure", "unjudged": True, "pass": None,
+                                  "reason": "the series is too short to close a loop, so the row is unjudged rather than passed"})
+            out.setdefault("unjudged_checks", []).append("loop_closure")
+            out["unjudged"] = True
+        sup = res.get("hips", {}).get("support_px") or []
+        floaters = [i + 1 for i, v in enumerate(sup) if v is None]
+        out["checks"].append({"band": "ground contact", "kind": "contact_every_frame", "unjudged": True,
+                              "pass": None, "frames_without_contact": floaters,
+                              "gating": False,
+                              "reason": ("the assembler pins the lowest pixel of every grounded frame to the baseline, "
+                                         "so a frame cannot float by construction and this check cannot fail on this "
+                                         "instrument; it is unjudged, not passed")})
+        out.setdefault("unjudged_checks", []).append("contact_every_frame")
+        out["checks"].append({"band": "ground contact", "kind": "foot_slide", "unjudged": True, "pass": None,
+                              "value_px": res.get("_align", {}).get("foot_slide_px"),
+                              "max_px": res.get("_align", {}).get("foot_slide_limit_px"),
+                              "gating": False,
+                              "reason": ("the slide measure compares each frame's own support reference with the next "
+                                         "frame's, so on locomotion a change of support foot reads as a slide; a "
+                                         "per-contact-interval measure does not exist yet, so this is unjudged rather "
+                                         "than failed or passed on a number that means something else")})
+        out.setdefault("unjudged_checks", []).append("foot_slide")
     gated = set(rules.get("gated", {}))
     if gated and gated <= set(out.get("unjudged_bands", [])):
         # nothing was judged: a row whose every gated band is unjudged is unjudged, not a pass with a
