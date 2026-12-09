@@ -1,0 +1,15 @@
+{
+  "family": "void_spear",
+  "row": "MASTER showcase pose tier 1",
+  "prompt_commit": "c98e576b",
+  "prompt_file": "NERO/prompts/weapon_showcase_lean/void_spear.txt",
+  "prompt_file_chars": 2643,
+  "pasted_chars": 2637,
+  "prompt_sha1_file": "1d9bc472",
+  "route": "meta.ai Muse, config-h, fresh page load, ClipboardEvent paste, composer read back identical before send",
+  "sends": 1,
+  "composer_readback": "identical:true expLen 2637 gotLen 2637",
+  "raw": "01_raw.webp from the DOM image src, 1600x1600 image/webp",
+  "gate": "FAIL",
+  "handedness": "void_spear declares no side, so the tool cannot test it"
+}
