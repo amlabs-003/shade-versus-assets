@@ -12,10 +12,16 @@ front sheet and not a different character: the identity block, the colours, the 
 pauldron handedness and the build are the front sheet's, and only the view changes.
 
 Drawn for a cut-out rig, not for presentation. Each of these is a requirement, not a preference:
-- both legs complete and separated, both shins visible, feet flat, legs apart, so a planted foot can bend at
-  the knee as the pelvis moves;
-- the far arm and the far leg complete and offset far enough from the body to be seen, because a limb hidden
-  behind the torso gives the rig nothing to rotate;
+- both legs complete and separated, both shins visible, feet flat, legs apart: at knee height the near leg
+  and the far leg are separated by at least 5 percent of the figure's height of clear white between their
+  outlines, measured at that height and not at the ankles or the hips, so a planted foot can bend at the
+  knee as the pelvis moves;
+- the far leg offset toward the back of the image with its own complete outline clear of the near leg, so a
+  second shin exists to rotate rather than being hidden behind the first;
+- the arms the same way, because an arm can close up against the body exactly as the legs did: the near arm
+  hangs with at least 5 percent of the figure's height of clear white between its outline and the torso at
+  waist height, and the far arm is offset far enough that its own outline is visible clear of the near arm,
+  since a limb welded to the body gives the rig nothing to rotate;
 - the hair reads as spikes in silhouette from every angle and in every view, profile included and the crown
   included, a spiked mass with a violet underlayer along the fringe and the outer spikes and never a smooth
   cap, a helmet shape or a rounded dome;
