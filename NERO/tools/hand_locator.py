@@ -92,9 +92,13 @@ def runs(prof, lo, minlen):
 
 def fit_rod(fig, D, box, hc, seed=0):
     """RANSAC the haft as a line through thin silhouette, shallow angle, passing near the head."""
+    # the frame's own shape, not the 1024 cell: this was np.arange(N) against a fixed row cap of 560,
+    # so on a canonical 1400 frame it raised a broadcast error and on a 1254 raw it searched the wrong
+    # rows. The row cap is the same rule as before, expressed as a fraction of the frame height.
+    H, W = fig.shape
     cand = (fig & (D >= 3) & (D <= 11)
-            & (np.arange(N)[None, :] > box[2] - 6)
-            & (np.arange(N)[:, None] < 560))
+            & (np.arange(W)[None, :] > box[2] - 6)
+            & (np.arange(H)[:, None] < 0.547 * H))
     ys, xs = np.where(cand)
     if len(xs) < 50:
         return None
@@ -125,18 +129,16 @@ def anatomy(a, name=None, prefer="compact", anim="IDLE"):
     fig = figure_mask(a)
     # one length scale for the whole finder, so every tolerance below is a fraction of the figure
     D = ndi.distance_transform_edt(fig)
-    raw = head_box.find(a, prefer=prefer, anim=anim)
+    # figure_head, not head_box. head_box is fixed-cell (BODY_X 512, BASELINE 968 in a 1024 cell), so
+    # it answers nothing at all on a canonical frame; figure_head derives the axis, sole and crown from
+    # the frame it is given and is therefore space-free. Two head finders was one too many, and the one
+    # that stays is the one that cannot be handed the wrong space.
+    import figure_head as FH
+    raw = FH.find(a)
     box = raw.get("box")
     if box is None:
-        raise Refuse(name, [0, 0, 0, 0], "no_head_box", "head_box.find refused: %s" % (raw.get("reasons"),))
-    # head_box.find does not refuse by returning None. It returns the box it found with `reasons` and
-    # `touches_body` beside it, so a box with a flag on it is a refusal and a refusal is not a
-    # measurement. This caller used to take the box and carry on, which is how a 23 by 20 px box got
-    # used as a head.
-    if raw.get("touches_body") or raw.get("reasons"):
-        raise Refuse(name, box, "head_box_refused",
-                     "head_box.find answered with a flag beside the box: %s" % (raw.get("reasons"),))
-    hc = np.array(raw["head_centre"], float)
+        raise Refuse(name, [0, 0, 0, 0], "no_head_box", "figure_head.find refused: %s" % (raw.get("reasons"),))
+    hc = np.array([(box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0], float)
 
     fit = fit_rod(fig, D, box, hc)
     if fit is None:
