@@ -5,9 +5,12 @@ Sheet B, `NERO/reference/weapons/w_twinblade_ring_blade.jpg`, is a construction 
 the ring only: it is not a second design, not a second tier and never a style source, because it shows a
 different weapon on a different character's figure rather than another view of this one.
 
-Status: the construction is decided by the user's own word on 2026-12-09 (below) and the block is written; the
-family is not wired into `NERO/tools/nero_data.py` yet because it needs the two-object route described below, and
-`nero_data` still carries the brief's one-object grip and choreography strings until that route is built.
+Status: the construction is decided by the user's own word on 2026-12-09 (below), the block is written, and the
+family is wired into `NERO/tools/nero_data.py` on the two-object route at `68dea9af`: grip, class, balance,
+choreography and tiers corrected, per-family POSE and CANVAS for this family, and all 80 frame prompts rewritten to
+the two-grip spec with no haft line. The master is delivered at `NERO/weapons/twinblade/master_twinblade.png`
+(1024 x 512, aspect 2.0, 24 px margins, sha256 f3ce6770b76d828e), with its record in `master_twinblade.json` and its
+fit in `master_twinblade.fit.json`.
 
 ## What the manifest said, and what main ruled
 

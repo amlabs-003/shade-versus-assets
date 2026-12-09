@@ -276,6 +276,12 @@ tool reports CLIPPED on compression noise from the glow, while the drawn ink is 
 the bottom. The raw is not clipped and the tool's ramp is the thing to look at; that is foundation's call, and this
 lane will not widen the floor to make its own sheet pass.
 
+**Resolved the same evening, at the definition rather than the threshold.** The fit now takes the subject box from the
+weapon's own connected component, so a noise pixel can no longer decide the frame
+(`MASTER_METHOD.md`, "The subject is a connected object"). Re-run on this raw it no longer refuses: the component box
+is x 379-1233, y 120-1521, and it preps to a 643 x 1024 canvas with 24 px margins. Draw 1 still stands superseded, on
+its composition, which is what the rest of this read says.
+
 ## Region read: twinblade weapon master draw 2, from the 1,881-character prompt
 
 Raw `NERO/raws/twinblade/MASTER/paste_248ea815/01_raw.webp`, served **1920x1280**, 195,060 bytes, sha256
@@ -317,3 +323,25 @@ and frame numbers stand as the record of that sheet and are not a comparison for
 43 px from the right at its closest. I am not clamping the pixel, narrowing the ramp or re-drawing for it: the floor
 belongs to foundation, and a re-draw would be spending a sheet on the hope that the compression noise lands
 elsewhere, which is exactly what this lane has been punished for twice today.
+
+**Foundation's ruling of 2026-12-09, 4:29 pm, and the delivery it produced.** The fix is the definition of the
+subject, not the threshold: the fit takes the box from the subject's own connected component, defines clipping
+against that component, and keeps one guard, a refusal when the largest component holds under 90 percent of the
+sheet's ink. Applied here the component box is x 30-1876, y 246-1123, which is the drawn ink box this read measured,
+and the sheet delivers:
+
+| | |
+|---|---|
+| raw | `NERO/raws/twinblade/MASTER/paste_248ea815/01_raw_rgba.png` (1920x1280, subject component box x 30-1876, y 246-1123, aspect 2.1036) |
+| canvas | 1024 x 512, aspect 2.0000, long edge 1024 px, the first wide canvas in this pipeline |
+| scale | 0.528424 |
+| margins | 24 / 24 / 24 / 24 px left, right, top, bottom |
+| subject | 976 x 464 px, 90.6 percent of the canvas height |
+| components | 7 on the raw: the weapon 479,174 px (99.9987 percent of 479,180 ink px), and 6 debris components totalling 6 px, 5 of them inside the subject box. The prepped frame carries 1 component: the single-pixel specks do not survive the resize |
+| raw edge gaps | 30 left, 43 right, 246 top, 156 bottom, so the raw is clear of the 24 px floor and is not tight |
+| delivered | `NERO/weapons/twinblade/master_twinblade.png` sha256 f3ce6770b76d828e, fit record `master_twinblade.fit.json` |
+
+Gate, on the prepped frame and not on the raw: PASS, margins 24/24/24/24 clear of the 8 px floor, figure 134,135 px
+at 25.6 percent of the canvas, subject box height 464 px at 90.6 percent of the canvas height. The one-pixel refusal
+that produced the fix is recorded with it: x = 0, y = 951, smallest channel 243, a 1 px component on column 0, and
+the weapon 30 px away from it.

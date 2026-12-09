@@ -1,0 +1,51 @@
+{
+  "family": "twinblade",
+  "raw": "NERO/raws/twinblade/MASTER/paste_248ea815/01_raw_rgba.png",
+  "master": "NERO/weapons/twinblade/master_twinblade.png",
+  "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
+  "scale": 0.528424,
+  "canvas": [
+    1024,
+    512
+  ],
+  "canvas_aspect": 2.0,
+  "raw_box_aspect": 2.10364,
+  "long_edge_px": 1024,
+  "margin_required_px": 24,
+  "margins": {
+    "left": 24,
+    "right": 24,
+    "top": 24,
+    "bottom": 24
+  },
+  "raw_box": [
+    30,
+    246,
+    1876,
+    1123
+  ],
+  "raw_size": [
+    1920,
+    1280
+  ],
+  "subject_measured": "largest connected component of the ink mask (alpha > 24), not every ink pixel",
+  "components": 7,
+  "subject_ink_px": 479174,
+  "subject_ink_share": 0.999987,
+  "ink_px": 479180,
+  "debris_components": 6,
+  "debris_px": 6,
+  "debris_inside_box_px": 5,
+  "subject_edge_gap_px": {
+    "left": 30,
+    "top": 246,
+    "right": 43,
+    "bottom": 156
+  },
+  "raw_tight": false,
+  "subject_share_floor": 0.9,
+  "subject_px": [
+    976,
+    464
+  ]
+}

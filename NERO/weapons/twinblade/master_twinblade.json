@@ -1,0 +1,81 @@
+{
+ "family": "twinblade",
+ "kind": "family_master",
+ "taken_at": "2026-12-09",
+ "master": {
+  "path": "NERO/weapons/twinblade/master_twinblade.png",
+  "sha256": "f3ce6770b76d828e9f486f06b2e318e0470b35e031c2a7bd538e50b3a5aef401",
+  "size": [
+   1024,
+   512
+  ],
+  "mode": "RGBA"
+ },
+ "source_raw": {
+  "path": "NERO/raws/twinblade/MASTER/paste_248ea815/01_raw_rgba.png",
+  "sha256_webp": "c5b91c1c5c6d86b7a7a635fec572261768f47026ca305c92f110feeaa52efdc2",
+  "bytes": 195060,
+  "served_size": [
+   1920,
+   1280
+  ],
+  "served_host": "scontent.xx.fbcdn.net"
+ },
+ "drawn_from": "NERO/prompts/masters/master_twinblade.txt, 1881 characters raw and 1873 flattened, sha1 248ea815, read back identical on a fresh page load with an in-page SHA-1 match before one click",
+ "why_this_draw": "Draw 2 of the family and the first from the corrected prompt: the violet conflict between the positive grip clause and the Never list was settled in favour of the Never list, so the grips are lilac cord over a dark core that does not glow, the engraving is a faint blue floral, the inner edge is blue-white and the tassels are blue.",
+ "canvas": {
+  "size": [
+   1024,
+   512
+  ],
+  "aspect": 2.0,
+  "long_edge_px": 1024,
+  "note": "the first wide canvas in this pipeline, and the canvas follows the object's shape rather than a figure convention: the weapon's own box is 1847 x 878 px, aspect 2.1036, and the 24 px margin on each side is what brings the canvas to 2.0",
+  "scale": 0.528424,
+  "margins": {
+   "left": 24,
+   "right": 24,
+   "top": 24,
+   "bottom": 24
+  },
+  "subject_px": [
+   976,
+   464
+  ],
+  "subject_share_of_canvas_height": 0.906,
+  "fit_record": "NERO/weapons/twinblade/master_twinblade.fit.json"
+ },
+ "components": {
+  "on_the_raw": 7,
+  "weapon_px": 479174,
+  "ink_px": 479180,
+  "weapon_share_of_ink": 0.999987,
+  "debris_components": 6,
+  "debris_px": 6,
+  "debris_inside_subject_box_px": 5,
+  "on_the_prepped_frame": 1,
+  "note": "the weapon is one component spanning both blades, both grips, both star end weights, both tassels and the whole chain, box x 30-1876 y 246-1123. The six debris components are single-pixel flecks of 1 to 2 px and none of them survives the resize into the delivered frame, so no cleaning step was needed on this sheet"
+ },
+ "the_one_pixel_refusal_that_produced_the_fit_change": {
+  "pixel": [
+   0,
+   951
+  ],
+  "smallest_channel": 243,
+  "component_px": 1,
+  "weapon_distance_px": 30,
+  "what_happened": "prep_weapon_master refused the sheet as CLIPPED on that pixel, because it measured the subject box over every pixel passing the ink rule rather than over the weapon's own component",
+  "the_fix": "main's ruling of 2026-12-09 4:29 pm: the subject box comes from the subject's own connected component, clipping is defined against the same component, and a guard refuses a sheet whose largest component holds under 90 percent of its ink as fragmented. The threshold was not touched. Recorded in NERO/docs/MASTER_METHOD.md under 'The subject is a connected object'",
+  "regression": "soul_reaper's component box is 240-1385, 17-1586, identical to its delivered fit. doom_axe's is 233-1377 where the old rule gave 229-1377, the 4 px being a 196 px speck that the cleaning step had already removed from that master, so a re-run would give it a 752 x 1024 canvas against the delivered 754 x 1024; the delivered row stands as delivered"
+ },
+ "checks": "NERO/tools/master_check.py --frame NERO/weapons/twinblade/master_twinblade.png: PASS. Edge margins 24/24/24/24 px, clear of the 8 px floor; 2 components, figure 134135 px, 25.6 percent of the canvas; subject box height 464 px, 90.6 percent of the canvas height, with 24 px above and 24 px below. Handedness: SKIP, no declared side, because the pair is two mirror-image heads. The prompt set gate passes with the twinblade's 80 frame and 80 compact prompts void by manifests/void_rows_2026-12-09.json, which is the one-object text they were written from, not this master.",
+ "defects": [],
+ "unverified": [
+  "whether the right-hand star end weight belongs on the butt of the grip or is threaded on the chain: on this draw the chain carries it past the grip. It is attached and inside the frame, and which of the two the reference states is a reading, not a measurement"
+ ],
+ "related": {
+  "block": "NERO/docs/weapon_blocks/twinblade.md",
+  "read": "NERO/docs/MASTER_READS.md, 'Region read: twinblade weapon master draw 2'",
+  "fit_tool": "NERO/tools/prep_weapon_master.py"
+ }
+}

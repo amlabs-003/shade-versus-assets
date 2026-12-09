@@ -885,6 +885,40 @@ Run on draw 5, `prep_master` pads and fits: prepped margins left 245, right 331,
 the cost is body height: a weapon-alone master comes out at 503 px of body height unless the canvas or the
 convention changes. That cost is foundation's call, not this lane's.
 
+## The subject is a connected object, so the box is taken from its own component
+
+The margin-floor rule above splits tight from clipped, and both of them need a subject to measure. On
+2026-12-09 that subject was still "every pixel that passes the ink rule", and the twinblade's wide draw broke it:
+one pixel at x = 0, y = 951, smallest channel 243, invisible to the eye, sat on the left border of a sheet whose
+weapon starts at x = 30. The fit read the border pixel as the subject's corner, called a clean drawing CLIPPED, and
+refused it. Narrowing the ramp would have moved the threshold that the gate also measures with, which is the same
+fault one number further along.
+
+The fix was the definition of the subject, not the threshold. `prep_weapon_master.py` now labels the ink mask, takes
+the largest connected component as the weapon, and measures the box, the clipping and the raw margin on that
+component alone. Clipped means **that component reaches an edge**. Tight means its box is inside but comes within
+`MARGIN` of an edge, and it is reported and fitted rather than refused, because the fit builds a fresh canvas with
+its own floor. Everything else on the sheet is debris: counted, printed, and left for the cleaning step, never
+measured as the weapon.
+
+One guard comes with it, because "largest component" alone would fit a fragment and call it a weapon: if the largest
+component holds less than 90 percent of the sheet's ink, the fit refuses and says the sheet is fragmented. On a
+weapon-alone master the weapon is one connected object, so a sheet split into pieces has nothing to fit. That is the
+chain-drawn-in-links failure the wide canvas was tested against before the draw, arriving from the other side: there
+the gate caught it, here the fit refuses before the gate is reached.
+
+Checked against the two delivered sheets before it was used on a third: soul_reaper's component box is 240-1385,
+17-1586, identical to the box the old rule gave it, so its delivered fit is unchanged. doom_axe's component box is
+233-1377 where the old rule gave 229-1377: the four columns were a 196 px speck, one of the eight the cleaning step
+removed from that master. Re-running the fit today would give doom_axe a 752 x 1024 canvas instead of the delivered
+754 x 1024. The delivered row stands as delivered, because the master is right and no rule says a four-pixel box
+improvement reopens a delivered sheet; what the numbers say is that the old box was measuring debris.
+
+Negative tests, so the guard is a refusal and not a sentence: a synthetic sheet of two equal blobs fails as
+fragmented at 50.0 percent of ink; a synthetic blob touching column 0 fails as CLIPPED on column 0; and a synthetic
+sheet with one noise pixel on column 0 and the object at x 200-699 preps clean to 1024 x 829 with 24 px margins,
+which is the twinblade case in miniature.
+
 ## Capture is host-dependent on meta.ai
 
 A drawing comes back as a DOM image on either `scontent.xx.fbcdn.net` or `cdn.fbsbx.com`. The second host refuses

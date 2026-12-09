@@ -13,8 +13,17 @@ again by the next caller who takes the default.
 What this does instead: measure the subject's own box, refuse a clipped raw
 (padding cannot restore pixels that were never drawn), then give the subject a
 canvas that is its own box plus MARGIN on every side, scaled so the long edge is
-LONG_EDGE. The canvas aspect therefore equals the weapon's aspect, and the scale
-is set by the weapon and the margin floor, not by a figure height.
+LONG_EDGE.
+
+The subject is the largest connected component of the ink mask, not every ink
+pixel: ground noise would otherwise decide the box and a clean sheet would read as
+clipped. Clipped (the component reaches an edge) and tight (inside, but within
+MARGIN of an edge) are both measured on that component. A sheet whose largest
+component holds under SUBJECT_SHARE_MIN of its ink is refused as fragmented,
+because a weapon-alone master is one connected object and a sheet that has broken
+into pieces has nothing to fit. The canvas aspect therefore equals the weapon's
+aspect, and the scale is set by the weapon and the margin floor, not by a figure
+height.
 
 Usage:
   python3 NERO/tools/prep_weapon_master.py doom_axe --raw <path> [--long-edge 1024]
@@ -31,6 +40,7 @@ from PIL import Image
 MARGIN = 24      # px of clear canvas on every side of the subject
 LONG_EDGE = 1024  # the long edge of the delivered canvas
 ALPHA_FLOOR = 24  # an alpha above this counts as ink
+SUBJECT_SHARE_MIN = 0.90  # the weapon's own component must hold this share of the sheet's ink
 
 _ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 _ap.add_argument("family")
@@ -69,13 +79,42 @@ def load(path):
 rgb, alpha = load(raw_path)
 h, w = alpha.shape
 ink = alpha > ALPHA_FLOOR
-ys, xs = np.where(ink)
-if len(ys) == 0:
+if not ink.any():
     sys.exit("prep_weapon_master: no ink on the sheet at all")
 
-# Clipped is not tight. A subject that reaches an edge of the raw has had pixels
-# cut off, and no amount of padding puts them back, so the raw is refused here
-# rather than being fitted and reported as if the fit had decided anything.
+# The subject is one connected object, not every pixel that passes the ink rule.
+# The white ground carries single-pixel noise: the twinblade's wide draw had one
+# at x=0 y=951 with a smallest channel of 243, which the rule counts as ink. A box
+# drawn round every ink pixel took that noise as the subject's corner, so the
+# sheet read as reaching column 0 and a clean drawing was refused as clipped. The
+# fix is the definition of the subject, not the threshold: label the ink, take the
+# largest component as the weapon, and measure the box, the clipping and the
+# margin on that component alone. Everything else on the sheet is debris, counted
+# and reported so the cleaning step can see it, never measured as the weapon.
+from scipy import ndimage  # the repo's other mask tools label with the same call
+lab, n_comp = ndimage.label(ink, structure=np.ones((3, 3), bool))
+sizes = ndimage.sum(ink, lab, index=np.arange(1, n_comp + 1))
+order = np.argsort(sizes)[::-1]
+subject_id = int(order[0]) + 1
+subject_px = int(sizes[order[0]])
+ink_px = int(ink.sum())
+share = subject_px / float(ink_px)
+if share < SUBJECT_SHARE_MIN:
+    sys.exit("prep_weapon_master: the sheet is fragmented: its largest connected object holds %d of %d ink "
+             "px (%.1f%%), under the %.0f%% floor. A weapon-alone master is one connected object, so this is "
+             "not a weapon with debris round it but a drawing broken into pieces (a chain drawn in links with "
+             "gaps, or a blade detached from its grip). Nothing is fitted to a fragment; draw it again with "
+             "the whole weapon connected."
+             % (subject_px, ink_px, 100.0 * share, 100.0 * SUBJECT_SHARE_MIN))
+ys, xs = np.where(lab == subject_id)
+
+# Clipped and tight are both measured on that component, and they are not the
+# same refusal. Clipped: the component reaches an edge of the raw, so pixels were
+# cut off and no padding puts them back. Tight: the component is wholly inside but
+# its box comes within MARGIN px of an edge. A tight raw is still preppable here,
+# because this function builds a fresh canvas with its own margin floor, so tight
+# is reported rather than refused: it is the raw's warning that there was no room
+# to spare, not a fault in the fit.
 edges = []
 if ys.min() == 0:
     edges.append("row 0")
@@ -86,13 +125,29 @@ if xs.min() == 0:
 if xs.max() == w - 1:
     edges.append("last column")
 if edges:
-    sys.exit("prep_weapon_master: CLIPPED, not tight: the subject reaches the %s of a %dx%d raw "
-             "(box x %d-%d, y %d-%d). Padding cannot restore pixels that were never drawn; "
+    sys.exit("prep_weapon_master: CLIPPED, not tight: the weapon's own component reaches the %s of a %dx%d "
+             "raw (component box x %d-%d, y %d-%d). Padding cannot restore pixels that were never drawn; "
              "draw it again with the whole weapon inside the frame."
              % (" and ".join(edges), w, h, xs.min(), xs.max(), ys.min(), ys.max()))
 
 box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
 bw, bh = box[2] - box[0] + 1, box[3] - box[1] + 1
+gap = dict(left=box[0], top=box[1], right=w - 1 - box[2], bottom=h - 1 - box[3])
+TIGHT = min(gap.values()) < MARGIN
+if TIGHT:
+    print("tight, not clipped: the weapon's box comes within %d px of an edge %s; the fit adds its own "
+          "%d px floor, so the delivered frame keeps its margin" % (min(gap.values()), gap, MARGIN))
+
+# debris: every component that is not the weapon. Counted here so the record says
+# what the sheet carried, and split by whether the fit crops it away (outside the
+# subject box) or carries it into the delivered frame (inside it).
+other_px = ink_px - subject_px
+_sub = lab[box[1]:box[3] + 1, box[0]:box[2] + 1]
+debris_in_box_px = int(((_sub > 0) & (_sub != subject_id)).sum())
+print("subject component %d px (%.4f%% of %d ink px) box x %d-%d y %d-%d, %d other component(s) %d px, "
+      "%d of those px inside the subject box"
+      % (subject_px, 100.0 * share, ink_px, box[0], box[2], box[1], box[3], n_comp - 1, other_px,
+         debris_in_box_px))
 # The scale is set by the margin floor, not by a figure height: the long side of
 # the subject takes the long edge of the canvas minus a margin at each end, so
 # the delivered frame has MARGIN px of clear canvas on every side at 1:1.
@@ -135,6 +190,12 @@ prov = dict(family=fam, raw=raw_path, master=p, method="prep_weapon_master: canv
             raw_box_aspect=round(bw / float(bh), 5),
             long_edge_px=max(CW, CH), margin_required_px=MARGIN, margins=mg,
             raw_box=list(box), raw_size=[w, h],
+            subject_measured="largest connected component of the ink mask (alpha > %d), not every ink pixel"
+                             % ALPHA_FLOOR,
+            components=n_comp, subject_ink_px=subject_px, subject_ink_share=round(share, 6),
+            ink_px=ink_px, debris_components=n_comp - 1, debris_px=other_px,
+            debris_inside_box_px=debris_in_box_px,
+            subject_edge_gap_px=gap, raw_tight=TIGHT, subject_share_floor=SUBJECT_SHARE_MIN,
             subject_px=[int(oxs.max() - oxs.min() + 1), int(oys.max() - oys.min() + 1)])
 json.dump(prov, open(p.replace(".png", ".fit.json"), "w"), indent=2)
 print("provenance", p.replace(".png", ".fit.json"))
