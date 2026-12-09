@@ -886,6 +886,67 @@ def fixed_row_box(boxes, family, height_px=None):
     return (x0, int(sole - h + 1), x1, int(sole)), "sole %d and %s" % (sole, src)
 
 
+BAND_POSITION_TOLERANCE = 0.10   # of the row's own measured body height
+
+
+def band_position_check(rowbox, boxes, source=""):
+    """(numbers) if the band frame sits on the figure, and a refusal if it does not.
+
+    An instrument self-check, not a row verdict. Main's ruling 2026-12-09, after the fixed row frame was
+    built 30 percent short by taking the family target height in cell pixels and using it on the
+    canonical grid: the bands then sat on the chest, the abdomen and the thighs while the report still
+    named them head, shoulder, torso, hips and legs, and nothing failed. A band whose name and position
+    disagree must fail loudly instead of being read.
+
+    Two assertions, both against the row's own measured geometry rather than a new threshold:
+
+      the band frame's height is within BAND_POSITION_TOLERANCE of the row's median body box height
+      the row's median crown row is inside the band the report calls head, within the same tolerance,
+      which is what lets a rounded family target through (a 1 percent difference) and refuses a 30
+      percent one; the sole row likewise against the legs band
+
+    On the short box this refused: 804 px against a 1143 px row, 29.7 percent apart. On the converted box
+    it passes at 0.6 percent, and on shadow_blade VICTORY, a drawn row whose frames run 903 to 1141 px, it
+    passes at 6.7 percent.
+    """
+    if rowbox is None or not boxes:
+        return None
+    hs = [b[3] - b[1] + 1 for b in boxes if b]
+    if not hs:
+        return None
+    med = sorted(hs)[len(hs) // 2]
+    hb = rowbox[3] - rowbox[1] + 1
+    delta = (hb - med) / float(med) if med else 0.0
+    crowns = sorted(b[1] for b in boxes if b)
+    soles = sorted(b[3] for b in boxes if b)
+    crown = crowns[len(crowns) // 2]
+    sole = soles[len(soles) // 2]
+    h0, h1 = band_rows(rowbox, (0.0, 0.10))
+    l0, l1 = band_rows(rowbox, (0.55, 1.00))
+    out = {"box_height_px": hb, "row_median_body_height_px": med, "delta_pct": round(100.0 * delta, 2),
+           "crown_row": crown, "head_band_rows": [h0, h1],
+           "sole_row": sole, "legs_band_rows": [l0, l1], "source": source}
+    if abs(delta) > BAND_POSITION_TOLERANCE:
+        raise SystemExit(
+            "refusing to report bands: the band frame is %d px tall and the row's own body boxes are %d px, "
+            "%.1f percent apart (limit %.0f percent). A frame that far off puts the bands on the wrong body "
+            "parts while the report still names them head, shoulder, torso, hips and legs. Source: %s. "
+            "This is an instrument check, not a verdict on the row."
+            % (hb, med, 100.0 * delta, 100.0 * BAND_POSITION_TOLERANCE, source))
+    tol = int(round(BAND_POSITION_TOLERANCE * hb))
+    if not (h0 - tol <= crown <= h1):
+        raise SystemExit(
+            "refusing to report bands: the crown sits at row %d and the band the report calls head is rows "
+            "%d to %d, so the name and the position disagree. Source: %s. This is an instrument check, not "
+            "a verdict on the row." % (crown, h0, h1, source))
+    if not (l0 <= sole <= l1 + tol):
+        raise SystemExit(
+            "refusing to report bands: the sole sits at row %d and the band the report calls legs is rows "
+            "%d to %d, so the name and the position disagree. Source: %s. This is an instrument check, not "
+            "a verdict on the row." % (sole, l0, l1, source))
+    return out
+
+
 def strip_series_aligned(path, frames, family=None, box_mode="frame", weapon="frame"):
     """strip_series_body on registration-aligned frames, plus the shifts and the foot slide.
 
@@ -918,6 +979,10 @@ def strip_series_aligned(path, frames, family=None, box_mode="frame", weapon="fr
         rowbox, rownote = fixed_row_box(per_frame, family, height_px=_hpx)
         if rownote and h_cell:
             rownote = "%s (cell figure height %d px)" % (rownote, h_cell)
+        _chk = band_position_check(rowbox, per_frame, rownote or "")
+        if _chk:
+            rownote = "%s; band frame %d px against the row's own %d px, %.2f percent" % (
+                rownote, _chk["box_height_px"], _chk["row_median_body_height_px"], _chk["delta_pct"])
     else:
         rowbox, rownote = None, None
     Wrow, wnote = (None, None)

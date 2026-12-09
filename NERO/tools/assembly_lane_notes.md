@@ -128,3 +128,25 @@ puts the band boundaries at different body landmarks on different frames, and th
 rows were accepted on. Recommendation: fixed frame for derived rows, where the box is constant by
 construction and the per-frame box is what a one percent scale change perturbs; per-frame box for drawn
 rows whose figure height changes between frames; and the mode recorded per row either way.
+
+## The gate mode is recorded per row, and the library is not re-judged (main's ruling, 2026-12-09)
+
+Adopted as put to him: **fixed row frame for derived rows, per-frame body box for drawn rows whose figure
+height changes between frames, and the mode recorded per row either way.** Rows already accepted stay
+accepted on the measure they were accepted on. Re-judging accepted work onto a new instrument turns a
+stable library into permanent churn, and shadow_blade VICTORY flipping on the fixed frame is the proof
+that the two measures disagree about drawn rows rather than that one of them is wrong.
+
+## A band whose name and position disagree now refuses (2026-12-09)
+
+`band_motion.band_position_check`, called from the fixed-frame path. Two assertions against the row's own
+measured geometry, no new threshold: the band frame's height is within 10 percent of the row's median body
+box height, and the row's median crown and sole rows fall inside the bands the report calls head and legs
+within that same tolerance. It refuses loudly rather than reporting numbers, and it says it is an
+instrument check rather than a verdict on the row.
+
+It exists because the fixed frame was first built 30 percent short, taking the family target height in
+cell pixels and using it on the canonical grid, and the bands then sat on the chest, the abdomen and the
+thighs while the report still named them head, shoulder, torso, hips and legs. On the unconverted box the
+check refuses at 28.9 percent; on the converted box the two accepted IDLE rows read 0.61 and 1.06 percent,
+and shadow_blade VICTORY, whose frames run 903 to 1141 px, reads 6.7 percent.

@@ -25,7 +25,7 @@ tier, which is what keeps the family recognisable.
 
 | animation | frames | status | gate set |
 |---|---|---|---|
-| `IDLE` | 6 | derived, built 2026-12-09, awaiting acceptance (sheet `anim_twin_fangs_IDLE_6x1024_v01.png`) | derived-row gate: aligned band on the fixed row frame, weapon mask from the row, foot slide |
+| `IDLE` | 6 | derived, ACCEPTED FINAL by main 2026-12-09 (sheet `anim_twin_fangs_IDLE_6x1024_v01.png`) | derived-row gate: aligned band on the fixed row frame, weapon mask from the row, foot slide |
 | `WALK` | 8 | planned |  |
 | `RUN` | 8 | drawn, redrawn 2026-12-09, PASS MARGINAL (hips 78.3 against 77.3, inside the measured 3.7 px repeatability floor, floor provisional pending the canonical grid) | clip, scale, blob, aligned band |
 | `BLOCK` | 4 | planned |  |
@@ -163,3 +163,6 @@ drawing that is identical in every cell. The plain silhouette, weapon included, 
 applied to every cell, and a weapon that is the same object in every cell cannot create motion.
 
 The six drawn raws `raws/twin_fangs/IDLE/01..06` are rejected and stay as comparison only.
+
+Accepted final by main on 2026-12-09: sole 968 across the six cells, crown rise 13 px, foot stretch
+under a percent, and the full-size look at cell 3 rather than the sheet alone. This is the row.

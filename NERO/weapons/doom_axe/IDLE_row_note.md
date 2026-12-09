@@ -5,9 +5,23 @@ Built 2026-12-09 by the assembly lane from the single delivered drawing at
 ab5fe9ae). Sheet `anim/doom_axe/anim_doom_axe_IDLE_6x1024_v04.png`, parameters
 `manifests/drafts/doom_axe_IDLE_derived_params.json`.
 
-v04 is the derived row. v01, v02 and v03 are drawn six-frame sheets and under the derived rule for a
-hold class they cannot be the row whatever the instrument says about them; the record on them is
-unchanged and the choice of which version is the row is main's.
+**This sheet is the row, at the canonical path.** Main ruled on 2026-12-09 that the derived sheet takes
+the canonical v01 name and the drawn six-frame sheets become comparison, because a canonical path
+pointing at something that is not the row is the same defect class as a `no_frames` row that has a
+sheet. The rename happened in one commit with this record; the map is
+`manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json`.
+
+| before | after | what it is |
+|---|---|---|
+| `anim_doom_axe_IDLE_6x1024_v01.png` (drawn) | `anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png` | drawn six-frame, rejected for the weapon-arm gesture |
+| `anim_doom_axe_IDLE_6x1024_v02.png` | `anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png` | drawn six-frame, passes the instrument, class-invalid under the derived rule |
+| `anim_doom_axe_IDLE_6x1024_v03.png` | `anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png` | drawn six-frame, passes the instrument, class-invalid under the derived rule |
+| `anim_doom_axe_IDLE_6x1024_v04.png` (derived) | `anim_doom_axe_IDLE_6x1024_v01.png` | the row |
+
+Manifests and docs that name the drawn sheets by their old paths are now stale: the per-instrument
+verdict files (`motion_verdicts_*_2026-12-09*.json`), `raw_boxes_doom_axe_IDLE_v0{2,3}.json`,
+`weapon_mask_scale_scan_2026-12-09.json` and `docs/RAW_COVERAGE.md` all point at paths that no longer
+exist. They are foundation's files, so this record names them rather than editing them.
 
 ## Size and curve
 
@@ -43,6 +57,10 @@ Clearance of the axe head, measured: the head's lowest ink is near row 855 at ro
 the sole row 968, which is 215 px on the 1600 canvas. The drawing lane's independent measurement of the
 same drawing was about 220 px, and main's reading of about 25 px is the same distance at contact-sheet
 scale, one eighth.
+
+## Acceptance
+
+Accepted final by main on 2026-12-09, on the numbers below and the full-size look.
 
 ## Gate
 

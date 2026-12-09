@@ -1,0 +1,23 @@
+{
+ "what": "doom_axe IDLE sheet rename, main's ruling 2026-12-09: the derived sheet takes the canonical v01 path and the drawn six-frame sheets become comparison",
+ "date": "2026-12-09",
+ "map": {
+  "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png",
+  "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png",
+  "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png",
+  "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v04.png": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png",
+  "NERO/anim/doom_axe/strip_anim_doom_axe_IDLE_6x1024_v04.png": "NERO/anim/doom_axe/strip_anim_doom_axe_IDLE_6x1024_v01.png"
+ },
+ "row": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png is the derived row, accepted final by main 2026-12-09",
+ "stale_after_the_rename": [
+  "NERO/manifests/motion_verdicts_2026-12-09_aligned.json",
+  "NERO/manifests/motion_verdicts_2026-12-09_head_box.json",
+  "NERO/manifests/motion_verdicts_2026-12-09_massguard_retired.json",
+  "NERO/manifests/motion_verdicts_bodybox_2026-12-09.json",
+  "NERO/manifests/motion_verdicts_weaponshare_2026-12-09.json",
+  "NERO/manifests/raw_boxes_doom_axe_IDLE_v02.json",
+  "NERO/manifests/raw_boxes_doom_axe_IDLE_v03.json",
+  "NERO/manifests/weapon_mask_scale_scan_2026-12-09.json",
+  "NERO/docs/RAW_COVERAGE.md"
+ ]
+}
