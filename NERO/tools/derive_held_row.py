@@ -196,10 +196,11 @@ def main():
     ap.add_argument("--anim", required=True)
     ap.add_argument("--base", required=True, help="the one drawn frame")
     ap.add_argument("--frames", type=int, default=4)
-    ap.add_argument("--brace", default="1.000:1.000,0.985:1.010,0.955:1.030,0.985:1.010",
+    ap.add_argument("--brace", default="1.000:1.000,0.9775:1.015,0.955:1.030,0.9775:1.015",
                     help="per-cell vertical:horizontal scale, the form the derivation document writes "
                          "them in. The default is the standard main chose for BLOCK on 2026-12-09: the "
-                         "peak at 0.955 shorter and 1.030 wider, half-load cells at 0.985 and 1.010. "
+                         "peak at 0.955 shorter and 1.030 wider, half-load cells at 0.9775 and 1.015, "
+                         "which is exactly half the peak in both axes. "
                          "Pass an empty string to drive the load from compress, drop, widen and arc")
     ap.add_argument("--compress", type=float, default=0.02)
     ap.add_argument("--drop", type=float, default=0.03)

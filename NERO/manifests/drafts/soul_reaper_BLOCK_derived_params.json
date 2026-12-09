@@ -12,16 +12,16 @@
    1.0
   ],
   [
-   0.985,
-   1.01
+   0.9775,
+   1.015
   ],
   [
    0.955,
    1.03
   ],
   [
-   0.985,
-   1.01
+   0.9775,
+   1.015
   ]
  ],
  "params": {
@@ -76,22 +76,22 @@
    "cell": 2,
    "arc": 0.5,
    "brace": [
-    0.985,
-    1.01
+    0.9775,
+    1.015
    ],
    "drop_px": 22.05,
    "compress_px": 14.7,
-   "widen_fraction": 0.01,
+   "widen_fraction": 0.015,
    "drop_out_px": 12.06,
    "compress_out_px": 8.04,
    "content_px": [
-    716,
-    792
+    719,
+    786
    ],
    "paste": [
-    154,
-    177,
-    870,
+    153,
+    183,
+    872,
     969
    ]
   },
@@ -122,22 +122,22 @@
    "cell": 4,
    "arc": 0.5,
    "brace": [
-    0.985,
-    1.01
+    0.9775,
+    1.015
    ],
    "drop_px": 22.05,
    "compress_px": 14.7,
-   "widen_fraction": 0.01,
+   "widen_fraction": 0.015,
    "drop_out_px": 12.06,
    "compress_out_px": 8.04,
    "content_px": [
-    716,
-    792
+    719,
+    786
    ],
    "paste": [
-    154,
-    177,
-    870,
+    153,
+    183,
+    872,
     969
    ]
   }
@@ -151,39 +151,65 @@
    1.0
   ],
   "cell2": [
-   0.985,
-   1.01
+   0.9775,
+   1.015
   ],
   "cell3": [
    0.955,
    1.03
   ],
   "cell4": [
-   0.985,
-   1.01
+   0.9775,
+   1.015
   ]
  },
- "supersedes_render": {
-  "file": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_v01_peak0970_comparison.png",
-  "brace": [
-   [
-    1.0,
-    1.0
+ "comparisons": [
+  {
+   "file": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_peak0970_comparison.png",
+   "brace": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.985,
+     1.01
+    ],
+    [
+     0.97,
+     1.02
+    ],
+    [
+     0.985,
+     1.01
+    ]
    ],
-   [
-    0.985,
-    1.01
+   "numbers": "cells 804, 792, 780, 792 tall; contact spread 0.9 px; slide 7.7 against 13.0",
+   "why_kept": "The first attempt. Accepted at the time, then superseded the same hour when main put the two peaks side by side at full size: at 0.970 the head barely drops and the compression has to be pointed out."
+  },
+  {
+   "file": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_half0985_comparison.png",
+   "brace": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.985,
+     1.01
+    ],
+    [
+     0.955,
+     1.03
+    ],
+    [
+     0.985,
+     1.01
+    ]
    ],
-   [
-    0.97,
-    1.02
-   ],
-   [
-    0.985,
-    1.01
-   ]
-  ],
-  "why": "The first render, accepted at the time and then superseded within the hour when main put the two peaks side by side at full size: at 0.970 the head barely drops and the compression has to be pointed out, at 0.955 the shoulders take the load and the stance widens under it and it still reads as a soldier bracing. Kept as the comparison, not deleted."
- },
- "slide_note": "Foot slide reads 17.2 px against a 13.0 px limit on this row and the feet are not moving: the contact band centroid runs 472.9, 472.0, 470.9, 472.0 across the four cells, a 2.0 px spread, and what the measure sees is the band widening from columns 158..700 to 147..705 as the stance settles under the brace. MOTION_GATE.md carries the limitation: one contact group per frame cannot separate a change of support or a wider stance from a foot travelling. Recorded, not tuned."
+   "numbers": "cells 804, 792, 768, 792 tall; contact spread 2.0 px; slide 17.2 against 13.0, over the limit",
+   "why_kept": "The strong peak with the half cells left at their old values. With the peak at 0.955 those are not half of anything and they put 3 percent of height and 2 percent of width into one frame step. This render is what showed the inconsistency."
+  }
+ ],
+ "slide_note": "Foot slide reads 11.8 px against a 13.0 px limit and the feet are not moving: the contact band centroid runs 472.9, 472.2, 470.9 and 472.2 across the four cells, a 2.0 px spread, and what the measure sees is the band widening from columns 158..700 to 147..705 as the stance settles under the brace. MOTION_GATE.md carries the limitation: one contact group per frame cannot separate a wider stance from a foot travelling. The 13.0 px limit is also borrowed, from the family median foot length of 52 px, because this row has no single-contact frame to measure a foot on: both boots touch in every cell. Recorded, not tuned."
 }

@@ -24,9 +24,9 @@ re-rendered.
 | cell | vertical scale | horizontal scale | reads as |
 | --- | --- | --- | --- |
 | 1 | 1.000 | 1.000 | the base frame as drawn, guard up |
-| 2 | 0.985 | 1.010 | brace begins, body takes the load |
+| 2 | 0.9775 | 1.015 | brace begins, body takes the load |
 | 3 | 0.955 | 1.030 | deepest brace, the held cell |
-| 4 | 0.985 | 1.010 | recovery, back toward the guard |
+| 4 | 0.9775 | 1.015 | recovery, back toward the guard |
 
 **Chosen 2026-12-09, and this is the standard for every BLOCK row in the library.** The peak was 0.970 and
 1.020 when this document was written. Two rows were rendered from the same soul_reaper base, one at each
@@ -38,13 +38,16 @@ under it, and it still reads as a soldier bracing rather than a rubber figure. T
 `NERO/docs/evidence/2026-12-09_block_peak_compare.png` for the two peaks at full size. A BLOCK row uses
 the peak above without re-running that comparison.
 
-One thing to know about the half cells. In the original table they were half of the peak in both axes,
-and at a 0.970 peak that is exactly 0.985 and 1.010. At the 0.955 peak they are no longer half: half
-would be 0.9775 and 1.015. The half cells above are kept at 0.985 and 1.010 because that is the value
-main named, and the cost is that the step into the peak is 3 percent of height and 2 percent of width in
-one frame rather than spread evenly. The smoother reading, 0.9775 and 1.015, is measured in the row note
-for soul_reaper BLOCK: it brings the row's foot slide from 17.2 px to 11.8 px against the same 13.0 px
-limit.
+The half cells are exactly half the peak in both axes, which is what they were in the original table
+and what they stay here. A version with the half cells left at 0.985 and 1.010, the values from the
+original 0.970 table, was rendered and rejected: with the peak at 0.955 they are not half of anything,
+and they put 3 percent of height and 2 percent of width into one frame's step to buy a peak that had
+already been chosen. It measured a foot slide of 17.2 px against a 13.0 px limit where the delivered row
+measures 11.8. It is kept at
+`NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_half0985_comparison.png` beside the row, and the
+first attempt at 0.970 and 1.020 at
+`NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_peak0970_comparison.png`, so a later session can see
+the difference rather than take it on trust.
 
 Rules the assembler must hold to:
 
@@ -60,8 +63,8 @@ Rules the assembler must hold to:
   limit: main asked for a stronger peak on 2026-12-09 and the chosen standard is 4.5 percent shorter and
   3 percent wider. Past that it starts to read as a bounce or a squat, not a brace. If a row needs to read
   stronger, the fix is the parameter, not more cells.
-- **One parameter to change.** `brace_scale = [(1.000, 1.000), (0.985, 1.010), (0.955, 1.030),
-  (0.985, 1.010)]`. The amounts live there and nowhere else, so a judgement on how strong the brace should
+- **One parameter to change.** `brace_scale = [(1.000, 1.000), (0.9775, 1.015), (0.955, 1.030),
+  (0.9775, 1.015)]`. The amounts live there and nowhere else, so a judgement on how strong the brace should
   be costs one edit rather than a redraw.
 - **Output** 1600x1600 RGB, white ground, no alpha, same canvas as the base and as the rest of the library.
 

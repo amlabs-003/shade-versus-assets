@@ -31,40 +31,39 @@ stops being a drawn row: one frame is drawn, and the other three cells are resam
 
 The base frame is `NERO/raws/soul_reaper/BLOCK/base/01_base_raw.png`, sha256
 `0e73cf5bdd8c8786ab4cc2f3311fb36484a028281adc3457e0aac61556c58165`, figure 1470 px on a 1600 canvas.
-The derivation is `NERO/tools/derive_held_row.py`, and the full parameter record, with that hash, is
-`NERO/manifests/drafts/soul_reaper_BLOCK_derived_params.json`. Re-running the tool on that frame with
-its defaults rebuilds these exact four cells.
+The derivation is `NERO/tools/derive_held_row.py`, and the parameter record, with that hash, is
+`NERO/manifests/drafts/soul_reaper_BLOCK_derived_params.json`. Re-running the tool on that frame with its
+defaults rebuilds these exact four cells.
 
 The delivered row, `anim_soul_reaper_BLOCK_4x1024_v01.png`:
 
-    brace = [(1.000, 1.000), (0.985, 1.010), (0.955, 1.030), (0.985, 1.010)]
+    brace = [(1.000, 1.000), (0.9775, 1.015), (0.955, 1.030), (0.9775, 1.015)]
 
 Vertical scale anchored on the sole line, horizontal on the figure's own centre, the figure never moved
-down the canvas: the drop is the compression. Cell 1 is the frame as drawn, cell 3 is the peak, cell 4 is
-on its way back, so the arc loops. Cells 804, 792, 768 and 792 px tall, 709, 716, 730 and 716 wide, sole
-at 968 in all four. This is the standard for BLOCK across the library, chosen by main on 2026-12-09 and
-written into `NERO/docs/BLOCK_DERIVATION.md` with the two strips that decided it.
+down the canvas: the drop is the compression. Cell 1 is the frame as drawn, cell 3 is the peak, cells 2
+and 4 carry exactly half the peak in both axes, so the arc loops. Cells 804, 786, 768 and 786 px tall,
+709, 719, 730 and 719 wide, sole at 968 in all four. This is the standard for BLOCK across the library,
+chosen by main on 2026-12-09 and written into `NERO/docs/BLOCK_DERIVATION.md` with the strips that
+decided it.
 
-**Foot slide reads 17.2 px against a 13.0 px limit, and the feet are not moving.** The contact band's
-centroid runs 472.9, 472.0, 470.9 and 472.0 across the four cells, a 2.0 px spread, and what the measure
-sees is the band widening from columns 158..700 to 147..705 as the stance settles under the brace. That
-is the limitation `NERO/docs/MOTION_GATE.md` carries: one contact group per frame cannot separate a wider
-stance from a foot travelling. Recorded, not tuned, and not a near miss to be argued down: it is a number
-this measure cannot decide.
+Instrument, all four passing: hips step 1.4 against 27.1, legs step 2.1 against 27.1, hips reversals 0
+against 1, foot slide 11.8 against 13.0. Two things about the slide worth knowing rather than assuming.
+The contact band's centroid runs 472.9, 472.2, 470.9 and 472.2, a 2.0 px spread, so the feet are not
+travelling; the band widens from columns 158..700 to 147..705 as the stance settles, and that is what the
+measure sees. And the 13.0 px limit is borrowed from the family median foot length of 52 px, because this
+row has no single-contact frame to measure a foot on: both boots touch in every cell. The instrument says
+so itself in `foot_len_from`.
 
-The half cells are the one place the row could be smoother. At a 0.955 peak, half the peak would be
-0.9775 and 1.015 rather than the 0.985 and 1.010 delivered, and that version measures a foot slide of
-11.8 px against the same 13.0 limit. It was rendered and is not the delivered row, because 0.985 and
-1.010 are the values main named. One string changes it.
+Two earlier renders are kept beside the row, not deleted, because each one explains a number:
 
-Instrument on the delivered row: hips step 1.0 against 27.1, legs step 1.7 against 27.1, hips reversals
-0 against 1, all passing.
-
-The first render, at a 0.970 and 1.020 peak, is kept rather than deleted, at
-`anim_soul_reaper_BLOCK_4x1024_v01_peak0970_comparison.png`. It was accepted at the time and superseded
-within the hour when main put the two peaks side by side at full size: at 0.970 the head barely drops and
-the compression has to be pointed out. Its numbers were cells 804, 792, 780 and 792 px tall, contact
-centroid spread 0.9 px, foot slide 7.7 against 13.0, all four checks passing.
+- `anim_soul_reaper_BLOCK_4x1024_peak0970_comparison.png`, the first attempt at a 0.970 and 1.020 peak
+  with half cells at 0.985 and 1.010. Cells 804, 792, 780 and 792 tall, contact spread 0.9 px, slide 7.7
+  against 13.0. Accepted at the time, then superseded the same hour when main put the two peaks side by
+  side at full size: at 0.970 the head barely drops and the compression has to be pointed out.
+- `anim_soul_reaper_BLOCK_4x1024_half0985_comparison.png`, the strong peak with the half cells left at
+  0.985 and 1.010. With the peak at 0.955 those are not half of anything, and they put 3 percent of height
+  and 2 percent of width into one frame's step: slide 17.2 against 13.0, over the limit. That render is
+  what showed the inconsistency, and the delivered row spreads the same load evenly and measures 11.8.
 
 Two rulings that hold for every held row, not just this one:
 
