@@ -40,3 +40,30 @@ reference and agree; the two remaining differences are the band's whiteness and 
 that refuses the sheet is the 4 px top margin, which is the route's fill and not this drawing's composition.
 Recommendation: do not take it as the master yet; the frame needs a mechanism that is not a composition sentence,
 and the band colour clause needs a second pass with the red channel named more plainly than a reference to 189.
+
+## Weapon-alone master: doom_axe, `paste_b5d42b20` (draw 5), delivered
+
+Prepared by `NERO/tools/prep_weapon_master.py`, which is a separate function from `prep_master` on
+purpose: the figure convention (804 px body, sole on 968, centred at 512) has no referent on a sheet
+with no figure, so this path sets the canvas from the weapon's own box and the 24 px margin floor.
+
+| | |
+|---|---|
+| raw | `NERO/raws/doom_axe/MASTER/paste_b5d42b20/01_raw_rgba.png` (1600x1600, subject box x 229-1377, y 4-1591, aspect 0.7236) |
+| canvas | 754 x 1024, aspect 0.7363, long edge 1024 px |
+| scale | 0.61461 (long side of the subject takes 1024 - 48 px) |
+| margins | 24 / 24 / 24 / 24 px left, right, top, bottom |
+| subject | 706 x 976 px, 95.3 percent of the canvas height |
+| delivered | `NERO/weapons/doom_axe/master_doom_axe.png` sha256 e1708e79c6534758 |
+
+Gate, run on the prepped frame and not on the raw: PASS. Edge margins 24/24/24/24 clear of the 8 px
+floor; the edge band runs 502 px, 49 percent of the frame height against a 19 percent floor (largest
+pale component 19485 px, x 75-319 y 153-656, 34 px thick); handedness reads on the left, the declared
+side. 24 specks under the 200 px second-object floor sit outside the figure, largest 22 px at box
+[24,401,35,413], and one 20 px hole at box [87,404,97,406] is enclosed by the drawing; the clean path
+whitens the specks, and the delivered sheet keeps them, so a speck here returns in every frame of the
+row. Cleaning the master is a change to the drawing and is not taken here.
+
+Stated deviation, not a defect to rediscover: the flame's rise is 1.7 times the reference's
+proportional rise. It is the one feature on this sheet that differs from the reference by more than a
+few percent. Everything else the reference states, the sheet holds.

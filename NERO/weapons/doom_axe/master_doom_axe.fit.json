@@ -1,0 +1,35 @@
+{
+  "family": "doom_axe",
+  "raw": "NERO/raws/doom_axe/MASTER/paste_b5d42b20/01_raw_rgba.png",
+  "master": "NERO/weapons/doom_axe/master_doom_axe.png",
+  "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
+  "scale": 0.61461,
+  "canvas": [
+    754,
+    1024
+  ],
+  "canvas_aspect": 0.73633,
+  "raw_box_aspect": 0.72355,
+  "long_edge_px": 1024,
+  "margin_required_px": 24,
+  "margins": {
+    "left": 24,
+    "right": 24,
+    "top": 24,
+    "bottom": 24
+  },
+  "raw_box": [
+    229,
+    4,
+    1377,
+    1591
+  ],
+  "raw_size": [
+    1600,
+    1600
+  ],
+  "subject_px": [
+    706,
+    976
+  ]
+}
