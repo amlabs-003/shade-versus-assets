@@ -36,6 +36,20 @@ AIRBORNE_ANIMS = {"JUMP", "FALL"}
 GROUNDED_ANIMS = {"IDLE", "WALK", "RUN", "BLOCK", "HIT", "ATTACK_1", "ATTACK_2", "SPECIAL_ATTACK",
                   "VICTORY", "DEATH", "GET_UP"}
 
+# A class can end on the ground without being grounded throughout: a fall descends through the air and
+# then lands, and its sole must pin from the moment of contact onward and only from then. Without this
+# the absorb rides high, because an airborne cell is placed by its own drawn height and nothing pins it:
+# shadow_blade FALL v03 put its last cell 22 px above the ground line on a drawing that was correct.
+# This is a class property with a per-cell consequence, not a per-row flag. The per-row flag is what
+# pinned every cell of every fall and cost the row its whole descent.
+GROUNDED_END_ANIMS = {"FALL"}
+CONTACT_TOL = 2   # px from the ground line at which a cell counts as touching it
+
+
+def ends_grounded(anim):
+    """Whether this row's class ends with the sole on the ground line."""
+    return (anim or "").upper() in GROUNDED_END_ANIMS
+
 
 def airborne_for(anim, family=None, asked=False):
     """Whether this row's feet leave the ground, from the animation class alone.
@@ -276,6 +290,8 @@ def main():
             f"target_figure_height {fam.get('target_figure_height')!r}). "
             "One scale per family; there is no per-frame fallback.")
     family_scale = float(fam["family_scale"])
+    grounded_end = ends_grounded(a.anim)
+    contact, contact_frame = False, None
     for i, c in enumerate(cells):
         # One number, unchanged for every frame in the family. The per-frame band of 0.88 to 1.12 of a
         # row scale used to live here; it made one RUN frame 25 percent taller than its neighbour, and it
@@ -295,6 +311,13 @@ def main():
         h = max(1, int(round(sub.height * scale)))
         sub = sub.resize((w, h), Image.LANCZOS)
         bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if airborne else 0)
+        if airborne and grounded_end:
+            # before contact the cell keeps the height it was drawn at, relative to the row's lowest
+            # cell; from the first cell that reaches the ground line onward the sole is pinned to it
+            if not contact and bottom >= BASELINE - CONTACT_TOL:
+                contact, contact_frame = True, i + 1
+            if contact:
+                bottom = BASELINE
         left = FRAME // 2 - w // 2
         if bottom - h + 1 < MARGIN:
             # A frame this tall cannot sit above the baseline inside the margin. The old code clamped
@@ -341,7 +364,8 @@ def main():
                       "background": how, "split": method, "raws": [p for p, _ in rows],
                       "scales": sorted({r["scale"] for r in report}),
                       "family_scale": family_scale,
-                      "airborne": airborne, "out": out, "preview": prev,
+                      "airborne": airborne, "ends_grounded": grounded_end,
+                      "contact_frame": contact_frame, "out": out, "preview": prev,
                       "written": not a.dry_run, "cells": report}, indent=1))
 
 

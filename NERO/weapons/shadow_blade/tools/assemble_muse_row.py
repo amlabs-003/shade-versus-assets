@@ -233,15 +233,27 @@ def main():
     # column stays in the report as information for a person.
     fall_gate = None
     if a.anim.upper() == "FALL":
-        first_highest = tops[0] == min(tops)
-        descending = all(feet[i] <= feet[i + 1] for i in range(len(feet) - 1))
-        grounded = feet[-1] >= BASELINE - 6
+        # A landing is only expressible if the sole pins from contact onward, which the builder now does
+        # for a class that ends grounded. The clauses, in order: frame 1 has the highest sole in the
+        # row; the sole descends monotonically until the first cell that touches the ground line and
+        # every cell from that one onward sits on it; and the body centroid descends monotonically
+        # across the whole row, absorb included.
+        contact = next((i for i, y in enumerate(feet) if y >= BASELINE - 2), None)
+        c1 = feet[0] == min(feet)
+        if contact is None:
+            c2 = False
+        else:
+            pre = feet[:contact + 1]
+            c2 = all(pre[i] <= pre[i + 1] for i in range(len(pre) - 1)) and \
+                 all(y >= BASELINE - 2 for y in feet[contact:])
+        c3 = all(cy[i] < cy[i + 1] for i in range(len(cy) - 1))
         fall_gate = dict(name="airborne_fall_direction",
-                         frame1_is_highest_cell=bool(first_highest),
-                         feet_non_decreasing=bool(descending),
-                         last_cell_grounded=bool(grounded),
-                         top_y=tops, feet_y=feet, ground_line=BASELINE,
-                         verdict="PASS" if (first_highest and descending and grounded) else "FAIL")
+                         clause1_frame1_highest_sole=bool(c1),
+                         clause2_descends_to_contact_then_pinned=bool(c2),
+                         clause3_centroid_descends_monotonic=bool(c3),
+                         contact_cell=(contact + 1) if contact is not None else None,
+                         sole_y=feet, centroid_y=cy, ground_line=BASELINE,
+                         verdict="PASS" if (c1 and c2 and c3) else "FAIL")
     report["class_direction_gate"] = fall_gate
     report["centroid_role"] = "information for a person on every row; a scored check only where a class has a direction requirement"
 
