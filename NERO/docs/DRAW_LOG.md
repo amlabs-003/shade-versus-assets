@@ -260,9 +260,11 @@ attached.
 | VICTORY | 0 of 6 | |
 
 Route note, 2026-12-10: the generated image lands at `t39.105495-1` on `scontent.xx.fbcdn.net`, 1600x1600 RGB webp,
-240-295 KB. One frame in six (JUMP f02, thread `e9562882-c151-4ac1-bd41-1cb07ff6ddb6`) came back while the capture
-poll was still filtering on `scontent|fbcdn` and its url was lost before it was written down; re-opening the thread
-shows only the attachment preview, not the generated frame, so f02 has to be drawn again rather than recovered.
+240-295 KB. JUMP f02's first send landed (thread `e9562882-c151-4ac1-bd41-1cb07ff6ddb6`) while the capture poll was still
+filtering on `scontent|fbcdn` and its url was lost before it was written down. Re-opening the thread shows only the
+attachment preview, not the generated frame, so it was drawn again rather than recovered, and the second send is the
+frame on disk. The `_raw.png` files beside the webps in this directory are the 2026-12-09 conversions and are stale
+against these six webps; the assembly step regenerates them.
 
 Two things the draws showed about the route, for the next run: the composer must be given the attachment first and
 about nine seconds to settle before the prompt is pasted, or the paste lands in a node the app replaces and the send is
