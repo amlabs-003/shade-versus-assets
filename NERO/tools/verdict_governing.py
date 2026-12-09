@@ -120,6 +120,13 @@ def main(families):
                 got = None
             if isinstance(got, dict):
                 rows.update(got)
+    # rows measured before the display fields existed keep their numbers and gain the fields here, so a
+    # resumed regeneration does not leave half the artifact without the class limits a reader needs
+    for v in rows.values():
+        if v.get("class") and not v.get("class_limits"):
+            v["class_limits"] = class_limits(v["class"])
+        if "unjudged" not in v:
+            v["unjudged"] = v.get("unjudged_checks") or []
     data = header()
     data["rows"] = rows
     for p in sorted(glob.glob(os.path.join(ROOT, "NERO/anim/*/anim_*.png"))):
