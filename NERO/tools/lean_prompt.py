@@ -40,7 +40,7 @@ FAMILIES["void_spear"] = """NERO weapon showcase pose: Void Spear, tier 1.
 
 Front-facing, full-body showcase pose of NERO holding the Void Spear, looking toward the viewer. The whole
 figure from the crown to both soles, and the whole weapon including its outermost point, are inside the frame
-together with clear margin on all four sides; nothing touches or crosses an edge. Both hands are on the haft
+together with at least 20 px of plain white below the top edge of the 1024 canvas, the soles at y=968, and a band of plain white about one twentieth of the canvas height above the content and again below the soles; nothing touches or crosses an edge. Both hands are on the haft
 at spaced positions with the full length of the spear visible. This is a shop and upgrade screen pose.
 
 The weapon: a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height,
@@ -80,7 +80,7 @@ FAMILIES["war_claws"] = """NERO weapon showcase pose: War Claws, tier 1.
 
 Front-facing, full-body showcase pose of NERO wearing the War Claws on one armoured forearm, looking
 toward the viewer. The whole figure from the crown to both soles, and the whole weapon including the elbow
-horns and the claw tips, are inside the frame together with clear margin on all four sides; nothing touches or
+horns and the claw tips, are inside the frame together with at least 20 px of plain white below the top edge of the 1024 canvas, the soles at y=968, and a band of plain white about one twentieth of the canvas height above the content and again below the soles; nothing touches or
 crosses an edge. The armoured forearm is held forward with the hand closed into a fist so the claws read in
 silhouette. This is a shop and upgrade screen pose.
 

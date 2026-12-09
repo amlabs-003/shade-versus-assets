@@ -93,6 +93,12 @@ because both sentences added were prevention and a margin rather than adjectives
 
 ## Status
 
+The two lean prompts now carry the frame ceiling as a number as well as a shape: at least 20 px of plain white below
+the top edge of the 1024 canvas, the soles at y=968, and a band about one twentieth of the canvas height above the
+content and again below the soles. They said "clear margin on all four sides" with no number behind it, which is the
+sentence the frame prompts stopped using on 2026-12-10; the generator was the thing that had to change, because
+editing a generated prompt by hand is how a rebuild loses the edit.
+
 The first lean draw and the standard draw are read above. The current lean prompt, with the green clause and
 the margin restored, has not been drawn yet. The outcome goes
 in `MASTER_READS.md` beside the commit the draw comes from, and the question it answers is whether a 2643
