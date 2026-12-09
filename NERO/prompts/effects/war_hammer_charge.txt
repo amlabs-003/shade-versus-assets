@@ -7,8 +7,11 @@ additive blend, 6 frames, 1024x1024 canvas. The layer composites OVER the weapon
 never replace or hide the weapon geometry: keep the area where the shaft, haft or blade sits clear
 enough that the weapon still reads, and put the brightness beside it rather than on top of it.
 
-Weapon it belongs to: War Hammer, heavy two-handed war hammer, massive rectangular head with a blunt face and a short reverse spike, thick dark haft with two wrapped grip sections
+Weapon it belongs to: War Hammer, dark plum-charcoal head with a blunt octagonal striking face, a cluster of dark spikes crowning the poll, outward-flaring plated flanges on the cheek carrying their own spikes, a snarling beast motif with a red core behind filigree, a crimson cord-wrapped grip between collars, and a spiked faceted pommel
 
+Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
+Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.
+This is a standard, not a per-frame judgement: the same rule holds for every family.
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
 border. The subject is lit so its edges stay clean against white, ready for a straight alpha key:

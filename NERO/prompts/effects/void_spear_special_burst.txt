@@ -7,8 +7,11 @@ additive blend, 10 frames, 1024x1024 canvas. The layer composites OVER the weapo
 never replace or hide the weapon geometry: keep the area where the shaft, haft or blade sits clear
 enough that the weapon still reads, and put the brightness beside it rather than on top of it.
 
-Weapon it belongs to: Void Spear, long-reach two-handed spear, straight tapered head with a central ridge, long dark shaft with two wrapped grip sections, spiked butt cap
+Weapon it belongs to: Void Spear, pale lavender-violet blade with an openwork lattice, a dark violet filigree collar socket, two ravens perched on the collar, a thin dark violet haft wrapped in thorned vines with purple lotus-like blooms, and a violet flame coil at the butt
 
+Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
+Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.
+This is a standard, not a per-frame judgement: the same rule holds for every family.
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
 border. The subject is lit so its edges stay clean against white, ready for a straight alpha key:

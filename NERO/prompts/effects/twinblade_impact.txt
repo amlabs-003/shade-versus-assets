@@ -7,8 +7,11 @@ additive blend, 5 frames, 1024x1024 canvas. The layer composites OVER the weapon
 never replace or hide the weapon geometry: keep the area where the shaft, haft or blade sits clear
 enough that the weapon still reads, and put the brightness beside it rather than on top of it.
 
-Weapon it belongs to: Twinblade, one connected double-ended weapon, two identical straight blades joined by a central wrapped grip
+Weapon it belongs to: Twinblade, two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a glowing blue rune on each flat, purple-wrapped grips over a violet-blue core, spiked star head end weights with blue tassels, and dark link chains between them
 
+Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
+Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.
+This is a standard, not a per-frame judgement: the same rule holds for every family.
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
 border. The subject is lit so its edges stay clean against white, ready for a straight alpha key:

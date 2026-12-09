@@ -16,6 +16,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 import nero_data as D
+import weapon_model as WM
 
 if __name__ == "__main__":
     # refuse to write prompts from a source that is not the committed one
@@ -173,19 +174,25 @@ n = 0
 # SHADOW BLADE and TWIN FANGS belong to the other weapons lane; their showcase prompts are theirs
 for fam in [f for f in D.WEAPONS if f["id"] not in ("shadow_blade", "twin_fangs")]:
     for tier in (1, 2, 3):
+        grip_cap = WM.grip_sentence(fam['id'])
+        grip_cap = grip_cap[0].upper() + grip_cap[1:]
         text = f"""NERO weapon showcase pose: {fam['name']} tier {tier}
 
 Front-facing, full-body showcase pose of NERO holding the {fam['name']} at tier {tier}, looking
-toward the viewer, the whole weapon visible from butt to tip, both hands where the family's grip
-requires ({fam['hands']}-handed, grip: {fam['grip']}). This is a shop and upgrade screen pose.
+toward the viewer, the whole weapon in frame and unobscured.
+{grip_cap} This is a shop and upgrade screen pose.
 
-Weapon construction: {fam['construction']}
+Weapon: the {fam['name']}, {WM.finish(fam['id'])}.
+The weapon's own glow is {WM.glow(fam['id'])}; it is the family's colour and never the same colour
+as the armour or the backdrop.
 Reach, mass and balance: {fam['reach_px']} px reach, {fam['mass']} mass, {fam['balance']}.
-Tier {tier} finish follows the family's tier escalation; the construction must not change between
-tiers, only material, finish and restrained effect.
+Tier {tier} raises material, finish and restrained effect only; the construction must not change
+between tiers.
 
-The weapon is a separate layer parented to the grip: it is never fused into the hand, and the hand
-must be visibly closed on the grip.
+The weapon is a separate layer over the character: it is never fused into the body, and the hands
+stay visibly where the grip sentence above puts them.
+
+{WM.lock_paragraph(fam['id'])}
 
 {IDENTITY}
 
@@ -225,7 +232,7 @@ Layer contract, fixed by weapon_manifest.json: kind {kind}, anchored to {anchor}
 never replace or hide the weapon geometry: keep the area where the shaft, haft or blade sits clear
 enough that the weapon still reads, and put the brightness beside it rather than on top of it.
 
-Weapon it belongs to: {fam['name']}, {fam['construction']}
+Weapon it belongs to: {fam['name']}, {WM.finish(fam['id'])}
 
 {STUDIO}
 
@@ -262,62 +269,11 @@ PHASES = {
     "VICTORY": ["settle", "lift", "turn the weapon", "display", "hold", "final hold"],
 }
 
-n = 0
-for fam_id in FAMILIES:
-    fam = next(f for f in D.WEAPONS if f["id"] == fam_id)
-    choreo = D.full_choreography(fam)
-    for anim, frames in [(a[0], a[1]) for a in D.ANIMATIONS]:
-        phases = PHASES.get(anim, [f"pose {i + 1}" for i in range(frames)])
-        for i in range(frames):
-            phase = phases[i] if i < len(phases) else f"pose {i + 1}"
-            spec = limb_spec.frame_spec(anim, frames, fam_id, i)
-            limb = limb_spec.limb_line(spec, i, frames, family=fam_id, anim=anim)
-            profiled = limb_spec.has_stance(fam_id)
-            own = GUARD_CTX_FAM.get(fam_id, {}).get(anim)
-            ctx = ((own or GUARD_CTX.get(anim, choreo.get(anim, ''))) if profiled
-                   else choreo.get(anim, ''))
-            if profiled and spec["hands"] == 1:
-                grip = GUARD_GRIP_ONE
-            elif fam["grip"].startswith("no handle"):
-                grip = fam["grip"]
-            else:
-                grip = f"{fam['hands']}-handed, {fam['grip']}"
-            text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
-Limb spec {limb_spec.fingerprint(fam_id)} (NERO/tools/limb_spec.py). A prompt whose hash is not the current
-spec is stale: rebuild it rather than drawing from it.
-
-A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
-
-Animation context for {anim}: {ctx}
-
-POSE: {phase}.
-{limb}
-THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
-match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
-even if it looks good. Every frame in this row carries different numbers, so a row generated from
-these prompts animates instead of repeating one pose.
-
-Weapon: the {fam['name']}, {fam['construction']}. Grip: {grip}.
-The weapon's own glow is {GLOW[fam_id]}; it is the family's colour and never the same colour as the
-far-side rim light.
-The weapon stays gripped in the hands in this frame: it never detaches, never floats free, never
-lies on the ground, is never left standing beside him, and there is only one weapon in the image.
-Reach is {fam['reach_px']} px, mass {fam['mass']}, balance {fam['balance']}; the pose must show that
-weight and leverage, not a generic sword swing.
-
-{IDENTITY}
-
-Framing: figure height 900 px on the 1024 canvas, feet on the ground line at y=968, centred on
-x=512, the whole weapon inside the frame with margin.
-
-{STUDIO}
-
-{CANVAS}"""
-            write(f"frames/{fam_id}/{anim}_f{i + 1:02d}.txt", text)
-            n += 1
-counts["frames"] = n
+# Frames are written by build_family_prompts.py for all eight families, from the weapon model.
+# This section used to write a second, older-style set for six of them from a hard-coded GLOW map
+# and a hands-and-grip line. Two writers for one prompt is the duplicate-authority defect, and the
+# copy here was the stale one, so the loop is gone rather than made to agree with the other writer.
+counts["frames"] = 0
 
 index = f"""# NERO generation prompts
 
