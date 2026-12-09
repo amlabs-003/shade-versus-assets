@@ -1,22 +1,46 @@
 {
- "what": "The governing motion verdicts re-run on the merged instrument: foundation's band_motion.py at 4848ac07 (body-mask centroid, b35e401a) with the gate lane's verdict_aligned.py, which holds the no-truncation rule because band_motion.py is foundation's file.",
+ "label": "PRE-CAPE BASELINE, 2026-12-09 02:33 EET",
+ "instrument_commit": "6f8e6265 (NERO/tools/band_motion.py); gate lane file 2ba55626 (NERO/tools/verdict_aligned.py)",
+ "what": "Every upright row judged on the frozen instrument: body-mask centroid, translation-only registration to the body silhouette, limits as fractions of figure height from CLASS_LIMITS.md, the reversal deadband at 0.006 of figure height, no truncation, foot slide gated only on idle and block, the builder refusing a cell-edge touch.",
  "measure": "band centroid on the body mask of frames aligned to the body silhouette by translation only, figure height as the denominator, adjacent frames only",
  "alpha_min": 64,
  "canvas": 1024,
+ "known_defects": {
+  "weapon mask bistable": "the weapon component finder returns a different component on identical artwork at 0.998 versus 0.9994 scale (24355 px blade end vs 30880 px whole shaft), moving a band centroid 7.8 px on a row that does not move. Every number here sits on a body mask that may flip between frames for reasons unrelated to motion. A row that fails in this table has not been shown to fail.",
+  "cape in the alignment mask": "the cape is still inside the alignment mask; void_spear BLOCK shifts of -40, 0, -37, -53 on a hold with planted feet are the evidence. A second run after the cape comes out is the after in this before-and-after.",
+  "keying": "the gate lane runs no keyer: band_motion reads the alpha in the delivered strip and nothing re-keys it. The generated raws are already alpha-cut (corner alpha 0, 77 to 80 percent transparent), so the double-key hazard is real for any lane that keys them. Interior holes in the strips measured here are 0.7 to 2.1 percent of figure area with one hole of 2100 to 3300 px, which reads as anatomy or a gap under the cape, not a keying crater; a hole inside dark artwork cannot be excluded from the strip alone."
+ },
  "limits_source": "NERO/docs/CLASS_LIMITS.md (band_motion.CLASS_RULES)",
- "instrument": "band_motion.py owned by foundation; verdict_aligned.py by the gate lane",
- "disputed_limit": "soul_reaper BLOCK: 41.6 px is 0.06 of its 694 px aligned height, not the block fraction 0.03 (20.8). void_spear BLOCK fails legs at 23.9 and would pass at 41.6: disputed, not decided.",
+ "disputed_limit": "soul_reaper BLOCK 41.6 px is 0.06 of its 694 px aligned height, not the block fraction 0.03 (20.8). void_spear BLOCK fails legs at 23.9 and would pass at 41.6: disputed, not decided.",
  "head_box_lock": {
   "doom_axe IDLE": "head width 117-127 (8.2 percent), figure height 888-904 (1.8 percent): locks",
   "void_spear IDLE": "head width 52-101 (61 percent): does not lock, head-box reading unjudged, row fails on bands"
  },
  "counts": {
-  "FAIL": 9,
-  "PASS": 12,
-  "HELD OUT": 2
+  "FAIL": 8,
+  "PASS": 14,
+  "HELD OUT": 1
  },
- "moved": 1,
+ "moved_against_head_box": 4,
  "moves": [
+  {
+   "family": "shadow_blade",
+   "animation": "WALK",
+   "from": "FAIL",
+   "to": "HELD OUT"
+  },
+  {
+   "family": "soul_reaper",
+   "animation": "VICTORY",
+   "from": "FAIL",
+   "to": "PASS"
+  },
+  {
+   "family": "void_spear",
+   "animation": "VICTORY",
+   "from": "FAIL",
+   "to": "PASS"
+  },
   {
    "family": "void_spear",
    "animation": "WALK",
@@ -82,6 +106,7 @@
     "foot_length_px": 89,
     "foot_slide_px": 3.2,
     "limit_px": 22.2,
+    "gated": true,
     "pass": true
    },
    "head_box": {
@@ -119,7 +144,7 @@
     },
     "torso": {
      "worst_step_px": 27.8,
-     "reversals": 4,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -139,7 +164,7 @@
     },
     "legs": {
      "worst_step_px": 5.8,
-     "reversals": 3,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -155,8 +180,7 @@
     "hips 13.4",
     "head box 3",
     "shoulder 4"
-   ],
-   "parked": "legs 5.8 against 5.4 is four tenths of a pixel and inside the instrument noise, so the row is not failed on it; shoulder reversals are the only thing holding it and they wait on the reversal deadband"
+   ]
   },
   {
    "family": "doom_axe",
@@ -195,7 +219,13 @@
     7
    ],
    "foot_slide_px": 34.9,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 121,
+    "foot_slide_px": 34.9,
+    "limit_px": 30.2,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 3,
@@ -213,7 +243,7 @@
    "bands": {
     "head": {
      "worst_step_px": 114.7,
-     "reversals": 5,
+     "reversals": 4,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -223,7 +253,7 @@
     },
     "shoulder": {
      "worst_step_px": 62.8,
-     "reversals": 4,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -233,7 +263,7 @@
     },
     "torso": {
      "worst_step_px": 21.7,
-     "reversals": 6,
+     "reversals": 5,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -243,7 +273,7 @@
     },
     "hips": {
      "worst_step_px": 8.4,
-     "reversals": 3,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -253,7 +283,7 @@
     },
     "legs": {
      "worst_step_px": 13.9,
-     "reversals": 4,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -273,75 +303,75 @@
    "row_class": "idle",
    "strip": "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png",
    "loop": true,
-   "verdict": "HELD OUT",
+   "verdict": "FAIL",
    "failed": [
-    "legs 109.3",
-    "hips 42.0",
-    "head box 3",
-    "shoulder 4"
+    "legs 7.5",
+    "hips 21.7",
+    "head box 2"
    ],
    "unjudged_bands": [],
    "checks": [
     {
      "band": "legs",
      "kind": "step",
-     "value": 109.3,
-     "limit": 5.3,
+     "value": 7.5,
+     "limit": 4.7,
      "pass": false
     },
     {
      "band": "hips",
      "kind": "step",
-     "value": 42.0,
-     "limit": 5.3,
+     "value": 21.7,
+     "limit": 4.7,
      "pass": false
     },
     {
      "band": "head box",
      "kind": "head_box_reversals",
-     "value": 3,
+     "value": 2,
      "limit": 1,
      "pass": false
     },
     {
      "band": "shoulder",
      "kind": "reversals",
-     "value": 4,
+     "value": 0,
      "limit": 1,
-     "pass": false
+     "pass": true
     }
    ],
    "align_shift_px": [
-    9,
-    37,
-    16,
+    17,
     0,
-    37,
-    -14
+    -2,
+    6,
+    -8,
+    1
    ],
-   "foot_slide_px": 87.6,
+   "foot_slide_px": 19.5,
    "foot_check": {
-    "foot_length_px": 102,
-    "foot_slide_px": 87.6,
-    "limit_px": 25.5,
-    "pass": false
+    "foot_length_px": 92,
+    "foot_slide_px": 19.5,
+    "limit_px": 23.0,
+    "gated": true,
+    "pass": true
    },
    "head_box": {
     "available": true,
-    "reversals": 3,
-    "worst_step_px": 44.0,
+    "reversals": 2,
+    "worst_step_px": 5.5,
     "steps_px": [
-     -21.5,
-     -3.0,
-     14.0,
-     -16.0,
-     44.0
+     1.5,
+     4.5,
+     -1.0,
+     -5.5,
+     2.0
     ]
    },
    "bands": {
     "head": {
-     "worst_step_px": 45.3,
-     "reversals": 4,
+     "worst_step_px": 6.5,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -350,8 +380,8 @@
      "weapon_share": null
     },
     "shoulder": {
-     "worst_step_px": 30.3,
-     "reversals": 4,
+     "worst_step_px": 4.2,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -360,8 +390,8 @@
      "weapon_share": null
     },
     "torso": {
-     "worst_step_px": 37.5,
-     "reversals": 3,
+     "worst_step_px": 7.4,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -370,8 +400,8 @@
      "weapon_share": null
     },
     "hips": {
-     "worst_step_px": 42.0,
-     "reversals": 4,
+     "worst_step_px": 21.7,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -380,8 +410,8 @@
      "weapon_share": null
     },
     "legs": {
-     "worst_step_px": 109.3,
-     "reversals": 3,
+     "worst_step_px": 7.5,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -390,16 +420,14 @@
      "weapon_share": null
     }
    },
-   "height_median_px": 890,
+   "height_median_px": 778,
    "verdict_before": "FAIL",
    "failed_before": [
     "legs 26.6",
     "hips 34.8",
     "head box 4",
     "shoulder 3"
-   ],
-   "held_out_why": "frames 6 and 8 pasted partly off the left edge of the canvas, body boxes starting at x=0 and x=19, align shifts -90 and -39: every band reports 4 to 5 reversals on an IDLE, which is the clip and not a pose. Re-paste before a fourth verdict.",
-   "raw_verdict_on_this_run": "FAIL"
+   ]
   },
   {
    "family": "shadow_blade",
@@ -440,7 +468,13 @@
     -39
    ],
    "foot_slide_px": 194.0,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 144,
+    "foot_slide_px": 194.0,
+    "limit_px": 36.0,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 4,
@@ -458,7 +492,7 @@
    "bands": {
     "head": {
      "worst_step_px": 84.7,
-     "reversals": 5,
+     "reversals": 4,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -468,7 +502,7 @@
     },
     "shoulder": {
      "worst_step_px": 48.7,
-     "reversals": 5,
+     "reversals": 4,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -513,8 +547,8 @@
     "hips 91.0",
     "legs 54.4"
    ],
-   "held_out_why": "frames 6 and 8 pasted partly off the left edge of the canvas, body boxes starting at x=0 and x=19, align shifts -90 and -39: every band reports 4 to 5 reversals on an IDLE, which is the clip and not a pose. Re-paste before a fourth verdict.",
-   "raw_verdict_on_this_run": "FAIL"
+   "raw_verdict_on_this_run": "FAIL",
+   "held_out_why": "frames pasted partly off the left edge of the canvas (body boxes at x=0 and x=19); every band reports 4 to 5 reversals and legs 222.6, which is the clip. Re-paste before a verdict."
   },
   {
    "family": "soul_reaper",
@@ -551,7 +585,13 @@
     -71
    ],
    "foot_slide_px": 630.7,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 116,
+    "foot_slide_px": 630.7,
+    "limit_px": 29.0,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 3,
@@ -657,7 +697,13 @@
     153
    ],
    "foot_slide_px": 550.4,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 58,
+    "foot_slide_px": 550.4,
+    "limit_px": 14.5,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 4,
@@ -695,7 +741,7 @@
     },
     "torso": {
      "worst_step_px": 55.8,
-     "reversals": 5,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -705,7 +751,7 @@
     },
     "hips": {
      "worst_step_px": 64.1,
-     "reversals": 4,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -715,7 +761,7 @@
     },
     "legs": {
      "worst_step_px": 128.9,
-     "reversals": 4,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -759,7 +805,7 @@
     {
      "band": "hips",
      "kind": "reversals",
-     "value": 1,
+     "value": 0,
      "limit": 1,
      "pass": true
     }
@@ -775,6 +821,7 @@
     "foot_length_px": 113,
     "foot_slide_px": 12.7,
     "limit_px": 28.2,
+    "gated": true,
     "pass": true
    },
    "head_box": {
@@ -820,7 +867,7 @@
     },
     "hips": {
      "worst_step_px": 32.0,
-     "reversals": 1,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -879,7 +926,13 @@
     -17
    ],
    "foot_slide_px": 74.4,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 65,
+    "foot_slide_px": 74.4,
+    "limit_px": 16.2,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 1,
@@ -955,8 +1008,7 @@
    "verdict": "FAIL",
    "failed": [
     "hips 9.2",
-    "head box 3",
-    "shoulder 3"
+    "head box 3"
    ],
    "unjudged_bands": [],
    "checks": [
@@ -984,9 +1036,9 @@
     {
      "band": "shoulder",
      "kind": "reversals",
-     "value": 3,
+     "value": 0,
      "limit": 1,
-     "pass": false
+     "pass": true
     }
    ],
    "align_shift_px": [
@@ -1002,6 +1054,7 @@
     "foot_length_px": 105,
     "foot_slide_px": 7.3,
     "limit_px": 26.2,
+    "gated": true,
     "pass": true
    },
    "head_box": {
@@ -1019,7 +1072,7 @@
    "bands": {
     "head": {
      "worst_step_px": 18.9,
-     "reversals": 2,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1029,7 +1082,7 @@
     },
     "shoulder": {
      "worst_step_px": 14.2,
-     "reversals": 3,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1039,7 +1092,7 @@
     },
     "torso": {
      "worst_step_px": 9.0,
-     "reversals": 3,
+     "reversals": 2,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1049,7 +1102,7 @@
     },
     "hips": {
      "worst_step_px": 9.2,
-     "reversals": 2,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1059,7 +1112,7 @@
     },
     "legs": {
      "worst_step_px": 4.2,
-     "reversals": 2,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1114,7 +1167,13 @@
     -55
    ],
    "foot_slide_px": 526.9,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 55,
+    "foot_slide_px": 526.9,
+    "limit_px": 13.8,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 5,
@@ -1132,7 +1191,7 @@
    "bands": {
     "head": {
      "worst_step_px": 21.5,
-     "reversals": 5,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1142,7 +1201,7 @@
     },
     "shoulder": {
      "worst_step_px": 10.7,
-     "reversals": 3,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1152,7 +1211,7 @@
     },
     "torso": {
      "worst_step_px": 39.6,
-     "reversals": 5,
+     "reversals": 4,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1162,7 +1221,7 @@
     },
     "hips": {
      "worst_step_px": 45.8,
-     "reversals": 3,
+     "reversals": 2,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1172,7 +1231,7 @@
     },
     "legs": {
      "worst_step_px": 59.9,
-     "reversals": 5,
+     "reversals": 4,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1224,7 +1283,13 @@
     146
    ],
    "foot_slide_px": 363.7,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 104,
+    "foot_slide_px": 363.7,
+    "limit_px": 26.0,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 4,
@@ -1284,7 +1349,7 @@
     },
     "legs": {
      "worst_step_px": 65.3,
-     "reversals": 4,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1304,10 +1369,8 @@
    "row_class": "victory",
    "strip": "NERO/anim/soul_reaper/anim_soul_reaper_VICTORY_6x1024_v01.png",
    "loop": false,
-   "verdict": "FAIL",
-   "failed": [
-    "hips 3"
-   ],
+   "verdict": "PASS",
+   "failed": [],
    "unjudged_bands": [],
    "checks": [
     {
@@ -1327,9 +1390,9 @@
     {
      "band": "hips",
      "kind": "reversals",
-     "value": 3,
+     "value": 0,
      "limit": 1,
-     "pass": false
+     "pass": true
     }
    ],
    "align_shift_px": [
@@ -1345,7 +1408,8 @@
     "foot_length_px": 49,
     "foot_slide_px": 38.0,
     "limit_px": 12.2,
-    "pass": false
+    "gated": false,
+    "pass": null
    },
    "head_box": {
     "available": true,
@@ -1382,7 +1446,7 @@
     },
     "torso": {
      "worst_step_px": 44.1,
-     "reversals": 4,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1392,7 +1456,7 @@
     },
     "hips": {
      "worst_step_px": 14.2,
-     "reversals": 3,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1402,7 +1466,7 @@
     },
     "legs": {
      "worst_step_px": 22.5,
-     "reversals": 3,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1455,7 +1519,13 @@
     0
    ],
    "foot_slide_px": 223.4,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 112,
+    "foot_slide_px": 223.4,
+    "limit_px": 28.0,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 3,
@@ -1473,7 +1543,7 @@
    "bands": {
     "head": {
      "worst_step_px": 12.3,
-     "reversals": 4,
+     "reversals": 2,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1483,7 +1553,7 @@
     },
     "shoulder": {
      "worst_step_px": 6.2,
-     "reversals": 2,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1493,7 +1563,7 @@
     },
     "torso": {
      "worst_step_px": 8.8,
-     "reversals": 5,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1503,7 +1573,7 @@
     },
     "hips": {
      "worst_step_px": 14.6,
-     "reversals": 5,
+     "reversals": 4,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1513,7 +1583,7 @@
     },
     "legs": {
      "worst_step_px": 21.3,
-     "reversals": 4,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1535,54 +1605,60 @@
    "loop": true,
    "verdict": "FAIL",
    "failed": [
-    "hips 108.5"
+    "hips 78.3"
    ],
    "unjudged_bands": [],
    "checks": [
     {
      "band": "hips",
      "kind": "step",
-     "value": 108.5,
-     "limit": 77.2,
+     "value": 78.3,
+     "limit": 77.3,
      "pass": false
     },
     {
      "band": "legs",
      "kind": "step",
-     "value": 23.9,
-     "limit": 77.2,
+     "value": 37.0,
+     "limit": 77.3,
      "pass": true
     }
    ],
    "align_shift_px": [
-    32,
-    11,
     0,
-    14,
-    13,
-    68,
-    30,
-    134
+    33,
+    73,
+    17,
+    6,
+    50,
+    10,
+    38
    ],
-   "foot_slide_px": 65.8,
-   "foot_check": null,
+   "foot_slide_px": 122.6,
+   "foot_check": {
+    "foot_length_px": 187,
+    "foot_slide_px": 122.6,
+    "limit_px": 46.8,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
-    "reversals": 5,
-    "worst_step_px": 235.5,
+    "reversals": 4,
+    "worst_step_px": 184.0,
     "steps_px": [
-     -65.5,
-     166.5,
-     14.5,
-     -118.5,
-     207.5,
-     -235.5,
-     188.5
+     -184.0,
+     19.5,
+     118.0,
+     -140.5,
+     40.5,
+     -13.5,
+     -23.0
     ]
    },
    "bands": {
     "head": {
-     "worst_step_px": 148.3,
+     "worst_step_px": 306.4,
      "reversals": 5,
      "available": true,
      "missing_frames": null,
@@ -1592,7 +1668,7 @@
      "weapon_share": null
     },
     "shoulder": {
-     "worst_step_px": 133.4,
+     "worst_step_px": 65.8,
      "reversals": 5,
      "available": true,
      "missing_frames": null,
@@ -1602,8 +1678,8 @@
      "weapon_share": null
     },
     "torso": {
-     "worst_step_px": 176.7,
-     "reversals": 7,
+     "worst_step_px": 46.2,
+     "reversals": 2,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1612,7 +1688,7 @@
      "weapon_share": null
     },
     "hips": {
-     "worst_step_px": 108.5,
+     "worst_step_px": 78.3,
      "reversals": 5,
      "available": true,
      "missing_frames": null,
@@ -1622,8 +1698,8 @@
      "weapon_share": null
     },
     "legs": {
-     "worst_step_px": 23.9,
-     "reversals": 6,
+     "worst_step_px": 37.0,
+     "reversals": 5,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1632,7 +1708,7 @@
      "weapon_share": null
     }
    },
-   "height_median_px": 772,
+   "height_median_px": 773,
    "verdict_before": "FAIL",
    "failed_before": [
     "legs 103.1"
@@ -1673,7 +1749,13 @@
     -20
    ],
    "foot_slide_px": 26.8,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 65,
+    "foot_slide_px": 26.8,
+    "limit_px": 16.2,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 1,
@@ -1709,7 +1791,7 @@
     },
     "torso": {
      "worst_step_px": 28.4,
-     "reversals": 2,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -1779,7 +1861,13 @@
     -24
    ],
    "foot_slide_px": 42.2,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 73,
+    "foot_slide_px": 42.2,
+    "limit_px": 18.2,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 5,
@@ -1897,6 +1985,7 @@
     "foot_length_px": 75,
     "foot_slide_px": 26.9,
     "limit_px": 18.8,
+    "gated": true,
     "pass": false
    },
    "head_box": {
@@ -2000,7 +2089,13 @@
     0
    ],
    "foot_slide_px": 57.2,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 65,
+    "foot_slide_px": 57.2,
+    "limit_px": 16.2,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 1,
@@ -2076,8 +2171,7 @@
    "verdict": "FAIL",
    "failed": [
     "legs 12.1",
-    "hips 11.9",
-    "shoulder 2"
+    "hips 11.9"
    ],
    "unjudged_bands": [],
    "checks": [
@@ -2105,9 +2199,9 @@
     {
      "band": "shoulder",
      "kind": "reversals",
-     "value": 2,
+     "value": 1,
      "limit": 1,
-     "pass": false
+     "pass": true
     }
    ],
    "align_shift_px": [
@@ -2123,6 +2217,7 @@
     "foot_length_px": 56,
     "foot_slide_px": 7.9,
     "limit_px": 14.0,
+    "gated": true,
     "pass": true
    },
    "head_box": {
@@ -2150,7 +2245,7 @@
     },
     "shoulder": {
      "worst_step_px": 13.2,
-     "reversals": 2,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2160,7 +2255,7 @@
     },
     "torso": {
      "worst_step_px": 24.9,
-     "reversals": 3,
+     "reversals": 2,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2170,7 +2265,7 @@
     },
     "hips": {
      "worst_step_px": 11.9,
-     "reversals": 4,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2238,7 +2333,13 @@
     -5
    ],
    "foot_slide_px": 514.1,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 144,
+    "foot_slide_px": 514.1,
+    "limit_px": 36.0,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 3,
@@ -2276,7 +2377,7 @@
     },
     "torso": {
      "worst_step_px": 40.1,
-     "reversals": 7,
+     "reversals": 5,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2286,7 +2387,7 @@
     },
     "hips": {
      "worst_step_px": 87.7,
-     "reversals": 6,
+     "reversals": 4,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2351,7 +2452,13 @@
     17
    ],
    "foot_slide_px": 61.1,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 63,
+    "foot_slide_px": 61.1,
+    "limit_px": 15.8,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 5,
@@ -2371,7 +2478,7 @@
    "bands": {
     "head": {
      "worst_step_px": 71.9,
-     "reversals": 5,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2411,7 +2518,7 @@
     },
     "legs": {
      "worst_step_px": 60.2,
-     "reversals": 4,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2431,65 +2538,63 @@
    "row_class": "victory",
    "strip": "NERO/anim/void_spear/anim_void_spear_VICTORY_6x1024_v01.png",
    "loop": false,
-   "verdict": "FAIL",
-   "failed": [
-    "legs 100.9",
-    "hips 2"
-   ],
+   "verdict": "PASS",
+   "failed": [],
    "unjudged_bands": [],
    "checks": [
     {
      "band": "hips",
      "kind": "step",
-     "value": 14.3,
-     "limit": 46.5,
+     "value": 7.7,
+     "limit": 66.0,
      "pass": true
     },
     {
      "band": "legs",
      "kind": "step",
-     "value": 100.9,
-     "limit": 46.5,
-     "pass": false
+     "value": 14.1,
+     "limit": 66.0,
+     "pass": true
     },
     {
      "band": "hips",
      "kind": "reversals",
-     "value": 2,
+     "value": 0,
      "limit": 1,
-     "pass": false
+     "pass": true
     }
    ],
    "align_shift_px": [
-    -27,
-    9,
-    15,
-    -29,
-    1,
-    0
+    -31,
+    0,
+    -3,
+    -10,
+    7,
+    -21
    ],
-   "foot_slide_px": 13.5,
+   "foot_slide_px": 12.3,
    "foot_check": {
-    "foot_length_px": 49,
-    "foot_slide_px": 13.5,
-    "limit_px": 12.2,
-    "pass": false
+    "foot_length_px": 60,
+    "foot_slide_px": 12.3,
+    "limit_px": 15.0,
+    "gated": false,
+    "pass": null
    },
    "head_box": {
     "available": true,
-    "reversals": 2,
-    "worst_step_px": 68.0,
+    "reversals": 4,
+    "worst_step_px": 11.0,
     "steps_px": [
-     -11.5,
-     4.5,
-     10.0,
-     68.0,
-     -2.0
+     -2.0,
+     7.5,
+     -9.5,
+     11.0,
+     -1.5
     ]
    },
    "bands": {
     "head": {
-     "worst_step_px": 12.4,
+     "worst_step_px": 19.2,
      "reversals": 2,
      "available": true,
      "missing_frames": null,
@@ -2499,8 +2604,8 @@
      "weapon_share": null
     },
     "shoulder": {
-     "worst_step_px": 24.6,
-     "reversals": 3,
+     "worst_step_px": 11.8,
+     "reversals": 2,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2509,7 +2614,7 @@
      "weapon_share": null
     },
     "torso": {
-     "worst_step_px": 34.2,
+     "worst_step_px": 8.4,
      "reversals": 2,
      "available": true,
      "missing_frames": null,
@@ -2519,8 +2624,8 @@
      "weapon_share": null
     },
     "hips": {
-     "worst_step_px": 14.3,
-     "reversals": 2,
+     "worst_step_px": 7.7,
+     "reversals": 0,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2529,8 +2634,8 @@
      "weapon_share": null
     },
     "legs": {
-     "worst_step_px": 100.9,
-     "reversals": 2,
+     "worst_step_px": 14.1,
+     "reversals": 1,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2539,7 +2644,7 @@
      "weapon_share": null
     }
    },
-   "height_median_px": 581,
+   "height_median_px": 825,
    "verdict_before": "FAIL",
    "failed_before": [
     "hips 54.9",
@@ -2584,7 +2689,13 @@
     -65
    ],
    "foot_slide_px": 26.1,
-   "foot_check": null,
+   "foot_check": {
+    "foot_length_px": 149,
+    "foot_slide_px": 26.1,
+    "limit_px": 37.2,
+    "gated": false,
+    "pass": null
+   },
    "head_box": {
     "available": true,
     "reversals": 4,
@@ -2602,7 +2713,7 @@
    "bands": {
     "head": {
      "worst_step_px": 19.6,
-     "reversals": 5,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2612,7 +2723,7 @@
     },
     "shoulder": {
      "worst_step_px": 10.8,
-     "reversals": 5,
+     "reversals": 3,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2622,7 +2733,7 @@
     },
     "torso": {
      "worst_step_px": 21.7,
-     "reversals": 5,
+     "reversals": 2,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
@@ -2632,7 +2743,7 @@
     },
     "hips": {
      "worst_step_px": 30.0,
-     "reversals": 7,
+     "reversals": 5,
      "available": true,
      "missing_frames": null,
      "unavailable_frames": [],
