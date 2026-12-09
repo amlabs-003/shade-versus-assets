@@ -5,8 +5,14 @@ This prompt belongs to the REDRAW of DEATH: it replaces a delivered row that fai
 sheet is not a reference for this pose.
 
 A single 2D fighting-game sprite frame. One figure, one pose, no sheet layout, no strip, no second
-pose anywhere in the image, no border or frame lines. Strict 2D side view, character facing RIGHT,
-full body from head to feet.
+pose anywhere in the image, no border or frame lines.
+CAMERA, and it overrides any other camera wording anywhere in this prompt: this family's camera is
+the rear three-quarter the idle master is drawn in. The viewer is behind him and slightly to his left,
+so the back of the head faces the viewer, the spiked pauldrons read as a back silhouette, the spear is
+on his right side, and the head is turned only far enough that the face stays in shadow and unreadable.
+Never a profile, never side-on, never square to the viewer, never facing the viewer. A frame drawn
+side-on or from the front is a camera defect and breaks the row even if the pose is right.
+Full body in frame from head to feet.
 
 Animation context for DEATH: six frames of a death: the stagger, the knees giving, the collapse and the settle on the ground. One direction down, and no direction change after the settle.
 
@@ -16,7 +22,8 @@ below, which are the spec's, not a restatement of the requirement.
 
 POSE: stagger.
 FRAME NOTE: No effect of any kind in this frame: no dust, no motion streaks, no glow burst, no ground shadow. Same camera as the family master: the rear three-quarter the idle master is drawn in, back of the head toward the viewer, spear on his right. Two hands stay on the shaft. The spear stays in his hands through the collapse; nothing is thrown. This frame is the stagger pose of the row.
-LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=491 y=571, rear hand x=546 y=379, hands a forearm apart on the haft, haft -16.0 degrees from vertical; near arm: shoulder +22.0 raised forward, elbow 66.0 flexed; far arm: shoulder +22.0, elbow 66.0; hip 15.0 flexed, knee 18.0 flexed, head pitched +11.0; front foot 38 px ahead of the body centre line, back foot -38 px behind it, weight over the front foot; weapon head at x=472 px from the body centre line, y=638 px above that level, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
+LIMB SPEC, for this frame only, in the family's rear three-quarter camera and not a side view, angles in
+degrees from the neutral joint, every y measured up from the level of the soles of the feet, which is the bottom of the figure and not a line to draw: lead hand x=491 y=571, rear hand x=546 y=379, hands a forearm apart on the haft, haft -16.0 degrees from vertical; near arm: shoulder +22.0 raised forward, elbow 66.0 flexed; far arm: shoulder +22.0, elbow 66.0; hip 15.0 flexed, knee 18.0 flexed, head pitched +11.0; front foot 38 px ahead of the body centre line, back foot -38 px behind it, weight over the front foot; weapon head at x=472 px from the body centre line, y=638 px above that level, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
 THE POSE COMES FROM THE LIMB SPEC NUMBERS, NOT FROM A MOOD WORD. If the generated body does not
 match the shoulder, elbow, wrist, hip, knee, foot and weapon head values above, the frame is wrong
 even if it looks good. Every frame in this row carries different numbers, so a row generated from
@@ -40,8 +47,12 @@ anywhere: the figure is fully armoured and a bare hand breaks identity on every 
 The head is bare: no hood, no helm, no horn, no visor, no mask. The face stays in shadow under the
 fringe with no readable features. A helm, a horn or a lit face is identity drift, not a detail.
 
-Framing: figure height 900 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them,
-centred on x=512, the whole weapon inside the frame with margin.
+SCALE AND MARGIN, and it overrides any other size wording in this prompt: draw the figure slightly smaller
+than a full-height frame so the spear has room. The whole content of the image, from the highest point of
+the spear tip down to the lowest point of the boots, must keep at least 60 px of plain white above it and
+at least 60 px of plain white below it. Nothing may touch or come near an edge.
+Framing: the figure stands about 830 px tall measured head to feet, the soles of both feet on one level and
+no line drawn at them, centred on x=512, the whole weapon inside the frame with margin.
 
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
