@@ -2,8 +2,22 @@ import numpy as np, sys, os, json, hashlib
 from PIL import Image
 sys.path.insert(0,'NERO/tools')
 import band_motion as BM
-fam=sys.argv[1]
-raw_path='NERO/raws/%s/MASTER/01_raw.png'%fam
+import argparse
+_ap = argparse.ArgumentParser(
+    description="Key a drawing and fit it to the master grid. The raw is whatever the drawing produced; "
+                "it is not assumed to live at one path.")
+_ap.add_argument("family", help="weapon family, e.g. soul_reaper")
+_ap.add_argument("--raw", default=None,
+                 help="path to the drawing to prepare. Defaults to the family's convention path "
+                      "NERO/raws/<family>/MASTER/01_raw.png, which a test drawing kept in a "
+                      "subdirectory will not be at, so pass it explicitly.")
+_args = _ap.parse_args()
+fam = _args.family
+raw_path = _args.raw or ('NERO/raws/%s/MASTER/01_raw.png' % fam)
+if not os.path.exists(raw_path):
+    sys.exit("prep_master: no drawing at %s. Pass --raw <path>; the convention path is only a default."
+             % raw_path)
+print("raw:", raw_path)
 raw=Image.open(raw_path).convert('RGB')
 a=np.array(raw).astype(np.int16); L=a.mean(axis=2)
 alpha=np.clip((250.0-L)/(250.0-238.0)*255.0,0,255).astype(np.uint8)

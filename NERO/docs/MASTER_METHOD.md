@@ -49,8 +49,11 @@ at send time and that the prompt file is unchanged.
 1. Attach the family's weapon reference, send the tier-1 showcase prompt, one send per fresh page
    load, never a second send in the same page session.
 2. Save the raw the moment it lands, under `NERO/raws/<family>/MASTER/`.
-3. `python3 NERO/tools/prep_master.py <family>`: key the ground, fit the body to 804 px, sole on the
-   968 baseline, centred at 512, write `NERO/weapons/<family>/master_<family>.png`.
+3. `python3 NERO/tools/prep_master.py <family> --raw <path to the drawing>`: key the ground, fit the
+   body to 804 px, sole on the 968 baseline, centred at 512, write
+   `NERO/weapons/<family>/master_<family>.png`. Without `--raw` it falls back to the convention path
+   `NERO/raws/<family>/MASTER/01_raw.png`; pass `--raw` whenever the drawing lives anywhere else, which a
+   test drawing does.
 4. Inspect at full size before anything else, then run
    `python3 NERO/tools/master_check.py --frame NERO/weapons/<family>/master_<family>.png`.
 5. Write the provenance beside the master: method line, reference path, glow colour, appended
@@ -64,6 +67,5 @@ at send time and that the prompt file is unchanged.
 A weapon that comes out carrying gold fracture veins is the model copying the armour's texture onto it. It happened on soul_reaper with a reference attached and without one, so it is a missing sentence in the prompt block rather than a bad drawing. Every master drawn for this set records in its provenance whether the weapon came back with gold veins, so the block can be fixed rather than the image redrawn.
 
 `NERO/tools/prep_master.py` is the script that is actually run, kept in the repo rather than in a downloads
-folder so a documented build step cannot go missing. It currently hardcodes its input at
-`NERO/raws/<family>/MASTER/01_raw.png`; taking the raw path as an argument is foundation's fix, and until then
-a drawing saved anywhere else is prepared from a copy of the script pointed at that path.
+folder so a documented build step cannot go missing. It takes the drawing it prepares from `--raw`, and the
+convention path is only the default, never an assumption about where a drawing was saved.
