@@ -977,6 +977,36 @@ fragmented at 50.0 percent of ink; a synthetic blob touching column 0 fails as C
 sheet with one noise pixel on column 0 and the object at x 200-699 preps clean to 1024 x 829 with 24 px margins,
 which is the twinblade case in miniature.
 
+## Four measures for a chain, and the one that agrees with you is not evidence
+
+The twinblade is the only chained part in these eight families and the next library will not be, so the measures are
+written down here with the reference's own numbers attached. Taken 2026-12-09 on
+`NERO/reference/weapons/w_twinblade_chained_blades.jpg` (736x873):
+
+- **Blade length** is the kama's own longest extent, the diameter of the crescent blade mass: **299 px** on the
+  reference, whose two blade masses are its two largest components at 3,991 and 3,895 px.
+- **Chain path** is the arc length of the chain's centreline between the two grip attachment points, link to link:
+  **at least 3,290 px** on the reference, from a nearest-neighbour walk over 243 of its 601 link-sized components
+  (mean pitch 13.6 px) that ended at an 87 px gap. It is a floor: at that pitch the 601 links are about 8,200 px,
+  or 27 blade lengths.
+- **Sag** is the centreline's greatest departure from the straight chord between those endpoints, as a fraction of
+  the chord: **332 px against a 268 px chord, so 1.24**. The chain hangs in loops.
+- **Chord** is the straight distance between the two attachment points: **268 px, 0.90 blade lengths**.
+
+The chord is the one to be careful with, and it is the reason this section exists. On the delivered sheet the chord
+between the grips was the same order as the reference's, so a chord measure called two very different chains
+similar: the reference hangs at least 11 blade lengths of chain with a sag greater than its own chord, and the sheet
+pulled under one blade length almost straight (path 277 px, sag 0.28 of its chord). The chord is a property of the
+composition rather than of the chain: lay the pair side by side instead of one above the other and the same chain
+gives a different chord. Path and sag are properties of the chain and they are the two that separated these sheets.
+
+So the rule, in the form this file keeps collecting: **a measure that agrees with the number you already have is
+not evidence.** Agreement can mean the measure is blind to the thing that differs, and a number that confirms an
+impression is the one nobody re-checks. The chord agreed with the impression that the two chains were comparable,
+and the path and the sag disagreed with it; the two that disagreed are the ones that survived contact with the
+picture. The full measurement, including what is not settled (the reference's total chain length, and whether it is
+one strand wound round the pair or two), is `NERO/manifests/twinblade_chain_proportion_2026-12-09.json`.
+
 ## Capture is host-dependent on meta.ai
 
 A drawing comes back as a DOM image on either `scontent.xx.fbcdn.net` or `cdn.fbsbx.com`. The second host refuses

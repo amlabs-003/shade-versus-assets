@@ -69,9 +69,13 @@ looked at it and said the chain is too long: it should span about one blade leng
 spans, and it should hang slack rather than taut. That also pulls the canvas back toward the square shape the other
 masters have, which was only wide because the chain was. So the sheet is superseded on his eye rather than on a
 check, the record says it in those terms, and this block owes a **chain length clause with a number in it** before
-the redraw: the number comes from a measure defined on `w_twinblade_chained_blades.jpg` (chain endpoints are the two
-grip attachment points, blade length is the kama's own longest extent), not from an impression. Until that clause is
-written, a lane should not draw this family's master from the current chain text.
+the redraw. That number is the user's decision and is attributed to him; the reference's own measures sit beside it
+as context and not as its source, because the reference and the sheet disagree in direction: the reference hangs at
+least 11 blade lengths of chain in loops with a sag of 1.24 of its chord, and the sheet pulled under one blade
+length almost straight at 0.28. Main has asked him which he means, and until he answers this block does not say
+"more chain" or "less chain", and a lane should not draw this family's master from the current chain text. The four
+measures and the reference's numbers: `MASTER_METHOD.md`, "Four measures for a chain"; the measurement itself:
+`NERO/manifests/twinblade_chain_proportion_2026-12-09.json`.
 
 **Both ends alike, the rule this family earned.** The delivered master carries its two star end weights at
 different points: the left sits on the butt of its grip, the right is threaded out on the chain past the grip. Main's
