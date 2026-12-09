@@ -652,3 +652,39 @@ click, page `https://www.meta.ai/prompt/9b1b5673-b229-4558-9416-28cdb53247bf`.
    best-built sheet this lane has had, but it is the wrong object: one fused mirror-symmetric ornament where the family is
    two daggers with one turned half a way round. The next move is a two-object composition sentence, not a redraw of the
    same prompt, because the prompt as written asks for what came back.
+
+## Region read: twin_fangs weapon master draw 2, the pair is right and a cast shadow is not
+
+Raw `NERO/raws/twin_fangs/MASTER/paste_f68a3ac0/01_raw.webp`, served 1600x1600, 163,140 bytes, sha256
+`c77c22569cda4ea6fe24df6a513a9e49c8fd19c5262a114baf160bd3c056680c`. Prompt
+`NERO/prompts/masters/master_twin_fangs.txt` at 2468 characters raw and 2460 as pasted, sha1 `f68a3ac0`, read back
+identical with an in-page SHA-1 match before one click, page `https://www.meta.ai/prompt/ded5b256-5391-409b-9470-e0c653db0d38`.
+
+1. **The pair is right, which is the thing draw 1 got wrong.** Two daggers standing clear of each other, one pointing up
+   and the other turned half a way round so it points down, each ending in its own gold bird head at its own handle end:
+   a crest and one blue eye on each, and no head shared where they meet. The composition and canvas sentences rewritten
+   for a two-object family are what changed, and the drawing followed them.
+2. **The parts survived the change.** A point on each blade, small flame tongues off the edges and the points, a gold boss
+   with one large swirled blue cabochon at each blade base, a flared guard curl and one small spur, scroll engraving, blue
+   enamel inlays of varying size, and the orange flame band along both edges. Colour: 37,749 gold px, 12,068 blue px,
+   12,926 orange px, 0 strict violet, 515 px of pale cyan in the flame cores, and no dark steel anywhere.
+3. **A cast shadow is the defect.** The sheet has a soft grey shadow under the lower dagger, and under prep's ink rule
+   (min channel ramped from 245) it is ink: it bridges the two daggers into one component that spans y 10 to 1599, and it
+   runs off the last row of the raw. Measured on solid ink alone (min channel under 180) the pair separates cleanly into
+   88,182 and 82,590 px. So the objects are whole and the pair is two, and what prep refuses on is the shadow.
+4. **The weapon itself is inside the frame.** The lower blade's dark ink ends at y 1563 and its flame at y 1565, leaving 35
+   px of clear white to the bottom edge. Rows 1590 to 1599 carry only a 25 to 30 px wide grey at RGB (234,232,231), which
+   is the shadow and not the weapon. The point is not clipped; the shadow is.
+5. **One flame tongue is drawn detached.** A 890 px piece of flame sits free of the lower dagger at x 372-455, y
+   1464-1499, inside the weapon's box. Under the new speck floor it is below the refusal size, and it is the kind of
+   piece the canvas sentence's "no stray piece anywhere off the objects" is aimed at.
+6. **Prep refuses this sheet, on the shadow twice over.** With the two-object rule in place the fit reads the shadow
+   as part of the object, so the two daggers arrive as one component of 277,696 px with a 2,144 px speck beside it, and
+   it stops with "the smallest of the 2 largest things on this one is 2,144 px (0.47 % of the sheet's ink), under the
+   5 % floor for an object". The same component also reaches the last row of the 1600x1600 raw, which the clip check
+   would refuse on its own. Both refusals are the shadow, and the answer to them is a composition sentence or another
+   draw, not a loosened gate: the sheet asked for a clean white studio ground and came back with a cast shadow.
+7. **Verdict, as a recommendation.** The pair, the heads, the crests, the points and the tongues are all correct, and this
+   is the sheet the family needs except for the shadow. A third draw with the ground stated as no shadow, no cast shadow,
+   no ground contact shadow, and no drop shadow under either object should deliver it. That needs main's word: this family
+   has now used its two draws.
