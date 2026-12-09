@@ -24,5 +24,6 @@
   "measured": "body mask (weapon removed) crown to sole, 804 px; body bottom sits on the 968 baseline; figure centred at 512",
   "note": "matches stance_manifest soul_reaper target_figure_height 804 and the shadow_blade master placement rule"
  },
- "prompt_thread": "https://www.meta.ai/prompt/a18a624e-7998-47a5-8dc4-ae46d21828e0"
+ "prompt_thread": "https://www.meta.ai/prompt/a18a624e-7998-47a5-8dc4-ae46d21828e0",
+ "checks": "NERO/tools/master_check.py --frame NERO/weapons/soul_reaper/master_soul_reaper.png: PASS on both gates after the 09:50 fix, alongside shadow_blade and twin_fangs. The earlier hand inspection of this master was a stopgap while the checker was raising before it checked anything."
 }

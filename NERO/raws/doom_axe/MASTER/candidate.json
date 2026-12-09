@@ -11,5 +11,6 @@
  "drawn_from": "NERO/prompts/weapon_showcase/doom_axe_t1.txt with NERO/raws/doom_axe/IDLE_v01/base/01_base_raw.png attached as the identity reference",
  "defect": "the axe is carried head-down in front of the body and the crescent head sits against the chest, so the weapon silhouette is occluded and unreadable. The showcase prompt asks for the whole weapon visible from butt to tip and this does not deliver it. A master is copied into every cell of every row derived from it, so this was not promoted to NERO/weapons/doom_axe/master_doom_axe.png.",
  "second_attempt": "a second send of the same prompt came back with edit suggestions rather than a new image; no second drawing exists",
- "placement_if_promoted": "body height 805 px, body bottom on the 968 baseline, centred at 512, 1024 RGBA"
+ "placement_if_promoted": "body height 805 px, body bottom on the 968 baseline, centred at 512, 1024 RGBA",
+ "resolution": "a third attempt with NERO/anim/doom_axe/raws/WALK_v01_f01.png attached as the reference drew a front-facing showcase pose with the whole axe from spike butt to crescent tip and was promoted to NERO/weapons/doom_axe/master_doom_axe.png. That drawing keeps the crescent in front of the chest, so the head reads against the chest plate rather than against the background; the axe itself is fully visible and neither hand hides it."
 }

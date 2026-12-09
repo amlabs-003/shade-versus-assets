@@ -1,0 +1,37 @@
+{
+ "family": "doom_axe",
+ "kind": "family_master",
+ "taken_at": "2026-12-09",
+ "master": {
+  "path": "NERO/weapons/doom_axe/master_doom_axe.png",
+  "sha256": "6e9f3906c4313139bccbb2b94207242794c275a313b858a0783e665a253b9488",
+  "size": [
+   1024,
+   1024
+  ],
+  "mode": "RGBA"
+ },
+ "source_raw": {
+  "path": "NERO/raws/doom_axe/MASTER/02_raw.webp",
+  "sha256_webp": "ded7bd936e54f9dc9fa0b20dea5af07c4194ef2f14ed201ca91e21f0e21df01c",
+  "bytes": 263384
+ },
+ "drawn_from": "NERO/prompts/weapon_showcase/doom_axe_t1.txt, sent with NERO/anim/doom_axe/raws/WALK_v01_f01.png attached as the identity reference",
+ "why_the_reference": "WALK is an accepted row of this family and its frame 1 shows the axe whole, crescent head and spike butt both clear, with the family's two-handed grip. The tier-1 weapon sprite sent as the reference produced edit suggestions instead of a drawing, and the family IDLE base produced a candidate with the crescent occluded against the chest (see NERO/raws/doom_axe/MASTER/candidate.json).",
+ "checks": "NERO/tools/master_check.py --frame NERO/weapons/doom_axe/master_doom_axe.png: PASS on both gates (prompt set: 640 full, 320 compact, 160 derived, limb_spec per family; frame 1024x1024, 1 component, figure 143734 px, 13.7% of the canvas). Also inspected by hand at full size: the whole axe from spike butt to crescent tip is inside the canvas, both hands are on the haft, the ground is transparent and the figure is one piece.",
+ "placement": {
+  "body_height_px": 805,
+  "sole_row": 967,
+  "baseline": 968,
+  "centre_x": 512,
+  "alpha_box": {
+   "x0": 357,
+   "x1": 658,
+   "y0": 162,
+   "y1": 967
+  },
+  "measured": "body mask crown to sole 805 px, body bottom on the 968 baseline, figure centred at 512",
+  "note": "matches stance_manifest doom_axe target_figure_height 804 and the shadow_blade master placement rule"
+ },
+ "prompt_thread": "https://www.meta.ai/prompt/6978070d-9193-4a85-9670-bc1112396228"
+}
