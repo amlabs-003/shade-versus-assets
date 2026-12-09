@@ -26,7 +26,7 @@ tier, which is what keeps the family recognisable.
 | animation | frames | status | gate set |
 |---|---|---|---|
 | `IDLE` | 6 | drawn 2026-12-09, PROVISIONAL FAIL at hips 21.7 against a 4.82 limit | clip, scale, blob, aligned band |
-| `WALK` | 8 | re-pasted from its raws 2026-12-09: the shipped paste was clipped at the left edge, widest cell now 771 against the 984 budget, clip gate zero | clip, scale, blob, aligned band |
+| `WALK` | 8 | re-pasted from its raws 2026-12-09: the shipped paste was clipped at the left edge, widest cell now 771 against the 984 budget, clip gate zero. The stride reads contained rather than expansive across the eight frames, 1 and 2 close together, 3 and 4 likewise, widest separation around 5 and 6, which is plausible for a heavy blade and a cape; unjudged for repetition, since a step measure cannot tell a contained walk from a repetitive one | clip, scale, blob, aligned band |
 | `RUN` | 8 | sheet built 2026-12-09 from raws drawn earlier, widest cell 825, clip gate zero, unjudged on the instrument and unjudged for repetition | clip, scale, blob |
 | `BLOCK` | 4 | sheet built 2026-12-09 from raws drawn earlier, widest cell 730, clip gate zero, unjudged on the instrument and unjudged for repetition | clip, scale, blob |
 | `HIT` | 3 | sheet built 2026-12-09 from raws drawn earlier, widest cell 700, clip gate zero, unjudged on the instrument and unjudged for repetition | clip, scale, blob |
