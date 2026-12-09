@@ -318,7 +318,11 @@
    },
    "haft_px": 412.0,
    "haft_px_basis": "recorded, derivation missing",
-   "haft_px_note": "no derivation is recorded beside this number. The value stands as delivered and is not reconstructed here, and it is not used as a basis for any other family."
+   "haft_px_note": "no derivation is recorded beside this number. The value stands as delivered and is not reconstructed here, and it is not used as a basis for any other family.",
+   "haft_px_measured_master": 528.0,
+   "haft_px_measured_derivation": "measured off the family master at 1:1 on 2026-12-09, on NERO/weapons/doom_axe/master_doom_axe.png with a 10 px grid on the crop: the shaft runs from the underside of the axe head at y 430 down the figure's centre line to the butt spike tip at x 505, y 903, a 473 px haft, vertical. The master's standing body is 806 px (figure bbox y 162 to y 968, crown to soles), so the frame value is 473 x 900/806 = 528 px. PROVISIONAL, master basis.",
+   "haft_px_disputed": true,
+   "haft_px_dispute": "The recorded 412 px and the measured 528 px disagree by 116 px, and the 412 has no derivation anywhere in the tree. 412 stays the governing number for now, because swapping it would change hand containment on doom_axe rows that are already delivered, and a measurement does not retro-fail a row. What it does mean is that the 412 is now a number with a known rival rather than an unexamined one: main rules on which one governs."
   },
   "war_hammer": {
    "haft_px": 509.0,

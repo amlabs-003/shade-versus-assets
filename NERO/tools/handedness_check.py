@@ -19,9 +19,11 @@ The measure
    the frame.
 2. Body axis = mean x of the figure mask's bottom 55 % of height. That band is legs and hips, which do not
    move when a weapon is attached.
-3. Blade glow = the largest saturated-red component (R - max(G,B) > 70, closed 5x5) whose bounding box is at
-   least 200 px wide and whose centroid sits above the figure's mid-height. The blade's cutting edge is the
-   only red feature that wide; the socket star and the counter-blade tips are compact. The band is not cut
+3. Blade glow = the largest bright coloured component (every channel above GLOW_MIN on its brightest channel
+   and at least GLOW_CHROMA between brightest and darkest, closed 5x5) whose bounding box is at least 200 px
+   wide and whose centroid sits above the figure's mid-height. The cutting edge is the only lit feature that
+   wide; the socket star, the counter-blade tips and the armour's gold fracture lines are compact or thin.
+   The colour is not fixed: soul_reaper's edge is red and doom_axe's is cream-white-cyan. The band is not cut
    tight around the head: a tight cut splits the arc and the halves stop being comparable.
 4. Side = the side the glow reaches further on: left reach = axis - glow x start, right reach = glow x stop -
    axis. A crescent blade is a long arm out to a tip, so its sweep side reaches far further than the socket
@@ -51,13 +53,30 @@ import imgload
 import weapon_model as WM
 
 INK_MAX = 245
-RED_MIN = 70
+# The weapon's own lit edge, in the colour the family lights it. A red-only detector was right for
+# soul_reaper and silently declared doom_axe untestable, whose edge is a cream-white-cyan band. So the
+# predicate is chosen by family, and an unknown family refuses instead of guessing a colour.
+GLOW_RED = "red"
+GLOW_CYAN = "cyan-cream"
+GLOW_KIND = {"soul_reaper": GLOW_RED, "doom_axe": GLOW_CYAN, "war_claws": GLOW_CYAN}
+
+
+def glow_mask(a, fam=None):
+    """The family's lit cutting edge: red for soul_reaper, cream-white-cyan for the axes and claws."""
+    R, G, B = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    kind = GLOW_KIND.get(fam)
+    if kind == GLOW_RED:
+        return (R - np.maximum(G, B)) > 70
+    if kind == GLOW_CYAN:
+        return (B >= 170) & (G >= 140) & (B >= R - 20) & ((a.max(axis=2) - a.min(axis=2)) >= 30)
+    raise SystemExit("handedness_check: no glow colour recorded for family %r. Its lit edge colour has to "
+                     "come off the block before this measure can read the blade's side." % fam)
 MIN_BLADE_W = 200
 MIN_FIG_H = 300
 REACH_RATIO = 1.3
 
 
-def measure(path):
+def measure(path, fam=None):
     rgba = imgload.open_rgba(path)
     a = rgba[:, :, :3]
     h, w = a.shape[:2]
@@ -78,7 +97,7 @@ def measure(path):
     body_axis = float(np.nonzero(body)[1].mean())
 
     R, G, B = a[:, :, 0], a[:, :, 1], a[:, :, 2]
-    red = (R - np.maximum(G, B)) > RED_MIN
+    red = glow_mask(a, fam)
     red = ndimage.binary_closing(red, np.ones((5, 5)))
     mid_y = y0 + 0.5 * fig_h
     rlab, rn = ndimage.label(red)
@@ -154,7 +173,7 @@ def gate_all(quiet=False):
             continue
         frames, refused = {}, []
         for path in paths:
-            m = measure(path)
+            m = measure(path, fam)
             name = os.path.basename(path)
             frames[name] = m
             if m["refused"]:
@@ -200,7 +219,7 @@ def main(argv):
     print("family %s: block declares the blade on the %s" % (fam, declared))
     bad = 0
     for path in argv:
-        m = measure(path)
+        m = measure(path, fam)
         name = os.path.basename(path)
         if m["refused"]:
             print("REFUSED  %-44s %s" % (name, m["refused"]))

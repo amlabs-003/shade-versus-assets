@@ -31,7 +31,9 @@ Three of those numbers are not the same kind of thing, and the table keeps them 
 - war_hammer's 509 and soul_reaper's 999 come off **masters**, so each is provisional and each says so in its
   own derivation. soul_reaper's is provisional twice over because the fifth master is not an accepted master.
 - doom_axe's 412 px is **delivered but underived**: the number stands, nothing records how it was taken, and it
-  is not used as a basis for any other family. war_hammer's WALK row still inherits doom_axe's grip line, which
+  is not used as a basis for any other family. Measured off its own master it comes out at 528 px, and the two
+  are recorded side by side as disputed rather than swapped: 412 governs until main rules, because changing it
+  would change containment on rows already delivered. war_hammer's WALK row still inherits doom_axe's grip line, which
   its manifest marks unverified, so the missing derivation is the one real debt left in this table.
 
 Closing that debt is a measurement, not a decision about design: take the haft's drawn length off doom_axe's
@@ -69,3 +71,30 @@ run, not the tip to butt run. The decision this leaves open is a design one for 
 the rear hand moves in along the haft, or the family's haft is longer than the master shows. It does not
 retro-fail a row, because no war_hammer row has been delivered; its stance is marked in the manifest as derived
 and not yet validated by a generated row.
+
+## war_hammer: re-deriving the grip alone breaks the carry, measured
+
+Main's ruling was to re-derive war_hammer's grip pair from its own haft_px rather than hold the haft against
+a pair set independently of it. Tried it, and it does not work on its own. The record used was the ratio
+doom_axe's delivered pair uses: 297 px along a 412 px haft is 0.721 of the haft, so war_hammer's lower hand
+goes at 0.721 x 509 = 367 px from the head.
+
+Result: containment passes (the rear hand is 367 px along a 509 px haft, 97 px clear of the butt inset) and
+the family's own carry check fails on all six IDLE frames:
+
+    war_hammer IDLE f1: head at 117 px is not below both hands (lead 63, rear -2)
+
+The cause is that the stance geometry was built around the inherited 297 px. lead_anchor, wy, wy_min and floor
+were all set so that a hand 297 px along the haft leaves the head below both hands, which is this family's
+recorded carry class (`head_below_hands`). Lengthen the grip distance alone and the hands move 70 px toward
+the butt, so the head is left above them and the pose the words describe is gone.
+
+So the re-derivation is a whole-carry job, not a grip job: the grip distance, the lead anchor, the head
+height and the floor move together, and the number that has to be satisfied is the head-below-hands relation
+in the family's own record. That is a design decision on war_hammer's carry, and it is with main rather than
+taken here. The grip record was reverted rather than shipped, so the tree is where it was: war_hammer's IDLE
+frames still fail containment with the rear hand 5 px past the end of a 509 px haft.
+
+The code change that came out of it is kept, because it is right on its own: `limb_spec.grip_geometry` now
+lets a family's own grip record beat a line resolved from another family, so a family that records its own
+measurement cannot be overridden by the stance it inherits. Nothing uses it yet.

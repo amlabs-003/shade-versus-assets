@@ -263,9 +263,13 @@ def grip_geometry(family, anim):
     declares nothing keeps the haft-angle derivation it already has.
     """
     st = stance(family, anim) or {}
-    g = (st.get("values") or {}).get("grip")
-    if not g:
-        g = ((_STANCE.get("families") or {}).get(family) or {}).get("grip")
+    # The family's own grip record beats a line resolved from another family. A row that inherits a
+    # whole stance inherits that family's absolute grip distance too, which is a measurement of a
+    # different weapon: war_hammer carried doom_axe's 297 px along its own 509 px haft and put its rear
+    # hand 5 px past the end. Its own record, derived from its own haft_px, has to win.
+    fam_g = ((_STANCE.get("families") or {}).get(family) or {}).get("grip")
+    anim_g = (st.get("values") or {}).get("grip")
+    g = fam_g or anim_g
     if not g:
         return None
     try:
