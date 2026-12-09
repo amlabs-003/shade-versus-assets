@@ -1284,3 +1284,46 @@ before its new number is quoted; that is what makes the 0.724 trustworthy and th
 The 804 body-height convention is a figure-composition height: it has no referent on a sheet with no figure, so the
 503 px it produced on draw 5 was correct output from the wrong convention. The fix is the canvas for weapon-only
 masters, not the raw and not the step size.
+
+## The frame's ceiling is one number in one place, and the prompt states it as a line and a band
+
+Whether a row cleared the paste ceiling was a lottery for a night of draws. HIT came back at 954, 969 and 954 px
+of content against a 949 px ceiling and the whole row was refused, and the prompts that produced it said only
+"with margin" and left the number to whoever read them.
+
+The number is not new. The paste puts the soles on the baseline at y=968 and allows 20 px of plain white above the
+content box, so 948 px of content is the ceiling, and it was already recorded in
+`NERO/manifests/raw_boxes_void_spear_VICTORY.json` under `placement` ("content heights 942 to 949 px, the ceiling
+the builder allows above the 968 px baseline inside its 20 px margin"). It now lives once, in `NERO/tools/limb_spec.py`
+as `SOLE_Y`, `TOP_MARGIN_PX` and `CONTENT_CEILING_PX`, with that record named as its provenance, and
+`build_anim_sheets` reads those names instead of keeping its own `BASELINE` and `MARGIN`. A prompt and a paste that
+disagree about the same number is the same class of defect as two cameras in one prompt, and the remedy is one copy
+rather than two copies that agree today.
+
+**A figure height in px does not bind the model, and the measurement says so.** void_spear HIT was asked for a
+900 px figure; its worst frame measures 972 px of content in 1024 terms, and inside that frame the figure itself was
+drawn at about 747 px. The model fits the content to the frame and gives the figure whatever is left, so a smaller
+figure number does not shrink the content, it only shrinks the figure. What the model can honour is a line and a
+share: the highest point of the whole content, weapon included, at least 20 px below the top edge of the 1024 canvas,
+the soles at y=968, and a clear band of plain white about one twentieth of the canvas height, 51 px, running the full
+width above the content and again below the soles. The px number stays and wins where the two disagree, because px is
+what the paste measures.
+
+So the figure height a prompt asks for is computed per row rather than fixed: `figure_height_px` lowers the standing
+900 by whatever the row's own numbers put above the crown. On the 104 rows it comes to 900 everywhere, because the
+worst row puts 28 px above the crown and 22 rows put anything above it at all. That is the honest result: the row's
+own geometry does not put the content over the ceiling, the drawing does, and the ceiling line is the instruction
+that binds it.
+
+The rule is enforced on both sides, and a refusal that cannot fire is not an enforcement:
+
+- `limb_spec.assert_fits` refuses to write a row whose figure plus its weapon above the crown plus the top margin
+  cannot fit above the soles, with the numbers in the error.
+- `build_anim_sheets.assert_content_fits` refuses to paste a drawn frame that measures over the ceiling and says by
+  how much: "frame 2 measures 972 px of content at scale 0.812 and the ceiling is 948 px, 24 px over ... redraw the
+  frame, do not paste it". Before this, the paste clamped the top into the margin and let the content hang below the
+  ground line, which is how six delivered cells came to sit at 949 to 964 px with their tops pinned at row 21.
+
+What it does not do: it bounds the content box, not the composition. A frame inside the ceiling can still be badly
+composed, and the finding that a margin is a number while a pose is a shape still stands ("A stated margin buys
+clearance from the floor, and does not compose"). The ceiling is the floor under the paste, and nothing more.
