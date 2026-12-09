@@ -150,3 +150,16 @@ cell pixels and using it on the canonical grid, and the bands then sat on the ch
 thighs while the report still named them head, shoulder, torso, hips and legs. On the unconverted box the
 check refuses at 28.9 percent; on the converted box the two accepted IDLE rows read 0.61 and 1.06 percent,
 and shadow_blade VICTORY, whose frames run 903 to 1141 px, reads 6.7 percent.
+
+## A scale is only right in its own context (2026-12-09)
+
+The family scale is the number that takes a *raw* to the row: for shadow_blade, 0.6991, because the drawn
+raws stood 1150 px and the row wants 804. The family master is not a raw. It stands 901 px with its sole
+already on row 968, so applying 0.6991 would have put it at 630 px, short of every other row in its own
+family, and applying the family target unconverted to the cell would have done the mirror of that. The row
+scale for a derived row comes from the master's own figure height: 804 / 901 = 0.8923.
+
+The shape is the same as the fixed row frame measured in cell pixels and applied on the canonical grid
+earlier today: a number that is right in one context, used in another. Both were caught by measuring the
+thing in front of the tool instead of trusting the constant, and the second one is now refused by
+`band_position_check` rather than caught by hand.

@@ -144,6 +144,13 @@ source alpha and not re-keyed, one figure component of 214,493 px, crown at row 
 on row 968, so its figure is 901 px tall and the row scale is 804 / 901 = 0.8923. Cells come out 646 wide
 and 804, 809, 815, 811, 805, 801 tall.
 
+**The family scale is not the master's scale, and using it here would have been silent.** 0.6991 takes a
+1150 px raw to 804; the master is 901 px, so 0.6991 would have landed it at 630 px, short of every other
+row in the family, with the sheet still passing every gate because a hold class does not measure size. The
+row scale for a derived row comes from the master's own figure height. This is the same shape as the
+family-scale duplication that cost a morning, and as the fixed row frame measured in cell pixels and used
+on the canonical grid: a number that is right in one context, used in another.
+
 Curve, cells 1 to 6: 1.0000, 1.0065, 1.0130, 1.0090, 1.0010, 0.9970, vertical only about the sole line,
 horizontal unchanged, arc 0, 0.5, 1, 0.69, 0.08, 0. Sole 968 on all six cells. The crown runs 165, 160,
 154, 158, 164, 168, so the head rises 14 px at the peak. The deepest 8 percent of each cell is 520 px wide
