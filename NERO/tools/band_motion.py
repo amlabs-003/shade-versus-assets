@@ -201,12 +201,37 @@ def row_class(animation):
 
 
 
-def figure_box(alpha):
-    """(x0, y0, x1, y1) of every pixel over ALPHA_MIN, or None for an empty frame."""
-    ys, xs = np.where(alpha > ALPHA_MIN)
-    if not len(xs):
+BOX_EDGE_WEIGHT = 0.005      # share of the frame's alpha weight that must sit outside the box edge
+
+
+def figure_box(alpha, edge_weight=None):
+    """(x0, y0, x1, y1) of the figure, from its alpha-weighted extent, or None for an empty frame.
+
+    This used to be the extent of every pixel over ALPHA_MIN. That moves by a whole row when one
+    antialiased pixel crosses the threshold, and every band boundary is a fraction of this box, so a
+    pixel of blade tip moves every band and changes what is inside it. The signature is a band centroid
+    that shifts by a constant few px whatever the scale change: the legs band moved 4.1 to 4.3 px at
+    every scale in the sweep, which is a placement effect and not a measurement effect. The edge here
+    is where the row's alpha weight first and last exceeds a small share of the frame's own weight.
+    """
+    ew = BOX_EDGE_WEIGHT if edge_weight is None else edge_weight
+    w = alpha.astype(float)
+    if w.sum() <= 0:
         return None
-    return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+    def edge(v):
+        cum = np.cumsum(v)
+        thr = ew * cum[-1]
+        lo = int(np.searchsorted(cum, thr))
+        hi = int(len(v) - 1 - np.searchsorted(np.cumsum(v[::-1]), thr))
+        return max(0, min(lo, len(v) - 1)), max(0, min(hi, len(v) - 1))
+    x0, x1 = edge(w.sum(axis=0))
+    y0, y1 = edge(w.sum(axis=1))
+    if x1 < x0 or y1 < y0:
+        ys, xs = np.where(alpha > ALPHA_MIN)
+        if not len(xs):
+            return None
+        return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+    return int(x0), int(y0), int(x1), int(y1)
 
 
 def band_rows(box, frac):

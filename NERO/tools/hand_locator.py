@@ -370,7 +370,11 @@ def weapon_candidates(a, name=None, min_length_fraction=0.16):
             continue
         ys, xs = np.where(m)
         pts_ = np.stack([xs, ys], axis=1).astype(float)
-        c_ = pts_.mean(axis=0)
+        # alpha-weighted, because the artwork is antialiased: a thin tip is fractional coverage, and a
+        # binary centroid turns that coverage into either a whole mass or nothing, which moves the
+        # centroid of the whole weapon several px. 800 px of tip 290 px above the centroid is 4.8 px.
+        wts_ = a[m][:, 3].astype(float) if a.ndim == 3 else np.ones(len(pts_))
+        c_ = (wts_[:, None] * pts_).sum(axis=0) / max(1e-9, wts_.sum())
         w_, v_ = np.linalg.eigh(np.cov((pts_ - c_).T))
         u_ = v_[:, int(np.argmax(w_))]
         L_ = float(np.percentile((pts_ - c_) @ u_, 99) - np.percentile((pts_ - c_) @ u_, 1))
@@ -509,7 +513,8 @@ def weapon_component(a, name=None, extend=True):
     box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
     pts = np.stack([xs, ys], axis=1).astype(float)
     # principal axis, oriented from the body outward so t grows towards the tip
-    c = pts.mean(axis=0)
+    wts = a[W][:, 3].astype(float) if a.ndim == 3 else np.ones(len(pts))
+    c = (wts[:, None] * pts).sum(axis=0) / max(1e-9, wts.sum())
     cov = np.cov((pts - c).T)
     w_, v_ = np.linalg.eigh(cov)
     u = v_[:, int(np.argmax(w_))]
@@ -551,12 +556,15 @@ def weapon_component(a, name=None, extend=True):
         W = _unmap(W, geo); fig = _unmap(fig, geo); core = _unmap(core, geo)
         D = ndi.distance_transform_edt(fig)
         sc = geo["scale"]; x0, y0, x1, y1 = geo["bbox"]
-        ox = (x0 + x1) / 2.0 - (CANON_CANVAS / 2.0) * sc
-        oy = y0 - CANON_TOP * sc
-        c = np.array([ox + (CANON_CANVAS / 2.0) + (c[0] - CANON_CANVAS / 2.0) * sc,
-                      oy + CANON_TOP + (c[1] - CANON_TOP) * sc])
-        ctr = np.array([ox + (CANON_CANVAS / 2.0) + (ctr[0] - CANON_CANVAS / 2.0) * sc,
-                        oy + CANON_TOP + (ctr[1] - CANON_TOP) * sc])
+        # canonical -> input is x_in = figure centre + (x_c - canvas centre) * scale, and
+        # y_in = figure top + (y_c - CANON_TOP) * scale. The first version of this added the canvas
+        # offset twice, which put a scale-dependent error of a few px into the centroid and made the
+        # finder look unstable in a way the masks were not.
+        cx_in = (x0 + x1) / 2.0
+        c = np.array([cx_in + (c[0] - CANON_CANVAS / 2.0) * sc,
+                      y0 + (c[1] - CANON_TOP) * sc])
+        ctr = np.array([cx_in + (ctr[0] - CANON_CANVAS / 2.0) * sc,
+                        y0 + (ctr[1] - CANON_TOP) * sc])
         ys, xs = np.where(W)
         if not len(ys):
             raise Refuse(name, [0, 0, N, N], "weapon_lost_on_unmap", "the weapon did not survive the mapping back")
