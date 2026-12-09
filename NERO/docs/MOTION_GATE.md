@@ -18,6 +18,28 @@ a better row exists, and it must name the row it came from.
 Every rule below says which kind it is, because a tolerance that does not say is a tolerance
 nobody can safely change.
 
+## Placement is two things: whether cells are free, and which cells must touch the ground
+
+The row flag says whether the cells of a row are placed freely. The class rule says which cells must
+touch the ground. They are independent: a row can be airborne, with cells placed freely, and still
+have cells that have to sit on the ground line. Three shapes exist, and a fourth belongs in the class
+table below rather than in a new flag:
+
+| class shape | which cells are pinned | why |
+| --- | --- | --- |
+| fall | from the first cell that reaches the ground line onward | a fall descends and lands; the absorb must not ride high |
+| jump | the first and last cell, with every cell between left exactly as drawn | a jump starts and ends on the ground; pinning the middle is what flattened the lift |
+| grounded (idle, block, and the rest) | every cell | the feet are planted throughout |
+
+JUMP gates on shape, three clauses: the first and last cells sit on the ground line; at least one cell
+between them is clearly above it, 20 px, so a jump that never leaves the ground fails; and the sole
+series rises to a single peak and returns, with a 2 px deadband so a rounding step between two cells
+both on the line is not counted as a second peak.
+
+FALL gates on direction, three clauses: frame 1 has the highest sole in the row; the sole descends
+monotonically to the first cell that touches the ground line and every cell from that one onward sits
+on it; and the body centroid descends monotonically across the whole row, absorb included.
+
 ## Rulings, 2026-12-09
 
 - Hips and legs travel no longer gate a RUN or a WALK row: travelling hips are what a run cycle is.

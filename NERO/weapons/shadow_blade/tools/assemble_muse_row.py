@@ -254,7 +254,29 @@ def main():
                          contact_cell=(contact + 1) if contact is not None else None,
                          sole_y=feet, centroid_y=cy, ground_line=BASELINE,
                          verdict="PASS" if (c1 and c2 and c3) else "FAIL")
+    jump_gate = None
+    if a.anim.upper() == "JUMP":
+        # A jump starts on the ground, leaves it, and lands on it. The clauses exist to catch a jump
+        # that never leaves the ground, which is what a fully pinned paste produces.
+        LIFT_MIN = 20   # px above the ground line that counts as clearly off it
+        peak = int(np.argmin(feet))
+        j1 = feet[0] >= BASELINE - 2 and feet[-1] >= BASELINE - 2
+        j2 = any(y <= BASELINE - LIFT_MIN for y in feet[1:-1])
+        # a 2 px deadband, the same tolerance the contact test uses: a one-pixel rounding step between
+        # two cells that both sit on the line is not a second peak, and a rule without it fails a
+        # correct row on the paste's own rounding
+        j3 = all(feet[i + 1] <= feet[i] + 2 for i in range(peak)) and \
+             all(feet[i + 1] >= feet[i] - 2 for i in range(peak, len(feet) - 1))
+        jump_gate = dict(name="airborne_jump_both_ends",
+                         clause1_first_and_last_on_ground=bool(j1),
+                         clause2_a_cell_clearly_airborne=bool(j2),
+                         clause3_single_peak_rising_and_returning=bool(j3),
+                         peak_cell=peak + 1, peak_sole_y=int(min(feet)), lift_min_px=LIFT_MIN,
+                         deadband_px=2,
+                         sole_y=feet, ground_line=BASELINE,
+                         verdict="PASS" if (j1 and j2 and j3) else "FAIL")
     report["class_direction_gate"] = fall_gate
+    report["class_shape_gate"] = jump_gate
     report["centroid_role"] = "information for a person on every row; a scored check only where a class has a direction requirement"
 
     if clipped or widest > BUDGET:

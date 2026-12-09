@@ -42,13 +42,17 @@ GROUNDED_ANIMS = {"IDLE", "WALK", "RUN", "BLOCK", "HIT", "ATTACK_1", "ATTACK_2",
 # shadow_blade FALL v03 put its last cell 22 px above the ground line on a drawing that was correct.
 # This is a class property with a per-cell consequence, not a per-row flag. The per-row flag is what
 # pinned every cell of every fall and cost the row its whole descent.
-GROUNDED_END_ANIMS = {"FALL"}
+# Which cells of a class must touch the ground. The row flag says whether cells are placed freely;
+# this says which ones are not free. Three shapes exist so far and a fourth belongs here rather than
+# in a new flag: a fall has one contact point onward, a jump has both ends, and a grounded class has
+# every cell.
+CONTACT_RULES = {"FALL": "contact_onward", "JUMP": "both_ends"}
 CONTACT_TOL = 2   # px from the ground line at which a cell counts as touching it
 
 
-def ends_grounded(anim):
-    """Whether this row's class ends with the sole on the ground line."""
-    return (anim or "").upper() in GROUNDED_END_ANIMS
+def contact_rule(anim):
+    """Which cells of this row's class must sit on the ground line, if any."""
+    return CONTACT_RULES.get((anim or "").upper())
 
 
 def airborne_for(anim, family=None, asked=False):
@@ -290,8 +294,9 @@ def main():
             f"target_figure_height {fam.get('target_figure_height')!r}). "
             "One scale per family; there is no per-frame fallback.")
     family_scale = float(fam["family_scale"])
-    grounded_end = ends_grounded(a.anim)
+    rule = contact_rule(a.anim)
     contact, contact_frame = False, None
+    last_i = len(cells) - 1
     for i, c in enumerate(cells):
         # One number, unchanged for every frame in the family. The per-frame band of 0.88 to 1.12 of a
         # row scale used to live here; it made one RUN frame 25 percent taller than its neighbour, and it
@@ -311,12 +316,17 @@ def main():
         h = max(1, int(round(sub.height * scale)))
         sub = sub.resize((w, h), Image.LANCZOS)
         bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if airborne else 0)
-        if airborne and grounded_end:
+        if airborne and rule == "contact_onward":
             # before contact the cell keeps the height it was drawn at, relative to the row's lowest
             # cell; from the first cell that reaches the ground line onward the sole is pinned to it
             if not contact and bottom >= BASELINE - CONTACT_TOL:
                 contact, contact_frame = True, i + 1
             if contact:
+                bottom = BASELINE
+        elif airborne and rule == "both_ends":
+            # a jump starts and ends on the ground and is free in between: pin the two ends and leave
+            # every cell between them exactly as drawn, which keeps the lift
+            if i == 0 or i == last_i:
                 bottom = BASELINE
         left = FRAME // 2 - w // 2
         if bottom - h + 1 < MARGIN:
@@ -364,7 +374,7 @@ def main():
                       "background": how, "split": method, "raws": [p for p, _ in rows],
                       "scales": sorted({r["scale"] for r in report}),
                       "family_scale": family_scale,
-                      "airborne": airborne, "ends_grounded": grounded_end,
+                      "airborne": airborne, "contact_rule": rule,
                       "contact_frame": contact_frame, "out": out, "preview": prev,
                       "written": not a.dry_run, "cells": report}, indent=1))
 
