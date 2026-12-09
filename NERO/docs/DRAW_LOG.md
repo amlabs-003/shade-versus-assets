@@ -352,3 +352,38 @@ list before anything was touched. The list went back at 01:47. What it rests on:
 The ferrule is now described in `NERO/docs/weapon_blocks/void_spear.md` from the delivered master, which settles the
 UNSETTLED butt line: the flame coil ends above the collar and the ferrule is in clear view, not hidden. Numbers and the
 three draw rules are there. No frame has been checked against it yet; that check follows the re-paste.
+
+### How the void_spear sheets were made, stated once and for good, 2026-12-10 01:55
+
+Main's instruction: do not run a re-paste, record the provenance fact instead. The fact, measured rather than asserted: **every
+void_spear sheet is one uniform cut of its own raws at a factor of 0.795 to 0.800, applied per row, with no per-frame height
+normalisation anywhere in the family.** Evidence: for each cell, the sheet's figure height against its raw's content height gives a
+ratio whose spread inside a row is 0.12 to 0.54 per cent on twelve of the thirteen rows (IDLE's raws are a different canvas, so it
+has no comparable pair). Twelve rows, forty-odd cells, one factor each.
+
+Consequences, so nobody re-opens it: a re-paste at a different uniform scale cannot change a single relative size in this family,
+so it would produce byte-different sheets with identical numbers. The two things a paste does control already pass: the clip gate
+is clean on all 87 cells at the 2 px rule, and the soles sit at 966 to 968. Any size difference that remains between frames is in
+the drawings, not in the paste.
+
+### The per-row scale on head height: built, measured, not shipped, 2026-12-10 01:56
+
+Main ordered a per-row scale on head height anchored on the sole, with a cross-check that does not depend on the head, and a 1:1
+look afterwards. Built in a staging area, never written over the committed sheets. What came out:
+
+- Row medians of head height run 106 px (SPECIAL_ATTACK) to 137 px (WALK), a 1.29x spread. Within a row 4 per cent on WALK, IDLE
+  and BLOCK rising to 43 on DEATH and RUN.
+- **Downward only.** Scaling every row to the median head height clips five rows (ATTACK_1, ATTACK_2, GET_UP, RUN,
+  SPECIAL_ATTACK) on the right or the top, because the family already fills the cell to within about 40 px of the top edge and the
+  8 px floor does not move. Scaling every row down to the smallest head (106 px) is clip-clean on all thirteen, at factors 0.77 to
+  1.00, soles 966 to 969, margins 21 to 56 px.
+- **The 1:1 look.** The heads do come out the same size and read as one character. The full figures do not: after the scale the
+  standing rows sit visibly smaller than the lunging ones, which is the failure Main warned about in the opposite direction.
+- **The cross-check disagrees, and it is the reason this is not shipped.** Against a second measure (the cell's ink height, i.e.
+  body plus weapon) the two factors agree only on IDLE (+0.2 per cent) and VICTORY (-2.7); they disagree by 5 to 18 per cent on the
+  other eleven, with BLOCK, DEATH, FALL, HIT, JUMP and RUN reading the same body height as WALK while their heads measure 9 to 18
+  per cent smaller. Two measures that should agree do not, so one of them is wrong and this lane will not guess which.
+
+That second measure is itself confounded: the cell's ink box runs from the spear's tip to the sole, not from the crown, so it
+carries the weapon's pose as well as the body's. There is no clean second ruler in the tree tonight. The fixed `hand_locator` will
+give one when foundation lands it, because a body box with the weapon removed is exactly the ruler this needs.
