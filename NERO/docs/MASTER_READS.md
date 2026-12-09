@@ -319,3 +319,29 @@ redrawn.**
 
 Two deviations, both recorded above and neither redrawn: the blade's fraction (0.33 of the spear against about
 a quarter) and the bloom count (two against five).
+
+## Accepted master: void_spear, draw paste_lean2_83a47fd9, prompt commit 83a47fd9
+
+**Accepted by main 2026-12-09 13:39. Gate only, not clean.** Gate PASS, white ground, and eleven of the
+thirteen block points agree: the closed spire blade, the diamond window with its lightning cracks, the collar's
+keyhole core, both claw hooks, two ravens facing inward with wings raised, the mauve haft, the thorned vine,
+the flame coil and the spiked ferrule. This is the first void_spear master and it came from the lean prompt on
+its second draw, against soul_reaper's twelve.
+
+The deviations, both named:
+
+1. **Blade fraction 0.33 of the spear's height, against the reference's 0.25.** This is the first blade
+   measurement on this weapon that means anything, because the tip is inside the frame with margin for the
+   first time: the two comparison draws both had clipped tips, and the reference sheet is itself clipped at
+   the top. It is a measurement of a whole blade against a lower bound, so the direction is reliable and the
+   size of the gap is not.
+   Note on denominators: the lane's read of the same draw gives 0.39 of the figure's height. Blade over spear
+   and blade over figure are different measures and neither is the other; the block's spec is a fraction of
+   the spear, so 0.33 is the number that compares to it.
+2. **Two lotus blooms, against the reference's five.** The lean prompt left the bloom count and its placement
+   free on purpose. The drawing kept two. That is the fit rule with a cost attached, and it is written up in
+   `MASTER_METHOD.md`.
+
+Margins on this draw, recorded because they are the evidence for the margin finding in the method: 13 px on
+the vertical axis against 40 asked, and 511 and 474 px horizontally. The 40 px clause stopped the clipping
+that killed the two comparison draws, and the pose set the vertical margin, not the number in the clause.

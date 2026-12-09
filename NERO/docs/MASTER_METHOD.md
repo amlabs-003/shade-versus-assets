@@ -205,6 +205,13 @@ the weapon identifiable, state those as structure, and leave secondary placement
 sentence by sentence, and a sentence that stops the model choosing a specific wrong thing is not repetition
 however much it looks like it. See the next rule for how to tell the two apart.
 
+**And even within prevention, some clauses are worth more than others.** The test is whether the failure the
+clause prevents has actually happened. Green happened twice: two draws reached for a keying background once
+the clause was cut. Clipping happened twice as well, and the margin clause stopped it, but only just, and the
+number inside it was not what did the work: the pose set the frame. Both clauses are negatives and both earned
+their characters, and the green one earned more, because the thing it prevents is a choice the model makes
+freely while the thing the margin prevents is a consequence of the pose it was already given.
+
 ### A specific negative prevents and a vague one does not
 
 Two cases, side by side, because they are the two ends of one rule and either alone will mislead the next
@@ -228,6 +235,18 @@ and says why that alternative fails on this subject. It is worth nothing when it
 thing in the abstract, or restates a positive already in the prompt. Deleting the second kind is part of
 cutting repetition. Deleting the first kind is how a lean prompt fails.
 
+**Sharper edge, 2026-12-09, from void_spear.** Freeing a count is not neutral. The lean void_spear prompt
+left the bloom count and its placement free on purpose, on the reasoning that placement does not identify the
+weapon, and the drawing came back with **two blooms where the reference has five**. A count with no station is
+not merely at risk of landing wrong: it gets dropped, and the drop is silent, because nothing in the prompt
+was ever asking for five.
+
+So for every weapon still to be written: **a count that matters keeps both the number and the station it hangs
+on.** If the station is not known, the count is not known either, and the reference is read until it is. The
+old sentence was about a count that cannot fit being satisfied at a lower number; this one is about a count
+with nothing to fit to vanishing entirely, which is worse because a short count is visible and a vanished one
+is not.
+
 ### A count that cannot fit is a count that will be dropped
 
 General, and the third case of the same shape. Five clusters written down a haft that has four clear stations
@@ -246,6 +265,24 @@ the edge, 8, 7, 25, 7 and 39 px proud, which is a tenth of the blade's width for
 half for the two long ones. A count or a proportion that was written from the two examples that stood out is a
 description of those two, not of the feature, and the model will generalise it to the whole feature and give
 you the thing the sentence literally describes.
+
+### A stated margin buys clearance from the floor, and does not compose
+
+From the void_spear draws. Two prompts said "clear margin" and neither said how much; both draws failed the
+frame gate, one with the blade tip 3 px from the top edge and one clipping a tip and a foot. So the lean prompt
+was changed to name a number: at least 40 px of clear canvas on every side, the gate's own floor, with the
+blade tip named as the highest point.
+
+That draw passed the gate and delivered **13 px on the vertical axis**, with 511 and 474 px horizontally. The
+clause did its job, which was to stop the clipping. It did not compose the picture, and the reason is worth
+keeping: on the vertical axis the pose sets the frame, because an upright spear with the blade above the head
+is the tallest thing in the image and it takes the frame with 13 px to spare, while horizontally there is no
+such pressure and the margins came out an order of magnitude larger.
+
+So a stated margin is a floor under the clearance, not a compositional instruction. Raising the number from 40
+to 80 will not buy 80 px on the tight axis: the pose decides that, and the next person who raises it will be
+disappointed and will not know why. If a draw needs more room on the tight axis, the pose or the frame has to
+change.
 
 ### A proportion is a number or it is nothing
 
