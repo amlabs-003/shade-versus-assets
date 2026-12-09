@@ -147,6 +147,44 @@ def remap(sub, drop_px, compress_px, widen_f, hip_f, ankle_f):
     return np.concatenate([np.clip(rgb, 0, 255), al], axis=2).astype(np.uint8)
 
 
+def remap_uniform(sub, total_px, widen_f):
+    """The same load as NERO/docs/BLOCK_DERIVATION.md specifies: one uniform scale per axis, applied to
+    the whole layer, vertical anchored on the sole line and horizontal on the figure's centre.
+
+    This exists so the two methods can be measured against each other rather than argued about. A uniform
+    vertical scale shortens the boot along with everything else, and a uniform horizontal scale pushes the
+    planted boots outward: both move the contact group even though the sole never leaves the ground line.
+    """
+    h, w = sub.shape[:2]
+    s_v = (h - total_px) / float(h)
+    s_h = 1.0 + widen_f
+    new_h = max(4, int(round(h * s_v)))
+    new_w = max(4, int(round(w * s_h)))
+    j = np.arange(new_h, dtype=np.float64)
+    src_y = (h - 1) - (new_h - 1 - j) * (h - 1) / max(1.0, new_h - 1.0)
+    xc_out, xc_src = (new_w - 1) / 2.0, (w - 1) / 2.0
+    src_x = xc_src + (np.arange(new_w, dtype=np.float64)[None, :] - xc_out) / s_h
+    src_x = np.clip(src_x, 0.0, w - 1.0)
+    src_y = np.clip(src_y, 0.0, h - 1.0)
+    y0 = np.floor(src_y).astype(int); y1 = np.minimum(y0 + 1, h - 1)
+    fy = (src_y - y0)[:, None, None]
+    x0 = np.floor(src_x).astype(int); x1 = np.minimum(x0 + 1, w - 1)
+    fx = (src_x - x0)[:, :, None]
+    y0b, y1b = y0[:, None], y1[:, None]
+    img = sub.astype(np.float64)
+    pre = np.concatenate([img[:, :, :3] * (img[:, :, 3:4] / 255.0), img[:, :, 3:4]], axis=2)
+
+    def bil(arr):
+        top = arr[y0b, x0] * (1 - fx) + arr[y0b, x1] * fx
+        bot = arr[y1b, x0] * (1 - fx) + arr[y1b, x1] * fx
+        return top * (1 - fy) + bot * fy
+
+    out = bil(pre)
+    al = np.clip(out[:, :, 3:4], 0.0, 255.0)
+    rgb = np.where(al > 1e-6, out[:, :, :3] * 255.0 / np.maximum(al, 1e-6), 0.0)
+    return np.concatenate([np.clip(rgb, 0, 255), al], axis=2).astype(np.uint8)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -168,6 +206,10 @@ def main():
     ap.add_argument("--params-out", default=None)
     ap.add_argument("--scale", type=float, default=None,
                     help="override the family scale recorded in the stance manifest")
+    ap.add_argument("--uniform", action="store_true",
+                    help="the BLOCK_DERIVATION.md method: one uniform scale per axis over the whole "
+                         "layer, vertical anchored on the sole, horizontal on the figure centre, with "
+                         "compress + drop taken as the single vertical amount")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -215,7 +257,10 @@ def main():
         drop_px = a.drop * H * f
         comp_px = a.compress * H * f
         wid = a.widen * f
-        cell = remap(sub, drop_px, comp_px, wid, a.hip_fraction, a.ankle_fraction)
+        if a.uniform:
+            cell = remap_uniform(sub, drop_px + comp_px, wid)
+        else:
+            cell = remap(sub, drop_px, comp_px, wid, a.hip_fraction, a.ankle_fraction)
         cim = Image.fromarray(cell)
         w = max(1, int(round(cim.width * scale)))
         h = max(1, int(round(cim.height * scale)))
@@ -239,6 +284,8 @@ def main():
     params = {"family": a.family, "anim": a.anim, "derived_from": a.base,
               "derived_from_sha256": hashlib.sha256(open(a.base, "rb").read()).hexdigest(),
               "keying": how, "frames": a.frames,
+              "method": ("uniform whole-layer scale per BLOCK_DERIVATION.md" if a.uniform
+                         else "three-segment vertical with the foot carried through, ramped widening"),
               "params": {"compress": a.compress, "drop": a.drop, "widen": a.widen,
                          "arc": arc, "hip_fraction": a.hip_fraction,
                          "ankle_fraction": a.ankle_fraction},

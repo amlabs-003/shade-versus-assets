@@ -1,0 +1,112 @@
+{
+ "family": "soul_reaper",
+ "anim": "BLOCK",
+ "derived_from": "NERO/raws/soul_reaper/BLOCK/base/01_base_raw.png",
+ "derived_from_sha256": "0e73cf5bdd8c8786ab4cc2f3311fb36484a028281adc3457e0aac61556c58165",
+ "keying": "distance key",
+ "frames": 4,
+ "method": "uniform whole-layer scale per BLOCK_DERIVATION.md",
+ "params": {
+  "compress": 0.012,
+  "drop": 0.018,
+  "widen": 0.02,
+  "arc": [
+   0.0,
+   0.5,
+   1.0,
+   0.5
+  ],
+  "hip_fraction": 0.45,
+  "ankle_fraction": 0.08
+ },
+ "scale": 0.5469,
+ "scale_from": "target_figure_height 804.0 / base figure height 1470",
+ "family_scale": 0.6843,
+ "figure_height_px": 1470,
+ "content_box_source": [
+  243,
+  72,
+  1538,
+  1541
+ ],
+ "baseline_px": 968,
+ "cells": [
+  {
+   "cell": 1,
+   "arc": 0.0,
+   "drop_px": 0.0,
+   "compress_px": 0.0,
+   "widen_fraction": 0.0,
+   "drop_out_px": 0.0,
+   "compress_out_px": 0.0,
+   "content_px": [
+    709,
+    804
+   ],
+   "paste": [
+    158,
+    165,
+    867,
+    969
+   ]
+  },
+  {
+   "cell": 2,
+   "arc": 0.5,
+   "drop_px": 13.23,
+   "compress_px": 8.82,
+   "widen_fraction": 0.01,
+   "drop_out_px": 7.24,
+   "compress_out_px": 4.82,
+   "content_px": [
+    716,
+    792
+   ],
+   "paste": [
+    154,
+    177,
+    870,
+    969
+   ]
+  },
+  {
+   "cell": 3,
+   "arc": 1.0,
+   "drop_px": 26.46,
+   "compress_px": 17.64,
+   "widen_fraction": 0.02,
+   "drop_out_px": 14.47,
+   "compress_out_px": 9.65,
+   "content_px": [
+    723,
+    780
+   ],
+   "paste": [
+    151,
+    189,
+    874,
+    969
+   ]
+  },
+  {
+   "cell": 4,
+   "arc": 0.5,
+   "drop_px": 13.23,
+   "compress_px": 8.82,
+   "widen_fraction": 0.01,
+   "drop_out_px": 7.24,
+   "compress_out_px": 4.82,
+   "content_px": [
+    716,
+    792
+   ],
+   "paste": [
+    154,
+    177,
+    870,
+    969
+   ]
+  }
+ ],
+ "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run."
+}
