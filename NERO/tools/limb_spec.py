@@ -59,6 +59,7 @@ import os
 import sys
 
 import nero_data as D
+import textwrap
 import weapon_model as WM
 
 # shape: how the drive value travels across the row
@@ -723,6 +724,80 @@ DUAL_FAMILIES = {"war_claws"}
 PHASE_OFFSET = 0.25
 
 REACH_REF = 600
+# The cell every frame is pasted into, and the numbers the paste step already enforces. The paste puts
+# the soles on the baseline and allows TOP_MARGIN_PX of plain white above the content box, so a raw whose
+# content box is taller than CONTENT_CEILING_PX cannot be pasted without either pushing the soles off the
+# baseline or putting the top of the weapon inside that margin. Measured: void_spear HIT came back at 954,
+# 969 and 954 px of content against a 949 px ceiling and the row was refused at paste
+# (NERO/manifests/raw_boxes_void_spear_VICTORY.json, placement). The prompt therefore states the ceiling as
+# a line and the margin as a requirement, instead of asking for "margin" and leaving the number to a lane.
+CANVAS_PX = 1024
+SOLE_Y = 968
+TOP_MARGIN_PX = 20
+CONTENT_CEILING_PX = SOLE_Y - TOP_MARGIN_PX      # 948
+STANDING_FIGURE_PX = 900
+
+
+def content_top(family, anim, frames):
+    """The highest point the row's own numbers put in the frame, weapon included, above the soles."""
+    top = STANDING_FIGURE_PX
+    for i in range(frames):
+        s = frame_spec(anim, frames, family, i)
+        for k in ("wy", "lead_y", "rear_y"):
+            v = s.get(k)
+            if v is not None:
+                top = max(top, float(v))
+    return top
+
+
+def content_rise(family, anim, frames):
+    """How far the row's own numbers put the weapon above the crown, in px. Zero for a row whose weapon
+    never rises above the head, which is most of them: the drawn overshoot is the model's, not the spec's,
+    and the ceiling line in the prompt is what bounds it."""
+    return max(0.0, content_top(family, anim, frames) - STANDING_FIGURE_PX)
+
+
+def figure_height_px(family, anim, frames):
+    """The figure height the prompt asks for: the standing height, lowered by whatever the row's own
+    numbers put above the crown, so the content box is under the ceiling by construction."""
+    return int(round(min(STANDING_FIGURE_PX, CONTENT_CEILING_PX - content_rise(family, anim, frames))))
+
+
+def assert_fits(family, anim, frames):
+    """A row whose figure plus its weapon above the crown plus the top margin cannot fit above the soles is
+    refused at build time, with the numbers in the error, rather than written and discovered at paste."""
+    figure = figure_height_px(family, anim, frames)
+    rise = int(round(content_rise(family, anim, frames)))
+    need = figure + rise
+    if need + TOP_MARGIN_PX > SOLE_Y:
+        raise SystemExit(
+            f"refusing to write {family} {anim}: a {figure} px figure with {rise} px of weapon above the "
+            f"crown is {need} px of content, and the ceiling is {CONTENT_CEILING_PX} px (soles at y={SOLE_Y} "
+            f"less {TOP_MARGIN_PX} px of plain white). Lower the figure or the row's weapon head; the builder "
+            f"does not emit a frame the cell cannot hold.")
+    return figure
+
+
+def framing_paragraph(family, anim, frames):
+    """The Framing paragraph for one frame, shared by every builder that writes frame prompts.
+
+    It names the ceiling as a line and the margin as a requirement, because the number a lane had to
+    rediscover was the margin, and a prompt that says only "with margin" leaves the content box to the
+    model's judgement. The rest of the paragraph is the weapon model's framing clause, unchanged, which
+    carries the prevention sentences (no cropped draw, the frame sized around the pair).
+    """
+    figure = assert_fits(family, anim, frames)
+    clause = WM.framing_clause(family)
+    if clause.startswith("Framing: "):
+        clause = clause[len("Framing: "):]
+    clause = clause[:1].upper() + clause[1:]
+    text = (f"Framing: the highest point of the whole content, weapon included, sits at least {TOP_MARGIN_PX} "
+            f"px below the top edge of the 1024 canvas, the soles of both feet at y={SOLE_Y} with no line "
+            f"drawn at them, centred on x=512, the figure about {figure} px from crown to soles. "
+            + clause + " " + WM.handedness_clause(family))
+    return textwrap.fill(" ".join(text.split()), width=100)
+
+
 # The canvas every frame has to sit in. A weapon head outside it is not a pose: at x=980 px from the
 # body centre line the tip lands on 1492 px of a 1024 canvas, and the only thing a renderer can do
 # with that instruction is cut the weapon off at the edge. The limits below are the canvas minus a

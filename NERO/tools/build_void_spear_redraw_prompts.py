@@ -109,10 +109,8 @@ def main():
             block = (row.get("frame_block") or {}).get(str(i + 1))
             check_sizing(anim, i + 1, row, block)
             block = block + "\n" if block else ""
-            framing = (row.get("frame_framing") or {}).get(str(i + 1)) or (
-                f"Framing: figure height {spec['figure_height_px']} px on the 1024 canvas, the soles of both "
-                f"feet at y=968 and no line drawn at them,\ncentred on x=512, the whole weapon inside the "
-                f"frame with margin.")
+            framing = (row.get("frame_framing") or {}).get(str(i + 1)) or limb_spec.framing_paragraph(
+                FAMILY, anim, frames)
             s = limb_spec.frame_spec(anim, frames, FAMILY, i)
             limb = limb_spec.limb_line(s, i, frames, family=FAMILY, anim=anim)
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}

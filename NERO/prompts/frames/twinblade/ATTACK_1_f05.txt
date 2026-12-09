@@ -1,5 +1,5 @@
 NERO gameplay frame, one pose only: Twinblade ATTACK_1, frame 5 of 6
-Limb spec 6fa584b21c8b (NERO/tools/limb_spec.py). A prompt whose hash is not the current
+Limb spec 205dd353a267 (NERO/tools/limb_spec.py). A prompt whose hash is not the current
 spec is stale: rebuild it rather than drawing from it.
 Weapon block d7880a02c9b1 (NERO/tools/weapon_model.py). A prompt whose weapon hash is not the current
 block is stale: rebuild it rather than drawing from it.
@@ -35,8 +35,17 @@ Build, as ratios of body height, measured on the approved war_hammer master with
 
 CHARACTER IDENTITY LOCK. It is the same character in every family and every row: a bare head with the face in shadow and no readable features, spiky black hair with a violet underlayer, a cap plate with four layered lames and four long spikes on each pauldron, the larger pauldron on the character's right shoulder and so at the left of a front-facing image, matte black plate with thin gold fracture lines running gold to orange, black plated gauntlets with no bare skin, a torn skirt, red rim light near and violet rim light far. The build is fixed by the ratios above. Never a helm, a hood, a horn, a visor, a mask, a visible face, a bare hand, a second character, a different build, or gold on the weapon.
 
-Framing: figure height 900 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them, centred on
-x=512. Framing: the whole figure from the crown to the soles of both feet, and the whole weapon including its outermost point, inside the frame together, with clear margin on all four sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no blade tip, no chain pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe or a claw rig reaches higher or wider than the figure carrying it, so the frame is sized around the pair as one silhouette, not around the figure with the weapon overflowing it. Nothing is enlarged at the figure's expense: the figure keeps its build and its footing, and the weapon gets its headroom by the frame being sized around both. A drawing cropped at any edge has lost pixels that no fit can restore, so it is wrong however good the pose. 
+Framing: the highest point of the whole content, weapon included, sits at least 20 px below the top
+edge of the 1024 canvas, the soles of both feet at y=968 with no line drawn at them, centred on
+x=512, the figure about 900 px from crown to soles. The whole figure from the crown to the soles of
+both feet, and the whole weapon including its outermost point, inside the frame together, with clear
+margin on all four sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no
+blade tip, no chain pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe
+or a claw rig reaches higher or wider than the figure carrying it, so the frame is sized around the
+pair as one silhouette, not around the figure with the weapon overflowing it. Nothing is enlarged at
+the figure's expense: the figure keeps its build and its footing, and the weapon gets its headroom
+by the frame being sized around both. A drawing cropped at any edge has lost pixels that no fit can
+restore, so it is wrong however good the pose.
 
 Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
 floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no

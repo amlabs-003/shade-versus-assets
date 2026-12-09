@@ -315,8 +315,7 @@ weight and leverage, not a generic sword swing.
 
 {CHARACTER_LOCK}
 
-Framing: figure height 900 px on the 1024 canvas, the soles of both feet at y=968 and no line drawn at them, centred on
-x=512. {WM.framing_clause(family)} {WM.handedness_clause(family)}
+{limb_spec.framing_paragraph(family, anim, frames)}
 
 {STUDIO}
 
