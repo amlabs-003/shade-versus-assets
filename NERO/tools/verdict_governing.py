@@ -152,7 +152,8 @@ USER_ACCEPTED = {
 # USER_ACCEPTED: the user has not seen these. They stay fails in the count unless the rule that failed
 # them has been changed, and the record says which of the two happened.
 MAIN_DECISIONS = {
-    "anim_doom_axe_IDLE_6x1024_v02.png": {
+    # the drawn v02 sheet, renamed to the comparison path on 2026-12-09 when the derived row took v01
+    "anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png": {
         "on": "2026-12-09", "at": "04:17 EET", "by": "main",
         "decision": "within noise, no redraw",
         "the_number": "legs 8.1 px against a 6.9 px limit, 1.2 px over, on a legs band whose noise floor "

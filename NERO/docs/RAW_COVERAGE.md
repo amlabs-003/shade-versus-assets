@@ -94,8 +94,22 @@ over 32. Both are correct and they count different populations:
 - 218 counts **every sheet file in the tree**, including superseded versions.
 - 206 counts **the current version of each row**, which is what this audit reports.
 
-The 12 frame difference is exactly two files: `anim_doom_axe_IDLE_6x1024_v01.png` and
-`..._v02.png`, six frames each, both superseded by v03. Every other row has one version.
+The 12 frame difference is exactly two files: `anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png`
+and `..._v02_drawn_comparison.png`, six frames each, both superseded by v03 at the time of this audit.
+Every other row had one version.
+
+**Correction, 2026-12-09, after the doom_axe IDLE rename.** Those two paths were renamed when the derived
+sheet took the canonical `anim_doom_axe_IDLE_6x1024_v01.png` path; the drawn sheets are now
+`_v01_drawn_rejected_comparison`, `_v02_drawn_comparison` and `_v03_drawn_comparison`, and the row is the
+derived v01, which was built from the master rather than drawn and therefore has no raw frames at all. So
+the two files this audit counted as superseded versions are comparison material now, and the row itself is
+covered by the master's provenance (`NERO/weapons/doom_axe/IDLE_row_note.md`), not by raws. Map:
+`NERO/manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json`.
+
+Counted in the tree on 2026-12-09 08:03 rather than inferred: 50 sheet files holding 296 frames, of which
+43 sheets and 268 frames are current versions of rows and 7 sheets and 28 frames are comparison sheets
+(the three doom_axe IDLE drawn sheets plus four other comparison files). The audit's own 206 and 218 were
+correct for the tree it measured; both are stale now and are kept as the record of that reading.
 
 Which to publish depends on the question. For "how much of the library exists", the denominator is
 the brief's 640 frames (8 families x 80), and the numerator should be 206, because a superseded

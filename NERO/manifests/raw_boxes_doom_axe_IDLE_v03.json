@@ -2,7 +2,7 @@
  "family": "doom_axe",
  "row": "IDLE_v03",
  "animation": "IDLE",
- "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+ "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png",
  "what": "raw frame boxes for this row, one entry per frame, published with the raw frames so the row can be re-cut without the lane that drew it",
  "coordinate_system": "raw render pixels, origin top left, x right, y down; every raw is 1254x1254 RGB on white",
  "figure_rule": "figure = every pixel whose minimum RGB channel is under 235, minus the contact shadow",
@@ -190,5 +190,6 @@
     1192
    ]
   }
- ]
+ ],
+ "measured_sheet_now_comparison": "This file measured the drawn v03 sheet of doom_axe IDLE, which on 2026-12-09 became anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png. It is a measurement of comparison material, not of the row: the row is the derived anim_doom_axe_IDLE_6x1024_v01.png, which has no raw frames to box. Do not read these boxes as the row's figure boxes."
 }

@@ -28,7 +28,7 @@
    "animation": "IDLE",
    "version": "v03",
    "row_class": "idle",
-   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png",
    "verdict": "FAIL",
    "body_height_px": 900,
    "figure_height_px": 900,
@@ -4234,5 +4234,6 @@
   }
  ],
  "superseded_by": "motion_verdicts_2026-12-09_aligned.json",
- "superseded_why": "the governing measure moved to the registration-free aligned measure (foundation a66f7e10); these verdicts were taken on the body box without alignment"
+ "superseded_why": "the governing measure moved to the registration-free aligned measure (foundation a66f7e10); these verdicts were taken on the body box without alignment",
+ "sheet_rename_note": "Renamed 2026-12-09: the entries naming anim_doom_axe_IDLE_6x1024_v0{1,2,3}_drawn*_comparison.png measured the drawn six-frame sheets, which are now comparison material. The row is the derived sheet at anim_doom_axe_IDLE_6x1024_v01.png, and these numbers do not describe it. Map: NERO/manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json"
 }

@@ -77,7 +77,7 @@
    "animation": "IDLE",
    "version": "v03",
    "row_class": "idle",
-   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png",
    "verdict": "FAIL",
    "body_height_px": 900,
    "figure_height_px": 900,

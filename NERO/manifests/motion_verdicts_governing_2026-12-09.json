@@ -11,7 +11,7 @@
  "hand_and_grip": "unmeasurable library-wide, not per row: the hand is drawn merged into the haft and the body, so the profile along the haft has no isolated bump to find, on every frame tested and in every coordinate space. See docs/CLASS_LIMITS.md, method limits.",
  "head_band": "recorded on every row and judged on none: it is not one of the verdict checks. On rows where a held weapon overlaps the head it is not a head measurement at all, which on void_spear IDLE showed as a 179 px step between frames whose heads are 139 and 100 px tall.",
  "rows": {
-  "anim_doom_axe_IDLE_6x1024_v01.png": {
+  "anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png": {
    "result": "fail",
    "planted_weapon": null,
    "reason_code": null,
@@ -117,7 +117,7 @@
     "head"
    ]
   },
-  "anim_doom_axe_IDLE_6x1024_v02.png": {
+  "anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png": {
    "result": "pass",
    "planted_weapon": null,
    "reason_code": null,
@@ -231,7 +231,7 @@
     "the_number": "legs 8.1 px against a 6.9 px limit, 1.2 px over, on a legs band whose noise floor is 0.63 px; every other check on the row passes, including the foot slide"
    }
   },
-  "anim_doom_axe_IDLE_6x1024_v03.png": {
+  "anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png": {
    "result": "pass",
    "planted_weapon": null,
    "reason_code": null,
@@ -5228,5 +5228,6 @@
   "acceptance_rule": "a row accepted by the user stays a fail and its numbers stand; the acceptance is a separate record saying he saw the evidence and chose not to spend a redraw on it, and it is not a pass",
   "display_rule": "no number appears without the limit it was compared against, the class it was judged under and whether it was judged at all: an attack row's limits are loose because an attack is supposed to move, and a recorded but unjudged number is not a verdict",
   "rule": "a defect row is not a result and is never counted as one; method_limit means the method cannot measure it and the row is waiting on nothing; no_frames means the frames do not exist"
- }
+ },
+ "sheet_rename_note": "Renamed 2026-12-09: the entries naming anim_doom_axe_IDLE_6x1024_v0{1,2,3}_drawn*_comparison.png measured the drawn six-frame sheets, which are now comparison material. The row is the derived sheet at anim_doom_axe_IDLE_6x1024_v01.png, and these numbers do not describe it. Map: NERO/manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json"
 }

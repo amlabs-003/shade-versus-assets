@@ -38911,7 +38911,7 @@
    "family": "void_spear",
    "label": "NERO/raws/void_spear/WALK/08_raw.png"
   },
-  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png frame 1": {
+  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png frame 1": {
    "reference_px": 52609,
    "reference_weapon": {
     "count": 3,
@@ -39435,9 +39435,9 @@
    "worst_area_delta_share": 0.0276,
    "ok": false,
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png frame 1"
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png frame 1"
   },
-  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png frame 4": {
+  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png frame 4": {
    "reference_px": 48475,
    "reference_weapon": {
     "count": 3,
@@ -39961,9 +39961,9 @@
    "worst_area_delta_share": 0.0386,
    "ok": false,
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png frame 4"
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png frame 4"
   },
-  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png frame 1": {
+  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png frame 1": {
    "reference_px": 44756,
    "reference_weapon": {
     "count": 3,
@@ -40487,9 +40487,9 @@
    "worst_area_delta_share": 0.0336,
    "ok": false,
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png frame 1"
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png frame 1"
   },
-  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png frame 4": {
+  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png frame 4": {
    "reference_px": 44838,
    "reference_weapon": {
     "count": 3,
@@ -41013,9 +41013,9 @@
    "worst_area_delta_share": 0.0334,
    "ok": false,
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png frame 4"
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png frame 4"
   },
-  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png frame 1": {
+  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png frame 1": {
    "reference_px": 40904,
    "reference_weapon": {
     "count": 3,
@@ -41539,9 +41539,9 @@
    "worst_area_delta_share": 0.0324,
    "ok": false,
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png frame 1"
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png frame 1"
   },
-  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png frame 4": {
+  "doom_axe|NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png frame 4": {
    "reference_px": 44087,
    "reference_weapon": {
     "count": 3,
@@ -42065,7 +42065,7 @@
    "worst_area_delta_share": 0.0306,
    "ok": false,
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png frame 4"
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png frame 4"
   },
   "doom_axe|NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png frame 1": {
    "reference_px": 54934,
@@ -76717,7 +76717,7 @@
   },
   {
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png frame 1",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png frame 1",
    "figure_height_px": 902,
    "centroid_delta_px": 4.7,
    "centroid_delta_fraction": 0.005211,
@@ -76725,7 +76725,7 @@
   },
   {
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png frame 4",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png frame 4",
    "figure_height_px": 898,
    "centroid_delta_px": 6.3,
    "centroid_delta_fraction": 0.007016,
@@ -76733,7 +76733,7 @@
   },
   {
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png frame 1",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png frame 1",
    "figure_height_px": 902,
    "centroid_delta_px": 4.2,
    "centroid_delta_fraction": 0.004656,
@@ -76741,7 +76741,7 @@
   },
   {
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png frame 4",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png frame 4",
    "figure_height_px": 899,
    "centroid_delta_px": 3.0,
    "centroid_delta_fraction": 0.003337,
@@ -76749,7 +76749,7 @@
   },
   {
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png frame 1",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png frame 1",
    "figure_height_px": 900,
    "centroid_delta_px": 5.2,
    "centroid_delta_fraction": 0.005778,
@@ -76757,7 +76757,7 @@
   },
   {
    "family": "doom_axe",
-   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png frame 4",
+   "label": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png frame 4",
    "figure_height_px": 900,
    "centroid_delta_px": 3.1,
    "centroid_delta_fraction": 0.003444,
@@ -77299,5 +77299,6 @@
    "centroid_delta_fraction": 0.005782,
    "area_delta_share": 0.0507
   }
- ]
+ ],
+ "sheet_rename_note": "Renamed 2026-12-09: the entries naming anim_doom_axe_IDLE_6x1024_v0{1,2,3}_drawn*_comparison.png measured the drawn six-frame sheets, which are now comparison material. The row is the derived sheet at anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png, and these numbers do not describe it. Map: NERO/manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json"
 }

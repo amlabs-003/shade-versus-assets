@@ -27,7 +27,7 @@
   ]
  },
  "rows": {
-  "anim_doom_axe_IDLE_6x1024_v01.png": {
+  "anim_doom_axe_IDLE_6x1024_v01_drawn_rejected_comparison.png": {
    "family": "doom_axe",
    "anim": "IDLE",
    "frames": 6,
@@ -38,7 +38,7 @@
    "hips_rev": 1,
    "legs_rev": 3
   },
-  "anim_doom_axe_IDLE_6x1024_v02.png": {
+  "anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png": {
    "family": "doom_axe",
    "anim": "IDLE",
    "frames": 6,
@@ -49,7 +49,7 @@
    "hips_rev": 0,
    "legs_rev": 0
   },
-  "anim_doom_axe_IDLE_6x1024_v03.png": {
+  "anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png": {
    "family": "doom_axe",
    "anim": "IDLE",
    "frames": 6,

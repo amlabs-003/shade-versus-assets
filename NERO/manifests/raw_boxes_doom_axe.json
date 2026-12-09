@@ -248,7 +248,7 @@
   {
    "row": "IDLE_v02",
    "animation": "IDLE",
-   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02.png",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v02_drawn_comparison.png",
    "frames": [
     {
      "frame": "f01",
@@ -429,7 +429,7 @@
   {
    "row": "IDLE_v03",
    "animation": "IDLE",
-   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png",
    "frames": [
     {
      "frame": "f01",
@@ -609,5 +609,6 @@
   }
  ],
  "reproduce": "every number in this file comes from that one definition, applied to the raw file named on the entry: nonwhite = min channel < 235; dark = min channel < 150; low = the lowest row containing a dark pixel; shadow = grey (min 150..234, spread <= 14) on rows low-45..end; bbox = box of nonwhite minus shadow; bbox_including_shadow = box of nonwhite; shadow_px and shadow_bbox from the shadow mask itself. Re-running this definition reproduces every box exactly; shadow_px can differ by a few pixels from an earlier pass that anchored the band one row differently, the boxes cannot",
- "known_limitation": "the mask also takes the 1-px anti-aliased rim along the sole of the boot, because that rim is the same light grey as the smear and sits in the same 45-px band. That rim is the whole of the 1 px bottom movement recorded on six frames. It is kept on purpose: a rule that protects the rim also protects the smear (2760 of the 6600 shadow pixels sit within 2 px of a dark pixel), and the alternative leaves a 1-px light line under the sole on a transparent sprite, which is visible where losing an edge pixel is not. Accepted at this level rather than left open: main ruled on 2026-12-09 that the rim goes with the smear, so a later reader should not reopen it"
+ "known_limitation": "the mask also takes the 1-px anti-aliased rim along the sole of the boot, because that rim is the same light grey as the smear and sits in the same 45-px band. That rim is the whole of the 1 px bottom movement recorded on six frames. It is kept on purpose: a rule that protects the rim also protects the smear (2760 of the 6600 shadow pixels sit within 2 px of a dark pixel), and the alternative leaves a 1-px light line under the sole on a transparent sprite, which is visible where losing an edge pixel is not. Accepted at this level rather than left open: main ruled on 2026-12-09 that the rim goes with the smear, so a later reader should not reopen it",
+ "sheet_rename_note": "Renamed 2026-12-09: entries naming anim_doom_axe_IDLE_6x1024_v0{1,2,3}_drawn*_comparison.png measured the drawn six-frame sheets, now comparison material; the row is the derived anim_doom_axe_IDLE_6x1024_v01.png. Map: NERO/manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json"
 }

@@ -54,7 +54,7 @@
    "animation": "IDLE",
    "version": "v03",
    "row_class": "idle",
-   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03.png",
+   "strip": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v03_drawn_comparison.png",
    "loop": true,
    "verdict": "FAIL",
    "failed": [
@@ -2867,5 +2867,6 @@
    "soul_reaper BLOCK limit": "41.6 px is 0.06 of that row's 694 px aligned height, the walk fraction, not the block fraction 0.03 which gives 20.8. Disputed, not decided.",
    "shadow_blade WALK": "three verdicts on one row in one night, recorded in docs/MOTION_GATE.md as four measures with the fourth blocked by a clip rather than by the measure."
   }
- }
+ },
+ "sheet_rename_note": "Renamed 2026-12-09: the entries naming anim_doom_axe_IDLE_6x1024_v0{1,2,3}_drawn*_comparison.png measured the drawn six-frame sheets, which are now comparison material. The row is the derived sheet at anim_doom_axe_IDLE_6x1024_v01.png, and these numbers do not describe it. Map: NERO/manifests/drafts/doom_axe_IDLE_rename_2026-12-09.json"
 }
