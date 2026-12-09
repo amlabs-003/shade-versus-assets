@@ -8,7 +8,7 @@ full body from head to feet.
 
 Animation context for VICTORY: both ends and the central grip displayed, with the Twinblade (both hands on the central grip, both ends connected and visible) kept in the hands through the whole row
 
-PROGRESSION, and the pose above is one step inside it. The row starts standing, weapon lowered. It ends standing, weapon presented and held. This frame is step 1 of 6, the "settle" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on.
+PROGRESSION, and the pose above is one step inside it. The row starts standing, weapon lowered and held low at the side, the figure relaxed. It ends the figure standing square to the viewer's right with both feet planted, chest open, the free hand away from the body, and the weapon raised and held out at shoulder height with its head or blade turned outward toward the viewer. This frame is step 1 of 6, the "settle" step, and the figure has to read as having moved on from the step before it and not yet arrived at the step after it. A row is a progression through these states, not a set of variations on the start pose: a frame that repeats the start pose with small changes is the defect this row is judged on. The weapon's height and angle change by a visible amount on every step: two adjacent frames may not be the same silhouette with small changes, and the last frame is the fullest, most open version of the presented pose, not a repeat of the first.
 
 POSE: settle.
 LIMB SPEC, for this frame only, side view facing right, angles in degrees from the neutral joint, every y measured up from the ground line: lead hand x=260 y=632, rear hand x=218 y=436, hands a forearm apart on the haft, haft +12.0 degrees from vertical; near arm: shoulder +14.0 raised forward, elbow 96.0 flexed; far arm: shoulder +14.0, elbow 96.0; hip 7.0 flexed, knee 11.0 flexed, head pitched +5.0; front foot 44 px ahead of the body centre line, back foot -44 px behind it, weight over the front foot; weapon head at x=275 px from the body centre line, y=700 px above the ground line, the first frame of the row, so it sets the weapon head position the rest of the row moves from.
@@ -24,6 +24,13 @@ The weapon stays gripped in the hands in this frame: it never detaches, never fl
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.
 Reach is 700 px, mass medium, balance balanced at the centre, rotational; the pose must show that
 weight and leverage, not a generic sword swing.
+
+WEAPON IDENTITY LOCK. The weapon is the one named above and it is the same object in every row
+of this family. Its material, finish and colour are fixed by the reference: dark metal and dark shaft
+with the thin bright edge the reference shows, and nothing else. It does not glow as a whole, it is not
+an energy blade, it is not translucent, it is not lit from inside, and its silhouette is never redrawn
+as a different object. No frame may render it in a different material, finish or colour from any other
+row of this family, and the only light on it is the rim light the identity block names.
 
 Character identity, fixed by the approved reference: spiky black hair with a violet edge,
 black plate armour with thin gold fracture lines, red rim light on the near side, violet rim light

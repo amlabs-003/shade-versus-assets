@@ -115,14 +115,23 @@ PROGRESSION = {
                "standing in the family's guard", None),
     "DEATH": ("standing, the blow not yet landed",
               "on the ground, settled, and the row ends there", "ground"),
-    "VICTORY": ("standing, weapon lowered",
-                "standing, weapon presented and held", None),
+    "VICTORY": ("standing, weapon lowered and held low at the side, the figure relaxed",
+                "the figure standing square to the viewer's right with both feet planted, chest open, "
+                "the free hand away from the body, and the weapon raised and held out at shoulder "
+                "height with its head or blade turned outward toward the viewer", None),
 }
 
 GROUND_RULE = ("The last frame is on the ground and the row does not return to standing: no frame after "
                "the body reaches the ground may be drawn standing, kneeling upright, rising, or back in "
                "the guard.")
 
+
+WEAPON_LOCK = """WEAPON IDENTITY LOCK. The weapon is the one named above and it is the same object in every row
+of this family. Its material, finish and colour are fixed by the reference: dark metal and dark shaft
+with the thin bright edge the reference shows, and nothing else. It does not glow as a whole, it is not
+an energy blade, it is not translucent, it is not lit from inside, and its silhouette is never redrawn
+as a different object. No frame may render it in a different material, finish or colour from any other
+row of this family, and the only light on it is the rim light the identity block names."""
 
 def progression(anim, i, frames):
     start, end, kind = PROGRESSION[anim]
@@ -136,6 +145,10 @@ def progression(anim, i, frames):
         text += " " + GROUND_RULE
     if kind == "loop":
         text += " The row is a loop, so the last step leads back into the first."
+    if anim == "VICTORY":
+        text += (" The weapon's height and angle change by a visible amount on every step: two adjacent "
+                 "frames may not be the same silhouette with small changes, and the last frame is the "
+                 "fullest, most open version of the presented pose, not a repeat of the first.")
     return text
 
 
@@ -201,6 +214,8 @@ The weapon stays gripped in the hands in this frame: it never detaches, never fl
 lies on the ground, is never left standing beside him, and there is only one weapon in the image.
 Reach is {fam['reach_px']} px, mass {fam['mass']}, balance {fam['balance']}; the pose must show that
 weight and leverage, not a generic sword swing.
+
+{WEAPON_LOCK}
 
 {IDENTITY}
 
