@@ -108,5 +108,7 @@
    ]
   }
  ],
- "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run."
+ "note": "Derived, not drawn. One delivered frame loaded by a bounded parameter; no new pixels and no redraw. Change a parameter and re-run.",
+ "kept_as": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_half09775_comparison.png",
+ "why_kept": "The same strong peak with the half cells at 0.9775 and 1.015, which is half the peak in both axes. Foot slide 11.8 px against 13.0, so it passes the one check the delivered row does not. Not delivered because main named 0.985 and 1.010 for the half cells. Kept so the comparison is in the repo rather than in a conversation."
 }

@@ -25,8 +25,26 @@ re-rendered.
 | --- | --- | --- | --- |
 | 1 | 1.000 | 1.000 | the base frame as drawn, guard up |
 | 2 | 0.985 | 1.010 | brace begins, body takes the load |
-| 3 | 0.970 | 1.020 | deepest brace, the held cell |
+| 3 | 0.955 | 1.030 | deepest brace, the held cell |
 | 4 | 0.985 | 1.010 | recovery, back toward the guard |
+
+**Chosen 2026-12-09, and this is the standard for every BLOCK row in the library.** The peak was 0.970 and
+1.020 when this document was written. Two rows were rendered from the same soul_reaper base, one at each
+peak, and main put the two at full size side by side. At 0.970 the head barely drops and the compression
+has to be pointed out; at 0.955 the head sits lower, the shoulders take the load and the stance widens
+under it, and it still reads as a soldier bracing rather than a rubber figure. The evidence is
+`NERO/docs/evidence/2026-12-09_block_peak_0970.png` and
+`NERO/docs/evidence/2026-12-09_block_peak_0955.png` for the two strips and
+`NERO/docs/evidence/2026-12-09_block_peak_compare.png` for the two peaks at full size. A BLOCK row uses
+the peak above without re-running that comparison.
+
+One thing to know about the half cells. In the original table they were half of the peak in both axes,
+and at a 0.970 peak that is exactly 0.985 and 1.010. At the 0.955 peak they are no longer half: half
+would be 0.9775 and 1.015. The half cells above are kept at 0.985 and 1.010 because that is the value
+main named, and the cost is that the step into the peak is 3 percent of height and 2 percent of width in
+one frame rather than spread evenly. The smoother reading, 0.9775 and 1.015, is measured in the row note
+for soul_reaper BLOCK: it brings the row's foot slide from 17.2 px to 11.8 px against the same 13.0 px
+limit.
 
 Rules the assembler must hold to:
 
@@ -38,9 +56,11 @@ Rules the assembler must hold to:
   translation. The sole line is at the same y in all four cells.
 - **Uniform scale in each axis, applied to the whole layer.** No shear, no per-limb transform, no warp. A
   non-uniform scale between the two axes is what makes a figure look squashed rather than braced.
-- **Bounds.** Never more than 3 percent shorter or 2 percent wider. Past that it reads as a bounce or a
-  squat, not a brace. If the row needs to read stronger, the fix is the parameter, not more cells.
-- **One parameter to change.** `brace_scale = [(1.000, 1.000), (0.985, 1.010), (0.970, 1.020),
+- **Bounds.** The 3 percent shorter and 2 percent wider written here first were a starting range, not a
+  limit: main asked for a stronger peak on 2026-12-09 and the chosen standard is 4.5 percent shorter and
+  3 percent wider. Past that it starts to read as a bounce or a squat, not a brace. If a row needs to read
+  stronger, the fix is the parameter, not more cells.
+- **One parameter to change.** `brace_scale = [(1.000, 1.000), (0.985, 1.010), (0.955, 1.030),
   (0.985, 1.010)]`. The amounts live there and nowhere else, so a judgement on how strong the brace should
   be costs one edit rather than a redraw.
 - **Output** 1600x1600 RGB, white ground, no alpha, same canvas as the base and as the rest of the library.

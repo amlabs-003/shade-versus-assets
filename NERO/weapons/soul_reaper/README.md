@@ -32,27 +32,39 @@ stops being a drawn row: one frame is drawn, and the other three cells are resam
 The base frame is `NERO/raws/soul_reaper/BLOCK/base/01_base_raw.png`, sha256
 `0e73cf5bdd8c8786ab4cc2f3311fb36484a028281adc3457e0aac61556c58165`, figure 1470 px on a 1600 canvas.
 The derivation is `NERO/tools/derive_held_row.py`, and the full parameter record, with that hash, is
-`NERO/manifests/drafts/soul_reaper_BLOCK_derived_params.json`.
+`NERO/manifests/drafts/soul_reaper_BLOCK_derived_params.json`. Re-running the tool on that frame with
+its defaults rebuilds these exact four cells.
 
-v01, the delivered row:
+The delivered row, `anim_soul_reaper_BLOCK_4x1024_v01.png`:
 
-    brace = [(1.000, 1.000), (0.985, 1.010), (0.970, 1.020), (0.985, 1.010)]
+    brace = [(1.000, 1.000), (0.985, 1.010), (0.955, 1.030), (0.985, 1.010)]
 
-That is 0, 1.5, 3.0 and 1.5 percent shorter and 0, 1, 2 and 1 percent wider. Vertical scale anchored on
-the sole line, horizontal on the figure's own centre, the figure never moved down the canvas: the drop
-is the compression. Cell 1 is the frame as drawn, cell 3 is the peak, cell 4 is on its way back, so the
-arc loops. Cells 804, 792, 780 and 792 px tall, 709, 716, 723 and 716 wide, sole at 968 in all four.
-The contact band's centroid moves 0.9 px across the row; its columns widen from 158..700 to 151..704 at
-the peak, which is the stance settling wider rather than a foot sliding. Instrument: hips 1.0 against
-27.1, legs 1.7 against 27.1, hips reversals 0 against 1, foot slide 7.7 against 13.0. All four pass.
-Main read the strip on 2026-12-09 and accepted it: the feet planted, half a pixel of contact drift, and
-the only thing that moves is the load.
+Vertical scale anchored on the sole line, horizontal on the figure's own centre, the figure never moved
+down the canvas: the drop is the compression. Cell 1 is the frame as drawn, cell 3 is the peak, cell 4 is
+on its way back, so the arc loops. Cells 804, 792, 768 and 792 px tall, 709, 716, 730 and 716 wide, sole
+at 968 in all four. This is the standard for BLOCK across the library, chosen by main on 2026-12-09 and
+written into `NERO/docs/BLOCK_DERIVATION.md` with the two strips that decided it.
 
-A stronger peak is rendered and awaiting his choice, at 0.955 and 1.030 (4.5 percent shorter, 3 percent
-wider): `anim_soul_reaper_BLOCK_4x1024_v02_candidate_peak045.png`, parameters in
-`NERO/manifests/drafts/soul_reaper_BLOCK_derived_params_peak045.json`. Cells 804, 786, 768 and 786 tall,
-709, 719, 730 wide, contact centroid spread 2.0 px, foot slide 11.8 against 13.0. It also passes, and it
-is closer to the slide limit, which is the cost of the wider stance.
+**Foot slide reads 17.2 px against a 13.0 px limit, and the feet are not moving.** The contact band's
+centroid runs 472.9, 472.0, 470.9 and 472.0 across the four cells, a 2.0 px spread, and what the measure
+sees is the band widening from columns 158..700 to 147..705 as the stance settles under the brace. That
+is the limitation `NERO/docs/MOTION_GATE.md` carries: one contact group per frame cannot separate a wider
+stance from a foot travelling. Recorded, not tuned, and not a near miss to be argued down: it is a number
+this measure cannot decide.
+
+The half cells are the one place the row could be smoother. At a 0.955 peak, half the peak would be
+0.9775 and 1.015 rather than the 0.985 and 1.010 delivered, and that version measures a foot slide of
+11.8 px against the same 13.0 limit. It was rendered and is not the delivered row, because 0.985 and
+1.010 are the values main named. One string changes it.
+
+Instrument on the delivered row: hips step 1.0 against 27.1, legs step 1.7 against 27.1, hips reversals
+0 against 1, all passing.
+
+The first render, at a 0.970 and 1.020 peak, is kept rather than deleted, at
+`anim_soul_reaper_BLOCK_4x1024_v01_peak0970_comparison.png`. It was accepted at the time and superseded
+within the hour when main put the two peaks side by side at full size: at 0.970 the head barely drops and
+the compression has to be pointed out. Its numbers were cells 804, 792, 780 and 792 px tall, contact
+centroid spread 0.9 px, foot slide 7.7 against 13.0, all four checks passing.
 
 Two rulings that hold for every held row, not just this one:
 
@@ -61,6 +73,6 @@ Two rulings that hold for every held row, not just this one:
   warp. Main ruled on 2026-12-09 that every cell of a delivered row must be a resample of the same
   pixels, so it is not delivered. `derive_held_row.py --ramped` reproduces it and is marked do not
   deliver.
-- **The numbers in `NERO/docs/BLOCK_DERIVATION.md` are a starting range, not a limit.** Main asked for a
-  stronger peak the same day. The tool's own bounds exist to stop a load that no longer reads as the
-  same drawing, and they are not a restatement of that document.
+- **The numbers in `NERO/docs/BLOCK_DERIVATION.md` were a starting range, not a limit.** Main asked for a
+  stronger peak the same day and chose it. The tool's own bounds exist to stop a load that no longer
+  reads as the same drawing, and they are not a restatement of that document.

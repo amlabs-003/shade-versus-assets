@@ -153,7 +153,7 @@ def remap(sub, drop_px, compress_px, widen_f, hip_f, ankle_f):
     return np.concatenate([np.clip(rgb, 0, 255), al], axis=2).astype(np.uint8)
 
 
-def remap_uniform(sub, total_px, widen_f):
+def remap_uniform(sub, s_v, s_h):
     """The same load as NERO/docs/BLOCK_DERIVATION.md specifies: one uniform scale per axis, applied to
     the whole layer, vertical anchored on the sole line and horizontal on the figure's centre.
 
@@ -162,8 +162,6 @@ def remap_uniform(sub, total_px, widen_f):
     planted boots outward: both move the contact group even though the sole never leaves the ground line.
     """
     h, w = sub.shape[:2]
-    s_v = (h - total_px) / float(h)
-    s_h = 1.0 + widen_f
     new_h = max(4, int(round(h * s_v)))
     new_w = max(4, int(round(w * s_h)))
     j = np.arange(new_h, dtype=np.float64)
@@ -198,6 +196,11 @@ def main():
     ap.add_argument("--anim", required=True)
     ap.add_argument("--base", required=True, help="the one drawn frame")
     ap.add_argument("--frames", type=int, default=4)
+    ap.add_argument("--brace", default="1.000:1.000,0.985:1.010,0.955:1.030,0.985:1.010",
+                    help="per-cell vertical:horizontal scale, the form the derivation document writes "
+                         "them in. The default is the standard main chose for BLOCK on 2026-12-09: the "
+                         "peak at 0.955 shorter and 1.030 wider, half-load cells at 0.985 and 1.010. "
+                         "Pass an empty string to drive the load from compress, drop, widen and arc")
     ap.add_argument("--compress", type=float, default=0.02)
     ap.add_argument("--drop", type=float, default=0.03)
     ap.add_argument("--widen", type=float, default=0.015)
@@ -232,6 +235,16 @@ def main():
     if a.compress + a.drop > MAX_TOTAL:
         raise SystemExit("refusing: compress %.4f plus drop %.4f is %.4f, past the %.2f total"
                          % (a.compress, a.drop, a.compress + a.drop, MAX_TOTAL))
+    brace = None
+    if a.brace:
+        brace = []
+        for part in a.brace.split(","):
+            v, _, hh = part.strip().partition(":")
+            brace.append((float(v), float(hh)))
+        if len(brace) != a.frames:
+            raise SystemExit("refusing: %d brace entries for %d cells" % (len(brace), a.frames))
+        if max(v for v, _ in brace) > 1.0 or min(v for v, _ in brace) <= 0:
+            raise SystemExit("refusing: brace vertical scales must be between 0 and 1")
     arc = [float(x) for x in a.arc.split(",")]
     if len(arc) != a.frames:
         raise SystemExit("refusing: %d arc values for %d cells" % (len(arc), a.frames))
@@ -264,13 +277,21 @@ def main():
     sheet = Image.new("RGBA", (FRAME * a.frames, FRAME), (0, 0, 0, 0))
     report = []
     for i, f in enumerate(arc):
-        drop_px = a.drop * H * f
-        comp_px = a.compress * H * f
-        wid = a.widen * f
+        if brace:
+            s_v, s_h = brace[i]
+            wid = s_h - 1.0
+            drop_px = a.drop * H * f
+            comp_px = a.compress * H * f
+        else:
+            drop_px = a.drop * H * f
+            comp_px = a.compress * H * f
+            wid = a.widen * f
+            s_v = (H - (drop_px + comp_px)) / float(H)
+            s_h = 1.0 + wid
         if a.ramped:
             cell = remap(sub, drop_px, comp_px, wid, a.hip_fraction, a.ankle_fraction)
         else:
-            cell = remap_uniform(sub, drop_px + comp_px, wid)
+            cell = remap_uniform(sub, s_v, s_h)
         cim = Image.fromarray(cell)
         w = max(1, int(round(cim.width * scale)))
         h = max(1, int(round(cim.height * scale)))
@@ -284,7 +305,7 @@ def main():
         left = FRAME // 2 - w // 2
         top = BASELINE - h + 1
         sheet.paste(cim, (FRAME * i + left, top), cim)
-        report.append({"cell": i + 1, "arc": f,
+        report.append({"cell": i + 1, "arc": f, "brace": [round(s_v, 4), round(s_h, 4)],
                        "drop_px": round(drop_px, 2), "compress_px": round(comp_px, 2),
                        "widen_fraction": round(wid, 4),
                        "drop_out_px": round(drop_px * scale, 2),
@@ -297,6 +318,7 @@ def main():
               "method": ("three-segment vertical with the foot carried through, ramped widening "
                          "(RULED OUT by main 2026-12-09, do not deliver)" if a.ramped
                          else "uniform whole-layer scale per BLOCK_DERIVATION.md"),
+              "brace": brace,
               "params": {"compress": a.compress, "drop": a.drop, "widen": a.widen,
                          "arc": arc, "hip_fraction": a.hip_fraction,
                          "ankle_fraction": a.ankle_fraction},
