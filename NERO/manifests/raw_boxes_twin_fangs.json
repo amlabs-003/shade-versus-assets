@@ -2,7 +2,7 @@
  "family": "twin_fangs",
  "what": "raw content boxes (figure plus weapon, every pixel of the drawn render), one entry per drawn frame, for the family-scale rule foundation owns",
  "coordinate_system": "raw render pixels, origin top left, x right, y down; every raw is 1254x1254",
- "measured_by": "task agent, 2026-12-09, from the raw renders kept in NERO/weapons/<family>/raw/",
+ "measured_by": "task agent, 2026-12-09, re-measured in one pass from the raw renders under NERO/weapons/twin_fangs/raw/ at the stated convention",
  "note": "the content box is for fitting the cell. It is dominated by the weapon's angle, so it is NOT a measure of character size; the figure's own extent (head band top to legs band bottom) is a separate number.",
  "rows": [
   {
@@ -16,14 +16,14 @@
       1254
      ],
      "bbox": [
-      149,
+      146,
       107,
-      1088,
+      1090,
       1146
      ],
-     "w": 940,
-     "h": 1040,
-     "route": "source_alpha",
+     "w": 944,
+     "h": 1039,
+     "route": "alpha_key",
      "raw_sha256": "886ad7053567bfd66a8776f7205b16ab39d634245607e4be727198e4bc233ce1"
     },
     {
@@ -34,14 +34,14 @@
       1254
      ],
      "bbox": [
-      127,
-      172,
-      1061,
-      1114
+      125,
+      170,
+      1062,
+      1116
      ],
-     "w": 935,
-     "h": 943,
-     "route": "source_alpha",
+     "w": 937,
+     "h": 946,
+     "route": "alpha_key",
      "raw_sha256": "ee0f0b6d11f4c2cf9ec5a4521b674b4256ded0a79b96451ca589256ef69d5701"
     },
     {
@@ -53,13 +53,13 @@
      ],
      "bbox": [
       145,
-      121,
-      1109,
+      120,
+      1111,
       1126
      ],
-     "w": 965,
+     "w": 966,
      "h": 1006,
-     "route": "source_alpha",
+     "route": "alpha_key",
      "raw_sha256": "e52901a825a396f6934d1cdddc4936cff2334933839a7e057bbed6f88b5eb2e6"
     },
     {
@@ -75,9 +75,9 @@
       1160,
       1115
      ],
-     "w": 999,
-     "h": 894,
-     "route": "white_composited",
+     "w": 998,
+     "h": 893,
+     "route": "alpha_key",
      "raw_sha256": "e1ab104af6cc238f5e2859d5bafecf96776efc4a2fa1ef085a76849da4f274d9"
     },
     {
@@ -88,14 +88,14 @@
       1254
      ],
      "bbox": [
-      135,
-      165,
-      1079,
-      1119
+      134,
+      163,
+      1080,
+      1120
      ],
-     "w": 945,
-     "h": 955,
-     "route": "source_alpha",
+     "w": 946,
+     "h": 957,
+     "route": "alpha_key",
      "raw_sha256": "614b42a9c3701485f0839c15024ae053d37459da4205e2867a968cacd0ef4553"
     },
     {
@@ -106,14 +106,14 @@
       1254
      ],
      "bbox": [
-      66,
+      64,
       141,
-      1151,
-      1151
+      1155,
+      1153
      ],
-     "w": 1086,
-     "h": 1011,
-     "route": "source_alpha",
+     "w": 1091,
+     "h": 1012,
+     "route": "alpha_key",
      "raw_sha256": "e1c72942df189c72a7273ed0dbf0578db9d2d765977a259526cd8c9eb83f626e"
     },
     {
@@ -124,14 +124,14 @@
       1254
      ],
      "bbox": [
-      110,
-      51,
-      1124,
-      1170
+      108,
+      50,
+      1125,
+      1171
      ],
-     "w": 1015,
-     "h": 1120,
-     "route": "source_alpha",
+     "w": 1017,
+     "h": 1121,
+     "route": "alpha_key",
      "raw_sha256": "fd1435834b423026e6870fec33fb549d3f82d654466f5bb82b53b49d92f9729f"
     },
     {
@@ -142,17 +142,18 @@
       1254
      ],
      "bbox": [
-      92,
-      158,
-      1206,
+      91,
+      157,
+      1208,
       1142
      ],
-     "w": 1115,
+     "w": 1117,
      "h": 985,
-     "route": "source_alpha",
+     "route": "alpha_key",
      "raw_sha256": "a241f7a7ce4bdc413cf3c54a737641d813a1766b58c8ce18e3e932f68f72a680"
     }
    ]
   }
- ]
+ ],
+ "box_convention": "alpha > 8 (i.e. alpha >= 9 of 255) on the render after frameops.key_auto; bbox = [min_x, min_y, max_x, max_y] of the qualifying pixels, both edges inclusive, in raw pixels; a pixel at alpha 8 or below never counts. w and h are max-min on that box."
 }
