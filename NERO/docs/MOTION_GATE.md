@@ -934,3 +934,31 @@ names the 2026-12-08 delivery at the same sheet path. The old line is kept, and 
 reader cannot take the delivery as the current state of the row. One open question is recorded there: the
 delivered v01 peak is 0.970 / 1.020 and the 0.955 / 1.030 peak is a candidate rendered beside it and awaiting
 the main agent's choice.
+
+
+## 2026-12-09 06:34 - soul_reaper BLOCK final: the 0.955 peak is delivered, and the 06:30 numbers are superseded
+
+The 06:30 section above carries the numbers of the 0.970 first attempt (hips 1.0, legs 1.7, slide 7.7). That
+render was superseded within the same session, and the delivered row is the 0.955 peak. Final figures, from
+the drawing lane's commit 489b9e39 and the parameter record it names:
+
+    delivered brace   cell 1 1.000; cells 2 and 4 at 0.9775 and 1.015; cell 3 at 0.955 and 1.030
+    cells             804, 786, 768, 786 px tall; 709, 719, 730, 719 px wide; sole at 968 in all four
+    contact centroid  472.9, 472.2, 470.9, 472.2, a spread of 2.0 px
+    instrument        hips step 1.4 px against 27.1; legs step 2.1 against 27.1; hips reversals 0 against 1;
+                      foot slide 11.8 px against 13.0, per-step 10.9, 11.8, 11.8
+
+The basis was the main agent's choice on the full-size comparison of the two peaks: at 0.970 the head barely
+drops and the compression has to be pointed out. His earlier figures for the half cells did not halve the peak,
+the drawing lane caught it and rendered the smoother version, and the peak question is closed.
+
+THE SLIDE NUMBER CARRIES A QUALIFIER AND THE QUALIFIER TRAVELS WITH IT. The 13.0 px limit is not this row's own
+foot: the instrument borrowed it from the family median foot length of 52 px because both boots touch in every
+cell, so the row has no single-contact frame to measure a foot on. The 11.8 is a pass against a borrowed limit,
+and the contact centroid moving 2.0 px says the feet are not travelling. Recorded, not tuned.
+
+Both superseded renders are kept and named so the values stay traceable rather than gone:
+- NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_peak0970_comparison.png (brace 1.000, 0.985:1.010, 0.970:1.020, 0.985:1.010; cells 804, 792, 780, 792; slide 7.7)
+- NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_half0985_comparison.png (brace 1.000, 0.985:1.010, 0.955:1.030, 0.985:1.010; cells 804, 792, 768, 792; slide 17.2, over the limit)
+The parameter record at NERO/manifests/drafts/soul_reaper_BLOCK_derived_params.json carries the base frame's
+sha256, the delivered brace, both comparisons and the slide note.
