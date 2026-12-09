@@ -33,5 +33,6 @@
   "measured": "body mask crown to sole 805 px, body bottom on the 968 baseline, figure centred at 512",
   "note": "matches stance_manifest doom_axe target_figure_height 804 and the shadow_blade master placement rule"
  },
- "prompt_thread": "https://www.meta.ai/prompt/6978070d-9193-4a85-9670-bc1112396228"
+ "prompt_thread": "https://www.meta.ai/prompt/6978070d-9193-4a85-9670-bc1112396228",
+ "size_limit": "At 64 px tall the crescent merges into the chest and the figure reads as unarmed. That is fine as long as the packs are delivered and shown at frame size, and it is not fine if anything ever publishes these as thumbnails. At 96 and 128 px tall it reads clearly: the bright steel edge and the gold cracks separate the axe from the armour and nothing is occluded."
 }
