@@ -359,10 +359,15 @@ Two rules that came out of this list:
    that examined nothing must never return the same answer as a check that examined everything and was satisfied.
    `weapon_gate` looked for `*x1024_v01.png`, found nothing on a 1536 tree, and said nothing; its silence read as a
    pass. The cell is now read off the sheet itself, and a sheet's height is its cell.
-2. **A cell never goes into a filename.** A number in a name goes stale silently and takes every reader of that name
-   with it. New sheets are `anim_<family>_<anim>_<frames>x_v01.png`: frame count stays, cell does not appear. The
-   cell lives in the provenance and the manifest, where it is read rather than matched. The delivered `x1024` names
-   stay as they are, because they record what was delivered at a 1024 cell.
+2. **A cell never goes into a delivered sheet's filename, except where the cell is the record.** A number in a name
+   goes stale silently and takes every reader of that name with it. New sheets are
+   `anim_<family>_<anim>_<frames>x_v01.png`: frame count stays, cell does not appear. The cell lives in the provenance
+   and the manifest, where it is read rather than matched. The delivered `x1024` names stay as they are, because they
+   record what was delivered at a 1024 cell. **This rule is scoped to the delivered `anim_` sheets**, where a cell in
+   the name went stale the moment the cell moved. The pipeline's rows are `row_<ANIM>_<n>x1536.png` and their cell is
+   deliberate: it records which build composed the row, and it is the only thing that tells a pre-rebuild row from a
+   rebuilt one, which is why the six marked sheets could not simply drop it when the marker was added. A row's cell is
+   confirmed against the sheet's own height, so the name can be read at a glance but the pixels decide.
 
 The proof travels with the change: any commit that touches a gate runs `gate_self_test.py` and pastes its output into
 the commit message. Cases proved once and then edited leave the gate a formality again, and the commit message is the
