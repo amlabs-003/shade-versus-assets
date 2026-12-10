@@ -4,7 +4,7 @@
   "master": "NERO/weapons/doom_axe/master_doom_axe.png",
   "master_sha256": "a434a4ec2e527616d4bf05380714eaadb4092c2e1a74cd9b362aed7edc98e311",
   "declared_point_px": [
-    376,
+    376.5,
     680
   ],
   "declared_by": "NERO foundation lane",
@@ -22,5 +22,18 @@
     ],
     "can_fail": true
   },
-  "status": "declared"
+  "status": "declared",
+  "axis_measurement": {
+    "method": "the shaft's two edges taken as the median left and right edge of the run containing the declared x, over 121 rows from y-60 to y+60, then the midpoint. The axis is measured because the declared point is the pivot the whole row rotates about: a pivot off the shaft's axis makes the weapon orbit rather than turn in place.",
+    "left_edge_px": 365.0,
+    "right_edge_px": 388.0,
+    "centre_px": 376.5,
+    "width_px": 24.0,
+    "rows": 121,
+    "previous_point_px": [
+      376,
+      680
+    ],
+    "note": "re-declared on the measured centre line; the previous point was [376, 680], 0.5 px off the axis"
+  }
 }

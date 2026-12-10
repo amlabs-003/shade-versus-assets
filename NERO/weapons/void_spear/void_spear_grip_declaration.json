@@ -4,7 +4,7 @@
   "master": "NERO/weapons/void_spear/master_void_spear.png",
   "master_sha256": "494ef0b543bb5d30801cbeb5710a9baf812d54b469155c1bc8f7881ae7deb6f2",
   "declared_point_px": [
-    196,
+    197.0,
     660
   ],
   "declared_by": "NERO foundation lane",
@@ -22,5 +22,18 @@
     ],
     "can_fail": true
   },
-  "status": "declared"
+  "status": "declared",
+  "axis_measurement": {
+    "method": "the shaft's two edges taken as the median left and right edge of the run containing the declared x, over 121 rows from y-60 to y+60, then the midpoint. The axis is measured because the declared point is the pivot the whole row rotates about: a pivot off the shaft's axis makes the weapon orbit rather than turn in place.",
+    "left_edge_px": 184.0,
+    "right_edge_px": 210.0,
+    "centre_px": 197.0,
+    "width_px": 27.0,
+    "rows": 121,
+    "previous_point_px": [
+      196,
+      660
+    ],
+    "note": "re-declared on the measured centre line; the previous point was [196, 660], 1.0 px off the axis. The thorn vine crosses the shaft at this height and pulls the right edge out, so the run reads 27.0 px where the bare shaft is narrower; the point is on the shaft's measured centre, not on the vine"
+  }
 }

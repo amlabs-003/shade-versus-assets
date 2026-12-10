@@ -4,7 +4,7 @@
   "master": "NERO/weapons/soul_reaper/master_soul_reaper.png",
   "master_sha256": "4b423127fd5e70343652efff578c93cf9e0c2d21f16497528b0e69ed84dff7e6",
   "declared_point_px": [
-    347,
+    344.5,
     700
   ],
   "declared_by": "NERO foundation lane",
@@ -22,5 +22,18 @@
     ],
     "can_fail": true
   },
-  "status": "declared"
+  "status": "declared",
+  "axis_measurement": {
+    "method": "the shaft's two edges taken as the median left and right edge of the run containing the declared x, over 121 rows from y-60 to y+60, then the midpoint. The axis is measured because the declared point is the pivot the whole row rotates about: a pivot off the shaft's axis makes the weapon orbit rather than turn in place.",
+    "left_edge_px": 329.0,
+    "right_edge_px": 360.0,
+    "centre_px": 344.5,
+    "width_px": 32.0,
+    "rows": 121,
+    "previous_point_px": [
+      347,
+      700
+    ],
+    "note": "re-declared on the measured centre line; the previous point was [347, 700], 2.5 px off the axis"
+  }
 }

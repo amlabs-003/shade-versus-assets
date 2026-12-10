@@ -8,17 +8,25 @@
   "declared_by": null,
   "declared_at": null,
   "evidence_crop": "NERO/weapons/twin_fangs/twin_fangs_grip_crop.png",
-  "evidence_note": "two candidate hilts marked A and B; which blade is in the hand is the user's decision",
+  "evidence_note": "the master at 1.3x with both grips circled in cyan and labelled: A on the upper right blade's wrapped gold grip between the bird's head and the guard, B on the lower left blade's wrapped gold grip between the guard and the bird's head.",
   "candidates_px": [
     [
-      300,
-      180
+      517,
+      200
     ],
     [
-      85,
-      780
+      197,
+      800
     ]
   ],
   "blocked_on": "the weapon is a pair. Which blade the character holds is a design decision, not a measurement, so no default is built.",
-  "check": null
+  "check": null,
+  "component_check": {
+    "note": "the declaration check was run on this pair and found two components of 123,172 px and 123,216 px, i.e. the same weapon twice, so it refuses the second blade as a floating ornament. That is the check arriving at 'this is a pair' on its own rather than being told.",
+    "sizes_px": [
+      123172,
+      123216
+    ],
+    "other_components": 2
+  }
 }
