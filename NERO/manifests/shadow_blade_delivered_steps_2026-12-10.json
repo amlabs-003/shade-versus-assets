@@ -1,0 +1,23 @@
+{
+  "_what": "The two steps of the delivered shadow_blade ladder measured both ways, after the draw lane delivered t1, t2 and t3 from the restamped text.",
+  "_rule": "Differing ink (silhouette_step.py, bar 0.20) is the gate. tier_step_ink.py is a diagnostic: the share of the weapon's ink carrying its own glow hue. The instrument gates and the eye decides.",
+  "delivered": {
+    "t1": {"file": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v07.png", "stamp": "22026a40bd79"},
+    "t2": {"file": "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v05.png", "stamp": "40a40744e702"},
+    "t3": {"file": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v08.png", "stamp": "27af09ae6418"}
+  },
+  "gate_silhouette_step": {
+    "t1_to_t2": {"differing_ink": 0.2846, "bar": 0.20, "reads": true, "envelope_long_axis_px": 0},
+    "t2_to_t3": {"differing_ink": 0.3107, "bar": 0.20, "reads": true, "envelope_long_axis_px": -81}
+  },
+  "diagnostic_tier_step_ink": {
+    "lit_share_pct": {"t1": 5.1, "t2": 13.9, "t3": 16.7},
+    "steps_points": {"t1_to_t2": 8.9, "t2_to_t3": 2.7}
+  },
+  "what_the_numbers_say": [
+    "The gate passes both steps and the eye rejected the second one, which is exactly main's caveat: differing ink across two generations carries redraw noise, and a passing number is not proof that a pair reads.",
+    "The delivered t3 envelope is 81 px shorter along the long axis than t2's, -8.32%. The growth ruling says the top tier is free to grow past the master's extent and the fit sits slightly under the blade share rather than normalizing the growth away. A top tier delivered 8 percent shorter than the middle tier is the opposite of that, and it is a fit-side fact rather than a text fact.",
+    "On the hue-aware diagnostic the first step is +8.9 points and the second +2.7. The 20-point bar belongs to the top tier's differing ink, not to this diagnostic, so these are descriptions and not verdicts."
+  ],
+  "next": "the t3 redraw from 9fe115e8d235 is measured on both instruments when it lands; the fit must be checked for the long-axis growth before the pair is read."
+}

@@ -7,11 +7,20 @@ between the two tiers, not just its brightness. A pair whose differing ink is a 
 luminance steps up." His reason is the one the user gave twice in five words: if he cannot see it, it is not there.
 
 STATUS: A DIAGNOSTIC, NOT THE BAR (main, 02:57). The gate is differing ink, `silhouette_step.py` at 20 points. This
-instrument reads the share of ink carrying light, and its threshold is a luminance of 160 taken from twin_fangs' bright
-palette: on shadow_blade, a dark-red family, the same threshold reports 2 to 4 percent lit and cannot tell a lit flat
-from a dark one. A per-family threshold adjusted after the fact would be an instrument that agrees with whoever holds
-it, so the number stays a description until the measure is hue-aware: the lit test should read each family's own glow
-hue and its own palette's range, not an absolute luminance. Until then, quote it as a diagnostic and never as a verdict.
+instrument reads the share of ink carrying light, and it is a description of a step rather than a verdict on it.
+
+It is now hue-aware, which it was not when the ruling was made. The first version counted a pixel as lit on an absolute
+luminance of 160, a number taken from twin_fangs' bright palette: on shadow_blade, a dark-red family, it reported 2 to 4
+percent lit and could not tell a lit flat from a dark one, and a per-family threshold adjusted after the fact would be
+an instrument that agrees with whoever holds it. The lit test now reads the family's own declared glow hue, requires
+colour as well as brightness, and measures value against the frame's own range. It reproduces all three known answers
+and separates them wider than the absolute version did: twin_fangs tier 2 to tier 3 reads +0.5 points against +5.5
+before, and tier 1 to tier 2 reads +52.9. shadow_blade now reads 5.1 / 13.9 / 16.7 percent across the delivered set
+instead of 2 to 4.
+
+What it still cannot do: a family whose unlit material shares its glow hue reads a non-zero floor. twin_fangs' unlit
+tier 1 reads 20.9 percent because charcoal-ember is an orange material, so the number is a step between two frames and
+never an absolute claim that a frame is lit.
 
 WHAT THIS MEASURES, AND WHAT IT REFUSES TO MEASURE
 The first reading of "share of ink that differs" was a pixelwise comparison of the two frames: pixels whose luminance
@@ -73,22 +82,81 @@ RECORDED_BRIGHT = ("NERO/manifests/tier_identity_twin_fangs_redraw_set_2026-12-1
                    {"t1": 0.0647, "t2": 0.4472, "t3": 0.5022})
 
 
+# The hue-aware test, which is the one this instrument was told to grow: a pixel carries the weapon's light when it is
+# the weapon's own glow hue, has colour rather than only brightness, and sits high in the frame's own value range. The
+# colour test is what an absolute luminance cannot do - a dark-red flat is a lit surface with a low value, and a dark
+# blade with bright grey lines on it is unlit with a high one.
+HUE_DEG = {"red": 0, "crimson": 350, "orange": 25, "amber": 40, "yellow": 55, "green": 120, "teal": 180, "cyan": 190,
+           "blue": 220, "violet": 275, "purple": 285, "pink": 330, "white": None}
+HUE_TOL = 35
+CHROMA_MIN = 0.30
+VALUE_REL = 0.45
+
+
+def hsv(path):
+    a = np.asarray(Image.open(path).convert("RGBA")).astype(np.float32) / 255.0
+    r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    mx = a[:, :, :3].max(axis=2)
+    mn = a[:, :, :3].min(axis=2)
+    d = mx - mn
+    sat = np.where(mx > 0, d / np.maximum(mx, 1e-6), 0.0)
+    hue = np.zeros_like(mx)
+    m = (mx == r) & (d > 0); hue[m] = ((g - b)[m] / d[m]) % 6
+    m = (mx == g) & (d > 0); hue[m] = ((b - r)[m] / d[m]) + 2
+    m = (mx == b) & (d > 0); hue[m] = ((r - g)[m] / d[m]) + 4
+    return a[:, :, 3] * 255.0, hue * 60.0, sat, mx
+
+
+def glow_hue(fam):
+    """The family's declared glow, read for its hue name. Refuses rather than defaulting: a family with no declared hue
+    would silently be measured against red."""
+    import weapon_model as W
+    words = [w.strip(",") for w in str(W.glow(fam)).lower().replace(";", " ").split()]
+    for w in words:
+        if w in HUE_DEG:
+            return w
+    raise SystemExit("tier_step_ink: no hue name in %r's declared glow (%r)" % (fam, W.glow(fam)))
+
+
 def luminance(path):
     a = np.asarray(Image.open(path).convert("RGBA")).astype(np.float32)
     return a[:, :, 3], 0.2126 * a[:, :, 0] + 0.7152 * a[:, :, 1] + 0.0722 * a[:, :, 2]
 
 
-def lit_share(path):
+def lit_share_absolute(path):
+    """The first definition: an absolute luminance threshold. Kept only because the recorded bright_fraction values were
+    measured this way, so it is the check on the threshold and not a reading of a dark palette."""
     alpha, lum = luminance(path)
     ink = alpha >= ALPHA_MIN
     return 100.0 * float(((lum >= LIT_MIN) & ink).sum()) / max(int(ink.sum()), 1)
+
+
+def lit_share(path, fam):
+    """Hue-aware: the share of the weapon's ink carrying the weapon's own light."""
+    alpha, hue, sat, val = hsv(path)
+    ink = alpha >= ALPHA_MIN
+    if not ink.any():
+        return 0.0
+    target = HUE_DEG[glow_hue(fam)]
+    if target is None:
+        p99 = float(np.percentile(val[ink], 99))
+        lit = ink & (sat < CHROMA_MIN) & (val >= 0.6 * p99)
+    else:
+        dist = np.abs((hue - target + 180.0) % 360.0 - 180.0)
+        p99 = float(np.percentile(val[ink], 99))
+        lit = ink & (dist <= HUE_TOL) & (sat >= CHROMA_MIN) & (val >= VALUE_REL * p99)
+    return 100.0 * float(lit.sum()) / max(int(ink.sum()), 1)
 
 
 def delivered_pairs():
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, SETS))):
         d = json.load(open(f))
-        by = {s["tier"]: s["path"] for s in d.get("sprites", [])}
+        # Two record shapes in the tree: the draw lane writes "sprites" with a path, and the newer set writes "tiers"
+        # with a file. A reader that knew only one shape silently dropped a family from the table, which is the kind of
+        # gap that makes a measure look like it passed.
+        rows = d.get("sprites") or d.get("tiers") or []
+        by = {s["tier"]: (s.get("path") or s.get("file")) for s in rows}
         for lo, hi in (("t1", "t2"), ("t2", "t3")):
             if lo in by and hi in by:
                 out.append((d.get("family", "?"), lo, hi, by[lo], by[hi]))
@@ -97,19 +165,19 @@ def delivered_pairs():
 
 def main():
     bad = 0
-    print("threshold check: shares at LIT_MIN=%d against the recorded bright_fraction" % LIT_MIN)
+    print("threshold check (absolute definition): shares at LIT_MIN=%d against the recorded bright_fraction" % LIT_MIN)
     path, recorded = RECORDED_BRIGHT
     d = json.load(open(os.path.join(ROOT, path)))
     by = {s["tier"]: s["path"] for s in d["sprites"]}
     for t, want in sorted(recorded.items()):
-        got = lit_share(os.path.join(ROOT, by[t])) / 100.0
+        got = lit_share_absolute(os.path.join(ROOT, by[t])) / 100.0
         ok = abs(got - want) <= 0.0006
         print("  %-3s computed %.4f  recorded %.4f  %s" % (t, got, want, "reproduces" if ok else "DISAGREES"))
         bad += 0 if ok else 1
 
-    print("\nknown answers")
+    print("\nknown answers, read hue-aware (the share of the weapon's ink carrying its own glow hue)")
     for label, fam, lo, hi, want, why in KNOWN:
-        step = lit_share(os.path.join(ROOT, hi)) - lit_share(os.path.join(ROOT, lo))
+        step = lit_share(os.path.join(ROOT, hi), fam) - lit_share(os.path.join(ROOT, lo), fam)
         got = step >= BAR_POINTS
         print("  %-22s step %+6.1f points  reads %-4s recorded %-4s  %s"
               % (label, step, "pass" if got else "fail", "pass" if want else "fail",
@@ -122,7 +190,7 @@ def main():
     print("\nevery delivered pair in the tree, bar %.0f points" % BAR_POINTS)
     print("%-13s %-6s %-8s %-8s %s" % ("family", "step", "lower", "upper", "step in points"))
     for fam, lo, hi, plo, phi in delivered_pairs():
-        a, b = lit_share(os.path.join(ROOT, plo)), lit_share(os.path.join(ROOT, phi))
+        a, b = lit_share(os.path.join(ROOT, plo), fam), lit_share(os.path.join(ROOT, phi), fam)
         print("%-13s %-6s %7.1f%% %7.1f%%  %+6.1f  %s" % (fam, lo + "->" + hi, a, b, b - a,
                                                           "reads" if b - a >= BAR_POINTS else "small patch"))
     print("\nA measure of the delivered frames, not of the drawing's intent: the sentence that asks for the change is")

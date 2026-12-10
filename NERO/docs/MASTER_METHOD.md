@@ -62,10 +62,12 @@ of "outline" (outside, past, beyond, clear of) rather than a list of the shapes 
 answers in both directions: a test that says yes to everything is no test.
 
 **Which measure is the bar, and which is a diagnostic (main, 02:57).** Differing ink is the bar: `silhouette_step.py`
-at 20 points is what a pair must clear. `tier_step_ink.py` is a diagnostic until it is hue-aware, and it is not the
-gate: its threshold is a luminance of 160 read off twin_fangs' bright palette, which cannot rule on a dark-red family
-like shadow_blade, and a per-family threshold adjusted after the fact is an instrument that agrees with whoever holds
-it. The lit-share number stays useful for describing a step and for noticing a flat one; it does not decide.
+at 20 points is what a pair must clear. `tier_step_ink.py` is a diagnostic and not the
+gate: its first threshold was a luminance of 160 read off twin_fangs' bright palette, which could not rule on a
+dark-red family like shadow_blade, and a per-family threshold adjusted after the fact is an instrument that agrees
+with whoever holds it. It is now hue-aware - the family's declared glow hue, colour as well as brightness, value
+against the frame's own range - and it reproduces all three known answers, but the number still describes a step and
+does not decide one.
 
 **A passing number is not proof that a ladder reads (main, 02:57, on the draw lane's caveat).** Differing ink across
 two separate generations includes redraw noise, not only change: the same pair that was judged unreadable has been
