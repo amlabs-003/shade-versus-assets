@@ -126,7 +126,14 @@ def check_row(png, side_path, perturb=None, map_variant="fixed"):
         else:
             sc = scale
         r = rebuild(srcA, grip, sc, ang, h, CW, CH, map_variant)
-        d = deliv[:, i * CW:(i + 1) * CW, 3] > 0
+        # THE ROW'S INK IS READ AT THE SAME THRESHOLD AS THE REBUILD AND THE CEILING. It used to be read at alpha > 0
+        # while both of those were read at ALPHA_INK, so the row's anti-aliased edge counted as ink that the rebuild was
+        # accused of missing. On shadow_blade, 97.3 percent of the pixels the row had and the rebuild lacked were below
+        # 24 (median 5, p90 16), a soft edge of 1,762 px on a long thin blade, and the asymmetry cost it 2.8 points: DEATH
+        # read 0.9188 against a ceiling of 0.9470. At a common threshold it reads 0.9478 against the same ceiling. The
+        # threshold is not the measure's to choose per side: ink means alpha >= ALPHA_INK everywhere, which is also the
+        # composer's own component threshold.
+        d = deliv[:, i * CW:(i + 1) * CW, 3] >= ALPHA_INK
         u = (r | d).sum()
         ious.append(float((r & d).sum() / u) if u else 0.0)
         # the same frame, rebuilt the way the composer builds one, read back by this measure: the row's own ceiling

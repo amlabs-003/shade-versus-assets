@@ -1380,3 +1380,26 @@ What this changed here: twin_fangs had 24 of its 26 rows failing head length and
 with all 26 passing. doom_axe WALK read IoU 0.202, area 0.28, window length -21.9 percent and across -50.9 percent
 through the same fallback, which is not a measurement of anything. The lane's tree-wide sweep after this lands is the
 authoritative count; this entry is the rule, not the number.
+
+## The row's ink is read at the same threshold as the rebuild and the ceiling
+
+shadow_blade sat 2.8 points below its own ceiling on DEATH, 0.9051 at the family minimum against 0.9332, and it did not
+move under translation. It was not the row. `check_row` read the delivered row's ink at alpha > 0 while the independent
+rebuild and the ceiling were both read at ALPHA_INK, the composer's own component threshold of 24. The row's
+anti-aliased edge therefore counted as ink the rebuild was accused of not drawing.
+
+Measured on shadow_blade IDLE frame 1: of the 1,762 pixels the row has and the rebuild lacks, 97.3 percent are below
+alpha 24, median 5 and p90 16, and only 47 pixels are at or above it. The row's soft edge is 6.19 percent of its ink,
+the largest share of the five families (void_spear 2.78, soul_reaper 2.73, doom_axe 1.14, twin_fangs 1.17), and it is
+the same 6.19 percent in two different cell sizes, 320x832 and 832x832, so it tracks the sprite's edge and not the cell.
+That is why one family carried the whole error and the other four did not.
+
+At a common threshold, DEATH reads 0.9478 against its ceiling of 0.9470 and IDLE 0.9627 against 0.9612, and every family
+sits within 0.0014 of its own ceiling. The sweep over all 78 rows reads 78 pass with the gap between -0.0001 and +0.0029.
+
+The measure still fails what it must, on the same row: the wrong hand's carry reads 0.0508, a grip 3 px off reads
+0.7978, a scale 1 percent off reads 0.9284, against a correct row at 0.9638 and a ceiling of 0.9612.
+
+The rule this adds to the ones above it: a comparison that reads its two sides under different definitions is measuring
+its own asymmetry. Ink means alpha >= ALPHA_INK on every side of every comparison, or the number is not about the
+drawing.
