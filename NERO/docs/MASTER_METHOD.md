@@ -1958,3 +1958,18 @@ way that mattered, because none of its measures asked which hand was holding the
 So a green gate is evidence about the questions that were asked and nothing more. When a row is wrong in a way no measure
 covers, the answer is a new measure or a new shape for the row, never a lower voice in the report: the row that is wrong
 and green is the one that ships.
+
+## A sweep that under-reports is worse than no sweep
+
+The gate's row lookup globbed `NERO/weapons/<family>/*/rows`, which matches a tier directory and nothing else.
+shadow_blade keeps its rows in `t3/rows` and was found; void_spear, soul_reaper and doom_axe keep theirs in
+`weapons/<family>/rows` and were never seen, so for three of the four families the gate fell through to the draw lane's
+1024 anim sheet and reported on that instead. Nothing in the output said so. A gate that cannot find its input does not
+measure it wrongly: it measures something else and prints a number.
+
+The same shape of mistake is a sweep that counts 39 rows where the tree holds 52, because the glob that found
+shadow_blade's rows did not recurse and the flat families were silently absent from the total.
+
+A glob is a claim about a directory layout, and the layout has to be read off the tree rather than assumed from the one
+family that was looked at first. Two rules follow. Name every layout a path can take, and print the count the sweep found
+next to the count it expected, so a short sweep is visible as a short sweep rather than as a clean result.

@@ -263,7 +263,12 @@ def main():
     cases.append(("weapon_gate", "the same row against its own consensus", "a frame that jumped is named by ratio",
                   any((f.get("haft_width_vs_row") or 1) > 2.0 for f in r_sb["per_frame"]),
                   max((f.get("haft_width_vs_row") or 0) for f in r_sb["per_frame"])))
-    r_sr = WG.run("soul_reaper", "ATTACK_2")
+    # the fixture is named explicitly: this case is about a sheet whose provenance names no sprite, and the
+    # default now lands on the pipeline's rows, whose sidecars do name one. The property under test is the
+    # refusal, not which directory the default happens to land in - the same reason the case below names its
+    # sheet explicitly.
+    sr_sheet = sorted(glob.glob(os.path.join(N, "anim", "soul_reaper", "anim_soul_reaper_ATTACK_2_*_v01.png")))
+    r_sr = WG.run("soul_reaper", "ATTACK_2", sr_sheet[-1] if sr_sheet else None)
     ref2 = r_sr.get("haft_reference") or {}
     cases.append(("weapon_gate", "a row whose provenance names no sprite", "says it is not checked, not frame 1",
                   ref2.get("expected") is None and bool(ref2.get("note")), (ref2.get("note") or "")[:40]))

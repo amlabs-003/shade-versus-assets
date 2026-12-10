@@ -71,6 +71,60 @@ def load_declaration(family):
     return d, master
 
 
+def resolve_hand(dec, hand_name, family):
+    """(grip, carry, hand record) for the hand this row is composed for.
+
+    A family that declares no hands keeps its single declared point and its own carry, and asking for a hand on such a
+    family is refused rather than ignored: a row silently built for the wrong hand is the failure this option exists to
+    stop. A family that declares hands requires one to be named, because choosing a hand for it is a design decision
+    and not a default.
+    """
+    hands = dec.get("hands")
+    if not hands:
+        if hand_name:
+            raise SystemExit("%s declares no hands, so --hand %s has nothing to select" % (family, hand_name))
+        return (tuple(float(v) for v in dec["declared_point_px"]), int(dec.get("sprite_carry_deg", 0)), None)
+    if not hand_name:
+        raise SystemExit("%s declares %d hands (%s): name one with --hand, because a default hand is a design decision"
+                         % (family, len(hands), ", ".join(h.get("hand", "?") for h in hands)))
+    for h in hands:
+        if h.get("hand") == hand_name:
+            return (tuple(float(v) for v in h["declared_point_px"]), int(h.get("sprite_carry_deg", 0)), h)
+    raise SystemExit("%s declares no hand called %s (it has %s)"
+                     % (family, hand_name, ", ".join(h.get("hand", "?") for h in hands)))
+
+
+def component_at(a, point):
+    """The connected component of the master's ink that contains `point`, as a boolean mask.
+
+    A master may hold more than one object - twin_fangs holds one dagger drawn twice - and the declared grip is what
+    says which object a row is composed from. Growing a seed through the ink is what makes that a declaration rather
+    than a guess, and it refuses when the declared point is not on ink at all.
+    """
+    ink = a[:, :, 3] >= 24
+    x, y = int(round(point[0])), int(round(point[1]))
+    if not (0 <= y < ink.shape[0] and 0 <= x < ink.shape[1]):
+        raise SystemExit("the declared grip %s is outside the master" % (point,))
+    if not ink[y, x]:
+        raise SystemExit("the declared grip %s is not on ink" % (point,))
+    seed = np.zeros_like(ink)
+    seed[y, x] = True
+    while True:
+        grown = seed.copy()
+        grown[1:, :] |= seed[:-1, :]
+        grown[:-1, :] |= seed[1:, :]
+        grown[:, 1:] |= seed[:, :-1]
+        grown[:, :-1] |= seed[:, 1:]
+        grown[1:, 1:] |= seed[:-1, :-1]
+        grown[:-1, :-1] |= seed[1:, 1:]
+        grown[1:, :-1] |= seed[:-1, 1:]
+        grown[:-1, 1:] |= seed[1:, :-1]
+        grown &= ink
+        if (grown == seed).all():
+            return seed
+        seed = grown
+
+
 def ink_and_tip(a, grip, carry_deg):
     """Ink alpha and the reach from the grip to the far end of the weapon, on the declared carry."""
     al = a[:, :, 3]
@@ -109,6 +163,9 @@ def main():
     ap.add_argument("--centre-x", type=float, default=758.0)
     ap.add_argument("--ground-y", type=float, default=1360.0)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--hand", default=None,
+                    help="which hand this row is composed for, on a family whose declaration lists hands. The hand "
+                         "selects the declared grip, the sprite component that grip sits on, and that hand's carry.")
     ap.add_argument("--pose-offset", type=float, default=0.0,
                     help="declared per-family rest orientation, added to every frame's arc angle. The arc's angle 0 "
                          "means blade straight down, which is a sword's rest; a family whose rest is the point up "
@@ -125,9 +182,14 @@ def main():
 
     dec, master = load_declaration(args.family)
     reach = reach_for(args.family)
-    carry = int(dec.get("sprite_carry_deg", 0))
+    grip, carry, hand_rec = resolve_hand(dec, args.hand, args.family)
     a = np.array(Image.open(master).convert("RGBA"))
-    grip = tuple(float(v) for v in dec["declared_point_px"])
+    comp = None
+    if hand_rec is not None:
+        # one object out of the master, chosen by the declared grip rather than by area or by position
+        comp = component_at(a, grip)
+        a = a.copy()
+        a[:, :, 3] = np.where(comp, a[:, :, 3], 0)
     rgba, al, grip_to_tip = ink_and_tip(a, grip, carry)
     scale = reach / grip_to_tip
     sprite = Image.fromarray(rgba, "RGBA")
@@ -239,6 +301,15 @@ def main():
                    grip_declaration=dict(path="NERO/weapons/%s/%s_grip_declaration.json" % (args.family, args.family),
                                          declared_point_px=dec["declared_point_px"],
                                          declared_by=dec.get("declared_by"), declared_at=dec.get("declared_at")),
+                   hand=hand_rec and dict(
+                       hand=hand_rec["hand"], declared_point_px=hand_rec["declared_point_px"],
+                       sprite_carry_deg=int(hand_rec.get("sprite_carry_deg", 0)),
+                       component_px=int(comp.sum()) if comp is not None else None,
+                       note=("this row is composed for one hand. The sprite is the master's connected component that "
+                             "the hand's declared grip sits on, so a master holding more than one object yields one "
+                             "object per hand rather than both. sprite_carry_deg is this hand's carry and includes any "
+                             "half turn the artwork needs on this hand: a row whose angle track reads 180 from its "
+                             "partner's is that carry and not a drawing difference.")),
                    transform=dict(kind="rotate_about_declared_grip", pivot="declared grip", scale=round(scale, 5),
                                   pose_offset_deg=args.pose_offset,
                                   reach_px=reach, grip_to_tip_px=round(grip_to_tip, 1),

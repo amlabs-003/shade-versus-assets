@@ -136,8 +136,8 @@ def prefer_live(paths):
     return sorted(live) if live else sorted(paths)
 
 
-def find_sheet(family, anim, want=None):
-    """The sheet for a row: the pipeline's own build if it is there, the delivered 1024 record otherwise.
+def find_sheets(family, anim, want=None):
+    """Every sheet for a row: the pipeline's own build if it is there, the delivered 1024 record otherwise.
 
     THE BUILD WINS. Both can be on disk at once - NERO/anim/<family>/ holds the draw lane's flattened 1024 records and
     NERO/weapons/<family>/<tier>/rows/ holds the pipeline's own row_<ANIM>_<n>x1536.png - and a gate that quietly kept
@@ -147,10 +147,18 @@ def find_sheet(family, anim, want=None):
     # Both forms are live in the tree: the pre-rebuild build carries its cell in the name (row_<ANIM>_<n>x1536.png) and
     # the rebuilt row carries none (row_<ANIM>.png). A pattern for either form alone silently skips the other, and the
     # form that arrived last is the rebuilt one, so matching only the first would have reported the old build as current.
-    rows_dir = os.path.join(N, "weapons", family, "*", "rows")
-    built = sorted(glob.glob(os.path.join(rows_dir, "row_%s.png" % anim))
-                   + glob.glob(os.path.join(rows_dir, "row_%s_*.png" % anim)))
-    built = quarantined(built)
+    # BOTH LAYOUTS ARE LIVE. void_spear, soul_reaper, doom_axe and twin_fangs keep their rows at
+    # weapons/<family>/rows; shadow_blade keeps its at weapons/<family>/<tier>/rows. A glob with a tier in it
+    # matched only the second, so for the other three the rows were never seen and the gate silently measured
+    # the draw lane's anim sheet instead: an artefact that answers a question nobody asked, which is the same
+    # class of defect as a row note describing a row that is not there. Both layouts are searched, the flat one
+    # first, and a family that has rows in both is read from the flat one.
+    built = []
+    for rows_dir in ([os.path.join(N, "weapons", family, "rows")]
+                     + sorted(glob.glob(os.path.join(N, "weapons", family, "*", "rows")))):
+        built += glob.glob(os.path.join(rows_dir, "row_%s.png" % anim))
+        built += glob.glob(os.path.join(rows_dir, "row_%s_*.png" % anim))
+    built = quarantined(sorted(set(built)))
     if want is not None:
         built = [h for h in built if sheet_cell(h) == want]
     if built:
@@ -158,12 +166,37 @@ def find_sheet(family, anim, want=None):
         # half of a pair that way so the live name stays free for the rebuilt row. So the live name wins and a
         # pre_rebuild sheet is only used when it is the only one there, which is the case for a row not yet rebuilt.
         # Sorting alone would decide this by where "png" falls against "pre_rebuild", and a coin flip is not a rule.
-        return prefer_live(built)[-1]
+        return prefer_live(built)
     pat = os.path.join(N, "anim", family, f"anim_{family}_{anim}_*_v01.png")
     hits = quarantined(sorted(glob.glob(pat)))
     if want is not None:
         hits = [h for h in hits if sheet_cell(h) == want]
-    return hits[-1] if hits else None
+    return hits[-1:] if hits else []
+
+
+def hand_of(path):
+    """The hand a row is for, from its name, or None when one row carries the whole figure.
+
+    A per-hand family names its rows row_<ANIM>_<hand>.png, so the hand is in the name. The sidecar carries it
+    too, but reading it there means opening the row to find out which row this is.
+    """
+    stem = os.path.splitext(os.path.basename(path or ""))[0]
+    for h in ("right", "left"):
+        if stem.endswith("_" + h):
+            return h
+    return None
+
+
+def find_sheet(family, anim, want=None, hand=None):
+    """One sheet for a row, for the callers that measure a single drawing.
+
+    A family with two rows per animation has no single sheet, so this returns one only when the caller has said
+    which hand, or when there is only one. A caller that needs them all asks find_sheets.
+    """
+    sheets = find_sheets(family, anim, want=want)
+    if hand is not None:
+        sheets = [h for h in sheets if hand_of(h) == hand]
+    return sheets[-1] if sheets else None
 
 
 def sheet_cell(path):
@@ -616,11 +649,11 @@ def pommel_to_tip_row(frames, spec):
     return out
 
 
-def run(family, anim, path=None):
+def run(family, anim, path=None, hand=None):
     cls, why = gate_class(family)
     if cls is None:
         return dict(family=family, anim=anim, fails=why, notes=[], per_frame=[])
-    path = path or find_sheet(family, anim)
+    path = path or find_sheet(family, anim, hand=hand)
     if not path or not os.path.exists(path):
         return dict(error=f"no sheet for {family} {anim}", fails=["no sheet to audit"], **{"class": cls["name"]})
     # the cell's width comes from the row's provenance when there is one, because a row's cell need not be square
@@ -638,6 +671,13 @@ def run(family, anim, path=None):
         out["notes"].append(f"this sheet's cell is {h}, not the {FRAME} the delivered anim_* sheets used: the cell is "
                             f"read from the sheet, and a row in a rows/ directory is the pipeline's own build at its "
                             f"own cell")
+
+    siblings = [h for h in find_sheets(family, anim) if os.path.normpath(h) != os.path.normpath(path)]
+    if siblings:
+        out["notes"].append(
+            "this animation has %d rows, one per hand: this report is the %s row, and %s not measured by this call"
+            % (len(siblings) + 1, hand_of(path) or os.path.basename(path),
+               ", ".join(os.path.basename(x) for x in siblings) + (" was" if len(siblings) == 1 else " were")))
 
     # the row's declared blade angle, from provenance, or a stated refusal. Never the master's axis and never the
     # vertical span: both under-read a rotated blade by cos of the pose angle.
@@ -1023,12 +1063,45 @@ def main():
     ap.add_argument("--family", required=True)
     ap.add_argument("--anim", required=True)
     ap.add_argument("--sheet")
+    ap.add_argument("--hand", help="gate only the row for this hand (right or left) when a family has one row per hand")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--rigidity", action="store_true",
                     help="run the experimental pommel to weapon tip measure and print it; it is not "
                          "part of the gate verdict, because the anchor is not a stable feature yet")
     args = ap.parse_args()
-    out = run(args.family, args.anim, args.sheet)
+    # A per-hand family has two rows for one animation and no single sheet, so without --hand or --sheet every
+    # row is gated and each verdict is printed on one line. Picking one by sort order would read as a clean
+    # result for the animation while half of it went unmeasured.
+    if args.sheet:
+        sheets = [args.sheet]
+    else:
+        sheets = find_sheets(args.family, args.anim)
+        if args.hand:
+            sheets = [h for h in sheets if hand_of(h) == args.hand]
+        if not sheets:
+            sheets = [None]
+    if len(sheets) > 1:
+        rc = 0
+        results = []
+        for sh in sheets:
+            o = run(args.family, args.anim, sh)
+            results.append(o)
+            if args.json:
+                continue
+            label = hand_of(sh) or os.path.basename(sh)
+            verdict = o.get("verdict") or ("fail" if o.get("fails") else "incomplete")
+            print(f"weapon gate, {args.family} {args.anim} [{label}]: {o.get('frames')} frames, "
+                  f"class {o.get('class')}, measurement {o.get('measurement')}, weapon: {verdict}")
+            for f in o.get("fails", []):
+                print(f"  FAIL {f}")
+            if o.get("error"):
+                print("  " + o["error"])
+            if o.get("fails") or o.get("error"):
+                rc = 1
+        if args.json:
+            print(json.dumps(results, indent=2))
+        return rc
+    out = run(args.family, args.anim, args.sheet, hand=args.hand)
     if args.rigidity and HL is not None:
         spec = rigidity_spec(args.family)
         if spec is None:

@@ -1,12 +1,11 @@
 {
  "family": "twin_fangs",
  "kind": "grip_declaration",
- "status": "declared",
  "master": "NERO/weapons/twin_fangs/master_twin_fangs.png",
  "master_sha256": "6b666f3d1e7e9bdb1102338c18f39617818f44b300b1c2d617428222755010cc",
  "declared_point_px": [
-  517,
-  200
+  517.5,
+  222.0
  ],
  "declared_by": "NERO foundation lane, on main's ruling of 2026-12-10",
  "declared_at": "2026-12-10",
@@ -22,7 +21,6 @@
    800
   ]
  ],
- "blocked_on": null,
  "check": null,
  "component_check": {
   "note": "the declaration check was run on this pair and found two components of 123,172 px and 123,216 px, i.e. the same weapon twice, so it refuses the second blade as a floating ornament. That is the check arriving at 'this is a pair' on its own rather than being told.",
@@ -32,16 +30,170 @@
   ],
   "other_components": 2
  },
- "composed_hand": "right (grip_near)",
  "sprite_carry_deg": 0,
  "carry_note": "blade DOWN from this grip: the ink at the declared point runs below it (176 inked rows above the point against 792 below in a 120 px column window), so the carry is 0 and not the 180 the three head-up masters use. The carry is read off the drawing, not inherited from the family.",
- "decision": "main ruled the right hand composed first: candidate A, grip_near at (517, 200). The two candidates were never a choice of blade - the component check found the same weapon twice, 123,172 and 123,216 px - so the question was which hand to compose, and the right hand is the primary in every convention the build is likely to meet. The left hand follows from the grip_far the family README already defines, so this forecloses nothing: composing the left first instead would be a rebuild, not a redraw.",
- "other_hand": {
-  "hand": "left (grip_far)",
-  "declared_point_px": [
-   197,
-   800
+ "status": "declared",
+ "declaration_shape": "per_hand",
+ "composed_hands": [
+  "right",
+  "left"
+ ],
+ "hands": [
+  {
+   "hand": "right",
+   "declared_point_px": [
+    517.5,
+    222.0
+   ],
+   "sprite_carry_deg": 0,
+   "grip_note": "the wrapped gold grip between the bird's head and the guard, at the centre of the wrap.",
+   "carry_note": "the master's right-hand dagger is drawn with its grip at the top and its blade below it, so angle 0 in the arc table, which means blade straight down, is already this hand's orientation and the carry is 0.",
+   "point_derivation": "the centre of the wrapped grip: the middle of the narrow shaft between the pommel's widest row and the guard row, with x at that row's ink centre. On this copy the shaft runs y 131 to 313 and the guard row is y 362, giving (517.5,222.0)."
+  },
+  {
+   "hand": "left",
+   "declared_point_px": [
+    197.0,
+    802.5
+   ],
+   "sprite_carry_deg": 180,
+   "grip_note": "the wrapped gold grip between the guard and the bird's head, at the centre of the wrap.",
+   "carry_note": "the master's left-hand dagger is the same artwork turned half a turn: grip at the bottom, blade above it. The half turn is this hand's carry and not a drawing difference, so the left row's angle track reads 180 from the right row's by design. The grip point is the right hand's grip carried through the same half turn, which is what makes the two hands hold the same spot on the same drawing.",
+   "point_derivation": "the same rule on this copy: the shaft runs y 894 to 711 and the guard row is y 657, giving (197.0,802.5). The half turn of the right hand's wrap centre lands at (197,822.8), so the two independent measurements and the carry agree to 20 px, and the measurement is the one used because it is a fact about this drawing rather than a reconciliation of two numbers."
+  }
+ ],
+ "grip_measurement": {
+  "rule": "the centre of the wrapped grip: the middle of the narrow shaft between the pommel's widest row and the guard row, with x at that row's ink centre. One rule applied to each copy, measured on master_twin_fangs.png.",
+  "right": {
+   "shaft_rows_y": [
+    131,
+    313
+   ],
+   "guard_row_y": 362,
+   "guard_width_px": 228,
+   "measured_centre_px": [
+    517.5,
+    222.0
+   ],
+   "declared_is_px_from_it": 22.0
+  },
+  "left": {
+   "shaft_rows_y": [
+    894,
+    711
+   ],
+   "guard_row_y": 657,
+   "guard_width_px": 229,
+   "measured_centre_px": [
+    197.0,
+    802.5
+   ],
+   "declared_is_px_from_it": 20.5
+  },
+  "why_it_matters": "with the two hand points as first written, (517,200) and (197,800), the two rows measure grip-to-tip 790.0 and 765.0 px, so the same dagger is composed at scale 0.37975 in the right hand and 0.39216 in the left: a 3.2 percent size difference between two hands in one frame, with the two rows' masks overlapping at IoU 0.811. Moving only the left point to the carry-derived (197,823) gives grip-to-tip 790.0 and 788.0 px, scales 0.37975 and 0.38071, and inter-hand mask IoU 0.9749 over the twelve frames, which is the drawing's own 0.9801 registration within the fringe.",
+  "why_the_right_point_was_left_alone": "the right point is the family's own pre-existing declaration and sits inside the grip wrap either way, 22 px toward the pommel from the wrap's measured centre. Moving it would change where the dagger sits in the hand in every twin_fangs row, so it is reported here rather than changed. If main wants the wrap centre as the hold, the right point becomes (517.5,222.0), the left becomes its carry (197,802.5), and the pair measures grip-to-tip 768.0 and 767.5 px at inter-hand IoU 0.9757."
+ },
+ "resolution": {
+  "resolved_at": "2026-12-10",
+  "resolved_by": "measurement",
+  "what_was_blocked": "which blade the character holds, on the reading that the master held two daggers and a person had to pick one",
+  "what_the_master_holds": "one dagger drawn twice. The two components' masks intersect in 0 px, their bounding boxes are 103 px apart horizontally, the closest ink between them is 140.4 px, and registering one against the other turned 180 degrees gives a mask IoU of 0.9801 with the eagle head, the guard and the blade point landing within 1.41, 1.57 and 2.24 px of each other. Two copies of one drawing leave nothing to choose, and no second master drawing is needed.",
+  "what_remains_a_decision": "whether both hands carry the dagger in the same grip on the same arc. The arc table is per animation and not per hand, so the two rows compose the same motion and differ only by the 1 to 2 px of drawing variation between the copies."
+ },
+ "history": [
+  {
+   "date": "2026-12-10",
+   "superseded": "decision",
+   "text": "main ruled the right hand composed first: candidate A, grip_near at (517, 200). The two candidates were never a choice of blade - the component check found the same weapon twice, 123,172 and 123,216 px - so the question was which hand to compose, and the right hand is the primary in every convention the build is likely to meet. The left hand follows from the grip_far the family README already defines, so this forecloses nothing: composing the left first instead would be a rebuild, not a redraw.",
+   "superseded_because": "the right hand was composed first under that ruling; both hands are now declared and composed, so the choice of hand is no longer open."
+  },
+  {
+   "date": "2026-12-10",
+   "superseded": "other_hand",
+   "text": "{\"hand\": \"left (grip_far)\", \"declared_point_px\": [197, 800], \"note\": \"kept defined so the left hand is one composition away; not composed in this build\"}",
+   "superseded_because": "the left hand is now a declared hand with its own grip and carry, not a note that it is one composition away."
+  },
+  {
+   "date": "2026-12-10",
+   "superseded": "blocked_on",
+   "text": "None",
+   "superseded_because": "the block was on which blade to hold; the measurement answered it (one drawing, two hands)."
+  }
+ ],
+ "grip_decision": {
+  "date": "2026-12-10",
+  "ruled_by": "main at 06:39, on the three options as measured",
+  "choice": "the wrap centre on each copy",
+  "why": "it is the only one of the three where the point is a fact about the drawing rather than a reconciliation between two numbers. The wrap centre is where a hand closes on the weapon, and it also gives the tightest agreement between the hands: 768.0 against 767.5 px.",
+  "options": [
+   {
+    "name": "as first declared",
+    "right_px": [
+     517,
+     200
+    ],
+    "left_px": [
+     197,
+     800
+    ],
+    "grip_to_tip_px": [
+     790.0,
+     765.0
+    ],
+    "scale": [
+     0.37975,
+     0.39216
+    ],
+    "scale_split_pct": 3.2,
+    "inter_hand_mask_iou": 0.811,
+    "why_not": "the left point sits 23 px up the grip from where the half turn puts the right one, so the same dagger composes at two sizes in one frame. Invisible in a still, obvious in motion."
+   },
+   {
+    "name": "carry-derived left",
+    "right_px": [
+     517,
+     200
+    ],
+    "left_px": [
+     197,
+     823
+    ],
+    "grip_to_tip_px": [
+     790.0,
+     788.0
+    ],
+    "scale": [
+     0.37975,
+     0.38071
+    ],
+    "scale_split_pct": 0.25,
+    "inter_hand_mask_iou": 0.9749,
+    "why_not": "it fixes the scale but leaves both holds 22 px toward the pommel from the centre of the wrap: self-consistent, not correct."
+   },
+   {
+    "name": "wrap centre",
+    "right_px": [
+     517.5,
+     222.0
+    ],
+    "left_px": [
+     197.0,
+     802.5
+    ],
+    "grip_to_tip_px": [
+     768.0,
+     767.5
+    ],
+    "scale": [
+     0.39062,
+     0.39088
+    ],
+    "scale_split_pct": 0.07,
+    "inter_hand_mask_iou": 0.9757,
+    "why": "both holds where the drawing says the hold is, and the tightest inter-hand agreement of the three."
+   }
   ],
-  "note": "kept defined so the left hand is one composition away; not composed in this build"
+  "moved_from": "the right point moved from the family's original (517,200), which was 22.0 px toward the pommel from the wrap centre; the left moved from (197,800), which was 20.5 px from the wrap centre on the other side.",
+  "recorded_because": "the right hand's declared point moved from the family's original, and someone will ask why."
  }
 }
