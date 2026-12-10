@@ -128,7 +128,7 @@ one and it passes the first and reports the second.
 | `head_box` | anatomy: the weapon head found where the pose puts it | yes: a delivered frame where the finder fires, and the same frame with the head erased reporting no head with a reason | fires on only part of what it is handed - see below |
 | `weapon_gate` | weapon size and place | no | finds sheets since `d337d21e`, but nothing proves it rejects a bad one |
 | `pad_delivery` | the delivered margin | no | no pinned case |
-| `band_motion` | the row moving through its bands | no | no pinned case |
+| `band_motion` | the row moving through its bands, on the ground row its cell declares | yes: omitted ground row refuses, declared row read from the sheet name, support column on a delivered cell; the blade case holds to 1.5 px against 19.9 px ink-anchored | - |
 | `build_anim_sheets` | content inside the top margin and the bottom canvas edge, and the figure layer pinned to the declared ground | yes: both edges, a weapon layer refused with exit 2, a figure layer pinned with `sole_pin_px` 0, JUMP excluded by name | the weapon layer's pose transform is not owned by this tool |
 | `weapon_mask_scale_check` | mask scale | one pinned case | bad case not yet built |
 
@@ -151,6 +151,16 @@ path. Recorded here so the next reader does not try to build that case. JUMP and
 Two numbers stay apart on purpose: the declared ground is the fact, the measured sole row is a measurement. A delta over
 tolerance is a defect in the drawing and is reported, never corrected by the pin - a pin that also corrected the drawing
 would hide the frames a gate should catch.
+
+### band_motion's band is anchored to the declared ground
+
+The band used to come from each frame's own lowest ink, so on a row whose blade hangs below the soles the body's ground
+reference was the blade. Across 272 delivered cells the change moves 19 support columns by more than 1 px, the largest by
+19.3 px (soul_reaper DEATH cell 1), and 9 cells now report **no ground contact** where the old instrument invented a
+support column and printed it as clean - every one of the 9 is a JUMP or FALL cell. That count is the only record of how
+much of the old output was about the weapon. Per-cell numbers are in
+`NERO/docs/band_reference_superseded_2026-12-10.md`, which also lists the stored foot-slide figures taken on the old
+reference and not edited.
 
 ### head_box fires on part of what it is given
 
