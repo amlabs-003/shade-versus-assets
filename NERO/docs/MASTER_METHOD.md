@@ -7,6 +7,25 @@ An instrument with no known answer is a report, and the honest thing to do with 
 The path to a known answer runs through the work, not around it. The first redrawn family gives frames whose grip can be inspected by eye, and one of those becomes the answer the instrument is checked against. Until then every number it produces is a report and says so. This is the first thing in this document because it is the failure that looks most like diligence.
 
 
+## The ladder never overrides his description of the weapon
+
+A weapon's construction is his description of the thing and it prints at every tier, which is correct: the weapon
+is the same weapon at every tier. What the ladder varies is how much of its light the drawing carries and how far
+that light reaches, so the quantity that changes belongs in the sentence that carries the quantity for that tier,
+and nowhere else.
+
+This replaced a broader rule of mine, "no field that prints at every tier may carry an amount", which as written
+forbids describing the weapon at all. The precise version: no field that prints at every tier may carry the
+quantity the ladder is varying. The construction may say the blade is white-hot with a pale core, because that is
+what the weapon is; the tier line and the tier's own light sentence say how much of that fire shows and where it
+reaches. Where the two appear to conflict, his sentence wins and the ladder earns its step somewhere that does not
+cost us his sentence.
+
+The failure this prevents is the worst kind to debug: a family that argues with his description fails his eye and
+he cannot say why, so it reads as a taste problem. twin_fangs was built the other way for one round on a spec that
+asked tier 2 for a single colour of fire with no white core, and it was rebuilt on his sentence with the tiers
+separated on extent alone.
+
 ## A negative belongs to the thing it was written about
 
 A negative is a claim about one object, and applying it to another category does not make it stricter: it makes it

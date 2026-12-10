@@ -325,8 +325,8 @@ WEAPONS = [
         "effects": ["twin_fangs_left_trail", "twin_fangs_right_trail", "twin_fangs_cross_slash", "twin_fangs_special_burst", "twin_fangs_block"],
         "tiers": {
             1: {"summary": "simple forged pair, the blades a dull charcoal-ember under a plain matte finish, the flame tongues standing off the edge as unlit shape", "grip_anchor_px": [330, 700]},
-            2: {"summary": "the two blades burning with red-orange flame along their whole length, bright and complete from base to point, one single colour of fire with no white core in it", "grip_anchor_px": [330, 700]},
-            3: {"summary": "the same fire gone hotter at the core, white-hot down the middle of each blade with the flame edges turning blue-white, and the fire reaching beyond the blades onto the guard and the hilt", "grip_anchor_px": [330, 700]},
+            2: {"summary": "the two blades carrying red-orange flame along their whole length, bright and complete from base to point", "grip_anchor_px": [330, 700]},
+            3: {"summary": "the same fire on the blades, now reaching off them onto the guard curl, the boss and the hilt", "grip_anchor_px": [330, 700]},
         },
     },
     {

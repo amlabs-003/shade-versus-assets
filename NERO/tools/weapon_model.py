@@ -80,8 +80,8 @@ FAMILIES = {
         glow="orange flame",
         grip="one dagger in each hand, each hand on its own grip",
         finish=("two matched daggers, the same dagger twice with the second turned half a way round, each an "
-                "S-shaped double-curved flame blade with a flame band along its edges, narrowing to a sharp "
-                "point at its end away from the handle with a few "
+                "S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame "
+                "band along its edges, narrowing to a sharp point at its end away from the handle with a few "
                 "small flame tongues standing off the edge and off that point, every one of them continuous with "
                 "the blade it comes off and none of them floating free of it, a round gold boss at the blade base holding one large swirled blue "
                 "cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on "
@@ -108,19 +108,21 @@ FAMILIES = {
         # the identity list wins against a tier line that carries less - which is why tier 2 came back as bright as
         # tier 3. The amount now lives in the light sentence for each tier, and the ladder parts carry what each
         # tier adds: the whole-length fire at 2, the hotter core and the fire reaching off the blades at 3.
-        tier_parts={2: ["the blade burning with red-orange flame along its whole length, the flame tongues "
-                        "continuous with the blade"],
-                    3: ["the flame white-hot down the middle of each blade with its edges turning blue-white",
-                        "the fire reaching off the blades onto the guard and the hilt"]},
+        # Main's ruling 02:43, correcting the 02:40 spec I had already built: his white-hot blade stands at every
+        # lit tier, because our ladder never overrides his description of the weapon, and the two tiers separate on
+        # EXTENT alone. So the parts say where the fire is and not how hot it is, and "burning" became "carrying red
+        # light" on main's approval: an amount word in a per-set field is the same class as the gold sentence.
+        tier_parts={2: ["the blades carrying red light along their whole length, the flame tongues continuous with "
+                        "the blade"],
+                    3: ["the fire reaching off the blades onto the guard curl, the boss and the hilt"]},
         # One light sentence per tier, because a light sentence that does not change between tiers is a light that
         # does not change: light_step_audit.py reads the generated text and found all eight families giving their
         # lit tiers an identical sentence, which left the tier line as the only thing separating them.
-        glow_tier={2: "red-orange flame, and at this tier it is the whole blade: both blades burn bright and "
-                      "complete from base to point in one single colour of fire, with no white core and no second "
-                      "colour anywhere in the flame",
-                   3: "the same flame, and at this tier it has gone hotter: each blade is white-hot down its middle "
-                      "with its flame edges turning blue-white, and the fire reaches off the blades onto the guard "
-                      "curl, the boss and the hilt"},
+        glow_tier={2: "orange flame, and at this tier it stays on the blades: both blades carry it along their "
+                      "whole length with the flame tongues lit with them, and none of it reaches the guard or the "
+                      "hilt",
+                   3: "the same orange flame, and at this tier it reaches further: it comes off the blades onto the "
+                      "guard curl, the boss and the hilt, with the blades carrying it as they did below"},
         # "red, violet or teal light" was narrowed to the light source it was written against. Tiers 2 and 3
         # name a red edge, and under the ruling light is the ladder, so a negative banning red as a colour
         # forbids the ladder the family is supposed to climb. Violet and teal stay banned: nothing in this
