@@ -254,6 +254,49 @@ measure of the drawn weapon, not of a component chosen by a global thinness thre
 gate is not waiting for a proof, it is measuring the wrong object, and that is a stronger statement than the waiting
 column carried before.
 
+### The caller audit: one thin-threshold in the tree, and it sits on both sides of the comparison
+
+Before the helper changes, every caller, and what each one is actually selecting.
+
+`HAFT_HALF_MAX` (16) and `HAFT_MIN_PX` (150) are read only inside `head_box.haft`, at lines 207, 217, 223 and 234.
+No other module shares the threshold.
+
+`head_box.haft` has exactly two callers, both in `weapon_gate.py`:
+
+- `weapon_gate.py:324` - the per-frame measurement.
+- `weapon_gate.py:804` - the sprite reference: `shf = head_box.haft(sa, sfound, mask=head_box._mask(sa))`.
+
+That second caller is the finding. The measurement and its reference were produced by the same selector, so a ratio
+between them can look reasonable while both numbers are describing armour. An instrument wrong in the same way on both
+sides of a comparison reports agreement, not error. It is why the sprite ratio never settled, and it is the likeliest
+reason the master came out as the outlier: the master was the row where the selector caught a different piece.
+
+Distance-transform users elsewhere, and what each one is for:
+
+- `feature_check.py:124` - maximum thickness of an already-selected pale component, printed into the failure text.
+  Thickness is an output, not a filter. Does not ask for a thin thing.
+- `figure_separation.py:281` - opens the body and subtracts it to find protrusions in the shoulder band. It does ask
+  for thin things, and by design: a pauldron spike is thin. It selects every protrusion in the band and labels them,
+  never the largest one, so it does not share the failure. It is the nearest neighbour in intent, not in mechanism.
+- `hand_locator.py:157, 406, 530, 627` - a length scale for the finder's tolerances. No selection.
+- `handedness_check.py:205` - half-width of an already-selected colour crescent. Colour and extent selected it.
+- `matte_sheet.py:91, 128, 165` - nearest-solid indices for a fill, `return_distances=False`. No selection.
+- `repair_harness.py:83` - minimum distance to a boundary, for erase bookkeeping. No selection.
+
+Largest-component users elsewhere (`argmax(sizes)`), and whether the biggest blob is the intended target: `band_motion`
+line 555 motion blob, `build_ref_template` line 48 template figure, `figure_separation` line 113 figure, `hand_locator`
+line 324 body core, `handedness_check` line 279 figure, `master_check` line 341 strays and it is guarded in the comment
+- only small components are killed - and `weapon_pos` line 39 weapon glow. In every one of those the biggest blob is
+the thing wanted.
+
+`head_box.py:231` is the only place in the tree where "the biggest blob" is applied to a named part, and it is applied
+to a set already filtered by a global thin threshold. Both steps ask the wrong question for a part: the first admits
+79 percent of the figure, and the second picks the biggest thing inside that 79 percent.
+
+So the change is confined to one function and its two callers - and the second caller is the reason the wrong number was
+never caught.
+
+
 ### The assembler pins the figure layer, not the composite's lowest ink
 
 The assembler used to place every cell by the composite's lowest ink, which on 12 of 13 shadow_blade rows is the blade:
