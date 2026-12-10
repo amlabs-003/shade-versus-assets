@@ -216,6 +216,30 @@ would be a false-failure machine, and a false failure is as bad as a false pass.
 isolation: which component the locator hands the measure, shown to be the haft and not the haft plus a horn, before any
 statistic on top of it can be trusted.
 
+### The haft isolation is not isolating the haft, and every haft number measured the figure
+
+`head_box.haft` selects every mask pixel whose distance transform is at most `HAFT_HALF_MAX` 16, then takes the largest
+connected component of that set inside a corridor between the head and the body. On shadow_blade ATTACK_1 frame 1 the
+figure mask is 38,478 px and 30,320 of them - 79 percent - pass the thinness rule, because the rule is "under 32 px
+thick" and most of a character's armour is. The largest component is 12,504 px in a 384 by 212 box with a median
+distance transform of 8.1. That is a piece of the figure, not the weapon's grip.
+
+So the haft thickness gate, the continuous width, and the station widths measured on that component were all measuring
+armour. That is why the thickness ratio sat near 1.0 on most frames, why the master read 31.48 against 15.53 to 16.55,
+and why a row could read a dead-flat 25.02 px while another read 16.5. None of those numbers is evidence about a haft.
+
+Two obvious fixes were tried and both failed, so they are recorded rather than repeated. Restricting the component to
+the middle span does not help: the master's own component is the wide one and it stays wide. Taking run lengths across
+the segment from the hand to the head centre does not help either: the head centre is the weapon lobe's centre, and the
+line from the hand to it crosses the body, so the widths come back 99 to 394 px.
+
+What a real isolation needs is the weapon's own geometry, which the provenance already carries: the hand point, the
+declared blade angle, and the sprite the row was derived from. The haft is a short segment from the hand toward the
+guard along the declared angle, and its width is the mask's run length across that segment at stations on it - a
+measure of the drawn weapon, not of a component chosen by a global thinness threshold. Until that exists, the haft
+gate is not waiting for a proof, it is measuring the wrong object, and that is a stronger statement than the waiting
+column carried before.
+
 ### The assembler pins the figure layer, not the composite's lowest ink
 
 The assembler used to place every cell by the composite's lowest ink, which on 12 of 13 shadow_blade rows is the blade:

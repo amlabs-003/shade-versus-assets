@@ -57,6 +57,13 @@ So the reference is split into the two questions it was always two of, and frame
 Where a row's provenance names no sprite, the second check reports that it is not checked rather than falling back to
 frame 1. The haft gate stays in the waiting column until the sprite reference is proved the way the others were.
 
+**And there is a larger caveat under all of that, found on 2026-12-10:** the component the haft measures are taken on is
+not the haft. On shadow_blade ATTACK_1 frame 1 it is 12,504 px in a 384 by 212 box, a piece of the figure, because 79
+percent of the character's mask passes the "under 32 px thick" rule that selects it. So the haft thickness ratio, the
+continuous width and the station widths are measurements of armour rather than of a grip, and none of them is evidence
+about the weapon. The isolation has to be rebuilt from the hand point and the declared blade angle in the row's own
+provenance before any haft number means anything.
+
 ## What this table says
 
 One feature is measured and it turned out to be present everywhere; the check that said otherwise was the defect. One
