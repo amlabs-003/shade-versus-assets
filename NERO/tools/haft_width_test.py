@@ -227,7 +227,44 @@ def main():
             print("   %3d deg  %.2f px" % (ang, vals[-1]))
     vals = np.array(vals)
     print("   spread %.2f to %.2f px, %.1f percent of 40" % (vals.min(), vals.max(), 100 * (vals.max() - vals.min()) / 40.0))
+    section9()
     return 0
+
+
+# ---------------------------------------------------------------- 9. alpha-weighted width on sub-pixel bars
+SS = 8
+
+
+def aa_bar(w, h, angle_deg=0.0, off=(0.0, 0.0), N=400):
+    """A bar of true width w, drawn at eight times resolution and box-filtered, so its edges carry real alpha."""
+    big = np.zeros((N * SS, N * SS), float)
+    r = np.radians(angle_deg)
+    grip = np.array([-np.sin(r), -np.cos(r)])
+    perp = np.array([-grip[1], grip[0]])
+    c0 = np.array([N * SS / 2.0, N * SS / 2.0]) + np.array(off) * SS
+    ys, xs = np.mgrid[0:N * SS, 0:N * SS]
+    rel = np.stack([xs - c0[0], ys - c0[1]], -1)
+    big[(np.abs(rel @ grip) <= h * SS / 2.0) & (np.abs(rel @ perp) <= w * SS / 2.0)] = 1.0
+    small = big.reshape(N, SS, N, SS).mean((1, 3))
+    a = np.zeros((N, N, 4), np.uint8)
+    a[:, :, 3] = np.clip(small * 255, 0, 255).astype(np.uint8)
+    return a, np.array([N / 2.0, N / 2.0])
+
+
+def section9():
+    import head_box as HB
+    print("9. the alpha-weighted width on sub-pixel bars: it must read the width and not the offset")
+    worst = 0.0
+    for w in (40.0, 40.4, 40.8, 41.2):
+        for off in ((0.0, 0.0), (0.5, 0.0), (0.25, 0.25), (0.0, 0.5)):
+            a, hand = aa_bar(w, 300, 0.0, off)
+            pr = [v for s, v in HB.grip_profile_alpha(a, hand, 0.0, lo=60, hi=140, step=4) if v is not None]
+            m = float(np.median(pr))
+            worst = max(worst, abs(m - w))
+            print("   width %4.1f offset (%3.1f,%3.1f) -> %8.3f  error %+6.3f" % (w, off[0], off[1], m, m - w))
+    print("   worst error %.3f px on a 40 px bar, %.2f percent; the same reading at every offset"
+          % (worst, 100 * worst / 40.0))
+    assert worst < 0.25, "alpha width is off by more than a quarter pixel on a synthetic bar"
 
 
 if __name__ == "__main__":

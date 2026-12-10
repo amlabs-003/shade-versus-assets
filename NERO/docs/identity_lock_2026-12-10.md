@@ -87,3 +87,19 @@ different populations.
 
 Nothing here gates anything yet. A measure joins a gate after it has a defined instrument, a known case in both
 directions, and its limits written beside its number - the standard blade length met at 0.38 percent on 51 real frames.
+
+## The haft, both measures side by side
+
+This is the clearest evidence in the tree for what the haft line was about, so the two numbers go next to each other.
+
+On shadow_blade ATTACK_1 frame 3 the old measure - a global thinness threshold and then the largest connected component
+of it - fails the frame at **0.62 of the master**, outside the 20 percent band. The frame is a good drawing. The measure
+was reading armour, and on that frame the piece it happened to catch was a different piece.
+
+On the same frame the grip profile, taken as run lengths across the row's own declared blade angle from the row's own
+hand point, reads **1.022 to 1.054** against the weapon's own sprite at the row's declared scale.
+
+One measure called a delivered frame wrong by 38 percent; the other, on the same pixels, found the haft within six
+percent of the weapon it was drawn from. A false failure is as bad as a false pass, and this is what it looks like when
+the two are printed together.
+

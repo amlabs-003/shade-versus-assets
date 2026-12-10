@@ -351,6 +351,33 @@ until a family has rows with per-frame provenance, the profile has nothing to me
 those families stays in the waiting column with that reason rather than a number.
 
 
+### The alpha-weighted width is proved on bars and does not work on the asset yet
+
+The occupancy profile's resolution is one pixel across the axis however finely the stations are spaced, so stepping the
+stations finer does not sharpen it. Alpha carries sub-pixel position, so `head_box.grip_profile_alpha` sums alpha across
+the axis and divides by the plateau instead of counting occupied positions.
+
+**Proved on bars.** Synthetic bars at true widths 40.0, 40.4, 40.8 and 41.2, each at four sub-pixel offsets, drawn at
+eight times resolution and box-filtered so the edges carry real alpha: worst error 0.122 px on a 40 px bar, 0.30
+percent, and the same reading at every offset - the offset dependence is gone, which is the property the occupancy
+count cannot have. `haft_width_test.py` section 9 holds it.
+
+**It does not survive the real asset, and the numbers say so plainly.** On shadow_blade t3 v09 the sprite reads a mean
+of 16.84 px with a range of 8.31 to 20.00, where the occupancy profile reads 21.3 with a range of 20 to 23. The rows
+read 11.46 (IDLE) and 12.22 (ATTACK_1) where occupancy reads about 16. So the estimator under-reads on the asset and
+its spread is wider, not narrower.
+
+**Why, as a hypothesis to be checked and not a conclusion.** The drawn haft is not a flat bar. Along the across-line at
+station 16 of IDLE frame 1 the alpha is a plateau near 0.85 to 0.9 for about twelve pixels, then a single pixel at 1.00,
+then 0.22, then zero, then a separate fragment of 0.06 at the far end. A single bright pixel at one edge is the maximum
+and is not the plateau, and a silhouette whose interior sits at 0.9 does not divide by 1.0. The rework merges gaps of
+two pixels and divides by the median of the inked values, which recovers some of it and not enough.
+
+The next step is a pixel-level look at the haft's cross-section - the alpha values across it at several stations on the
+sprite and on a row - before the divisor or the run definition is chosen again. Choosing them now would be picking a
+normalisation to make the number land, which is the mistake this whole line of work came from.
+
+
 ### The assembler pins the figure layer, not the composite's lowest ink
 
 The assembler used to place every cell by the composite's lowest ink, which on 12 of 13 shadow_blade rows is the blade:
