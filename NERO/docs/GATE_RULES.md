@@ -740,3 +740,64 @@ across all 80 frames, reads a haft width from 0.53x to 1.95x of the master's. **
 is untouched, no row was re-cut, and no measure was moved to make a row pass. The fix is to take the stations along the
 row's declared blade angle rather than down the page, which is the same fix the blade-length measure already had, and
 that is a change to a delivered instrument that needs a ruling and its own proof both ways.
+
+## The haft thickness verdict is WITHDRAWN, 2026-12-10 05:00, for cause and not because it was superseded
+
+`haft_thickness` is withdrawn as a verdict. It stays in the gate's output as a reported number, and no row's pass or
+fail depends on it until a replacement has passed the proof below.
+
+**The cause.** The same thirteen void_spear rows, geometrically unchanged, changed verdict on eight of them when only
+the cell changed. Before the per-row resize RUN failed 6 of 8 frames, SPECIAL_ATTACK 1 of 10, JUMP 4 of 6, DEATH 2 of 6,
+VICTORY 1 of 6, and ATTACK_1 and GET_UP passed. After the resize, with no pixel of the weapon moved relative to the hand
+(the rigidity measure still reads 0.77 px worst spread), all five of those pass and ATTACK_1 and GET_UP fail. A verdict
+that moves when the frame moves is a reading of the frame size, not of the drawing.
+
+**The same test on the sword family, which is why this is a statement about the measure and not about the sword.**
+shadow_blade IDLE re-emitted in a 1792 px cell with every pixel at the same absolute position: identical verdict,
+identical grip numbers (0.983 to 0.999 against the sprite reference), identical haft px (16.0). So the measures are not
+cell-dependent in themselves. What differs is whether the haft locator finds the same structure from frame to frame: on
+a sword held near vertical it finds the same clean bar every time, and on this weapon it finds the collar in some poses
+and the vine or a gap in others. That is the same failure the winged find had, one layer down.
+
+**And the number it produces is not the haft.** On void_spear it reads 12.8 to 19.7 px in every pose, where the haft at
+this row's scale is 38 px. It passed eleven rows reading half the haft.
+
+**What a replacement has to do before any row is re-judged.**
+1. Its stations follow the row's declared blade angle, not the page. Proved both ways on a synthetic haft: flat when the
+   stations follow the angle, swinging when they follow the page.
+2. Its reference is taken in the same anchor as the measurement. A ratio across two anchors is a number with no meaning
+   at all, and it would have looked fine.
+3. The span is expressed in physical units and scaled per row. The current grip profile takes 36 px on the sprite and
+   36 px on the row, and 36 px is a different length of the weapon in each: on this master the sprite's window runs from
+   the shaft into the winged collar (the profile goes 24 px at station 8, 34 at 12, 52 at 24) while the row's window
+   stops short of it. Where the two windows do correspond, the row and the sprite agree to about one percent at the
+   scale ratio.
+4. The window covers the part the question names. On this weapon the shaft above the grip is short and the collar starts
+   12 to 16 px up, so a fixed 36 px span is not the grip on this family at all. A per-family span is a declaration and
+   needs to be recorded as one.
+5. On the master, where the haft can be stated independently, the measure reproduces that width in both directions, on a
+   profile shown to be single-peaked or handled as double.
+
+**The profile shape, measured rather than assumed.** At the declared grip row the master's alpha across the shaft is a
+flat saturated plateau with sharp edges: 0 to 247, then 255 across 28 px, then 247, 255, 104, 0. Single-peaked. On
+void_spear IDLE f3 the row's cross-sections at stations 6, 18 and 30 px along the blade are the same: saturated, flat,
+single-peaked. So the double-peak mechanism was checked and is NOT what produced the half-width reading here. The
+mechanism is the window, as in point 3 above.
+
+## Layer memory, per layer and not as a union, 2026-12-10 05:00
+
+The 637 MB figure for one weapon family is a review cost, not a ship cost, only if the ship asset is two layers. Measured
+in RGBA (megapixels x 4 bytes), which is what an engine loads:
+
+| layer | what it is | frames | MP | RGBA |
+| --- | --- | --- | --- | --- |
+| character anim | the existing 1024-cell sheets in NERO/anim | 80 | 83.9 | 335 MB |
+| weapon layer, void_spear | per-row cells sized to each row's own ink | 80 | 159.2 | 637 MB |
+| baked composite at the 1536 gameplay cell | one layer, weapon and character together | 80 | 188.7 | 755 MB |
+
+The weapon layer is nearly as expensive as baking the composite, because a 900 px weapon that swings a full turn needs a
+cell about 1800 px on a side, which is 3.9 times the area of the 1536 frame. So the modular arrangement saves memory only
+if the weapon layer is no larger than the frame, and this family's weapon layer cannot be. That is a decision for the
+project owner and not a rule for this lane: either the weapon layer stays bigger than the frame and costs what it costs,
+or the weapon is allowed to leave the frame, or the deliverable is baked composites. The per-row origin offset is the
+record that makes any of the three possible without re-deriving it.

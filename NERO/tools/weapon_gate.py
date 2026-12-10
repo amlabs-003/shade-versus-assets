@@ -894,7 +894,13 @@ def run(family, anim, path=None):
         grip_ref["note"] = "the provenance names %s, which is not in the tree" % spath
     else:
         sa = np.array(Image.open(os.path.join(ROOT, spath)).convert("RGBA"))
-        sw = grip_width(sa, tuple(sgrip), 0.0)   # the sprite's own declared frame: angle_zero is "blade straight down"
+        # The sprite's own profile, taken in the direction the ROW's stations go. For a family whose master is drawn
+        # blade-down that is angle 0. For a master drawn blade-up (void_spear, doom_axe, soul_reaper) the row's stations
+        # go toward the blade, which on the sprite is angle 180: measuring the sprite at 0 would compare the shaft above
+        # the grip against the shaft below it, and on a vine-wrapped haft those are not the same width. The carry the
+        # row was composed with is in its own provenance, so the reference is read in the same frame as the row.
+        scarry = float(tr.get("sprite_carry_deg") or 0.0)
+        sw = grip_width(sa, tuple(sgrip), scarry)
         if sw is None:
             grip_ref["note"] = "the sprite's grip profile came back empty, so there is no expected width"
         else:

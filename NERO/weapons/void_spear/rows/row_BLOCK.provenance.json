@@ -19,6 +19,14 @@
   "path": "NERO/weapons/void_spear/master_void_spear.png",
   "sha256": "494ef0b543bb5d30801cbeb5710a9baf812d54b469155c1bc8f7881ae7deb6f2"
  },
+ "measured": {
+  "grip_px": [
+   198.5,
+   660.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 636.0
+ },
  "grip_declaration": {
   "path": "NERO/weapons/void_spear/void_spear_grip_declaration.json",
   "declared_point_px": [
