@@ -1,0 +1,146 @@
+{
+ "_what": "1:1 identity verdict for the three shadow_blade tier sprites, judged part by part on the shipped 1024x1024 files.",
+ "_authority": "identity_parts from NERO/tools/weapon_model.py identity_parts('shadow_blade'); tier lines from NERO/docs/component_breakdown_weapons.md; the brief's tier rule as rewritten on 2026-12-10.",
+ "_rule": "Judged at 1:1 on the shipped file. No resample, no thumbnail, no contact sheet. A part is called ambiguous only where the file or the brief does not settle it, and the reason is written down.",
+ "family": "shadow_blade",
+ "identity_parts": [
+  "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+  "two long horns sweeping along the hilt rod and curving inward over it",
+  "crest of shorter curved spikes between the horns, uneven in length and spacing",
+  "red cross-shaped burst at the guard centre",
+  "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
+  "straight black blade with no teeth, narrowing to a point",
+  "small diamond where the fuller ends near the point"
+ ],
+ "tier_line": {
+  "t1": "simple forged construction, matte dark steel, plain iron fittings",
+  "t2": "fuller groove, gold fracture lines on the steel, longer crossguard with a ward spike",
+  "t3": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge, violet mist"
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "straight black blade with no teeth, narrowing to a point"
+   ],
+   "absent": [
+    "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+    "two long horns sweeping along the hilt rod and curving inward over it",
+    "crest of shorter curved spikes between the horns",
+    "red cross-shaped burst at the guard centre",
+    "small diamond where the fuller ends near the point"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "broad shield-shaped openwork guard with side wings",
+     "drawn": "a plain straight crossguard with flared square ends, solid, no wings and no voids"
+    },
+    {
+     "part": "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
+     "drawn": "a short cord-wrapped grip about a sixth of the sword's length ending in a flat round disc pommel; there is no rod and no finial"
+    },
+    {
+     "part": "small diamond where the fuller ends near the point",
+     "drawn": "the blade carries no fuller at all at this tier, so the part has nothing to sit at"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T1's own line is visible: matte dark steel, plain iron fittings, one thin red edge line. It is a correct T1 of a plain longsword."
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "straight black blade with no teeth, narrowing to a point"
+   ],
+   "absent": [
+    "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+    "two long horns sweeping along the hilt rod and curving inward over it",
+    "crest of shorter curved spikes between the horns",
+    "small diamond where the fuller ends near the point"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "broad shield-shaped openwork guard with side wings",
+     "drawn": "an ornate winged crossguard whose two long arms sweep outward and back from the centre, with two shorter downward horns; solid throughout, no shield face and no voids"
+    },
+    {
+     "part": "two long horns sweeping along the hilt rod and curving inward over it",
+     "drawn": "the long arms sweep along the blade base and away from the hilt, not along the hilt rod, and they curve outward rather than inward"
+    },
+    {
+     "part": "red cross-shaped burst at the guard centre",
+     "drawn": "a red diamond gem set in the guard centre, not a cross-shaped burst"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "red cross-shaped burst at the guard centre",
+     "why": "the red mark at the centre is a four-sided gem outline, which at 1:1 could be read as a very simple cross; it has no arms and no burst rays, so it is judged wrong rather than ambiguous, and this note is kept because the reading was close"
+    }
+   ],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T2's own line is fully visible: a fuller groove down the blade, gold fracture lines over the steel, a longer crossguard and a ward spike under the centre. The tier is legible and correct."
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "straight black blade with no teeth, narrowing to a point",
+    "long slender hilt ending in a small spiked finial (the finial is there; the hilt is a wrapped grip rather than a rod)"
+   ],
+   "absent": [
+    "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+    "crest of shorter curved spikes between the horns",
+    "red cross-shaped burst at the guard centre",
+    "small diamond where the fuller ends near the point"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "broad shield-shaped openwork guard with side wings",
+     "drawn": "a severe dark guard with two long curved horns and two lower barbs, gold tracery and a violet gem; solid, with no shield face and no pierced voids"
+    },
+    {
+     "part": "two long horns sweeping along the hilt rod and curving inward over it",
+     "drawn": "two long horns sweep up along the blade base and outward, away from the hilt, and do not curve in over the hilt rod"
+    },
+    {
+     "part": "red cross-shaped burst at the guard centre",
+     "drawn": "a violet gem at the guard centre; there is no red burst"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T3's own line is fully visible: layered black steel, a gold-etched fuller line, a severe ornate guard, a red glowing edge and violet mist around the blade."
+  }
+ ],
+ "family_verdict": "fail",
+ "missing_in_every_tier": [
+  "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+  "two long horns sweeping along the hilt rod and curving inward over it",
+  "crest of shorter curved spikes between the horns",
+  "small diamond where the fuller ends near the point"
+ ],
+ "what_the_tiers_show_instead": "three conventional longswords: a plain crossguard and disc pommel, then an ornate winged crossguard with a red gem, then a severe horned guard with a violet gem and violet mist. The guard is the family's centrepiece and it is a different guard in all three tiers, none of them shield-shaped or pierced.",
+ "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it."
+}

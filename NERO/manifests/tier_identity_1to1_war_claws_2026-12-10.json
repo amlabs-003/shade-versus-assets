@@ -1,0 +1,166 @@
+{
+ "_what": "1:1 identity verdict for the three war_claws tier sprites, judged part by part on the shipped 1024x1024 files.",
+ "_authority": "identity_parts from NERO/tools/weapon_model.py identity_parts('war_claws'); tier lines from NERO/docs/component_breakdown_weapons.md.",
+ "_rule": "Judged at 1:1 on the shipped file. No resample, no thumbnail, no contact sheet. A part is called ambiguous only where the file or the brief does not settle it, and the reason is written down.",
+ "family": "war_claws",
+ "identity_parts": [
+  "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+  "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+  "two curved horns at the elbow end, the taller one at the upper right",
+  "four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down",
+  "the right claw hooked like a thumb, curving up and inward"
+ ],
+ "tier_line": {
+  "t1": "three plain curved blades per assembly, strapped leather and iron brace",
+  "t2": "four blades per hand with a hooked outer blade, gold fracture lines on the braces",
+  "t3": "black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light"
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/war_claws/t1/weapon_war_claws_t1_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "a pair of assemblies, one per arm",
+    "four plain curved blades per assembly, three long ones sweeping down and one shorter",
+    "strapped leather brace with riveted iron plates"
+   ],
+   "absent": [
+    "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+    "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+    "two curved horns at the elbow end, the taller one at the upper right",
+    "four claws of glowing cyan-white crystal at the fingertips",
+    "the right claw hooked like a thumb, curving up and inward"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+     "drawn": "an open-ended barrel cuff, open at the elbow end and open at the far end, with no hand, no knuckles and no fingers in it; the blades are socketed into the cuff's rim"
+    },
+    {
+     "part": "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+     "drawn": "brown leather straps over grey iron plates, no scale texture and no seams"
+    },
+    {
+     "part": "two curved horns at the elbow end, the taller one at the upper right",
+     "drawn": "four short straight iron points around the elbow rim"
+    },
+    {
+     "part": "four claws of glowing cyan-white crystal at the fingertips",
+     "drawn": "four plain forged steel blades socketed in the cuff rim, not crystal and not at fingertips"
+    },
+    {
+     "part": "the right claw hooked like a thumb, curving up and inward",
+     "drawn": "the shorter outer blade carries a barbed point; nothing hooks back up and inward"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "three plain curved blades per assembly (T1's tier line)",
+     "why": "T1's own line says three blades per assembly and the file draws four, which is the number the identity set asks for. The sprite and the tier line disagree, and the brief does not say which the tier line intended, so the count is recorded and the tier delta is not scored as visible at T1"
+    }
+   ],
+   "tier_delta_visible": false,
+   "tier_delta_note": "T1's line is only partly visible: the strapped leather and iron brace and the plain curved blades are there, but the line says three blades per assembly and four are drawn. The count matches the identity set, not the tier line."
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/war_claws/t2/weapon_war_claws_t2_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "a pair of assemblies, one per arm",
+    "four blades per assembly with a hooked outer blade (the tier's own line): the fourth blade on each assembly is hooked and curves up and inward, reading as the thumb claw",
+    "two curved horns at the elbow end, swept back and up",
+    "black brace with gold fracture lines across it (the tier's own line)"
+   ],
+   "absent": [
+    "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+    "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+    "four claws of glowing cyan-white crystal at the fingertips"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+     "drawn": "an open barrel cuff, open at both ends, with no hand and no knuckles; the blades socket into a plate at the cuff's far rim"
+    },
+    {
+     "part": "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+     "drawn": "a black plate with gold filigree ribs and gold fracture lines; no cobalt scale texture and no cyan seams"
+    },
+    {
+     "part": "four claws of glowing cyan-white crystal at the fingertips",
+     "drawn": "four black steel blades with gold-etched bases, grey edges, not crystal"
+    },
+    {
+     "part": "two curved horns at the elbow end, the taller one at the upper right",
+     "drawn": "two swept gold fins at the elbow end of each cuff, roughly equal in height"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T2's own line is visible: four blades with a hooked outer blade, and gold fracture lines across the brace. The word hand in the line has nothing to attach to."
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/war_claws/t3/weapon_war_claws_t3_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "a pair of assemblies, one per arm",
+    "four blades per assembly with the hooked thumb blade (the tier's own line)",
+    "black steel blades with gold-etched bases (the tier's own line)",
+    "red edges on the blades (the tier's own line)",
+    "violet joint light at the wrist and knuckle joints (the tier's own line, drawn as violet vents between the gold ribs)",
+    "two curved horns at the elbow end"
+   ],
+   "absent": [
+    "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+    "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+    "four claws of glowing cyan-white crystal at the fingertips"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+     "drawn": "an open barrel cuff with gold ribs, violet vents and horns, open at both ends, no hand and no knuckles"
+    },
+    {
+     "part": "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+     "drawn": "a black plate under gold ribwork with violet glowing vents; no cobalt scale texture and no cyan seams"
+    },
+    {
+     "part": "four claws of glowing cyan-white crystal at the fingertips",
+     "drawn": "four black blades with red-hot edges and gold-etched bases, not crystal"
+    },
+    {
+     "part": "the right claw hooked like a thumb, curving up and inward",
+     "drawn": "the fourth blade on each assembly is a shorter hooked horn, curving outward and up rather than inward"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T3's own line is visible: black steel blades with gold-etched bases, a thumb blade, red edges and violet joint light."
+  }
+ ],
+ "family_verdict": "fail",
+ "missing_in_every_tier": [
+  "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+  "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+  "four claws of glowing cyan-white crystal at the fingertips"
+ ],
+ "what_the_tiers_show_instead": "a pair of open barrel cuffs with four steel blades socketed in each rim, brown leather at T1, black and gold at T2, black with gold ribs and violet vents at T3. The hand the weapon is built on is missing in all three: no knuckled hand, no fingers, no crystal claws, and no blue anywhere in the family. T1's own tier line says three blades per assembly while the file draws four, so the sprite follows the identity set and the tier line is what is wrong there.",
+ "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it. T1's tier line also needs its blade count corrected from three to four, which is a brief edit and not a redraw."
+}

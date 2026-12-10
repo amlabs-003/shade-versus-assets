@@ -1,8 +1,8 @@
 {
- "_what": "Index of the 1:1 identity pass on the 24 weapon tier sprites. Two families are judged: void_spear and twinblade, as ordered. The other six are pending.",
+ "_what": "Index of the 1:1 identity pass on the 24 weapon tier sprites. All eight families are judged. Each family record carries the parts; this index summarises and points at them.",
  "_authority": "identity_parts from NERO/tools/weapon_model.py; tier lines from NERO/docs/component_breakdown_weapons.md; the brief's tier rule as rewritten 2026-12-10. This index summarises and never restates the parts: the per-family record carries them.",
  "_rule": "Judged at 1:1 on the shipped 1024x1024 file. No resample, no thumbnail, no contact sheet. Foundation's contact-sheet pass settled presence; this pass settles shape and the tier delta, part by part.",
- "_why_these_two_first": "void_spear because foundation found a different blade shape outright, twinblade because its tiers are a straight double-ended staff with no crescents and no chain, a third construction on top of the two already in conflict.",
+ "_why_these_two_first": "void_spear because foundation found a different blade shape outright, twinblade because its tiers are a straight double-ended staff with no crescents and no chain, a third construction on top of the two already in conflict. The order after that was the order main approved.",
  "families": {
   "void_spear": {
    "verdict": "fail",
@@ -44,26 +44,163 @@
     "NERO/weapons/twinblade/t2/weapon_twinblade_t2_sprite_v01.png",
     "NERO/weapons/twinblade/t3/weapon_twinblade_t3_sprite_v01.png"
    ]
+  },
+  "shadow_blade": {
+   "verdict": "fail",
+   "per_sprite": {
+    "t1": "fail",
+    "t2": "fail",
+    "t3": "fail"
+   },
+   "identity_parts": 7,
+   "parts_absent_in_every_tier": [
+    "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+    "two long horns sweeping along the hilt rod and curving inward over it",
+    "crest of shorter curved spikes between the horns",
+    "small diamond where the fuller ends near the point"
+   ],
+   "record": "NERO/manifests/tier_identity_1to1_shadow_blade_2026-12-10.json",
+   "sprites": [
+    "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v01.png",
+    "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v01.png",
+    "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v01.png"
+   ]
+  },
+  "twin_fangs": {
+   "verdict": "fail",
+   "per_sprite": {
+    "t1": "fail",
+    "t2": "fail",
+    "t3": "fail"
+   },
+   "identity_parts": 7,
+   "parts_absent_in_every_tier": [
+    "S-shaped double-curved flame blade, white-hot with a pale core",
+    "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+    "round gold boss at the blade base holding one large swirled blue cabochon",
+    "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+    "gold beast or bird head with a small crest and one blue eye at the handle end"
+   ],
+   "record": "NERO/manifests/tier_identity_1to1_twin_fangs_2026-12-10.json",
+   "sprites": [
+    "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png",
+    "NERO/weapons/twin_fangs/t2/weapon_twin_fangs_t2_sprite_v01.png",
+    "NERO/weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v01.png"
+   ]
+  },
+  "soul_reaper": {
+   "verdict": "fail",
+   "per_sprite": {
+    "t1": "fail",
+    "t2": "fail",
+    "t3": "fail"
+   },
+   "identity_parts": 7,
+   "parts_absent_in_every_tier": [
+    "five barbs along the outer edge at the stated positions, the point itself bare",
+    "four-pointed bright red star core at the blade root with one very long thin spike",
+    "two crescent counter-blades and hooks on the left of the socket",
+    "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+    "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+    "one torn crimson ribbon running between the clusters down the whole shaft"
+   ],
+   "record": "NERO/manifests/tier_identity_1to1_soul_reaper_2026-12-10.json",
+   "sprites": [
+    "NERO/weapons/soul_reaper/t1/weapon_soul_reaper_t1_sprite_v01.png",
+    "NERO/weapons/soul_reaper/t2/weapon_soul_reaper_t2_sprite_v01.png",
+    "NERO/weapons/soul_reaper/t3/weapon_soul_reaper_t3_sprite_v01.png"
+   ]
+  },
+  "war_hammer": {
+   "verdict": "fail",
+   "per_sprite": {
+    "t1": "fail",
+    "t2": "fail",
+    "t3": "fail"
+   },
+   "identity_parts": 7,
+   "parts_absent_in_every_tier": [
+    "stacked angular armoured cap carrying four spikes at the outer end",
+    "carved relief centre block over a glowing red-orange panel with one small spike on top",
+    "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+    "band set with one red rectangular gem",
+    "lower shaft in a dark diamond lattice with thin red lines",
+    "faceted pommel with small spikes and one large arrowhead point"
+   ],
+   "record": "NERO/manifests/tier_identity_1to1_war_hammer_2026-12-10.json",
+   "sprites": [
+    "NERO/weapons/war_hammer/t1/weapon_war_hammer_t1_sprite_v01.png",
+    "NERO/weapons/war_hammer/t2/weapon_war_hammer_t2_sprite_v01.png",
+    "NERO/weapons/war_hammer/t3/weapon_war_hammer_t3_sprite_v01.png"
+   ]
+  },
+  "doom_axe": {
+   "verdict": "fail",
+   "per_sprite": {
+    "t1": "fail",
+    "t2": "fail",
+    "t3": "fail"
+   },
+   "identity_parts": 9,
+   "parts_absent_in_every_tier": [
+    "deep blue crescent with pale blue scrollwork inside",
+    "glowing cream-white-cyan band along the whole outer arc",
+    "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+    "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+    "pedestal under the back wing carrying one skull",
+    "one continuous teal flame plume off the back wing",
+    "one skull held in the collar boss below the head",
+    "diamond-shaped bright cyan gem in the butt cap"
+   ],
+   "record": "NERO/manifests/tier_identity_1to1_doom_axe_2026-12-10.json",
+   "sprites": [
+    "NERO/weapons/doom_axe/t1/weapon_doom_axe_t1_sprite_v01.png",
+    "NERO/weapons/doom_axe/t2/weapon_doom_axe_t2_sprite_v01.png",
+    "NERO/weapons/doom_axe/t3/weapon_doom_axe_t3_sprite_v01.png"
+   ]
+  },
+  "war_claws": {
+   "verdict": "fail",
+   "per_sprite": {
+    "t1": "fail",
+    "t2": "fail",
+    "t3": "fail"
+   },
+   "identity_parts": 5,
+   "parts_absent_in_every_tier": [
+    "one armoured forearm gauntlet from elbow to a closed knuckled hand",
+    "dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams",
+    "four claws of glowing cyan-white crystal at the fingertips"
+   ],
+   "record": "NERO/manifests/tier_identity_1to1_war_claws_2026-12-10.json",
+   "sprites": [
+    "NERO/weapons/war_claws/t1/weapon_war_claws_t1_sprite_v01.png",
+    "NERO/weapons/war_claws/t2/weapon_war_claws_t2_sprite_v01.png",
+    "NERO/weapons/war_claws/t3/weapon_war_claws_t3_sprite_v01.png"
+   ]
   }
  },
  "summary": {
-  "families_judged": 2,
-  "sprites_judged": 6,
+  "families_judged": 8,
+  "sprites_judged": 24,
   "fails": [
    "void_spear",
-   "twinblade"
-  ],
-  "passes": [],
-  "tier_delta_visible_in_all_judged_sprites": true,
-  "finding": "In both families every tier is a legible, correct tier of the wrong weapon: the ladder from plain to ornate reads at 1:1, and the family's own construction is what is missing. That is one defect class, and it is not a materials or finish problem.",
-  "pending": [
+   "twinblade",
    "shadow_blade",
    "twin_fangs",
    "soul_reaper",
    "war_hammer",
    "doom_axe",
    "war_claws"
-  ]
+  ],
+  "passes": [],
+  "tier_delta_visible_in_all_judged_sprites": false,
+  "tier_delta_not_visible": [
+   "war_claws t1"
+  ],
+  "finding": "In all eight families every tier is a legible, correct tier of the wrong weapon: the ladder from plain to ornate reads at 1:1, and the family's own construction is what is missing. That is one defect class, not a materials or finish problem, and it is the same class in all 24 sprites. Three families also carry a tier line that disagrees with the identity set or with the file: twin_fangs' hook wording, soul_reaper's red edge versus T2's violet beard, and war_claws' T1 count of three blades where four are drawn.",
+  "what_survives": "the tier ladder, the silhouette class, and the finish language. What does not survive is the part that makes each family that family: the named ornament, the crystal, the blue, the chain, the skull, the hand.",
+  "pending": []
  },
- "next": "Judge the remaining six families at 1:1 the same way, one JSON per family, then index them here."
+ "next": "The pass is complete and nothing is ordered. No sprite is redrawn off this pass; the redraw is one builder-driven job, and these eight records are its acceptance checklist."
 }

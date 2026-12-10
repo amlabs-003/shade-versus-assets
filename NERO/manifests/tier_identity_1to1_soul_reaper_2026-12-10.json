@@ -1,0 +1,159 @@
+{
+ "_what": "1:1 identity verdict for the three soul_reaper tier sprites, judged part by part on the shipped 1024x1024 files.",
+ "_authority": "identity_parts from NERO/tools/weapon_model.py identity_parts('soul_reaper'); tier lines from NERO/docs/component_breakdown_weapons.md.",
+ "_rule": "Judged at 1:1 on the shipped file. No resample, no thumbnail, no contact sheet. A part is called ambiguous only where the file or the brief does not settle it, and the reason is written down.",
+ "family": "soul_reaper",
+ "identity_parts": [
+  "solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it",
+  "five barbs along the outer edge at the stated positions, the point itself bare",
+  "four-pointed bright red star core at the blade root with one very long thin spike",
+  "two crescent counter-blades and hooks on the left of the socket",
+  "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+  "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+  "one torn crimson ribbon running between the clusters down the whole shaft"
+ ],
+ "tier_line": {
+  "t1": "plain dark shaft, matte iron blade, thin red edge along the curve",
+  "t2": "reinforced socket, gold fracture lines along the curve, violet light in the beard",
+  "t3": "black steel blade with gold-etched spine, violet void slit, red edge, drifting soul motes"
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/soul_reaper/t1/weapon_soul_reaper_t1_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "solid crescent blade, bright red cutting edge on the inner curve only, and no barb on that edge",
+    "blade carried on a long dark haft with a plain iron butt cap"
+   ],
+   "absent": [
+    "five barbs along the outer edge",
+    "four-pointed bright red star core at the blade root with one very long thin spike",
+    "two crescent counter-blades and hooks on the left of the socket",
+    "five thin dark chain strands ending in four-pointed spiked star pendants",
+    "five spiked star clusters down the haft with glowing red cores",
+    "one torn crimson ribbon between the clusters"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "solid black crescent blade",
+     "drawn": "a matte iron crescent with a smooth outer edge; the blade's colour is this tier's own line, its construction is a plain forged scythe blade"
+    },
+    {
+     "part": "two crescent counter-blades and hooks on the left of the socket",
+     "drawn": "one small angular wedge finial above the socket, a rivet at the blade root, nothing hooked"
+    },
+    {
+     "part": "one torn crimson ribbon running between the clusters down the whole shaft",
+     "drawn": "crimson cord grip wraps at the mid-haft and the grip, not a ribbon, and there are no clusters for it to run between"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "solid black crescent blade",
+     "why": "the identity set calls the blade solid black in every tier while T1's tier line calls it matte iron. The brief does not say which wins at T1, so the colour is recorded as the tier's and the shape is judged as present"
+    }
+   ],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T1's own line reads: a plain dark shaft, a matte iron blade, a thin red edge along the inner curve."
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/soul_reaper/t2/weapon_soul_reaper_t2_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "solid crescent blade with a bright red cutting edge on the inner curve only, no barb on it",
+    "reinforced socket (the tier's own line): an ornate socket with gold filigree and a violet stone set in it"
+   ],
+   "absent": [
+    "five barbs along the outer edge",
+    "four-pointed bright red star core at the blade root with one very long thin spike",
+    "two crescent counter-blades and hooks on the left of the socket",
+    "five thin dark chain strands ending in four-pointed spiked star pendants",
+    "five spiked star clusters down the haft with glowing red cores",
+    "one torn crimson ribbon between the clusters"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "solid black crescent blade",
+     "drawn": "a black crescent with gold fracture lines across it; the edge glows violet-white rather than red"
+    },
+    {
+     "part": "two crescent counter-blades and hooks on the left of the socket",
+     "drawn": "gold filigree points above and below the socket; none of them is a crescent counter-blade"
+    },
+    {
+     "part": "one torn crimson ribbon down the whole shaft",
+     "drawn": "violet cord grip wraps in two places"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "violet light in the beard",
+     "why": "the beard is the inner edge of the blade and it glows violet-white here, but the identity set says the cutting edge on the inner curve is bright red in every tier, so the same edge is red by identity and violet by tier line. Recorded rather than resolved"
+    }
+   ],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T2's own line reads: a reinforced socket with filigree and a stone, gold fracture lines along the curve, violet light on the inner edge."
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/soul_reaper/t3/weapon_soul_reaper_t3_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it",
+    "gold-etched spine on the blade (the tier's own line)",
+    "violet void slit at the socket (the tier's own line, read as the violet eye in the socket)",
+    "drifting violet soul motes around the haft (the tier's own line)"
+   ],
+   "absent": [
+    "five barbs along the outer edge",
+    "four-pointed bright red star core at the blade root with one very long thin spike",
+    "two crescent counter-blades and hooks on the left of the socket",
+    "five thin dark chain strands ending in four-pointed spiked star pendants",
+    "five spiked star clusters down the haft with glowing red cores",
+    "one torn crimson ribbon between the clusters"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "four-pointed bright red star core at the blade root",
+     "drawn": "a round violet eye-stone set in a gold ring at the socket"
+    },
+    {
+     "part": "one torn crimson ribbon down the whole shaft",
+     "drawn": "red diamond-lattice grip wraps in two places"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T3's own line reads: black steel blade, gold-etched spine, violet void slit, red edge, violet motes drifting off the shaft."
+  }
+ ],
+ "_pending": [],
+ "family_verdict": "fail",
+ "missing_in_every_tier": [
+  "five barbs along the outer edge at the stated positions, the point itself bare",
+  "four-pointed bright red star core at the blade root with one very long thin spike",
+  "two crescent counter-blades and hooks on the left of the socket",
+  "five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant",
+  "five spiked star clusters down the haft with glowing red cores, unevenly spaced",
+  "one torn crimson ribbon running between the clusters down the whole shaft"
+ ],
+ "what_the_tiers_show_instead": "one long-hafted scythe: a single smooth crescent blade on a plain wrapped shaft. Every hung element is gone - no outer barbs, no star core at the root, no counter-blades at the socket, no chain strands, no haft clusters, no ribbon. The socket is a small angular wedge with a rivet, and the shaft carries two cord grip wraps and nothing else. The tier ladder itself is correct in all three.",
+ "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it."
+}

@@ -1,0 +1,182 @@
+{
+ "_what": "1:1 identity verdict for the three war_hammer tier sprites, judged part by part on the shipped 1024x1024 files.",
+ "_authority": "identity_parts from NERO/tools/weapon_model.py identity_parts('war_hammer'); tier lines from NERO/docs/component_breakdown_weapons.md.",
+ "_rule": "Judged at 1:1 on the shipped file. No resample, no thumbnail, no contact sheet. A part is called ambiguous only where the file or the brief does not settle it, and the reason is written down.",
+ "family": "war_hammer",
+ "identity_parts": [
+  "heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal",
+  "stacked angular armoured cap carrying four spikes at the outer end",
+  "carved relief centre block over a glowing red-orange panel with one small spike on top",
+  "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+  "haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip",
+  "lower shaft in a dark diamond lattice with thin red lines",
+  "faceted pommel with small spikes and one large arrowhead point"
+ ],
+ "tier_line": {
+  "t1": "plain iron head with chipped edges, plain dark haft",
+  "t2": "banded iron head, gold fracture line across the face, dull red heat in the cracks",
+  "t3": "black steel head with gold band, glowing red cracks, spiked reverse, violet embers"
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/war_hammer/t1/weapon_war_hammer_t1_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal",
+    "large flat striking plate with a curved flange",
+    "one large cone spike at the head's outer end",
+    "haft with a wide flared disc collar at the head and a cord-wrapped grip",
+    "faceted pommel"
+   ],
+   "absent": [
+    "stacked angular armoured cap carrying four spikes at the outer end",
+    "carved relief centre block over a glowing red-orange panel with one small spike on top",
+    "notched outer edge on the striking plate",
+    "band set with one red rectangular gem",
+    "lower shaft in a dark diamond lattice with thin red lines",
+    "small spikes on the pommel",
+    "one large arrowhead point on the pommel"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "stacked angular armoured cap carrying four spikes at the outer end",
+     "drawn": "a squared riveted band block at the outer end carrying one cone spike"
+    },
+    {
+     "part": "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+     "drawn": "the striking face is the plain block face with a slight curved flange, and the cone spike comes out of the far end of the head, not out of the face"
+    },
+    {
+     "part": "carved relief centre block over a glowing red-orange panel with one small spike on top",
+     "drawn": "a plain riveted band block, no relief carving, no panel, no spike on top"
+    },
+    {
+     "part": "haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip",
+     "drawn": "collar and cord grip present; the band is plain iron with no gem set in it"
+    },
+    {
+     "part": "faceted pommel with small spikes and one large arrowhead point",
+     "drawn": "a faceted angular cap, no spikes and no arrowhead point"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T1's own line reads: a plain iron head with chipped edges on a plain dark haft."
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/war_hammer/t2/weapon_war_hammer_t2_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "heavy dark plum-charcoal head lying across the top of the haft",
+    "large flat striking plate with a curved flange",
+    "one large cone spike at the head's outer end",
+    "haft with a flared disc collar at the head and a crimson cord-wrapped grip",
+    "faceted pommel",
+    "banded head (the tier's own line): riveted bands across the head",
+    "dull red heat in the cracks (the tier's own line)"
+   ],
+   "absent": [
+    "stacked angular armoured cap carrying four spikes at the outer end",
+    "carved relief centre block over a glowing red-orange panel with one small spike on top",
+    "notched outer edge on the striking plate",
+    "band set with one red rectangular gem",
+    "lower shaft in a dark diamond lattice with thin red lines",
+    "small spikes on the pommel",
+    "one large arrowhead point on the pommel"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "gold fracture line across the face",
+     "drawn": "a wide molten orange-red fissure across the face; the fracture is there and reads as heat, but it is orange-red, not gold"
+    },
+    {
+     "part": "carved relief centre block over a glowing red-orange panel",
+     "drawn": "the glow sits in the cracks of the block itself; there is no separate panel and no relief carving"
+    },
+    {
+     "part": "haft with a band set with one red rectangular gem",
+     "drawn": "plain iron bands, no gem"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "gold fracture line across the face",
+     "why": "the tier line says gold and the file shows a glowing orange-red fissure. Either the gold line is a fracture lit by the heat below it or the colour is wrong; the file alone does not settle which, and the brief does not say"
+    }
+   ],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T2's own line reads: a banded iron head with a fracture across the face and dull red heat in the cracks."
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/war_hammer/t3/weapon_war_hammer_t3_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "heavy dark plum-charcoal head lying across the top of the haft",
+    "large flat striking plate with a curved flange",
+    "one large cone spike at the head's outer end (reads as the tier's spiked reverse)",
+    "carved relief centre block: a gold relief block with a sunburst medallion on the head's near face",
+    "haft with a flared disc collar at the head and a crimson cord-wrapped grip",
+    "faceted pommel",
+    "black steel head with a gold band (the tier's own line)",
+    "glowing red cracks (the tier's own line)",
+    "violet light at the haft collars and pommel (the tier's own violet embers)"
+   ],
+   "absent": [
+    "stacked angular armoured cap carrying four spikes at the outer end",
+    "glowing red-orange panel under the relief block, with one small spike on top",
+    "notched outer edge on the striking plate",
+    "band set with one red rectangular gem",
+    "lower shaft in a dark diamond lattice with thin red lines",
+    "small spikes on the pommel",
+    "one large arrowhead point on the pommel"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "band set with one red rectangular gem",
+     "drawn": "violet gems set in the haft collars and in the pommel plates, not one red rectangular gem in a band"
+    },
+    {
+     "part": "carved relief centre block over a glowing red-orange panel with one small spike on top",
+     "drawn": "a gold relief block with a sunburst medallion, no panel glowing beneath it and no small spike on top"
+    },
+    {
+     "part": "faceted pommel with small spikes and one large arrowhead point",
+     "drawn": "a faceted gold-plated cap with star plates and violet gems, no spikes and no arrowhead"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T3's own line reads: a black steel head with a gold band, glowing red cracks, a spiked reverse and violet embers."
+  }
+ ],
+ "_pending": [],
+ "family_verdict": "fail",
+ "missing_in_every_tier": [
+  "stacked angular armoured cap carrying four spikes at the outer end",
+  "carved relief centre block over a glowing red-orange panel with one small spike on top",
+  "large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face",
+  "band set with one red rectangular gem",
+  "lower shaft in a dark diamond lattice with thin red lines",
+  "faceted pommel with small spikes and one large arrowhead point"
+ ],
+ "what_the_tiers_show_instead": "one two-handed maul: a squared block head with a slight curved flange on the striking face and a single cone spike out of the poll, on a cord-wrapped haft with a collar at the head and a faceted butt cap. The head is the right mass and the right dark plum-charcoal colour; the four-spike armoured cap, the relief block over a glowing panel, the red rectangular gem, the diamond lattice shaft and the arrowhead pommel are all absent. The tier ladder itself reads correctly in all three.",
+ "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it."
+}

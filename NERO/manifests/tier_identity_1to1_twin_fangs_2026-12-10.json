@@ -1,0 +1,171 @@
+{
+ "_what": "1:1 identity verdict for the three twin_fangs tier sprites, judged part by part on the shipped 1024x1024 files.",
+ "_authority": "identity_parts from NERO/tools/weapon_model.py identity_parts('twin_fangs'); tier lines from NERO/docs/component_breakdown_weapons.md; the brief's tier rule as rewritten on 2026-12-10.",
+ "_rule": "Judged at 1:1 on the shipped file. No resample, no thumbnail, no contact sheet. A part is called ambiguous only where the file or the brief does not settle it, and the reason is written down.",
+ "family": "twin_fangs",
+ "identity_parts": [
+  "two matched daggers, the second turned half a way round",
+  "S-shaped double-curved flame blade, white-hot with a pale core",
+  "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+  "round gold boss at the blade base holding one large swirled blue cabochon",
+  "flared gold guard curl and one small gold spur at the blade base",
+  "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+  "gold beast or bird head with a small crest and one blue eye at the handle end"
+ ],
+ "tier_line": {
+  "t1": "simple forged pair, matte dark steel, plain grips",
+  "t2": "gold fracture lines, hooked tips, red edge glow",
+  "t3": "black steel with gold-etched spines, sharp hooks, violet thread grips, bright red edges"
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "two matched daggers (both drawn, but both turned the same way rather than one half a way round)",
+    "flared gold guard curl and one small gold spur at the blade base (plain iron at this tier, same shape)"
+   ],
+   "absent": [
+    "S-shaped double-curved flame blade, white-hot with a pale core",
+    "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+    "round gold boss at the blade base holding one large swirled blue cabochon",
+    "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+    "gold beast or bird head with a small crest and one blue eye at the handle end"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "S-shaped double-curved flame blade, white-hot with a pale core",
+     "drawn": "a single-curved kris-like blade with three barbs notched into the spine, dark grey steel and a thin red edge; one curve, no S, no pale core"
+    },
+    {
+     "part": "round gold boss at the blade base holding one large swirled blue cabochon",
+     "drawn": "a flat disc pommel at the handle end, iron with no gem; nothing at the blade base"
+    },
+    {
+     "part": "crescent-curved gold filigree handle with blue enamel inlays",
+     "drawn": "a straight cord-wrapped grip with iron bands"
+    },
+    {
+     "part": "gold beast or bird head at the handle end",
+     "drawn": "a flat round disc pommel"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T1's own line is visible: a simple forged pair in matte dark steel with plain wrapped grips and a thin red edge."
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/twin_fangs/t2/weapon_twin_fangs_t2_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "two matched daggers (both drawn, both turned the same way)",
+    "flared gold guard curl and one small gold spur at the blade base"
+   ],
+   "absent": [
+    "S-shaped double-curved flame blade, white-hot with a pale core",
+    "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+    "round gold boss at the blade base holding one large swirled blue cabochon",
+    "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+    "gold beast or bird head with a small crest and one blue eye at the handle end"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "S-shaped double-curved flame blade, white-hot with a pale core",
+     "drawn": "the same single-curved barbed kris blade, now black with gold fracture lines and a red-violet glowing edge; still one curve"
+    },
+    {
+     "part": "orange-yellow flame band along the edges",
+     "drawn": "gold fracture lines run through the blade's interior and the edge glows red-violet; there is no orange-yellow band and no flame tongues"
+    },
+    {
+     "part": "round gold boss with one large swirled blue cabochon",
+     "drawn": "a round gold boss at the handle end holding a red cabochon; the boss is at the wrong end and the stone is the wrong colour"
+    },
+    {
+     "part": "crescent-curved gold filigree handle",
+     "drawn": "a straight wrapped grip with red cord and gold bands"
+    },
+    {
+     "part": "gold beast or bird head at the handle end",
+     "drawn": "a round gold boss with a red cabochon"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "hooked tips",
+     "why": "this is the tier line and not an identity part, recorded here because the tip hook at T2 is the barb that already exists on the spine at T1; whether the brief means a new hook at the tip or the same spine barbs is not settled by the file"
+    }
+   ],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T2's own line is fully visible: gold fracture lines, hooked tips, a red edge glow. The tier ladder from T1 reads clearly."
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "two matched daggers (both drawn, both turned the same way)",
+    "flared gold guard curl and one small gold spur at the blade base"
+   ],
+   "absent": [
+    "S-shaped double-curved flame blade, white-hot with a pale core",
+    "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+    "round gold boss at the blade base holding one large swirled blue cabochon",
+    "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+    "gold beast or bird head with a small crest and one blue eye at the handle end"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "S-shaped double-curved flame blade, white-hot with a pale core",
+     "drawn": "the same single-curved barbed kris blade in black steel with gold-etched spine panels and a bright red edge under violet flame; one curve"
+    },
+    {
+     "part": "orange-yellow flame band along the edges",
+     "drawn": "violet flame rises off the blade and the edge is bright red; the flame is violet, not orange-yellow, and it does not run as a band along the edge"
+    },
+    {
+     "part": "round gold boss with one large swirled blue cabochon",
+     "drawn": "a round gold boss at the handle end with a violet cabochon; wrong end, wrong colour"
+    },
+    {
+     "part": "crescent-curved gold filigree handle",
+     "drawn": "a straight violet-cord-wrapped grip with gold bands and small gold diamonds set in it"
+    },
+    {
+     "part": "gold beast or bird head at the handle end",
+     "drawn": "a round gold boss with a violet cabochon"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T3's own line is fully visible: black steel, gold-etched spines, sharp hooks, violet thread grips, bright red edges."
+  }
+ ],
+ "family_verdict": "fail",
+ "missing_in_every_tier": [
+  "S-shaped double-curved flame blade, white-hot with a pale core",
+  "orange-yellow flame band along the edges, its flame tongues continuous with the blade",
+  "round gold boss at the blade base holding one large swirled blue cabochon",
+  "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+  "gold beast or bird head with a small crest and one blue eye at the handle end"
+ ],
+ "what_the_tiers_show_instead": "three finishes of one pair of single-curved barbed kris daggers with wrapped grips and a round gold boss at the handle end. The blue cabochon, the flame blade, the crescent filigree handle and the beast head are the family, and none of them is present in any tier; the tier ladder itself is correct in all three.",
+ "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it."
+}

@@ -1,0 +1,215 @@
+{
+ "_what": "1:1 identity verdict for the three doom_axe tier sprites, judged part by part on the shipped 1024x1024 files.",
+ "_authority": "identity_parts from NERO/tools/weapon_model.py identity_parts('doom_axe'); tier lines from NERO/docs/component_breakdown_weapons.md.",
+ "_rule": "Judged at 1:1 on the shipped file. No resample, no thumbnail, no contact sheet. A part is called ambiguous only where the file or the brief does not settle it, and the reason is written down.",
+ "family": "doom_axe",
+ "identity_parts": [
+  "very large deep blue crescent opening to the right, pale blue scrollwork inside",
+  "glowing cream-white-cyan band along the whole outer arc",
+  "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+  "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+  "pointed back wing carrying a pedestal with one skull and one spiked finial",
+  "one continuous teal flame plume off the back wing, with no free-floating wisp",
+  "spiked collar boss holding a second skull below the head",
+  "long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half",
+  "winged butt cap holding one diamond-shaped bright cyan gem pointing down"
+ ],
+ "tier_line": {
+  "t1": "plain iron head, rough ground edge, plain dark haft",
+  "t2": "reinforced cheek, gold fracture lines on the crescent, dull red heat",
+  "t3": "black steel crescent with gold-etched cheek, glowing red edge, violet embers"
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/doom_axe/t1/weapon_doom_axe_t1_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "very large crescent opening to the right",
+    "long thin shaft with ribbed rings (iron collars) and a wrapped grip",
+    "winged butt cap pointing down, drawn as a spiked cone ferrule"
+   ],
+   "absent": [
+    "deep blue crescent with pale blue scrollwork inside",
+    "glowing cream-white-cyan band along the whole outer arc",
+    "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+    "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+    "pointed back wing carrying a pedestal with one skull and one spiked finial",
+    "one continuous teal flame plume off the back wing",
+    "spiked collar boss holding a second skull below the head",
+    "diamond-shaped bright cyan gem in the butt cap"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "very large deep blue crescent, pale blue scrollwork inside",
+     "drawn": "a grey forged iron crescent, one bit, smooth inside face, no scrollwork"
+    },
+    {
+     "part": "glowing cream-white-cyan band along the whole outer arc",
+     "drawn": "a thin magenta-violet line on the ground edge"
+    },
+    {
+     "part": "pointed back wing carrying a pedestal with one skull and one spiked finial",
+     "drawn": "a short back spur below the socket and a cone spike finial above it; no pedestal, no skull"
+    },
+    {
+     "part": "spiked collar boss holding a second skull below the head",
+     "drawn": "plain riveted iron collar bands, no boss, no spike, no skull"
+    },
+    {
+     "part": "long thin plain blue-black shaft with a spiral wire wrap",
+     "drawn": "a wood-grain haft with leather cord wraps and iron collars"
+    },
+    {
+     "part": "winged butt cap holding one diamond-shaped bright cyan gem pointing down",
+     "drawn": "a plain iron spiked cone ferrule, no wings, no gem"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T1's own line reads: a plain iron head with a rough ground edge on a plain dark haft."
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/doom_axe/t2/weapon_doom_axe_t2_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "very large crescent opening to the right",
+    "reinforced cheek (the tier's own line): a riveted plate over the cheek and a star medallion set in it",
+    "pointed back wing with one spiked finial (the spike above the socket)",
+    "spiked collar boss below the head",
+    "long thin shaft with ribbed rings and a wrapped grip",
+    "winged butt cap pointing down, drawn as a spiked cone ferrule with wing plates"
+   ],
+   "absent": [
+    "deep blue crescent with pale blue scrollwork inside",
+    "glowing cream-white-cyan band along the whole outer arc",
+    "one continuous sheet of teal-cyan flame standing off that band",
+    "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+    "pedestal under the back wing carrying one skull",
+    "one continuous teal flame plume off the back wing",
+    "one skull held in the collar boss below the head",
+    "diamond-shaped bright cyan gem in the butt cap"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "very large deep blue crescent, pale blue scrollwork inside",
+     "drawn": "a dark grey crescent with gold fracture cracks and an orange-red hot edge; the inside face is plain"
+    },
+    {
+     "part": "glowing cream-white-cyan band along the whole outer arc",
+     "drawn": "an orange-yellow molten band along the outer arc"
+    },
+    {
+     "part": "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+     "drawn": "a flat riveted cheek plate with a round star medallion; there is one small notch at the blade's top shoulder, not a three-lobed cut-out or an arched keyhole"
+    },
+    {
+     "part": "pointed back wing carrying a pedestal with one skull",
+     "drawn": "a back spur and a cone spike; no pedestal, no skull"
+    },
+    {
+     "part": "spiked collar boss holding a second skull",
+     "drawn": "a gold spiked collar band below the head, empty"
+    },
+    {
+     "part": "winged butt cap holding one diamond-shaped bright cyan gem",
+     "drawn": "a spiked cone ferrule with wing plates and small gold star plaques, no gem"
+    }
+   ],
+   "ambiguous": [],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T2's own line reads: a reinforced cheek, gold fracture lines on the crescent, dull red heat."
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/doom_axe/t3/weapon_doom_axe_t3_sprite_v01.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "judged_at": "1:1 on the shipped file",
+   "verdict": "fail",
+   "present": [
+    "very large crescent opening to the right",
+    "black steel crescent with a gold-etched cheek (the tier's own line): gold filigree over the whole cheek",
+    "glowing red edge (the tier's own line)",
+    "violet embers off the blade (the tier's own line, drawn as violet flame licks)",
+    "long thin blue-black shaft with ribbed rings and a red wrapped grip",
+    "spiked collar boss below the head, with a spiked finial above it",
+    "winged butt cap pointing down, drawn as a spiked cone ferrule with wing plates"
+   ],
+   "absent": [
+    "deep blue crescent with pale blue scrollwork inside",
+    "glowing cream-white-cyan band along the whole outer arc",
+    "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+    "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+    "pedestal under the back wing carrying one skull",
+    "one continuous teal flame plume off the back wing",
+    "one skull held in the collar boss below the head",
+    "diamond-shaped bright cyan gem in the butt cap"
+   ],
+   "wrong_in_shape": [
+    {
+     "part": "very large deep blue crescent, pale blue scrollwork inside",
+     "drawn": "a black crescent with gold filigree scrollwork on its cheek; the scrollwork is gold, and the blade is black rather than deep blue"
+    },
+    {
+     "part": "glowing cream-white-cyan band along the whole outer arc",
+     "drawn": "a bright red hot edge with violet flame"
+    },
+    {
+     "part": "one continuous sheet of teal-cyan flame standing off that band",
+     "drawn": "violet flame licks rising off the red edge; the flame is violet and breaks up rather than standing as one sheet"
+    },
+    {
+     "part": "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+     "drawn": "a gothic gold-and-black socket with a spiked finial and a back spur, but no three-lobed cut-out and no arched keyhole notch"
+    },
+    {
+     "part": "pointed back wing carrying a pedestal with one skull",
+     "drawn": "a back spur with a gold spike, no pedestal, no skull"
+    },
+    {
+     "part": "spiked collar boss holding a second skull",
+     "drawn": "gold spiked collar bands, empty"
+    },
+    {
+     "part": "winged butt cap holding one diamond-shaped bright cyan gem",
+     "drawn": "a spiked cone ferrule with wing plates, no gem"
+    }
+   ],
+   "ambiguous": [
+    {
+     "part": "one continuous teal flame plume off the back wing, with no free-floating wisp",
+     "why": "the tier's own line for T3 says violet embers, and this file has violet flame licks standing off the blade and off the shaft. Whether those licks are the identity's forbidden free-floating wisp or the tier's embers is not settled by the file, so the wisp rule is not scored against it"
+    }
+   ],
+   "tier_delta_visible": true,
+   "tier_delta_note": "T3's own line reads: a black steel crescent with a gold-etched cheek, a glowing red edge and violet embers."
+  }
+ ],
+ "family_verdict": "fail",
+ "missing_in_every_tier": [
+  "deep blue crescent with pale blue scrollwork inside",
+  "glowing cream-white-cyan band along the whole outer arc",
+  "one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame",
+  "winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch",
+  "pedestal under the back wing carrying one skull",
+  "one continuous teal flame plume off the back wing",
+  "one skull held in the collar boss below the head",
+  "diamond-shaped bright cyan gem in the butt cap"
+ ],
+ "what_the_tiers_show_instead": "one single-bit axe on a wrapped shaft, its blade grey at T1, dark with gold fracture at T2 and black with gold filigree at T3, an edge that goes magenta, then orange-yellow, then red with violet flame. There is no blue anywhere in the family, no scrollwork inside the blade, no teal flame, no gothic winged head with a cut-out, and no skull in any tier. The tier ladder itself reads correctly in all three.",
+ "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it."
+}
