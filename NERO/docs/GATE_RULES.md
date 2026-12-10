@@ -1095,3 +1095,19 @@ Read that as what it is: doom_axe carried 51 failures across twelve of its thirt
 denominator that moved with the pose, and the family was recorded as failing for as long as that measure was live. The
 43 failures that remain on it are head length, a measure taken along the row's own declared angle against the master's,
 and they are the first thing the gate has said about that family that is about the drawings.
+
+## ALL.png is a contact sheet, not a reconstruction
+
+The rule, ruled 2026-12-10 after a first attempt at native width produced a 9216 px sheet and roughly 120 megapixels: a
+fixed cell height of **160 px**, each cell's width taken from its own aspect ratio so nothing is distorted, cells butted
+with no gaps, one row per animation in `rig_manifest.json` order, transparent padding on the right of any row narrower
+than the widest. That is deterministic from the manifest plus the per-animation strips, so anyone can regenerate the same
+file, and it stays a size a person opens.
+
+The trade is detail for overview and it was checked rather than assumed: at 160 px a 1024-wide cell is about a sixth of
+native, and on both families that have an ALL.png the silhouette still reads - doom_axe's crescent head and haft, and
+soul_reaper's blade and hanging chains, are identifiable in every row. An overview where the weapon is a smear would not
+be an overview, so the check belongs with the rule.
+
+A first attempt at this rule said "native width, stacked". It was wrong for a reason worth keeping: a sheet whose purpose
+is one glance at every row cannot be at the resolution of the rows.
