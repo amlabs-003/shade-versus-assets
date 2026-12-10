@@ -1,0 +1,34 @@
+NERO weapon tier sprite: Twin Fangs, tier 1.
+
+The weapon alone, no figure and no hands: the Twin Fangs at tier 1, drawn as one object on a plain pure white
+studio background, whole and upright, centred, nothing touching or crossing an edge, 1024x1024, one
+weapon only, no text, no border, no floor and no cast shadow.
+
+IDENTITY, and it overrides any other construction wording in this prompt: every part below is required
+in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a
+variation of the tier.
+ 1. two matched daggers, the second turned half a way round
+ 2. S-shaped double-curved flame blade, white-hot with a pale core
+ 3. orange-yellow flame band along the edges, its flame tongues continuous with the blade
+ 4. round gold boss at the blade base holding one large swirled blue cabochon
+ 5. flared gold guard curl and one small gold spur at the blade base
+ 6. crescent-curved gold filigree handle with small blue enamel inlays of varying size
+ 7. gold beast or bird head with a small crest and one blue eye at the handle end
+
+THE REFERENCE is this family's master, NERO/weapons/twin_fangs/master_twin_fangs.png. Draw this tier from that weapon: its
+construction is fixed by the identity list above, and the tier changes only what the tier line names.
+
+TIER, and it overrides any other material wording: T1 simple forged pair, matte dark steel, plain grips.
+Materials, finish, glow and colour change between tiers freely. A part changes only where this line
+names that part, and no tier may drop or replace an identity part.
+
+The weapon's own light is orange flame.
+
+Not in the drawing: gold fracture veins or gold etching anywhere on the weapon (this family's gold is built filigree metal, not a glowing vein); red, violet or teal light; dark steel or white metal; a third blade; wrapped cord grips; a regular row of identical blue enamel panels; an unadorned gold handle.
+
+Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,
+measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
+along the frame's own edge, so the head and the butt both sit clear of the border.
+
+Tier prompt f84ad6356433 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+current one is stale: rebuild it rather than drawing from it.

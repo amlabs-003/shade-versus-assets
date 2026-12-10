@@ -1,0 +1,34 @@
+NERO weapon tier sprite: Shadow Blade, tier 1.
+
+The weapon alone, no figure and no hands: the Shadow Blade at tier 1, drawn as one object on a plain pure white
+studio background, whole and upright, centred, nothing touching or crossing an edge, 1024x1024, one
+weapon only, no text, no border, no floor and no cast shadow.
+
+IDENTITY, and it overrides any other construction wording in this prompt: every part below is required
+in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a
+variation of the tier.
+ 1. broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape
+ 2. two long horns sweeping along the hilt rod and curving inward over it
+ 3. crest of shorter curved spikes between the horns, uneven in length and spacing
+ 4. red cross-shaped burst at the guard centre
+ 5. long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial
+ 6. straight black blade with no teeth, narrowing to a point
+ 7. small diamond where the fuller ends near the point
+
+THE REFERENCE is this family's master, NERO/weapons/shadow_blade/master_shadow_blade.png. Draw this tier from that weapon: its
+construction is fixed by the identity list above, and the tier changes only what the tier line names.
+
+TIER, and it overrides any other material wording: T1 simple forged construction, matte dark steel, plain iron fittings.
+Materials, finish, glow and colour change between tiers freely. A part changes only where this line
+names that part, and no tier may drop or replace an identity part.
+
+The weapon's own light is red.
+
+Not in the drawing: gold fracture veins or gold etching anywhere on the weapon; violet, purple or teal light; a second glow colour besides red; an even row of similar spikes on the crown; a mirror-identical pair of crests; a crown with a fixed small number of identical spikes.
+
+Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,
+measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
+along the frame's own edge, so the head and the butt both sit clear of the border.
+
+Tier prompt 04fafd3b102c (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+current one is stale: rebuild it rather than drawing from it.

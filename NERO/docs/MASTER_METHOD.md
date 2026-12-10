@@ -1,5 +1,26 @@
 # How a family master is drawn
 
+## An instrument that only agrees with itself certifies nothing
+
+The night of 2026-12-10 produced the same shape three times, and the shape is worth more than any one fix.
+
+A judging pass failed thirteen of thirteen void_spear rows, and every one of those failures came from a
+weapon mask that was not touching the drawing. Nobody was careless. The mask came from the finder, the
+finder's output was pinned as a fixture, and the fixture asked the mask only to agree with itself at
+another scale. A mask displaced from the artwork agrees with itself at every scale, so the fixture was
+blind to the error by construction: it certified 56,929 px of mask that sat 97 percent on transparent
+canvas, and it did that for weeks. Earlier the same night, a status field meaning "a file exists" was
+being read as a statement about quality, and a fixture's 0.5 px stability turned out to be stable only
+because its mask never touched the body at all.
+
+The lesson is not "we fixed `_unmap`". It is that every measure has to be checked at least once against
+the thing it claims to describe, the artwork or the drawing or the external fact, and that check has to be
+recorded beside the number. Self-consistency is the cheapest property to test and the only one a broken
+instrument always passes. When a new instrument is built, the first question is not "does it give the same
+answer twice"; it is "what does it agree with that is not itself". The second question is "what would this
+number look like if it were measuring nothing", and the answer has to be something you would notice.
+
+
 ## Before you touch a side clause, read these two
 
 1. **One decision moves every feature on that side, so read them together.** A flipped side takes the arm,

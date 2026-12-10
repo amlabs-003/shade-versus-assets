@@ -1,0 +1,34 @@
+NERO weapon tier sprite: Soul Reaper, tier 3.
+
+The weapon alone, no figure and no hands: the Soul Reaper at tier 3, drawn as one object on a plain pure white
+studio background, whole and upright, centred, nothing touching or crossing an edge, 1024x1024, one
+weapon only, no text, no border, no floor and no cast shadow.
+
+IDENTITY, and it overrides any other construction wording in this prompt: every part below is required
+in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a
+variation of the tier.
+ 1. solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it
+ 2. five barbs along the outer edge at the stated positions, the point itself bare
+ 3. four-pointed bright red star core at the blade root with one very long thin spike
+ 4. two crescent counter-blades and hooks on the left of the socket
+ 5. five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant
+ 6. five spiked star clusters down the haft with glowing red cores, unevenly spaced
+ 7. one torn crimson ribbon running between the clusters down the whole shaft
+
+THE REFERENCE is this family's master, NERO/weapons/soul_reaper/master_soul_reaper.png. Draw this tier from that weapon: its
+construction is fixed by the identity list above, and the tier changes only what the tier line names.
+
+TIER, and it overrides any other material wording: T3 black steel blade with gold-etched spine, violet void slit, red edge, drifting soul motes.
+Materials, finish, glow and colour change between tiers freely. A part changes only where this line
+names that part, and no tier may drop or replace an identity part.
+
+The weapon's own light is red.
+
+Not in the drawing: gold fracture veins or gold etching anywhere on the weapon; violet or purple light; a white metal rim; a hooked or double-curved blade; an even comb of evenly spaced teeth of similar size; a dense row of small teeth; a regular saw edge; a starburst hub at the flash with barbs radiating out of it.
+
+Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,
+measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
+along the frame's own edge, so the head and the butt both sit clear of the border.
+
+Tier prompt 65709fa778f6 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+current one is stale: rebuild it rather than drawing from it.

@@ -1,0 +1,35 @@
+NERO weapon tier sprite: Void Spear, tier 2.
+
+The weapon alone, no figure and no hands: the Void Spear at tier 2, drawn as one object on a plain pure white
+studio background, whole and upright, centred, nothing touching or crossing an edge, 1024x1024, one
+weapon only, no text, no border, no floor and no cast shadow.
+
+IDENTITY, and it overrides any other construction wording in this prompt: every part below is required
+in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a
+variation of the tier.
+ 1. long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height
+ 2. long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines
+ 3. two short pointed flares at the blade base
+ 4. dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side
+ 5. two ravens on the collar, one each side, facing inward, wings raised and spread
+ 6. thin straight mauve haft with a small ornate silver ring sleeve at its top
+ 7. thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms
+ 8. small ornate spiked ferrule low on the haft
+
+THE REFERENCE is this family's master, NERO/weapons/void_spear/master_void_spear.png. Draw this tier from that weapon: its
+construction is fixed by the identity list above, and the tier changes only what the tier line names.
+
+TIER, and it overrides any other material wording: T2 segmented shaft with dark bands, gold fracture lines on the head, violet socket light.
+Materials, finish, glow and colour change between tiers freely. A part changes only where this line
+names that part, and no tier may drop or replace an identity part.
+
+The weapon's own light is violet, with a red-pink glow in the blade window and the collar core, and a violet-pink flame coil on the lower haft.
+
+Not in the drawing: gold fracture veins or gold etching anywhere on the weapon; orange or red-orange flame; teal light; a plain flat butt cap; an openwork lattice blade; a winged spearhead; a crossguard; a regular saw edge; an evenly notched edge.
+
+Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,
+measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
+along the frame's own edge, so the head and the butt both sit clear of the border.
+
+Tier prompt 83d37683aa93 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+current one is stale: rebuild it rather than drawing from it.

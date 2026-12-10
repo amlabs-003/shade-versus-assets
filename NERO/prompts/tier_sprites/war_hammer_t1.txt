@@ -1,0 +1,34 @@
+NERO weapon tier sprite: War Hammer, tier 1.
+
+The weapon alone, no figure and no hands: the War Hammer at tier 1, drawn as one object on a plain pure white
+studio background, whole and upright, centred, nothing touching or crossing an edge, 1024x1024, one
+weapon only, no text, no border, no floor and no cast shadow.
+
+IDENTITY, and it overrides any other construction wording in this prompt: every part below is required
+in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a
+variation of the tier.
+ 1. heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal
+ 2. stacked angular armoured cap carrying four spikes at the outer end
+ 3. carved relief centre block over a glowing red-orange panel with one small spike on top
+ 4. large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face
+ 5. haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip
+ 6. lower shaft in a dark diamond lattice with thin red lines
+ 7. faceted pommel with small spikes and one large arrowhead point
+
+THE REFERENCE is this family's master, NERO/weapons/war_hammer/master_war_hammer.png. Draw this tier from that weapon: its
+construction is fixed by the identity list above, and the tier changes only what the tier line names.
+
+TIER, and it overrides any other material wording: T1 plain iron head with chipped edges, plain dark haft.
+Materials, finish, glow and colour change between tiers freely. A part changes only where this line
+names that part, and no tier may drop or replace an identity part.
+
+The weapon's own light is red.
+
+Not in the drawing: gold fracture veins or gold etching anywhere on the weapon; violet or teal light; a second striking face; a plain cylindrical pommel; a head stacked in a column above the plate with the haft leaving from under the plate; a flange behind the plate with a smooth outer edge and no notches cut into it.
+
+Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,
+measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
+along the frame's own edge, so the head and the butt both sit clear of the border.
+
+Tier prompt 96ec48149182 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+current one is stale: rebuild it rather than drawing from it.

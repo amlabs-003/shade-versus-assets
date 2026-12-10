@@ -1,0 +1,36 @@
+NERO weapon tier sprite: Doom Axe, tier 1.
+
+The weapon alone, no figure and no hands: the Doom Axe at tier 1, drawn as one object on a plain pure white
+studio background, whole and upright, centred, nothing touching or crossing an edge, 1024x1024, one
+weapon only, no text, no border, no floor and no cast shadow.
+
+IDENTITY, and it overrides any other construction wording in this prompt: every part below is required
+in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a
+variation of the tier.
+ 1. very large deep blue crescent opening to the right, pale blue scrollwork inside
+ 2. glowing cream-white-cyan band along the whole outer arc
+ 3. one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame
+ 4. winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch
+ 5. pointed back wing carrying a pedestal with one skull and one spiked finial
+ 6. one continuous teal flame plume off the back wing, with no free-floating wisp
+ 7. spiked collar boss holding a second skull below the head
+ 8. long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half
+ 9. winged butt cap holding one diamond-shaped bright cyan gem pointing down
+
+THE REFERENCE is this family's master, NERO/weapons/doom_axe/master_doom_axe.png. Draw this tier from that weapon: its
+construction is fixed by the identity list above, and the tier changes only what the tier line names.
+
+TIER, and it overrides any other material wording: T1 plain iron head, rough ground edge, plain dark haft.
+Materials, finish, glow and colour change between tiers freely. A part changes only where this line
+names that part, and no tier may drop or replace an identity part.
+
+The weapon's own light is teal-cyan.
+
+Not in the drawing: gold fracture veins or gold etching anywhere on the weapon; red or violet glow; a double-bit head; a second blade.
+
+Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,
+measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
+along the frame's own edge, so the head and the butt both sit clear of the border.
+
+Tier prompt 94b5145eaa49 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+current one is stale: rebuild it rather than drawing from it.

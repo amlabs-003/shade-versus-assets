@@ -1,0 +1,22 @@
+{
+ "_what": "Where a family's tier line names a part its identity set does not carry. The tier prompt builder fails the build on any disagreement not recorded here, so a contradiction in the brief has to be decided rather than drawn around.",
+ "_check": "NERO/tools/build_tier_prompts.py, run with no arguments; it exits 1 when it finds one that is not listed below",
+ "_rule": "A tier may change materials, finish, glow and colour freely. It may change a part only where its own tier line names that part, and a part it names has to be a part the family has.",
+ "date": "2026-12-10",
+ "aliases": {
+  "crossguard": "guard",
+  "haft": "shaft",
+  "blade": "claw"
+ },
+ "open": {
+  "void_spear": ["socket"]
+ },
+ "notes": {
+  "void_spear": "The tier 2 line reads 'segmented shaft with dark bands, gold fracture lines on the head, violet socket light'. The identity set has a collar, not a socket, so the line names a part the family does not have. Two readings: the socket light is the keyhole core's light seen at the collar, in which case the tier line should say collar; or the tier 2 head really carries a socket, in which case the identity set is incomplete. Decision owed before void_spear tiers are drawn. Recorded as open so the build runs; not resolved here."
+ },
+ "resolved_here": {
+  "shadow_blade": "tier 2 'longer crossguard with a ward spike' names the guard the identity set already carries; crossguard is an alias of guard, not a new part",
+  "doom_axe": "tier 1 'plain dark haft' names the shaft the identity set carries; haft is an alias of shaft",
+  "war_claws": "tiers 2 and 3 'four blades' and 'a thumb blade' name the claws the identity set carries; on a hand-mounted family the claw is the blade, and the blade count is the tier delta the line is allowed to state"
+ }
+}

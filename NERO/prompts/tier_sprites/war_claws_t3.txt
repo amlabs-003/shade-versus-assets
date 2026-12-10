@@ -1,0 +1,32 @@
+NERO weapon tier sprite: War Claws, tier 3.
+
+The weapon alone, no figure and no hands: the War Claws at tier 3, drawn as one object on a plain pure white
+studio background, whole and upright, centred, nothing touching or crossing an edge, 1024x1024, one
+weapon only, no text, no border, no floor and no cast shadow.
+
+IDENTITY, and it overrides any other construction wording in this prompt: every part below is required
+in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a
+variation of the tier.
+ 1. one armoured forearm gauntlet from elbow to a closed knuckled hand
+ 2. dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams
+ 3. two curved horns at the elbow end, the taller one at the upper right
+ 4. four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down
+ 5. the right claw hooked like a thumb, curving up and inward
+
+THE REFERENCE is this family's master, NERO/weapons/war_claws/master_war_claws.png. Draw this tier from that weapon: its
+construction is fixed by the identity list above, and the tier changes only what the tier line names.
+
+TIER, and it overrides any other material wording: T3 black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light.
+Materials, finish, glow and colour change between tiers freely. A part changes only where this line
+names that part, and no tier may drop or replace an identity part.
+
+The weapon's own light is cyan to teal.
+
+Not in the drawing: gold fracture veins or gold etching anywhere on the weapon; red or violet light; steel claws; a pincer of two claws; a row of three straight spikes; a matching second gauntlet; a haft or handle of any kind; ink smoke or ground shadow.
+
+Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,
+measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
+along the frame's own edge, so the head and the butt both sit clear of the border.
+
+Tier prompt 57509fc3e467 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+current one is stale: rebuild it rather than drawing from it.

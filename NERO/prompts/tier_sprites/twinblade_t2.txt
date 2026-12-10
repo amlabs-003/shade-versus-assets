@@ -1,0 +1,33 @@
+NERO weapon tier sprite: Twinblade, tier 2.
+
+The weapon alone, no figure and no hands: the Twinblade at tier 2, drawn as one object on a plain pure white
+studio background, whole and upright, centred, nothing touching or crossing an edge, 1024x1024, one
+weapon only, no text, no border, no floor and no cast shadow.
+
+IDENTITY, and it overrides any other construction wording in this prompt: every part below is required
+in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a
+variation of the tier.
+ 1. two black crescent kama blades with a bright blue-white inner edge
+ 2. hooked rear spur on each blade
+ 3. faint blue floral engraving on each upper flat
+ 4. short grip of lilac cord wrapped over a dark core on each blade
+ 5. spiked star head end weights with blue tassels
+ 6. dark link chains between them
+
+THE REFERENCE is this family's master, NERO/weapons/twinblade/master_twinblade.png. Draw this tier from that weapon: its
+construction is fixed by the identity list above, and the tier changes only what the tier line names.
+
+TIER, and it overrides any other material wording: T2 gold fracture lines on both blades, reinforced grip collars, violet light at the chain's anchor rings.
+Materials, finish, glow and colour change between tiers freely. A part changes only where this line
+names that part, and no tier may drop or replace an identity part.
+
+The weapon's own light is blue-white on the inner cutting edge, blue on the engraving and the tassels, and a small blue light in the centre of each star head; no violet and no red anywhere on the weapon.
+
+Not in the drawing: gold fracture veins or gold etching anywhere on the weapon; red or violet glow; a straight blade; a central grip or shaft; a detached blade; a chain that trails into empty space.
+
+Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,
+measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
+along the frame's own edge, so the head and the butt both sit clear of the border.
+
+Tier prompt e6e0b43d6401 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+current one is stale: rebuild it rather than drawing from it.
