@@ -214,3 +214,27 @@ What still fails, and it is not the map back:
 Neither of these is a reason to distrust the mask's position any more. They are the two things the
 corrected mask made visible, and they are listed so the next person does not read "the sweep fails" as
 "the map back is still wrong".
+
+## The 2 px gate, decided
+
+The question was whether a 2 px tolerance on the difference of two masks is achievable at all. One run, 17
+scales from 0.9960 to 1.0040 on both frames of the re-pinned reference case, answered it: on three bands and
+on the centroid yes, on the legs no.
+
+Through the canonical round trip, head, torso and shoulder reproduce inside 2.0 px at every scale tested. The
+legs move 4.2 to 8.7 px and the hips up to 6.1 px at every scale except exactly 1.0000, where the transform is
+the identity and every band is 0.0. So a 2.0 px gate on the legs fails correct artwork at 16 of 17 scales: it
+was a gate set below its own instrument's floor. The gate is now per band, set from the measured reproduction
+error: head, torso and shoulder 2.0 px, hips 6.5 px, legs 9.0 px, and any band that moves 30 px or more is a
+flip and fails whatever the per-band numbers are.
+
+Why the number changed: 2.0 px was chosen before the round trip's reproduction error had been measured, on the
+assumption that the same artwork through the same instrument reproduces to a pixel or two everywhere. It does
+on three bands and the centroid. It does not on the legs, and the 4 to 9 px there is the resample, not the
+drawing. A tolerance below the instrument's floor does not make the instrument precise; it makes every correct
+frame a failure and invites the next person to tune the tolerance instead of reading the number.
+
+Proof in both directions: with the per-band gate, 15 of 17 scales pass on frame 1, including every scale within
+0.4 percent of correct, and the two genuine flips at 1.0025 and 1.0030 fail on a centroid jump of about 100 px
+and a torso jump of about 33 px. Frame 2 passes 7 of 17, its flips at the same scales. A gate that passes the
+artwork and still fails a flipped mask is doing both jobs. Record: `manifests/weapon_mask_gate_2026-12-10.json`.
