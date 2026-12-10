@@ -649,6 +649,68 @@ def pommel_to_tip_row(frames, spec):
     return out
 
 
+
+def _unanchored_row(frames, prov, row_scale, out, cls):
+    """Every measure that carries its own anchor, on a row whose head the locator cannot read.
+
+    A row is not unmeasurable because one measure lost its anchor. The head measures are anchored on a feature
+    hand_locator finds; blade length is anchored on the row's own declared hand and angle, and haft width on the declared
+    grip, and neither of those needs the locator. So the gate runs what it can and says which is which, rather than
+    returning before it computes anything.
+
+    Returns the list of measures that ran, so the caller can tell a row that PASSED from a row that was never asked.
+    """
+    ran = []
+    pf = (prov or {}).get("per_frame") or []
+    derived = bool((prov or {}).get("generated_by"))
+    d = [None if f.get("tip_measured_px") is None else float(f["tip_measured_px"]) for f in pf]
+    if d and d[0] and sum(1 for v in d if v) >= 2:
+        tol = cls.get("blade_length_tol", 0.005)
+        for i, v in enumerate(d):
+            if not v:
+                continue
+            dd = v / d[0] - 1.0
+            if abs(dd) > tol:
+                out["fails"].append(f"f{i + 1}: blade length {v:.1f} px along the declared angle, {dd:+.2%} of the "
+                                    f"master frame's {d[0]:.1f} px, outside {tol * 100:.1f} percent")
+                out["fails_by_frame"].setdefault(str(i + 1), []).append(
+                    dict(measure="length", text="declared blade length off the master frame", value=round(dd, 4),
+                         limit=tol))
+        ran.append("blade_length")
+    if haft_measure is not None and len(pf) >= 2 and (prov or {}).get("grip_declaration"):
+        def _hw(k):
+            f = pf[k]
+            if not f.get("hand") or f.get("blade_angle_deg") is None:
+                return None
+            return haft_measure.width(_haft_ink(frames[k]), tuple(f["hand"]), float(f["blade_angle_deg"]),
+                                      GRIP_SPAN_MASTER_PX, scale=row_scale, mode="axis")
+        w0 = _hw(0)
+        if w0:
+            tol = cls["haft_width_tol"]
+            for k in range(1, len(pf)):
+                w = _hw(k)
+                if w is None:
+                    out["fails"].append(f"f{k + 1}: haft width could not be measured at the declared grip: the "
+                                        f"cross-section found no run through the axis")
+                    out["fails_by_frame"].setdefault(str(k + 1), []).append(
+                        dict(measure="haft_width", text="no run through the axis at the declared grip", value=0.0,
+                             limit=0.0))
+                elif abs(w / w0 - 1.0) > tol:
+                    out["fails"].append(f"f{k + 1}: haft width {w:.1f} px at the declared grip, {w / w0:.2f} of the "
+                                        f"master frame's {w0:.1f} px, outside {int(tol * 100)} percent")
+                    out["fails_by_frame"].setdefault(str(k + 1), []).append(
+                        dict(measure="haft_width", text="haft width off the master frame", value=round(w / w0, 3),
+                             limit=tol))
+            out["haft_width_master"] = round(w0, 2)
+            ran.append("haft_width")
+    # A MEASURE THAT CANNOT FAIL ON A ROW IS NOT EVIDENCE FROM THAT ROW. On a derived row every frame is a rigid
+    # transform of one sprite, so blade length measured along the declared angle is a distance compared with itself and
+    # reads 1.000 by construction. Marked, not counted.
+    out["self_satisfying"] = ([m for m in ran if m in ("blade_length", "haft_width")] if derived else [])
+    out["measures_run"] = ran
+    return ran
+
+
 def run(family, anim, path=None, hand=None):
     cls, why = gate_class(family)
     if cls is None:
@@ -803,7 +865,17 @@ def run(family, anim, path=None, hand=None):
             "the master (%s), so there is no head feature to anchor them to and the gate does not substitute a box of "
             "its own. Reported, not passed and not failed. The blade length this row declares is still measured from "
             "the row's own grip and angle, frame by frame, and printed below." % locator_refused)
-        out["verdict"] = "fail" if out["fails"] else "pass"
+        # THREE STATES, NOT TWO. The head measures are not applicable; the measures that carry their own anchor still
+        # run; and a row where nothing ran is INCOMPLETE rather than PASS, because a verdict of pass on a row that was
+        # never asked is the one kind of wrong answer that reads exactly like a right one.
+        ran = _unanchored_row(frames, prov, row_scale, out, cls)
+        out["unmeasured"] = [] if ran else ["every measure: no anchor available"]
+        out["verdict"] = "fail" if out["fails"] else ("pass" if ran else "incomplete")
+        out["notes"].append(
+            "verdict %s: measures run %s%s. The head measures are not applicable on this master; nothing here is a "
+            "substitute for them." % (out["verdict"], ", ".join(ran) if ran else "none",
+                                      " (self-satisfying: %s)" % ", ".join(out["self_satisfying"])
+                                      if out["self_satisfying"] else ""))
         return out
     m_shoulder = figure_span(frames[0])
     m_head_width = master_geom["across"] if master_geom else infos[0]["width"]
@@ -942,10 +1014,25 @@ def run(family, anim, path=None, hand=None):
             # blade width across the drawn axis is a DESCRIPTOR, kept in per_frame and not a verdict: the accepted
             # spread gives no threshold that separates a defect from a pose. It was here as `if False and ...`; it is
             # deleted for the reason stated above the head measures.
+    # WHAT RAN, NAMED. A verdict is only evidence about the measures that were actually executed on the row, so the row
+    # says which ones they were. `unmeasured` keeps its narrower meaning: a measure this row was supposed to carry and
+    # could not, which is what makes the verdict INCOMPLETE rather than PASS.
     unmeasured = []
-    if cls["name"] != "compact_head" and out["declared_blade"]["state"] != "measured":
+    ran = []
+    if out["declared_blade"]["state"] == "measured":
+        ran.append("blade_length")
+    elif cls["name"] != "compact_head":
         unmeasured.append("blade_length")
+    if hw_master is not None:
+        ran.append("haft_width")
+    if compact and (prov or {}).get("figure_present"):
+        ran.append("width_over_figure")
+    out["measures_run"] = ran
     out["unmeasured"] = unmeasured
+    # the same marking as the unanchored path: on a derived row the declared blade length is a distance compared with
+    # itself under a rigid transform, so it is recorded as a measure that ran and cannot fail
+    if (prov or {}).get("generated_by") and out["declared_blade"]["state"] == "measured":
+        out["self_satisfying"] = ["blade_length", "haft_width"]
     out["verdict"] = "fail" if out["fails"] else ("incomplete" if unmeasured else "pass")
     out["window_radius"] = None if row_radius is None else round(row_radius, 1)
     if GRIP_ANCHORED:

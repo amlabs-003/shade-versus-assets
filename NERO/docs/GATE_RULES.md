@@ -60,6 +60,27 @@ Armour is the case the rule fits: the same body in the same pose, so the previou
 baseline and the ink outside it is the mass that arrived. The weapon ladders stay on their own rule - the envelope
 along the long axis, checked on the delivered file, plus the eye, which is how all eight were accepted.
 
+## A measure names its anchor, and reports not applicable when the anchor is missing
+
+This is the rule the three withdrawals below are instances of, and it goes first because it is the general one.
+
+Every measure divides the drawing by something: the master's own reading of the same feature, the figure's height, the
+grip axis, the declared blade angle. That thing is the anchor, and a measure is only meaningful where its anchor is
+present and is the thing the measure believes it is. Three measures in this gate were withdrawn or corrected inside one
+night for the same reason and not three different reasons:
+
+- **haft thickness** was anchored to a quantised pixel count that changed with the cell, so the same thirteen rows
+  changed verdict on eight of them when only the canvas changed.
+- **width over figure height** was anchored to a figure span that, on a weapon-only row, was the weapon's own bounding
+  extent and therefore moved with the pose: the head moved a fifth of a percent and the ratio crossed a five percent band.
+- **head length, area, overlap and width** were anchored to a box the gate invented when the hand locator refused a
+  master, and that box landed on different flame lobes as a blade swung.
+
+So: a measure names its anchor in the code beside the call, and where the anchor is missing it reports NOT APPLICABLE with
+the reason. It never substitutes a denominator of its own choosing, and it never reports a pass. A row whose whole measure
+set is not applicable is UNMEASURED, which is a state and not a pass, and a report that shows such a row green is
+reporting the absence of a question as the answer to one.
+
 ## Rules that are screens, not verdicts
 
 - **Text and watermark shapes.** Components whose shape is glyph-like are noted, never failed: the
@@ -1072,29 +1093,67 @@ into every sidecar it produces, so the declaration travels with the row rather t
 Consequence for the record: doom_axe IDLE carries no row defect. The failure recorded against it at f4 of six and f7 of
 twelve was this measure, not the drawing, and the row-defect label is withdrawn with it.
 
-## What the withdrawal changed across the tree: 94 failures to 43, and a family that was never failing the way it read
+## What the sweep actually measured: 78 rows, 75 pass, 3 fail, and both live measures are self-satisfying
 
-Every row gated twice, before and after the width-over-figure withdrawal, same sheets, same composer. Failures added:
-**0**. Failures removed: **51**, every one of them "head width over figure height". No other failure moved on any row.
-Tree-wide 94 to 43. Rows passing: 40 of 52.
+An earlier version of this section carried a table of "94 failures to 43", and before that a table of "78 rows, 39
+measured and green, 39 unmeasured". Both are gone rather than adjusted. The first was wrong because for three of the four
+families the gate's rows glob was matching the six-frame anim sheets under `NERO/anim/` rather than the pipeline rows
+under `NERO/weapons/<family>/rows/`. The second was wrong because the gate returned early whenever the master's head
+could not be located, which dropped measures that never needed the locator. A number measured on the wrong file and a
+number measured on no file at all are both numbers about something other than the drawing.
 
-Eleven rows changed verdict, all of them doom_axe:
+The sweep, 2026-12-10 07:10, every row found by both layouts, each measure either run or marked not applicable:
 
-| row | before | after | | row | before | after |
-| --- | --- | --- | --- | --- | --- | --- |
-| ATTACK_1 | fail 8 | fail 4 | | RUN | fail 8 | fail 5 |
-| ATTACK_2 | fail 12 | fail 5 | | SPECIAL_ATTACK | fail 16 | fail 7 |
-| DEATH | fail 10 | fail 5 | | VICTORY | fail 8 | fail 3 |
-| FALL | fail 3 | fail 1 | | WALK | fail 10 | fail 4 |
-| GET_UP | fail 6 | fail 2 | | IDLE | fail 1 | **pass** |
-| JUMP | fail 8 | fail 3 | | | | |
+| family | class | rows | measures run per row | not applicable | verdict |
+| --- | --- | --- | --- | --- | --- |
+| shadow_blade | long_blade | 13 | blade length, haft width | head length, area, overlap, width (locator refuses the master) | pass 13 |
+| soul_reaper | long_blade | 13 | blade length, haft width | same | pass 13 |
+| void_spear | long_blade | 13 | blade length, haft width | same | pass 13 |
+| doom_axe | compact_head | 13 | blade length, haft width | same | pass 13 |
+| twin_fangs | compact_head | 26 | blade length, haft width | same | pass 23, fail 3 |
 
-doom_axe HIT and all thirteen rows of shadow_blade, soul_reaper and void_spear are unchanged.
+78 rows: 75 pass, 3 fail, 0 incomplete. Every row runs two measures and no more. `per_frame` is populated on all 78
+rows now, so the "empty per_frame" state recorded here before is gone, and the early return that produced it is gone with
+it.
 
-Read that as what it is: doom_axe carried 51 failures across twelve of its thirteen rows from a measure dividing by a
-denominator that moved with the pose, and the family was recorded as failing for as long as that measure was live. The
-43 failures that remain on it are head length, a measure taken along the row's own declared angle against the master's,
-and they are the first thing the gate has said about that family that is about the drawings.
+### The three states
+
+A row is PASS when every measure it was supposed to carry ran and came back clean, INCOMPLETE when a measure it was
+supposed to carry could not run, and FAIL when one ran and came back outside its band. INCOMPLETE is its own verdict, not
+a soft fail and not a pass, because a row nothing was asked of is not a row that passed.
+
+### And the marker that matters more than the verdict
+
+Every one of the 78 rows is a composed row: its provenance carries `generated_by` and a `transform`. On a composed row
+the frames are one sprite placed by a rigid transform, so blade length along the declared angle and haft width at the
+declared grip are distances compared with themselves. They are recorded in `self_satisfying` on every row of the tree, and
+that marker is the honest headline of this sweep: 78 rows pass, and both measures that carried the verdict on all 78 are
+measures that cannot fail for a reason in the drawing.
+
+### The three twin_fangs failures, and why they are not being tuned away
+
+| row | frame | reading | band |
+| --- | --- | --- | --- |
+| twin_fangs DEATH right | 6 | +0.60% (300.8 px against the master frame's 299.0 px) | 0.5% |
+| twin_fangs VICTORY left | 4 | +0.54% (300.5 px against 298.9 px) | 0.5% |
+| twin_fangs JUMP right | 3 | +0.50% (300.3 px against 298.8 px) | 0.5% |
+
+These are the first readings of the declared-angle length measure on those rows: before the early return was removed,
+twin_fangs was never measured at all. They are marginal and they sit where the resampling floor sits, not where a drawing
+defect sits: the same measure reads 643.08 to 643.84 px across the twelve shadow_blade frames, a 0.12% spread, and the
+twin_fangs spread crosses 0.5% on three of twenty-six rows. A rigid rotation of a raster sprite can change a measured
+length by a few tenths of a percent without any ink moving.
+
+So the band is not being widened and the failures are not being waived. Two readings are open and the next person needs
+to know which is being taken:
+
+- If the declared-angle length is a measure of the compositor on composed rows, it belongs in `per_frame` as a report and
+  not in the verdict, and its noise floor has to be proved both ways on a synthetic bar rotated through the row's angle
+  range before anything else is concluded from it.
+- If it stays in the verdict, then three delivered twin_fangs rows are red at the resolution of the raster, and the
+  correct next move is to re-compose those frames and see whether the reading follows the sprite or the resampling.
+
+Nothing was re-composed and nothing was re-tuned while writing this. The rows stand as delivered.
 
 ## ALL.png is a contact sheet, not a reconstruction
 
