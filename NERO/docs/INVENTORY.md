@@ -139,3 +139,30 @@ the rest family by family, finishing a family before starting one. The arithmeti
 about 100 usable frames a night. That citation is withdrawn: only 6 of the log's 95 records carry a timestamp,
 so the log cannot say when those frames were drawn. The figure now rests on the 210-image day divided by a
 31-call run and the 15 usable frames a run measured, which is still about 100 and is one leg rather than two.
+
+## Census of 2026-12-10 04:34, counted from the tree
+
+The numbers below are file counts read from the tree at that time, not from an earlier inventory. The brief's
+scope is `NERO/docs/NERO_modular_asset_prompts.md`: 8 weapon families x 13 animations = 104 rows at 80 frames per
+family, 640 frames; 5 armour families x 3 tiers = 15 pieces, with no animation set asked for on armour.
+
+| weapon family | gameplay rows (1536) | frames in rows | per-frame provenance | 1024 record frames |
+|---|---|---|---|---|
+| shadow_blade | 13 delivered, plus 13 pre-rebuild | 80 | yes, all 13 rows | 80 (13 animations) |
+| doom_axe | 0 | 0 | no | 14 (IDLE 6, WALK 8) |
+| soul_reaper | 0 | 0 | no | 80 (13 animations) |
+| void_spear | 0 | 0 | no | 80 (13 animations) |
+| twin_fangs | 0 | 0 | no | 18 (BLOCK 4, IDLE 6, RUN 8) |
+| twinblade | 0 | 0 | no | 0 |
+| war_claws | 0 | 0 | no | 0 |
+| war_hammer | 0 | 0 | no | 0 |
+| **total** | **13** | **80** | **1 family of 8** | **272** |
+
+Armour: five families, one image per tier, three per family, 15 images in total. No gameplay rows, no frames, no
+provenance. The armour families are shadow_hunter, iron_reaper, night_stalker, infernal and void_sovereign.
+
+So: 272 of the brief's 640 weapon frames exist as 1024 records, three of the eight weapon families have never been
+drawn, and 80 of the 640 exist as gameplay rows, all of them in one family. The 272 reproduces the 272 cells this file
+and `LIBRARY_STATE_2026-12-10.md` recorded earlier, which is the check that the counting method answers a known number
+before its new one is believed.
+
