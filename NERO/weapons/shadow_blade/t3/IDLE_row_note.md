@@ -1,13 +1,14 @@
 # shadow_blade t3 IDLE: motion note for the animation pass
 
-Recorded 2026-12-10 by the frame pipeline. Row `NERO/weapons/shadow_blade/t3/rows/row_IDLE.png`,
-6 frames, 1600 px cells, sidecar `shadow_blade_t3_IDLE.provenance.json`. No pixel in this row was
-changed for this note and nothing here is a gate result. It is carried forward to the animation pass.
+Recorded 2026-12-10 by the frame pipeline from the built row. Row
+`NERO/weapons/shadow_blade/t3/rows/row_IDLE.png`, 6 frames, 1600 px cells, sidecar
+`shadow_blade_t3_IDLE.provenance.json`. No pixel was changed for this note and nothing here is a gate
+result.
 
-## The number
+## The finding, measured on the row as it stood before the track change
 
-Blade tip travel across the loop, in the 1536 character frame: **129.6 px**. ATTACK_1 on the same
-grip travels **1375.6 px**. The idle moves 9.4 percent of what the attack moves.
+Blade tip travel across the loop, in the 1536 character frame: **129.6 px**. ATTACK_1 on the same grip:
+**1375.6 px**, so the idle moved 9.4 percent of what the attack moves. The track was -6, -3, 0, 3, 6, -6.
 
 | frame | angle | tip (x, y) | step from previous |
 |---|---|---|---|
@@ -19,29 +20,37 @@ grip travels **1375.6 px**. The idle moves 9.4 percent of what the attack moves.
 | 6 | -6 | 781.2, 1478.6 | 129.6 |
 | loop to 1 | -6 | 781.2, 1478.6 | 0.0 |
 
-## What the shape says
+Two things in that shape, both visible at 12 fps, neither of them a pixel defect:
 
-Two things, both visible at 12 fps, neither of them a pixel defect:
-
-- The return is a single-frame snap. Four frames drift 32 px each, then frame 6 jumps 129.6 px back,
+- The return was a single-frame snap. Four frames drifted 32 px each, then frame 6 jumped 129.6 px back,
   four times the drift step, inside one 83 ms frame.
-- Frame 6 duplicates frame 1 in pose (both -6.0) and in tip position, so the loop ends on a dead
-  frame: 0 px of movement into the loop point.
+- Frame 6 duplicated frame 1 in pose (both -6.0) and in tip position, so the loop ended on a dead frame:
+  0 px of movement into the loop point.
 
-The row as built is therefore a drift, a snap and a hold rather than a breathing idle.
+## Where the row stands now
 
-## Why it is recorded
+The shared track is now -6, -2, 2, 6, 2, -2, an even out-and-back with a 4 degree step in both directions
+including across the loop point, and the four IDLE rows were rebuilt and re-gated at ed6badf. On the
+rebuilt row the tip steps 43.2, 43.3, 43.2, 43.8, 43.2 and 43.2 px including the loop step, so the snap
+and the dead frame are gone and the span is unchanged at 129.7 px.
 
-A hero weapon's idle is the pose a player looks at most. In the four-family preview rendered on
-2026-12-10, with each weapon fitted to a 720 px panel height, the shadow_blade idle tip moves 75 px
-against 675 to 758 px for its attack, so next to the swing it reads as close to still. Main's call on
-2026-12-10: record it against this row, do not change the row, and do not put it to the user as a
-decision.
+What is left is sampling rather than shape: 4 degrees is 43 px of tip travel on a 620 px lever, and six
+frames at 12 fps put the tip in six discrete positions per half second. Whether that reads as a drift or
+as a tick belongs to the animation pass, not to a preview.
 
-## What a fix would look like, not done here
+## Candidate shapes for the pass
 
-The angle track is shared across the families built so far (idle -6, -3, 0, 3, 6, -6 and attack 1
--115, -130, -60, 20, 62, 34 on all four), so a change to the sway is an animation-pass change that
-lands on every weapon at once rather than a shadow_blade row edit. Three candidate shapes: widen the
-sway past 12 degrees, ease the return across two frames instead of one, or add a slow secondary
-rotation so the tip keeps moving through the loop. The third also removes the dead sixth frame.
+All of these land on every family at once, because the track is shared.
+
+- Widen the sway past 12 degrees.
+- Ease the return across two frames instead of one. The even out-and-back above already does this, so
+  this option is taken.
+- Add a slow secondary rotation so the tip keeps moving through the loop point.
+- Sample the same span over more frames, 8 or 12 per cycle instead of 6, so the tip moves less per frame
+  without changing the pose range. This is the one the step measurement points at. Its cost, so the
+  choice is made on numbers: the pose list doubles, so 12 poses to compose and gate per family instead of
+  6, and the row's own pixel count doubles with it, 15.36 MP at 6 frames of a 1600 px cell against
+  30.72 MP at 12. Under the sprite-plus-transform route the stored per-frame cost is a transform entry
+  and stays small, so the real cost is the doubling of the pose work and the rebuild of every family. At a
+  fixed 12 fps it also halves the speed of the sway, from a 0.5 s cycle to a 1.0 s cycle, unless playback
+  goes to 24 fps with it.
