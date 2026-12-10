@@ -1,11 +1,22 @@
 {
- "_what": "the thirteen delivered void_spear sheets re-run through hand_locator after the map-back fix (5364c0f8), answering which of the 2026-12-10 judging pass's findings survive",
+ "_what": "the thirteen delivered void_spear animation sheets re-run through hand_locator after the map-back fix (5364c0f8), at full keys: every row separate, ATTACK_1 and ATTACK_2 apart",
  "date": "2026-12-10",
- "instrument": "NERO/tools/hand_locator.weapon_component on each 1024 cell, first cell of each row and every cell measured",
- "note": "this scratch pass keys rows by the first token of the animation name, so ATTACK_1 and ATTACK_2 are one entry; twelve entries for thirteen rows. Re-run with full keys before any per-row table is published.",
- "measure": "mask px, the mask's share lying on the frame's own ink (alpha >= 24), and the mask's bounding box",
+ "instrument": "NERO/tools/hand_locator.weapon_component on every 1024 cell of every sheet, name passed as '<ANIM> cell<n>'",
+ "measure": "mask px, the mask's share lying on the frame's own ink (alpha >= 24), the mask's bounding box, and the mask's row extent",
+ "supersedes": "the 2026-12-10 scratch pass, which keyed rows by the first token of the animation name and so had twelve entries for thirteen rows; that record is kept in this file's history, not restated",
+ "caveat_on_ink": "on_ink reads 1.0 on every cell and cannot be read as a result: the finder intersects its mask with the frame's own alpha before returning, so the mask is a subset of the ink by construction. The number that can still fail is recall against the weapon's ink, which is not measured here. Do not quote the 100 per cent as evidence that the mask is on the weapon.",
+ "caveat_extent": "extent is a report and not a gate (main's ruling of 2026-12-10): a foreshortened weapon is legitimately shorter, and the pose-invariant reference is the figure's own height, which cell_normalise uses",
+ "summary": {
+  "rows": 13,
+  "cells_measured": 80,
+  "row_median_extent_px_min": 310,
+  "row_median_extent_px_max": 893,
+  "row_median_spread_x": 2.88,
+  "cells_reading_full_on_ink": 80,
+  "cells_with_a_finder_error": 0
+ },
  "rows": {
-  "ATTACK": {
+  "ATTACK_1": {
    "cells": [
     {
      "cell": 1,
@@ -18,7 +29,8 @@
      "cols": [
       31,
       991
-     ]
+     ],
+     "extent_px": 525
     },
     {
      "cell": 2,
@@ -31,7 +43,8 @@
      "cols": [
       61,
       926
-     ]
+     ],
+     "extent_px": 226
     },
     {
      "cell": 3,
@@ -44,7 +57,8 @@
      "cols": [
       73,
       947
-     ]
+     ],
+     "extent_px": 343
     },
     {
      "cell": 4,
@@ -57,7 +71,8 @@
      "cols": [
       417,
       933
-     ]
+     ],
+     "extent_px": 231
     },
     {
      "cell": 5,
@@ -70,7 +85,8 @@
      "cols": [
       80,
       974
-     ]
+     ],
+     "extent_px": 409
     },
     {
      "cell": 6,
@@ -83,16 +99,134 @@
      "cols": [
       60,
       928
-     ]
+     ],
+     "extent_px": 502
     }
    ],
-   "median_px": 14370,
-   "median_extent_px": 871,
-   "extent_range_px": [
-    516,
-    960
+   "n_cells": 6,
+   "median_extent_px": 376,
+   "min_extent_px": 226,
+   "max_extent_px": 525
+  },
+  "ATTACK_2": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 19972,
+     "on_ink": 1.0,
+     "rows": [
+      22,
+      490
+     ],
+     "cols": [
+      356,
+      988
+     ],
+     "extent_px": 469
+    },
+    {
+     "cell": 2,
+     "px": 22184,
+     "on_ink": 1.0,
+     "rows": [
+      57,
+      732
+     ],
+     "cols": [
+      203,
+      949
+     ],
+     "extent_px": 676
+    },
+    {
+     "cell": 3,
+     "px": 20178,
+     "on_ink": 1.0,
+     "rows": [
+      148,
+      336
+     ],
+     "cols": [
+      663,
+      997
+     ],
+     "extent_px": 189
+    },
+    {
+     "cell": 4,
+     "px": 25880,
+     "on_ink": 1.0,
+     "rows": [
+      179,
+      617
+     ],
+     "cols": [
+      38,
+      986
+     ],
+     "extent_px": 439
+    },
+    {
+     "cell": 5,
+     "px": 19999,
+     "on_ink": 1.0,
+     "rows": [
+      220,
+      659
+     ],
+     "cols": [
+      154,
+      970
+     ],
+     "extent_px": 440
+    },
+    {
+     "cell": 6,
+     "px": 8236,
+     "on_ink": 1.0,
+     "rows": [
+      170,
+      646
+     ],
+     "cols": [
+      46,
+      863
+     ],
+     "extent_px": 477
+    },
+    {
+     "cell": 7,
+     "px": 13803,
+     "on_ink": 1.0,
+     "rows": [
+      388,
+      611
+     ],
+     "cols": [
+      69,
+      954
+     ],
+     "extent_px": 224
+    },
+    {
+     "cell": 8,
+     "px": 8897,
+     "on_ink": 1.0,
+     "rows": [
+      160,
+      689
+     ],
+     "cols": [
+      74,
+      737
+     ],
+     "extent_px": 530
+    }
    ],
-   "min_on_ink_share": 1.0
+   "n_cells": 8,
+   "median_extent_px": 454,
+   "min_extent_px": 189,
+   "max_extent_px": 676
   },
   "BLOCK": {
    "cells": [
@@ -107,7 +241,8 @@
      "cols": [
       535,
       809
-     ]
+     ],
+     "extent_px": 493
     },
     {
      "cell": 2,
@@ -120,7 +255,8 @@
      "cols": [
       274,
       790
-     ]
+     ],
+     "extent_px": 742
     },
     {
      "cell": 3,
@@ -133,7 +269,8 @@
      "cols": [
       408,
       825
-     ]
+     ],
+     "extent_px": 710
     },
     {
      "cell": 4,
@@ -146,16 +283,14 @@
      "cols": [
       234,
       789
-     ]
+     ],
+     "extent_px": 913
     }
    ],
-   "median_px": 17741,
-   "median_extent_px": 725,
-   "extent_range_px": [
-    492,
-    912
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 4,
+   "median_extent_px": 726,
+   "min_extent_px": 493,
+   "max_extent_px": 913
   },
   "DEATH": {
    "cells": [
@@ -170,7 +305,8 @@
      "cols": [
       495,
       759
-     ]
+     ],
+     "extent_px": 748
     },
     {
      "cell": 2,
@@ -183,7 +319,8 @@
      "cols": [
       287,
       826
-     ]
+     ],
+     "extent_px": 922
     },
     {
      "cell": 3,
@@ -196,7 +333,8 @@
      "cols": [
       598,
       823
-     ]
+     ],
+     "extent_px": 624
     },
     {
      "cell": 4,
@@ -209,7 +347,8 @@
      "cols": [
       611,
       762
-     ]
+     ],
+     "extent_px": 547
     },
     {
      "cell": 5,
@@ -222,7 +361,8 @@
      "cols": [
       610,
       807
-     ]
+     ],
+     "extent_px": 924
     },
     {
      "cell": 6,
@@ -235,16 +375,14 @@
      "cols": [
       607,
       911
-     ]
+     ],
+     "extent_px": 923
     }
    ],
-   "median_px": 21733,
-   "median_extent_px": 834,
-   "extent_range_px": [
-    546,
-    923
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 6,
+   "median_extent_px": 835,
+   "min_extent_px": 547,
+   "max_extent_px": 924
   },
   "FALL": {
    "cells": [
@@ -259,7 +397,8 @@
      "cols": [
       504,
       779
-     ]
+     ],
+     "extent_px": 681
     },
     {
      "cell": 2,
@@ -272,7 +411,8 @@
      "cols": [
       535,
       810
-     ]
+     ],
+     "extent_px": 450
     },
     {
      "cell": 3,
@@ -285,7 +425,8 @@
      "cols": [
       413,
       840
-     ]
+     ],
+     "extent_px": 725
     },
     {
      "cell": 4,
@@ -298,18 +439,16 @@
      "cols": [
       578,
       802
-     ]
+     ],
+     "extent_px": 514
     }
    ],
-   "median_px": 20303,
-   "median_extent_px": 596,
-   "extent_range_px": [
-    449,
-    724
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 4,
+   "median_extent_px": 597,
+   "min_extent_px": 450,
+   "max_extent_px": 725
   },
-  "GET": {
+  "GET_UP": {
    "cells": [
     {
      "cell": 1,
@@ -322,7 +461,8 @@
      "cols": [
       676,
       839
-     ]
+     ],
+     "extent_px": 565
     },
     {
      "cell": 2,
@@ -335,7 +475,8 @@
      "cols": [
       698,
       769
-     ]
+     ],
+     "extent_px": 912
     },
     {
      "cell": 3,
@@ -348,7 +489,8 @@
      "cols": [
       556,
       853
-     ]
+     ],
+     "extent_px": 924
     },
     {
      "cell": 4,
@@ -361,7 +503,8 @@
      "cols": [
       526,
       774
-     ]
+     ],
+     "extent_px": 456
     },
     {
      "cell": 5,
@@ -374,16 +517,14 @@
      "cols": [
       293,
       773
-     ]
+     ],
+     "extent_px": 893
     }
    ],
-   "median_px": 19181,
-   "median_extent_px": 892,
-   "extent_range_px": [
-    455,
-    923
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 5,
+   "median_extent_px": 893,
+   "min_extent_px": 456,
+   "max_extent_px": 924
   },
   "HIT": {
    "cells": [
@@ -398,7 +539,8 @@
      "cols": [
       513,
       777
-     ]
+     ],
+     "extent_px": 411
     },
     {
      "cell": 2,
@@ -411,7 +553,8 @@
      "cols": [
       269,
       830
-     ]
+     ],
+     "extent_px": 660
     },
     {
      "cell": 3,
@@ -424,16 +567,14 @@
      "cols": [
       431,
       816
-     ]
+     ],
+     "extent_px": 817
     }
    ],
-   "median_px": 27397,
-   "median_extent_px": 659,
-   "extent_range_px": [
-    410,
-    816
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 3,
+   "median_extent_px": 660,
+   "min_extent_px": 411,
+   "max_extent_px": 817
   },
   "IDLE": {
    "cells": [
@@ -448,7 +589,8 @@
      "cols": [
       233,
       532
-     ]
+     ],
+     "extent_px": 441
     },
     {
      "cell": 2,
@@ -461,7 +603,8 @@
      "cols": [
       233,
       526
-     ]
+     ],
+     "extent_px": 435
     },
     {
      "cell": 3,
@@ -474,7 +617,8 @@
      "cols": [
       281,
       791
-     ]
+     ],
+     "extent_px": 675
     },
     {
      "cell": 4,
@@ -487,7 +631,8 @@
      "cols": [
       269,
       790
-     ]
+     ],
+     "extent_px": 688
     },
     {
      "cell": 5,
@@ -500,7 +645,8 @@
      "cols": [
       273,
       791
-     ]
+     ],
+     "extent_px": 680
     },
     {
      "cell": 6,
@@ -513,16 +659,14 @@
      "cols": [
       273,
       791
-     ]
+     ],
+     "extent_px": 691
     }
    ],
-   "median_px": 18408,
-   "median_extent_px": 676,
-   "extent_range_px": [
-    434,
-    690
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 6,
+   "median_extent_px": 677,
+   "min_extent_px": 435,
+   "max_extent_px": 691
   },
   "JUMP": {
    "cells": [
@@ -537,7 +681,8 @@
      "cols": [
       553,
       839
-     ]
+     ],
+     "extent_px": 885
     },
     {
      "cell": 2,
@@ -550,7 +695,8 @@
      "cols": [
       565,
       832
-     ]
+     ],
+     "extent_px": 429
     },
     {
      "cell": 3,
@@ -563,7 +709,8 @@
      "cols": [
       540,
       802
-     ]
+     ],
+     "extent_px": 431
     },
     {
      "cell": 4,
@@ -576,7 +723,8 @@
      "cols": [
       350,
       806
-     ]
+     ],
+     "extent_px": 701
     },
     {
      "cell": 5,
@@ -589,7 +737,8 @@
      "cols": [
       325,
       830
-     ]
+     ],
+     "extent_px": 734
     },
     {
      "cell": 6,
@@ -602,16 +751,14 @@
      "cols": [
       453,
       819
-     ]
+     ],
+     "extent_px": 829
     }
    ],
-   "median_px": 20956,
-   "median_extent_px": 716,
-   "extent_range_px": [
-    428,
-    884
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 6,
+   "median_extent_px": 717,
+   "min_extent_px": 429,
+   "max_extent_px": 885
   },
   "RUN": {
    "cells": [
@@ -626,7 +773,8 @@
      "cols": [
       417,
       965
-     ]
+     ],
+     "extent_px": 691
     },
     {
      "cell": 2,
@@ -639,7 +787,8 @@
      "cols": [
       372,
       961
-     ]
+     ],
+     "extent_px": 705
     },
     {
      "cell": 3,
@@ -652,7 +801,8 @@
      "cols": [
       553,
       964
-     ]
+     ],
+     "extent_px": 455
     },
     {
      "cell": 4,
@@ -665,7 +815,8 @@
      "cols": [
       442,
       968
-     ]
+     ],
+     "extent_px": 671
     },
     {
      "cell": 5,
@@ -678,7 +829,8 @@
      "cols": [
       370,
       963
-     ]
+     ],
+     "extent_px": 766
     },
     {
      "cell": 6,
@@ -691,7 +843,8 @@
      "cols": [
       714,
       972
-     ]
+     ],
+     "extent_px": 296
     },
     {
      "cell": 7,
@@ -704,7 +857,8 @@
      "cols": [
       164,
       991
-     ]
+     ],
+     "extent_px": 913
     },
     {
      "cell": 8,
@@ -717,18 +871,16 @@
      "cols": [
       539,
       949
-     ]
+     ],
+     "extent_px": 394
     }
    ],
-   "median_px": 21449,
-   "median_extent_px": 680,
-   "extent_range_px": [
-    295,
-    912
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 8,
+   "median_extent_px": 681,
+   "min_extent_px": 296,
+   "max_extent_px": 913
   },
-  "SPECIAL": {
+  "SPECIAL_ATTACK": {
    "cells": [
     {
      "cell": 1,
@@ -741,7 +893,8 @@
      "cols": [
       542,
       965
-     ]
+     ],
+     "extent_px": 284
     },
     {
      "cell": 2,
@@ -754,7 +907,8 @@
      "cols": [
       189,
       985
-     ]
+     ],
+     "extent_px": 445
     },
     {
      "cell": 3,
@@ -767,7 +921,8 @@
      "cols": [
       598,
       977
-     ]
+     ],
+     "extent_px": 282
     },
     {
      "cell": 4,
@@ -780,7 +935,8 @@
      "cols": [
       90,
       933
-     ]
+     ],
+     "extent_px": 309
     },
     {
      "cell": 5,
@@ -793,7 +949,8 @@
      "cols": [
       638,
       965
-     ]
+     ],
+     "extent_px": 172
     },
     {
      "cell": 6,
@@ -806,7 +963,8 @@
      "cols": [
       65,
       956
-     ]
+     ],
+     "extent_px": 346
     },
     {
      "cell": 7,
@@ -819,7 +977,8 @@
      "cols": [
       479,
       986
-     ]
+     ],
+     "extent_px": 300
     },
     {
      "cell": 8,
@@ -832,7 +991,8 @@
      "cols": [
       110,
       910
-     ]
+     ],
+     "extent_px": 312
     },
     {
      "cell": 9,
@@ -845,7 +1005,8 @@
      "cols": [
       58,
       964
-     ]
+     ],
+     "extent_px": 397
     },
     {
      "cell": 10,
@@ -858,16 +1019,14 @@
      "cols": [
       261,
       971
-     ]
+     ],
+     "extent_px": 507
     }
    ],
-   "median_px": 21448,
-   "median_extent_px": 753,
-   "extent_range_px": [
-    327,
-    906
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 10,
+   "median_extent_px": 310,
+   "min_extent_px": 172,
+   "max_extent_px": 507
   },
   "VICTORY": {
    "cells": [
@@ -882,7 +1041,8 @@
      "cols": [
       215,
       670
-     ]
+     ],
+     "extent_px": 622
     },
     {
      "cell": 2,
@@ -895,7 +1055,8 @@
      "cols": [
       264,
       820
-     ]
+     ],
+     "extent_px": 766
     },
     {
      "cell": 3,
@@ -908,7 +1069,8 @@
      "cols": [
       494,
       838
-     ]
+     ],
+     "extent_px": 384
     },
     {
      "cell": 4,
@@ -921,7 +1083,8 @@
      "cols": [
       542,
       794
-     ]
+     ],
+     "extent_px": 349
     },
     {
      "cell": 5,
@@ -934,7 +1097,8 @@
      "cols": [
       264,
       870
-     ]
+     ],
+     "extent_px": 708
     },
     {
      "cell": 6,
@@ -947,16 +1111,14 @@
      "cols": [
       174,
       689
-     ]
+     ],
+     "extent_px": 607
     }
    ],
-   "median_px": 18103,
-   "median_extent_px": 613,
-   "extent_range_px": [
-    348,
-    765
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 6,
+   "median_extent_px": 614,
+   "min_extent_px": 349,
+   "max_extent_px": 766
   },
   "WALK": {
    "cells": [
@@ -971,7 +1133,8 @@
      "cols": [
       349,
       790
-     ]
+     ],
+     "extent_px": 901
     },
     {
      "cell": 2,
@@ -984,7 +1147,8 @@
      "cols": [
       346,
       836
-     ]
+     ],
+     "extent_px": 894
     },
     {
      "cell": 3,
@@ -997,7 +1161,8 @@
      "cols": [
       224,
       800
-     ]
+     ],
+     "extent_px": 739
     },
     {
      "cell": 4,
@@ -1010,7 +1175,8 @@
      "cols": [
       273,
       824
-     ]
+     ],
+     "extent_px": 759
     },
     {
      "cell": 5,
@@ -1023,7 +1189,8 @@
      "cols": [
       522,
       810
-     ]
+     ],
+     "extent_px": 448
     },
     {
      "cell": 6,
@@ -1036,7 +1203,8 @@
      "cols": [
       595,
       803
-     ]
+     ],
+     "extent_px": 297
     },
     {
      "cell": 7,
@@ -1049,23 +1217,28 @@
      "cols": [
       308,
       792
-     ]
+     ],
+     "extent_px": 728
+    },
+    {
+     "cell": 8,
+     "px": 18839,
+     "on_ink": 1.0,
+     "rows": [
+      36,
+      750
+     ],
+     "cols": [
+      337,
+      803
+     ],
+     "extent_px": 715
     }
    ],
-   "median_px": 18752,
-   "median_extent_px": 738,
-   "extent_range_px": [
-    296,
-    900
-   ],
-   "min_on_ink_share": 1.0
+   "n_cells": 8,
+   "median_extent_px": 733,
+   "min_extent_px": 297,
+   "max_extent_px": 901
   }
- },
- "findings": {
-  "on_ink": "every measured cell's mask lies wholly on the artwork's ink, minimum share 1.00, where the multiplying map put it beside the weapon at 1.4 to 3.0 percent. The pass's centroid and area verdicts were taken on the displaced mask, so none of them is evidence of anything.",
-  "idle_vs_death": "the pass reported the spear at about 140 px in IDLE against about 270 px in DEATH, a factor of 1.9. Through the corrected finder the row medians are 676 px and 834 px, a factor of 1.23. The 1.9 does not survive.",
-  "row_spread": "the row medians run 596 px to 892 px, a factor of 1.50, and that is a real spread to look at rather than an artefact: it is not a pass or fail, because extent cannot gate (a spear pointing at the camera is genuinely shorter).",
-  "within_row": "the within-row spread is large, for example 295 to 912 px on RUN, which is pose and foreshortening, and is the reason the extent is a report.",
-  "not_claimed": "no row is passed or failed here. This record replaces the pass's numbers with measured ones and leaves the verdict to the judging lane."
  }
 }
