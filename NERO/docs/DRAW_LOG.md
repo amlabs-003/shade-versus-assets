@@ -456,3 +456,15 @@ rejected ("Invalid username or token"). That rejection is the stored token and n
 credential hunt. It cannot be stripped from the agent shell, which refuses a remote change outright ("the workspace git remote is
 managed by setup"), and editing `.git/config` by hand would be getting around that guard rather than fixing anything. Recorded here
 so the next lane that sees a push fail reads this line first.
+
+### The two tight cells in soul_reaper JUMP, 2026-12-10 02:31
+
+The sweep flagged soul_reaper JUMP frames 3 and 4 as clipped at the top inside the 2 px rule. Inspected before
+touching: neither frame has ink in row 0, and both content boxes start at row 2, which is the margin itself.
+Nothing was cropped; the frames were tight, and 6 px inside the lane's 8 px floor.
+
+Fixed as a re-pad and nothing else: each of the two cells translated down 7 px, integer shift, no resample, no
+scale change, no other cell of the sheet touched. The rows the shift drops at the bottom were empty in both
+cells beforehand, so no pixel was lost. After: clip gate returns nothing for the sheet, both cells carry a 9 px
+top margin, the other four cells are byte-identical. The rows are still pre-rebuild like every other row in the
+library; this fixed a margin, not the construction.

@@ -219,3 +219,32 @@ python3 NERO/tools/library_state_sweep.py --families shadow_blade,soul_reaper,vo
 Spot check, run on 2026-12-10: void_spear IDLE frame 3 recomputed from the sheet reproduces its record
 exactly, body 773 px, sole 947, crown 174, lowest ink 968, head/body 0.098.
 
+
+## Corrections and instrument notes, added 02:31
+
+**The two flagged cells were tight, not cropped, and the first report said "crop" when it should have said
+"tight".** soul_reaper JUMP frames 3 and 4 have no ink in row 0 and their content box starts at row 2, which
+is exactly the 2 px margin the gate fires on. Nothing was missing from either frame. Both cells were still
+6 px inside the lane's own 8 px margin floor, so they were re-padded: each cell translated down 7 px, integer
+shift, no resample and no scale change. The dropped bottom rows were empty in both cells before the shift, so
+no pixel was lost. Verified after: the clip gate returns nothing for that sheet, the two cells now carry a
+9 px top margin, and the other four cells of the sheet are byte-identical.
+
+**The weapon extent column is not evidence yet.** shadow_blade BLOCK reading 142 px against 500 to 750
+elsewhere in the same family is the finder returning a fragment rather than the weapon, and a 5.25x spread
+produced by a finder that sometimes returns a fragment is a fact about the finder. Until the component choice
+is stable, every extent number in this file is a report about the instrument first and the drawing second.
+
+**The collar-top measure answering on 4 of 272 cells is the finding, not a gap to fill.** That is a 98.5 per
+cent refusal rate. A measure that cannot answer on 268 cells has not told us the weapon is inconsistent; it has
+told us the finder cannot see a haft that never crosses the body. Recorded as a refusal rate.
+
+**Reproduction checks, one per instrument quoted above**, run on 2026-12-10:
+
+| instrument | known answer it reproduces | result |
+| --- | --- | --- |
+| `figure_head.find` | void_spear IDLE frame 3, body 773 px, sole 947, crown 174, head/body 0.098 | reproduces exactly on recompute from the sheet |
+| lowest ink | the declared ground line, 968 | 255 of 272 cells read 966 to 970, and the same cell reads 968 on recompute |
+| `clip_gate` | soul_reaper JUMP frames 3 and 4 flag `top` before the fix and nothing after | reproduces both ways |
+| `hand_locator.weapon_component` | void_spear IDLE frame 3, weapon 427.9 px | reproduces on recompute |
+| `hand_locator.anatomy` | it has no known answer to reproduce: it refuses on 98.5 per cent of cells, and it raises `IndexError` instead of refusing on any canvas narrower than 1024 px. It is not quoted as evidence anywhere in this file |
