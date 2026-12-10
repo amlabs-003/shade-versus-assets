@@ -239,10 +239,18 @@ Family silhouette identity for {fam['name']}: {fam['design']}
 This component must composite into the existing {fam['name']} showcase master without a relight:
 same shared character scale (figure height 900 px on a 1024 frame, the soles of both feet at
 y=968), same camera, same light direction from the upper front, same rim lights, same material
-response. Draw the piece in the same 2D side-on-to-three-quarter presentation the showcase uses,
-facing right. The fit brings the piece down to the rig's bone length and rotates it onto the bone's
-own axis, so the draw does not have to arrive axis-aligned; its proportions and its light do have to
-arrive right.
+response.
+
+DRAW THE PIECE IN THE GAMEPLAY SIDE VIEW, the same view as the rig it is placed on: the body seen
+from the side, facing right, the near arm and the near leg toward the viewer and the far side behind
+them. That is the view the components ship in and the view the fit places into. The showcase's
+side-on-to-three-quarter presentation belongs to the showcase sheet alone: a component drawn in it
+arrives turned away from the rig, and the fit can only correct a piece whose own long axis is already
+within 45 degrees of its bone. So the piece is drawn at the angle its limb actually holds on the rig,
+in silhouette as it reads from the side, and not straightened or turned to show more of its face.
+
+The fit brings the piece down to the rig's bone length, so the draw does not have to arrive at the
+right size. Its view, its proportions and its light do have to arrive right.
 
 {STUDIO}
 
