@@ -100,6 +100,18 @@ def gate_class(family):
 # caller that gets zero must fail rather than proceed: a check that examined nothing can never return the same answer as a
 # check that examined everything and was satisfied.
 def find_sheet(family, anim, want=None):
+    """The sheet for a row: the pipeline's own build if it is there, the delivered 1024 record otherwise.
+
+    THE BUILD WINS. Both can be on disk at once - NERO/anim/<family>/ holds the draw lane's flattened 1024 records and
+    NERO/weapons/<family>/<tier>/rows/ holds the pipeline's own row_<ANIM>_<n>x1536.png - and a gate that quietly kept
+    measuring the record after a rebuild would report yesterday's drawing as today's. So the rows directory is searched
+    first, any tier, and which one was used is returned with the path for the caller to report.
+    """
+    built = sorted(glob.glob(os.path.join(N, "weapons", family, "*", "rows", "row_%s_*.png" % anim)))
+    if want is not None:
+        built = [h for h in built if sheet_cell(h) == want]
+    if built:
+        return built[-1]
     pat = os.path.join(N, "anim", family, f"anim_{family}_{anim}_*_v01.png")
     hits = sorted(glob.glob(pat))
     if want is not None:

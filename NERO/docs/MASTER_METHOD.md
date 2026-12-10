@@ -1104,6 +1104,33 @@ The rule both cases give: run the measure on the reference before it judges a dr
 A measure answering a question nobody asked reads exactly like a measure that is right until the reference is put in
 front of it.
 
+## A band that accepts one form of a colour reports the other forms as absent
+
+Two cases on 2026-12-10, and between them they cost a finding that had already been written down as a defect.
+
+The gold fracture web was recorded as missing from soul_reaper BLOCK and VICTORY, which read 0.17 and 0.01 gold pixels
+per 1000 figure pixels against ATTACK_1's 5.61. Both rows carry the web. BLOCK draws it in a cream-gold whose blue
+channel is 112 where the band required below 95, and VICTORY draws it in a paler bone-gold still. The band knew one
+saturation of gold and had no way to say so, so the paler rows came back as an absent feature. The row that finally
+exposed it was one the eye could settle in a second and the table could not settle at all.
+
+The same night, the weapon's no-gold band read 12.56 per 1000 on a shadow blade and 11.66 on a doom_axe, both of which
+are the bright edge of the object rather than trim: a dashed line down the cutting edge, and the rim of a red-hot
+crescent. Every IDLE row reads zero, so the band would have passed stills and failed every motion row, which is the
+worst shape a check can have because it looks like it is catching something.
+
+The rule: a colour band is a statement about one point in a colour space, and the thing it is asked to find varies around
+that point by lighting, by saturation and by how the artist mixed the paint. When the band is the only evidence, a zero is
+not evidence of absence, it is evidence that the band was narrow. The fix is never a wider band, because a wider band
+takes in the neighbouring feature; it is a second axis that separates the feature from what it is being confused with.
+Here that axis was distance from the silhouette: eroding the figure mask 12 px inward collapses the violet rim light from
+32.94 to 1.40 while the gold web survives at 5.61 to 3.30, so "on the edge" and "on the body" became two populations
+that a single count could not tell apart.
+
+And the tell that a band has gone wrong is the shape of the distribution across poses: a count that falls to near zero on
+the rows where the feature is most visible to the eye, while a neighbouring count rises, is a band reading the wrong
+thing, not a drawing missing something.
+
 ## A weapon master is the weapon alone on white ground, composed like its reference sheet
 
 Ruled 2026-12-09. Every weapon reference in the repo is the weapon alone on white, the band requirement and the

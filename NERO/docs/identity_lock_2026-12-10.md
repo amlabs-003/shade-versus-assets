@@ -6,18 +6,21 @@ character lock and the weapon lock state as fixed is listed here with the measur
 frame, and the ones with no such measurement are listed as unmeasured rather than given a proxy that reads a hue band and
 calls it identity.
 
-**The model is the gold fracture web.** The character lock states "matte black plate carrying thin gold fracture lines in
-a web across the chest, the pauldrons and the greaves". The measurement: gold pixels inside `head_box._mask`'s figure
-mask, divided by the figure's own area, so a row turned away from the camera cannot read as a row with no gold. Known
-case: soul_reaper ATTACK_1, where the web is unmistakable by eye, reads 5.61 per 1000 figure pixels; VICTORY reads 0.01
-and BLOCK 0.17, and the visual check shows those lines running violet instead of gold. The limits are written beside the
-number in `identity_feature_gold_web_2026-12-10.md`: a hue band, unvalidated against a hand count, gating nothing.
+**The model is the gold fracture web, and it is also the model of what goes wrong.** The character lock states "matte
+black plate carrying thin gold fracture lines in a web across the chest, the pauldrons and the greaves". The first
+measure was gold pixels inside the figure mask per 1000 figure pixels, and it reported the web missing from soul_reaper
+BLOCK and VICTORY at 0.17 and 0.01 against ATTACK_1's 5.61. That finding is withdrawn. Both rows carry the web: BLOCK in
+a cream-gold whose blue channel is 112 where the band required below 95, VICTORY in a paler bone-gold. The band accepted
+one saturation of gold and called the others absent, and the violet it read was the rim light, which a 12 px erosion of
+the figure mask collapses from 32.94 to 1.40 while gold survives the same erosion at 5.61 to 3.30. The replacement is a
+warm-line count with the weapon removed and the silhouette eroded, and it reads a web on all 44 rows of all five families.
+Numbers, tables and limits in `identity_feature_gold_web_2026-12-10.md`.
 
 ## What the locks state, and what can check it on a delivered frame
 
 | stated feature | measurement that would check it | status |
 |---|---|---|
-| thin gold fracture lines across chest, pauldrons, greaves | gold px per 1000 figure px | **measured**, instrument unvalidated: ATTACK_1 5.61 down to VICTORY 0.01 |
+| thin gold fracture lines across chest, pauldrons, greaves | warm-line px per 1000 armour px, weapon excluded, silhouette eroded | **measured, present on all 44 rows of all five families**: 1.09 to 21.15 per 1000, and the colour of the lines varies from (187,64,40) to (189,168,112), which is a constancy question and not a missing feature. The earlier two-row failure is withdrawn |
 | red rim light near side, violet rim light far side | colour of the silhouette's near and far edge bands | **measurable, not built** |
 | spiky black hair with a violet underlayer | violet px per 1000 head-region px | **measurable, not built**: 49 to 225 per 1000 across two families, which is a range, not a pass |
 | face in deep shadow, no readable features | mean luminance and local contrast inside the head region | **partly measurable**: luminance yes (37.5 to 55.8), "no readable features" is a judgement and is not a measure |
@@ -29,7 +32,7 @@ number in `identity_feature_gold_web_2026-12-10.md`: a hue band, unvalidated aga
 | torn skirt whose tears read as tears, not a hem | no measurement named | **unmeasured** |
 | build fixed by the stated ratios | figure height and limb ratios | **partly measured**: figure height is in `figure_box`; the limb ratios are not |
 | the weapon is the same object in every row | `weapon_gate`'s class measures | **measured**: haft thickness calibrated 0.80 to 1.20, blade length 0.5 percent on declared angles, overlap and area report-only |
-| no gold on the weapon | gold px inside the weapon mask | **measurable, not built** |
+| no gold on the weapon | gold px inside the weapon mask | **measured, and it cannot be a gate as built**: it reads a warm edge highlight as gold. 12.56 per 1000 on shadow_blade WALK f7, 11.66 on doom_axe WALK f1, and the counted pixels are a dashed line down the cutting edge and the bright rim of the crescent, not trim. Every IDLE row reads 0. Known cases both ways (0 clean, 576 dirty on a painted patch) in `identity_scan --self-test` |
 | five barbs along the outer edge at stated positions | count spine peaks along the outer edge | **not built** |
 | five chain strands with one pendant each | connected components hanging from the crown | **not built** |
 | five spiked star clusters down the haft | count clusters along the haft axis | **not built** |
@@ -37,13 +40,18 @@ number in `identity_feature_gold_web_2026-12-10.md`: a hue band, unvalidated aga
 
 ## What this table says
 
-One feature is measured, and it found a defect. One is measurably unmeasurable, and saying so is worth more than the gate
-it would have produced: a skin detector built on hue would have reported gold fracture lines as bare skin on the best
-frame in the library. The rest are either not built yet or not measurable, and each one names which.
+One feature is measured and it turned out to be present everywhere; the check that said otherwise was the defect. One
+is measurably unmeasurable, and saying so is worth more than the gate it would have produced: a skin detector built on
+hue would have reported gold fracture lines as bare skin on the best frame in the library. Two are built and refused as
+gates for stated reasons rather than quietly dropped: the weapon's no-gold band, which reads an edge highlight, and the
+figure's gold web, which reads a warm line but not the shape or the constancy of one. The rest are either not built yet
+or not measurable, and each one names which.
 
-The next three to build, in order of what they would catch: the weapon's no-gold check (one mask, one count, and the
-weapon is already isolated), the rim-light sides (two edge bands, and a swapped rim is visible at a glance), and the
-pauldron side (a centre-line comparison, which catches a mirrored build).
+The next two to build, in order of what they would catch: the rim-light sides (two edge bands, and a swapped rim is
+visible at a glance), and the pauldron side (a centre-line comparison, which catches a mirrored build). The weapon's
+no-gold check is built and waiting on a band that can tell trim from an edge highlight; the separator to try is the same
+one that worked on the figure, eroding the object's own mask so that a line on the silhouette and a line on the body are
+different populations.
 
 Nothing here gates anything yet. A measure joins a gate after it has a defined instrument, a known case in both
 directions, and its limits written beside its number - the standard blade length met at 0.38 percent on 51 real frames.

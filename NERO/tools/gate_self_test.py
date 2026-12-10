@@ -10,6 +10,7 @@ the only evidence that the gate is measuring what its proxy line says it measure
 Case construction is on pixels, not on a tolerance: the good case is the delivered frame untouched, the clip case slides
 the ink until it touches an edge, and the squash case scales the figure to 60% about the ground line.
 """
+import glob
 import os
 import sys
 
@@ -233,24 +234,46 @@ def main():
     cases.append(("weapon_gate", "provenance whose tip is on blank ground", "refused", not ok_off, why_off))
     # provenance is read from the row's own directory and nowhere else: a file in NERO/manifests must not be paired with
     # a sheet of the same name somewhere else
-    sheet_attack = WG.find_sheet("shadow_blade", "ATTACK_1")
+    # the scenario is a sheet in anim/, not the row find_sheet now prefers: the rows directory carries its own sidecar,
+    # so a case built on find_sheet would be testing the paired path and asserting the unpaired one
+    sheet_attack = None
+    for cand in sorted(glob.glob(os.path.join(N, "anim", "shadow_blade", "anim_shadow_blade_ATTACK_1_*x1024_v01.png"))):
+        if "rejected" in cand or "comparison" in cand:
+            continue
+        sheet_attack = cand
+        break
     stray = os.path.join(N, "manifests", "superseded", "shadow_blade_t3_ATTACK_1.provenance.json")
     if not os.path.exists(stray):
         stray = os.path.join(N, "manifests", "shadow_blade_t3_ATTACK_1.provenance.json")
     if sheet_attack and os.path.exists(stray):
         pv, why = WG.provenance_for("shadow_blade", "ATTACK_1", sheet_attack)
         cases.append(("weapon_gate", "provenance in manifests, sheet in anim", "not paired",
-                      pv is None and "beside the row" in why, why[:60]))
+                      pv is None and why is not None and "beside the row" in why,
+                      (why or "paired, so the manifests file was used")[:60]))
         beside = os.path.splitext(sheet_attack)[0] + ".provenance.json"
         cases.append(("weapon_gate", "the row directory is where it looks", "names the beside-the-row path",
-                      beside in why, os.path.basename(beside)))
+                      why is not None and beside in why, os.path.basename(beside)))
 
     # a row with no declared angle must read incomplete, never pass: a measure that examined nothing cannot return the
     # answer of a measure that examined everything and was satisfied
-    r_block = WG.run("shadow_blade", "BLOCK")
+    # the scenario is a sheet with no sidecar beside it. find_sheet now prefers the pipeline's rows, which do carry
+    # sidecars, so the case is built on the anim sheet explicitly: the property under test is the refusal, not which
+    # directory the default happens to land in.
+    anim_block = None
+    for cand in sorted(glob.glob(os.path.join(N, "anim", "shadow_blade", "anim_shadow_blade_BLOCK_*x1024_v01.png"))):
+        if "rejected" in cand or "comparison" in cand:
+            continue
+        anim_block = cand
+        break
+    r_block = WG.run("shadow_blade", "BLOCK", path=anim_block)
     cases.append(("weapon_gate", "long_blade row with no provenance", "incomplete, blade_length unmeasured",
                   r_block.get("verdict") == "incomplete" and "blade_length" in (r_block.get("unmeasured") or []),
                   r_block.get("verdict")))
+    # and when it does read one, it names which file, so a sidecar describing an earlier build is visible in the result
+    r_rows = WG.run("shadow_blade", "ATTACK_1")
+    used = (r_rows.get("declared_blade") or {}).get("provenance")
+    cases.append(("weapon_gate", "a row read through a sidecar", "names the provenance file it used",
+                  bool(used) and used.endswith(".json"), used))
 
     # pad_delivery: the cell is declared. Naming the gameplay cell must produce its canvas, and a --canvas that
     # disagrees with the named cell must be refused rather than silently preferred.
