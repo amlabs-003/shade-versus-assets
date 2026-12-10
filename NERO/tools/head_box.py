@@ -198,6 +198,15 @@ def haft(a, found=None, mask=None):
         axis = -axis
     ang = float(np.degrees(np.arctan2(axis[0], -axis[1])))  # 0 = straight up, positive = forward
     thick = float(2.0 * np.median(dt[pys, pxs]))
+    # The continuous width, and the reason it exists: 2 * median(distance transform) only takes values at the
+    # transform's own steps, so one row read 14.5, 15.6, 8.5, 6.0, 10.0, 14.1, 14.0, 10.0 frame by frame - about 14
+    # percent per step against a 20 percent band. Area over length along the component's own axis has no steps in it.
+    # Proved in NERO/tools/haft_width_test.py: flat to 3.72 percent of a 40 px bar across 36 angles, a constant +7
+    # percent rasterisation bias that cancels in a ratio, unmoved by shaving up to 199 px off a 400 px bar, and moved
+    # 5 percent by a square blob of 1.5 times the bar's own width at one end.
+    tt = (pxs - pxs.mean()) * axis[0] + (pys - pys.mean()) * axis[1]
+    span = float(np.percentile(tt, 98) - np.percentile(tt, 2))
+    width = float(len(pxs)) / span if span > 0 else None
     along_p = np.stack([pxs - hx, pys - hy], axis=1).astype(float) @ u
     hand_i = int(np.argmax(along_p))
     hand = (float(pxs[hand_i]), float(pys[hand_i]))
@@ -206,6 +215,6 @@ def haft(a, found=None, mask=None):
     nf = float(np.hypot(*fore))
     fore_ang = float(np.degrees(np.arctan2(fore[0], -fore[1]))) if nf > 1.0 else None
     vs_fore = None if fore_ang is None else float(((ang - fore_ang + 180.0) % 360.0) - 180.0)
-    return dict(angle=ang, thickness=thick, hand=hand, shoulder=tuple(shoulder),
+    return dict(angle=ang, thickness=thick, width=width, hand=hand, shoulder=tuple(shoulder),
                 forearm_angle=fore_ang, vs_forearm=vs_fore, px=int(px.sum()),
                 centroid=(float(mx), float(my)), axis=axis)

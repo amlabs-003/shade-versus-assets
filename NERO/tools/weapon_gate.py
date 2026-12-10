@@ -664,13 +664,20 @@ def run(family, anim, path=None):
         sh = figure_span(frames[i])
         ratio = (head_width / sh) if sh else 0.0
         wdel = (ratio / m_ratio - 1.0) if m_ratio else 0.0
+        # The gate still reads the quantised thickness. The continuous width is reported beside it and does not gate:
+        # on real rows it is worse, not better, because area over length is sensitive to what the locator hands it and
+        # the haft component on a delivered frame is not a clean bar. See NERO/docs/GATE_RULES.md for the numbers and
+        # for what has to be proved next.
         ht = None if not (h0 and hi and h0["thickness"]) else hi["thickness"] / h0["thickness"]
+        ht_old = None if not (h0 and hi and h0.get("width")) else hi["width"] / h0["width"]
         hv = angle_delta(hi.get("vs_forearm") if hi else None,
                          h0.get("vs_forearm") if h0 else None)
         row = dict(frame=i + 1, iou=round(iou, 3), area_ratio=round(area, 3),
                    haft_angle=None if not hi else round(hi["angle"], 1),
                    haft_thickness=None if not hi else round(hi["thickness"], 1),
                    haft_thickness_ratio=None if ht is None else round(ht, 3),
+                   haft_width_ratio=None if ht_old is None else round(ht_old, 3),
+                   haft_width=None if not hi or hi.get("width") is None else round(hi["width"], 2),
                    haft_vs_forearm=None if not hi or hi.get("vs_forearm") is None else round(hi["vs_forearm"], 1),
                    haft_vs_forearm_delta=None if hv is None else round(hv, 2),
                    align_offset=[int(adx), int(ady)],

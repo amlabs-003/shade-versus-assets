@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Proof for a continuous haft width: area over length along the haft's own axis.
+
+The measure it replaces was 2 * median(distance transform), which only returns values at the transform's own steps: one
+row read 14.5, 15.6, 8.5, 6.0, 10.0, 14.1, 14.0, 10.0 frame by frame, so near a 14.5 px master one step is about 14
+percent against a 20 percent band. A gate with one and a half steps of resolution cannot tell a defect from an artefact.
+
+Two proofs, because a continuous number is only useful if you know what moves it:
+
+  1. ROTATION. A bar of known width rotated through 0 to 175 degrees must read its own width at every angle. The old
+     measure was invariant too, but its invariance was bought with quantisation; this one has to be flat and continuous.
+  2. CONTAMINATION. Area over length is sensitive to what the locator hands it: a sliver of guard at one end inflates the
+     area without lengthening the bar, and a shaved end shortens the length. So the reading's tolerance is measured here
+     rather than discovered on a row.
+
+    python3 NERO/tools/haft_width_test.py
+"""
+import numpy as np
+from PIL import Image, ImageDraw
+
+
+def width_of(mask):
+    """Area over length along the mask's own principal axis.
+
+    The length is a 2nd-to-98th percentile span rather than min to max, so a few stray pixels at an end cannot stretch it
+    and a rounded end cannot shorten it much. The area is the count, so the quotient is a mean width over that span.
+    """
+    ys, xs = np.where(mask)
+    if len(xs) < 20:
+        return None
+    pts = np.stack([xs - xs.mean(), ys - ys.mean()], axis=1).astype(float)
+    w, v = np.linalg.eigh(pts.T @ pts / len(pts))
+    axis = v[:, int(np.argmax(w))]
+    t = pts @ axis
+    length = float(np.percentile(t, 98) - np.percentile(t, 2))
+    if length <= 0:
+        return None
+    return float(len(xs)) / length
+
+
+def bar(w=40, h=400, angle=0.0, canvas=700):
+    """A bar of width w and length h, its long axis rotated by angle from the x axis."""
+    im = Image.new("L", (canvas, canvas), 0)
+    d = ImageDraw.Draw(im)
+    cx = cy = canvas // 2
+    a = np.radians(angle)
+    ux, uy = np.cos(a), np.sin(a)
+    px, py = -uy, ux
+    hl, hw = h / 2.0, w / 2.0
+    corners = [(cx + ux * sx * hl + px * sy * hw, cy + uy * sx * hl + py * sy * hw)
+               for sx, sy in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
+    d.polygon(corners, fill=255)
+    return np.array(im) > 127
+
+
+def main():
+    print("1. rotation: a 40 px bar must read 40 at every angle")
+    vals = []
+    for ang in range(0, 180, 5):
+        m = bar(40, 400, ang)
+        v = width_of(m)
+        vals.append(v)
+        if ang % 30 == 0:
+            print("   %3d deg  %6.2f px" % (ang, v))
+    vals = np.array(vals)
+    print("   spread %.2f to %.2f px, %.2f percent of 40, across 36 angles"
+          % (vals.min(), vals.max(), 100 * (vals.max() - vals.min()) / 40.0))
+
+    print("\n2. a known width is read as itself")
+    for w in (8, 12, 20, 40, 64):
+        print("   %3d px bar reads %6.2f px" % (w, width_of(bar(w, 400, 23))))
+
+    # the bar is long along +x: its ends are the left and right edges, so a blob at an end widens it there and a shave
+    # at the other end shortens the span the width is averaged over
+    def with_blob(s):
+        m = bar(40, 400, 0)
+        im = Image.fromarray((m * 255).astype(np.uint8))
+        d = ImageDraw.Draw(im)
+        ys, xs = np.where(m)
+        right = xs.max()
+        y0 = int(np.median(ys)) - s // 2
+        d.rectangle([right, y0, right + s, y0 + s], fill=255)
+        return np.array(im) > 127
+
+    def shaved(cut):
+        m = bar(40, 400, 0)
+        ys, xs = np.where(m)
+        left = xs.min()
+        m2 = m.copy()
+        m2[:, left:left + cut] = False
+        return m2
+
+    print("\n3. contamination: a guard blob at one end, growing")
+    base = width_of(bar(40, 400, 0))
+    for s in (5, 10, 20, 30, 40, 60, 80, 120):
+        v = width_of(with_blob(s))
+        print("   blob %3d px  reads %6.2f px  (%+5.1f percent)" % (s, v, 100 * (v - base) / base))
+
+    print("\n4. contamination: the far end shaved back")
+    for cut in (5, 10, 20, 40, 80, 160):
+        v = width_of(shaved(cut))
+        print("   %3d px shaved reads %6.2f px  (%+5.1f percent)" % (cut, v, 100 * (v - base) / base))
+
+    print("\n5. the tolerance, stated: how much contamination moves the reading five percent")
+    for s in range(1, 120):
+        v = width_of(with_blob(s))
+        if v is not None and abs(v - base) / base >= 0.05:
+            print("   a square blob of %d px at one end moves it 5 percent (%.1f percent of the bar's length)"
+                  % (s, 100.0 * s / 400.0))
+            break
+    reached = False
+    for cut in range(1, 200):
+        v = width_of(shaved(cut))
+        if v is not None and abs(v - base) / base >= 0.05:
+            print("   shaving %d px off the far end moves it 5 percent (%.1f percent of the bar's length)"
+                  % (cut, 100.0 * cut / 400.0))
+            reached = True
+            break
+    if not reached:
+        print("   shaving an end never moves it 5 percent, up to 199 px of a 400 px bar: area and length fall "
+              "together, so trimming an end does not bias a mean width")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

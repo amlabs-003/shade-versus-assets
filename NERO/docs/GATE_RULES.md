@@ -172,11 +172,26 @@ percent. The worst frames have almost no rotation to blame - soul_reaper ATTACK_
 change, SPECIAL_ATTACK f10 reads 0.412 at 9.9 degrees. A distance transform does not change when a shape is rotated in
 the plane, so there was never a mechanism for a cosine in this measure.
 
-The replacement, when it is built: the haft component's area divided by its length along its own axis, which is a
-continuous mean width. It has to be proved on a synthetic haft of known width rotated through a range of angles with a
-flat reading expected, and its sensitivity proved by growing a guard blob at one end and shaving the other until the
-reading moves five percent. Then the distribution is re-run with the band untouched: if the fire rate falls on its own,
-the band was never the problem.
+**The replacement statistic is built and proved; the isolation it depends on is not, and that is now the blocker.**
+The continuous width is the haft component's area over its length along its own axis. `NERO/tools/haft_width_test.py`
+proves it on a synthetic bar: flat to 3.72 percent of a 40 px bar across 36 angles from 0 to 175 degrees, reading a
+known width as itself within a constant +7 percent rasterisation bias that cancels in a ratio, and reading 8, 12, 20, 40
+and 64 px bars as 8.34, 12.99, 21.88, 41.99 and 67.16. Its tolerance is measured rather than assumed: a square blob of
+1.5 times the bar's own width at one end moves the reading 5 percent, and shaving an end never reaches 5 percent even at
+199 px of a 400 px bar, because area and length fall together.
+
+On real rows it is worse, not better, and the reason is the locator rather than the statistic. shadow_blade ATTACK_1
+frame by frame: continuous width 16.83, 39.95, 15.30, 16.53, 16.54 px, ratios 0.517 to 1.228, against the quantised
+thickness ratios 1.000, 0.620, 1.109, 1.000, 1.000. A width that nearly triples between frames of one row is not the
+haft being drawn at two thicknesses; it is the component sometimes carrying a piece of the guard, which is the
+contamination the synthetic test says costs 5 percent per blob of 1.5 times the width. Where the isolation is already
+clean the statistic is tight: doom_axe WALK reads 0.918 to 1.012 across its frames and void_spear IDLE 0.882 to 1.130.
+
+So the width is reported beside the thickness in every per-frame record as `haft_width_ratio` and it does not gate. The
+gate still reads the quantised thickness, because switching to a number that fails five frames of five on shadow_blade
+would be a false-failure machine, and a false failure is as bad as a false pass. What has to be proved next is the
+isolation: which component the locator hands the measure, shown to be the haft and not the haft plus a horn, before any
+statistic on top of it can be trusted.
 
 ### The assembler pins the figure layer, not the composite's lowest ink
 
