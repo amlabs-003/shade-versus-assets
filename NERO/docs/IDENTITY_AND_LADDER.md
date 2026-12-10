@@ -100,3 +100,14 @@ pair that was never delivered, which is the only way to know the number is readi
 It does not decide what a part is made of at a tier where the brief names no material, and it does not decide
 which of two tiers a surface colour belongs to when a family's own line contradicts its construction. Those are
 brief decisions, and they go to main with the conflict written out rather than being drawn around.
+
+## A hue inside the family's own light is heat, not a second hue
+
+Ruled 2026-12-10 03:02 on war_hammer, whose top tier grows tongues of red heat at the cap spikes and which drew
+them white-hot at the core inside a red flame. The rule that colour never changes between tiers does not fail
+here: a white-hot core inside the family's own red light is the same light at its own centre, which is how heat
+reads at this scale.
+
+The distinction to keep: a hue inside the family's own light reads as heat. A hue on a part that carries no light
+does not - a white metal guard on a red family, or a blue flame on a red one, is a second colour and fails. Ask
+which part carries the hue before calling it a second hue.

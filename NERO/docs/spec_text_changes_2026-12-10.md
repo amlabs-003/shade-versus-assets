@@ -98,3 +98,42 @@ So the sentence to carry is:
 The measurement, for anyone checking the next draw: take the blade as the kama's own longest extent and the drop
 as the vertical distance from the lowest point of either blade to the lowest point of the chain. On v03 that
 ratio is 1.6 and the target is 1.0.
+
+---
+
+## 4. soul_reaper tier 3: the arc is thin and the motes are in the text, 2026-12-10 03:02
+
+Main's ruling after two draws: the arc comes back as a thin white line with red dots along it, so it reads as a
+scratch on the air rather than as the blade's own red light trailing where the blade has been. The two things
+he asked for are both in the generated text, which is why two draws delivered them:
+
+- the text says "a **thin** red arc", so the draw gives a line rather than a smear of light;
+- the text says "restrained red **motes** at the edge", so the draw gives dots, and a redraw will keep giving
+  dots however faint they are.
+
+### Change 1. The arc is a smear of light, not a line
+
+In the TIER line, replace:
+
+    a thin red arc trailing behind the curve of the blade, outside the weapon's outline
+
+with:
+
+    a soft red smear of light trailing behind the curve of the blade, outside the weapon's outline, red rather
+    than white, thicker than the blade's own edge line and fading outward as it goes, so it reads as light the
+    blade has left behind rather than a line drawn behind it
+
+In the tier's light sentence, replace:
+
+    a thin red arc trails behind the curve of the blade, outside the weapon's outline
+
+with:
+
+    a soft red smear of light trails behind the curve of the blade, red rather than white and fading outward,
+    outside the weapon's outline
+
+### Change 2. No motes
+
+In the TIER line, delete "restrained red motes at the edge, " entirely. Nothing replaces it. Main's words: no
+dots at all, not even faint ones, because the test is whether the arc looks like something the weapon did or
+like a line drawn behind it, and a dusting of dots reads as neither.
