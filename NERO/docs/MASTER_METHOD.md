@@ -1809,3 +1809,26 @@ that follows from it:
 
 The record names the model's parts by prefix rather than copying them, and the build fails if a prefix stops
 resolving to exactly one part. A judgement attached to a part that moved is a judgement about nothing.
+
+## Two statistics of the same centre are not two measurements until they agree
+
+void_spear's grip was first declared at x=197.0, on "the shaft's own centre line", measured as the midpoint of the
+median left edge and the median right edge over 121 rows. Re-measured as the median of the per-row run centres, the same
+121 rows say 199.0, and the bare shaft, the blade and the whole weapon all say 198.5. Both statistics are defensible and
+they disagree by 2 px, because the vine pulls the right edge out on some rows and the two statistics weight those rows
+differently.
+
+The lesson is not that one statistic is right. It is that a number that will become the pivot of a whole row has to be
+reported with the disagreement visible: the windows, the statistic each one used, and the spread. Three windows agreeing
+on 198.5 is evidence; a single statistic is a choice wearing a measurement's clothes. The uncertainty belongs beside the
+number too: here +-1.5 px, because the ornament that makes the statistics disagree also sets the limit of what the
+drawing can resolve.
+
+## A measure anchored to the page stops measuring the part when the part turns
+
+`haft_thickness` places its stations in a fixed vertical span below the grip. That is invisible on a family whose poses
+are all near vertical and wrong on the first family that is not: on one rigid sprite, measured rigid to 0.77 px across
+80 frames, the same measure read the haft at 0.53x to 1.95x of the master's width, purely as a function of the pose.
+A measure of a part must be anchored to the part's own frame - its declared angle, its own axis - and never to the
+page. The blade-length measure already had this fix; the haft measure has not had it yet, and it is recorded rather than
+patched.

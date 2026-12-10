@@ -4,7 +4,7 @@
   "master": "NERO/weapons/void_spear/master_void_spear.png",
   "master_sha256": "494ef0b543bb5d30801cbeb5710a9baf812d54b469155c1bc8f7881ae7deb6f2",
   "declared_point_px": [
-    197.0,
+    198.5,
     660
   ],
   "declared_by": "NERO foundation lane",
@@ -24,16 +24,69 @@
   },
   "status": "declared",
   "axis_measurement": {
-    "method": "the shaft's two edges taken as the median left and right edge of the run containing the declared x, over 121 rows from y-60 to y+60, then the midpoint. The axis is measured because the declared point is the pivot the whole row rotates about: a pivot off the shaft's axis makes the weapon orbit rather than turn in place.",
-    "left_edge_px": 184.0,
-    "right_edge_px": 210.0,
-    "centre_px": 197.0,
+    "method": "the shaft's own centre line at the declared row, measured three ways on the master and reported with the disagreement rather than as a single number. Two statistics that both look like 'the centre' differ here by 2 px: the midpoint of the median left and right edges (the first version of this measurement) and the median of the per-row run centres. Three windows agree on 198.5, so the point moved 1.5 px right.",
+    "windows": [
+      {
+        "window": "the declared row alone, y=660",
+        "run_px": [
+          182,
+          209
+        ],
+        "centre_px": 195.5
+      },
+      {
+        "window": "shaft, y 600..720 (the grip +-60)",
+        "statistic": "median of per-row run centres",
+        "centre_px": 199.0,
+        "range_px": [
+          190.0,
+          211.5
+        ],
+        "rows": 121
+      },
+      {
+        "window": "bare shaft, y 380..600",
+        "statistic": "median of per-row run centres",
+        "centre_px": 198.5,
+        "range_px": [
+          187.5,
+          207.5
+        ],
+        "rows": 219
+      },
+      {
+        "window": "blade, y 60..360",
+        "statistic": "median of per-row run centres",
+        "centre_px": 198.5,
+        "range_px": [
+          167.0,
+          221.0
+        ],
+        "rows": 283
+      },
+      {
+        "window": "whole weapon, y 24..999",
+        "statistic": "median of per-row run centres",
+        "centre_px": 198.5,
+        "range_px": [
+          167.0,
+          225.5
+        ],
+        "rows": 947
+      }
+    ],
+    "centre_px": 198.5,
     "width_px": 27.0,
-    "rows": 121,
     "previous_point_px": [
-      196,
+      197.0,
       660
     ],
-    "note": "re-declared on the measured centre line; the previous point was [196, 660], 1.0 px off the axis. The thorn vine crosses the shaft at this height and pulls the right edge out, so the run reads 27.0 px where the bare shaft is narrower; the point is on the shaft's measured centre, not on the vine"
-  }
+    "offset_from_previous_px": 1.5,
+    "uncertainty": "+-1.5 px. The vine spirals the whole shaft, so at any one row it pulls the right edge out by up to 8 px and the run centres range over 190..211. The axis is therefore known to about a pixel and a half, not to a tenth. At the row scale (0.71x here, so 1.415x on the way up) a 1.5 px error is 2.1 px of pivot offset on a 900 px weapon: the shaft would sway +-2.1 px across a row, 0.23 percent of its reach.",
+    "note": "re-declared on the median of the per-row run centres rather than the midpoint of the median edges. The declaration is the pivot the whole row turns about, so the statistic that three independent windows agree on is the one to declare."
+  },
+  "sprite_carry_deg": 180,
+  "sprite_carry_note": "the master is drawn with the blade/head above the grip, so the sprite is placed at angle+180 to put angle 0 at the blade pointing down, which is the arc table's convention. Visible in the family's grip crop: the declared point has the head above it and the butt below.",
+  "pose_offset_deg": 0,
+  "pose_offset_note": "no offset: the arc table's angle 0 means blade straight down, and that is kept. The alternative (point-up rest, offset 180) was measured and rejected because it mirrors the point's travel: with the point up, a positive arc angle carries the tip toward -X, so ATTACK_1's forward swing would come out as a swing behind the character. The cost of keeping 0 is that a 900 px rod pointing down from a hand 498 px above the ground line puts the tip 402 px below that line; the ground line is the character's feet in this layer, not a floor the weapon must stay above, and the shadow_blade rows cross it too. What it does mean is that the cell has to be tall enough to hold the tip, which is why this family's rows are 3072 px tall rather than 1536."
 }

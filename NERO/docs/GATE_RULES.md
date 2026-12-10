@@ -679,3 +679,64 @@ Two rules that came out of this list:
 The proof travels with the change: any commit that touches a gate runs `gate_self_test.py` and pastes its output into
 the commit message. Cases proved once and then edited leave the gate a formality again, and the commit message is the
 only place that cannot drift away from the change it describes.
+
+## The gate's first non-sword: void_spear composed from a declaration, 2026-12-10 04:55
+
+The shadow_blade rows were built by `derive_weapon_row.py`, whose `measure_sprite` finds the grip as "the rows above the
+widest row". That is a sword: on an axe the widest row is the head and on a scythe it is the blade. void_spear is
+composed instead by `NERO/tools/frames/derive_from_declaration.py`, which takes the grip from the family's
+`grip_declaration.json` and REFUSES rather than proceeds when the declaration is not `status: declared`, when the
+master's sha256 is not the one the declaration was made against, when the family has no reach in the weapon manifest,
+or when a frame's blade does not reach the declared reach from the hand (a transform that has gone wrong shows up there
+rather than in a preview; it caught exactly that in this module's own first build).
+
+**The family's own numbers, not inherited.** reach 900 px from `weapon_manifest.json` (shadow_blade's 620 is a
+different number, not a default). Grip (198.5, 660) declared on the master, sprite carry 180 deg (the master is drawn
+blade-up, the arc's angle 0 means blade down), pose offset 0 (see below). Scale 1.41509 = 900 / 636.
+
+**The cell grew, and the growth is recorded as an origin offset.** A 900 px rigid weapon on an arc that swings it
+through +-900 px, plus the character, does not fit a 1536 px cell. The rows are 3072 px square and their provenance
+carries `centre_x`, `ground_y` and `layer_origin_offset_px` = (+74, +69): the offset from the 1536 px character cell's
+origin (758, 1360) at which this layer composites. The gate reads a square cell from the sheet, which is why the cell is
+square rather than 2048x3072.
+
+**Pose offset is 0, and the alternative was measured before it was rejected.** At offset 0 the point sits 402 px below
+the ground line in the low poses. That is not a defect: the ground line in this layer is the character's feet, not a
+floor the weapon has to stay above, and the shadow_blade rows cross it too. Offset 180 (point-up rest) was rejected
+because with the point up a positive arc angle carries the tip toward -X, so ATTACK_1's forward swing would come out as
+a swing behind the character. The arc's relative motion is not mirrored.
+
+**The pivot question, answered two ways.** The declared point moved from x=197.0 to x=198.5 because two statistics that
+both look like "the centre line" disagree on this master by 2 px: the midpoint of the median left and right edges (197.0)
+and the median of the per-row run centres (199.0 in the grip's own +-60 window, 198.5 over the bare shaft, 198.5 over
+the blade, 198.5 over the whole weapon). Three independent windows agree on 198.5, so that is what is declared. The
+uncertainty is +-1.5 px, because the vine spirals the whole shaft and pulls the right edge out by up to 8 px at any one
+row; at row scale that is 2.1 px of pivot offset on a 900 px weapon, a sway of 0.23 percent of its reach.
+
+`NERO/tools/shaft_axis.py` measures the other half: that every frame of a row turns the same rigid weapon about the
+declared point. Take a frame's alpha-weighted centroid, express it relative to that frame's hand, turn it back by that
+frame's angle and divide by its scale; if the row is one rigid object that point is identical in every frame. Proved
+both ways before use: 0.14 px spread when every frame is placed about the declared grip, 5.95 px at the frame placed
+about a pivot 6 px off it. All 13 rows: worst spread 0.77 px. **What this measure cannot do** is tell whether the
+declaration sits on the shaft's axis, because a rigid transform about a point beside the axis is still rigid. That
+question belongs to the master, where the axis is visible.
+
+**The gate on the 13 rows.** Eight rows pass with no failures: IDLE, WALK, BLOCK, HIT, ATTACK_1, ATTACK_2, GET_UP,
+FALL. Five fail, every failure the same measure:
+
+| row | frames failing | haft thickness, as a ratio of the master's |
+| --- | --- | --- |
+| RUN | 6 of 8 | 1.90 to 1.95 |
+| SPECIAL_ATTACK | 1 of 10 | 1.34 |
+| JUMP | 4 of 6 | 0.72, 1.44 |
+| DEATH | 2 of 6 | 0.53, 0.66 |
+| VICTORY | 1 of 6 | 0.54 |
+
+**The class, written down before anything is fixed.** `haft_thickness` takes its stations on the page: a fixed vertical
+span below the grip, a fixed span of pixels. On a sword held near vertical that span lands on the haft in every pose.
+On this weapon it lands on the winged collar in some poses (1.9x) and on the vine or in a gap in others (0.5x). The
+measure is pose-dependent in a way the drawings are not: the same rigid sprite, whose rigidity is measured at 0.77 px
+across all 80 frames, reads a haft width from 0.53x to 1.95x of the master's. **Nothing has been tuned.** The tolerance
+is untouched, no row was re-cut, and no measure was moved to make a row pass. The fix is to take the stations along the
+row's declared blade angle rather than down the page, which is the same fix the blade-length measure already had, and
+that is a change to a delivered instrument that needs a ruling and its own proof both ways.

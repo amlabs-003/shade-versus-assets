@@ -35,5 +35,7 @@
       680
     ],
     "note": "re-declared on the measured centre line; the previous point was [376, 680], 0.5 px off the axis"
-  }
+  },
+  "sprite_carry_deg": 180,
+  "sprite_carry_note": "the master is drawn with the blade/head above the grip, so the sprite is placed at angle+180 to put angle 0 at the blade pointing down, which is the arc table's convention. Visible in the family's grip crop: the declared point has the head above it and the butt below."
 }
