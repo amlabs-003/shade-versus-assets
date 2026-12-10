@@ -1,3 +1,10 @@
+STAMP cf6b5da4d193
+This is the sha256 of the text below this block, first twelve characters, and the same number is
+recorded in NERO/manifests/armor_tier_stamps_2026-12-10.json.
+If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
+BUILT FROM armour_model d4a758df6fb3 (NERO/tools/armor_model.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+
 ACCEPTANCE IS NOT IN THIS FILE. A generated prompt means the tier is ready to draw, never that the tier is
 accepted. The verdict lives in NERO/manifests/armor_manifest.json and its record beside it; draw from this
 prompt and do not read it as a pass.

@@ -8,6 +8,10 @@
    "tier": 1,
    "stamp": "8ce19fb8914e",
    "path": "NERO/prompts/armor_tiers/shadow_hunter_t1.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": null,
    "hue": null,
    "large_change_at_3": "the short torn cloak on one shoulder and full layered plate over the leather"
@@ -17,6 +21,10 @@
    "tier": 2,
    "stamp": "9254035a1493",
    "path": "NERO/prompts/armor_tiers/shadow_hunter_t2.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": null,
    "hue": null,
    "large_change_at_3": "the short torn cloak on one shoulder and full layered plate over the leather"
@@ -26,6 +34,10 @@
    "tier": 3,
    "stamp": "65405d07779d",
    "path": "NERO/prompts/armor_tiers/shadow_hunter_t3.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": null,
    "hue": null,
    "large_change_at_3": "the short torn cloak on one shoulder and full layered plate over the leather"
@@ -35,6 +47,10 @@
    "tier": 1,
    "stamp": "c4617baf61c0",
    "path": "NERO/prompts/armor_tiers/iron_reaper_t1.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 2,
    "hue": "red",
    "large_change_at_3": "layered shoulder plates rising into a rib cage, and the segmented plate skirt"
@@ -44,6 +60,10 @@
    "tier": 2,
    "stamp": "de39a12ecc7d",
    "path": "NERO/prompts/armor_tiers/iron_reaper_t2.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 2,
    "hue": "red",
    "large_change_at_3": "layered shoulder plates rising into a rib cage, and the segmented plate skirt"
@@ -53,6 +73,10 @@
    "tier": 3,
    "stamp": "deac0906d1b1",
    "path": "NERO/prompts/armor_tiers/iron_reaper_t3.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 2,
    "hue": "red",
    "large_change_at_3": "layered shoulder plates rising into a rib cage, and the segmented plate skirt"
@@ -62,6 +86,10 @@
    "tier": 1,
    "stamp": "ead556d4038b",
    "path": "NERO/prompts/armor_tiers/night_stalker_t1.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 2,
    "hue": "violet",
    "large_change_at_3": "the long torn scarf from the collar and the plated points at the elbows and knees"
@@ -71,6 +99,10 @@
    "tier": 2,
    "stamp": "26aa8c225d56",
    "path": "NERO/prompts/armor_tiers/night_stalker_t2.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 2,
    "hue": "violet",
    "large_change_at_3": "the long torn scarf from the collar and the plated points at the elbows and knees"
@@ -80,6 +112,10 @@
    "tier": 3,
    "stamp": "cf6b5da4d193",
    "path": "NERO/prompts/armor_tiers/night_stalker_t3.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 2,
    "hue": "violet",
    "large_change_at_3": "the long torn scarf from the collar and the plated points at the elbows and knees"
@@ -89,6 +125,10 @@
    "tier": 1,
    "stamp": "63e7dd0ac999",
    "path": "NERO/prompts/armor_tiers/infernal_t1.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 1,
    "hue": "orange",
    "large_change_at_3": "the ember lattice across the chest, both forearms and both shins"
@@ -98,6 +138,10 @@
    "tier": 2,
    "stamp": "fabc166ab2ea",
    "path": "NERO/prompts/armor_tiers/infernal_t2.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 1,
    "hue": "orange",
    "large_change_at_3": "the ember lattice across the chest, both forearms and both shins"
@@ -107,6 +151,10 @@
    "tier": 3,
    "stamp": "f0915b0c584f",
    "path": "NERO/prompts/armor_tiers/infernal_t3.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 1,
    "hue": "orange",
    "large_change_at_3": "the ember lattice across the chest, both forearms and both shins"
@@ -116,6 +164,10 @@
    "tier": 1,
    "stamp": "53ba90f3b56d",
    "path": "NERO/prompts/armor_tiers/void_sovereign_t1.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 2,
    "hue": "violet",
    "large_change_at_3": "the full eclipse ring behind the shoulders and the floating shard crown at the back"
@@ -125,6 +177,10 @@
    "tier": 2,
    "stamp": "e75655339543",
    "path": "NERO/prompts/armor_tiers/void_sovereign_t2.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 2,
    "hue": "violet",
    "large_change_at_3": "the full eclipse ring behind the shoulders and the floating shard crown at the back"
@@ -134,6 +190,10 @@
    "tier": 3,
    "stamp": "187621b8c193",
    "path": "NERO/prompts/armor_tiers/void_sovereign_t3.txt",
+   "stamp_is": "sha256 of the file body below the header block, first twelve characters, and the STAMP line at the top of the file",
+   "built_from": {
+    "armour_model": "d4a758df6fb3"
+   },
    "light_from_tier": 2,
    "hue": "violet",
    "large_change_at_3": "the full eclipse ring behind the shoulders and the floating shard crown at the back"

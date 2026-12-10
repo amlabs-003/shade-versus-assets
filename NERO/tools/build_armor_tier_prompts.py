@@ -17,13 +17,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import armor_model as A
+import prompt_stamp as S
 
 OUT = os.path.join(ROOT, "NERO", "prompts", "armor_tiers")
 MANIFEST = os.path.join(ROOT, "NERO", "manifests", "armor_tier_stamps_2026-12-10.json")
+MANIFEST_REL = "NERO/manifests/armor_tier_stamps_2026-12-10.json"
 
 
 def stamp_of(text):
-    return hashlib.sha256(text.encode()).hexdigest()[:12]
+    return S.sha(text)
+
+
+def sources():
+    """The files this text is generated from, hashed as they are now, so the prompt can name them in its own header."""
+    return [("armour_model", "NERO/tools/armor_model.py", S.source_hash(os.path.join(HERE, "armor_model.py")))]
 
 
 def body_for(fam_id, tier):
@@ -88,14 +95,41 @@ def body_for(fam_id, tier):
     return "\n".join(L)
 
 
+def paths():
+    return [(fam_id, tier, os.path.join(OUT, "%s_t%d.txt" % (fam_id, tier)))
+            for fam_id in A.ORDER for tier in (1, 2, 3)]
+
+
+def check():
+    """Every file's header against its own body and against the sources it names, in both directions.
+
+    A header that agrees with its body but names a source that has moved on is a stale prompt, and that is the failure
+    the 640 stale frame prompts made: their text looked consistent and their own header named a weapon block that no
+    longer existed. So both are checked, and neither is inferred from the other.
+    """
+    src = sources()
+    problems = []
+    for fam_id, tier, path in paths():
+        if not os.path.exists(path):
+            problems.append("%s: missing" % path)
+            continue
+        problems += S.verify(path, src)
+    for p in problems:
+        print("FAIL " + p)
+    print("\nheaders: %d files, %d problems" % (len(paths()), len(problems)))
+    return 1 if problems else 0
+
+
 def main():
+    if "--check" in sys.argv:
+        return check()
     os.makedirs(OUT, exist_ok=True)
+    src = sources()
     rows, written, kept = [], 0, 0
-    for fam_id in A.ORDER:
-        for tier in (1, 2, 3):
-            text = body_for(fam_id, tier)
-            st = stamp_of(text)
-            path = os.path.join(OUT, "%s_t%d.txt" % (fam_id, tier))
+    for fam_id, tier, path in paths():
+            body = body_for(fam_id, tier)
+            st = stamp_of(body)
+            text = S.render(body, src, MANIFEST_REL)
             old = open(path).read() if os.path.exists(path) else None
             if old != text:
                 open(path, "w").write(text)
@@ -104,10 +138,17 @@ def main():
                 kept += 1
             rows.append({"family": fam_id, "tier": tier, "stamp": st,
                          "path": "NERO/prompts/armor_tiers/%s_t%d.txt" % (fam_id, tier),
+                         "stamp_is": "sha256 of the file body below the header block, first twelve characters, "
+                                     "and the STAMP line at the top of the file",
+                         "built_from": {label: h for label, _, h in src},
                          "light_from_tier": A.light_from_tier(fam_id), "hue": A.hue(fam_id),
                          "large_change_at_3": A.entry(fam_id)["large_change_at_3"]})
             print("%-15s t%d  stamp %s" % (fam_id, tier, st))
     print("\narmour tier prompts: wrote %d, kept %d" % (written, kept))
+    problems = check()
+    if problems:
+        print("the files just written do not pass their own header check")
+        return problems
     doc = {"_what": "The fifteen armour tier prompts, stamped, with the declarations each was built from.",
            "_rule": "His description is the authority and the ladder never overrides it. Tier 2 is contained; the top "
                     "tier changes a large part of the picture in a way that belongs to that armour. Colour is constant "
@@ -117,7 +158,7 @@ def main():
                           "dropped: " + "; ".join(A.SUPERSEDED) + ".",
            "sets": rows}
     json.dump(doc, open(MANIFEST, "w"), indent=1)
-    print("manifest: NERO/manifests/armor_tier_stamps_2026-12-10.json")
+    print("manifest: " + MANIFEST_REL)
     return 0
 
 
