@@ -71,5 +71,10 @@
   "the hands: the identity lock says black plated gauntlets with the fingers segmented in plate, and this family's own text says wrapped forearms and hands and, from tier 2, hands wrapped with claw-like fingertips. The draws went with wrapped clawed hands and the fingers read as wrapped leather with small plates, not as plated segments. The two sentences are both in every night_stalker prompt and they cannot both hold; that is a wording conflict to settle, not a drawing fault",
   "the collar: the identity lock's high dark collar with a red lining on the left and a violet lining on the right reads weakly because this family wears a wrapped collar and scarf over it"
  ],
- "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his"
+ "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his",
+ "identity_lock_hierarchy": {
+  "ruling": "main at 03:24",
+  "words": "the lock is invariants, the family's own text overrides defaults, and no bare skin is the invariant",
+  "detail": "The identity lock is not a garment list. It is what must never vary between the five families so they read as one character: no bare skin, red rim left, violet rim right, the silhouette language, the mask. Everything in it that names a specific piece of equipment is a default, not an invariant, and a family's own text is the more specific instruction and wins. So night_stalker's wrapped clawed hands are correct, and so is the wrapped collar weakening the lock's red-and-violet lining. Do not add plated gauntlets to night_stalker and do not soften the wrapped hands toward plate. The lock sentence itself is being rewritten at the source so the conflict stops being generated."
+ }
 }
