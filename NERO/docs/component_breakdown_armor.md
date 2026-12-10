@@ -18,6 +18,7 @@ layers fitted to one rig, not a redrawn character.
 | slot | region | notes |
 |---|---|---|
 | `helmet` | head | helmet or headgear; absent on all 15 sets so the face stays visible, provided as an optional layer |
+| `cuirass` | torso | one worn cuirass covering the chest, the throat, the near shoulder and the scarf at tier 1; the chest plate, the collar, the near pauldron and the scarf separate again at tiers 2 and 3 |
 | `chest_plate` | torso | chest and back plate |
 | `collar` | torso | collar, gorget, neck cloth |
 | `back_attachment` | torso | back ornaments, sheathed weapon mount |

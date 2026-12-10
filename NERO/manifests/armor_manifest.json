@@ -150,9 +150,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_collar_v01.png",
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -160,6 +160,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -192,13 +199,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_forearm_guard_near_v01.png",
@@ -206,23 +206,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/shadow_hunter/t1/armor_shadow_hunter_t1_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -318,7 +304,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -359,9 +345,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_collar_v01.png",
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -369,6 +355,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -401,13 +394,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_forearm_guard_near_v01.png",
@@ -415,23 +401,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -527,7 +499,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -568,9 +540,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_collar_v01.png",
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -578,6 +550,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -610,13 +589,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_forearm_guard_near_v01.png",
@@ -624,23 +596,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -736,7 +694,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 23,
+      "components_present": 21,
       "covered_regions": [
         "arms",
         "cloth",
@@ -778,9 +736,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_collar_v01.png",
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -788,6 +746,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -820,13 +785,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_forearm_guard_near_v01.png",
@@ -834,23 +792,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/iron_reaper/t1/armor_iron_reaper_t1_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -946,7 +890,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -986,9 +930,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_collar_v01.png",
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -996,6 +940,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1028,13 +979,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_forearm_guard_near_v01.png",
@@ -1042,23 +986,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/iron_reaper/t2/armor_iron_reaper_t2_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1154,7 +1084,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -1194,9 +1124,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_collar_v01.png",
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1204,6 +1134,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1236,13 +1173,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_forearm_guard_near_v01.png",
@@ -1250,23 +1180,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/iron_reaper/t3/armor_iron_reaper_t3_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1362,7 +1278,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -1402,9 +1318,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/night_stalker/t1/armor_night_stalker_t1_collar_v01.png",
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1412,6 +1328,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/night_stalker/t1/armor_night_stalker_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/night_stalker/t1/armor_night_stalker_t1_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1444,13 +1367,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/night_stalker/t1/armor_night_stalker_t1_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/night_stalker/t1/armor_night_stalker_t1_forearm_guard_near_v01.png",
@@ -1458,23 +1374,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/night_stalker/t1/armor_night_stalker_t1_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/night_stalker/t1/armor_night_stalker_t1_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/night_stalker/t1/armor_night_stalker_t1_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1570,7 +1472,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -1611,9 +1513,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/night_stalker/t2/armor_night_stalker_t2_collar_v01.png",
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1621,6 +1523,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/night_stalker/t2/armor_night_stalker_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/night_stalker/t2/armor_night_stalker_t2_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1653,13 +1562,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/night_stalker/t2/armor_night_stalker_t2_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/night_stalker/t2/armor_night_stalker_t2_forearm_guard_near_v01.png",
@@ -1667,23 +1569,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/night_stalker/t2/armor_night_stalker_t2_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/night_stalker/t2/armor_night_stalker_t2_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/night_stalker/t2/armor_night_stalker_t2_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1779,7 +1667,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -1820,9 +1708,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/night_stalker/t3/armor_night_stalker_t3_collar_v01.png",
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1830,6 +1718,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/night_stalker/t3/armor_night_stalker_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/night_stalker/t3/armor_night_stalker_t3_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1862,13 +1757,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/night_stalker/t3/armor_night_stalker_t3_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/night_stalker/t3/armor_night_stalker_t3_forearm_guard_near_v01.png",
@@ -1876,23 +1764,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/night_stalker/t3/armor_night_stalker_t3_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/night_stalker/t3/armor_night_stalker_t3_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/night_stalker/t3/armor_night_stalker_t3_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -1988,7 +1862,7 @@
           "note": "long torn scarf, secondary motion layer"
         }
       ],
-      "components_present": 23,
+      "components_present": 21,
       "covered_regions": [
         "arms",
         "cloth",
@@ -2030,9 +1904,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/infernal/t1/armor_infernal_t1_collar_v01.png",
+          "path": "armor/infernal/t1/armor_infernal_t1_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2040,6 +1914,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/infernal/t1/armor_infernal_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/infernal/t1/armor_infernal_t1_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2072,13 +1953,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/infernal/t1/armor_infernal_t1_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/infernal/t1/armor_infernal_t1_forearm_guard_near_v01.png",
@@ -2086,23 +1960,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/infernal/t1/armor_infernal_t1_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/infernal/t1/armor_infernal_t1_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/infernal/t1/armor_infernal_t1_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2198,7 +2058,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -2241,9 +2101,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/infernal/t2/armor_infernal_t2_collar_v01.png",
+          "path": "armor/infernal/t2/armor_infernal_t2_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2251,6 +2111,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/infernal/t2/armor_infernal_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/infernal/t2/armor_infernal_t2_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2283,13 +2150,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/infernal/t2/armor_infernal_t2_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/infernal/t2/armor_infernal_t2_forearm_guard_near_v01.png",
@@ -2297,23 +2157,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/infernal/t2/armor_infernal_t2_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/infernal/t2/armor_infernal_t2_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/infernal/t2/armor_infernal_t2_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2409,7 +2255,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -2452,9 +2298,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/infernal/t3/armor_infernal_t3_collar_v01.png",
+          "path": "armor/infernal/t3/armor_infernal_t3_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2462,6 +2308,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/infernal/t3/armor_infernal_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/infernal/t3/armor_infernal_t3_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2494,13 +2347,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/infernal/t3/armor_infernal_t3_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/infernal/t3/armor_infernal_t3_forearm_guard_near_v01.png",
@@ -2508,23 +2354,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/infernal/t3/armor_infernal_t3_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/infernal/t3/armor_infernal_t3_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/infernal/t3/armor_infernal_t3_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2620,7 +2452,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -2663,9 +2495,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_collar_v01.png",
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2673,6 +2505,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2705,13 +2544,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_forearm_guard_near_v01.png",
@@ -2719,23 +2551,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/void_sovereign/t1/armor_void_sovereign_t1_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2831,7 +2649,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -2871,9 +2689,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_collar_v01.png",
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2881,6 +2699,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -2913,13 +2738,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_forearm_guard_near_v01.png",
@@ -2927,23 +2745,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/void_sovereign/t2/armor_void_sovereign_t2_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -3039,7 +2843,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -3079,9 +2883,9 @@
           "note": "absent by design on every set so the head and hair stay exposed; the face reads as shadow, never as features"
         },
         {
-          "slot": "collar",
+          "slot": "cuirass",
           "present": true,
-          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_collar_v01.png",
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_cuirass_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -3089,6 +2893,13 @@
           "slot": "chest_plate",
           "present": true,
           "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_chest_plate_v01.png",
+          "status": "planned",
+          "note": "present"
+        },
+        {
+          "slot": "collar",
+          "present": true,
+          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_collar_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -3121,13 +2932,6 @@
           "note": "present"
         },
         {
-          "slot": "upper_arm_far",
-          "present": true,
-          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_upper_arm_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "forearm_guard_near",
           "present": true,
           "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_forearm_guard_near_v01.png",
@@ -3135,23 +2939,9 @@
           "note": "present"
         },
         {
-          "slot": "forearm_guard_far",
-          "present": true,
-          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_forearm_guard_far_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
           "slot": "glove_near",
           "present": true,
           "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_glove_near_v01.png",
-          "status": "planned",
-          "note": "present"
-        },
-        {
-          "slot": "glove_far",
-          "present": true,
-          "path": "armor/void_sovereign/t3/armor_void_sovereign_t3_glove_far_v01.png",
           "status": "planned",
           "note": "present"
         },
@@ -3247,7 +3037,7 @@
           "note": "no scarf in this family"
         }
       ],
-      "components_present": 22,
+      "components_present": 20,
       "covered_regions": [
         "arms",
         "feet",
@@ -3357,6 +3147,6 @@
     "families": 5,
     "tiers_per_family": 3,
     "sets": 15,
-    "component_slots_per_set": 25
+    "component_slots_per_set": 23
   }
 }

@@ -141,11 +141,32 @@ FAR_ARM_SLOTS_REMOVED = {
                                     "settled until the drawn frames can answer it",
 }
 
+# THE CUIRASS IS ONE WORN OBJECT AT TIER 1, AND IT FILLS FOUR SLOTS. Main's ruling, after the Shadow Hunter collar
+# turned out to be a bust of the whole upper torso: a cuirass with integrated pauldrons and a raised throat is a real
+# object, it is what that drawing already depicts, and one draw covering four slots is the right economy at tier 1
+# while the allowance is scarce. What makes it honest rather than a workaround is this record: the slots it absorbs
+# are named, so the manifest does not spend the next month reporting a missing chest, collar, pauldron and scarf that
+# are in fact one object; it is judged as one piece on the body at 171 px and not as four; and modularity comes back
+# at tiers 2 and 3, where the pieces separate and cross-set mixing can happen.
+CUIRASS_ABSORBS = {
+    "cuirass": {
+        1: ["chest_plate", "collar", "pauldron_near", "scarf"],
+    },
+}
+CUIRASS_NOTE = ("At tier 1 the cuirass is one worn object and it fills the chest plate, the collar, the near pauldron "
+                "and the scarf. Those four are not drawn as separate pieces at tier 1 and their prompts are not "
+                "generated; they return at tiers 2 and 3. The far pauldron is drawn as part of the same object in the "
+                "reference but is NOT recorded as absorbed: main named the near shoulder only, and a far slot that "
+                "stops existing needs his word first.")
+
 SLOTS = [
     ("head_face", "head", "identity", "face and head; never fully covered by any armor set"),
     ("hair", "head", "identity", "hair mass; never covered by any armor set"),
     ("helmet", "head", "optional", "helmet or headgear; absent on all 15 sets so the face stays visible, provided as an optional layer"),
     ("torso_underlayer", "torso", "base", "bodysuit under everything"),
+    ("cuirass", "torso", "armor", "one worn cuirass covering the chest, the throat, the near shoulder and the scarf "
+                                 "at tier 1; the chest plate, the collar, the near pauldron and the scarf separate "
+                                 "again at tiers 2 and 3"),
     ("chest_plate", "torso", "armor", "chest and back plate"),
     ("collar", "torso", "armor", "collar, gorget, neck cloth"),
     ("back_attachment", "torso", "armor", "back ornaments, sheathed weapon mount"),
@@ -282,13 +303,11 @@ ARMOR = [
     },
 ]
 
-ARMOR_COMPONENTS = [
-    "helmet", "collar", "chest_plate", "back_attachment", "pauldron_near", "pauldron_far",
-    "upper_arm_near", "upper_arm_far", "forearm_guard_near", "forearm_guard_far",
-    "glove_near", "glove_far", "belt", "skirt_front", "skirt_back",
-    "hip_tasset_near", "hip_tasset_far", "thigh_near", "thigh_far",
-    "shin_near", "shin_far", "boot_near", "boot_far", "cape", "scarf",
-]
+# THE COMPONENT SLOTS ARE DERIVED FROM SLOTS, not kept as a second hand-written list. The hand list went on naming
+# upper_arm_far, forearm_guard_far and glove_far after those slots came out of SLOTS, and its count happened to land on
+# the same number as the slot count, so a manifest reported 25 component slots while the tree had a different 25. One
+# authority for one fact: every slot that is not an identity layer and not the bodysuit is a component slot.
+ARMOR_COMPONENTS = [s[0] for s in SLOTS if s[2] != "identity" and s[0] != "torso_underlayer"]
 
 # per family: which components are present (helmet is always absent -> face visible)
 ARMOR_PRESENCE = {

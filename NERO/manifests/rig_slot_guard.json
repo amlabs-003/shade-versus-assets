@@ -1,7 +1,7 @@
 {
- "rig_manifest_hash": "edb215d69a4a",
+ "rig_manifest_hash": "28217f56a2ee",
  "bone_count": 30,
- "slot_count": 25,
+ "slot_count": 26,
  "ids_that_are_both_a_bone_and_a_slot": [
   "shin_far",
   "shin_near",

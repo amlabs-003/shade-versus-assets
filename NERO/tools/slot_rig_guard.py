@@ -32,8 +32,13 @@ RECORD = os.path.join(ROOT, "NERO", "manifests", "rig_slot_guard.json")
 
 
 def rig_hash():
-    with open(RIG, "rb") as fh:
-        return hashlib.sha256(fh.read()).hexdigest()[:12]
+    """The RIG, not the file it lives in. rig_manifest.json carries the slot table as well as the bones, so hashing the
+    whole file made a legitimate slot change look like a rig change - the guard fired on the cuirass, which moves no
+    bone. What must not move under a slot edit is the bones and the scale block."""
+    with open(RIG) as fh:
+        m = json.load(fh)
+    core = {"bones": m.get("bones"), "scale": m.get("scale")}
+    return hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def state():

@@ -14,6 +14,7 @@ Every form is assembled from the same slots:
 | `hair` | identity | head |
 | `helmet` | optional | head |
 | `torso_underlayer` | base | torso |
+| `cuirass` | armor | torso |
 | `chest_plate` | armor | torso |
 | `collar` | armor | torso |
 | `back_attachment` | armor | torso |

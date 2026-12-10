@@ -499,6 +499,11 @@
    "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
   },
   {
+   "slot": "cuirass",
+   "bone": "torso",
+   "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
    "slot": "chest_plate",
    "bone": "torso",
    "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
@@ -765,6 +770,12 @@
    "region": "torso",
    "role": "base",
    "notes": "bodysuit under everything"
+  },
+  {
+   "id": "cuirass",
+   "region": "torso",
+   "role": "armor",
+   "notes": "one worn cuirass covering the chest, the throat, the near shoulder and the scarf at tier 1; the chest plate, the collar, the near pauldron and the scarf separate again at tiers 2 and 3"
   },
   {
    "id": "chest_plate",

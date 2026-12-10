@@ -210,7 +210,13 @@ TIER_WEIGHT = {
 }
 
 # ---------------------------------------------------------------- 1. armor components
-ARMOR_SLOTS = [s[0] for s in D.SLOTS]  # 28 slots x 5 sets x 3 tiers = 420 prompts
+ARMOR_SLOTS = [s[0] for s in D.SLOTS]
+
+# Which slots a piece fills at which tier, from nero_data, so the count of prompts is derived rather than asserted.
+_absorbed = {}
+for _slot, _tiers in D.CUIRASS_ABSORBS.items():
+    for _tier, _covers in _tiers.items():
+        _absorbed.setdefault(_tier, set()).update(_covers)
 counts = {}
 
 # ONE PROMPT PER SLOT PER TIER, not one per slot. The 140 files that stood here listed all three tiers under
@@ -230,10 +236,23 @@ for fam in D.ARMOR:
         _span = component_span(slot)
         span = ("\n\n" + _span) if _span else ""
         for tier in (1, 2, 3):
+            # A slot another piece fills at this tier is not prompted here. The cuirass is one worn object at tier 1
+            # and it fills the chest plate, the collar, the near pauldron and the scarf; prompting those four anyway
+            # would put four draws on the tree for pieces the tier-1 object already is.
+            if slot in _absorbed.get(tier, ()):
+                continue
             info = fam["tiers"][tier]
+            absorb = ""
+            if slot in D.CUIRASS_ABSORBS:
+                covered = D.CUIRASS_ABSORBS[slot].get(tier)
+                if covered:
+                    absorb = ("\n\nTHIS ONE PIECE FILLS FOUR SLOTS AT TIER %d: %s. It is drawn as a single worn "
+                              "object and judged as one piece on the body at 171 px, never as four. Those slots are "
+                              "not drawn separately at this tier; they separate again at the tiers above."
+                              % (tier, ", ".join(covered).replace("_", " ")))
             text = f"""NERO armor component: {fam['name']} / {slot} / tier {tier}
 
-{lead} {desc}. Bone it mounts on: {bone}. Role in the set: {role}.
+{lead} {desc}. Bone it mounts on: {bone}. Role in the set: {role}.{absorb}
 
 THIS DRAW IS TIER {tier} OF THIS SET AND ONLY TIER {tier}: {info['summary']} | fracture lines: {info['fracture']} | energy: {info['energy']}
 Tiers 1, 2 and 3 of this piece are three separate drawings. This one carries tier {tier}'s construction,
