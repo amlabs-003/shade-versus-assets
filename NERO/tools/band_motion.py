@@ -278,24 +278,52 @@ def centroid_x(alpha):
 
 CONTACT_BAND_FRACTION = 0.02      # of the figure's height: the rows that count as ground contact
 CONTACT_BAND_MIN_PX = 3
+GROUND_ROW_TOL = 3          # px either way: a foot within this of the declared ground is in contact with it
 
 
-def contact_groups(alpha):
+# Which reference the last contact band was built from. "declared" means the band was anchored to the ground row the
+# cell declares; "ink" means it was rediscovered from the frame's own lowest ink, which on a row whose blade hangs below
+# the soles is the blade tip. Every caller that can pass a ground row must, and the answer has to say which it used.
+LAST_CONTACT_REFERENCE = None
+
+
+def contact_reference():
+    return LAST_CONTACT_REFERENCE
+
+
+def contact_groups(alpha, ground_row=None):
     """[(x, y, mass)] of the figure's ground contact groups in one frame, lowest first.
 
     The figure's bottom band is labelled into connected groups, so each group is a place where the
     character meets the ground: two feet apart give two groups, a foot and a weapon head give two.
     The lowest group is the support foot; on a tie the heavier one wins.
     """
+    global LAST_CONTACT_REFERENCE
     from scipy import ndimage as ndi
     fig = alpha >= ALPHA_MIN
     if not fig.any():
+        LAST_CONTACT_REFERENCE = "declared" if ground_row is not None else "ink"
         return []
     rows = np.where(fig.any(axis=1))[0]
     y_low, y_top = int(rows.max()), int(rows.min())
     band = max(CONTACT_BAND_MIN_PX, int(round(CONTACT_BAND_FRACTION * (y_low - y_top + 1))))
-    m = np.zeros_like(fig)
-    m[max(0, y_low - band + 1):y_low + 1, :] = fig[max(0, y_low - band + 1):y_low + 1, :]
+    if ground_row is not None:
+        # Anchored to the declared ground. The band is the rows a foot can occupy at that ground, and the ink below the
+        # band is ignored: a blade hanging under the soles is not a foot. If nothing is in the band, this frame has no
+        # ground contact and says so rather than returning whatever was lowest.
+        LAST_CONTACT_REFERENCE = "declared"
+        y_low = int(ground_row)
+        lo = max(0, y_low - band + 1)
+        hi = min(fig.shape[0] - 1, y_low + GROUND_ROW_TOL)
+        m = np.zeros_like(fig)
+        if hi >= lo:
+            m[lo:hi + 1, :] = fig[lo:hi + 1, :]
+        if not m.any():
+            return []
+    else:
+        LAST_CONTACT_REFERENCE = "ink"
+        m = np.zeros_like(fig)
+        m[max(0, y_low - band + 1):y_low + 1, :] = fig[max(0, y_low - band + 1):y_low + 1, :]
     lab, n = ndi.label(m)
     cols = np.arange(alpha.shape[1], dtype=float)
     rws = np.arange(alpha.shape[0], dtype=float)
@@ -314,7 +342,7 @@ def contact_groups(alpha):
 SUPPORT_HOW = "stance"      # "stance": the mass-weighted centre of every ground contact group
 
 
-def support_x(alpha, how=None):
+def support_x(alpha, how=None, ground_row=None):
     """Column the body's position is measured from in one frame, or None without ground contact.
 
     "lowest" takes the single lowest contact group, which is the planted foot on a one-foot contact.
@@ -322,7 +350,7 @@ def support_x(alpha, how=None):
     reference instead of two that swap: on a walk the planted foot alternates, and a reference that
     follows it reports the stride as a body move.
     """
-    g = contact_groups(alpha)
+    g = contact_groups(alpha, ground_row=ground_row)
     if not g:
         return None
     how = how or SUPPORT_HOW
