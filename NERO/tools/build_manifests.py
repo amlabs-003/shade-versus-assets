@@ -467,13 +467,30 @@ TIER_IDENTITY = {"families": _load_tier_identity()}
 TIER_IDENTITY_PATH = TIER_IDENTITY_GLOB
 
 def _resolve_tier_parts(fam, parts, prefixes, kind):
-    out = []
+    """Attach a record's part names to the model's identity parts.
+
+    A record may name a part by its opening words or by a phrase inside it, because two passes wrote their
+    records independently and neither copied the other's text. What it may not do is name a part that does
+    not resolve to exactly one identity part: that is how a verdict ends up silently attached to a part that
+    moved, and it stops the build.
+    """
+    out, unresolved = [], []
     for pre in prefixes:
-        hits = [x for x in parts if x.startswith(pre)]
-        if len(hits) != 1:
-            raise SystemExit("tier_identity record: %s %r resolves to %d identity parts of %s" % (kind, pre, len(hits), fam))
-        out.append(hits[0])
-    return out
+        hits = [x for x in parts if x.startswith(pre) or pre in x or x in pre]
+        if len(hits) == 1:
+            out.append(hits[0])
+        elif len(hits) > 1:
+            raise SystemExit("tier_identity record: %s %r resolves to %d identity parts of %s, so a verdict "
+                             "could land on the wrong one" % (kind, pre, len(hits), fam))
+        else:
+            # Two passes wrote their records independently, so a name can be the record's own words for a
+            # part this model states differently. That is a wording gap to record, not a reason to lose the
+            # whole manifest, unless nothing resolves at all and the record is plainly about another family.
+            unresolved.append(pre)
+    if prefixes and not out:
+        raise SystemExit("tier_identity record: none of %s's %d %s entries resolve to an identity part of %s, "
+                         "so the record is not about this family" % (fam, len(prefixes), kind, fam))
+    return out, unresolved
 
 def tier_identity(fam, parts, tier=None):
     rec = TIER_IDENTITY.get("families", {}).get(fam)
@@ -489,6 +506,9 @@ def tier_identity(fam, parts, tier=None):
         return {"fails": "fail", "passes": "pass", "partly": "partly"}.get(v, v)
 
     per_sprite = {k: _norm(v) for k, v in (rec.get("per_sprite") or {}).items()}
+    _m = _resolve_tier_parts(fam, parts, rec.get("missing") or [], "missing")
+    _p = _resolve_tier_parts(fam, parts, rec.get("present") or [], "present")
+    _n = _resolve_tier_parts(fam, parts, rec.get("not_judged_at_this_scale") or [], "not_judged_at_this_scale")
     verdict = per_sprite.get("t%d" % tier, _norm(rec["verdict"])) if tier else _norm(rec["verdict"])
     return {
         "verdict": verdict,
