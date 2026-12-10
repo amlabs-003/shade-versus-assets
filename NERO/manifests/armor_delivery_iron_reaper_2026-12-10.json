@@ -1,0 +1,86 @@
+{
+ "id": "armor_delivery_iron_reaper_2026-12-10",
+ "family": "iron_reaper",
+ "what": "the three tier showcase sprites, drawn from the stamped armour tier prompts and fitted to the figure grid",
+ "drawn_at": "2026-12-10T03:22:00+02:00",
+ "prompt_stamps": {
+  "t1": "c4617baf61c0",
+  "t2": "de39a12ecc7d",
+  "t3": "deac0906d1b1"
+ },
+ "prompt_stamp_source": "reported by main at 03:10:20; the prompt files carry no stamp line inside them",
+ "fit_tool": "NERO/tools/prep_armor_tier.py",
+ "gate": "main's ruling at 03:17: the armour growth gate is the ink box width, not the envelope; the envelope is reported as the check that the fit did not clip; the six percent bar applies to the shoulder line",
+ "tiers": [
+  {
+   "tier": 1,
+   "delivered": "NERO/armor/iron_reaper/t1/armor_iron_reaper_t1_showcase_front_v01.png",
+   "body_height_px": 805,
+   "shoulder_line_px": 394,
+   "envelope_px": 806,
+   "ink_box_width_px": 420,
+   "ink_box_height_px": 806,
+   "margins_px": {
+    "left": 302,
+    "top": 163,
+    "right": 302,
+    "bottom": 55
+   },
+   "sha256_16": "13a6ae852a0ee65d"
+  },
+  {
+   "tier": 2,
+   "delivered": "NERO/armor/iron_reaper/t2/armor_iron_reaper_t2_showcase_front_v01.png",
+   "body_height_px": 804,
+   "shoulder_line_px": 353,
+   "envelope_px": 805,
+   "ink_box_width_px": 387,
+   "ink_box_height_px": 805,
+   "margins_px": {
+    "left": 319,
+    "top": 164,
+    "right": 318,
+    "bottom": 55
+   },
+   "sha256_16": "fcd983b01d0853d9"
+  },
+  {
+   "tier": 3,
+   "delivered": "NERO/armor/iron_reaper/t3/armor_iron_reaper_t3_showcase_front_v01.png",
+   "body_height_px": 806,
+   "shoulder_line_px": 375,
+   "envelope_px": 808,
+   "ink_box_width_px": 409,
+   "ink_box_height_px": 808,
+   "margins_px": {
+    "left": 308,
+    "top": 161,
+    "right": 307,
+    "bottom": 55
+   },
+   "sha256_16": "933f70ca1749875d"
+  }
+ ],
+ "width_gate": {
+  "t1_to_t2_pct": -7.86,
+  "t2_to_t3_pct": 5.68,
+  "t3_at_least_t2": true,
+  "t3_at_least_t1": false,
+  "note": "tier 1 is the widest of the three. Tier 1's text asks for wide simple pauldrons that flare outward; tier 3's asks for plates that rise over the shoulders, so the top tier grows upward and the width gate reads a text-driven shape change as a failure. The shoulder line falls 10.4 percent from t1 to t2 and rises 6.2 percent to t3, inside the prompt's own 12 percent build tolerance but not a clean ladder. Reported to main, not redrawn."
+ },
+ "shoulder_line_pct": {
+  "t1_to_t2": -10.41,
+  "t2_to_t3": 6.23
+ },
+ "redraws": [
+  {
+   "attempt": "t3 v02 on the same stamp deac0906d1b1",
+   "why": "v01's shoulder plates do not rise into a rib cage over the shoulders; the text names it twice, in the parts list and in the tier sentence",
+   "result": "v02's plates rise higher but the rib cage still reads on the chest only, and its ink box width is 378 against tier 2's 387, which would fail the width gate. Kept v01: 409 wide, and the stronger rib-cage read. Told main rather than deciding silently."
+  }
+ ],
+ "misses": [
+  "tier 3's 'layered shoulder plates rising into a rib cage over the shoulders' is not delivered by either draw: the plates are layered and they do rise, but the rib cage stays on the chest"
+ ],
+ "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his"
+}

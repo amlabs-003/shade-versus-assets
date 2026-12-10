@@ -1,0 +1,28 @@
+{
+ "family": "iron_reaper",
+ "raw": "/downloads/ir_t3_v01.png",
+ "delivered": "NERO/armor/iron_reaper/t3/armor_iron_reaper_t3_showcase_front_v01.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "body_height_px": 806,
+ "body_top": 163,
+ "body_bottom": 968,
+ "shoulder_line_px": 375,
+ "plate_spread_px": 375,
+ "envelope_px": 808,
+ "ink_box_width_px": 409,
+ "ink_box_height_px": 808,
+ "margins_px": {
+  "left": 308,
+  "top": 161,
+  "right": 307,
+  "bottom": 55
+ },
+ "scale": 0.67962,
+ "convention_scale": 0.67962,
+ "fit_note": "body height set to the convention",
+ "prompt_stamp": "deac0906d1b1",
+ "sha256_16": "933f70ca1749875d"
+}
