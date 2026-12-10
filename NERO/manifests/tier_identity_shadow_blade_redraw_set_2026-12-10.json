@@ -1,0 +1,46 @@
+{
+ "_what": "Delivery record for the shadow_blade tier set: one prompt version, three sprites, one ladder.",
+ "_rule": "Every delivered sprite names the prompt stamp it was drawn from. This set is drawn in one pass from the rebuilt unlit prompts, so all three carry the same version.",
+ "family": "shadow_blade",
+ "delivery_canvas": [
+  1024,
+  1024
+ ],
+ "ladder": {
+  "t1": "unlit: matte dark steel, fissures as dark cracks, cross burst a dark cut",
+  "t2": "lit: fissures burning red, cross burst glowing red",
+  "t3": "lit: as t2 plus a red glowing edge and layered plating"
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v03.png",
+   "prompt_stamp": "304c213d519d",
+   "verdict": "pass",
+   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t1_redraw_v03_2026-12-10.json",
+   "fit_record": "NERO/manifests/shadow_blade_t1_v03_fit_2026-12-10.json"
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v02.png",
+   "prompt_stamp": "e2ddd6a9cde9",
+   "verdict": "pass on identity, two tier-line misses",
+   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t2_redraw_v02_2026-12-10.json",
+   "fit_record": "NERO/manifests/shadow_blade_t2_v02_fit_2026-12-10.json"
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v02.png",
+   "prompt_stamp": "828f9be97aef",
+   "verdict": "pass on identity, one tier-line miss",
+   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t3_redraw_v02_2026-12-10.json",
+   "fit_record": "NERO/manifests/shadow_blade_t3_v02_fit_2026-12-10.json"
+  }
+ ],
+ "open_items": [
+  "t2 and t3 ask for gold - gold fracture lines, gold-etched fuller - and the family's construction names no gold. Brief decision.",
+  "t2 asks for a ward spike and none is identifiable at 1:1.",
+  "the light step from t2 to t3 is thin; recorded, not adjusted.",
+  "blade share stays a report on every tier until the instrument measures extent rather than bright area."
+ ]
+}

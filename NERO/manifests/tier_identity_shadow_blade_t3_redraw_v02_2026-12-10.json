@@ -1,0 +1,96 @@
+{
+ "_what": "1:1 identity verdict on the shadow_blade tier 3 redraw, drawn from the current generated prompt and delivered square.",
+ "_authority": "NERO/prompts/tier_sprites/shadow_blade_t3.txt as generated, stamp 828f9be97aef.",
+ "_rule": "Judged at 1:1 on the delivered 1024 file. No resample, no thumbnail, no contact sheet.",
+ "family": "shadow_blade",
+ "tier": "t3",
+ "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v02.png",
+ "size_px": [
+  1024,
+  1024
+ ],
+ "mode": "RGBA",
+ "drawn_from": {
+  "prompt": "NERO/prompts/tier_sprites/shadow_blade_t3.txt",
+  "prompt_stamp": "828f9be97aef",
+  "builder": "NERO/tools/build_tier_prompts.py",
+  "repo_commit_at_draw": "03c81753",
+  "method": "tools image edit with the family master as the reference image, 1:1, smart mode; returned 1254x1254, then fitted and padded"
+ },
+ "fit": {
+  "instrument": "NERO/tools/prep_weapon_master.py",
+  "trimmed_source_canvas": [
+   341,
+   1024
+  ],
+  "scale": 0.8,
+  "subject_px": [
+   293,
+   976
+  ],
+  "delivery_canvas": [
+   1024,
+   1024
+  ],
+  "delivered_margins_px": {
+   "left": 365,
+   "right": 366,
+   "top": 24,
+   "bottom": 24
+  },
+  "provenance": "NERO/manifests/shadow_blade_t3_v02_fit_2026-12-10.json",
+  "delivery_rule": "main's ruling of 2026-12-10: delivered sprites are square 1024x1024; the trim is the prep step and the trimmed sprite is padded onto the square canvas with the margin floor respected.",
+  "blade_share": 0.0984,
+  "blade_share_note": "Under main's rule of 2026-12-10 the blade-share measure is a report on every tier until the instrument measures extent rather than bright blade area. Tonight's readings across four families - 0.60 on lit fangs tiers, 0.095 to 0.105 on this family, 0.138 on an unlit charcoal blade, 0.266 on a matte spear - are four different quantities wearing one name. Nothing gates on it."
+ },
+ "judged_at": "1:1 on the shipped file",
+ "parts_at_1to1": [
+  {
+   "part": "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+   "result": "present",
+   "note": "broad shield with a wing flare each side, pierced by voids of irregular size and shape, no repeated cut"
+  },
+  {
+   "part": "two long horns sweeping along the hilt rod and curving inward over it",
+   "result": "present",
+   "note": "one horn each side, sweeping down beside the rod and curving inward"
+  },
+  {
+   "part": "crest of shorter curved spikes between the horns, uneven in length and spacing",
+   "result": "present",
+   "note": "dense cluster between the horns, lengths and spacings uneven, no even row and no mirror-identical pair"
+  },
+  {
+   "part": "cross-shaped burst at the guard centre",
+   "result": "present",
+   "note": "four-pointed burst at the guard centre"
+  },
+  {
+   "part": "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
+   "result": "present, with the length note",
+   "note": "exposed run 0.086 of the subject height against 0.104 on the master, about a fifth shorter in the visible rod than the reference; the brief's quarter counts the part set into the guard, which neither file exposes. Follows the master, noted not gated"
+  },
+  {
+   "part": "straight black blade with no teeth, narrowing to a point",
+   "result": "present",
+   "note": "straight, no teeth, clean point"
+  },
+  {
+   "part": "small diamond where the fuller ends near the point",
+   "result": "present",
+   "note": "the fuller ends in a small diamond just below the point"
+  }
+ ],
+ "identity_result": "7 of 7",
+ "verdict": "pass on identity, with one tier-line miss and a thin light step recorded",
+ "tier_line": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge",
+ "light_result": "lit: the fissures burn red and the cross burst glows red, as at t2, with a red rim along the blade, most visible on the upper left. The step up from t2 is thin: at 1:1 the two tiers read at the same light level, and what separates them is the red edge rim and the layered plating rather than a brighter glow.",
+ "tier_line_result": {
+  "layered black steel": "present, the blade reads in stacked plates",
+  "gold-etched fuller": "absent: the fuller is dark with red in it and no gold appears anywhere on the sprite",
+  "severe ornate guard": "present, heavier relief than t2",
+  "red glowing edge": "present, a red rim along the blade"
+ },
+ "light_step_note": "recorded rather than adjusted: t2 to t3 does not step up visibly in light. If the ladder is to read at a glance, that difference has to come from the tier line, not from the drawing.",
+ "instrument_caveat": "Under main's rule of 2026-12-10 the blade-share measure is a report on every tier until the instrument measures extent rather than bright blade area. Tonight's readings across four families - 0.60 on lit fangs tiers, 0.095 to 0.105 on this family, 0.138 on an unlit charcoal blade, 0.266 on a matte spear - are four different quantities wearing one name. Nothing gates on it."
+}
