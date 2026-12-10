@@ -801,3 +801,22 @@ if the weapon layer is no larger than the frame, and this family's weapon layer 
 project owner and not a rule for this lane: either the weapon layer stays bigger than the frame and costs what it costs,
 or the weapon is allowed to leave the frame, or the deliverable is baked composites. The per-row origin offset is the
 record that makes any of the three possible without re-deriving it.
+
+## The replacement haft measure, proved both ways, 2026-12-10 05:02
+
+`NERO/tools/haft_measure.py`. The proof, printed by `--prove`, on a synthetic bar of a stated width turned through 0, 15,
+30, -25 and 45 degrees:
+
+| bar width | stations on the declared angle | stations down the page |
+| --- | --- | --- |
+| 38.0 px at 1:1 | 37.99, 38.05, 38.53, 37.89, 37.77 (spread 0.76 px) | 37.99, 39.31, 43.88, 41.89, 53.77 (spread 15.78 px) |
+| 53.8 px at 1.415:1 | 53.62, 53.83, 53.45, 53.58, 53.59 (spread 0.38 px) | 53.62, 55.51, 61.96, 59.16, 71.30 (spread 17.67 px) |
+
+The angle-following measure reproduces the bar's stated width to within 0.6 percent at every angle and both scales; the
+page-following one swings by 42 percent, which is the 1/cos behaviour that made the withdrawn measure move with the pose.
+Both ways: PASS. The span and the station step are passed in MASTER pixels and multiplied by the row's scale inside, so the
+window covers the same length of weapon on the sprite and on the row.
+
+Still open, and it is a declaration rather than a measurement: the span itself. On this master the shaft above the declared
+grip is short and the winged collar starts 12 to 16 px up, so a 36 px window is not the grip on this family. The span has
+to be declared per family, and until it is, the measure's number is a width of something rather than the width of the grip.

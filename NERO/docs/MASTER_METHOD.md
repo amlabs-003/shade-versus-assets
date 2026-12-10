@@ -1832,3 +1832,35 @@ are all near vertical and wrong on the first family that is not: on one rigid sp
 A measure of a part must be anchored to the part's own frame - its declared angle, its own axis - and never to the
 page. The blade-length measure already had this fix; the haft measure has not had it yet, and it is recorded rather than
 patched.
+
+## A length in pixels is only a length of the drawing if it is in the drawing's own units
+
+The grip window was 36 px. On the sprite at 1:1 that is 36 px of weapon; on a row composed at 1.415:1 it is 25.4 px of
+weapon. The instrument asked "how wide is the grip" and answered "how wide is whatever 36 px of this image covers", and
+on this family 36 px of row walked out of the shaft and into the winged collar. The number then moved with the pose, and
+nothing was wrong with the drawing. Measured: the sprite's window runs 24.0 px at station 8, 34.0 at 12, 42.1 at 20 and
+52.0 at 24, so the two windows take their medians over different structures; where the windows do correspond, the row and
+the sprite agree to about one percent at the scale ratio.
+
+Every span, window, band, offset or tolerance that is a fixed number of pixels is a different physical thing on every row
+that has a different scale, and this library already has rows at 1:1, 1.415:1 and 1.25:1 (the showcase sprites). The rule:
+a pixel length that describes the drawing is declared in master pixels and multiplied by the row's scale at the point of
+use; a pixel length that describes the frame (the declared edge, a cell margin) stays in row pixels because the frame is
+what it describes.
+
+**Swept, 2026-12-10 05:02, for constants that are pixel lengths of a drawing rather than of a frame:**
+
+| where | constant | what it is | verdict |
+| --- | --- | --- | --- |
+| `weapon_gate` | `GRIP_SPAN_PX` 36, `GRIP_STEP_PX` 4 | the grip window along the declared angle | **wrong units**, this is the fault above; span must be master px x scale |
+| `head_box` | `grip_profile`/`grip_profile_alpha` `hi=160`, `step=4`, `half=80` | defaults for the same window | same fault, defaults only |
+| `head_box` | `HAFT_HALF_MAX` 16 | a haft half-width threshold | **wrong units**: a real haft at 1.415:1 has a 19 px half-width and this would reject it |
+| `head_box` | `HAFT_MIN_PX` 150 | minimum pixel count for a haft | **wrong units, and squared**: an area threshold scales as scale^2 |
+| `haft_probe` | `THIN_HALF` 12, `MIN_SPAN` 120 | erosion half-thickness and minimum haft length | **wrong units**, same class |
+| `finish_gate` | `MIN_MASK_PX` 200 | minimum mask area for "is a weapon" | **wrong units, squared** |
+| `derive_held_row` | `HEAD_X_TRAVEL_PX` 6.0 | allowed head travel between frames | frame-relative, but applied to a row whose scale varies; check before reuse |
+| `band_motion` | `MAX_ALIGN_PX` 160 | alignment allowance on the character sheets | character cell is fixed at 1536, so it is a frame length and is fine |
+| `limb_spec` | `GAUNTLET_PX` 45, `HILT_GAUNTLET_PX` 15, `EDGE_PX` 40, `TOP_MARGIN_PX` 20 | character and cell geometry | frame lengths on a fixed cell, fine as they are |
+
+Nothing in that table has been changed except the grip window, which is now measured by `haft_measure.py` with the span
+passed in master pixels.
