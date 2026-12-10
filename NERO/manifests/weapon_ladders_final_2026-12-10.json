@@ -1,0 +1,188 @@
+{
+ "date": "2026-12-10",
+ "what": "the eight weapon ladders as delivered tonight: prompt stamp, delivered file, delivered envelope, and who decided it",
+ "how_measured": "envelope is the long edge of the ink box at alpha 24 on the delivered 1024 file, which is the number main's rule is checked against",
+ "ladders": {
+  "shadow_blade": {
+   "t1": {
+    "stamp": "22026a40bd79",
+    "latest_file": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v07.png",
+    "envelope": 974,
+    "drawn_tonight": "v07"
+   },
+   "t2": {
+    "stamp": "40a40744e702",
+    "latest_file": "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v05.png",
+    "envelope": 974,
+    "drawn_tonight": "v05"
+   },
+   "t3": {
+    "stamp": "9fe115e8d235",
+    "latest_file": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+    "envelope": 976,
+    "drawn_tonight": "v09"
+   }
+  },
+  "twin_fangs": {
+   "t1": {
+    "stamp": "187a02fa5055",
+    "latest_file": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v06.png",
+    "envelope": 976,
+    "drawn_tonight": "v06"
+   },
+   "t2": {
+    "stamp": "b41d7de41a43",
+    "latest_file": "NERO/weapons/twin_fangs/t2/weapon_twin_fangs_t2_sprite_v05.png",
+    "envelope": 978,
+    "drawn_tonight": "v05"
+   },
+   "t3": {
+    "stamp": "c8cf0d84bed3",
+    "latest_file": "NERO/weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v07.png",
+    "envelope": 980,
+    "drawn_tonight": "v07"
+   }
+  },
+  "void_spear": {
+   "t1": {
+    "stamp": "2cf3a1bf15a8",
+    "latest_file": "NERO/weapons/void_spear/t1/weapon_void_spear_t1_sprite_v05.png",
+    "envelope": 976,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t2": {
+    "stamp": "11d02f06ca3b",
+    "latest_file": "NERO/weapons/void_spear/t2/weapon_void_spear_t2_sprite_v03.png",
+    "envelope": 975,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t3": {
+    "stamp": "454a87957c06",
+    "latest_file": "NERO/weapons/void_spear/t3/weapon_void_spear_t3_sprite_v04.png",
+    "envelope": 977,
+    "drawn_tonight": "v04"
+   }
+  },
+  "soul_reaper": {
+   "t1": {
+    "stamp": "cfc9ebe85b72",
+    "latest_file": "NERO/weapons/soul_reaper/t1/weapon_soul_reaper_t1_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t2": {
+    "stamp": "0a02a28a67fc",
+    "latest_file": "NERO/weapons/soul_reaper/t2/weapon_soul_reaper_t2_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t3": {
+    "stamp": "a985cf806cca",
+    "latest_file": "NERO/weapons/soul_reaper/t3/weapon_soul_reaper_t3_sprite_v05.png",
+    "envelope": 970,
+    "drawn_tonight": "v05"
+   }
+  },
+  "war_hammer": {
+   "t1": {
+    "stamp": "a0a8b878aa81",
+    "latest_file": "NERO/weapons/war_hammer/t1/weapon_war_hammer_t1_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t2": {
+    "stamp": "6e8e8fadfa54",
+    "latest_file": "NERO/weapons/war_hammer/t2/weapon_war_hammer_t2_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t3": {
+    "stamp": "fe3cdfeeb77d",
+    "latest_file": "NERO/weapons/war_hammer/t3/weapon_war_hammer_t3_sprite_v04.png",
+    "envelope": 974,
+    "drawn_tonight": "v04"
+   }
+  },
+  "doom_axe": {
+   "t1": {
+    "stamp": "85b559243023",
+    "latest_file": "NERO/weapons/doom_axe/t1/weapon_doom_axe_t1_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t2": {
+    "stamp": "34dcf27d9919",
+    "latest_file": "NERO/weapons/doom_axe/t2/weapon_doom_axe_t2_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t3": {
+    "stamp": "a543a4aafef7",
+    "latest_file": "NERO/weapons/doom_axe/t3/weapon_doom_axe_t3_sprite_v03.png",
+    "envelope": 974,
+    "drawn_tonight": "v03"
+   }
+  },
+  "war_claws": {
+   "t1": {
+    "stamp": "30c51ea34f5d",
+    "latest_file": "NERO/weapons/war_claws/t1/weapon_war_claws_t1_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t2": {
+    "stamp": "a9cc24574fa4",
+    "latest_file": "NERO/weapons/war_claws/t2/weapon_war_claws_t2_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t3": {
+    "stamp": "a8f4ae98fe0d",
+    "latest_file": "NERO/weapons/war_claws/t3/weapon_war_claws_t3_sprite_v03.png",
+    "envelope": 973,
+    "drawn_tonight": "v03"
+   }
+  },
+  "twinblade": {
+   "t1": {
+    "stamp": "faf8d9cdf64b",
+    "latest_file": "NERO/weapons/twinblade/t1/weapon_twinblade_t1_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t2": {
+    "stamp": "2a685d1a70b6",
+    "latest_file": "NERO/weapons/twinblade/t2/weapon_twinblade_t2_sprite_v01.png",
+    "envelope": 900,
+    "drawn_tonight": "not by this lane - predates tonight and unchanged"
+   },
+   "t3": {
+    "stamp": "c00b8d322591",
+    "latest_file": "NERO/weapons/twinblade/t3/weapon_twinblade_t3_sprite_v03.png",
+    "envelope": 974,
+    "drawn_tonight": "v03"
+   }
+  }
+ },
+ "sent_to_the_user": {
+  "shadow_blade": "ladder v06, 03:00, t1 22026a40bd79 / t2 40a40744e702 / t3 9fe115e8d235",
+  "twin_fangs": "ladder v07, 03:01, t1 187a02fa5055 / t2 b41d7de41a43 / t3 c8cf0d84bed3",
+  "six_top_tiers": "one sheet at 03:04: soul_reaper a985cf806cca, war_hammer fe3cdfeeb77d, doom_axe a543a4aafef7, war_claws a8f4ae98fe0d, twinblade c00b8d322591, void_spear 454a87957c06",
+  "approval": "all eight approved by main during the night and sent to the user; he has seen the eight ladders and asked for no changes before sleeping at 03:08"
+ },
+ "pair_check_measured": {
+  "shadow_blade": {
+   "t1_to_t2": "differing ink 0.2853, light outside 0.0908",
+   "t2_to_t3": "differing ink 0.3641, light outside 0.3173, envelope 974 to 976"
+  },
+  "twin_fangs": {
+   "t1_to_t2": "differing ink 0.5756, light outside 0.3732",
+   "t2_to_t3": "differing ink 0.4227, light outside 0.3085, envelope 978 to 980"
+  },
+  "others": "not quoted: the tier 2 files and these tier 3 draws are not in the same pose or scale, so the registration cannot align them and the number measures the redraw. Judged by eye, and the record of the top-tier set says so."
+ },
+ "open_gap": {
+  "void_spear_tier_1": "audited 2026-12-10 as needing a redraw - its delivered tier 1 was drawn before the light-step declaration fix, and the failed draw is recorded at NERO/manifests/void_spear_t1_v06_failed_draw_2026-12-10.json. Not redrawn tonight; the tier 1 in the tree is the older file. Anything writing the void_spear manifest should read that record first.",
+  "five_legacy_families": "void_spear, soul_reaper, war_hammer, doom_axe, war_claws and twinblade tiers 1 and 2 predate this lane and were not touched tonight; their stamps in this file are the current text's, which is not the same as the stamp they were drawn from. The tier 1 audit at NERO/tools/tier1_light_audit.py is the list of which of those need redrawing."
+ }
+}
