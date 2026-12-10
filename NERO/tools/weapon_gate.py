@@ -99,6 +99,28 @@ def gate_class(family):
 # cell is read from the sheet's own size rather than matched in its name. find_sheet reports how many it found, and a
 # caller that gets zero must fail rather than proceed: a check that examined nothing can never return the same answer as a
 # check that examined everything and was satisfied.
+RECORD_INTEGRITY = os.path.join(N, "manifests", "record_integrity.json")
+
+
+def quarantined(paths):
+    """Drop any sheet the record audit found does not hold the weapon it is named for.
+
+    A filename is a claim, and one of the 1024 records named shadow_blade holds a plain straight sword instead. Measuring
+    a weapon's identity or proportions through a picture of a different weapon is worse than not measuring it, so a
+    quarantined record is never returned. The list lives in NERO/manifests/record_integrity.json with what each record
+    actually shows, so the reason travels with the exclusion.
+    """
+    try:
+        d = json.load(open(RECORD_INTEGRITY))
+    except (OSError, ValueError):
+        return paths
+    bad = {os.path.normpath(r["path"]) for r in d.get("records_not_this_weapon", [])}
+    if not bad:
+        return paths
+    return [h for h in paths if os.path.normpath(os.path.relpath(h, os.path.dirname(N))) not in bad
+            and os.path.normpath(h) not in bad]
+
+
 def prefer_live(paths):
     """The live sheet out of a set that may include a .pre_rebuild record of a superseded build.
 
@@ -118,7 +140,7 @@ def find_sheet(family, anim, want=None):
     measuring the record after a rebuild would report yesterday's drawing as today's. So the rows directory is searched
     first, any tier, and which one was used is returned with the path for the caller to report.
     """
-    built = sorted(glob.glob(os.path.join(N, "weapons", family, "*", "rows", "row_%s_*.png" % anim)))
+    built = quarantined(sorted(glob.glob(os.path.join(N, "weapons", family, "*", "rows", "row_%s_*.png" % anim))))
     if want is not None:
         built = [h for h in built if sheet_cell(h) == want]
     if built:
@@ -128,7 +150,7 @@ def find_sheet(family, anim, want=None):
         # Sorting alone would decide this by where "png" falls against "pre_rebuild", and a coin flip is not a rule.
         return prefer_live(built)[-1]
     pat = os.path.join(N, "anim", family, f"anim_{family}_{anim}_*_v01.png")
-    hits = sorted(glob.glob(pat))
+    hits = quarantined(sorted(glob.glob(pat)))
     if want is not None:
         hits = [h for h in hits if sheet_cell(h) == want]
     return hits[-1] if hits else None

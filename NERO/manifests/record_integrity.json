@@ -1,0 +1,295 @@
+{
+ "what_this_is": "What weapon is actually in each 1024 record, read by eye on frame 1 of every one of the 44 records rather than taken from the filename. A record's name is not evidence about its contents: one record named shadow_blade was found to hold a different sword, and this file exists because that check had to be repeated for the rest.",
+ "checked_at": "2026-12-10",
+ "checked_by": "NERO foundation lane",
+ "method": "visual, frame 1 of each record, against the family's weapon block identity test",
+ "summary": {
+  "records_checked": 44,
+  "this_weapon": 31,
+  "not_this_weapon": 13,
+  "not_this_weapon_families": [
+   "shadow_blade"
+  ]
+ },
+ "records_not_this_weapon": [
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_ATTACK_1_6x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "ATTACK_1",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_ATTACK_2_8x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "ATTACK_2",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_BLOCK_4x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "BLOCK",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_DEATH_6x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "DEATH",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_FALL_4x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "FALL",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_GET_UP_5x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "GET_UP",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_HIT_3x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "HIT",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_IDLE_6x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "IDLE",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_JUMP_6x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "JUMP",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_RUN_8x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "RUN",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_SPECIAL_ATTACK_10x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "SPECIAL_ATTACK",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_VICTORY_6x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "VICTORY",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  },
+  {
+   "path": "NERO/anim/shadow_blade/anim_shadow_blade_WALK_8x1024_v01.png",
+   "family": "shadow_blade",
+   "anim": "WALK",
+   "verdict": "not this weapon",
+   "shows": "a plain straight sword with a simple crossguard and a round pommel: no openwork winged guard, no horns on the hilt side, no red cross burst at the guard centre, no spiked finial"
+  }
+ ],
+ "records_checked_and_this_weapon": [
+  {
+   "path": "NERO/anim/doom_axe/anim_doom_axe_IDLE_6x1024_v01.png",
+   "family": "doom_axe",
+   "anim": "IDLE",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/doom_axe/anim_doom_axe_WALK_8x1024_v01.png",
+   "family": "doom_axe",
+   "anim": "WALK",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/twin_fangs/anim_twin_fangs_BLOCK_4x1024_v01.png",
+   "family": "twin_fangs",
+   "anim": "BLOCK",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png",
+   "family": "twin_fangs",
+   "anim": "IDLE",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/twin_fangs/anim_twin_fangs_RUN_8x1024_v01.png",
+   "family": "twin_fangs",
+   "anim": "RUN",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_ATTACK_1_6x1024_v01.png",
+   "family": "void_spear",
+   "anim": "ATTACK_1",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_ATTACK_2_8x1024_v01.png",
+   "family": "void_spear",
+   "anim": "ATTACK_2",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_BLOCK_4x1024_v01.png",
+   "family": "void_spear",
+   "anim": "BLOCK",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_DEATH_6x1024_v01.png",
+   "family": "void_spear",
+   "anim": "DEATH",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_FALL_4x1024_v01.png",
+   "family": "void_spear",
+   "anim": "FALL",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_GET_UP_5x1024_v01.png",
+   "family": "void_spear",
+   "anim": "GET_UP",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_HIT_3x1024_v01.png",
+   "family": "void_spear",
+   "anim": "HIT",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_IDLE_6x1024_v01.png",
+   "family": "void_spear",
+   "anim": "IDLE",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_JUMP_6x1024_v01.png",
+   "family": "void_spear",
+   "anim": "JUMP",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_RUN_8x1024_v01.png",
+   "family": "void_spear",
+   "anim": "RUN",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_SPECIAL_ATTACK_10x1024_v01.png",
+   "family": "void_spear",
+   "anim": "SPECIAL_ATTACK",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_VICTORY_6x1024_v01.png",
+   "family": "void_spear",
+   "anim": "VICTORY",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/void_spear/anim_void_spear_WALK_8x1024_v01.png",
+   "family": "void_spear",
+   "anim": "WALK",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_1_6x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "ATTACK_1",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_ATTACK_2_8x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "ATTACK_2",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_BLOCK_4x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "BLOCK",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_DEATH_6x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "DEATH",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_FALL_4x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "FALL",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_GET_UP_5x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "GET_UP",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_HIT_3x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "HIT",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_IDLE_6x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "IDLE",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_JUMP_6x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "JUMP",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_RUN_8x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "RUN",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_SPECIAL_ATTACK_10x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "SPECIAL_ATTACK",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_VICTORY_6x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "VICTORY",
+   "verdict": "this weapon"
+  },
+  {
+   "path": "NERO/anim/soul_reaper/anim_soul_reaper_WALK_8x1024_v01.png",
+   "family": "soul_reaper",
+   "anim": "WALK",
+   "verdict": "this weapon"
+  }
+ ]
+}

@@ -254,6 +254,14 @@ def main():
         cases.append(("weapon_gate", "the row directory is where it looks", "names the beside-the-row path",
                       why is not None and beside in why, os.path.basename(beside)))
 
+    # a record that does not hold its own weapon is never returned by find_sheet
+    q = WG.quarantined(sorted(glob.glob(os.path.join(N, "anim", "shadow_blade", "anim_shadow_blade_ATTACK_1_*x1024_v01.png"))))
+    cases.append(("weapon_gate", "a record the audit says is not this weapon", "never returned",
+                  q == [], "%d of %d left" % (len(q), 13)))
+    kept = WG.quarantined(sorted(glob.glob(os.path.join(N, "anim", "soul_reaper", "anim_soul_reaper_ATTACK_1_*x1024_v01.png"))))
+    cases.append(("weapon_gate", "a record the audit passed", "still returned",
+                  len(kept) > 0, "%d left" % len(kept)))
+
     # a live sheet wins over a .pre_rebuild record of a superseded build, whichever way the names sort
     pair = [os.path.join(N, "weapons", "x", "t3", "rows", "row_IDLE_6x1536.pre_rebuild.png"),
             os.path.join(N, "weapons", "x", "t3", "rows", "row_IDLE_6x1536.png")]

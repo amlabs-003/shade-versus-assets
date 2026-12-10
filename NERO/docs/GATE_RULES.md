@@ -114,6 +114,19 @@ and the blade was not.
 Rule: a check that reports "fits" must name which of the three it measured, and the answer that matters
 is always the third.
 
+## A record's name is a claim about its contents, and one of them was false
+
+Every 1024 record was opened and its frame 1 read against its family's weapon block. 44 records looked at, 31 hold the
+weapon they are named for, and 13 do not: every shadow_blade record shows a plain straight sword with a simple
+crossguard and a round pommel, with none of the openwork winged guard, the two horns, the red cross burst or the spiked
+finial the block's identity test requires. The pipeline's own shadow_blade rows do show those, so the build is right and
+the records are a different weapon. The list is in `NERO/manifests/record_integrity.json` with what each record
+actually shows, and `weapon_gate.find_sheet` refuses to return a quarantined record, so nothing measures a weapon
+through a picture of another one.
+
+This is the same fault as a pointer that resolves to nothing, one step earlier: a name that resolves to the wrong
+object. The check is a look, it costs minutes, and it is the only thing that can establish it.
+
 ## Which gates are trusted and which are waiting
 
 A gate that has never rejected anything is a formality. This list is the record of that, so a reader opening this
