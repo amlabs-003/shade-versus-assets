@@ -32,11 +32,11 @@ charcoal-violet and black steel with a black central fuller and red fissures cra
 THE REFERENCE is this family's master, NERO/weapons/shadow_blade/master_shadow_blade.png. Draw this tier from that weapon: its
 construction is fixed by the identity list above, and the tier changes only what the tier line names.
 
-TIER, and it overrides any other material wording: T3 layered black steel, violet-grey etched fuller, severe ornate guard, the whole flat of the blade lit with the fissures and the guard lines, the cross burst burning red at the guard centre, and the light leaving the weapon past the tip in a visible pool.
+TIER, and it overrides any other material wording: T3 layered black steel, violet-grey etched fuller, severe ornate guard, the whole flat of the blade lit with the fissures and the guard lines, the cross burst burning red at the guard centre, the light leaving the weapon past the tip as a soft red glow hanging in the air just beyond the point, entirely outside the weapon's outline and brighter than any light on the weapon itself, and no new light inside the guard's openwork, which is a hole and not a light source, so the voids stay dark and the light does not gather in them, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the tip and around the whole weapon, so that light leaving the tip has room to fall into.
 Materials, finish, glow and colour change between tiers freely. A part changes only where this line
 names that part, and no tier may drop or replace an identity part.
 
-The weapon's own light is red, and at this tier it fills the blade and leaves it: the whole flat is lit with the fissures, the guard lines and the fuller, the burst burns, and the light falls past the tip in a visible pool.
+The weapon's own light is red, and at this tier it fills the blade and leaves it: the whole flat is lit with the fissures, the guard lines and the fuller, the burst burns, and the light leaves the tip as a soft red glow hanging in the air just beyond the point, brighter than anything on the weapon.
 
 Not in the drawing: gold fracture veins or gold etching anywhere on the weapon, and the armour's gold veins, which are the armour's identity and not this weapon's; violet, purple or teal light; a second glow colour besides red; an even row of similar spikes on the crown; a mirror-identical pair of crests; a crown with a fixed small number of identical spikes.
 
@@ -46,5 +46,5 @@ FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin
 set by the family's fit record, NERO/weapons/shadow_blade/master_shadow_blade.fit.json, and applied by the fit step; this
 prompt states no framing number, because a sentence the model can ignore is not a fit.
 
-Tier prompt 7ede6238a7d6 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+Tier prompt ac54de1792a8 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.

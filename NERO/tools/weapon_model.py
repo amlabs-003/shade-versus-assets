@@ -600,7 +600,8 @@ _GLOW_TIER = {
         2: "red, and at this tier it is those places and two more: the fuller groove down the blade and the cross "
            "burst at the guard centre light with them, and still none of it leaves the blade",
         3: "red, and at this tier it fills the blade and leaves it: the whole flat is lit with the fissures, the guard "
-           "lines and the fuller, the burst burns, and the light falls past the tip in a visible pool",
+           "lines and the fuller, the burst burns, and the light leaves the tip as a soft red glow hanging in the air "
+           "just beyond the point, brighter than anything on the weapon",
     },
     "void_spear": {
         2: "violet, and at this tier it is three places: the red-pink crack lines in the blade window, the pink-red "

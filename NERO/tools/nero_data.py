@@ -303,7 +303,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "simple forged construction, matte dark steel, plain iron fittings, the red fissures lit through the blade body and the thin red lines lit through the guard, the fuller and the cross burst still dark, and no light leaving the blade", "grip_anchor_px": [300, 760]},
             2: {"summary": "the fuller groove lit red down the blade and the cross burst burning red at the guard centre, with the fissures and the guard lines lit as below, and still no light leaving the blade", "grip_anchor_px": [300, 760]},
-            3: {"summary": "layered black steel, violet-grey etched fuller, severe ornate guard, the whole flat of the blade lit with the fissures and the guard lines, the cross burst burning red at the guard centre, and the light leaving the weapon past the tip in a visible pool", "grip_anchor_px": [300, 760]},
+            3: {"summary": "layered black steel, violet-grey etched fuller, severe ornate guard, the whole flat of the blade lit with the fissures and the guard lines, the cross burst burning red at the guard centre, the light leaving the weapon past the tip as a soft red glow hanging in the air just beyond the point, entirely outside the weapon's outline and brighter than any light on the weapon itself, and no new light inside the guard's openwork, which is a hole and not a light source, so the voids stay dark and the light does not gather in them, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the tip and around the whole weapon, so that light leaving the tip has room to fall into", "grip_anchor_px": [300, 760]},
         },
     },
     {
