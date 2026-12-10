@@ -125,5 +125,40 @@
   "war_hammer": "the four cap spikes carry tongues as ruled; they read white-hot with pink rather than red heat",
   "war_claws": "four streaks each trailing its own claw, nothing between them, as ruled",
   "doom_axe": "the flame off the arc is the change and it is unmistakable; all ten identity parts present"
+ },
+ "version": "v02, after the room clause reached every growing top tier at 03:00",
+ "stamps": {
+  "void_spear": "454a87957c06",
+  "soul_reaper": "fef7e6f211ed",
+  "war_hammer": "fe3cdfeeb77d",
+  "doom_axe": "a543a4aafef7",
+  "war_claws": "a8f4ae98fe0d",
+  "twinblade": "c00b8d322591"
+ },
+ "kept_versus_redrawn": {
+  "redrawn": {
+   "void_spear": "clipped at the top of the frame on two draws before the clause, so it had to be drawn again",
+   "shadow_blade": "not in this set; drawn separately and sent alone, its t3 text changed"
+  },
+  "kept": {
+   "soul_reaper": "drawn before the room clause and already fitted with headroom to spare",
+   "war_hammer": "same",
+   "doom_axe": "same",
+   "war_claws": "same",
+   "twinblade": "same, and main ruled at 03:00 to keep it rather than redraw for a clause it does not need"
+  },
+  "why_this_is_not_a_skipped_text_change": "the room clause only adds empty canvas above the subject. These five were fitted without clipping and their delivered envelope already clears their tier 2 envelope, so the clause changes nothing they need. That is why they are kept, not why a change was skipped."
+ },
+ "envelope_rule": {
+  "rule": "main 03:00: a growing top tier must deliver an envelope at least as long as its tier 2 envelope along the long axis",
+  "delivered": {
+   "void_spear": "975 to 977",
+   "soul_reaper": "900 to 971",
+   "war_hammer": "900 to 976",
+   "doom_axe": "900 to 974",
+   "war_claws": "900 to 973",
+   "twinblade": "900 to 974"
+  },
+  "how": "pad_delivery.py --target-long-edge, which measures the delivered file after the resample rather than trusting the arithmetic"
  }
 }
