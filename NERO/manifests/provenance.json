@@ -1,0 +1,153 @@
+{
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_weapon_row.py",
+ "family": "shadow_blade",
+ "animation": "ATTACK_1",
+ "frames": 6,
+ "sprite": {
+  "path": "src_sprite.png",
+  "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+ },
+ "measured": {
+  "grip_px": [
+   511.6,
+   128.0
+  ],
+  "guard_row": 251,
+  "top_row": 20,
+  "tip_row": 960,
+  "grip_to_tip_px": 832.0
+ },
+ "transform": {
+  "kind": "rotate_about_grip",
+  "pivot": "grip",
+  "scale": 0.4274,
+  "reach_px": 355.6,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "anticipation",
+   "hand": [
+    620,
+    360
+   ],
+   "blade_angle_deg": -115.0,
+   "tip_est": [
+    297.7,
+    209.7
+   ],
+   "ink_box": [
+    285,
+    191,
+    662,
+    391
+   ],
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "load",
+   "hand": [
+    600,
+    345
+   ],
+   "blade_angle_deg": -130.0,
+   "tip_est": [
+    327.6,
+    116.4
+   ],
+   "ink_box": [
+    308,
+    101,
+    635,
+    375
+   ],
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "accelerate",
+   "hand": [
+    680,
+    400
+   ],
+   "blade_angle_deg": -60.0,
+   "tip_est": [
+    372.0,
+    577.8
+   ],
+   "ink_box": [
+    285,
+    194,
+    720,
+    597
+   ],
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "contact",
+   "hand": [
+    735,
+    445
+   ],
+   "blade_angle_deg": 20.0,
+   "tip_est": [
+    856.6,
+    779.2
+   ],
+   "ink_box": [
+    478,
+    396,
+    879,
+    797
+   ],
+   "clips": false
+  },
+  {
+   "i": 5,
+   "beat": "follow through",
+   "hand": [
+    672,
+    470
+   ],
+   "blade_angle_deg": 62.0,
+   "tip_est": [
+    986.0,
+    636.9
+   ],
+   "ink_box": [
+    630,
+    441,
+    1001,
+    752
+   ],
+   "clips": false
+  },
+  {
+   "i": 6,
+   "beat": "recover",
+   "hand": [
+    670,
+    480
+   ],
+   "blade_angle_deg": 34.0,
+   "tip_est": [
+    868.8,
+    774.8
+   ],
+   "ink_box": [
+    643,
+    441,
+    946,
+    788
+   ],
+   "clips": false
+  }
+ ],
+ "note": "a derived row carries no new pose information: the sprite is the only source of pixels, so this is evidence about the sprite and the arc, not about the character"
+}
