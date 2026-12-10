@@ -1,51 +1,53 @@
 {
-  "family": "void_spear",
-  "raw": "NERO/raws/void_spear/MASTER/paste_594ed3e8/01_raw.png",
-  "master": "NERO/weapons/void_spear/master_void_spear.png",
-  "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
-  "scale": 0.620865,
-  "canvas": [
-    398,
-    1024
-  ],
-  "canvas_aspect": 0.38867,
-  "raw_box_aspect": 0.35878,
-  "long_edge_px": 1024,
-  "margin_required_px": 24,
-  "margins": {
-    "left": 24,
-    "right": 24,
-    "top": 24,
-    "bottom": 24
-  },
-  "raw_box": [
-    519,
-    15,
-    1082,
-    1586
-  ],
-  "raw_size": [
-    1600,
-    1600
-  ],
-  "subject_measured": "largest connected component of the ink mask (alpha > 24), not every ink pixel",
-  "components": 6,
-  "subject_ink_px": 211401,
-  "subject_ink_share": 0.999976,
-  "ink_px": 211406,
-  "debris_components": 5,
-  "debris_px": 5,
-  "debris_inside_box_px": 5,
-  "subject_edge_gap_px": {
-    "left": 519,
-    "top": 15,
-    "right": 517,
-    "bottom": 13
-  },
-  "raw_tight": true,
-  "subject_share_floor": 0.9,
-  "subject_px": [
-    350,
-    976
-  ]
+ "family": "void_spear",
+ "raw": "NERO/raws/void_spear/MASTER/paste_594ed3e8/01_raw.png",
+ "master": "NERO/weapons/void_spear/master_void_spear.png",
+ "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
+ "scale": 0.620865,
+ "canvas": [
+  398,
+  1024
+ ],
+ "canvas_aspect": 0.38867,
+ "raw_box_aspect": 0.35878,
+ "long_edge_px": 1024,
+ "margin_required_px": 24,
+ "margins": {
+  "left": 24,
+  "right": 24,
+  "top": 24,
+  "bottom": 24
+ },
+ "raw_box": [
+  519,
+  15,
+  1082,
+  1586
+ ],
+ "raw_size": [
+  1600,
+  1600
+ ],
+ "subject_measured": "largest connected component of the ink mask (alpha > 24), not every ink pixel",
+ "components": 6,
+ "subject_ink_px": 211401,
+ "subject_ink_share": 0.999976,
+ "ink_px": 211406,
+ "debris_components": 5,
+ "debris_px": 5,
+ "debris_inside_box_px": 5,
+ "subject_edge_gap_px": {
+  "left": 519,
+  "top": 15,
+  "right": 517,
+  "bottom": 13
+ },
+ "raw_tight": true,
+ "subject_share_floor": 0.9,
+ "subject_px": [
+  350,
+  976
+ ],
+ "blade_share_of_height": 0.31,
+ "blade_share_of_height_source": "read at 1:1 on the shipped master by the identity pass of 2026-12-10; it replaces the identity part's former 'about a quarter of the spear's height', a proportion stated rather than measured. It belongs to the fit record, not to the prompt: a prompt stating a proportion the drawing does not follow is a sentence the model can ignore."
 }

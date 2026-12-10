@@ -12,7 +12,7 @@ weapon only, no text, no border, no floor and no cast shadow.
 IDENTITY, and it overrides any other construction wording in this prompt: every part below is required
 in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a
 variation of the tier.
- 1. long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height
+ 1. long narrow closed spire blade, pale lavender-pink
  2. long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines
  3. two short pointed flares at the blade base
  4. dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side
@@ -25,7 +25,7 @@ CONSTRUCTION, verbatim from the brief for this family. The identity list says wh
 says where each one sits on the object, which part grows out of which, and what is on the left and the
 right. Both hold, and a part drawn in the wrong place is as much a failure as a part that is missing.
 
-a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft
+a long narrow closed spire blade, pale lavender-pink, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft
 
 THE REFERENCE is this family's master, NERO/weapons/void_spear/master_void_spear.png. Draw this tier from that weapon: its
 construction is fixed by the identity list above, and the tier changes only what the tier line names.
@@ -44,5 +44,5 @@ FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin
 set by the family's fit record, NERO/weapons/void_spear/master_void_spear.fit.json, and applied by the fit step; this
 prompt states no framing number, because a sentence the model can ignore is not a fit.
 
-Tier prompt 08f0dcdf93db (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+Tier prompt 0cb03926bed3 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.

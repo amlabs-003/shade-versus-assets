@@ -185,7 +185,8 @@ SHAPE_CHANGE_WORDS = ("longer", "shorter", "wider", "narrower", "taller", "thick
                       "smaller", "extra", "second", "third", "doubled", "split", "hooked", "curved", "tapered",
                       "flared", "notched", "segmented", "barbed", "spiked", "ward", "serrated", "coiled",
                       "twisted", "braided", "layered", "stacked", "pointed", "swept", "widened", "lengthened",
-                      "groove", "channel", "fluted", "fluting")
+                      "groove", "channel", "fluted", "fluting", "added", "varying", "hung", "replaced",
+                      "doubled", "thickened", "extended", "raised", "wrapping", "wrapped", "coiling")
 
 
 def delta_flags(fam, tier):

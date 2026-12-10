@@ -371,8 +371,8 @@ WEAPONS = [
         "effects": ["soul_reaper_trail", "soul_reaper_charge", "soul_reaper_arc", "soul_reaper_impact", "soul_reaper_special_burst", "soul_reaper_block"],
         "tiers": {
             1: {"summary": "plain dark shaft, matte iron blade, thin red edge along the curve", "grip_anchor_px": [400, 640]},
-            2: {"summary": "reinforced socket, gold fracture lines along the curve, a violet void slit opening at the socket", "grip_anchor_px": [400, 640]},
-            3: {"summary": "black steel blade with gold-etched spine, violet void slit, red edge, drifting soul motes", "grip_anchor_px": [400, 640]},
+            2: {"summary": "a reinforced crown carrying a red star core, barbs added along the spine, star pendants hung on the five chain strands, longer crimson ribbons", "grip_anchor_px": [400, 640]},
+            3: {"summary": "a heavy spiked crown, spine barbs of varying length, red veining across the black blade face, ribbons wrapping the haft, a spiked star ferrule, restrained red motes at the edge", "grip_anchor_px": [400, 640]},
         },
     },
     {

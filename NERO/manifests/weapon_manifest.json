@@ -894,9 +894,9 @@
    "reach_px": 900,
    "mass": "medium",
    "balance": "long, momentum at the tip",
-   "construction": "a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft",
+   "construction": "a long narrow closed spire blade, pale lavender-pink, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft",
    "identity_parts": [
-    "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+    "long narrow closed spire blade, pale lavender-pink",
     "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
     "two short pointed flares at the blade base",
     "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
@@ -1052,7 +1052,7 @@
       "normalized": true
      },
      "identity_parts": [
-      "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+      "long narrow closed spire blade, pale lavender-pink",
       "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
       "two short pointed flares at the blade base",
       "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
@@ -1111,7 +1111,7 @@
       "normalized": true
      },
      "identity_parts": [
-      "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+      "long narrow closed spire blade, pale lavender-pink",
       "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
       "two short pointed flares at the blade base",
       "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
@@ -1170,7 +1170,7 @@
       "normalized": true
      },
      "identity_parts": [
-      "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+      "long narrow closed spire blade, pale lavender-pink",
       "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
       "two short pointed flares at the blade base",
       "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
@@ -1586,7 +1586,7 @@
     },
     {
      "tier": 2,
-     "summary": "reinforced socket, gold fracture lines along the curve, a violet void slit opening at the socket",
+     "summary": "a reinforced crown carrying a red star core, barbs added along the spine, star pendants hung on the five chain strands, longer crimson ribbons",
      "path": "weapons/soul_reaper/t2/weapon_soul_reaper_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -1648,7 +1648,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel blade with gold-etched spine, violet void slit, red edge, drifting soul motes",
+     "summary": "a heavy spiked crown, spine barbs of varying length, red veining across the black blade face, ribbons wrapping the haft, a spiked star ferrule, restrained red motes at the edge",
      "path": "weapons/soul_reaper/t3/weapon_soul_reaper_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {

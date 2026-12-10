@@ -99,7 +99,7 @@ FAMILIES = {
         connector=None,
         glow="violet, with a red-pink glow in the blade window and the collar core, and a violet-pink flame coil on the lower haft",
         grip="both hands on the haft at spaced positions, the full length visible",
-        finish=("a long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height, "
+        finish=("a long narrow closed spire blade, pale lavender-pink, "
                 "with a long diamond-shaped window down its centre filled with glowing red-pink "
                 "lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, "
                 "uneven in size and spacing, never a regular saw edge and never a repeating notch, and two "
@@ -113,7 +113,7 @@ FAMILIES = {
                 "a small ornate spiked ferrule low on the haft"),
         identity="a violet spear with a lit diamond window in the blade, two ravens on a filigree collar and lotus blooms on a vine-wrapped haft",
         identity_parts=[
-            "long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height",
+            "long narrow closed spire blade, pale lavender-pink",
             'long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines',
             'two short pointed flares at the blade base',
             'dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side',
