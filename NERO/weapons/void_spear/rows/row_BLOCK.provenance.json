@@ -2,14 +2,14 @@
  "family": "void_spear",
  "animation": "BLOCK",
  "frames": 4,
- "cell": 3072,
- "cell_w": 3072,
- "cell_h": 3072,
- "centre_x": 832.0,
- "ground_y": 1429.0,
+ "cell": 1472,
+ "cell_w": 640,
+ "cell_h": 1472,
+ "centre_x": 128.3,
+ "ground_y": 1087.0,
  "layer_origin_offset_px": [
-  74.0,
-  69.0
+  -629.7,
+  -273.0
  ],
  "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
  "provenance": "derived",
@@ -46,13 +46,13 @@
    "i": 1,
    "beat": "guard entered",
    "hand": [
-    960.0,
-    861.0
+    256.3,
+    519.0
    ],
    "blade_angle_deg": 4.0,
    "tip_est": [
-    1022.0,
-    1757.0
+    318.0,
+    1415.0
    ],
    "tip_measured_px": 898.1,
    "clips": false
@@ -61,13 +61,13 @@
    "i": 2,
    "beat": "held",
    "hand": [
-    965.0,
-    859.0
+    261.3,
+    517.0
    ],
    "blade_angle_deg": 6.0,
    "tip_est": [
-    1058.0,
-    1753.0
+    354.0,
+    1411.0
    ],
    "tip_measured_px": 898.8,
    "clips": false
@@ -76,28 +76,28 @@
    "i": 3,
    "beat": "absorb",
    "hand": [
-    972.0,
-    863.0
+    268.3,
+    521.0
    ],
    "blade_angle_deg": 12.0,
    "tip_est": [
-    1158.0,
-    1742.0
+    454.0,
+    1400.0
    ],
-   "tip_measured_px": 898.5,
+   "tip_measured_px": 898.4,
    "clips": false
   },
   {
    "i": 4,
    "beat": "held again",
    "hand": [
-    965.0,
-    861.0
+    261.3,
+    519.0
    ],
    "blade_angle_deg": 6.0,
    "tip_est": [
-    1058.0,
-    1755.0
+    354.0,
+    1413.0
    ],
    "tip_measured_px": 898.8,
    "clips": false

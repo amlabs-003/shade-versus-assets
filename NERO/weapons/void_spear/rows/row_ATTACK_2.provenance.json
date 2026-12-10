@@ -2,14 +2,14 @@
  "family": "void_spear",
  "animation": "ATTACK_2",
  "frames": 8,
- "cell": 3072,
- "cell_w": 3072,
- "cell_h": 3072,
- "centre_x": 832.0,
- "ground_y": 1429.0,
+ "cell": 1472,
+ "cell_w": 1664,
+ "cell_h": 1472,
+ "centre_x": 823.4,
+ "ground_y": 1062.4,
  "layer_origin_offset_px": [
-  74.0,
-  69.0
+  65.4,
+  -297.6
  ],
  "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
  "provenance": "derived",
@@ -46,13 +46,13 @@
    "i": 1,
    "beat": "anticipation low",
    "hand": [
-    920.0,
-    931.0
+    911.4,
+    564.4
    ],
    "blade_angle_deg": 30.0,
    "tip_est": [
-    1368.0,
-    1710.0
+    1360.0,
+    1343.0
    ],
    "tip_measured_px": 898.6,
    "clips": false
@@ -61,105 +61,105 @@
    "i": 2,
    "beat": "load low",
    "hand": [
-    935.0,
-    961.0
+    926.4,
+    594.4
    ],
    "blade_angle_deg": 46.0,
    "tip_est": [
-    1581.0,
-    1585.0
+    1572.0,
+    1219.0
    ],
-   "tip_measured_px": 898.2,
+   "tip_measured_px": 898.3,
    "clips": false
   },
   {
    "i": 3,
    "beat": "accelerate",
    "hand": [
-    960.0,
-    931.0
+    951.4,
+    564.4
    ],
    "blade_angle_deg": 20.0,
    "tip_est": [
-    1266.0,
-    1776.0
+    1258.0,
+    1409.0
    ],
-   "tip_measured_px": 898.7,
+   "tip_measured_px": 898.5,
    "clips": false
   },
   {
    "i": 4,
    "beat": "through",
    "hand": [
-    980.0,
-    891.0
+    971.4,
+    524.4
    ],
    "blade_angle_deg": -20.0,
    "tip_est": [
-    671.0,
-    1735.0
+    662.0,
+    1368.0
    ],
-   "tip_measured_px": 898.8,
+   "tip_measured_px": 898.5,
    "clips": false
   },
   {
    "i": 5,
    "beat": "contact",
    "hand": [
-    985.0,
-    856.0
+    976.4,
+    489.4
    ],
    "blade_angle_deg": -60.0,
    "tip_est": [
-    205.0,
-    1304.0
+    197.0,
+    938.0
    ],
-   "tip_measured_px": 899.5,
+   "tip_measured_px": 899.3,
    "clips": false
   },
   {
    "i": 6,
    "beat": "follow through",
    "hand": [
-    970.0,
-    836.0
+    961.4,
+    469.4
    ],
    "blade_angle_deg": -95.0,
    "tip_est": [
-    74.0,
-    756.0
+    65.0,
+    390.0
    ],
-   "tip_measured_px": 899.6,
+   "tip_measured_px": 899.9,
    "clips": false
   },
   {
    "i": 7,
    "beat": "settle high",
    "hand": [
-    950.0,
-    831.0
+    941.4,
+    464.4
    ],
    "blade_angle_deg": -118.0,
    "tip_est": [
-    156.0,
-    407.0
+    148.0,
+    41.0
    ],
-   "tip_measured_px": 900.1,
+   "tip_measured_px": 899.3,
    "clips": false
   },
   {
    "i": 8,
    "beat": "recover",
    "hand": [
-    935.0,
-    861.0
+    926.4,
+    494.4
    ],
    "blade_angle_deg": -80.0,
    "tip_est": [
-    49.0,
-    1016.0
+    40.0,
+    649.0
    ],
-   "tip_measured_px": 899.5,
+   "tip_measured_px": 899.8,
    "clips": false
   }
  ]

@@ -113,6 +113,13 @@ def main():
                     help="declared per-family rest orientation, added to every frame's arc angle. The arc's angle 0 "
                          "means blade straight down, which is a sword's rest; a family whose rest is the point up "
                          "declares 180 here rather than inheriting the sword's rest.")
+    ap.add_argument("--plan", action="store_true",
+                    help="do not compose: sweep the whole arc and report the cell and the layer origin this family "
+                         "needs at its own declared reach, so the number comes from the code that will build the rows")
+    ap.add_argument("--fit", action="store_true",
+                    help="size the cell to THIS row's own ink plus the declared edge, and record the layer origin "
+                         "offset that goes with it. A family whose rows sweep different distances gets a different "
+                         "cell per row; the cell is memory, and the memory is the client's.")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 
@@ -125,6 +132,50 @@ def main():
     scale = reach / grip_to_tip
     sprite = Image.fromarray(rgba, "RGBA")
 
+    if args.plan:
+        al2 = a[:, :, 3]
+        ys2, xs2 = np.nonzero(al2 >= 200)
+        px, py = xs2 - grip[0], ys2 - grip[1]
+        mnx = mny = 1e18
+        mxx = mxy = -1e18
+        for anim in DWR.ANIMS:
+            for (i, hx, hy, ang, beat) in DWR.arc(args.family, anim):
+                th = math.radians(ang + carry + args.pose_offset)
+                c2, s2 = math.cos(th), math.sin(th)
+                X = (hx - DWR.CENTRE_X) + scale * (c2 * px + s2 * py)
+                Y = -(DWR.GROUND_Y - hy) + scale * (-s2 * px + c2 * py)
+                mnx, mxx = min(mnx, X.min()), max(mxx, X.max())
+                mny, mxy = min(mny, Y.min()), max(mxy, Y.max())
+        need_w, need_h = mxx - mnx, mxy - mny
+        side = int(math.ceil((max(need_w, need_h) + 80) / 64.0) * 64)
+        cx = mnx + 40 + (side - 80 - need_w) / 2.0
+        gy = mny + 40 + (side - 80 - need_h) / 2.0
+        print("%s: reach %.1f, scale %.5f, sweep %.0f x %.0f px (x %+.1f..%+.1f, y %+.1f..%+.1f relative to the origin)"
+              % (args.family, reach, scale, need_w, need_h, mnx, mxx, mny, mxy))
+        print("  cell %d square, centre_x %.1f, ground_y %.1f, layer origin offset from (758,1360): %+.1f, %+.1f"
+              % (side, cx, gy, cx - 758, gy - 1360))
+        print("  frames: %d over %d animations" % (sum(len(DWR.arc(args.family, an)) for an in DWR.ANIMS), len(DWR.ANIMS)))
+        return 0
+    if args.fit:
+        al3 = a[:, :, 3]
+        ys3, xs3 = np.nonzero(al3 >= 200)
+        px3, py3 = xs3 - grip[0], ys3 - grip[1]
+        mnx = mny = 1e18
+        mxx = mxy = -1e18
+        for (i, hx, hy, ang, beat) in DWR.arc(args.family, args.anim):
+            th = math.radians(ang + carry + args.pose_offset)
+            c3, s3 = math.cos(th), math.sin(th)
+            X = (hx - DWR.CENTRE_X) + scale * (c3 * px3 + s3 * py3)
+            Y = -(DWR.GROUND_Y - hy) + scale * (-s3 * px3 + c3 * py3)
+            mnx, mxx = min(mnx, X.min()), max(mxx, X.max())
+            mny, mxy = min(mny, Y.min()), max(mxy, Y.max())
+        need_w, need_h = mxx - mnx, mxy - mny
+        args.cell_w = int(math.ceil((need_w + 80) / 64.0) * 64)
+        args.cell_h = int(math.ceil((need_h + 80) / 64.0) * 64)
+        args.centre_x = round(40.0 - mnx, 1)
+        args.ground_y = round(40.0 - mny, 1)
+        print("  fit: ink %.0f x %.0f px -> cell %d x %d, origin offset from (758,1360): %+.1f, %+.1f"
+              % (need_w, need_h, args.cell_w, args.cell_h, args.centre_x - 758, args.ground_y - 1360))
     row0 = DWR.arc(args.family, args.anim)
     # the arc table is authored on the 1024 basis (centre 512, ground 968); map it into this cell
     row = [(i, args.centre_x + (hx - DWR.CENTRE_X), args.ground_y - (DWR.GROUND_Y - hy), ang, beat)

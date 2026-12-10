@@ -2,14 +2,14 @@
  "family": "void_spear",
  "animation": "JUMP",
  "frames": 6,
- "cell": 3072,
- "cell_w": 3072,
- "cell_h": 3072,
- "centre_x": 832.0,
- "ground_y": 1429.0,
+ "cell": 1472,
+ "cell_w": 1280,
+ "cell_h": 1472,
+ "centre_x": 701.8,
+ "ground_y": 1002.7,
  "layer_origin_offset_px": [
-  74.0,
-  69.0
+  -56.2,
+  -357.3
  ],
  "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
  "provenance": "derived",
@@ -46,58 +46,58 @@
    "i": 1,
    "beat": "crouch",
    "hand": [
-    920.0,
-    961.0
+    789.8,
+    534.7
    ],
    "blade_angle_deg": -20.0,
    "tip_est": [
-    611.0,
-    1805.0
+    481.0,
+    1379.0
    ],
-   "tip_measured_px": 898.8,
+   "tip_measured_px": 899.0,
    "clips": false
   },
   {
    "i": 2,
    "beat": "load",
    "hand": [
-    925.0,
-    931.0
+    794.8,
+    504.7
    ],
    "blade_angle_deg": -30.0,
    "tip_est": [
-    474.0,
-    1709.0
+    344.0,
+    1282.0
    ],
-   "tip_measured_px": 899.3,
+   "tip_measured_px": 898.6,
    "clips": false
   },
   {
    "i": 3,
    "beat": "launch",
    "hand": [
-    940.0,
-    861.0
+    809.8,
+    434.7
    ],
    "blade_angle_deg": -50.0,
    "tip_est": [
-    250.0,
-    1438.0
+    120.0,
+    1011.0
    ],
-   "tip_measured_px": 899.5,
+   "tip_measured_px": 898.9,
    "clips": false
   },
   {
    "i": 4,
    "beat": "rise",
    "hand": [
-    950.0,
-    811.0
+    819.8,
+    384.7
    ],
    "blade_angle_deg": -60.0,
    "tip_est": [
-    170.0,
-    1259.0
+    40.0,
+    833.0
    ],
    "tip_measured_px": 899.5,
    "clips": false
@@ -106,13 +106,13 @@
    "i": 5,
    "beat": "apex",
    "hand": [
-    955.0,
-    791.0
+    824.8,
+    364.7
    ],
    "blade_angle_deg": -55.0,
    "tip_est": [
-    217.0,
-    1305.0
+    87.0,
+    879.0
    ],
    "tip_measured_px": 899.4,
    "clips": false
@@ -121,15 +121,15 @@
    "i": 6,
    "beat": "hang",
    "hand": [
-    950.0,
-    806.0
+    819.8,
+    379.7
    ],
    "blade_angle_deg": -45.0,
    "tip_est": [
-    313.0,
-    1441.0
+    183.0,
+    1014.0
    ],
-   "tip_measured_px": 899.4,
+   "tip_measured_px": 898.8,
    "clips": false
   }
  ]

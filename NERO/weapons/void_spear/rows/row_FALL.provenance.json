@@ -2,14 +2,14 @@
  "family": "void_spear",
  "animation": "FALL",
  "frames": 4,
- "cell": 3072,
- "cell_w": 3072,
- "cell_h": 3072,
- "centre_x": 832.0,
- "ground_y": 1429.0,
+ "cell": 1280,
+ "cell_w": 1152,
+ "cell_h": 1280,
+ "centre_x": 611.9,
+ "ground_y": 1053.8,
  "layer_origin_offset_px": [
-  74.0,
-  69.0
+  -146.1,
+  -306.2
  ],
  "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
  "provenance": "derived",
@@ -46,60 +46,60 @@
    "i": 1,
    "beat": "descent",
    "hand": [
-    950.0,
-    801.0
+    729.9,
+    425.8
    ],
    "blade_angle_deg": -50.0,
    "tip_est": [
-    260.0,
-    1378.0
+    40.0,
+    1002.0
    ],
-   "tip_measured_px": 899.5,
+   "tip_measured_px": 898.9,
    "clips": false
   },
   {
    "i": 2,
    "beat": "descent",
    "hand": [
-    945.0,
-    816.0
+    724.9,
+    440.8
    ],
    "blade_angle_deg": -40.0,
    "tip_est": [
-    366.0,
-    1504.0
+    146.0,
+    1128.0
    ],
-   "tip_measured_px": 899.2,
+   "tip_measured_px": 898.5,
    "clips": false
   },
   {
    "i": 3,
    "beat": "descent",
    "hand": [
-    940.0,
-    831.0
+    719.9,
+    455.8
    ],
    "blade_angle_deg": -30.0,
    "tip_est": [
-    489.0,
-    1609.0
+    269.0,
+    1233.0
    ],
-   "tip_measured_px": 899.3,
+   "tip_measured_px": 898.5,
    "clips": false
   },
   {
    "i": 4,
    "beat": "wrap",
    "hand": [
-    950.0,
-    801.0
+    729.9,
+    425.8
    ],
    "blade_angle_deg": -50.0,
    "tip_est": [
-    260.0,
-    1378.0
+    40.0,
+    1002.0
    ],
-   "tip_measured_px": 899.5,
+   "tip_measured_px": 898.9,
    "clips": false
   }
  ]

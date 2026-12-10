@@ -168,20 +168,31 @@ def sheet_cell(path):
     return im.size[1]
 
 
-def slices(path):
+def slices(path, cell_w=None, cell_h=None):
     """The frames of a sheet, cut at the sheet's OWN cell.
 
     This used the 1024 constant as the cut width, which was right until the gameplay cell moved to 1536: on a 1536 row
     every slice after the first straddles two frames, and the gate would have measured a drawing that is half of one
     pose and half of the next. A cell is read from the sheet, never assumed, for the same reason find_sheet reads it.
+
+    A CELL IS NOT ALWAYS SQUARE. A weapon longer than the frame needs a layer big enough to hold it, and the layer only
+    has to be as big as that row's own ink: a family whose rows sweep different distances gets a different cell per
+    row. The cell's width therefore comes from the row's provenance, which records it beside the pixels, and the gate
+    checks that the sheet is a whole number of those frames and that the provenance's height is the sheet's height.
+    With no provenance the old rule stands: a square cell, the sheet's height.
     """
     im = Image.open(path).convert("RGBA")
     w, h = im.size
-    if w % h:
+    cw = int(cell_w or h)
+    ch = int(cell_h or h)
+    if ch != h:
+        raise SystemExit("weapon_gate: %s is %d px tall, the provenance says the cell is %d px tall"
+                         % (os.path.basename(path), h, ch))
+    if cw <= 0 or w % cw:
         raise SystemExit("weapon_gate: %s is %dx%d, which is not a whole number of %d px frames"
-                         % (os.path.basename(path), w, h, h))
-    n = w // h
-    return [np.array(im.crop((i * h, 0, (i + 1) * h, h))) for i in range(n)], (w, h)
+                         % (os.path.basename(path), w, h, cw))
+    n = w // cw
+    return [np.array(im.crop((i * cw, 0, (i + 1) * cw, ch))) for i in range(n)], (w, h)
 
 
 def provenance_for(family, anim, sheet):
@@ -572,7 +583,9 @@ def run(family, anim, path=None):
     path = path or find_sheet(family, anim)
     if not path or not os.path.exists(path):
         return dict(error=f"no sheet for {family} {anim}", fails=["no sheet to audit"], **{"class": cls["name"]})
-    frames, (w, h) = slices(path)
+    # the cell's width comes from the row's provenance when there is one, because a row's cell need not be square
+    prov0, _why0 = provenance_for(family, anim, path)
+    frames, (w, h) = slices(path, (prov0 or {}).get("cell_w"), (prov0 or {}).get("cell_h"))
     want = frame_count(anim)
     out = dict(family=family, anim=anim, **{"class": cls["name"]}, sheet=path,
                frames=len(frames), expected=want, fails=[], notes=[], per_frame=[],
