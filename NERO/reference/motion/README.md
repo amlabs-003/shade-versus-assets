@@ -35,3 +35,19 @@ arrived with, kept as a record:
 
 The launch sheet is not cited by filename in the document. It is the strip the reading at 0.1 s steps,
 from 1.35 to 1.65, refers to.
+
+## Reading these files from a script
+
+`raw.githubusercontent.com/<owner>/<repo>/main/<path>` is served through a cache and can lag the branch.
+Measured on 2026-12-10 at 00:41 UTC, after the motion doc was committed at 00:40:21 and this README was
+rewritten a minute later: the `/main/` form of both files still returned the version from before those
+commits, while `raw.githubusercontent.com/<owner>/<repo>/<commit-sha>/<path>` returned the current file
+for each.
+
+So a script checking whether something landed should pin the commit hash, or read `git/ref/heads/main` and
+the commit's `parents` from the API. A stale `/main/` read is not evidence that the branch was rewritten.
+The wrong answer to it is a force-push that restores a file which was never missing, and that push is the
+only thing in this situation that can actually lose work.
+
+To add a commit by hand: fetch main first, put the commit on top of what is there, push. A rejected push
+means someone else got there first, so fetch, put your commit on top of theirs, push again.
