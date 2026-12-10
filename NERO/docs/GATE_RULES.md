@@ -1165,6 +1165,43 @@ a row scale the floor is 0.58 to 0.86 percentage points, which is wider than the
 gating on. A band narrower than the instrument's own floor cannot separate a defect from the raster, so the three
 twin_fangs readings below were never evidence of anything, and they are no longer failures.
 
+### The floor at each family's own scale, not at two samples
+
+Read out of the sidecars, then measured with the same script. A floor quoted at a scale no family uses is the same class
+of error as the numbers this file has been withdrawing all night.
+
+| family | row scale | own-axis floor | spread |
+| --- | --- | --- | --- |
+| twin_fangs | 0.39062 and 0.39088 | -0.59% to +0.94% | 1.52 pp |
+| doom_axe | 0.91463 | -0.14% to +0.41% | 0.55 pp |
+| soul_reaper | 1.15385 | -0.19% to +0.35% | 0.54 pp |
+| void_spear | 1.41509 | -0.04% to +0.31% | 0.35 pp |
+| shadow_blade | not read: its rows sit under `NERO/weapons/shadow_blade/t3/rows/`, which the sidecar glob here missed | | |
+
+twin_fangs composes at 0.39, the smallest scale in the tree, and its floor is 1.52 pp - three times the 0.5 percent band
+the measure gated on, and wider than every one of the three readings it used to fail. The family whose rows were red was
+the family whose instrument was noisiest, and the band was never a property of the drawing at all.
+
+### The reconstruction attempt, first pass: the sidecar does not yet reproduce its own row
+
+The test that decides whether a reproduction measure is even possible: throw away the delivered PNG and rebuild one frame
+from the sprite and the sidecar alone, with no composer code. Run on twin_fangs IDLE right frame 1, 2026-12-10 07:14:
+
+- the sidecar states the transform: `kind: rotate_about_declared_grip`, `pivot: declared grip`, `scale 0.39062`,
+  `angle_zero: blade straight down`, `positive_angle: blade toward +X`, `sprite_carry_deg 0` for the right hand, the
+  declared grip (517.5, 222) on the sprite, and the destination hand point per frame (95.9, 125.0) in a 512 cell.
+- the connected component under alpha > 0 at the declared grip is 125,707 px; the sidecar says `component_px` 123,172.
+- rebuilding with scale about the grip, rotation by the declared angle about the grip, and the grip placed on the declared
+  hand point gives an alpha IoU of 0.4731 against the delivered cell, with 21,188 px of ink against the delivered 38,104.
+  The blade length in the rebuild is 300 px and the delivered frame measures 299.1, so the size along the blade agrees and
+  the missing ink is not the blade being short.
+
+So the declaration as recorded does not reconstruct its own output, which is a defect in the declaration and not a limit of
+the measure. Two candidates, neither settled: the component the composer takes is not the component under alpha > 0 at that
+point, and something in the chain from sprite to cell is not recorded (the delivered cell carries roughly 1.8 times the ink
+of one scaled dagger at the declared reach). Until that is settled, no reproduction measure is written, because a measure
+built on a declaration that cannot rebuild its row would go green by reproducing whatever the missing term is.
+
 ### The three twin_fangs failures, as they were read before the floor was proved
 
 | row | frame | reading | band |
