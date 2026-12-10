@@ -1,5 +1,12 @@
 # How a family master is drawn
 
+## Inventing a fixture to make a number look settled is the self-certifying mask, one level up
+
+An instrument with no known answer is a report, and the honest thing to do with a report is to label it. What is not honest is to build a fixture whose answer you already know, run the instrument on it, and call the instrument validated: that is the mask that certified itself by agreeing with the frame it was cut from, moved up a level, where the agreement is with a test the author wrote.
+
+The path to a known answer runs through the work, not around it. The first redrawn family gives frames whose grip can be inspected by eye, and one of those becomes the answer the instrument is checked against. Until then every number it produces is a report and says so. This is the first thing in this document because it is the failure that looks most like diligence.
+
+
 ## The one change that would have prevented most of tonight
 
 Every generated line names the sentence it came from and the object it is about, and the build refuses a line
@@ -39,6 +46,25 @@ ladder part, and then the honest line below that tier is not a shorter light but
 unlit. And a tier can end up with no legal material at all, which is a gap in the brief rather than a model failure:
 with the light moved up and both dark steel and white metal banned, twin_fangs' tier 1 had nothing left, and the draw
 filled the hole with the one metal the brief forbids. A banned material has to leave a material behind.
+
+
+### The corrected ruling: the ladder wants a visible increase, not a dark tier 1
+
+The first version of this rule, written by main on 2026-12-10, was "tier 1 is unlit in every family". That was too blunt and
+it is recorded here as replaced, because a rule that gets sharper is worth more than a rule that gets followed.
+
+The ladder requires that the light increase visibly from tier to tier. It does not require tier 1 to be black. What it forbids
+is prose that lights a tier whose own tier line says plain, because then the two disagree and the prose wins by being longer.
+The bug was never brightness. It was contradiction.
+
+So soul_reaper's thin red edge and twinblade's thin blue-white edge stay at tier 1: their tier lines name those colours as that
+tier's own, so prose and tier line agree. A thin edge at tier 1 growing to burning fissures at tier 2 and a glowing edge at
+tier 3 is a visible step up, which is what the brief asks for when it says the difference has to be obvious at a glance. On
+twinblade the two-tone blade is the family, and deleting its colour at tier 1 would delete identity to satisfy a rule that was
+never about colour.
+
+The test for any family, in place of "is tier 1 dark": does the light increase from tier to tier, and does every tier's prose
+agree with that tier's own line.
 
 
 ### The tier line lost every time, because the prose is the longer sentence
