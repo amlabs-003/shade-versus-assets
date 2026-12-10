@@ -135,6 +135,25 @@ language does not carry it, and it landed worst where it fitted least, a thin go
 cloth seam. That is the same class of defect as the weapon negative that forbade gold on every weapon:
 one sentence about the character's armour, applied to things it was not about.
 
+## What the weapon negatives do to these sets
+
+None of the fifteen sets carries a negative of its own: the negative vocabulary lives on the weapons,
+and the check below asks what the weapon negatives would do if they were ever pointed at armour.
+
+- `iron_reaper` is untouched by any weapon negative.
+- `shadow_hunter` and `void_sovereign` match two weapon negatives on the nouns *plate* and *guard*,
+  which are a chest plate and a shoulder guard here and a striking plate and a crossguard there. A
+  shared noun is not a shared object, and the check names these as vocabulary collisions.
+- `night_stalker`, `infernal` and `void_sovereign` each carry violet or red light that five weapon
+  negatives would forbid if those negatives were applied set-wide. That is the gold defect in reverse:
+  five families' ban on their own glow would delete three armour sets' own material. It is why those
+  negatives stay weapon-scoped and are never applied to a set, and the check reports them rather than
+  failing anything.
+
+Instrument: `NERO/tools/armour_negative_check.py`, report at
+`NERO/manifests/armour_vs_weapon_negatives_2026-12-10.json`. It reproduced no known answer first, so it
+is a report and not a validated gate.
+
 ## Restrictions
 
 - Sealed gauntlets (Iron Reaper 2-3, Void Sovereign 2-3) suppress `glove_far` on two-handed
