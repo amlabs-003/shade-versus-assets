@@ -2562,7 +2562,7 @@
     },
     {
      "tier": 2,
-     "summary": "reinforced cheek, gold fracture lines on the crescent, dull red heat",
+     "summary": "reinforced cheek, gold fracture lines on the crescent, dull teal heat",
      "path": "weapons/doom_axe/t2/weapon_doom_axe_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -2629,7 +2629,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel crescent with gold-etched cheek, glowing red edge",
+     "summary": "black steel crescent with gold-etched cheek, a glowing teal-cyan edge",
      "path": "weapons/doom_axe/t3/weapon_doom_axe_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3078,7 +3078,7 @@
     },
     {
      "tier": 3,
-     "summary": "black crystal blades with gold-etched bases, red edges",
+     "summary": "black crystal blades with gold-etched bases, glowing cyan edges",
      "path": "weapons/war_claws/t3/weapon_war_claws_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3401,7 +3401,7 @@
    "tiers": [
     {
      "tier": 1,
-     "summary": "two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin red edge lines",
+     "summary": "two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin blue-white edge lines",
      "path": "weapons/twinblade/t1/weapon_twinblade_t1_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3521,7 +3521,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel blades with gold-etched fullers, ornate grip collars, red edges",
+     "summary": "black steel blades with gold-etched fullers, ornate grip collars, brighter blue-white edges",
      "path": "weapons/twinblade/t3/weapon_twinblade_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {

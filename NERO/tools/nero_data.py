@@ -417,8 +417,8 @@ WEAPONS = [
         "effects": ["doom_axe_trail", "doom_axe_charge", "doom_axe_impact", "doom_axe_cleave_arc", "doom_axe_special_burst", "doom_axe_block"],
         "tiers": {
             1: {"summary": "plain iron head, rough ground edge, plain dark haft", "grip_anchor_px": [380, 690]},
-            2: {"summary": "reinforced cheek, gold fracture lines on the crescent, dull red heat", "grip_anchor_px": [380, 690]},
-            3: {"summary": "black steel crescent with gold-etched cheek, glowing red edge", "grip_anchor_px": [380, 690]},
+            2: {"summary": "reinforced cheek, gold fracture lines on the crescent, dull teal heat", "grip_anchor_px": [380, 690]},
+            3: {"summary": "black steel crescent with gold-etched cheek, a glowing teal-cyan edge", "grip_anchor_px": [380, 690]},
         },
     },
     {
@@ -441,7 +441,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "four plain curved claws per assembly, strapped leather and iron brace", "grip_anchor_px": [330, 620]},
             2: {"summary": "gold fracture lines on the braces", "grip_anchor_px": [330, 620]},
-            3: {"summary": "black crystal blades with gold-etched bases, red edges", "grip_anchor_px": [330, 620]},
+            3: {"summary": "black crystal blades with gold-etched bases, glowing cyan edges", "grip_anchor_px": [330, 620]},
         },
     },
     {
@@ -462,9 +462,9 @@ WEAPONS = [
         },
         "effects": ["twinblade_spin_trail", "twinblade_end_trails", "twinblade_charge", "twinblade_impact", "twinblade_special_burst", "twinblade_block"],
         "tiers": {
-            1: {"summary": "two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin red edge lines", "grip_anchor_px": [512, 640]},
+            1: {"summary": "two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin blue-white edge lines", "grip_anchor_px": [512, 640]},
             2: {"summary": "gold fracture lines on both blades, reinforced grip collars", "grip_anchor_px": [512, 640]},
-            3: {"summary": "black steel blades with gold-etched fullers, ornate grip collars, red edges", "grip_anchor_px": [512, 640]},
+            3: {"summary": "black steel blades with gold-etched fullers, ornate grip collars, brighter blue-white edges", "grip_anchor_px": [512, 640]},
         },
     },
 ]

@@ -54,10 +54,10 @@
    "decision": "NERO/docs/weapon_blocks/doom_axe.md, colour line: \"deep blue and teal-cyan ... No gold, no red, no violet\". Tier 3 now reads 'black steel crescent with gold-etched cheek, glowing red edge'. The red edge on the same line is a second question the same block raises and it is not touched here."
   },
   "war_claws::t3": {
-   "status": "resolved: the tier line loses the violet",
+   "status": "resolved: the tier line loses the violet and the red",
    "tier_line": "black crystal blades with gold-etched bases, red edges, violet joint light",
    "negative": "red or violet light",
-   "decision": "NERO/docs/weapon_blocks/war_claws.md, colour line: \"cyan to teal glow in the seams ... No gold, no red, no violet\". Tier 3 now reads 'black crystal blades with gold-etched bases, red edges'. The red edges on the same line are the same second question as doom_axe's."
+   "decision": "NERO/docs/weapon_blocks/war_claws.md, colour line: \"cyan to teal glow in the seams ... No gold, no red, no violet\". Tier 3 now reads 'black crystal blades with gold-etched bases, glowing cyan edges', in the family's own palette."
   },
   "twinblade::t2": {
    "status": "resolved: the tier line loses the violet",
@@ -72,6 +72,13 @@
    "decision": "Same block decision. Tier 3 now reads 'black steel blades with gold-etched fullers, ornate grip collars, red edges'. Its red edges are the second question, as on doom_axe."
   },
   "pattern": "Six families ask for violet light, mist or embers in their top tier and five of them forbid violet in their own negatives. That is the gold sentence again in a different material: a shared finish written once and pasted down the ladder, with each family's negatives written separately and never read against it.",
-  "second_question_not_touched": "Doom_axe tier 3 'glowing red edge' and twinblade tiers 1 and 3 red edges are against their own blocks too (doom_axe: 'No gold, no red, no violet'; twinblade: 'no violet and no red anywhere on the weapon') and against their own negatives. They are not changed here because main's ruling of 2026-12-10 covered the violet pairs and a red decision for these two families is a separate call. The negative check cannot see them: its light vocabulary has no word for an edge, so 'glowing red edge' does not meet 'red or violet glow'. Recorded so the gap is in the tree rather than in a message."
+  "second_question_not_touched": "Closed for doom_axe, twinblade and war_claws: all three blocks bar red and all three tier lines lost it. What remains is a reader limit rather than a family question: the light vocabulary is a list, and a colour on a surface the list does not name is invisible to the check.",
+  "doom_axe::t2": {
+   "status": "resolved: the tier line loses the red",
+   "tier_line": "reinforced cheek, gold fracture lines on the crescent, dull red heat",
+   "negative": "red or violet glow",
+   "decision": "The reader could not see this pair until its light vocabulary had a word for a lit surface: 'dull red heat' is a red light and the old reader had no way to say so. doom_axe's block says 'No gold, no red, no violet', so the block wins as it did for tier 3, and tier 2 now reads 'dull teal heat', in the family's own deep blue and teal-cyan. Reported to main as a tier the red ruling did not name."
+  },
+  "reader_vocabulary": "The light vocabulary was widened from a reading of the 24 tier lines rather than from a guess. The surfaces they actually name are band, bands, blade, claws, collar, cracks, edge, edges, face, ferrule, fuller, groove, slit, spine and spines, and the words they use for a lit surface are glow, glowing, heat and cracks; rim, seam and tip are added because the next tier line will use one. A colour counts as lit when it comes first and touches a surface or a light word, which is what keeps twin_fangs' violet thread grips out of a question about violet light. One thing the reader still misses: a surface named before its colour ('edges in red'). No tier line in the tree does that, and it is written here rather than left for the next person to discover."
  }
 }

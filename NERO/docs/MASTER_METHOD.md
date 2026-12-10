@@ -22,6 +22,24 @@ the object stops a measurement lying. Tonight needed both, and provenance is the
 places out of nine.
 
 
+### A reader is only as wide as its vocabulary
+
+The negative check reported nothing about "glowing red edge" against a negative forbidding red glow, and it was not
+wrong about the sentence: it had no word for an edge. The light it knew was named "light" or "glow", so a colour on a
+surface was a colour on a part, and doom_axe's red and twinblade's red sat in the tree through six passes of a check
+that was reading them every time.
+
+So the vocabulary was widened from the tier lines themselves rather than from imagination: the surfaces those 24 lines
+name are band, blade, claws, collar, cracks, edge, face, ferrule, fuller, groove, slit and spine, and the words they use
+for a lit surface are glow, glowing, heat and cracks. rim, seam and tip went in because the next line will use one.
+
+Two things this cost and taught. A colour is lit only when it touches a surface or a light word, or violet thread grips
+would answer a question about violet light. And widening the vocabulary found a real pair the ruling had not named:
+doom_axe tier 2's dull red heat, in a family whose block bars red. A reader that cannot name the thing it is looking at
+will pass it every time, and the fix is to ask what else the sentences can name, not to trust the list that already
+agrees with you.
+
+
 ### The gold sentence came back twice more, and the second time it was a colour
 
 The gold sentence was one family's sentence pasted across eight, and the weapon negatives caught it. It came back as the

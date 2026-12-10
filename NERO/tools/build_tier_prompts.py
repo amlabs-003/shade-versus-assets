@@ -147,6 +147,41 @@ NEG_SYNONYMS = {"handles": "handle", "grips": "grip", "hilt": "grip", "butt": "c
                 "glow": "light", "mist": "light", "embers": "light", "motes": "light", "haze": "light",
                 "smoke": "light", "radiance": "light", "sheen": "light", "sparks": "light"}
 
+# A tier line can light a surface instead of naming a light source: "glowing red edge" is a red light and
+# "violet mist" is one too, and neither of them contains the word light. The list below is read off the 24
+# tier lines in this tree rather than guessed: the surfaces they actually name are band, bands, blade, claws,
+# collar, cracks, edge, edges, face, ferrule, fuller, groove, slit, spine and spines, and the words they use
+# for a lit surface are glow, glowing, heat and cracks. rim, seam and tip are added because they are the same
+# kind of thing and the next tier line will use one. When a tier line lights a surface, "light" becomes one of
+# the objects it asks for, which is how "glowing red edge" meets a negative forbidding red glow.
+LIGHT_SURFACES = ("edge", "rim", "seam", "tip", "slit", "spine", "face", "fuller", "groove", "crack", "band",
+                  "plate", "window", "collar", "ferrule", "blade", "claw")
+GLOW_WORDS = ("glow", "glowing", "glows", "lit", "luminous", "heat")
+
+
+def _lit_colours(words):
+    """The colours this sentence puts on a lit surface, as opposed to on a part.
+
+    The distinction matters: twin_fangs tier 3 has violet thread grips and bright red edges, and a reader that
+    took every colour in the sentence would report the violet grips against a negative about violet light. A
+    colour is lit only when the word beside it is a surface or a light: "red edges" is a red light, and
+    "violet thread grips" is violet on a grip, which is a finish and not a light.
+    """
+    surfaces = {x.rstrip("s") for x in LIGHT_SURFACES}
+    lit = set()
+    for i, w in enumerate(words):
+        if w not in NEG_MATERIALS:
+            continue
+        # the colour has to come first and touch the surface: "red edges" and "glowing teal-cyan edge" are
+        # lit, and "spines, violet thread grips" is not, because the word after violet is the thread. A surface
+        # named before its colour ("edges in red") reads as unlit here, which is the one thing this misses and
+        # no tier line in the tree does it.
+        nxt = words[i + 1] if i + 1 < len(words) else ""
+        if nxt.rstrip("s") in surfaces or nxt in ("light", "glow", "heat", "mist", "embers", "flame", "sheen"):
+            lit.add(w)
+    return lit
+
+
 # Words that put a kind on the object. A tier line conflicts with the negative only when it asks for the same
 # object AND carries one of the same kinds, or the negative carries no kind at all and so bans the object
 # outright. The groups are the words that mean the same kind, so "plain grips" meets "an unadorned handle".
@@ -196,6 +231,9 @@ def negative_conflicts(fam, tier):
     summary = fam["tiers"][tier]["summary"].lower()
     sw = _neg_words(summary)
     s_nouns = _neg_nouns(sw)
+    s_lit = _lit_colours(sw)
+    if s_lit:
+        s_nouns = s_nouns | {"light"}
     s_kinds, s_mats = _neg_kinds(sw)
     s_groups = {NEG_KIND_OF[w] for w in sw if w in NEG_KIND_OF}
     try:
@@ -221,8 +259,13 @@ def negative_conflicts(fam, tier):
         if n_kinds:
             if not (n_kinds & s_kinds) and not (n_groups & s_groups):
                 continue
-        elif n_mats and not (n_mats & s_mats):
-            continue
+        elif n_mats:
+            # a negative about a light is met by the colours this sentence lights, and a negative about an
+            # object is met by the colours it puts anywhere. Without that split, violet thread grips would
+            # answer a negative about violet light.
+            cmp_mats = s_lit if "light" in n_nouns else s_mats
+            if not (n_mats & cmp_mats):
+                continue
         out.append((sorted(shared), neg))
     return out
 

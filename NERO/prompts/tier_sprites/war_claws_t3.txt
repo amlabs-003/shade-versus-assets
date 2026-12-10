@@ -27,7 +27,7 @@ one armoured forearm gauntlet from elbow to a closed knuckled hand, worn on the 
 THE REFERENCE is this family's master, NERO/weapons/war_claws/master_war_claws.png. Draw this tier from that weapon: its
 construction is fixed by the identity list above, and the tier changes only what the tier line names.
 
-TIER, and it overrides any other material wording: T3 black crystal blades with gold-etched bases, red edges.
+TIER, and it overrides any other material wording: T3 black crystal blades with gold-etched bases, glowing cyan edges.
 Materials, finish, glow and colour change between tiers freely. A part changes only where this line
 names that part, and no tier may drop or replace an identity part.
 
@@ -41,5 +41,5 @@ FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin
 set by the family's fit record, NERO/weapons/war_claws/master_war_claws.fit.json, and applied by the fit step; this
 prompt states no framing number, because a sentence the model can ignore is not a fit.
 
-Tier prompt 6e63aec839ce (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+Tier prompt 3e511ebad817 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.
