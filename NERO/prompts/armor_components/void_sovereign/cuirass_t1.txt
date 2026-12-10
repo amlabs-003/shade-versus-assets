@@ -2,7 +2,7 @@ NERO armor component: Void Sovereign / cuirass / tier 1
 
 One isolated armor piece, drawn on its own. one worn cuirass covering the chest, the throat, the near shoulder and the scarf at tier 1; the chest plate, the collar, the near pauldron and the scarf separate again at tiers 2 and 3. Bone it mounts on: torso. Role in the set: armor.
 
-THIS ONE PIECE FILLS FOUR SLOTS AT TIER 1: chest plate, collar, pauldron near, scarf. It is drawn as a single worn object and judged as one piece on the body at 171 px, never as four. Those slots are not drawn separately at this tier; they separate again at the tiers above.
+THIS ONE PIECE FILLS FOUR SLOTS AT TIER 1: chest plate, collar, pauldron near, pauldron far, scarf. It is drawn as a single worn object and judged as one piece on the body at 171 px, never as four. Those slots are not drawn separately at this tier; they separate again at the tiers above.
 
 THIS DRAW IS TIER 1 OF THIS SET AND ONLY TIER 1: angular plain plates with sharp edges, simple eclipse sigil, two floating shards at one shoulder | fracture lines: none | energy: cold violet rim
 Tiers 1, 2 and 3 of this piece are three separate drawings. This one carries tier 1's construction,

@@ -150,8 +150,19 @@ FAR_ARM_SLOTS_REMOVED = {
 # at tiers 2 and 3, where the pieces separate and cross-set mixing can happen.
 CUIRASS_ABSORBS = {
     "cuirass": {
-        1: ["chest_plate", "collar", "pauldron_near", "scarf"],
+        1: ["chest_plate", "collar", "pauldron_near", "pauldron_far", "scarf"],
     },
+}
+# WHY EACH ONE IS IN THAT LIST, recorded per slot rather than left as an unremarked entry. The first four are the
+# object the reference drawing already is; the far pauldron is here for the same reason the far arm slots went: on a
+# side rig the far shoulder sits behind the torso, so a far pauldron slot would be drawn, fitted and never read.
+CUIRASS_ABSORB_REASONS = {
+    "chest_plate": "the drawing is a cuirass: the chest plate is the front of it",
+    "collar": "the drawing carries a raised throat, which is the collar",
+    "pauldron_near": "the near pauldron is integrated into the cuirass in the drawing",
+    "pauldron_far": "the far pauldron is drawn as part of the same object, and on a side rig the far shoulder sits "
+                    "behind the torso, so a far pauldron slot would be drawn, fitted and never read",
+    "scarf": "the shoulder scarf is worn over the cuirass in the drawing and cannot be separated from it",
 }
 CUIRASS_NOTE = ("At tier 1 the cuirass is one worn object and it fills the chest plate, the collar, the near pauldron "
                 "and the scarf. Those four are not drawn as separate pieces at tier 1 and their prompts are not "

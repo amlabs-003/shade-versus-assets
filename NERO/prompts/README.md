@@ -41,7 +41,37 @@ Two rules are baked into every file because both cost a day to rediscover:
    every frame of every row carries different values. Mood-only frame text returns near-identical
    frames, which is a row that passes every static check and does not animate.
 
-Every prompt carries its own stamp in its header, and the frames carry a different one on purpose. A stamped
+## Four things that will save you a day
+
+**A count appears once, and everything else reads it.** `ARMOR_COMPONENTS` was a hand-written list beside
+`SLOTS`, and after three slots came out it still named them while its length happened to land on the same number as
+the slot count, so a manifest reported 25 component slots while the tree held a different 25. Nothing failed, because
+the number looked right. It is derived from `SLOTS` now. If you find yourself writing the same fact down twice, one of
+the two is going to be wrong and it will not be the one you are looking at.
+
+**One slot change forces five builders.** `build_prompts.py`, `build_tier_prompts.py`,
+`build_void_spear_redraw_prompts.py`, `build_manifests.py` and `build_docs.py` all read `nero_data.py`, so adding or
+removing a slot makes every prompt and manifest built from it stale and the header check goes red on files you did not
+touch. Run all five, then run a forced rebuild of all five and confirm it changes no file.
+
+**A slot id and a rig bone can share a name.** Five do: `thigh_near`, `thigh_far`, `shin_near`, `shin_far`,
+`upper_arm_near`. An edit aimed at one by pattern hits whichever comes first in `nero_data.py` - that is how a slot
+removal once deleted a rig bone and failed nothing. Edit by line, then run:
+
+```
+python3 NERO/tools/slot_rig_guard.py --check     # fails if the bones moved or the collision set changed
+python3 NERO/tools/slot_rig_guard.py --record    # re-record deliberately, in its own commit
+```
+
+A legitimate rig change is re-recorded with the new hash and the reason, in its own commit. A guard that fires on a
+legitimate change is worse than no guard, because it teaches everyone to skip it.
+
+**A cuirass is one object that fills five slots at tier 1.** `CUIRASS_ABSORBS` names what it covers and
+`CUIRASS_ABSORB_REASONS` says why each one is in the list. Absorbed slots get no tier-1 prompt, and the piece is
+judged as one piece on the body at 171 px. They separate again at tiers 2 and 3.
+
+Every prompt carries its own provenance beside it rather than inside it, and the frames carry a different stamp on
+purpose. A stamped
 prompt names the sha256 of its body and the hash of each file it was generated from, so a holder can tell a
 hand-edited file from a rebuilt one and a current prompt from a stale one; `tools/prompt_header_check.py`
 checks all of them. The frames name the family's rendered weapon block rather than the weapon model file,

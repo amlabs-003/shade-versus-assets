@@ -1,12 +1,12 @@
 {
  "schema": "nero.prompt_stamp/v1",
- "stamp": "5f619530f13b",
+ "stamp": "18e25ae84eea",
  "prompt": "NERO/prompts/armor_components/night_stalker/cuirass_t1.txt",
  "manifest": null,
  "built_from": {
   "nero_data": {
    "path": "NERO/tools/nero_data.py",
-   "hash": "f949296eb0d0"
+   "hash": "1db05e7218d4"
   },
   "weapon_model": {
    "path": "NERO/tools/weapon_model.py",

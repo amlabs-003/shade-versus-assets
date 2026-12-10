@@ -1,12 +1,12 @@
 {
  "schema": "nero.prompt_stamp/v1",
- "stamp": "29c6e9354f25",
+ "stamp": "2cd2284a68b7",
  "prompt": "NERO/prompts/armor_components/iron_reaper/cuirass_t1.txt",
  "manifest": null,
  "built_from": {
   "nero_data": {
    "path": "NERO/tools/nero_data.py",
-   "hash": "f949296eb0d0"
+   "hash": "1db05e7218d4"
   },
   "weapon_model": {
    "path": "NERO/tools/weapon_model.py",
