@@ -372,7 +372,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "plain dark shaft, matte iron blade, thin red edge along the curve", "grip_anchor_px": [400, 640]},
             2: {"summary": "a reinforced crown carrying a red star core, barbs added along the spine, star pendants hung on the five chain strands, longer crimson ribbons", "grip_anchor_px": [400, 640]},
-            3: {"summary": "a heavy spiked crown, spine barbs of varying length, red veining across the black blade face, ribbons wrapping the haft, a spiked star ferrule, restrained red motes at the edge, and a thin red arc trailing behind the curve of the blade, outside the weapon's outline, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the weapon and around it, so that the light leaving it has room inside the frame", "grip_anchor_px": [400, 640]},
+            3: {"summary": "a heavy spiked crown, spine barbs of varying length, red veining across the black blade face, ribbons wrapping the haft, a spiked star ferrule, and a soft red smear of light trailing behind the curve of the blade, outside the weapon's outline, red rather than white, thicker than the blade's own edge line and fading outward as it goes, so it reads as light the blade has left behind rather than a line drawn behind it, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the weapon and around it, so that the light leaving it has room inside the frame", "grip_anchor_px": [400, 640]},
         },
     },
     {

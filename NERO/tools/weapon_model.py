@@ -620,8 +620,8 @@ _GLOW_TIER = {
         2: "red, and at this tier it is four places: the edge line as before, the red star core in the crown, and the "
            "red cores in the five haft clusters",
         3: "red, and at this tier it is the whole blade face and the trail behind it: the veining runs red across the "
-           "black blade, the edge keeps its line, and a thin red arc trails behind the curve of the blade, outside the "
-           "weapon's outline",
+           "black blade, the edge keeps its line, and a soft red smear of light trails behind the curve of the blade, red "
+           "rather than white and fading outward, outside the weapon's outline",
     },
     "war_hammer": {
         2: "red, and at this tier it is one fissure and a dull heat: a glowing red fissure across the face, and a dull "

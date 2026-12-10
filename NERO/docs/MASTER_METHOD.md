@@ -90,6 +90,22 @@ shadow_blade tier 1 to tier 2 at 53.9%, and a coarse-cell version inverted it th
 drawings, so a pixelwise difference mostly measures "this was drawn again". The share of ink carrying light, read inside
 each frame and compared as a step, does reproduce them: twin_fangs 6.5 / 44.7 / 50.2 and shadow_blade 2.2 / 3.4 / 3.6.
 
+## A hue belongs to the part that carries it
+
+A white-hot core inside the family's own red flame is heat, not a second hue. A hue on a part that carries no light is a
+second hue, and it fails. The question to ask first is which part carries the hue, and only then whether the family owns
+it: war_hammer passes with white cores in its red cracks because the white is the middle of the heat, and a violet trim
+on a part with no light on it fails however faint the violet is. Reading the colour alone gives both answers wrong.
+
+## A growth change is checked on the delivered file, not on the prompt
+
+Any change whose whole point is that the picture grows has to be measured on the delivered file. The prompt can ask for
+light past the tip and the pad can scale the whole subject, pool included, into a larger margin and take the growth
+back: that is what happened to shadow_blade's tier 3, 8.32 percent shorter on the long axis than the tier below it, and
+to all six of the other top tiers by 11 px. A prompt that says the right thing and a delivery that undoes it look
+identical in the text and opposite in the frame. The check is the envelope on the delivered file, before anything else
+about the pair is read.
+
 ## A top tier that grows past the weapon needs room in the frame
 
 A prompt that asks the light to grow past the weapon and says nothing about where the weapon sits asks the model to
