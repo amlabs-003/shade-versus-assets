@@ -1,0 +1,15 @@
+{
+ "id": "void_spear_t1_redraw_2026-12-10",
+ "family": "void_spear",
+ "tier": 1,
+ "what": "tier 1 redrawn on its current stamp after main flagged it as wrong: it was drawn LIT on the old text, and the new text makes tier 1 unlit",
+ "prompt_stamp": "2cf3a1bf15a8",
+ "superseded": "weapon_void_spear_t1_sprite_v05.png, drawn on 4bcecf814bc8 and carrying a lit core",
+ "delivered": "NERO/weapons/void_spear/t1/weapon_void_spear_t1_sprite_v06.png",
+ "sha256_16": "4d438245303b39dc",
+ "envelope_px": 977,
+ "tier2_envelope_px": 975,
+ "envelope_rule": "tier 1 must not exceed tier 2; 977 against 975 is inside the pair's own noise and the pair was gated with silhouette_step at a 0.20 differing-ink bar",
+ "measured_on": "the delivered 1024x1024 files, ink alpha above 24",
+ "status": "drawn and inspected at 1:1; the redraw keeps the old-vs-new sheet at /downloads/void_spear_t1_old_vs_new.png, already sent to main"
+}

@@ -1,0 +1,90 @@
+{
+ "id": "armor_delivery_shadow_hunter_2026-12-10",
+ "family": "shadow_hunter",
+ "what": "the three tier showcase sprites, drawn from the stamped armour tier prompts and fitted to the figure grid",
+ "drawn_at": "2026-12-10T03:16:00+02:00",
+ "prompt_stamps": {
+  "t1": "8ce19fb8914e",
+  "t2": "9254035a1493",
+  "t3": "65405d07779d"
+ },
+ "prompt_stamp_source": "reported by main at 03:10:20; the prompt files carry no stamp line inside them",
+ "fit_tool": "NERO/tools/prep_armor_tier.py",
+ "fit_rule": "body 804 px tall with the soles at y 968, 24 px clear canvas on every side of the whole subject; the subject is keyed from the sheet's own alpha",
+ "shoulder_rule": "main's rule: shoulder width may grow at most six percent between tiers, baseline never moving",
+ "measure_definitions": {
+  "shoulder_line_px": "widest row of the body mask between 16% and 20% of body height below the top of the head",
+  "plate_spread_px": "widest row of the body mask anywhere between 12% and 28%, which reaches below the shoulder line into the upper arm",
+  "envelope_px": "long edge of the ink box on the delivered file",
+  "ink_box_width_px": "width of the ink box on the delivered file"
+ },
+ "tiers": [
+  {
+   "tier": 1,
+   "delivered": "NERO/armor/shadow_hunter/t1/armor_shadow_hunter_t1_showcase_front_v01.png",
+   "body_height_px": 806,
+   "shoulder_line_px": 295,
+   "plate_spread_px": 306,
+   "envelope_px": 809,
+   "ink_box_width_px": 344,
+   "ink_box_height_px": 809,
+   "margins_px": {
+    "left": 341,
+    "top": 160,
+    "right": 339,
+    "bottom": 55
+   },
+   "scale": 0.66477,
+   "sha256_16": "ae669d2ef958b115"
+  },
+  {
+   "tier": 2,
+   "delivered": "NERO/armor/shadow_hunter/t2/armor_shadow_hunter_t2_showcase_front_v01.png",
+   "body_height_px": 805,
+   "shoulder_line_px": 308,
+   "plate_spread_px": 325,
+   "envelope_px": 806,
+   "ink_box_width_px": 377,
+   "ink_box_height_px": 806,
+   "margins_px": {
+    "left": 324,
+    "top": 163,
+    "right": 323,
+    "bottom": 55
+   },
+   "scale": 0.66685,
+   "sha256_16": "995f2cb5c516d2b4"
+  },
+  {
+   "tier": 3,
+   "delivered": "NERO/armor/shadow_hunter/t3/armor_shadow_hunter_t3_showcase_front_v01.png",
+   "body_height_px": 805,
+   "shoulder_line_px": 287,
+   "plate_spread_px": 301,
+   "envelope_px": 807,
+   "ink_box_width_px": 418,
+   "ink_box_height_px": 807,
+   "margins_px": {
+    "left": 304,
+    "top": 162,
+    "right": 302,
+    "bottom": 55
+   },
+   "scale": 0.66581,
+   "sha256_16": "00076e00e24ea867"
+  }
+ ],
+ "shoulder_growth": {
+  "t1_to_t2_line_pct": 4.41,
+  "t2_to_t3_line_pct": -6.82,
+  "t1_to_t2_spread_pct": 6.21,
+  "t2_to_t3_spread_pct": -7.38
+ },
+ "envelope_growth": {
+  "t1_to_t2_pct": -0.37,
+  "t2_to_t3_pct": 0.12,
+  "top_tier_rule_met": true,
+  "note": "on a fitted figure the long edge is the body height, so this rule passes on all three by construction; the ink box width is the number that moves and it is recorded beside it"
+ },
+ "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his, not this record's"
+}

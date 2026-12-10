@@ -1,0 +1,28 @@
+{
+ "family": "shadow_hunter",
+ "raw": "/downloads/sh_t1_v03.png",
+ "delivered": "NERO/armor/shadow_hunter/t1/armor_shadow_hunter_t1_showcase_front_v01.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "body_height_px": 806,
+ "body_top": 162,
+ "body_bottom": 967,
+ "shoulder_line_px": 295,
+ "plate_spread_px": 306,
+ "envelope_px": 809,
+ "ink_box_width_px": 344,
+ "ink_box_height_px": 809,
+ "margins_px": {
+  "left": 341,
+  "top": 160,
+  "right": 339,
+  "bottom": 55
+ },
+ "scale": 0.66477,
+ "convention_scale": 0.66477,
+ "fit_note": "body height set to the convention",
+ "prompt_stamp": "8ce19fb8914e",
+ "sha256_16": "ae669d2ef958b115"
+}
