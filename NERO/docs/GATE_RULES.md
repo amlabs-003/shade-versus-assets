@@ -876,3 +876,29 @@ cell-dependence cause, and this is a second, independent reason not to bring it 
 haft's width even on a bar where the width is known exactly. The replacement measure (`haft_measure.width`, proved both
 ways on the same 38 px bar reading 37.77 to 38.53 px across five angles) is the one any future verdict reads. The test is
 kept and its failing direction is kept as the record of how this was found, rather than deleted once it had served.
+
+## The pale rim: in the master, and it survives the 512 build
+
+The crescent's outer edge carries a pale rim, and on a near-black weapon going onto a dark HUD it is the only reason the
+weapon reads at all. A one or two pixel edge is exactly what an area-average downscale eats, so it is measured rather
+than looked at (`NERO/tools/rim_check.py`).
+
+Measured on the master and on the export at 0.7075 (the row scale 1.41509 times the 512 build's 0.5):
+
+| | body luminance | edge luminance | rise | rim thickness |
+| --- | --- | --- | --- | --- |
+| master 1:1, 760x1024 | 21.6 | 104.8 | +83.1 | 2 px |
+| export x0.7075, 538x724 | 21.8 | 95.1 | +73.3 | 2 px (2.83 master px) |
+
+The two criteria were declared before the numbers, from reasons rather than from the spread they judge:
+
+- **legible**: the rim is at least 3:1 against the body's luminance. 3:1 is the minimum contrast a large graphic
+  element needs to be separable from what it sits on (WCAG 2.2 non-text contrast), and the weapon sits on a dark HUD.
+  Export reads 4.36:1 - PASS.
+- **survives**: the rim is at least 1.5 px thick in the export's own pixels, because a bilinear sample needs more than
+  one source pixel for an edge to still read as an edge. Export reads 2 px - PASS.
+
+So the rim is in the master drawing and not something a preview adds, and it survives the shipping resolution. It thins
+in luminance terms by 9 percent and does not thin in thickness terms at all, which is the right shape of result for an
+area average on a two-pixel edge. No change to the master is needed. The comparison at 5x nearest is beside the numbers
+at `NERO/weapons/soul_reaper/rim/`.
