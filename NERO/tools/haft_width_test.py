@@ -15,6 +15,9 @@ Two proofs, because a continuous number is only useful if you know what moves it
 
     python3 NERO/tools/haft_width_test.py
 """
+import os
+import sys
+
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -93,6 +96,35 @@ def bar_with_ends(w=40, h=400, angle=0.0, guard=80, pommel=60, canvas=900):
                    for sx, sy in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
         d.polygon(corners, fill=255)
     return np.array(im) > 127
+
+
+def bar_with_hand(w=40, h=300, angle=0.0, hand_r=34, canvas=900):
+    """A bar of known width with a hand blob at its near end, laid along the grip axis for a given blade angle.
+
+    The bar represents the hilt: station 0 is the hand, and the bar runs back along the grip. The hand blob is there
+    because the profile has to be shown to separate the hand from the hilt, which is the whole reason the old selector
+    could not: a fist is a big round thing and it won every largest-component contest against a thin grip.
+    """
+    im = Image.new("L", (canvas, canvas), 0)
+    d = ImageDraw.Draw(im)
+    c = canvas / 2.0
+    r = np.radians(angle)
+    blade = np.array([np.sin(r), np.cos(r)])
+    grip = -blade
+    perp = np.array([-grip[1], grip[0]])
+    p0 = np.array([c, c])
+    corners = [p0 + grip * sx * h + perp * sy * w / 2.0 for sx, sy in ((0, -1), (0, 1), (1, 1), (1, -1))]
+    d.polygon([tuple(q) for q in corners], fill=255)
+    d.ellipse([p0[0] - hand_r, p0[1] - hand_r, p0[0] + hand_r, p0[1] + hand_r], fill=255)
+    return np.array(im) > 127, tuple(p0)
+
+
+def profile_of(mask, hand, angle_deg, hi=160, step=4):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import head_box as HB
+    a = np.zeros((mask.shape[0], mask.shape[1], 4), dtype=np.uint8)
+    a[:, :, 3] = np.where(mask, 255, 0)
+    return HB.grip_profile(a, hand, angle_deg, hi=hi, step=step)
 
 
 def main():
@@ -174,6 +206,27 @@ def main():
           % (whole.min(), whole.max(), 100 * (whole.max() - whole.min()) / 40.0))
     print("   middle-span spread    %.2f to %.2f px (%.1f percent of 40)"
           % (mid.min(), mid.max(), 100 * (mid.max() - mid.min()) / 40.0))
+    print("\n7. the grip profile on a synthetic hilt: a 40 px bar with a 34 px hand blob at station 0")
+    for ang in (0, 45, 90, 135):
+        m, hand = bar_with_hand(40, 300, ang)
+        pr = profile_of(m, hand, ang)
+        beyond = [w for st, w in pr if st >= 80 and w is not None]
+        near = [w for st, w in pr if st <= 20 and w is not None]
+        print("   %3d deg  near the hand %s  beyond 80 px %s"
+              % (ang, "%.0f" % np.median(near) if near else "-", "%.0f to %.0f" % (min(beyond), max(beyond)) if beyond else "-"))
+    print("   the hand reads wide near station 0 and the hilt reads its own 40 px from about station 80 out")
+
+    print("\n8. the profile across angles, taken beyond the hand: it must be the bar's width at every angle")
+    vals = []
+    for ang in range(0, 180, 15):
+        m, hand = bar_with_hand(40, 300, ang)
+        pr = profile_of(m, hand, ang)
+        beyond = [w for st, w in pr if 80 <= st <= 160 and w is not None]
+        if beyond:
+            vals.append(float(np.median(beyond)))
+            print("   %3d deg  %.2f px" % (ang, vals[-1]))
+    vals = np.array(vals)
+    print("   spread %.2f to %.2f px, %.1f percent of 40" % (vals.min(), vals.max(), 100 * (vals.max() - vals.min()) / 40.0))
     return 0
 
 

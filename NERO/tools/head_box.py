@@ -41,6 +41,53 @@ def _mask(a):
     return (mx < 242) | ((mx - mn) > 26)
 
 
+def grip_profile(a, hand, angle_deg, lo=0, hi=160, step=4, half=80, mask=None):
+    """Run lengths of the mask across the grip axis, station by station from the hand.
+
+    This is the replacement for measuring a "thin component": nothing is selected by a thickness threshold, nothing is
+    labelled, and no distance transform is involved. The axis is the row's own declared blade angle, the origin is the
+    row's own hand point, and the reading at each station is the longest unbroken run of ink across the axis there.
+
+    Station 0 is the hand and positive stations run back along the grip, away from the blade, because the hilt is on the
+    far side of the hand from the blade. The profile is the instrument: what counts as the haft is then a question about
+    which stations belong to it, and that is answered from the weapon's own geometry rather than from a global threshold.
+
+    Proved in NERO/tools/haft_width_test.py on a synthetic bar of known width with a hand blob at station 0, rotated
+    through a range of angles.
+    """
+    mask = _mask(a) if mask is None else mask
+    r = np.radians(angle_deg)
+    blade = np.array([np.sin(r), np.cos(r)], dtype=float)   # 0 is straight down, positive toward +X
+    grip = -blade
+    perp = np.array([-grip[1], grip[0]])
+    ys, xs = np.where(mask)
+    if len(xs) < 20:
+        return []
+    rel = np.stack([xs, ys], axis=1).astype(float) - np.array(hand, dtype=float)
+    along = rel @ grip
+    across = rel @ perp
+    out = []
+    for s in range(lo, hi, step):
+        sel = (np.abs(along - s) <= step / 2.0) & (np.abs(across) <= half)
+        if int(sel.sum()) < 3:
+            out.append((s, None))
+            continue
+        # Occupancy across the axis, one bin per pixel position, then the longest unbroken run of occupied bins.
+        # Counting sorted pixels instead would count every row of the band as its own pixel, so a 40 px wide structure
+        # read as 205 on a five-row band - a run length is a span, not a count.
+        bins = np.unique(np.round(across[sel]).astype(int))
+        best = run = 1
+        for i in range(1, len(bins)):
+            if bins[i] - bins[i - 1] <= 1:
+                run += 1
+            else:
+                if run > best:
+                    best = run
+                run = 1
+        out.append((s, float(max(best, run))))
+    return out
+
+
 def _body_centre(mask):
     ys, xs = np.where(mask)
     core = (np.abs(xs - BODY_X) < 90) & (ys > BASELINE - 520) & (ys < BASELINE - 120)
