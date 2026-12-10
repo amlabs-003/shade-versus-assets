@@ -1,9 +1,9 @@
-STAMP 7d1595192b22
+STAMP c6fec4a61ad8
 This is the sha256 of the text below this block, first twelve characters.
 If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
 BUILT FROM nero_data 199c19ecefe9 (NERO/tools/nero_data.py). If that is not the current hash of that file, this text came from an
 older source and is stale: rebuild it before drawing from it.
-BUILT FROM weapon_model f26cbbc82699 (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
+BUILT FROM weapon_model f100c121b1ee (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
 older source and is stale: rebuild it before drawing from it.
 BUILT FROM character_model 6e33a3699c36 (NERO/tools/character_model.py). If that is not the current hash of that file, this text came from an
 older source and is stale: rebuild it before drawing from it.
@@ -12,27 +12,26 @@ NERO weapon showcase pose: Doom Axe tier 3
 
 Front-facing, full-body showcase pose of NERO holding the Doom Axe at tier 3, looking
 toward the viewer. SIZE, and it overrides any other size wording in this prompt: the figure must not fill the canvas.
-Draw the figure at about 70 percent of the canvas height from crown to soles, with the weapon tip
-well below the top edge, leaving wide plain white space above the weapon, below the boots and on
-both sides. Nothing may touch or come near an edge.
+Draw the figure 717 px from crown to soles in a 1024 px square, which is 70.0 percent of the cell,
+with the weapon tip well below the top edge, leaving wide plain white space above the weapon, below
+the boots and on both sides. Nothing may touch or come near an edge.
 
 Framing: the highest point of the whole content, weapon included, sits at least 20 px below the top
 edge of the 1024 canvas, the soles of both feet at y=968 with no line drawn at them, centred on
-x=512, the figure about 70 percent of the canvas height from crown to soles, about 717 px. A clear
-band of plain white about one twentieth of the canvas height, 51 px, runs the full width above the
-content and again below it. The whole figure from the crown to the soles of both feet, and the whole
-weapon including its outermost point, inside the frame together, with clear margin on all four
-sides. Nothing touches or crosses an edge: no hair spike, no spike or claw, no blade tip, no chain
-pendant, no foot. The weapon is held as the grip sentence says. A scythe, an axe or a claw rig
-reaches higher or wider than the figure carrying it, so the frame is sized around the pair as one
-silhouette, not around the figure with the weapon overflowing it. Nothing is enlarged at the
-figure's expense: the figure keeps its build and its footing, and the weapon gets its headroom by
-the frame being sized around both. A drawing cropped at any edge has lost pixels that no fit can
-restore, so it is wrong however good the pose. Handedness, fixed for this family: with the haft
-upright and the head at the top, the crescent's mass and its broad cutting edge lie to the left of
-the haft and the crescent opens to the right. Every drawing of this weapon has it on that side. The
-same weapon with it on the other side is a mirrored drawing and is wrong, so check the side before
-the pose. The flame stays inside the head's silhouette and does not rise above the crescent's highest point. Handedness, fixed for this family: with the haft upright and the head at the top, the crescent's mass and its broad cutting edge lie to the left of the haft and the crescent opens to the right. Every drawing of this weapon has it on that side. The same weapon with it on the other side is a mirrored drawing and is wrong, so check the side before the pose.
+x=512, the figure 717 px from crown to soles. The clear plain white above the content and below the
+soles is the room the weapon needs: 251 px from the crown to the top edge and 56 px below the soles,
+full width. The whole figure from the crown to the soles of both feet, and the whole weapon
+including its outermost point, inside the frame together, with clear margin on all four sides.
+Nothing touches or crosses an edge: no hair spike, no spike or claw, no blade tip, no chain pendant,
+no foot. The weapon is held as the grip sentence says. A scythe, an axe or a claw rig reaches higher
+or wider than the figure carrying it, so the frame is sized around the pair as one silhouette, not
+around the figure with the weapon overflowing it. Nothing is enlarged at the figure's expense: the
+figure keeps its build and its footing, and the weapon gets its headroom by the frame being sized
+around both. A drawing cropped at any edge has lost pixels that no fit can restore, so it is wrong
+however good the pose. Handedness, fixed for this family: with the haft upright and the head at the
+top, the crescent's mass and its broad cutting edge lie to the left of the haft and the crescent
+opens to the right. Every drawing of this weapon has it on that side. The same weapon with it on the
+other side is a mirrored drawing and is wrong, so check the side before the pose. The flame stays inside the head's silhouette and does not rise above the crescent's highest point. Handedness, fixed for this family: with the haft upright and the head at the top, the crescent's mass and its broad cutting edge lie to the left of the haft and the crescent opens to the right. Every drawing of this weapon has it on that side. The same weapon with it on the other side is a mirrored drawing and is wrong, so check the side before the pose.
 Both hands on the haft for leverage. This is a shop and upgrade screen pose.
 
 Weapon: the Doom Axe, a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer convex edge a cream-white-cyan band running the whole outer arc from the head's lower tip round the top to where the edge meets the winged head, and a single continuous sheet of teal-cyan flame standing off that band along the same arc, touching it and reaching out about half the head's height beyond it, the upper tip running out into a long flame; the crescent set in a winged gothic dark blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the centre, and on the right a pointed back wing carrying a pedestal with one skull and one spiked finial on top, the back wing with one continuous plume of teal flame curling off it and staying attached to the wing, with no free-floating wisp anywhere off the weapon; the flame off the back wing leaves the wing only where the wing itself ends, and no part of that flame is separated from the wing by white anywhere along its length; below the head a spiked collar boss holding a second skull, a long thin plain dark blue-black shaft with a section of spiral wire wrap and ribbed rings in its lower half, and a dark winged cap at the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead.
