@@ -275,18 +275,42 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if a.layer == "weapon":
-        # A weapon layer is never pinned to the ground. It is placed by the pose transform relative to the figure, and
-        # this tool does not own that transform - the frame lane applies it when it composes the row. Refusing here
-        # rather than assembling a weapon sheet at the baseline is the fix for the 153 px lift: the composite's lowest
-        # ink on 12 of 13 rows is the blade, so a pin here moves the soles off the ground.
+        # FINAL, not a placeholder. The pipeline settles it: the frame lane's sheets are weapon-only and transparent, its
+        # builder never opens a body file, and no figure has ever been in them - the only flattened images it makes are a
+        # look-check over a body and a contact sheet, neither shipped. The game composites the weapon layer onto the
+        # figure at runtime, so this tool assembles one layer at a time and its pin is only ever about the figure. A pin
+        # here is the 153 px lift: the composite's lowest ink on 12 of 13 rows is the blade.
         sys.stderr.write(
-            "refusing to assemble a weapon layer: a weapon layer is placed by the pose transform relative to the "
-            "figure, and this tool does not own the transform (the frame lane applies it when it composes the row). "
-            "Pin the figure layer here and place the weapon layer there.\n")
+            "refusing to assemble a weapon layer, and this refusal is final rather than temporary: a weapon layer is "
+            "composited onto the figure at runtime and placed by the pose transform, which this tool does not own. "
+            "Pin the figure layer here; the weapon layer is never pinned to the ground.\n")
         raise SystemExit(2)
     airborne = airborne_for(a.anim, a.family, asked=a.airborne or None)
     _cell = limb_spec.row_cell(a.family, a.anim, a.frames)
     ground = _cell["ground"]
+    ground_source = "row_cell"
+    # The frame lane writes the declared facts into its provenance: layer, declared_ground, lowest_ink_vs_ground_px,
+    # edge_gap_px and a cell block. Read them rather than recomputing them, so this pin and that builder cannot disagree
+    # about the ground by a rounding. A sidecar that disagrees with the flag or with row_cell is refused, not resolved.
+    for spec in (a.raw or []):
+        side = os.path.join(os.path.dirname(spec.rpartition(":")[0]), "provenance.json")
+        if not os.path.exists(side):
+            continue
+        try:
+            prov = json.load(open(side))
+        except Exception:
+            continue
+        if isinstance(prov, dict) and prov.get("layer") and prov["layer"] != a.layer:
+            raise SystemExit(
+                f"refusing to assemble {a.family} {a.anim}: --layer says {a.layer} and {side} declares "
+                f"{prov['layer']}. The declared field wins over an argument that disagrees with it.")
+        if isinstance(prov, dict) and prov.get("declared_ground") is not None:
+            if int(prov["declared_ground"]) != int(ground):
+                raise SystemExit(
+                    f"refusing to assemble {a.family} {a.anim}: {side} declares a ground of {prov['declared_ground']} "
+                    f"and row_cell gives {ground}. Two declared numbers that disagree are a defect to report, not a "
+                    f"rounding to pick.")
+            ground_source = "provenance"
 
     rows = []
     for spec in (a.raw or []):
@@ -417,6 +441,14 @@ def main():
         w = max(1, int(round(sub.width * scale)))
         h = max(1, int(round(sub.height * scale)))
         sub = sub.resize((w, h), Image.LANCZOS)
+        # The sole row inside the crop, measured and reported but NOT used to place the crop: on a figure layer the crop's
+        # bottom is the soles, and the pin puts that on the declared ground. The measurement is the cross-check that the
+        # layer really carries nothing below the soles - a figure layer that did would report soles_above_ground_px and
+        # ink_below_ground_px rather than lifting the figure silently.
+        _sa0 = np.array(sub)[:, :, 3] > ALPHA_MIN
+        _wid0 = _sa0.sum(axis=1)
+        _wide0 = _wid0 >= 0.25 * max(1, _wid0.max())
+        _sole_in_crop = int(np.where(_wide0)[0].max()) if _wide0.any() else h - 1
         bottom = ground - (int(round((max_bottom - c["y1"]) * scale)) if airborne else 0)
         if (a.anim or "").upper() in PIN_EXCLUDED:
             # excluded by name: placed as drawn, and the offset the pin would have applied is reported as 0
@@ -473,6 +505,10 @@ def main():
                 f"refusing to write {a.family} {a.anim}: frame {i + 1} is {h} px tall at top {top} "
                 f"at scale {scale:.3f} and does not fit one {FRAME} px cell inside a {MARGIN} px margin")
         assert_content_edges(a.family, a.anim, i + 1, top, top + h - 1)
+        _sa2 = np.array(sub)[:, :, 3] > ALPHA_MIN
+        _wid = _sa2.sum(axis=1)
+        _wide = _wid >= 0.25 * max(1, _wid.max())
+        _sole_row = top + int(np.where(_wide)[0].max()) if _wide.any() else top + h - 1
         sheet.paste(sub, (FRAME * i + left, top), sub)
         blobs = components(np.array(sub)[:, :, 3] > ALPHA_MIN, 40)
         report.append({"frame": i + 1, "row": c["row"], "scale": round(scale, 3),
@@ -490,7 +526,14 @@ def main():
                        "layer": a.layer,
                        "declared_ground_px": ground,
                        "sole_pin_px": int(bottom - ground),
-                       "pin_excluded": (a.anim or "").upper() in PIN_EXCLUDED})
+                       "pin_excluded": (a.anim or "").upper() in PIN_EXCLUDED,
+                       "declared_ground_source": ground_source,
+                       # The measured sole row, kept apart from the declared ground. The sole is the deepest row whose ink
+                       # is wide enough to be a foot rather than a blade tip, so a frame with a blade below the soles
+                       # reports how far the soles ended up above the ground instead of hiding it behind the pin.
+                       "sole_row_measured_px": int(_sole_row),
+                       "soles_above_ground_px": int(ground - _sole_row),
+                       "ink_below_ground_px": int(max(0, (top + h - 1) - ground))})
 
     anim_dir = os.path.join(N, "anim", a.family)
     out = os.path.join(anim_dir, f"anim_{a.family}_{a.anim}_{a.frames}x1024_v01.png")

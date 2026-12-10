@@ -163,6 +163,9 @@ def main():
     rc, out = assemble("JUMP", "figure")
     cases.append(("assembler", "figure layer, JUMP", "excluded by name",
                   rc == 0 and '"pin_excluded": true' in out, "exit %d" % rc))
+    cases.append(("assembler", "figure layer, soles on the declared ground", "sole row 1360, delta 0",
+                  rc == 0 and '"sole_row_measured_px": 1360' in out and '"soles_above_ground_px": 0' in out,
+                  "exit %d" % rc))
 
     bad = 0
     for gate, what, expect, ok, got in cases:
