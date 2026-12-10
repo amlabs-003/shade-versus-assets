@@ -17,7 +17,7 @@ done for the whole set at once. Nothing here is judged from the full-resolution 
 | slot | at 171 px | what reads wrong |
 | --- | --- | --- |
 | `chest_plate` | **off the tree** | the raw holds two pieces, the plate front and back side by side; refused by the fit. Redraw as one piece, in the gameplay side view. |
-| `collar` | **fails** | sits high and reads as a bright band across the jaw and the front of the throat: a choker, not a gorget. At sprite size it is the first thing the eye finds on the head, and it puts a light line where the character's chin should be. |
+| `collar` | **fails, for a different reason than the eye first gave** | the bright band across the throat is the rig body's own neck, lit red, and it is there with no collar on the figure at all (NERO/base/body/nero_body_base_side_v01.png, checked by compositing the body alone at sprite size). The collar does not cover it because the raw is not a collar: it is a bust of the whole upper torso - both pauldrons with their spikes, the shoulder scarf, the chest plate and a high collar, all in one draw. The fit places it as one object on the neck and it lands as a spiked shoulder piece. This is a redraw of the slot, and it is also why the composite appeared to have pauldrons on it. |
 | `forearm_guard_near` | **fails** | reads as a thin pale sliver, not a guard. At 171 px the piece has no silhouette of its own: the arm looks bare with a highlight on it. |
 | `forearm_guard_far` | **fails** | same as the near guard. |
 | `boot_near` | **fails** | the pale cuff at the top of the shaft is the brightest mark on the whole leg and reads as a sock or a rubber boot's rolled top, not as armour. The boot is also wider than the calf, so the lower leg reads as footwear rather than as a plated shin. |
@@ -40,6 +40,40 @@ no reading element at 171 px, or their brightest mark is in the wrong place (a c
 So the redraw brief for this family is not "more detail". It is: **give each piece one bright reading edge on the
 side the light comes from, and put its brightest mark where the piece's own form is, never at a seam, a cuff or a
 cut.** A piece whose brightest line is its top edge will read as a band of cloth whatever it is drawn as.
+
+## What the instrument says
+
+`NERO/tools/sprite_read.py` measures the two things the eye was finding, so the next family can be screened before
+anyone sits down to look: where the piece puts its brightest row, as a fraction of its own height, and how much of
+the piece's ink stands outside the body's silhouette at 171 px. The numbers are recorded in
+`NERO/manifests/sprite_read_shadow_hunter_t1_2026-12-11.json`.
+
+It reproduced the known answer on the pieces the eye called first: both boots flagged on the bright row at the top
+of the shaft (0.000 and 0.004 of the piece's height), shin_near flagged at 0.113, and the four pieces the eye passed
+- both thighs, both upper arms - not flagged, with their bright row at 0.72 to 0.88, down the middle of the form
+where it belongs.
+
+Its first version did not reproduce it, and that is recorded rather than deleted: the centroid of the brightest
+decile sat at 0.40 to 0.59 of the piece's height on every piece in the set, the boots included, so it separated
+nothing. The measure was replaced with the row, because the mark the eye finds is a horizontal line, not a mass. No
+band was moved to make a piece pass.
+
+Two pieces sit outside it: shin_far at 0.162, just past the 0.15 band while its near pair is flagged, so the band is
+a screen and not a verdict; and hair and head_face, flagged at 0.084 and 0.034 on a bright row that is real, the lit
+fringe and the mask's top edge, but which is not the fault the eye saw there.
+
+## The far side does not show in a strict side view
+
+The other measure is the one worth carrying into the next family. At 171 px, ink standing outside the body's
+silhouette, per piece: shin_near 168 px, boot_near 158, upper_arm_near 104, collar 83, thigh_near 53,
+forearm_guard_near 40 - and then upper_arm_far 0, thigh_far 4, forearm_guard_far 3, hair 3, shin_far 16, boot_far 16.
+Every far-side piece is almost entirely inside the body's own silhouette, because in a strict side view the far limb
+is behind the near one.
+
+So a far-side component can be perfectly fitted, correctly drawn and still contribute nothing to the sprite. That is
+not a redraw fault and it is not a fit fault: it is a question about the view. Either the far-side slots matter only
+where the far limb clears the near one, or the rig's side view has to offset the far limb so it reads. I am not
+settling that in a redraw list; it goes to main as a question about the rig.
 
 ## Order
 

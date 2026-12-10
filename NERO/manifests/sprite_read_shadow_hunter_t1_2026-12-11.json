@@ -1,0 +1,273 @@
+{
+ "instrument": "sprite_read/v1",
+ "sprite_height_px": 171,
+ "scale": 0.19,
+ "rim_band": 0.1,
+ "flag_rel_y": 0.15,
+ "rows": [
+  {
+   "piece": "boot_far_v01.png",
+   "box_px": [
+    436,
+    697,
+    529,
+    965
+   ],
+   "height_px": 269,
+   "brightest_row_lum": 234.6,
+   "brightest_row_rel_y": 0.0,
+   "brightest_row_abs_y": 697,
+   "rim_ratio": 1.654,
+   "piece_ink_at_sprite_px": 563,
+   "beyond_body_at_sprite_px": 16,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0041,
+   "flag": "BRIGHT-MARK-ON-RIM"
+  },
+  {
+   "piece": "boot_near_v01.png",
+   "box_px": [
+    480,
+    697,
+    576,
+    964
+   ],
+   "height_px": 268,
+   "brightest_row_lum": 237.7,
+   "brightest_row_rel_y": 0.004,
+   "brightest_row_abs_y": 698,
+   "rim_ratio": 1.744,
+   "piece_ink_at_sprite_px": 585,
+   "beyond_body_at_sprite_px": 158,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0404,
+   "flag": "BRIGHT-MARK-ON-RIM"
+  },
+  {
+   "piece": "collar_v01.png",
+   "box_px": [
+    456,
+    215,
+    570,
+    299
+   ],
+   "height_px": 85,
+   "brightest_row_lum": 53.1,
+   "brightest_row_rel_y": 0.274,
+   "brightest_row_abs_y": 238,
+   "rim_ratio": 0.755,
+   "piece_ink_at_sprite_px": 258,
+   "beyond_body_at_sprite_px": 83,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0212,
+   "flag": ""
+  },
+  {
+   "piece": "forearm_guard_far_v01.png",
+   "box_px": [
+    446,
+    403,
+    492,
+    539
+   ],
+   "height_px": 137,
+   "brightest_row_lum": 56.6,
+   "brightest_row_rel_y": 0.257,
+   "brightest_row_abs_y": 438,
+   "rim_ratio": 0.818,
+   "piece_ink_at_sprite_px": 194,
+   "beyond_body_at_sprite_px": 3,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0008,
+   "flag": ""
+  },
+  {
+   "piece": "forearm_guard_near_v01.png",
+   "box_px": [
+    537,
+    403,
+    584,
+    539
+   ],
+   "height_px": 137,
+   "brightest_row_lum": 60.8,
+   "brightest_row_rel_y": 0.75,
+   "brightest_row_abs_y": 505,
+   "rim_ratio": 0.685,
+   "piece_ink_at_sprite_px": 189,
+   "beyond_body_at_sprite_px": 40,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0102,
+   "flag": ""
+  },
+  {
+   "piece": "hair_v01.png",
+   "box_px": [
+    456,
+    70,
+    558,
+    189
+   ],
+   "height_px": 120,
+   "brightest_row_lum": 60.7,
+   "brightest_row_rel_y": 0.084,
+   "brightest_row_abs_y": 80,
+   "rim_ratio": 2.098,
+   "piece_ink_at_sprite_px": 292,
+   "beyond_body_at_sprite_px": 3,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0008,
+   "flag": "BRIGHT-MARK-ON-RIM"
+  },
+  {
+   "piece": "head_face_v01.png",
+   "box_px": [
+    439,
+    70,
+    561,
+    189
+   ],
+   "height_px": 120,
+   "brightest_row_lum": 74.9,
+   "brightest_row_rel_y": 0.034,
+   "brightest_row_abs_y": 74,
+   "rim_ratio": 1.082,
+   "piece_ink_at_sprite_px": 337,
+   "beyond_body_at_sprite_px": 7,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0018,
+   "flag": "BRIGHT-MARK-ON-RIM"
+  },
+  {
+   "piece": "shin_far_v01.png",
+   "box_px": [
+    444,
+    698,
+    515,
+    939
+   ],
+   "height_px": 242,
+   "brightest_row_lum": 71.9,
+   "brightest_row_rel_y": 0.162,
+   "brightest_row_abs_y": 737,
+   "rim_ratio": 0.814,
+   "piece_ink_at_sprite_px": 427,
+   "beyond_body_at_sprite_px": 16,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0041,
+   "flag": ""
+  },
+  {
+   "piece": "shin_near_v01.png",
+   "box_px": [
+    500,
+    697,
+    579,
+    936
+   ],
+   "height_px": 240,
+   "brightest_row_lum": 68.1,
+   "brightest_row_rel_y": 0.113,
+   "brightest_row_abs_y": 724,
+   "rim_ratio": 1.027,
+   "piece_ink_at_sprite_px": 433,
+   "beyond_body_at_sprite_px": 168,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0429,
+   "flag": "BRIGHT-MARK-ON-RIM"
+  },
+  {
+   "piece": "thigh_far_v01.png",
+   "box_px": [
+    450,
+    484,
+    534,
+    698
+   ],
+   "height_px": 215,
+   "brightest_row_lum": 57.6,
+   "brightest_row_rel_y": 0.72,
+   "brightest_row_abs_y": 638,
+   "rim_ratio": 0.799,
+   "piece_ink_at_sprite_px": 559,
+   "beyond_body_at_sprite_px": 4,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.001,
+   "flag": ""
+  },
+  {
+   "piece": "thigh_near_v01.png",
+   "box_px": [
+    486,
+    483,
+    571,
+    697
+   ],
+   "height_px": 215,
+   "brightest_row_lum": 60.6,
+   "brightest_row_rel_y": 0.78,
+   "brightest_row_abs_y": 650,
+   "rim_ratio": 0.842,
+   "piece_ink_at_sprite_px": 560,
+   "beyond_body_at_sprite_px": 53,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0135,
+   "flag": ""
+  },
+  {
+   "piece": "upper_arm_far_v01.png",
+   "box_px": [
+    458,
+    267,
+    503,
+    402
+   ],
+   "height_px": 136,
+   "brightest_row_lum": 63.4,
+   "brightest_row_rel_y": 0.881,
+   "brightest_row_abs_y": 386,
+   "rim_ratio": 0.906,
+   "piece_ink_at_sprite_px": 204,
+   "beyond_body_at_sprite_px": 0,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0,
+   "flag": ""
+  },
+  {
+   "piece": "upper_arm_near_v01.png",
+   "box_px": [
+    532,
+    267,
+    584,
+    402
+   ],
+   "height_px": 136,
+   "brightest_row_lum": 62.1,
+   "brightest_row_rel_y": 0.807,
+   "brightest_row_abs_y": 376,
+   "rim_ratio": 0.821,
+   "piece_ink_at_sprite_px": 208,
+   "beyond_body_at_sprite_px": 104,
+   "figure_ink_at_sprite_px": 3913,
+   "beyond_body_share": 0.0266,
+   "flag": ""
+  }
+ ],
+ "read_on": "2026-12-11",
+ "components": "NERO/armor/shadow_hunter/t1/components",
+ "body": "NERO/base/body/nero_body_base_side_v01.png",
+ "known_answer": {
+  "what": "the eye verdicts recorded in NERO/docs/REDRAW_LIST_shadow_hunter_t1.md, taken before this instrument existed",
+  "reproduced": [
+   "boot_near and boot_far flagged on the bright row at the top of the shaft, which is the cuff the eye found",
+   "shin_near flagged on the bright row at its top edge, the same defect in a second place",
+   "thigh_near, thigh_far, upper_arm_near and upper_arm_far not flagged, and none of them was called a fail"
+  ],
+  "not_reproduced": [
+   "the first version of this measure, the centroid of the brightest decile, put every piece at 0.40 to 0.59 of its height and separated nothing; it was replaced, not re-toleranced",
+   "shin_far sits at 0.162, just outside the 0.15 band, while its near pair is flagged at 0.113: the band is a screen, not a verdict",
+   "hair and head_face are flagged at 0.084 and 0.034 on a bright row that is real - the lit fringe and the mask top edge - but the fault the eye saw there is a different one"
+  ],
+  "note": "the flag says where a piece puts its bright row, never whether the piece is good"
+ }
+}
