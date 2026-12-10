@@ -1120,6 +1120,19 @@ def _raw_geometry(anim, frames, family, boost):
 
 _FIT_CACHE = {}
 
+# Every place this module changes a pose number to make it fit is recorded here instead of happening quietly. A value
+# pulled back to a limit to keep a check green is the same defect as a threshold tuned after the fact: the row that was
+# approved was not the row the spec asked for. build_family_prompts prints this, and clamp_audit.py reads it.
+FIT_REPORT = []
+
+
+def fit_report():
+    return list(FIT_REPORT)
+
+
+def clear_fit_report():
+    del FIT_REPORT[:]
+
 
 def _fitted_geometry(anim, frames, family, boost):
     """The row's weapon head positions, scaled so the whole row fits the canvas with its margin.
@@ -1137,6 +1150,11 @@ def _fitted_geometry(anim, frames, family, boost):
     y_max = max(p[1] for p in pts) or 1.0
     sx = min(1.0, X_LIMIT / x_max)
     sy = min(1.0, Y_LIMIT / y_max)
+    if sx < 1.0 or sy < 1.0:
+        FIT_REPORT.append({"family": family, "animation": anim, "frames": frames, "kind": "row scaled to fit",
+                           "requested_x_max": round(x_max, 1), "requested_y_max": round(y_max, 1),
+                           "x_limit": X_LIMIT, "y_limit": Y_LIMIT, "scale_x": round(sx, 4),
+                           "scale_y": round(sy, 4)})
     out = [(p[0] * sx, p[1] * sy) for p in pts]
     _FIT_CACHE[key] = out
     return out
@@ -1176,7 +1194,11 @@ def _spec(anim, frames, family, i, boost, shift=0.0):
         lead_y = int(round(_val(anchor["y"], u)))
         L = float(prof.get("lead_offset", LEAD_OFFSET))
         fit = min(1.0, X_LIMIT / max(1.0, abs(lead_x + math.sin(rad) * L)))
-        wx = int(round(max(WX_MIN, min(WX_MAX, (lead_x + math.sin(rad) * L) * fit))))
+        want = (lead_x + math.sin(rad) * L) * fit
+        wx = int(round(max(WX_MIN, min(WX_MAX, want))))
+        if abs(wx - want) > 0.5:
+            FIT_REPORT.append({"family": family, "animation": anim, "frame": i, "kind": "weapon x clamped",
+                               "requested": round(want, 1), "kept": wx, "limit": [WX_MIN, WX_MAX]})
         # a stance may rest the head lower than the global floor allows, which a hammer whose head
         # sits near the ground in front needs; the number is recorded per family, not loosened here
         wy_min = float(prof.get("wy_min", WY_MIN))
@@ -1186,6 +1208,12 @@ def _spec(anim, frames, family, i, boost, shift=0.0):
         raw = _fitted_geometry(anim, frames, family, boost)[i]
         wx = int(round(max(WX_MIN, min(WX_MAX, raw[0]))))
         wy = int(round(max(WY_MIN, min(WY_MAX, raw[1] + shift))))
+        if abs(wx - raw[0]) > 0.5:
+            FIT_REPORT.append({"family": family, "animation": anim, "frame": i, "kind": "weapon x clamped",
+                               "requested": round(raw[0], 1), "kept": wx, "limit": [WX_MIN, WX_MAX]})
+        if abs(wy - (raw[1] + shift)) > 0.5:
+            FIT_REPORT.append({"family": family, "animation": anim, "frame": i, "kind": "weapon y clamped",
+                               "requested": round(raw[1] + shift, 1), "kept": wy, "limit": [WY_MIN, WY_MAX]})
         # the head never drops below the animation's floor: a guard is not a carry
         wy = max(wy, int(prof["floor"]))
         lead_x = int(round(wx - math.sin(rad) * LEAD_OFFSET))
