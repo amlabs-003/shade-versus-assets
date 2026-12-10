@@ -1015,3 +1015,32 @@ drawn axis. Each one is either a pose descriptor or a number no threshold in its
 its reasoning in the class notes, and each keeps its number in `per_frame` as a descriptor. A floor that is written,
 documented and permanently switched off is worse than one that was never written, because a reader sees the floor and
 believes it is enforced.
+
+## Width over figure height: withdrawn for weapon-only rows, live where a figure is declared
+
+This measure divides the head's width by `figure_span`. On a character row that denominator is the figure's height, which
+is fixed, and the measure means what it says. On a weapon-only row there is no figure in the frame, so the ink the span
+measures IS the weapon, and the denominator becomes the weapon's own bounding extent, which changes with the pose by
+design.
+
+doom_axe IDLE, twelve frames, the same composer and the same sprite in every frame:
+
+| frame | head width | figure span | ratio |
+| --- | --- | --- | --- |
+| 1 (master) | 550 | 910 | 0.604 |
+| 7 (the +6 top) | 551 | 865 | 0.637 |
+
+The head moved a fifth of one percent. The denominator moved 4.9 percent. The ratio crossed the 5 percent band and the
+measure reported a defect in a drawing that had not changed - the withdrawn haft measure in a different costume, a
+number divided by something that moves with the pose and reported as though the numerator had moved.
+
+twin_fangs showed the same shape at the same pose: span 364 to 379 across the sway, head width 240 to 264 (the head box's
+own noise on a rigid sprite), ratio crossing 5 percent at the extreme.
+
+So the measure is not retired, it is made to know what it is looking at. A row whose provenance does not declare
+`figure_present: true` reports width over figure height as NOT APPLICABLE, in the notes and in `per_frame`, and it is
+neither passed nor failed on it. The composer that places the weapon and nothing else now writes `figure_present: false`
+into every sidecar it produces, so the declaration travels with the row rather than being inferred from its ink.
+
+Consequence for the record: doom_axe IDLE carries no row defect. The failure recorded against it at f4 of six and f7 of
+twelve was this measure, not the drawing, and the row-defect label is withdrawn with it.

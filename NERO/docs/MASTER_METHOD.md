@@ -1946,3 +1946,15 @@ a measurement, it is a coincidence waiting to be read as agreement.
 
 Every memory figure in these documents therefore carries its build in the same sentence, and a figure that cannot be
 stated in one sentence with its build attached does not go into a message at all.
+
+## A gate answers the questions it was built to ask, and no others
+
+Every measure in the weapon gate asks about the shape of the weapon: its length, its width, its overlap with the master,
+the drift of its haft. A twin_fangs row was composed with both daggers turning together about one declared grip, which is
+two blades on one rigid handle, and the family's own contract says one dagger in each hand with both hands and both blades
+moving independently. Every measure passed. Containment passed. The gate was green on a row that was wrong in the only
+way that mattered, because none of its measures asked which hand was holding the weapon.
+
+So a green gate is evidence about the questions that were asked and nothing more. When a row is wrong in a way no measure
+covers, the answer is a new measure or a new shape for the row, never a lower voice in the report: the row that is wrong
+and green is the one that ships.

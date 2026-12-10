@@ -217,6 +217,10 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     sheet.save(args.out)
     side = os.path.splitext(args.out)[0] + ".provenance.json"
+    # THE ROW DECLARES WHAT IT IS. This composer places the weapon and nothing else, so the sidecar says so, and a
+    # measure that needs a figure (width over figure height) reports not applicable rather than dividing the weapon by
+    # itself. A row built by a composer that does place a figure declares figure_present True instead.
+    prov = [dict(r, figure_present=False) for r in prov]
     json.dump(dict(family=args.family, animation=args.anim, frames=len(prov),
                    cell=args.cell_h, cell_w=args.cell_w, cell_h=args.cell_h,
                    centre_x=args.centre_x, ground_y=args.ground_y,

@@ -848,7 +848,18 @@ def run(family, anim, path=None):
         # the figure are separate drawings so the change is the pose rather than drift. The number stays in per_frame.
         if compact:
             wtol = cls.get("width_over_figure_tol", cls.get("width_over_shoulder_tol", 0.05))
-            if abs(wdel) > wtol:
+            # NOT APPLICABLE WITHOUT A FIGURE. On a weapon-only row the ink the "figure span" measures IS the weapon, so
+            # the denominator is the weapon's own bounding extent, which changes with the pose by design: on doom_axe IDLE
+            # the head read 551 px against the master's 550 while the span fell 910 to 865, and the ratio crossed a 5
+            # percent band with the head unmoved. That is the withdrawn haft measure in another costume, so this measure
+            # now needs to know which kind of row it is looking at. A row that declares a figure keeps the verdict.
+            if not (prov or {}).get("figure_present"):
+                row["width_over_figure_state"] = "not applicable"
+                out["notes"].append(
+                    "f%d: width over figure height is NOT APPLICABLE on this row: the row declares no figure, so the "
+                    "denominator would be the weapon's own extent, which moves with the pose. Reported, not passed and "
+                    "not failed. See NERO/docs/GATE_RULES.md." % (i + 1))
+            elif abs(wdel) > wtol:
                 fail("width_over_figure",
                      f"head width over figure height {ratio:.3f} against the master's "
                      f"{m_ratio:.3f}, outside {int(wtol * 100)} percent", wdel, wtol)

@@ -72,3 +72,10 @@ passes this row too (hips 0.4, legs 0.3), so the two frames of reference agree o
 Looked at twice: the contact sheet for motion (the six cells read as one pose breathing, no drift in
 the axe or the hands) and cell 3 at full size for material (armour plating, gold fracture lines, the
 violet blade glow and the shadowed face all read; no fringe, no interior damage, no fused grip).
+
+## 2026-12-10: the head-width failure on the composed row is withdrawn
+
+The composed twelve-frame row was reported as failing "head width over figure height" at the top of the sway. That is a
+measure defect, not a row defect: the head reads 551 px against the master's 550 while the denominator - the weapon's own
+bounding extent on a row with no figure in it - falls 910 to 865 px. The measure now reports not applicable on a
+weapon-only row. Numbers and reasoning in `NERO/docs/GATE_RULES.md`. No defect is recorded against this row.
