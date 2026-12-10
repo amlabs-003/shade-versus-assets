@@ -802,6 +802,33 @@ project owner and not a rule for this lane: either the weapon layer stays bigger
 or the weapon is allowed to leave the frame, or the deliverable is baked composites. The per-row origin offset is the
 record that makes any of the three possible without re-deriving it.
 
+## Layer memory at a twelve-frame IDLE, 2026-12-10 05:35
+
+The IDLE cycle is twelve poses over twelve degrees from 2026-12-10, so a family is 86 frames and not 80
+(`rowspec.FRAMES`, `rig_manifest.animation_frame_counts`). The table above stays as the record of the
+80-frame measurement. These are the same measures at 86, the weapon layer summed over each family's 13
+rows at the cells those rows carry:
+
+| layer | frames | MP | RGBA |
+| --- | --- | --- | --- |
+| weapon layer, shadow_blade | 86 | 67.0 | 267.9 MB |
+| weapon layer, void_spear | 86 | 165.4 | 661.7 MB |
+| weapon layer, doom_axe | 86 | 100.9 | 403.6 MB |
+| weapon layer, soul_reaper | 86 | 172.8 | 691.2 MB |
+| the four families together | 344 | 506.1 | 2024.4 MB |
+| character anim, one family, 1024 cell | 86 | 90.2 | 360.7 MB |
+
+At 80 frames the same sums were 485.7 MP for the four weapon layers (1942.8 MB) and 83.9 MP for one
+family's character layer (335.5 MB). The twelve-frame idle adds 81.6 MB across the four weapon layers and
+25.2 MB per character layer.
+
+Read the units, and read the build with them. Every number in this table is the 1024 build: one character
+frame is 1024 x 1024 = 1.048 MP, so 80 frames is 83.9 MP and 86 frames is 90.2 MP, which in RGBA is 335.5 MB
+and 360.7 MB. The 512 shipping build of the same layer is 83.9 MB at 80 frames and 90.2 MB at 86, because
+512 x 512 x 4 bytes is the same number of bytes as 1024 x 1024 x 1 pixel. The two builds therefore print the
+same 83.9 and 90.2 and mean different things by a factor of four: 83.9 MB is the 512 build, 83.9 MP is the
+1024 build. A memory figure without its build in the same sentence is worth nothing.
+
 ## The replacement haft measure, proved both ways, 2026-12-10 05:02
 
 `NERO/tools/haft_measure.py`. The proof, printed by `--prove`, on a synthetic bar of a stated width turned through 0, 15,

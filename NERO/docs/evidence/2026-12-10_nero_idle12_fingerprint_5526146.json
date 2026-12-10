@@ -1,0 +1,374 @@
+{
+ "shadow_blade": {
+  "png": "NERO/weapons/shadow_blade/t3/rows/row_IDLE.png",
+  "sidecar": "NERO/weapons/shadow_blade/t3/rows/row_IDLE.provenance.json",
+  "sha256": "62383c628de1890909c5980967e3ac15fba7501833e8117993b90eeab38aea61",
+  "bytes": 855441,
+  "cell": [
+   320,
+   832
+  ],
+  "frames": 12,
+  "offset": [
+   -695.0,
+   -735.0
+  ],
+  "angles": [
+   -6.0,
+   -4.0,
+   -2.0,
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   4.0,
+   2.0,
+   0.0,
+   -2.0,
+   -4.0
+  ],
+  "hand": [
+   [
+    151.0,
+    127.0
+   ],
+   [
+    151.0,
+    125.8
+   ],
+   [
+    151.0,
+    124.7
+   ],
+   [
+    151.0,
+    123.5
+   ],
+   [
+    151.0,
+    122.3
+   ],
+   [
+    151.0,
+    121.2
+   ],
+   [
+    151.0,
+    120.0
+   ],
+   [
+    151.0,
+    121.2
+   ],
+   [
+    151.0,
+    122.3
+   ],
+   [
+    151.0,
+    123.5
+   ],
+   [
+    151.0,
+    124.7
+   ],
+   [
+    151.0,
+    125.8
+   ]
+  ],
+  "beats": [
+   "settle",
+   "breath in",
+   "breath in",
+   "level",
+   "breath out",
+   "breath out",
+   "top",
+   "breath out",
+   "breath out",
+   "level",
+   "breath in",
+   "wrap"
+  ]
+ },
+ "void_spear": {
+  "png": "NERO/weapons/void_spear/rows/row_IDLE.png",
+  "sidecar": "NERO/weapons/void_spear/rows/row_IDLE.provenance.json",
+  "sha256": "6955f04a3419b4fb68f98e1e6c91c870c397f5de4953620f12a889afeacbe490",
+  "bytes": 3366521,
+  "cell": [
+   704,
+   1472
+  ],
+  "frames": 12,
+  "offset": [
+   -515.3,
+   -337.7
+  ],
+  "angles": [
+   -6.0,
+   -4.0,
+   -2.0,
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   4.0,
+   2.0,
+   0.0,
+   -2.0,
+   -4.0
+  ],
+  "hand": [
+   [
+    330.7,
+    524.3
+   ],
+   [
+    330.7,
+    523.1
+   ],
+   [
+    330.7,
+    522.0
+   ],
+   [
+    330.7,
+    520.8
+   ],
+   [
+    330.7,
+    519.6
+   ],
+   [
+    330.7,
+    518.5
+   ],
+   [
+    330.7,
+    517.3
+   ],
+   [
+    330.7,
+    518.5
+   ],
+   [
+    330.7,
+    519.6
+   ],
+   [
+    330.7,
+    520.8
+   ],
+   [
+    330.7,
+    522.0
+   ],
+   [
+    330.7,
+    523.1
+   ]
+  ],
+  "beats": [
+   "settle",
+   "breath in",
+   "breath in",
+   "level",
+   "breath out",
+   "breath out",
+   "top",
+   "breath out",
+   "breath out",
+   "level",
+   "breath in",
+   "wrap"
+  ]
+ },
+ "doom_axe": {
+  "png": "NERO/weapons/doom_axe/rows/row_IDLE.png",
+  "sidecar": "NERO/weapons/doom_axe/rows/row_IDLE.provenance.json",
+  "sha256": "347fde3479dc7ef10d1e971b9ba63b80de590b0765d4f720f186984337504852",
+  "bytes": 3738832,
+  "cell": [
+   768,
+   1024
+  ],
+  "frames": 12,
+  "offset": [
+   -472.7,
+   -524.8
+  ],
+  "angles": [
+   -6.0,
+   -4.0,
+   -2.0,
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   4.0,
+   2.0,
+   0.0,
+   -2.0,
+   -4.0
+  ],
+  "hand": [
+   [
+    373.3,
+    337.2
+   ],
+   [
+    373.3,
+    336.0
+   ],
+   [
+    373.3,
+    334.9
+   ],
+   [
+    373.3,
+    333.7
+   ],
+   [
+    373.3,
+    332.5
+   ],
+   [
+    373.3,
+    331.4
+   ],
+   [
+    373.3,
+    330.2
+   ],
+   [
+    373.3,
+    331.4
+   ],
+   [
+    373.3,
+    332.5
+   ],
+   [
+    373.3,
+    333.7
+   ],
+   [
+    373.3,
+    334.9
+   ],
+   [
+    373.3,
+    336.0
+   ]
+  ],
+  "beats": [
+   "settle",
+   "breath in",
+   "breath in",
+   "level",
+   "breath out",
+   "breath out",
+   "top",
+   "breath out",
+   "breath out",
+   "level",
+   "breath in",
+   "wrap"
+  ]
+ },
+ "soul_reaper": {
+  "png": "NERO/weapons/soul_reaper/rows/row_IDLE.png",
+  "sidecar": "NERO/weapons/soul_reaper/rows/row_IDLE.provenance.json",
+  "sha256": "6b30168b307d4fdf45bf3ab70c91e82c276fa7ec43b430e64a1dea1067069fe0",
+  "bytes": 4613061,
+  "cell": [
+   1024,
+   1280
+  ],
+  "frames": 12,
+  "offset": [
+   -325.9,
+   -471.8
+  ],
+  "angles": [
+   -6.0,
+   -4.0,
+   -2.0,
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   4.0,
+   2.0,
+   0.0,
+   -2.0,
+   -4.0
+  ],
+  "hand": [
+   [
+    520.1,
+    390.2
+   ],
+   [
+    520.1,
+    389.0
+   ],
+   [
+    520.1,
+    387.9
+   ],
+   [
+    520.1,
+    386.7
+   ],
+   [
+    520.1,
+    385.5
+   ],
+   [
+    520.1,
+    384.4
+   ],
+   [
+    520.1,
+    383.2
+   ],
+   [
+    520.1,
+    384.4
+   ],
+   [
+    520.1,
+    385.5
+   ],
+   [
+    520.1,
+    386.7
+   ],
+   [
+    520.1,
+    387.9
+   ],
+   [
+    520.1,
+    389.0
+   ]
+  ],
+  "beats": [
+   "settle",
+   "breath in",
+   "breath in",
+   "level",
+   "breath out",
+   "breath out",
+   "top",
+   "breath out",
+   "breath out",
+   "level",
+   "breath in",
+   "wrap"
+  ]
+ }
+}
