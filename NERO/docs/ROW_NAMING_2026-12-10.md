@@ -17,12 +17,14 @@ rebuilt counterpart exists or is imminent. The marker is the stronger of the two
 says which build composed the row, and `.pre_rebuild` says a live row is coming or already here. An
 unmarked cell name is not evidence that a row is live.
 
-As of 1383ff3, thirteen sheets carry a cell and `.pre_rebuild` - HIT 3, BLOCK 4, FALL 4, GET_UP 5,
+As of this commit, thirteen sheets carry a cell and `.pre_rebuild` - HIT 3, BLOCK 4, FALL 4, GET_UP 5,
 DEATH 6, VICTORY 6, RUN 8, IDLE 6, WALK 8, JUMP 6, ATTACK_1 6, ATTACK_2 8, SPECIAL_ATTACK 10 - and none
-carry a cell without a marker. Six rebuilt rows carry no cell at all, IDLE, WALK, JUMP, ATTACK_1,
-ATTACK_2 and SPECIAL_ATTACK, each with its cell in the sidecar beside it. That is a dated statement
-about the tree rather than a rule: it will be wrong the moment the remaining seven rebuilt rows land,
-and being checkable against the tree is the point of writing it down.
+carry a cell without a marker. Thirteen rebuilt rows carry no cell at all, the same thirteen, each with its
+cell in the sidecar beside it, so both builds of every row in the directory are recorded and a reader does
+not have to read a name to know which one they have. That is a dated statement about the tree rather than a
+rule. It went stale once, when the last seven rebuilt rows landed, and it will go stale again the moment
+another row is rebuilt: that is the statement doing its job rather than a reason to stop writing it,
+because the only version worth keeping is one a reader can check against the tree in front of them.
 
 Beside the row:
 

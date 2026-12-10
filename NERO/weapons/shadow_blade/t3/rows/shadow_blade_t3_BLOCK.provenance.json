@@ -1,0 +1,208 @@
+{
+ "provenance": "derived",
+ "layer": "weapon",
+ "drawn": false,
+ "generated_by": "derive_weapon_row.py",
+ "family": "shadow_blade",
+ "animation": "BLOCK",
+ "frames": 4,
+ "sprite": {
+  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+  "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+ },
+ "measured": {
+  "grip_px": [
+   511.6,
+   128.0
+  ],
+  "guard_row": 251,
+  "top_row": 20,
+  "tip_row": 960,
+  "grip_to_tip_px": 832.0
+ },
+ "cell": {
+  "canvas": 1536,
+  "centre_x": 758.0,
+  "ground_y": 1360.0,
+  "edge": 40,
+  "sole_row": "declared from limb_spec.row_cell ground; a weapon layer has no figure, so this is the declared baseline, not a measured sole",
+  "sizing": {
+   "deepest_ink_below_ground_px": 74,
+   "ground_plus_ink_plus_edge_px": 1474,
+   "canvas_below_lowest_ink_at_1536_px": 102,
+   "widest_ink_right_px": 1060,
+   "horizontal_need_px": 1101,
+   "note": "the cell is the declared ground plus the deepest ink in the row plus the 40 edge, rounded up to the next multiple of 64 where the row is not already wider: 1360 ground + 74 deepest ink + 40 edge = 1474, and at 1536 the same frame would have sat 102 px from the bottom edge"
+  },
+  "tightest_edge_gap_px": 101,
+  "tightest_frame": 1,
+  "slack_above_declared_edge_px": 61,
+  "margin_note": "the tightest frame in this row sits 101 px from the canvas edge against the declared 40, so 61 px of slack. The cell was not enlarged to buy margin; the rule is the rule and a cell that grows for comfort starts a convention drifting."
+ },
+ "transform": {
+  "kind": "rotate_about_grip",
+  "pivot": "grip",
+  "scale": 0.74519,
+  "reach_px": 620.0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "guard entered",
+   "hand": [
+    886.0,
+    792.0
+   ],
+   "blade_angle_deg": 4.0,
+   "tip_est": [
+    929.2,
+    1410.5
+   ],
+   "ink_box": [
+    789,
+    710,
+    996,
+    1434
+   ],
+   "clips": false,
+   "arc": null,
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 74,
+   "edge_gap_px": 101
+  },
+  {
+   "i": 2,
+   "beat": "held",
+   "hand": [
+    891.0,
+    790.0
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    955.8,
+    1406.6
+   ],
+   "ink_box": [
+    798,
+    708,
+    1004,
+    1430
+   ],
+   "clips": false,
+   "arc": null,
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 70,
+   "edge_gap_px": 105
+  },
+  {
+   "i": 3,
+   "beat": "absorb",
+   "hand": [
+    898.0,
+    794.0
+   ],
+   "blade_angle_deg": 12.0,
+   "tip_est": [
+    1026.9,
+    1400.5
+   ],
+   "ink_box": [
+    815,
+    713,
+    1060,
+    1423
+   ],
+   "clips": false,
+   "arc": null,
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 63,
+   "edge_gap_px": 112
+  },
+  {
+   "i": 4,
+   "beat": "held again",
+   "hand": [
+    891.0,
+    792.0
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    955.8,
+    1408.6
+   ],
+   "ink_box": [
+    798,
+    710,
+    1004,
+    1432
+   ],
+   "clips": false,
+   "arc": null,
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 72,
+   "edge_gap_px": 103
+  }
+ ],
+ "note": "a derived row carries no new pose information: the sprite is the only source of pixels, so this is evidence about the sprite and the arc, not about the character",
+ "ground_crossing": {
+  "frames_with_ink_below_ground": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "deepest_below_ground_px": 74,
+  "note": "the ground line is a placement anchor, not a floor: a weapon may cross it and draws in front. A frame listed here has ink below the declared ground by the number in its own lowest_ink_vs_ground_px. That is a property of the pose the arc table gives, recorded rather than corrected."
+ },
+ "smear": {
+  "method": "flat silhouette fill",
+  "fill": "flat colour [152, 33, 33] sampled from the blade's own lit pixels (alpha>=200 and red dominant)",
+  "samples": "max(144, ceil(step_deg * 4.0))",
+  "strength": "min(1, step_deg/70)",
+  "alpha_per_sample": "strength * (0.012 + 0.10*t*t), tail heavy",
+  "why": "a fast-moving surface texture smears out before its silhouette does, so a trail made of textured copies repeats the blade's crackle along the arc and the copies interfere: the fan reads as fine radial lines at 1:1, and a texture that repeats along the arc will shimmer when the sprite is scaled at runtime. Measured on the widest frames, the high-frequency residual inside the fan moved by under 4 percent across four smoothing knobs (copy blur 0.8 and 1.6, samples raised with the step, both together), which is why the fill was changed instead of the smoothing. A trail carries coverage, not texture. Do not restore the textured repeat because it looks richer at 1:1."
+ },
+ "rebuild_history": {
+  "replaces_sheet": "NERO/weapons/shadow_blade/t3/rows/row_BLOCK_4x1536.pre_rebuild.png",
+  "replaces_sidecar": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_BLOCK.pre_rebuild.provenance.json",
+  "frames_before": 4,
+  "cell_before": 1536,
+  "note": "this row replaces the sheet built at cell 1536 by the old pipeline, the one that repeated the blade's texture along the trail and smeared the plain angle difference across the plus or minus 180 boundary. That sheet was renamed to its .pre_rebuild name before this row took the live name, so the pixels stay paired with the .pre_rebuild sidecar that describes them. Checked against the tree at 3eba7c95: both paths resolve.",
+  "no_op_rebuild": {
+   "byte_identical_to_the_sheet_it_replaces": true,
+   "sha256": "439b51a07cfa622793b3bd69722394d630883cc879eb88eac79cb01da2aded5c",
+   "bytes": 544158,
+   "sheet_size_px": [
+    6144,
+    1536
+   ],
+   "measured_how": "the rebuilt row's sha256 equals the .pre_rebuild sheet's at commit 3eba7c95, 439b51a0, and each of the four frames sliced out of both sheets hashes equal in pixels (c6f20e57, f76cf153, 88c3a5a2, c6199f25 for frames 1 to 4)",
+   "why": "no frame in this row enters the trail branch: the steps between poses are 2, 6 and -6 degrees, all under the 8 degree threshold, so there is no trail to draw, no texture to replace and no angle wrap to unwrap. The executed path is place() then glow_of(), and both functions are byte-identical between the script that built the pre-rebuild sheet and the current one. Same sprite, same angles, same code, so the same bytes by construction rather than by coincidence.",
+   "what_it_means": "the live row and its pre-rebuild sibling hold the same pixels; the difference between them is the record, not the drawing. A later comparison that finds them equal has found a row that had nothing wrong with it, not a rebuild that failed to happen."
+  }
+ },
+ "path_claims": {
+  "path_claims_checked_against_tree": "3eba7c9593ca21181e7bfeae4404cb171d549e3b",
+  "checked_at": "2026-12-10T04:32:00+02:00",
+  "claims": [
+   {
+    "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+    "resolves": true,
+    "sha256_in_tree": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e",
+    "matches": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/row_BLOCK_4x1536.pre_rebuild.png",
+    "resolves": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_BLOCK.pre_rebuild.provenance.json",
+    "resolves": true
+   }
+  ],
+  "note": "every path this record names was resolved in the tree at the commit above; a claim that did not resolve, or whose bytes differ from the hash recorded here, would say so in this block"
+ },
+ "motion_note": "band_motion's hip and foot slide are properties of a figure sheet: the slide is the move of a frame's own ground contact group, which is a foot, taken only from frames with a single contact group and only for the idle and block classes. A weapon layer has no body, no feet and no contact group, so that measure does not exist on this row and this row is neither passed nor failed on it. The 116 px foot slide against a 20 px limit was measured on a BLOCK body sheet on 2026-12-09 and is a real defect; it belongs to that body sheet and is not this row's number to carry. What the weapon layer can be held to is its own motion, and here the grip moves 5.4, 8.1 and 7.3 px between frames, the blade tip moves 26.9, 71.4 and 71.6 px, and the angle steps are 2, 6 and -6 degrees, all under the 8 degree trail threshold, so this row draws no trail on any frame, which is right for a held guard."
+}

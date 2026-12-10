@@ -129,5 +129,19 @@
    "clips": false
   }
  ],
- "note": "a derived row carries no new pose information: the sprite is the only source of pixels, so this is evidence about the sprite and the arc, not about the character"
+ "note": "a derived row carries no new pose information: the sprite is the only source of pixels, so this is evidence about the sprite and the arc, not about the character",
+ "cell": {
+  "canvas": 1536,
+  "centre_x": 758.0,
+  "ground_y": 1360.0,
+  "edge": 40,
+  "sole_row": "declared ground for the pre-rebuild build; a weapon layer has no figure, so this is the declared baseline",
+  "retro_fit": {
+   "added_on": "2026-12-10",
+   "added_at_commit": "3eba7c9593ca21181e7bfeae4404cb171d549e3b",
+   "why": "this record was written without a cell field, and the naming doc says the sidecar and not the filename is the authority on the cell. For this row the cell lived only in the sheet's name and in its pixels, so if the name were lost nothing in the record said what it was.",
+   "source_of_value": "canvas from the sheet's own height in pixels (1536 px tall, 5 frames across, measured at commit 3eba7c95); centre_x and ground_y recovered by mapping this record's own hand coordinates back through the arc table's 1024 basis of 512 and 968, which gives the same pair on every frame of the row; edge is the declared 40. None of it comes from the filename.",
+   "not_present_when_written": "the field was not in this record when it was written; it was added on the date above and is not presented as original"
+  }
+ }
 }
