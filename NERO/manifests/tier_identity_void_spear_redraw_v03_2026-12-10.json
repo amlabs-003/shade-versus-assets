@@ -18,7 +18,12 @@
    "verdict": "pass",
    "prompt_stamp": "5ce852b2092e",
    "bloom_count": 4,
-   "record": "NERO/manifests/tier_identity_void_spear_t1_redraw_v03_2026-12-10.json"
+   "record": "NERO/manifests/tier_identity_void_spear_t1_redraw_v03_2026-12-10.json",
+   "canvas": [
+    386,
+    1024
+   ],
+   "blade_share_instrument": 0.3166
   },
   {
    "tier": "t2",
@@ -26,7 +31,12 @@
    "verdict": "pass",
    "prompt_stamp": "289a989b9bec",
    "bloom_count": 4,
-   "record": "NERO/manifests/tier_identity_void_spear_t2_redraw_v03_2026-12-10.json"
+   "record": "NERO/manifests/tier_identity_void_spear_t2_redraw_v03_2026-12-10.json",
+   "canvas": [
+    375,
+    1024
+   ],
+   "blade_share_instrument": 0.2541
   },
   {
    "tier": "t3",
@@ -34,7 +44,12 @@
    "verdict": "pass",
    "prompt_stamp": "0cb03926bed3",
    "bloom_count": 4,
-   "record": "NERO/manifests/tier_identity_void_spear_t3_redraw_v03_2026-12-10.json"
+   "record": "NERO/manifests/tier_identity_void_spear_t3_redraw_v03_2026-12-10.json",
+   "canvas": [
+    384,
+    1024
+   ],
+   "blade_share_instrument": 0.3002
   }
  ],
  "summary": {
@@ -47,7 +62,15 @@
   "tier_delta_visible": "in all three",
   "shared_reservation": "the hard shoulder at the blade base, identical in all three tiers, recorded as a reservation and left alone as ordered",
   "colour_ladder": "iron with a cold grey-pink sheen at t1, the pale lavender-pink arriving at t2, black steel with red edges at t3, which is main's ruling of 2026-12-10",
-  "framing": "fitted by hand to the family's fit record: subject long edge 976 px, margins 26 to 27 px top and bottom. Foundation's fit instrument has not been run on these files."
+  "framing": "fitted by NERO/tools/prep_weapon_master.py at main's order, after a first hand fit: long edge 1024 px, 24 px margin floor, canvas aspect from the weapon, so the delivered canvases are 386x1024, 375x1024 and 384x1024 with 24 to 25 px margins. The instrument's scale and margins agree with the hand fit to within 2 px; the difference is the canvas shape, and the builder's prompt still says 1024x1024.",
+  "fit_instrument_note": "the instrument trims to the weapon's aspect where the shipped v01 tier sprites are square. Nothing in this lane decides that convention; it is flagged here and in each verdict's fit.note for foundation.",
+  "blade_share": {
+   "t1": 0.3166,
+   "t2": 0.2541,
+   "t3": 0.3002,
+   "note": "the instrument's brightness-boundary measure. It puts t2's blade 0.06 of the weapon shorter than t1's, which the collar-top measure does not: that measure gives 0.300, 0.280 and 0.286, all within 0.02. The instrument's own caveat says the number only holds where the blade is a distinct bright segment, and on this family it is not, so the blade length is read as consistent across the ladder and the instrument's spread is the measure."
+  },
+  "superseded_removed": "the v02 tier 1 sprite, drawn from the superseded stamp 6b8e3f1c82df, was deleted from the tree in its own commit; git keeps it."
  },
  "next": "Foundation's gate reads the three verdicts. The other seven families are untouched."
 }

@@ -6,7 +6,7 @@
  "tier": "t3",
  "path": "NERO/weapons/void_spear/t3/weapon_void_spear_t3_sprite_v03.png",
  "size_px": [
-  1024,
+  384,
   1024
  ],
  "mode": "RGBA",
@@ -18,25 +18,25 @@
   "method": "tools image edit with the family master as the reference image, 1:1, smart mode; the model returned 1254x1254 and the file was then fitted, see fit below"
  },
  "fit": {
-  "rule": "the family's fit record: long edge 1024 px with a 24 px margin floor, so the subject's long edge is 976 px, centred on a 1024x1024 transparent canvas",
-  "source_crop_box": [
-   57,
-   15,
-   1109,
-   1229
+  "instrument": "NERO/tools/prep_weapon_master.py, run 2026-12-10 at main's order after a first hand fit",
+  "rule": "the family's fit record: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor",
+  "canvas": [
+   384,
+   1024
   ],
-  "scale": 0.803954,
-  "fitted_size": [
-   846,
+  "scale": 0.80795,
+  "subject_px": [
+   336,
    976
   ],
   "delivered_margins_px": {
-   "top": 27,
-   "bottom": 27,
-   "left": 380,
-   "right": 309
+   "left": 24,
+   "right": 24,
+   "top": 24,
+   "bottom": 24
   },
-  "note": "this is the fit step the prompt says applies framing. It is not foundation's fit instrument; it is the same rule applied by hand, so the margins are recorded for whoever owns the step to check."
+  "provenance": "NERO/manifests/void_spear_t3_v03_fit_2026-12-10.json",
+  "note": "the instrument trims the canvas to the weapon's own aspect rather than delivering a 1024x1024 square, so the delivered tier sprites are now 386, 375 and 384 px wide. The drawing is unchanged: the instrument's scale and margins agree with the first hand fit to within 2 px. The builder's prompt still says 1024x1024, and the shipped v01 tier sprites are square, so the canvas shape is a convention question for foundation and not something this lane decides."
  },
  "judged_at": "1:1 on the shipped file",
  "verdict": "pass",
@@ -127,5 +127,12 @@
  "tier_delta_visible": true,
  "tier_delta_note": "T3's own line reads in full at 1:1: black steel head with the void slit, gold-etched bands on the shaft, red edges, violet shards drifting off the weapon.",
  "vs_the_shipped_v01": "the v01 sprite for this tier had no spire, no ravens, no vine, no blooms and a plain butt cap. Every one of the eight parts is present in v03.",
- "next": "Nothing owed on this sprite. Foundation's gate has the final word; the shoulder is a flare adjustment if the user raises it, not a redraw."
+ "next": "Nothing owed on this sprite. Foundation's gate has the final word; the shoulder is a flare adjustment if the user raises it, not a redraw. The canvas shape (weapon aspect rather than 1024 square) is a convention question raised in fit.note.",
+ "blade_share": {
+  "instrument": 0.3002,
+  "instrument_caveat": "the instrument's own caveat: a brightness boundary that only holds where the blade is a distinct bright segment of the weapon",
+  "this_lane": 0.286,
+  "this_lane_rule": "the top of the collar, measured on the alpha mask, which does not depend on brightness",
+  "reading": "the two measures disagree for t2. The instrument's brightness boundary puts t2's blade 0.06 of the weapon shorter than t1's; the collar-top measure puts all three within 0.02 of each other. t1's blade is dark against a bright collar and t2's is bright, so the instrument's number is the less reliable of the two on this family, and the collar-top measure says the blade length is consistent across the ladder."
+ }
 }
