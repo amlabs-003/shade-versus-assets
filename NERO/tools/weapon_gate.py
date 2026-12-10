@@ -349,6 +349,28 @@ def _best_place(mask, info, master, angle):
     return best
 
 
+# THE GRIP WIDTH, as a profile rather than a selection. head_box.haft keeps every pixel under a global thickness and
+# then the largest connected component of that set, which on a character admits most of the figure and returns armour.
+# This measures the mask's run lengths across the row's own declared blade angle, station by station from the row's own
+# hand point, and takes the median over the grip span. Nothing is selected and nothing is labelled.
+#
+# The span is 36 px with a 4 px step, from the sprite's own geometry: the sprite's grip band is the hilt rod between the
+# pommel and the guard, rows 35 to 221 on shadow_blade t3 v09, which is 48 px either side of its grip at the declared
+# scale 0.74519. Beyond station 36 the widening is the pommel collar, which is pose-dependent (11 px spread across nine
+# frames against 3 px over the grip), so it stays out of the number. See NERO/docs/GATE_RULES.md.
+GRIP_SPAN_PX = 36
+GRIP_STEP_PX = 4
+
+
+def grip_width(a, hand, angle_deg, span=GRIP_SPAN_PX, step=GRIP_STEP_PX):
+    """Median run length across the declared blade angle over the grip span, or None if the profile is empty."""
+    if hand is None or angle_deg is None:
+        return None
+    pr = dict(head_box.grip_profile(a, hand, float(angle_deg), hi=span + step, step=step))
+    vals = [pr[s] for s in range(0, span + 1, step) if pr.get(s) is not None]
+    return float(np.median(vals)) if vals else None
+
+
 def _place(mask, info, ref, angle, dx=0, dy=0):
     """Rotate the head by the row's haft change and centre it, so overlap is compared shape to shape.
 
@@ -812,6 +834,49 @@ def run(family, anim, path=None):
                 w = f.get("haft_width")
                 f["haft_width_vs_sprite"] = None if not w else round(w / exp, 3)
     out["haft_reference"] = sprite_ref
+    # THE SAME MEASURE ON THE SPRITE, so the reference is not made by the instrument that is being tested. Reported,
+    # not gated: the row's own median answers within-row consistency, and the sprite at the row's declared scale answers
+    # whether the drawn haft is the specified weapon. A row with no per-frame provenance has no hand point and no angle,
+    # so it gets no number rather than a number from frame 1 or from a centroid.
+    grip_ref = dict(row_median=None, per_frame=[], sprite=None, sprite_grip=None, sprite_width=None, scale=None,
+                    expected=None, note=None)
+    pf_prov = (prov or {}).get("per_frame") or []
+    for row in out["per_frame"]:
+        i = int(row["frame"]) - 1
+        pf = pf_prov[i] if i < len(pf_prov) else {}
+        gw = grip_width(frames[i], pf.get("hand"), pf.get("blade_angle_deg"))
+        row["grip_width"] = None if gw is None else round(gw, 2)
+        row["grip_station"] = [pf.get("hand"), pf.get("blade_angle_deg")]
+    gws = [r["grip_width"] for r in out["per_frame"] if r.get("grip_width")]
+    row_median = float(np.median(gws)) if gws else None
+    grip_ref["row_median"] = None if row_median is None else round(row_median, 2)
+    meas = (prov or {}).get("measured") or {}
+    sp = (prov or {}).get("sprite") or {}
+    tr = (prov or {}).get("transform") or {}
+    spath, scale, sgrip = sp.get("path"), tr.get("scale"), meas.get("grip_px")
+    if not pf_prov:
+        grip_ref["note"] = ("the row carries no per-frame provenance, so there is no hand point or declared angle to "
+                            "measure the grip from; it is not measured from frame 1 or from a centroid")
+    elif not spath or not scale:
+        grip_ref["note"] = "the provenance names no sprite or no scale, so the grip has no reference"
+    elif not sgrip:
+        grip_ref["note"] = "the provenance records no sprite grip point, so the profile has no origin on the sprite"
+    elif not os.path.exists(os.path.join(ROOT, spath)):
+        grip_ref["note"] = "the provenance names %s, which is not in the tree" % spath
+    else:
+        sa = np.array(Image.open(os.path.join(ROOT, spath)).convert("RGBA"))
+        sw = grip_width(sa, tuple(sgrip), 0.0)   # the sprite's own declared frame: angle_zero is "blade straight down"
+        if sw is None:
+            grip_ref["note"] = "the sprite's grip profile came back empty, so there is no expected width"
+        else:
+            exp = sw * scale
+            grip_ref.update(sprite=spath, sprite_grip=[round(float(v), 1) for v in sgrip],
+                            sprite_width=round(sw, 2), scale=round(scale, 5), expected=round(exp, 2))
+            for row in out["per_frame"]:
+                w = row.get("grip_width")
+                row["grip_vs_sprite"] = None if not w else round(w / exp, 3)
+                row["grip_vs_row"] = None if not (w and row_median) else round(w / row_median, 3)
+    out["grip_reference"] = grip_ref
     out["master_haft_frame1_note"] = (
         "frame 1 is the row's first drawing and is reported as the master for the head measures; it is not the standard "
         "the haft is measured against, because on shadow_blade ATTACK_1 it reads 31.48 px against 15.53 to 16.55 for "
