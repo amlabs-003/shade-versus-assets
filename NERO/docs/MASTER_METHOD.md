@@ -1864,3 +1864,19 @@ what it describes.
 
 Nothing in that table has been changed except the grip window, which is now measured by `haft_measure.py` with the span
 passed in master pixels.
+
+## A number that is right because two errors cancelled is not a number that is right
+
+The trail was first reported at an eighth of the row rather than a quarter of the build: the reduced factor was drawn
+inside a half-cell canvas, so the construction measured was not the construction that ships. Separately, the working set
+was carried forward at the 1024 trail size instead of the 512 one, which understated the trail by four times. The two
+mistakes ran in opposite directions and very nearly produced the correct total.
+
+Neither could be caught by looking at the total, because the total looked right. It surfaced only when both figures were
+re-derived from the tree instead of being trusted from the earlier message, and it was caught by the person who set the
+shipping resolution noticing that the resolution of the proof and the resolution of the number were not the same.
+
+Two rules follow, and they are the same rule twice. A measure states the build it was taken on, and a proof states the
+resolution it covers, because a proof at 256 effective pixels says nothing about a number at 128. And a total is
+re-derived from its parts when any part changes, rather than adjusted by the difference, because an adjustment keeps the
+old error in place and a re-derivation does not.
