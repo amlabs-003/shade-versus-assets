@@ -1,0 +1,264 @@
+{
+ "instrument": "far_slot_clearance/v1",
+ "family": "void_spear",
+ "read_on": "2026-12-11",
+ "read_px_threshold": 116.0,
+ "threshold_note": "one boot's width, from the placed boot box in the fit records, not chosen to make any row pass",
+ "limits": [
+  "the feet are measured from the pose spec's own lead_x and rear_x, which separate them along the FACING axis; the family camera's yaw is not in the spec, so how much of that separation shows as near/far separation on screen is not computable from these numbers. The reading below is a facing-axis separation and is NOT a claim that the far leg clears on screen",
+  "the arms ARE decisive: the spec gives the far arm the same shoulder and elbow angles as the near arm in every frame of every animation, so the far arm tracks the near arm exactly and cannot separate from it in any camera",
+  "the arms are not measured: the spec gives angles, and where the far arm's angles equal the near arm's the far arm cannot separate whatever the camera",
+  "no drawn frame was read"
+ ],
+ "rows": {
+  "IDLE": {
+   "frames": 6,
+   "foot_separation_px": [
+    100.0,
+    106.0,
+    115.0,
+    117.0,
+    109.0,
+    101.0
+   ],
+   "frames_where_the_far_leg_clears": 1,
+   "widest_frame": {
+    "frame": 4,
+    "separation_px": 117.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet separate past one boot in 1 of 6 frames"
+  },
+  "WALK": {
+   "frames": 8,
+   "foot_separation_px": [
+    42.0,
+    51.0,
+    71.0,
+    90.0,
+    93.0,
+    81.0,
+    59.0,
+    44.0
+   ],
+   "frames_where_the_far_leg_clears": 0,
+   "widest_frame": {
+    "frame": 5,
+    "separation_px": 93.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet never separate past one boot: at most 116 px"
+  },
+  "RUN": {
+   "frames": 8,
+   "foot_separation_px": [
+    55.0,
+    64.0,
+    84.0,
+    102.0,
+    105.0,
+    93.0,
+    73.0,
+    57.0
+   ],
+   "frames_where_the_far_leg_clears": 0,
+   "widest_frame": {
+    "frame": 5,
+    "separation_px": 105.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet never separate past one boot: at most 116 px"
+  },
+  "BLOCK": {
+   "frames": 4,
+   "foot_separation_px": [
+    75.0,
+    102.0,
+    112.0,
+    116.0
+   ],
+   "frames_where_the_far_leg_clears": 1,
+   "widest_frame": {
+    "frame": 4,
+    "separation_px": 116.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet separate past one boot in 1 of 4 frames"
+  },
+  "HIT": {
+   "frames": 3,
+   "foot_separation_px": [
+    14.0,
+    68.0,
+    9.0
+   ],
+   "frames_where_the_far_leg_clears": 0,
+   "widest_frame": {
+    "frame": 2,
+    "separation_px": 68.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet never separate past one boot: at most 116 px"
+  },
+  "ATTACK_1": {
+   "frames": 6,
+   "foot_separation_px": [
+    112.0,
+    99.0,
+    120.0,
+    158.0,
+    155.0,
+    153.0
+   ],
+   "frames_where_the_far_leg_clears": 4,
+   "widest_frame": {
+    "frame": 4,
+    "separation_px": 158.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet separate past one boot in 4 of 6 frames"
+  },
+  "ATTACK_2": {
+   "frames": 8,
+   "foot_separation_px": [
+    112.0,
+    101.0,
+    89.0,
+    118.0,
+    148.0,
+    160.0,
+    157.0,
+    153.0
+   ],
+   "frames_where_the_far_leg_clears": 5,
+   "widest_frame": {
+    "frame": 6,
+    "separation_px": 160.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet separate past one boot in 5 of 8 frames"
+  },
+  "SPECIAL_ATTACK": {
+   "frames": 10,
+   "foot_separation_px": [
+    109.0,
+    100.0,
+    92.0,
+    83.0,
+    103.0,
+    127.0,
+    148.0,
+    160.0,
+    152.0,
+    144.0
+   ],
+   "frames_where_the_far_leg_clears": 5,
+   "widest_frame": {
+    "frame": 8,
+    "separation_px": 160.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet separate past one boot in 5 of 10 frames"
+  },
+  "JUMP": {
+   "frames": 6,
+   "foot_separation_px": [
+    2.0,
+    13.0,
+    23.0,
+    56.0,
+    78.0,
+    88.0
+   ],
+   "frames_where_the_far_leg_clears": 0,
+   "widest_frame": {
+    "frame": 6,
+    "separation_px": 88.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet never separate past one boot: at most 116 px"
+  },
+  "FALL": {
+   "frames": 4,
+   "foot_separation_px": [
+    7.0,
+    55.0,
+    65.0,
+    9.0
+   ],
+   "frames_where_the_far_leg_clears": 0,
+   "widest_frame": {
+    "frame": 3,
+    "separation_px": 65.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet never separate past one boot: at most 116 px"
+  },
+  "GET_UP": {
+   "frames": 5,
+   "foot_separation_px": [
+    35.0,
+    0.0,
+    25.0,
+    48.0,
+    68.0
+   ],
+   "frames_where_the_far_leg_clears": 0,
+   "widest_frame": {
+    "frame": 5,
+    "separation_px": 68.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet never separate past one boot: at most 116 px"
+  },
+  "DEATH": {
+   "frames": 6,
+   "foot_separation_px": [
+    55.0,
+    37.0,
+    20.0,
+    1.0,
+    17.0,
+    35.0
+   ],
+   "frames_where_the_far_leg_clears": 0,
+   "widest_frame": {
+    "frame": 1,
+    "separation_px": 55.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet never separate past one boot: at most 116 px"
+  },
+  "VICTORY": {
+   "frames": 6,
+   "foot_separation_px": [
+    42.0,
+    71.0,
+    87.0,
+    97.0,
+    103.0,
+    107.0
+   ],
+   "frames_where_the_far_leg_clears": 0,
+   "widest_frame": {
+    "frame": 6,
+    "separation_px": 107.0
+   },
+   "far_arm_angles_differ_from_near": false,
+   "largest_arm_angle_difference_deg": 0.0,
+   "verdict_far_leg": "feet never separate past one boot: at most 116 px"
+  }
+ }
+}
