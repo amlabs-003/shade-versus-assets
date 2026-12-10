@@ -129,8 +129,21 @@ one and it passes the first and reports the second.
 | `weapon_gate` | weapon size and place | no | finds sheets since `d337d21e`, but nothing proves it rejects a bad one |
 | `pad_delivery` | the delivered margin | no | no pinned case |
 | `band_motion` | the row moving through its bands | no | no pinned case |
-| `build_anim_sheets` | content inside the top margin and the bottom canvas edge | yes: content inside both edges passes, content 2 px past the bottom edge refuses and names the row | the assembler's sole pin is still lowest-ink (see below) |
+| `build_anim_sheets` | content inside the top margin and the bottom canvas edge, and the figure layer pinned to the declared ground | yes: both edges, a weapon layer refused with exit 2, a figure layer pinned with `sole_pin_px` 0, JUMP excluded by name | the weapon layer's pose transform is not owned by this tool |
 | `weapon_mask_scale_check` | mask scale | one pinned case | bad case not yet built |
+
+### The assembler pins the figure layer, not the composite's lowest ink
+
+The assembler used to place every cell by the composite's lowest ink, which on 12 of 13 shadow_blade rows is the blade:
+WALK would have lifted the soles 153 px. The fix is not "find the real sole row" - it is that a weapon layer is never
+pinned to the ground at all. `--layer figure|weapon` is required with no default. A figure layer's crop is placed on
+`row_cell`'s declared ground, and the report carries `declared_ground_px`, `sole_pin_px` (what the pin moved the crop
+by) and `pin_excluded`. A weapon layer is refused with exit 2, naming the pose transform as the thing that places it and
+this tool as not owning it. JUMP and FALL are excluded by name in `PIN_EXCLUDED`, not by being lowest.
+
+Two numbers stay apart on purpose: the declared ground is the fact, the measured sole row is a measurement. A delta over
+tolerance is a defect in the drawing and is reported, never corrected by the pin - a pin that also corrected the drawing
+would hide the frames a gate should catch.
 
 ### head_box fires on part of what it is given
 

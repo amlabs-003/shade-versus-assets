@@ -60,6 +60,10 @@ GROUNDED_ANIMS = {"IDLE", "WALK", "RUN", "BLOCK", "HIT", "ATTACK_1", "ATTACK_2",
 CONTACT_RULES = {"FALL": "contact_onward", "JUMP": "both_ends"}
 CONTACT_TOL = 2   # px from the ground line at which a cell counts as touching it
 
+# Rows the sole pin does not touch, named rather than discovered. JUMP is airborne by requirement; FALL's lowest ink is
+# already above the baseline and it must not be pinned down. No row decides its own exclusion by being lowest.
+PIN_EXCLUDED = {"JUMP", "FALL"}
+
 
 def contact_rule(anim):
     """Which cells of this row's class must sit on the ground line, if any."""
@@ -255,6 +259,9 @@ def main():
     ap.add_argument("--frames-dir", help="directory of single-pose PNGs, sorted, composed into one sheet")
     ap.add_argument("--raw", action="append", default=[],
                     help="PATH:FRAMES, repeatable; several rows are concatenated in order")
+    ap.add_argument("--layer", required=True, choices=("figure", "weapon"),
+                    help="which layer of the composite this sheet is. Required with no default: a default would be "
+                         "wrong silently on half the rows, which is the same fault as reading the sole off the ink")
     ap.add_argument("--airborne", action="store_true")
     ap.add_argument("--tier", default="t1")
     ap.add_argument("--anchor", choices=("content", "sole"), default="content",
@@ -267,7 +274,19 @@ def main():
                          "weapon changes its reach frame to frame")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    if a.layer == "weapon":
+        # A weapon layer is never pinned to the ground. It is placed by the pose transform relative to the figure, and
+        # this tool does not own that transform - the frame lane applies it when it composes the row. Refusing here
+        # rather than assembling a weapon sheet at the baseline is the fix for the 153 px lift: the composite's lowest
+        # ink on 12 of 13 rows is the blade, so a pin here moves the soles off the ground.
+        sys.stderr.write(
+            "refusing to assemble a weapon layer: a weapon layer is placed by the pose transform relative to the "
+            "figure, and this tool does not own the transform (the frame lane applies it when it composes the row). "
+            "Pin the figure layer here and place the weapon layer there.\n")
+        raise SystemExit(2)
     airborne = airborne_for(a.anim, a.family, asked=a.airborne or None)
+    _cell = limb_spec.row_cell(a.family, a.anim, a.frames)
+    ground = _cell["ground"]
 
     rows = []
     for spec in (a.raw or []):
@@ -398,19 +417,22 @@ def main():
         w = max(1, int(round(sub.width * scale)))
         h = max(1, int(round(sub.height * scale)))
         sub = sub.resize((w, h), Image.LANCZOS)
-        bottom = BASELINE - (int(round((max_bottom - c["y1"]) * scale)) if airborne else 0)
-        if airborne and rule == "contact_onward":
+        bottom = ground - (int(round((max_bottom - c["y1"]) * scale)) if airborne else 0)
+        if (a.anim or "").upper() in PIN_EXCLUDED:
+            # excluded by name: placed as drawn, and the offset the pin would have applied is reported as 0
+            pass
+        elif airborne and rule == "contact_onward":
             # before contact the cell keeps the height it was drawn at, relative to the row's lowest
             # cell; from the first cell that reaches the ground line onward the sole is pinned to it
             if not contact and bottom >= BASELINE - CONTACT_TOL:
                 contact, contact_frame = True, i + 1
             if contact:
-                bottom = BASELINE
+                bottom = ground
         elif airborne and rule == "both_ends":
             # a jump starts and ends on the ground and is free in between: pin the two ends and leave
             # every cell between them exactly as drawn, which keeps the lift
             if i == 0 or i == last_i:
-                bottom = BASELINE
+                bottom = ground
         if a.anchor == "sole":
             # Where the feet are, in the crop the paste uses. The band is the deepest 5 percent of the
             # content height, measured on the alpha the paste carries, so it survives the resize.
@@ -460,7 +482,15 @@ def main():
                        "dropped_fragments": c["dropped"], "anchor": a.anchor,
                        "sole_anchor_px": (round(_ax, 1) if a.anchor == "sole" else None),
                        "sole_anchor_2pct_px": (round(_ax2, 1) if a.anchor == "sole" else None),
-                       "sole_anchor_delta_px": (round(_ax2 - _ax, 1) if a.anchor == "sole" else None)})
+                       "sole_anchor_delta_px": (round(_ax2 - _ax, 1) if a.anchor == "sole" else None),
+                       # Two numbers, kept apart on purpose. The declared ground is the fact the layer is pinned to;
+                       # sole_pin_px is what the pin moved the crop by. The measured sole row of the drawing is the
+                       # third and it is reported, never corrected: a delta over tolerance is a defect in the drawing
+                       # and belongs to whoever drew it, not to the assembler.
+                       "layer": a.layer,
+                       "declared_ground_px": ground,
+                       "sole_pin_px": int(bottom - ground),
+                       "pin_excluded": (a.anim or "").upper() in PIN_EXCLUDED})
 
     anim_dir = os.path.join(N, "anim", a.family)
     out = os.path.join(anim_dir, f"anim_{a.family}_{a.anim}_{a.frames}x1024_v01.png")

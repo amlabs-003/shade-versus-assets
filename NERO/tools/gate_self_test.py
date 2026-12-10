@@ -139,6 +139,31 @@ def main():
     cases.append(("edges", "content 2 px past the bottom edge", "refuses and names the row",
                   msg is not None and str(past) in msg, (msg or "no refusal")[:60]))
 
+    # The assembler must know which layer it is assembling. A weapon layer is placed by the pose transform and must be
+    # refused with a non-zero exit; a figure layer is pinned to the declared ground, and JUMP and FALL are excluded by
+    # name. Both are cheap to prove from a synthetic figure, so they are proved rather than assumed.
+    import subprocess
+    fig = os.path.join(OUT, "synth_figure.png")
+    arr = np.zeros((1024, 1024, 4), np.uint8)
+    arr[200:968, 470:560] = (200, 200, 200, 255)
+    Image.fromarray(arr).save(fig)
+
+    def assemble(anim, layer):
+        cmd = [sys.executable, os.path.join(N, "tools", "build_anim_sheets.py"), "--family", "shadow_blade",
+               "--anim", anim, "--frames", "1", "--raw", fig + ":1", "--layer", layer, "--dry-run"]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        return r.returncode, (r.stdout + r.stderr)
+
+    rc, out = assemble("WALK", "weapon")
+    cases.append(("assembler", "weapon layer handed to it", "refuses, exit 2", rc == 2 and "pose transform" in out,
+                  "exit %d" % rc))
+    rc, out = assemble("WALK", "figure")
+    cases.append(("assembler", "figure layer, grounded row", "pinned, sole_pin_px 0",
+                  rc == 0 and '"sole_pin_px": 0' in out, "exit %d" % rc))
+    rc, out = assemble("JUMP", "figure")
+    cases.append(("assembler", "figure layer, JUMP", "excluded by name",
+                  rc == 0 and '"pin_excluded": true' in out, "exit %d" % rc))
+
     bad = 0
     for gate, what, expect, ok, got in cases:
         print("%-11s %-32s %-28s %s  (got %s)" % (gate, what, expect, "PASS" if ok else "FAIL", got))
