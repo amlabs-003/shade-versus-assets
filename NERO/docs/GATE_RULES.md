@@ -1415,3 +1415,29 @@ The rule this adds to the ones above it: a comparison that reads its two sides u
 its own asymmetry. Ink means alpha >= ALPHA_INK on every side of every comparison, or the number is not about the
 drawing. And a ceiling built out of one side of a comparison is re-derived whenever that side changes: keeping the old
 ceiling against a new rebuild would be a second asymmetry wearing the first one's fix.
+
+## The reproduction measure's two edges, recorded in the tree rather than in a message, 2026-12-10 09:47
+
+The measure now reads ink at alpha >= ALPHA_INK on every side of every comparison - the row, the rebuild and the ceiling -
+and all 78 ceilings were re-derived from it. Every one moved: 70 up and 8 down, largest rise +0.0237 on shadow_blade BLOCK,
+which is the row with the most soft edge per unit ink, smallest change -0.0015 on twin_fangs DEATH left. The sweep is 78
+rows, 78 pass, gaps -0.0010 to +0.0004.
+
+Two edges of this instrument belong written down, because the next person will otherwise assume it is stronger than it is.
+
+- **One row sits 1.02 thousandths under its ceiling.** shadow_blade IDLE reads 0.9206 against a ceiling of 0.9206 - the gap
+  is -0.0010, the only row outside a thousandth of its own ceiling. It passes on the 0.005 margin with five times the room.
+  Nothing is widened for it and this file must not be read as saying the tree is all-within-a-thousandth, because it is not.
+  It is not being chased: the threshold fix was a rule and code disagreeing about what ink means, which is a correctness
+  question about the instrument, while this is one row sitting marginally less tight inside a margin that already has room.
+  If a row fails outright that changes, and the negative tests are what would say so.
+
+- **Half a percent of scale is below this measure's resolution on a soft edge.** On shadow_blade DEATH the correct row reads
+  0.9544 against a ceiling of 0.9549, and the same row rebuilt with its scale 0.5 percent too large reads **0.9579** - above
+  the correct value and above the ceiling, so it passes inside the margin. At 1 percent too large it reads 0.9432 and
+  fails. A wrong scale can read better than the right one on a soft-edged mask, which is the same shape as the offset search
+  that once beat the ceiling: the measure cannot be trusted to catch a sub-percent scale error, and it is not asked to.
+
+The negatives, re-run on this tree: shadow_blade DEATH correct 0.9544 pass, wrong hand's carry 0.0420 fail, grip 3 px off
+0.7953 fail, scale 1 percent off 0.9432 fail. doom_axe IDLE correct 0.9619 pass, carry 0.0613 fail, grip 3 px 0.8844 fail,
+scale 1 percent 0.9101 fail.
