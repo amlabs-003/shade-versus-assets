@@ -1,0 +1,152 @@
+# Muse video route: how the motion clips were made, and what they cost
+
+Written on 2026-12-10 by the lane that made the two rejected passes, for whoever picks this up next.
+The motion spec itself is `MOTION_CLIP_PROMPTS.md` in this folder. This file is the route: the thread, the
+steps, the byte pull, the references, the timings, and the failures.
+
+## Read this before rendering anything
+
+- **Nothing renders until the free weekly allowance resets on 2026-12-16 at 22:41 EET.** At close it stood
+  at 98 per cent used. Additional tokens were untouched at 15 per cent used, 852M left. Those are his, and
+  not one is spent without his word.
+- **Both passes made on 2026-12-10 were rejected** at 02:26: "ولا واحده فيهم صح", neither one of them is
+  right. The motion spec is now the reference clip he sent, not the 02:13 ask.
+- **The fan whirl is withdrawn**, at 02:35: "لا هي دي بس الحركه", no, it is only this motion. It is not
+  deferred. See the section at the end.
+
+## The thread
+
+- `https://muse.ai/thread/efda4daa-95cd-4232-a3d7-d6f5b0bdfb6c`, page title "Chat — Muse". The approved
+  v3 clip, `nero-twinblade-swing-v3-5s.mp4`, was made there, and both rejected passes were made in the
+  same thread. That continuity is what carried the character sheet, the twinblade and the grey background
+  without a new attachment.
+- Token balance lives in a side chat reached by clicking "Check Muse token balance" in the left rail:
+  `https://muse.ai/thread/a8ae687f-dc29-4c9c-9bf4-915e789792a0`. It answers in one line, free weekly
+  percentage used and additional tokens used and remaining.
+- Muse reports its own frame checks in the assistant message that carries the clip, and it names the
+  defects it knows about: armour missing, blades reading as axes, chain leaving the frame, and the token
+  cost of that render. Read that message before judging the clip. It is faster than finding the same
+  faults in the frames, and it is usually right.
+
+## Making one clip: the steps that worked
+
+1. Acquire the browser lease directly on the thread URL, so the page opens with the thread already
+   mounted. `config-h` was the signed-in config every time.
+2. Wait for the composer. It is a plain `<textarea>` at the bottom of the thread. **Do not fill in the
+   first second after load**: a fill that lands before the app finishes mounting is silently discarded,
+   and a discarded send reads exactly like a refusal. `generation_routes.md`, section "A dropped submit is
+   not a refusal", has the three readings that tell them apart.
+3. Write the prompt to a file, then fill the textarea with `form-input --mode=value --value-file`. Then
+   click the textarea, then send with `form-input --mode=keystrokes --value $'\n'`. A 1,726-character
+   prompt went in this way in one call, and the same shape worked for the 1,837-character pass 2 prompt.
+4. Read the composer back. A value length of 0 means it sent. Then poll the thread log,
+   `document.querySelector('[role=log]').innerText`, for the status strings; the ones seen were "Reading
+   frame images", "Generating", "Checking final frames" and "Rendering". Poll every 25 to 30 seconds. A
+   poll loop at 5 to 18 second spacing burned two bash calls on timeouts and told us nothing extra.
+5. There is no mode switch to set. Nothing in the composer was toggled per render. A prompt that asks for
+   a clip in words is what produced a video.
+
+## What comes back
+
+- 720x1280, 24 fps, 192 frames, 8.000 s, h264, and **no audio stream at all**. Muse strips audio; its own
+  message on an earlier pass said "audio stripped".
+- **Aspect is not guaranteed.** An earlier pass asked for vertical 9:16 and came back 960x960. Check every
+  clip with ffprobe before believing the prompt was obeyed.
+- Each 8-second render cost 2 to 3 percentage points of the free weekly limit by Muse's own accounting:
+  58 per cent to 61 per cent for the first pass, 96 per cent to 98 per cent for the second.
+
+## Pulling the finished bytes out of the page
+
+The clip is a `<video>` inside `[data-hatch-video-wrapper]`, and `data-hatch-video-src` on that wrapper is
+a `blob:` URL. Screen recording is never the route: it re-encodes, and the page's inline render is not the
+delivered file.
+
+In `execute-js`:
+
+1. Collect the wrappers and pick the new one: filter on the video duration being about 8 seconds
+   (`Math.abs(v.duration - 8) < 0.6`) and take `.pop()`, because older clips from earlier turns are still
+   in the thread and would otherwise be picked first.
+2. `fetch` the blob URL, read it through `FileReader` as a data URL, and keep the base64 payload in a page
+   global (`window.__b64`). The call returns the base64 length and the blob size, which is the first check
+   that the bytes are real.
+3. Slice the payload out in 400,000-character chunks with further `execute-js` calls and decode outside
+   the page. A 2.47 MB clip is about 3.3 million base64 characters, so it is nine chunks.
+4. Verify before use: `ffprobe` on the decoded file. Pass 1 came out 2,469,958 bytes, 192 frames, 24 fps,
+   720x1280.
+
+## The references the character is held by
+
+- Character: `NERO/reference/character/canonical_base_form.png`. It is the only canonical character image,
+  a cutout of head, hair, both pauldrons and upper chest, cut from the approved war_hammer master. Attach
+  this file, never a showcase render and never a master with a weapon in it. `NERO/reference/README.md`
+  explains why in full.
+- Weapon: `NERO/reference/weapons/w_twinblade_chained_blades.jpg` is the primary; `w_twinblade_ring_blade.jpg`
+  is for chain and ring construction only.
+- **Neither pass attached anything.** The prompt said "Same character, same sheet as the last clips" and
+  the thread carried it. That held in pass 1, which kept the armour, the khopesh on short grips and the
+  side view. It did not hold in pass 2, which lost the arm armour and turned the blades into crescent axes
+  on long hafts. Thread continuity is a convenience, not a lock: check the character on the frames every
+  time.
+
+## The timing he asked for
+
+**The 02:13 ask, withdrawn at 02:35.** Eight seconds, one continuous action, two beats: the chain whirled
+like a fan from 0 to 4.5 seconds, and the strike that reaches distance from 4.5 to 8 seconds, with the chain
+paid out to a stone pillar beyond arm's length and then pulled back to the start pose.
+
+**The 02:31 reference clip, which is the spec now.** `NERO/reference/motion/video-9bc88b86.mp4`, his own
+footage, sent on WhatsApp (message `wamid.HBgMMjAxMDMyNjUzMDkzFQIAEhggQUMwMEIxNzUzRTYzMDE0QzM3NDE1RjRDRTkyNEIzQjcA`).
+1280x576, 3.5216 s of video in 169 frames at 47.99 fps, with an AAC track that is digital silence at -91 dB
+running to 3.88 s. Six beats:
+
+| beat | time | what the body does |
+| --- | --- | --- |
+| 1 load | 0.00 to 0.75 | crouches onto the back leg, hips turned away, chain trailing slack |
+| 2 drive | 0.75 to 1.25 | rises off the back leg, steps forward, hips lead, weapon begins to extend |
+| 3 lunge and strike | 1.25 to 1.50 | long forward travel, body dropping low, weapon fully extended, chain taut at the peak |
+| 4 arrival, low | 1.50 to 2.00 | weight low over the front foot at the far end, chain still out, stays low |
+| 5 rise | 2.00 to 2.75 | rises out of the lunge while the weapon swings back on the horizontal arc |
+| 6 guard | 2.75 to 3.52 | standing, weapon gathered in, facing the way he struck, in a different place from where it began |
+
+The per-beat prompt text and the assembled prompt are in `MOTION_CLIP_PROMPTS.md`. Do not retype them from
+this file.
+
+## What makes a fan read as a fan
+
+Kept because it cost a pass to learn, and it stays true even though the beat is withdrawn.
+
+- **A ring seen from the side is a sweep. A ring tilted toward the camera reads as a fan.** The words that
+  carried it were "tilted toward the camera", "one wide ellipse around his body", "like a fan seen almost
+  face on", plus the negative "not a flat line crossing the frame". Without them the model whirls a
+  horizontal ring and the shot reads as arcs crossing the frame.
+- **The camera sentence fights the ring sentence.** "Side view held" is what kept the character on model in
+  pass 1, and it is also what flattened the ring. Pass 1 kept the character and lost the fan; pass 2 bought
+  the fan and lost the character. If a fan is ever asked for again, the framing has to be settled before
+  the prompt is written, not inside it.
+- **Both blades have to stay legible at opposite ends of the ring**, and the ring has to stay inside the
+  frame. In pass 1 the chain ran off both edges and the blades were mostly hidden or blurred; that is half
+  of why it read as sweeping arcs rather than a disc.
+
+## The failures, so they are not repeated
+
+1. **Pass 1, the fan does not read.** The ring was horizontal and seen from the side; the chain ran off both
+   frame edges; the blades were not legible; and the pull-back never happened, so the clip ended with three
+   blades, two in his hands and one left in the pillar. Cost: 58 to 61 per cent of the free weekly limit.
+2. **Pass 2, the fan reads and the character does not.** The ring read as an ellipse around him for about
+   three seconds. But the upper arms came back bare instead of armoured, the blades became crescent axes on
+   long hafts, the ring was cut by the frame edges, and the pull-back was still missing. Cost: 96 to 98 per
+   cent. Nothing in the prompt had changed except the beat-one sentences.
+3. **Both were rejected at 02:26.** The frames of both are committed under `NERO/reference/motion/` as the
+   evidence for every line of the current spec.
+4. **The shared root cause, and the one lesson worth carrying:** both prompts described an effect on a body
+   and never described weight, stance or travel. What came back twice was a statue with a moving prop. A
+   prompt that names a chain doing something is not a prompt that moves a character, and no amount of
+   detail about the chain fixes that. The spec now describes the body first and the weapon second.
+5. **The allowance went with them.** Two renders took the free weekly limit from 58 per cent to 98 per cent.
+   Nothing was ever generated on the paid tokens.
+
+## Reading these files from a script
+
+`raw.githubusercontent.com/<owner>/<repo>/main/<path>` is cached and can lag the branch by minutes; pin the
+commit hash when checking whether a commit landed, or read `git/ref/heads/main` and the commit's parents
+from the API. The measurement behind that warning is recorded in `NERO/reference/motion/README.md`.
