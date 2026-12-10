@@ -22,6 +22,24 @@ the object stops a measurement lying. Tonight needed both, and provenance is the
 places out of nine.
 
 
+### The gold sentence came back twice more, and the second time it was a colour
+
+The gold sentence was one family's sentence pasted across eight, and the weapon negatives caught it. It came back as the
+2.88x spread, which was a ruler measuring nothing. It came back a third time as violet: six families ask for violet in
+their top tier and five of them forbid violet in their own negatives. Nobody pasted a sentence this time; the ladder's
+top finish was written once and carried down every family, and each family's negatives were written separately and never
+read against it.
+
+The lesson is not "check for violet". It is that a finish, a light or a colour spreads across families more easily than a
+sentence does, because a sentence has to be typed and a colour only has to be repeated. A shared finish is a family claim
+wearing a set-wide coat, and it is invisible until something reads the ladder against each family's own negatives.
+
+What each family's answer turned out to be was decided by that family's block and not by the pattern: shadow_blade,
+war_hammer, doom_axe, war_claws and twinblade all bar violet in their own colour lines and lost it, and twinblade's block
+had already decided the case in its own words a day earlier. One ruling across six families would have been the gold
+sentence a fourth time, in the shape of a fix.
+
+
 ### The other half of the instrument lesson: too strict is also wrong
 
 An instrument can be wrong by being too loose or too strict, and only a measurement of the instrument itself

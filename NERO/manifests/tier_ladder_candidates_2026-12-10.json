@@ -1,7 +1,7 @@
 {
  "_what": "Main's question of 2026-12-10: which of the eight family candidates are finish and light, and which are ornaments. Rule applied: shape is identity, finish and light are the ladder.",
- "rule": "A part's absence changes what the weapon is: identity. A part's absence changes only how the weapon is lit or finished: the ladder. A third kind exists and the rule does not name it: a part whose absence changes neither what the weapon is nor how it is lit, which is an ornament.",
- "answer": "None of the eight is finish or light. All eight are ornaments, so under the new rule not one of them moves. What moves in every family is its finish and its light, which the tier lines already carry.",
+ "rule": "Identity is what makes the weapon that weapon. The ladder is finish, light and ornament. An ornament whose absence changes neither what the weapon is nor how it is lit still belongs on the ladder, because a tier difference has to be seen at a glance and a ladder that differs only in light is a ladder you have to look twice at. An ornament move is a judgement call rather than a rule, and the brief's own text wins where it names one. Main's ruling of 2026-12-10.",
+ "answer": "The eight-family list stands as written: every one of the eight candidates is an ornament and every one of them may move. What the rule points at first in each family is still its finish and its light, and those are the cheaper deltas.",
  "families": {
   "shadow_blade": {
    "candidate": "small diamond where the fuller ends near the point",
@@ -45,5 +45,5 @@
    "finish_and_light_the_rule_points_at": "the blue-white inner edge and the blue light in each star head"
   }
  },
- "consequence": "The library needs a third word or a decision. If only finish and light may move, then the void_spear ravens and the flame coil are not ladder parts by this rule, and the spear's tiers differ by light alone. If ornaments may also move, the rule needs to say so, and the eight above become available."
+ "consequence": "Closed: ornaments move. Nothing on this list is blocked by the rule."
 }

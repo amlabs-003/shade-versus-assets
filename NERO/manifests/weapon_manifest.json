@@ -259,7 +259,7 @@
     },
     {
      "tier": 3,
-     "summary": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge, violet mist",
+     "summary": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge",
      "path": "weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -578,7 +578,7 @@
    "tiers": [
     {
      "tier": 1,
-     "summary": "simple forged pair, plain matte finish on both blades, plain grips",
+     "summary": "simple forged pair, plain matte finish on both blades",
      "path": "weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -2166,7 +2166,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel head with gold band, glowing red cracks, spiked reverse, violet embers",
+     "summary": "black steel head with gold band, glowing red cracks, spiked reverse",
      "path": "weapons/war_hammer/t3/weapon_war_hammer_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -2629,7 +2629,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel crescent with gold-etched cheek, glowing red edge, violet embers",
+     "summary": "black steel crescent with gold-etched cheek, glowing red edge",
      "path": "weapons/doom_axe/t3/weapon_doom_axe_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3078,7 +3078,7 @@
     },
     {
      "tier": 3,
-     "summary": "black crystal blades with gold-etched bases, red edges, violet joint light",
+     "summary": "black crystal blades with gold-etched bases, red edges",
      "path": "weapons/war_claws/t3/weapon_war_claws_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3461,7 +3461,7 @@
     },
     {
      "tier": 2,
-     "summary": "gold fracture lines on both blades, reinforced grip collars, violet light at the chain's anchor rings",
+     "summary": "gold fracture lines on both blades, reinforced grip collars",
      "path": "weapons/twinblade/t2/weapon_twinblade_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3521,7 +3521,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel blades with gold-etched fullers, ornate grip collars, red edges, violet mist along the chain",
+     "summary": "black steel blades with gold-etched fullers, ornate grip collars, red edges",
      "path": "weapons/twinblade/t3/weapon_twinblade_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {

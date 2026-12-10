@@ -53,7 +53,7 @@ frames, no off-canvas weapon or effect.
 | `DEATH` | stagger, the Shadow Blade dropping from the grip, then collapse onto the side |
 | `VICTORY` | confident low guard, blade presented across the body |
 
-Tiers: T1 simple forged construction, matte dark steel, plain iron fittings; T2 fuller groove, gold fracture lines on the steel, longer crossguard with a ward spike; T3 layered black steel, gold-etched fuller, severe ornate guard, red glowing edge, violet mist.
+Tiers: T1 simple forged construction, matte dark steel, plain iron fittings; T2 fuller groove, gold fracture lines on the steel, longer crossguard with a ward spike; T3 layered black steel, gold-etched fuller, severe ornate guard, red glowing edge.
 
 Identity set, constant in every tier: broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape; two long horns sweeping along the hilt rod and curving inward over it; crest of shorter curved spikes between the horns, uneven in length and spacing; red cross-shaped burst at the guard centre; long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial; straight black blade with no teeth, narrowing to a point; small diamond where the fuller ends near the point.
 
@@ -82,7 +82,7 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 | `DEATH` | stagger, the Twin Fangs blades dropping from the grip, then collapse onto the side |
 | `VICTORY` | both daggers displayed, one high one low |
 
-Tiers: T1 simple forged pair, plain matte finish on both blades, plain grips; T2 gold fracture lines along both blades, the red edge glow deepened to a hot crimson; T3 black flame blade with gold-etched spines, violet thread grips, bright red edges.
+Tiers: T1 simple forged pair, plain matte finish on both blades; T2 gold fracture lines along both blades, the red edge glow deepened to a hot crimson; T3 black flame blade with gold-etched spines, violet thread grips, bright red edges.
 
 Identity set, constant in every tier: two matched daggers, the second turned half a way round; S-shaped double-curved blade in the family's flame silhouette; a few small flame tongues standing off the blade edge and off its point, continuous with the blade; round gold boss at the blade base holding one large swirled blue cabochon; flared gold guard curl and one small gold spur at the blade base; crescent-curved gold filigree handle with small blue enamel inlays of varying size; gold beast or bird head with a small crest and one blue eye at the handle end.
 
@@ -167,7 +167,7 @@ Effects: `soul_reaper_trail`, `soul_reaper_charge`, `soul_reaper_arc`, `soul_rea
 | `DEATH` | stagger back, the War Hammer swinging loose, then collapse with it falling across the body |
 | `VICTORY` | grounded two-handed display, head down |
 
-Tiers: T1 plain iron head with chipped edges, plain dark haft; T2 banded iron head, a glowing orange-red fissure across the face, dull red heat in the cracks; T3 black steel head with gold band, glowing red cracks, spiked reverse, violet embers.
+Tiers: T1 plain iron head with chipped edges, plain dark haft; T2 banded iron head, a glowing orange-red fissure across the face, dull red heat in the cracks; T3 black steel head with gold band, glowing red cracks, spiked reverse.
 
 Identity set, constant in every tier: heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal; stacked angular armoured cap carrying four spikes at the outer end; carved relief centre block over a glowing red-orange panel with one small spike on top; large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face; haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip; lower shaft in a dark diamond lattice with thin red lines; faceted pommel with small spikes and one large arrowhead point.
 
@@ -195,7 +195,7 @@ Effects: `war_hammer_charge`, `war_hammer_swing_trail`, `war_hammer_impact`, `wa
 | `DEATH` | stagger back, the Doom Axe swinging loose, then collapse with it falling across the body |
 | `VICTORY` | full axe displayed, haft across the body |
 
-Tiers: T1 plain iron head, rough ground edge, plain dark haft; T2 reinforced cheek, gold fracture lines on the crescent, dull red heat; T3 black steel crescent with gold-etched cheek, glowing red edge, violet embers.
+Tiers: T1 plain iron head, rough ground edge, plain dark haft; T2 reinforced cheek, gold fracture lines on the crescent, dull red heat; T3 black steel crescent with gold-etched cheek, glowing red edge.
 
 Identity set, constant in every tier: very large deep blue crescent opening to the right, pale blue scrollwork inside; glowing cream-white-cyan band along the whole outer arc; one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame; winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch; pointed back wing carrying a pedestal with one skull and one spiked finial; one continuous teal flame plume off the back wing, with no free-floating wisp; spiked collar boss holding a second skull below the head; long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half; winged butt cap holding one diamond-shaped bright cyan gem pointing down.
 
@@ -223,7 +223,7 @@ Effects: `doom_axe_trail`, `doom_axe_charge`, `doom_axe_impact`, `doom_axe_cleav
 | `DEATH` | stagger, arms falling open, then collapse onto the side with the claws splayed |
 | `VICTORY` | both claws shown with natural hands |
 
-Tiers: T1 four plain curved claws per assembly, strapped leather and iron brace; T2 gold fracture lines on the braces; T3 black crystal blades with gold-etched bases, red edges, violet joint light.
+Tiers: T1 four plain curved claws per assembly, strapped leather and iron brace; T2 gold fracture lines on the braces; T3 black crystal blades with gold-etched bases, red edges.
 
 Identity set, constant in every tier: one armoured forearm gauntlet from elbow to a closed knuckled hand; dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams; two curved horns at the elbow end, the taller one at the upper right; four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down; the right claw hooked like a thumb, curving up and inward.
 
@@ -251,7 +251,7 @@ Effects: `war_claws_left_trail`, `war_claws_right_trail`, `war_claws_cross_slash
 | `DEATH` | stagger, the Twinblade blades dropping from the grip, then collapse onto the side |
 | `VICTORY` | both blades and the chain displayed |
 
-Tiers: T1 two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin red edge lines; T2 gold fracture lines on both blades, reinforced grip collars, violet light at the chain's anchor rings; T3 black steel blades with gold-etched fullers, ornate grip collars, red edges, violet mist along the chain.
+Tiers: T1 two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin red edge lines; T2 gold fracture lines on both blades, reinforced grip collars; T3 black steel blades with gold-etched fullers, ornate grip collars, red edges.
 
 Identity set, constant in every tier: two black crescent kama blades with a bright blue-white inner edge; hooked rear spur on each blade; faint blue floral engraving on each upper flat; short grip of lilac cord wrapped over a dark core on each blade; spiked star head end weights with blue tassels; dark link chains between them.
 

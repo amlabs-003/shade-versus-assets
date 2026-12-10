@@ -303,7 +303,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "simple forged construction, matte dark steel, plain iron fittings", "grip_anchor_px": [300, 760]},
             2: {"summary": "fuller groove, gold fracture lines on the steel, longer crossguard with a ward spike", "grip_anchor_px": [300, 760]},
-            3: {"summary": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge, violet mist", "grip_anchor_px": [300, 760]},
+            3: {"summary": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge", "grip_anchor_px": [300, 760]},
         },
     },
     {
@@ -324,7 +324,7 @@ WEAPONS = [
         },
         "effects": ["twin_fangs_left_trail", "twin_fangs_right_trail", "twin_fangs_cross_slash", "twin_fangs_special_burst", "twin_fangs_block"],
         "tiers": {
-            1: {"summary": "simple forged pair, plain matte finish on both blades, plain grips", "grip_anchor_px": [330, 700]},
+            1: {"summary": "simple forged pair, plain matte finish on both blades", "grip_anchor_px": [330, 700]},
             2: {"summary": "gold fracture lines along both blades, the red edge glow deepened to a hot crimson", "grip_anchor_px": [330, 700]},
             3: {"summary": "black flame blade with gold-etched spines, violet thread grips, bright red edges", "grip_anchor_px": [330, 700]},
         },
@@ -395,7 +395,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "plain iron head with chipped edges, plain dark haft", "grip_anchor_px": [380, 700]},
             2: {"summary": "banded iron head, a glowing orange-red fissure across the face, dull red heat in the cracks", "grip_anchor_px": [380, 700]},
-            3: {"summary": "black steel head with gold band, glowing red cracks, spiked reverse, violet embers", "grip_anchor_px": [380, 700]},
+            3: {"summary": "black steel head with gold band, glowing red cracks, spiked reverse", "grip_anchor_px": [380, 700]},
         },
     },
     {
@@ -418,7 +418,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "plain iron head, rough ground edge, plain dark haft", "grip_anchor_px": [380, 690]},
             2: {"summary": "reinforced cheek, gold fracture lines on the crescent, dull red heat", "grip_anchor_px": [380, 690]},
-            3: {"summary": "black steel crescent with gold-etched cheek, glowing red edge, violet embers", "grip_anchor_px": [380, 690]},
+            3: {"summary": "black steel crescent with gold-etched cheek, glowing red edge", "grip_anchor_px": [380, 690]},
         },
     },
     {
@@ -441,7 +441,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "four plain curved claws per assembly, strapped leather and iron brace", "grip_anchor_px": [330, 620]},
             2: {"summary": "gold fracture lines on the braces", "grip_anchor_px": [330, 620]},
-            3: {"summary": "black crystal blades with gold-etched bases, red edges, violet joint light", "grip_anchor_px": [330, 620]},
+            3: {"summary": "black crystal blades with gold-etched bases, red edges", "grip_anchor_px": [330, 620]},
         },
     },
     {
@@ -463,8 +463,8 @@ WEAPONS = [
         "effects": ["twinblade_spin_trail", "twinblade_end_trails", "twinblade_charge", "twinblade_impact", "twinblade_special_burst", "twinblade_block"],
         "tiers": {
             1: {"summary": "two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin red edge lines", "grip_anchor_px": [512, 640]},
-            2: {"summary": "gold fracture lines on both blades, reinforced grip collars, violet light at the chain's anchor rings", "grip_anchor_px": [512, 640]},
-            3: {"summary": "black steel blades with gold-etched fullers, ornate grip collars, red edges, violet mist along the chain", "grip_anchor_px": [512, 640]},
+            2: {"summary": "gold fracture lines on both blades, reinforced grip collars", "grip_anchor_px": [512, 640]},
+            3: {"summary": "black steel blades with gold-etched fullers, ornate grip collars, red edges", "grip_anchor_px": [512, 640]},
         },
     },
 ]

@@ -30,47 +30,48 @@
   "_what": "Tier lines that ask for something the family's own negative forbids, found by reading every negative whole and matching on the objects and kinds it names. Each is a decision, not a verdict on a sprite.",
   "_why_now": "The old check read a negative only when its first five words carried a material, then skipped any negative opening with a shape or absence word. twin_fangs tier 1's 'plain grips' against 'an unadorned gold handle' was never read at all: conservative meant silent.",
   "shadow_blade::t3": {
-   "status": "open, awaiting main's ruling",
+   "status": "resolved: the tier line loses the violet",
    "tier_line": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge, violet mist",
    "negative": "violet, purple or teal light",
-   "question": "Tier 3 asks for violet mist; the family's negatives forbid violet light. Is the violet mist the ladder's finish, in which case the negative narrows to a light source, or does tier 3 lose the violet?"
+   "decision": "NERO/docs/weapon_blocks/shadow_blade.md, colour line: \"red as the only glow ... No gold, no violet or purple light, no teal\". The block bars violet, so the block wins and tier 3 now reads 'layered black steel, gold-etched fuller, severe ornate guard, red glowing edge'. The block's charcoal-violet steel and violet-grey highlights are surface colour and stay: what went is the mist, which is light."
   },
   "twin_fangs::t1": {
-   "status": "open, awaiting main's ruling, and it blocks the fangs' tier 1",
+   "status": "resolved: the tier line loses 'plain grips'",
    "tier_line": "simple forged pair, plain matte finish on both blades, plain grips",
    "negative": "an unadorned gold handle",
-   "question": "The identity set carries a crescent-curved gold filigree handle with blue enamel inlays at every tier, and the negative forbids an unadorned gold handle. So a plain grip cannot be drawn at tier 1 without breaking one of the two. Either the tier line says what the grip is at tier 1, or the identity set is wrong about the handle, or the negative narrows to the handle's inlay."
+   "decision": "main's ruling: the handle is identity and identity wins. Tier 1 now reads 'simple forged pair, plain matte finish on both blades', and the crescent gold filigree handle with blue enamel inlays stands at every tier. The tier 1 delta is therefore light alone, which the shape-and-light rule allows but is thin; recorded as thin rather than repaired by inventing an ornament move, and the guard curl starting at tier 2 is a question for the user."
   },
   "war_hammer::t3": {
-   "status": "open, awaiting main's ruling",
+   "status": "resolved: the tier line loses the violet",
    "tier_line": "black steel head with gold band, glowing red cracks, spiked reverse, violet embers",
    "negative": "violet or teal light",
-   "question": "Tier 3 asks for violet embers against a negative forbidding violet light. Same shape as shadow_blade: is the violet the ladder's finish or is it barred?"
+   "decision": "NERO/docs/weapon_blocks/war_hammer.md, colour line: \"red as the only glow ... No gold, no violet, no teal\". Tier 3 now reads 'black steel head with gold band, glowing red cracks, spiked reverse'."
   },
   "doom_axe::t3": {
-   "status": "open, awaiting main's ruling",
+   "status": "resolved: the tier line loses the violet",
    "tier_line": "black steel crescent with gold-etched cheek, glowing red edge, violet embers",
    "negative": "red or violet glow",
-   "question": "Tier 3 asks for violet embers against a negative forbidding red or violet glow, on a family whose own light is teal-cyan. The embers are neither the family's light nor its ladder."
+   "decision": "NERO/docs/weapon_blocks/doom_axe.md, colour line: \"deep blue and teal-cyan ... No gold, no red, no violet\". Tier 3 now reads 'black steel crescent with gold-etched cheek, glowing red edge'. The red edge on the same line is a second question the same block raises and it is not touched here."
   },
   "war_claws::t3": {
-   "status": "open, awaiting main's ruling",
+   "status": "resolved: the tier line loses the violet",
    "tier_line": "black crystal blades with gold-etched bases, red edges, violet joint light",
    "negative": "red or violet light",
-   "question": "Tier 3 asks for violet joint light against a negative forbidding red or violet light, on a family whose own light is cyan to teal."
+   "decision": "NERO/docs/weapon_blocks/war_claws.md, colour line: \"cyan to teal glow in the seams ... No gold, no red, no violet\". Tier 3 now reads 'black crystal blades with gold-etched bases, red edges'. The red edges on the same line are the same second question as doom_axe's."
   },
   "twinblade::t2": {
-   "status": "open, awaiting main's ruling",
+   "status": "resolved: the tier line loses the violet",
    "tier_line": "gold fracture lines on both blades, reinforced grip collars, violet light at the chain's anchor rings",
    "negative": "red or violet glow",
-   "question": "The family's own glow line says no violet and no red anywhere on the weapon, and its negatives forbid red or violet glow; tier 2 asks for violet light at the chain's anchor rings."
+   "decision": "NERO/docs/weapon_blocks/twinblade.md already decided this case in its own words: 'the positive clause asked for purple-wrapped grips over a violet-blue core while the negative list forbids red or violet glow ... there is no violet on the weapon at all. The negative line was right and the positive clause was wrong.' Tier 2 now reads 'gold fracture lines on both blades, reinforced grip collars'."
   },
   "twinblade::t3": {
-   "status": "open, awaiting main's ruling",
+   "status": "resolved: the tier line loses the violet",
    "tier_line": "black steel blades with gold-etched fullers, ornate grip collars, red edges, violet mist along the chain",
    "negative": "red or violet glow",
-   "question": "Tier 3 asks for red edges and violet mist against a negative forbidding red or violet glow, and against the family's own statement that there is no violet and no red anywhere on the weapon."
+   "decision": "Same block decision. Tier 3 now reads 'black steel blades with gold-etched fullers, ornate grip collars, red edges'. Its red edges are the second question, as on doom_axe."
   },
-  "pattern": "Six families ask for violet light, mist or embers in their top tier and five of them forbid violet in their own negatives. That is the gold sentence again in a different material: a shared finish written once and pasted down the ladder, with each family's negatives written separately and never read against it."
+  "pattern": "Six families ask for violet light, mist or embers in their top tier and five of them forbid violet in their own negatives. That is the gold sentence again in a different material: a shared finish written once and pasted down the ladder, with each family's negatives written separately and never read against it.",
+  "second_question_not_touched": "Doom_axe tier 3 'glowing red edge' and twinblade tiers 1 and 3 red edges are against their own blocks too (doom_axe: 'No gold, no red, no violet'; twinblade: 'no violet and no red anywhere on the weapon') and against their own negatives. They are not changed here because main's ruling of 2026-12-10 covered the violet pairs and a red decision for these two families is a separate call. The negative check cannot see them: its light vocabulary has no word for an edge, so 'glowing red edge' does not meet 'red or violet glow'. Recorded so the gap is in the tree rather than in a message."
  }
 }
