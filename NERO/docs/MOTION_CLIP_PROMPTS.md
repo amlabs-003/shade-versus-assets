@@ -341,9 +341,9 @@ arrived there from main's attachments rather than from here.
   labelled tiles. This is the sheet the correction history above argues from.
 - The four pass sheets, cited here as `motion_clip_pass1_frames_0-4s.jpg`,
   `motion_clip_pass1_frames_4-8s.jpg`, `motion_clip_pass2_frames_0-4s.jpg` and
-  `motion_clip_pass2_frames_4-8s.jpg`. At 600650a they carried content-hash suffixes
-  (`pass1_frames_0-4s-2b0be140.jpg` and so on) and the folder README maps the cited names to the files;
-  they are being renamed to the cited names, so the citations above resolve as written.
+  `motion_clip_pass2_frames_4-8s.jpg`. At 600650a, where they were first added, they carried the names
+  they arrived with, content-hash suffixes and all (`pass1_frames_0-4s-2b0be140.jpg` and so on). They
+  were renamed to the cited names at ee696b8, so the citations above resolve as written.
 
 The zoomed strip at 1.35 to 1.65 s that settled the airborne question is not in that folder. It exists
 only as an image sent to main on 2026-12-10. The launch sheet above spans that stretch at the same 0.1 s
