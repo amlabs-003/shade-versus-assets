@@ -160,5 +160,24 @@
    "twinblade": "900 to 974"
   },
   "how": "pad_delivery.py --target-long-edge, which measures the delivered file after the resample rather than trusting the arithmetic"
+ },
+ "redraws_03_01": {
+  "by": "main 03:01",
+  "what": "three of the six went back: soul_reaper for the speck spray, war_hammer for white-hot tongues in a red ladder, void_spear for a silver blade where the identity names pale lavender-pink",
+  "kept": [
+   "doom_axe",
+   "war_claws",
+   "twinblade"
+  ],
+  "delivered": {
+   "soul_reaper": "weapon_soul_reaper_t3_sprite_v04.png, envelope 900 to 973",
+   "war_hammer": "weapon_war_hammer_t3_sprite_v04.png, envelope 900 to 974",
+   "void_spear": "weapon_void_spear_t3_sprite_v04.png, envelope 975 to 977"
+  },
+  "honest_notes": {
+   "soul_reaper": "the arc is thin and clean now and a faint dusting of red specks still sits along its back edge - much reduced, not gone",
+   "war_hammer": "the tongues carry a white-hot core inside a red-orange flame, warmer than the last draw and still white at the centre",
+   "void_spear": "the blade now reads pale lavender with the pink crack window, which is the identity colour"
+  }
  }
 }
