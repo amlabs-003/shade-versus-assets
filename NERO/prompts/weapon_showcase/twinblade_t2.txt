@@ -22,7 +22,7 @@ restore, so it is wrong however good the pose.
 One hand on each short grip, the chain running between the two blades. The chain connects them: the chain touches both blades in every frame and never trails into empty space. Both ends alike: the spiked star end weight with its blue tassel sits at the butt of the grip on both blades, at the same point on each, so the two ends are mirror-identical and neither end weight is threaded out on the chain. This is a shop and upgrade screen pose.
 
 Weapon: the Twinblade, two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them.
-The weapon's own glow is blue-white on the inner cutting edge, blue on the engraving and the tassels, and a small blue light in the centre of each star head; no violet and no red anywhere on the weapon; it is the family's colour and never the same colour
+The weapon's own glow is blue-white on the inner cutting edge, blue on the engraving and the tassels; no violet and no red anywhere on the weapon; it is the family's colour and never the same colour
 as the armour or the backdrop.
 Reach, mass and balance: 700 px reach, medium mass, each blade balanced at its own grip, the chain the link between them.
 Tier 2 raises material, finish and restrained effect only; the construction must not change

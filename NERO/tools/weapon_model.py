@@ -62,7 +62,7 @@ FAMILIES = {
         # Tier 1 is unlit in every family: shape is identity, light is the ladder. The burst is identity as a
         # shape and its red is the ladder, the same move the fangs' white-hot core made. Main's ruling of
         # 2026-12-10, because shadow_blade was drawing a lit tier 1 while the fangs drew an unlit one.
-        tier_parts={2: ["the red fissures glowing through the blade body",
+        tier_parts={2: ["the red fissures through the blade body",
                         "the cross-shaped burst at the guard centre burning red"]},
         negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red",
                    "an even row of similar spikes on the crown", "a mirror-identical pair of crests",
@@ -103,7 +103,7 @@ FAMILIES = {
         # name a red edge, and under the ruling light is the ladder, so a negative banning red as a colour
         # forbids the ladder the family is supposed to climb. Violet and teal stay banned: nothing in this
         # family's identity or its ladder is either.
-        negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a glowing vein)",
+        negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a vein)",
                    "violet or teal light",
                    # Narrowed 2026-12-10, the same way the gold sentence was. The intent is "this is not a
                    # steel weapon", and it was written as a ban on the material, which then forbade the only
@@ -120,11 +120,11 @@ FAMILIES = {
         glow="violet, with a red-pink glow in the blade window and the collar core, and a violet-pink flame coil on the lower haft",
         grip="both hands on the haft at spaced positions, the full length visible",
         finish=("a long narrow closed spire blade, pale lavender-pink, "
-                "with a long diamond-shaped window down its centre filled with glowing red-pink "
+                "with a long diamond-shaped window down its centre filled with red-pink "
                 "lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, "
                 "uneven in size and spacing, never a regular saw edge and never a repeating notch, and two "
                 "short pointed flares at the blade base; a dark violet openwork filigree collar of "
-                "swirling vine-like curls below the blade with a glowing pink-red keyhole core at its "
+                "swirling vine-like curls below the blade with a pink-red keyhole core at its "
                 "upper centre and one curved claw hook at each lower side; two ravens perched on the "
                 "collar one each side, facing inward, wings raised and spread, purple-black with a violet "
                 "sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, "
@@ -134,9 +134,9 @@ FAMILIES = {
         identity="a violet spear with a lit diamond window in the blade, two ravens on a filigree collar and lotus blooms on a vine-wrapped haft",
         identity_parts=[
             "long narrow closed spire blade, pale lavender-pink",
-            'long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines',
+            'long diamond-shaped window down the blade centre with red-pink lightning-crack lines',
             'two short pointed flares at the blade base',
-            'dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side',
+            'dark violet openwork filigree collar with a pink-red keyhole core and one claw hook at each lower side',
 
             'thin straight mauve haft with a small ornate silver ring sleeve at its top',
             'thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms',
@@ -149,7 +149,9 @@ FAMILIES = {
         # look visibly different from the second, so void_spear's ravens and its violet flame coil start at
         # tier 2 and tier 1 carries neither.
         tier_parts={2: ["two ravens on the collar, one each side, facing inward, wings raised and spread",
-                        "a violet-pink flame coil of two or three loops spiralling round the lower third of the haft"]},
+                        "a violet-pink flame coil of two or three loops spiralling round the lower third of the haft",
+                        "the red-pink crack lines in the blade window glowing",
+                        "the pink-red keyhole core in the collar glowing"]},
         negatives=[GOLD_VEIN, "orange or red-orange flame", "teal light", "a plain flat butt cap",
                    "an openwork lattice blade", "a winged spearhead", "a crossguard",
                    "a regular saw edge", "an evenly notched edge"],
@@ -188,7 +190,7 @@ FAMILIES = {
                 "down the haft, the first at the socket where the haft meets the blade in among the "
                 "collar spikes and the four below it clear of the collar, unevenly spaced and tightening "
                 "toward the butt, the lowest at the butt with a tapering point below it as the ferrule, "
-                "glowing red cores in each, torn crimson ribbons that begin at the crown and wrap the "
+                "red cores in each, torn crimson ribbons that begin at the crown and wrap the "
                 "haft, torn and still,"
                 "a dark haft under them, one torn crimson ribbon running between each pair of clusters "
                 "from the collar down the whole shaft, so the five clusters are strung on that one ribbon "
@@ -201,9 +203,12 @@ FAMILIES = {
             'four-pointed bright red star core at the blade root with one very long thin spike',
             'two crescent counter-blades and hooks on the left of the socket',
             'five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant',
-            'five spiked star clusters down the haft with glowing red cores, unevenly spaced',
+            'five spiked star clusters down the haft with red cores, unevenly spaced',
             'one torn crimson ribbon running between the clusters down the whole shaft',
         ],
+        # Tier 1 is unlit in every family: the clusters are identity as shapes, the light in their
+        # cores is the ladder.
+        tier_parts={2: ["the red cores in the five haft clusters glowing"]},
         negatives=[GOLD_VEIN, "violet or purple light", "a white metal rim", "a hooked or double-curved blade",
                    "an even comb of evenly spaced teeth of similar size", "a dense row of small teeth",
                    "a regular saw edge", "a starburst hub at the flash with barbs radiating out of it"],
@@ -219,7 +224,7 @@ FAMILIES = {
                 "light on every edge, in three zones: at the outer end a stacked angular armoured cap carrying four spikes, "
                 "one large pointing up and out, two small close together on top and one pointing outward at "
                 "the lower end; in the centre a carved block of dark relief faces and filigree over a "
-                "glowing red-orange panel with one small spike on top; at the other end a large flat "
+                "red-orange panel with one small spike on top; at the other end a large flat "
                 "striking plate with a curved flange standing behind it, its outer edge cut into visible "
                 "notches rather than drawn as surface lines, its lower lobe flaring a little at the bottom edge "
                 "and then ending, and a large "
@@ -229,16 +234,18 @@ FAMILIES = {
                 "dark diamond lattice with thin red lines, a ring collar and faceted conical block, and a "
                 "faceted pommel carrying small spikes and one large arrowhead point at the very end"),
         identity=("one heavy hammer whose head lies across the top of the haft, the cap at one end, the flat "
-                  "striking plate at the other and a red-glowing centre between them"),
+                  "striking plate at the other and a red-centre between them"),
         identity_parts=[
             'heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal',
             'stacked angular armoured cap carrying four spikes at the outer end',
-            'carved relief centre block over a glowing red-orange panel with one small spike on top',
+            'carved relief centre block over a red-orange panel with one small spike on top',
             'large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face',
             'haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip',
             'lower shaft in a dark diamond lattice with thin red lines',
             'faceted pommel with small spikes and one large arrowhead point',
         ],
+        tier_parts={2: ["the red-orange panel in the centre block glowing",
+                        "the red edge on every rim of the head glowing"]},
         negatives=[GOLD_VEIN, "violet or teal light", "a second striking face", "a plain cylindrical pommel",
                    "a head stacked in a column above the plate with the haft leaving from under the plate",
                    "a flange behind the plate with a smooth outer edge and no notches cut into it"],
@@ -249,7 +256,7 @@ FAMILIES = {
         glow="teal-cyan",
         grip="both hands on the haft for leverage",
         finish=("a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer "
-                "convex edge a glowing cream-white-cyan band running the whole outer arc from the head's lower "
+                "convex edge a cream-white-cyan band running the whole outer arc from the head's lower "
                 "tip round the top to where the edge meets the winged head, and a single continuous sheet of "
                 "teal-cyan flame standing off that band along the same arc, touching it and reaching out about "
                 "half the head's height beyond it, the upper tip running out into a long flame; the crescent set in a winged gothic dark "
@@ -267,7 +274,7 @@ FAMILIES = {
         identity="one large crescent axe in a winged gothic head with two skulls and teal flame off the outer edge and the right wing",
         identity_parts=[
             'very large deep blue crescent opening to the right, pale blue scrollwork inside',
-            'glowing cream-white-cyan band along the whole outer arc',
+            'cream-white-cyan band along the whole outer arc',
             'one continuous sheet of teal-cyan flame standing off that band, its upper tip running out into a long flame',
             'winged gothic dark blue head with a three-lobed cut-out and an arched keyhole notch',
             'pointed back wing carrying a pedestal with one skull and one spiked finial',
@@ -276,6 +283,7 @@ FAMILIES = {
             'long thin plain blue-black shaft with a spiral wire wrap and ribbed rings in its lower half',
             'winged butt cap holding one diamond-shaped bright cyan gem pointing down',
         ],
+        tier_parts={2: ["the cream-white-cyan band along the outer arc glowing, in the family's teal-cyan"]},
         negatives=[GOLD_VEIN, "red or violet glow", "a double-bit head", "a second blade"],
     ),
     "war_claws": dict(
@@ -286,20 +294,23 @@ FAMILIES = {
              "claw assembly",
         finish=("one armoured forearm gauntlet from elbow to a closed knuckled hand, worn on the arm at the "
                 "right of the image, in dark navy-black plate "
-                "with a cobalt-blue scale texture crossed by long angular hexagonal outlines of glowing "
+                "with a cobalt-blue scale texture crossed by long angular hexagonal outlines of "
                 "cyan seam with thin branching cracks; two curved horns at the elbow end, a tall one at "
                 "the upper right curving up and inward and a smaller one at the upper left, both with "
-                "glowing cyan edges; and at the fingertips four claws of glowing cyan-white crystal, "
+                "cyan edges; and at the fingertips four claws of cyan-white crystal, "
                 "three long ones sweeping down from the left and middle fingers at different lengths and one hooked claw on the right curving up "
                 "and inward like a thumb"),
         identity="one forearm gauntlet carrying two elbow horns and four crystal claws, one hooked like a thumb",
         identity_parts=[
             'one armoured forearm gauntlet from elbow to a closed knuckled hand',
-            'dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams',
+            'dark navy-black plate with a cobalt-blue scale texture and cyan hexagonal seams',
             'two curved horns at the elbow end, the taller one at the upper right',
-            'four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down',
+            'four claws of cyan-white crystal at the fingertips, three long ones sweeping down',
             'the right claw hooked like a thumb, curving up and inward',
         ],
+        tier_parts={2: ["the cyan to teal hexagonal seams glowing",
+                        "the cyan edges of the two horns glowing",
+                        "the cyan-white crystal of the four claws glowing"]},
         negatives=[GOLD_VEIN, "red or violet light", "steel claws", "a pincer of two claws",
                    "a row of three straight spikes", "a matching second gauntlet", "a haft or handle of any kind",
                    "ink smoke or ground shadow"],
@@ -322,8 +333,10 @@ FAMILIES = {
         both_ends_rule=("the spiked star end weight with its blue tassel sits at the butt of the grip on both "
                         "blades, at the same point on each, so the two ends are mirror-identical and neither "
                         "end weight is threaded out on the chain"),
-        glow=("blue-white on the inner cutting edge, blue on the engraving and the tassels, and a small blue "
-              "light in the centre of each star head; no violet and no red anywhere on the weapon"),
+        # The star head's small blue light moved to the ladder on 2026-12-10; the blue-white inner edge stays,
+        # because the two-tone blade is what the family is and its tier 1 line already names that colour unlit.
+        glow=("blue-white on the inner cutting edge, blue on the engraving and the tassels; no violet and no "
+              "red anywhere on the weapon"),
         grip="one hand on each short grip, the chain running between the two blades",
         finish=("two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint "
                 "blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on "
@@ -337,6 +350,7 @@ FAMILIES = {
             'spiked star head end weights with blue tassels',
             'dark link chains between them',
         ],
+        tier_parts={2: ["a small blue light in the centre of each star head"]},
         negatives=[GOLD_VEIN, "red or violet glow", "a straight blade", "a central grip or shaft",
                    "a detached blade", "a chain that trails into empty space"],
     ),
@@ -482,7 +496,7 @@ BLADE_SIDE_WORDS = {
     # Stated as a fact about the weapon, not as a consequence of the opening: the earlier sentence said
     # "opens to the right, so in the frame the cutting edge faces right", and the "so" is the whole defect.
     # This form also survives a change of pose, which "faces right in the frame" does not.
-    "doom_axe": ("with the haft upright and the head at the top, the crescent's mass and its broad glowing "
+    "doom_axe": ("with the haft upright and the head at the top, the crescent's mass and its broad "
                  "cutting edge lie to the left of the haft and the crescent opens to the right"),
     # war_claws has no entry because it has no declaration. It kept one after the declaration was withdrawn
     # on 2026-12-09, and because handedness_clause looked this table up rather than BLADE_SIDE, a family the

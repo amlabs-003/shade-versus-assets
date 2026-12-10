@@ -41,6 +41,33 @@ with the light moved up and both dark steel and white metal banned, twin_fangs' 
 filled the hole with the one metal the brief forbids. A banned material has to leave a material behind.
 
 
+### The tier line lost every time, because the prose is the longer sentence
+
+Six of the eight families had a tier 1 line that was already plain and matte, and a prose that lit the weapon at every
+tier. The tier line and the prose contradicted each other in six families at once, and the tier line lost every time,
+because the prose is the longer sentence and the model follows the longer sentence.
+
+That is the same failure three times in one night: the gold sentence, shadow_blade's red fissures, and this. The shape is
+always the same. A claim about the weapon is written once, in a field that prints at every tier, and nothing in the build
+compares it to the tier it lands on. The gold sentence was one family's sentence pasted across eight; the violet top tier
+was one finish repeated across six; a light in the identity prose is the same thing with no sentence to notice.
+
+So the class is: a per-weapon claim in a per-set field. The test for it is not "is this sentence right" but "which tier is
+this sentence true on, and does anything check that".
+
+### The anatomy read is a report, and its known answer comes from the first redraw
+
+hand_locator.anatomy was fixed twice tonight for crashing rather than refusing on frames that are not 1024 wide, and it now
+returns a Refuse with a code instead of an exception. What it has not done is reproduce a known answer, and the tree cannot
+supply one: it holds six-frame strips and weapon-only masters, and no single gameplay frame with a grip anyone has checked
+by eye.
+
+So it stays a report, and the path to a reference answer is the work itself rather than a fixture invented to settle the
+question: the first redrawn family gives frames whose grip can be inspected, and one of those becomes the answer the
+instrument is checked against. Until then any number it produces is a report and is labelled one. Inventing a fixture to
+make the instrument look validated would be the self-certifying mask again, one level up.
+
+
 ### A reader is only as wide as its vocabulary
 
 The negative check reported nothing about "glowing red edge" against a negative forbidding red glow, and it was not

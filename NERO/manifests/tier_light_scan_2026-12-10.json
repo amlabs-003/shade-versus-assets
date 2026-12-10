@@ -86,5 +86,17 @@
   "war_claws": "dark navy-black plate, cobalt-blue scale texture",
   "twinblade": "black blades, lilac cord grip, blue tassels"
  },
- "pattern": "Six of the eight families fix a light outside tier_parts, and every one of them has a tier 1 line that is already plain and matte. So the tier line and the prose have been contradicting each other in six families at once, and the tier line lost each time, because the prose is longer and the model follows the longer sentence."
+ "pattern": "Six of the eight families fix a light outside tier_parts, and every one of them has a tier 1 line that is already plain and matte. So the tier line and the prose have been contradicting each other in six families at once, and the tier line lost each time, because the prose is longer and the model follows the longer sentence.",
+ "applied": {
+  "_note": "Main's ruling of 2026-12-10: apply the six. Every master in the tree is pre-rebuild and all are being redrawn, so there is no checklist to preserve.",
+  "void_spear": "window crack lines and collar keyhole core lose 'glowing' in finish and identity; both move to tier_parts at 2. Tier 1 now prints the no-light sentence.",
+  "soul_reaper": "the five haft clusters' red cores move to tier_parts at 2. Tier 1 keeps its light line because its own tier line names 'thin red edge along the curve', and a colour the tier line names is that tier's colour.",
+  "war_hammer": "the red rim light and the red-orange panel's glow move to tier_parts at 2. Tier 1 unlit.",
+  "doom_axe": "the cream-white-cyan band's glow moves to tier_parts at 2. Tier 1 unlit.",
+  "war_claws": "the cyan seams, the horns' cyan edges and the claws' cyan-white crystal move to tier_parts at 2. Tier 1 unlit.",
+  "twinblade": "the star head's small blue light moves to tier_parts at 2; the blue-white inner edge stays as identity and its light line stays, on main's instruction and because its tier 1 line names that colour unlit.",
+  "result": "Six of eight tier 1 prompts now carry no light at all: void_spear, war_hammer, doom_axe, war_claws, shadow_blade, twin_fangs. soul_reaper and twinblade keep a light line because their tier 1 lines name the colour themselves.",
+  "the_rule_that_decides_it": "A light line is suppressed when every colour in it is carried by a part above this tier AND the tier line does not name that colour as written. The second half is what separates twinblade's blue-white edge, which the tier owns, from doom_axe's teal-cyan, which only the ladder carries."
+ },
+ "headline": "Six of the eight families had a tier 1 line that was already plain and matte, and the prose contradicted it in six families at once. The tier line lost every time because the prose is the longer sentence. That is the same failure as the gold sentence and as shadow_blade's red: a claim about the weapon written once and printed at every tier, with nothing in the build comparing it to the tier it lands on."
 }

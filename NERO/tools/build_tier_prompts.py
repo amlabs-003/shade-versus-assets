@@ -441,7 +441,7 @@ def _filter_fragments(text, keys, dropped):
     return re.sub(r"(,\s*and|,|;)\s*$", "", out.strip()).strip()
 
 
-def _light_arrives_with_ladder(fam_id, tier, remaining_light):
+def _light_arrives_with_ladder(fam_id, tier, remaining_light, tier_line):
     """Is every colour in what is left of the light line carried by a part this tier does not have?
 
     The filter above drops the clauses that name an absent part, and for void_spear that is enough: its collar
@@ -451,11 +451,29 @@ def _light_arrives_with_ladder(fam_id, tier, remaining_light):
     light, it is no light: the blades are matte and unlit, and a prompt that tells a tier it has a light while
     its own tier line says matte is a prompt the model resolves by lighting the blade.
     """
-    colours = {w for w in _neg_words(remaining_light) if w in NEG_MATERIALS}
+    # a compound colour is its parts: "teal-cyan" is teal and cyan, and the ladder part may carry one of them
+    words = _neg_words(remaining_light)
+    colours = set()                                    # the parts of every compound colour, for the carry test
+    whole = set()                                      # the colour as written, for the tier-line test
+    for w in words:
+        parts = [x for x in [w] + w.split("-") if x in NEG_MATERIALS]
+        if parts:
+            colours.update(parts)
+            whole.add(w)
     if not colours:
         return False
     absent = " ".join(p for t, ps in (W.tier_parts(fam_id) or {}).items() if t > tier for p in ps).lower()
-    return bool(absent) and all(_literal(c, absent) for c in colours)
+    def carried(c):
+        # a compound colour is carried by either half: "teal-cyan" is carried by a part that says cyan
+        return any(_literal(part, absent) for part in ([c] + c.split("-")) if part)
+
+    # A colour this tier's own line names belongs to this tier and not to the ladder: twinblade's tier 1 says
+    # "thin blue-white edge lines" and its blue-white inner edge is identity at every tier, so its light line
+    # stays while its star head's light goes. A colour the tier line does not name and that only a higher
+    # tier's part carries is the ladder's light, and the line is suppressed.
+    if any(_literal(c, tier_line) for c in whole):
+        return False
+    return bool(absent) and all(carried(c) for c in colours)
 
 
 def _drop_ladder_prose(text, keys):
@@ -563,7 +581,7 @@ def body_for(fam, tier):
     _leak_l = [w for w in _keys if _literal(w, _light)]
     if _leak_l:
         raise SystemExit("%s tier %d: the light line still describes %s." % (fam["id"], tier, ", ".join(_leak_l)))
-    if _light_arrives_with_ladder(fam["id"], tier, _light):
+    if _light_arrives_with_ladder(fam["id"], tier, _light, fam["tiers"][tier]["summary"].lower()):
         a("The weapon carries no light of its own at this tier. Every light this family names arrives with a")
         a("part the ladder adds above it, so the blades are matte and unlit, and a light in this drawing is a")
         a("failure of the drawing rather than a choice of finish.")
