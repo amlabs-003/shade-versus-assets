@@ -1,32 +1,47 @@
 {
-  "family": "twin_fangs",
-  "kind": "grip_declaration",
-  "status": "undeclared",
-  "master": "NERO/weapons/twin_fangs/master_twin_fangs.png",
-  "master_sha256": "6b666f3d1e7e9bdb1102338c18f39617818f44b300b1c2d617428222755010cc",
-  "declared_point_px": null,
-  "declared_by": null,
-  "declared_at": null,
-  "evidence_crop": "NERO/weapons/twin_fangs/twin_fangs_grip_crop.png",
-  "evidence_note": "the master at 1.3x with both grips circled in cyan and labelled: A on the upper right blade's wrapped gold grip between the bird's head and the guard, B on the lower left blade's wrapped gold grip between the guard and the bird's head.",
-  "candidates_px": [
-    [
-      517,
-      200
-    ],
-    [
-      197,
-      800
-    ]
+ "family": "twin_fangs",
+ "kind": "grip_declaration",
+ "status": "declared",
+ "master": "NERO/weapons/twin_fangs/master_twin_fangs.png",
+ "master_sha256": "6b666f3d1e7e9bdb1102338c18f39617818f44b300b1c2d617428222755010cc",
+ "declared_point_px": [
+  517,
+  200
+ ],
+ "declared_by": "NERO foundation lane, on main's ruling of 2026-12-10",
+ "declared_at": "2026-12-10",
+ "evidence_crop": "NERO/weapons/twin_fangs/twin_fangs_grip_crop.png",
+ "evidence_note": "the master at 1.3x with both grips circled in cyan and labelled: A on the upper right blade's wrapped gold grip between the bird's head and the guard, B on the lower left blade's wrapped gold grip between the guard and the bird's head.",
+ "candidates_px": [
+  [
+   517,
+   200
   ],
-  "blocked_on": "the weapon is a pair. Which blade the character holds is a design decision, not a measurement, so no default is built.",
-  "check": null,
-  "component_check": {
-    "note": "the declaration check was run on this pair and found two components of 123,172 px and 123,216 px, i.e. the same weapon twice, so it refuses the second blade as a floating ornament. That is the check arriving at 'this is a pair' on its own rather than being told.",
-    "sizes_px": [
-      123172,
-      123216
-    ],
-    "other_components": 2
-  }
+  [
+   197,
+   800
+  ]
+ ],
+ "blocked_on": null,
+ "check": null,
+ "component_check": {
+  "note": "the declaration check was run on this pair and found two components of 123,172 px and 123,216 px, i.e. the same weapon twice, so it refuses the second blade as a floating ornament. That is the check arriving at 'this is a pair' on its own rather than being told.",
+  "sizes_px": [
+   123172,
+   123216
+  ],
+  "other_components": 2
+ },
+ "composed_hand": "right (grip_near)",
+ "sprite_carry_deg": 0,
+ "carry_note": "blade DOWN from this grip: the ink at the declared point runs below it (176 inked rows above the point against 792 below in a 120 px column window), so the carry is 0 and not the 180 the three head-up masters use. The carry is read off the drawing, not inherited from the family.",
+ "decision": "main ruled the right hand composed first: candidate A, grip_near at (517, 200). The two candidates were never a choice of blade - the component check found the same weapon twice, 123,172 and 123,216 px - so the question was which hand to compose, and the right hand is the primary in every convention the build is likely to meet. The left hand follows from the grip_far the family README already defines, so this forecloses nothing: composing the left first instead would be a rebuild, not a redraw.",
+ "other_hand": {
+  "hand": "left (grip_far)",
+  "declared_point_px": [
+   197,
+   800
+  ],
+  "note": "kept defined so the left hand is one composition away; not composed in this build"
+ }
 }
