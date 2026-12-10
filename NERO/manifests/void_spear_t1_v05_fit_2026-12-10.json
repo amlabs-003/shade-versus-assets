@@ -1,0 +1,118 @@
+{
+ "family": "void_spear",
+ "raw": "/downloads/void_spear_t1_redraw5.png",
+ "master": "/tmp/vs5_fit.png",
+ "method": "prep_weapon_master: canvas aspect from the weapon, long edge 1024 px, 24 px margin floor, no figure-height convention",
+ "scale": 0.797386,
+ "canvas": [
+  266,
+  1024
+ ],
+ "canvas_aspect": 0.25977,
+ "raw_box_aspect": 0.22386,
+ "long_edge_px": 1024,
+ "margin_required_px": 24,
+ "margins": {
+  "left": 25,
+  "right": 24,
+  "top": 24,
+  "bottom": 24
+ },
+ "raw_box": [
+  490,
+  15,
+  763,
+  1238
+ ],
+ "raw_size": [
+  1254,
+  1254
+ ],
+ "subject_measured": "the 1 largest connected component(s) of the ink mask (alpha > 24), the count read from weapon_model.FAMILIES['void_spear']['objects'], not every ink pixel",
+ "objects_declared": 1,
+ "objects_measured": 1,
+ "subject_component_px": [
+  86092
+ ],
+ "largest_other_component_px": 1,
+ "largest_outside_box_component_px": 0,
+ "interior_fragments_over_speck_floor_px": [
+  1
+ ],
+ "speck_max_px": 200,
+ "interior_components": 1,
+ "interior_px_total": 1,
+ "interior_largest_px": 1,
+ "interior_largest_delivered_px": 1,
+ "speck_size_is_load_bearing": false,
+ "object_count_is_a_fragmentation_test_not_a_construction_test": true,
+ "speck_note": "the px floor separates specks from structure for this record and refuses nothing; position is what scopes the rule: a component outside the objects box is cropped by the fit, one inside it is the object own ink, and the object count is held by MIN_OBJECT_SHARE and SUBJECT_SHARE_MIN",
+ "outside_box_components": 0,
+ "outside_box_px_total": 0,
+ "outside_box_largest_px": 0,
+ "outside_box_note": "cropped away by the fit and not on the delivered frame",
+ "components": 2,
+ "subject_ink_px": 86092,
+ "subject_ink_share": 0.999988,
+ "ink_px": 86093,
+ "debris_components": 1,
+ "debris_px": 1,
+ "debris_inside_box_px": 1,
+ "subject_edge_gap_px": {
+  "left": 490,
+  "top": 15,
+  "right": 490,
+  "bottom": 15
+ },
+ "raw_tight": true,
+ "subject_share_floor": 0.9,
+ "subject_px": [
+  217,
+  976
+ ],
+ "against_previous_sheet": {
+  "path": "/home/sandbox/proj/assets/NERO/weapons/void_spear/master_void_spear.fit.json",
+  "debris_components": {
+   "was": 5,
+   "now": 1,
+   "ratio": 0.2
+  }
+ },
+ "blade_share": {
+  "axis": "vertical",
+  "weapon_length_px": 976,
+  "blade_length_px": 260,
+  "blade_share_of_height": 0.2664,
+  "brightness_ref": 148.6,
+  "brightness_at_boundary": 116.9,
+  "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+  "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+ },
+ "delivery": {
+  "delivery_canvas": [
+   1024,
+   1024
+  ],
+  "pad_rule": "centre paste on a transparent 1024x1024 canvas, no resampling",
+  "margin_floor_px": 24,
+  "note": "main's ruling of 2026-12-10: delivered sprites are square 1024x1024; the instrument's trim is the prep step and the trimmed sprite is padded onto the square canvas with the margin floor respected. Every number is on the canvas its own key names.",
+  "trimmed_source_canvas": [
+   266,
+   1024
+  ],
+  "pad_offset": [
+   379,
+   0
+  ],
+  "delivered_subject_px": [
+   217,
+   976
+  ],
+  "delivered_margins_px": {
+   "left": 404,
+   "right": 403,
+   "top": 24,
+   "bottom": 24
+  }
+ }
+}

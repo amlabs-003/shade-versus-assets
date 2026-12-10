@@ -1,0 +1,86 @@
+{
+ "_what": "1:1 identity verdict on the twin_fangs tier 1 redraw, drawn from the current generated prompt and delivered square.",
+ "_authority": "NERO/prompts/tier_sprites/twin_fangs_t1.txt as generated (stamp 40f7fcec7c59); identity set, tier_parts and tier line from NERO/tools/weapon_model.py and NERO/tools/nero_data.py.",
+ "_rule": "Judged at 1:1 on the delivered 1024 file. No resample, no thumbnail, no contact sheet. A part is called ambiguous only where the file or the brief does not settle it, and the reason is written down.",
+ "family": "twin_fangs",
+ "tier": "t1",
+ "path": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v03.png",
+ "size_px": [
+  1024,
+  1024
+ ],
+ "mode": "RGBA",
+ "drawn_from": {
+  "prompt": "NERO/prompts/tier_sprites/twin_fangs_t1.txt",
+  "prompt_stamp": "40f7fcec7c59",
+  "builder": "NERO/tools/build_tier_prompts.py",
+  "repo_commit_at_draw": "88fb61d1",
+  "method": "tools image edit with the family master as the reference image, 1:1, smart mode; returned 1254x1254, then fitted and padded"
+ },
+ "fit": {
+  "instrument": "NERO/tools/prep_weapon_master.py",
+  "trimmed_source_canvas": [
+   656,
+   1024
+  ],
+  "scale": 0.84356,
+  "subject_px": [
+   608,
+   975
+  ],
+  "delivery_canvas": [
+   1024,
+   1024
+  ],
+  "delivered_margins_px": {
+   "left": 208,
+   "right": 208,
+   "top": 25,
+   "bottom": 24
+  },
+  "provenance": "NERO/manifests/twin_fangs_t1_v03_fit_2026-12-10.json",
+  "delivery_rule": "main's ruling of 2026-12-10: delivered sprites are square 1024x1024; the trim is the prep step and the trimmed sprite is padded onto the square canvas with the margin floor respected."
+ },
+ "judged_at": "1:1 on the shipped file",
+ "verdict": "fail",
+ "tier_line": "simple forged pair, plain matte finish on both blades, plain grips",
+ "parts_at_1to1": [
+  {
+   "part": "two matched daggers, the second turned half a way round",
+   "result": "fail",
+   "note": "both daggers are drawn blade-up and mirrored left to right, so both heads sit at the bottom. The half-turn the identity list names, and that main re-ordered, is not in this drawing. It IS in t2 and t3 of this same pass, so it is a miss on this draw and not a reading of the brief."
+  },
+  {
+   "part": "S-shaped double-curved blade in the family's flame silhouette",
+   "result": "present"
+  },
+  {
+   "part": "a few small flame tongues standing off the blade edge and off its point, continuous with the blade",
+   "result": "present, but burning: the tongues are drawn as live orange flame rather than as unlit shape"
+  },
+  {
+   "part": "round gold boss at the blade base holding one large swirled blue cabochon",
+   "result": "present"
+  },
+  {
+   "part": "flared gold guard curl and one small gold spur at the blade base",
+   "result": "present"
+  },
+  {
+   "part": "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+   "result": "present",
+   "note": "full gold filigree with blue enamel kept, which is right under main's ruling that the handle is identity at every tier. The prompt's stale 'plain grips' did not take, and should not have."
+  },
+  {
+   "part": "gold beast or bird head with a small crest and one blue eye at the handle end",
+   "result": "present"
+  }
+ ],
+ "identity_result": "6 of 7 with the seventh failed on the half-turn",
+ "light_result": "fail: the blade still carries light. An orange-yellow flame band burns along both edges with lit tongues, where t1 should carry the flame silhouette with no light in the blade.",
+ "material_result": "fail against the family's own negatives: the blade body is white-silver metal, and this family's negatives forbid white metal and dark steel both. With the light moved to the ladder, tier 1 has no material named at all, and the model filled that hole with the one metal the brief forbids.",
+ "conflicts_recorded": [
+  "the tier line's 'plain grips' asks for what the negative 'an unadorned gold handle' forbids, and main has since ruled the handle is identity, so the phrase is stale in the prompt and should be removed by foundation rather than drawn around",
+  "the prompt's 'The weapon's own light is orange flame' prints at every tier, so tier 1 is told the weapon has light while its tier line says matte. That is the third instance of the same mechanism gap: the glow field is not tier-filtered"
+ ]
+}
