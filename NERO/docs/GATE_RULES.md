@@ -126,7 +126,7 @@ one and it passes the first and reports the second.
 | `clip_gate` | the weapon leaving the frame | yes: delivered frame clean, ink slid to an edge reported as `(1, 'left')`; margin is `limb_spec.EDGE_PX`, not a constant of its own | - |
 | `figure_box` | the figure being the size the cell declared | yes: delivered frame measures 616, squashed to 60% measures 0.601 of source | - |
 | `head_box` | anatomy: the weapon head found where the pose puts it | yes: a delivered frame where the finder fires, and the same frame with the head erased reporting no head with a reason | fires on only part of what it is handed - see below |
-| `weapon_gate` | weapon size and place | no | finds sheets since `d337d21e`, but nothing proves it rejects a bad one |
+| `weapon_gate` | weapon size and place | **no known-good case exists**: it fails all 44 delivered sheets | thresholds not calibrated to the drawings it judges - see below |
 | `pad_delivery` | the delivered margin | no | no pinned case |
 | `band_motion` | the row moving through its bands, on the ground row its cell declares | yes: omitted ground row refuses, declared row read from the sheet name, support column on a delivered cell; the blade case holds to 1.5 px against 19.9 px ink-anchored | - |
 | `build_anim_sheets` | content inside the top margin and the bottom canvas edge, and the figure layer pinned to the declared ground | yes: both edges, a weapon layer refused with exit 2, a figure layer pinned with `sole_pin_px` 0, JUMP excluded by name | the weapon layer's pose transform is not owned by this tool |
@@ -152,6 +152,19 @@ Two numbers stay apart on purpose: the declared ground is the fact, the measured
 tolerance is a defect in the drawing and is reported, never corrected by the pin - a pin that also corrected the drawing
 would hide the frames a gate should catch.
 
+### weapon_gate fails everything, so it cannot be given a bad case yet
+
+Measured on the delivered sheets: **0 of 44 pass**. A sample of 8 sheets produced 145 failures - head overlap 28, blade
+length 26, head area 24, haft angle 22, blade width 22, haft thickness 3. The most common failure is head overlap under
+0.7 (values seen 0.588, 0.613, 0.650).
+
+That is a finding in its own right and it blocks the both-directions rule: a gate that rejects everything is as useless
+as one that accepts everything, and a known-bad case proves nothing while there is no known-good one. Two candidate
+causes, and they have to be separated before any threshold moves: the locator that feeds the measures (`head_box` fires
+on only 15 of 23 delivered t3 sprites and 189 of 318 anim cells), or thresholds set against a master that the drawings do
+not reproduce. Calibration must come from the accepted set - the 44 delivered sheets are what was accepted - and only
+then from a synthetic bad case.
+
 ### band_motion's band is anchored to the declared ground
 
 The band used to come from each frame's own lowest ink, so on a row whose blade hangs below the soles the body's ground
@@ -160,7 +173,8 @@ reference was the blade. Across 272 delivered cells the change moves 19 support 
 support column and printed it as clean - every one of the 9 is a JUMP or FALL cell. That count is the only record of how
 much of the old output was about the weapon. Per-cell numbers are in
 `NERO/docs/band_reference_superseded_2026-12-10.md`, which also lists the stored foot-slide figures taken on the old
-reference and not edited.
+reference and not edited. That doc carries the full table - all 272 delivered cells with both references and the delta, no
+threshold applied - so nobody has to ask which side of a 1 px line a cell sat on.
 
 ### head_box fires on part of what it is given
 
