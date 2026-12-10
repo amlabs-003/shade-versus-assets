@@ -1891,3 +1891,21 @@ So a rebuild merges. The old sidecar's history and its claims are carried into t
 rebuild is added as an entry rather than overwriting the record of the last one. A sidecar that only describes the
 current build is a sidecar that has lost the evidence of every build before it, and the current build is the one thing
 anyone can reproduce.
+
+## A rebuild re-derives the cell from the rebuilt geometry; it does not reuse the previous one
+
+A row's cell is sized to that row's ink plus the declared edge. When a rebuild moves the geometry - a changed angle
+track, a different reach, a re-placed grip - the ink moves and the cell must be re-derived, because the previous cell was
+sized for the previous ink. Reusing it produces a row whose tip is cut off by the cell edge while every measure of the
+weapon's shape still passes, which is what happened to shadow_blade's IDLE row: the geometry moved 184 px down, the cell
+stayed 1600, the tip sat 62 px below the bottom edge in all six frames, and the weapon gate reported 0 fails.
+
+The check that catches it is not a measure of the weapon at all. `NERO/tools/cell_containment.py` asks two questions per
+frame - does any ink touch a cell edge, and does every declared tip lie inside the cell - and it takes a second per row.
+A row can pass every measure of the weapon's shape and still be clipped, and a gate that is never asked about the cell
+cannot answer for it.
+
+One further fact from fixing it, worth recording so it is not re-learned: growing the cell does NOT fix this class on
+its own. The composer places the row from `ground_y = cell - 56`, so a larger cell moves the row down with it and the
+tip's overhang stays constant at 62 px. The cell has to be sized from the ink the composition actually produces, or the
+baseline has to move; inflating the canvas alone moves the problem rather than solving it.
