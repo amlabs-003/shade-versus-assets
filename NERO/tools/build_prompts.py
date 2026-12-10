@@ -87,6 +87,57 @@ CHARACTER_LOCK_PERSON = CM.lock_paragraph(weapon=False)
 CANVAS = WM.canvas_clause(cell=limb_spec.CELL_SHOWCASE)
 FORM_CANVAS = WM.canvas_clause(weapon=False, second_image=True, cell=limb_spec.CELL_SHOWCASE)
 
+# A COMPONENT IS NOT A FIGURE, and the figure sentence was the wrong sentence for one. It asks for the whole
+# character from the crown to the soles of both feet, which a component does not contain, and asking for it is
+# what pulls a component draw back toward a full body: every one of the 140 component prompts in the tree asked
+# for an isolated piece and then, four paragraphs later, for a whole figure. What a component carries is the
+# piece worn on the part of the body it covers, that part cut where the piece ends, so the piece reads as armour
+# on a limb and never as an object on a stand. The draw is not asked for at rig size either: the fit brings it
+# down to the rig's own bone length, and a large draw loses nothing when it is scaled, so the proportions are
+# what this sentence has to hold and the size in the frame is not.
+CANVAS_COMPONENT = (
+    "Canvas: 1024x1024. The piece is drawn worn on the part of the body it covers, and that part is cut cleanly "
+    "where the piece ends: nothing of the figure above or below the cut, no head, no torso, no other limb, and at "
+    "each cut the body's own dark under-layer shows as a flat face filling the opening, so the armour reads as worn "
+    "and never as an empty shell. Draw the piece as large as the frame holds while keeping clear white space on "
+    "every side, because the fit brings it down to the rig's bone length and a draw clipped at an edge has lost "
+    "pixels no fit can restore. One piece only, nothing from another slot, another tier or another variant "
+    "anywhere in the image."
+)
+
+# The rig knows both ends of each limb segment, so the prompt can say how long the piece is on the character
+# instead of leaving its proportions to the eye. Read from the rig manifest here rather than copied into a
+# sentence: a number written into prose in two places is two authorities for one fact.
+_RIG = json.load(open(os.path.join(N, "manifests", "rig_manifest.json")))
+_PIVOT = {b["id"]: (b["pivot"]["x"], b["pivot"]["y"]) for b in _RIG["bones"]}
+_END = {b["id"]: b.get("notes", "").split(";")[0].replace("near ", "").replace("far ", "")
+        for b in _RIG["bones"]}
+_CHILD = {}
+for _b in _RIG["bones"]:
+    if _b.get("parent"):
+        _CHILD.setdefault(_b["parent"], _b["id"])
+
+SLOT_BONE = {
+    "upper_arm_near": "upper_arm_near", "upper_arm_far": "upper_arm_far",
+    "forearm_guard_near": "forearm_near", "forearm_guard_far": "forearm_far",
+    "thigh_near": "thigh_near", "thigh_far": "thigh_far",
+    "shin_near": "shin_near", "shin_far": "shin_far",
+}
+
+
+def component_span(slot):
+    """The piece's length on the character, from the rig's own pivots, or an empty string where the rig gives the
+    piece no second end."""
+    bone = SLOT_BONE.get(slot)
+    child = _CHILD.get(bone) if bone else None
+    if not child or bone not in _PIVOT or child not in _PIVOT:
+        return ""
+    (x0, y0), (x1, y1) = _PIVOT[bone], _PIVOT[child]
+    length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+    return ("On the rig this piece runs from %s to %s, %.0f px on the %d px figure: the drawing's proportions "
+            "have to match that, at whatever size it is drawn." %
+            (_END.get(bone, bone), _END.get(child, child), length, _RIG["scale"]["character_height_px"]))
+
 # The files every prompt written here is generated from. A prompt that cannot name the text it came from leaves the
 # lane holding it unable to tell a current copy from a stale one, which is how 640 frame prompts went stale tonight.
 STAMP_SOURCES = ["nero_data.py", "weapon_model.py", "character_model.py"]
@@ -137,6 +188,8 @@ for fam in D.ARMOR:
                 "slot in the rig has a prompt, and the set itself must leave it visible rather than cover it."
                 if shared else
                 "One isolated armor piece, drawn on its own.")
+        _span = component_span(slot)
+        span = ("\n\n" + _span) if _span else ""
         text = f"""NERO armor component: {fam['name']} / {slot}
 
 {lead} {desc}. Bone it mounts on: {bone}. Role in the set: {role}.
@@ -156,7 +209,7 @@ facing right, so it drops onto the master with no rotation.
 
 {STUDIO}
 
-{CANVAS}
+{CANVAS_COMPONENT}{span}
 
 Edges must be transparent-ready: no white fringe baked into the silhouette, no soft glow bleeding
 past the plate edge, and the joint areas left clean so a neighbouring component can overlap by at

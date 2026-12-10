@@ -1,4 +1,4 @@
-STAMP 821b1c4dbaf6
+STAMP 1af237a8b2b1
 This is the sha256 of the text below this block, first twelve characters.
 If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
 BUILT FROM nero_data 199c19ecefe9 (NERO/tools/nero_data.py). If that is not the current hash of that file, this text came from an
@@ -36,7 +36,7 @@ border. The subject is lit so its edges stay clean against white, ready for a st
 no green screen and no dark backdrop, because green turns the black plate black-on-black and a
 dark key eats the shadowed face and the torso.
 
-Canvas: 1024x1024. The whole figure from the crown to the soles of both feet, and the whole weapon including its outermost point, are inside the frame: no part of the subject touches or crosses an edge, because a draw clipped at an edge has lost pixels no fit can restore. One subject only, nothing from another pose or another variant anywhere in the image.
+Canvas: 1024x1024. The piece is drawn worn on the part of the body it covers, and that part is cut cleanly where the piece ends: nothing of the figure above or below the cut, no head, no torso, no other limb, and at each cut the body's own dark under-layer shows as a flat face filling the opening, so the armour reads as worn and never as an empty shell. Draw the piece as large as the frame holds while keeping clear white space on every side, because the fit brings it down to the rig's bone length and a draw clipped at an edge has lost pixels no fit can restore. One piece only, nothing from another slot, another tier or another variant anywhere in the image.
 
 Edges must be transparent-ready: no white fringe baked into the silhouette, no soft glow bleeding
 past the plate edge, and the joint areas left clean so a neighbouring component can overlap by at
