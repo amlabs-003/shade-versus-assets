@@ -67,6 +67,11 @@ So a pair gets one more check, and it is the one a person does with their eyes:
 ladder is not readable at arm's length no matter what the fractions say. Differing is the cheap half; a tier must
 also read as an increase, and the increase has to be in something large enough to see.
 
+The requirement is the silhouette change, not light leaving the object. Light leaving the weapon is one way to
+change an outline; a war hammer's cap growing tongues of red heat at the spike bases is another, and it obeys the
+block that forbids cast light where a ring of light would not. How the outline changes belongs to the weapon, and
+the only fixed part is that two tiers cannot be mistaken for each other at arm's length.
+
 `NERO/tools/silhouette_step.py` is the instrument for the half of it that can be measured, run on the delivered
 files at 1:1, lower tier first:
 

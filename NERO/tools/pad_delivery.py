@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Put a fitted weapon on its delivered 1024 square with a stated clear margin, and verify the margin held.
+
+Why this exists: the fit sets its own margin at 24 px (prep_weapon_master.MARGIN), and the shadow_blade
+tier 3 order asked for about 64 px so the pool past the tip has somewhere to go. The step that supplies
+that was a three-line script in /tmp, which is not part of the tree and does not survive a restart. This is
+the same step, in the tree, with the margin as a number someone can read back.
+
+The rule:
+
+  * the subject is cropped to its own ink box, so a stray empty border on the input cannot be mistaken for
+    margin;
+  * it is scaled uniformly so the subject's long edge is the canvas edge minus the margin at each end, and
+    centred, so the delivered file carries the margin on all four sides at 1:1;
+  * the margins are measured on the delivered file after the paste and a shortfall exits non-zero, because
+    a pad that reports 64 and delivers 40 is the fault this step exists to prevent;
+  * the blade share is a ratio and does not move with a uniform scale. A pad therefore cannot change the
+    fit's verdict; it only decides how much room the drawing has around it.
+
+  python3 NERO/tools/pad_delivery.py <fitted.png> <delivered.png> [--margin 64] [--canvas 1024]
+"""
+import argparse
+import json
+import sys
+
+import numpy as np
+from PIL import Image
+
+ALPHA = 24
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("src")
+    ap.add_argument("dst")
+    ap.add_argument("--margin", type=int, default=24)
+    ap.add_argument("--canvas", type=int, default=1024)
+    ap.add_argument("--alpha", type=int, default=ALPHA)
+    args = ap.parse_args()
+
+    im = Image.open(args.src).convert("RGBA")
+    a = np.array(im)
+    ink = a[:, :, 3] >= args.alpha
+    ys, xs = np.where(ink)
+    if not len(ys):
+        sys.exit("pad_delivery: %s has no ink at alpha %d. Nothing to pad." % (args.src, args.alpha))
+    box = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+    subj = im.crop(box)
+    long_edge = max(subj.width, subj.height)
+    target = args.canvas - 2 * args.margin
+    if target <= 0:
+        sys.exit("pad_delivery: margin %d leaves no room on a %d px canvas." % (args.margin, args.canvas))
+    s = float(target) / long_edge
+    new = (max(1, int(round(subj.width * s))), max(1, int(round(subj.height * s))))
+    subj = subj.resize(new, Image.LANCZOS)
+    canvas = Image.new("RGBA", (args.canvas, args.canvas), (0, 0, 0, 0))
+    ox = (args.canvas - subj.width) // 2
+    oy = (args.canvas - subj.height) // 2
+    canvas.paste(subj, (ox, oy), subj)
+    canvas.save(args.dst)
+
+    d = np.array(canvas)
+    dink = d[:, :, 3] >= args.alpha
+    ys, xs = np.where(dink)
+    mg = {"left": int(xs.min()), "top": int(ys.min()),
+          "right": int(args.canvas - 1 - xs.max()), "bottom": int(args.canvas - 1 - ys.max())}
+    out = {"src": args.src, "delivered": args.dst, "canvas": [args.canvas, args.canvas],
+           "margin_requested": args.margin, "margins": mg, "scale": round(s, 4),
+           "subject_box_in_source": list(box), "subject_box_in_delivered": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]}
+    print(json.dumps(out))
+    if min(mg.values()) < args.margin - 1:
+        sys.exit("pad_delivery: margins %s fall short of the %d px asked for. That is a fault in this step, "
+                 "not in the drawing." % (mg, args.margin))
+
+
+if __name__ == "__main__":
+    main()

@@ -18,12 +18,14 @@ The rule, stated before it is run, because a measure the reference cannot state 
     outward distance the outline moved;
   * the envelope is the ink box measured before any registration, and the question asked of it is
     whether the outline grew along the weapon's own long axis - the direction a tier reaches when it is
-    sent past the tips. It is reported, not judged: a tier that only lights the fissures inside the
-    blade is supposed to leave the envelope where it is, and a tier whose sentence says the light
-    leaves the weapon is not. The caller states which kind of tier it is before reading the number;
+    sent past the tips. It is reported, not judged: a middle tier that only lights the fissures inside
+    the blade is supposed to leave the envelope where it is, and a top tier is not, because the
+    silhouette is the thing that has to change there. The caller states which kind of tier it is
+    before reading the number;
   * the light outside is the bright ink of the upper tier that lies more than K px outside the lower
     tier's ink, as a share of the upper tier's bright ink. A tier whose whole light is inside the
-    weapon reads zero here however bright it is.
+    weapon reads zero here however bright it is. It is one way of changing a silhouette, not the
+    requirement: a hammer's cap growing teeth changes the outline with no light leaving the object.
 
 What it cannot see, said here so a reader does not take more from the number than it holds:
 
@@ -189,9 +191,13 @@ def main():
     print("outline %s" % (
         "GREW %.2f%% along the long axis" % (100 * r["envelope_long_delta_share"]) if grew else
         "DID NOT GROW along the long axis (%+d px)" % r["envelope_long_delta_px"]))
-    print("note   a tier whose own sentence does not reach past the weapon is allowed to leave the envelope "
-          "where it is; this number only fails a tier that says its light leaves")
-    print("light off the weapon %s" % ("present" if (r["light_outside_share"] or 0) >= 0.02 else "ABSENT - the tier is lit inside the weapon only"))
+    print("note   a middle tier may leave the envelope where it is; a top tier may not, because the silhouette "
+          "is what changes at the top and light leaving the weapon is only one way to change it")
+    print("light off the weapon %s" % (
+        "present, %.2f%% of the bright ink" % (100 * (r["light_outside_share"] or 0))
+        if (r["light_outside_share"] or 0) >= 0.02 else
+        "none beyond %d px - not a failure by itself, but then the silhouette change has to come from somewhere else"
+        % r["outside_clearance_px"]))
 
 
 if __name__ == "__main__":
