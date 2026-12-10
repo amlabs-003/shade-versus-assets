@@ -1,5 +1,38 @@
 # How a family master is drawn
 
+## A rule written for a reason, then carried past the reason
+
+The same night produced a second shape, and it is the more dangerous one because nothing in it looks wrong.
+
+Each weapon block carries a paragraph titled "Why gold on the armour is not a contradiction". It says the
+armour's identity in this set is thin glowing gold fracture veins, that they are not this weapon's language,
+and it ends by saying both blocks state it in those terms so that nobody "fixes" one of them. Read in the
+block, that paragraph is careful, correct, and written from the reference image.
+
+Then it was turned into one generated field, a negative shared by all eight weapon families: "gold fracture
+veins or gold etching anywhere on the weapon". The paragraph was about the ARMOUR. The field was about every
+weapon. In twin_fangs, where gold is the entire identity, and in six families whose own tier lines ask for
+gold, the field forbade the material the brief required. The negative won: on the first comparison run, two
+of void_spear's three tier deltas came back missing because the prompt forbade the gold the tier line asked
+for.
+
+So the prose was careful and the field lost the care. That is the opposite of the usual failure and it is
+the more interesting one, because it means the defect was introduced at the boundary between a well-written
+document and a generated field, which is exactly the boundary this whole builder exists to police. A rule
+that is right in one document is not a rule that is right everywhere a generator copies it to.
+
+The precedent is already in the tree. `NERO/docs/weapon_blocks/twinblade.md` records that violet light had
+previously contaminated the soul_reaper block. Same class, bitten once before, and the note that recorded it
+was the only evidence left.
+
+Two checks came out of it. A negative has to name the thing it was written against and the family it belongs
+to, and the build now fails when a tier line asks for a material its own family's negatives forbid. And the
+same question has to be asked of every sentence that appears in more than one family: not "is it identical",
+but "was it about one family and did it look generic". The soul_reaper block is the second instance: it says
+the reference has no violet and no gold on the weapon at all, and its own tier summaries went on asking for
+a gold fracture line and a violet void slit for weeks after that sentence was written.
+
+
 ## An instrument that only agrees with itself certifies nothing
 
 The night of 2026-12-10 produced the same shape three times, and the shape is worth more than any one fix.
