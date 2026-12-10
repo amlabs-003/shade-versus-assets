@@ -141,6 +141,69 @@ def marked_crop(path, out_path, box_pad=40):
     return g, out_path
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# CHECKING A DECLARATION, which is a different job from finding a grip and has to be able to fail
+# ---------------------------------------------------------------------------------------------------------------
+def check_declaration(master_path, point, alpha_min=24, quarter=0.25):
+    """Check a declared grip point against four rules that can each fail. Returns (ok, failures, facts).
+
+    The point is declared by a person looking at the drawing; this check does not look for a better point and cannot
+    move one. It can only say whether the declared point satisfies the rules.
+
+    WHAT IT CANNOT DO, stated so nobody reads a pass as more than it is: it cannot tell a shaft from a hanging chain.
+    Both are narrow, both are attached to the weapon, and a chain of 4 px passes every rule here. The check catches a
+    point on empty canvas, a point in a gap between two structures, a point on a part too wide for a hand, and a point
+    on a floating ornament. Distinguishing a shaft from a chain needs the eye that placed the point.
+    """
+    from scipy import ndimage
+    a = np.array(Image.open(master_path).convert("RGBA"))
+    m = _ink(a)
+    H, W = m.shape
+    x, y = int(point[0]), int(point[1])
+    fails, facts = [], {}
+    if not (0 <= x < W and 0 <= y < H):
+        return False, ["the point is outside the image"], facts
+    if int(a[y, x, 3]) < alpha_min:
+        fails.append("the point is not on ink: alpha %d at (%d,%d), below %d" % (int(a[y, x, 3]), x, y, alpha_min))
+    row = m[y]
+    if not row[x]:
+        # a gap: find the nearest inked pixel either side to say what it is between
+        facts["gap"] = True
+        fails.append("the point sits in a gap between structures, not on one")
+    else:
+        x0 = x
+        while x0 > 0 and row[x0 - 1]:
+            x0 -= 1
+        x1 = x
+        while x1 < W - 1 and row[x1 + 1]:
+            x1 += 1
+        width = x1 - x0 + 1
+        facts["run"] = [int(x0), int(x1)]
+        facts["run_width"] = int(width)
+        widest = max(int(m[r].sum()) if False else 0 for r in [0])
+        # widest row of the weapon, by the span of ink across it
+        widths = []
+        for r in range(H):
+            xs = np.where(m[r])[0]
+            if len(xs):
+                widths.append(int(xs.max() - xs.min() + 1))
+        widest = max(widths) if widths else 0
+        facts["widest_row"] = int(widest)
+        if widest and width > quarter * widest:
+            fails.append("the run at the declared row is %d px, more than a quarter of the weapon's widest row (%d px), "
+                         "so a hand could not close on it" % (width, widest))
+        lab, n = ndimage.label(m, structure=np.ones((3, 3), int))
+        if n:
+            sizes = ndimage.sum(m, lab, index=range(1, n + 1))
+            main = int(np.argmax(sizes)) + 1
+            facts["component"] = int(lab[y, x])
+            facts["main_component"] = main
+            if lab[y, x] != main:
+                fails.append("the run belongs to component %d, not the weapon's largest component %d, so it is a "
+                             "floating ornament" % (lab[y, x], main))
+    return (not fails), fails, facts
+
+
 MASTERS = {
     "doom_axe": "NERO/weapons/doom_axe/master_doom_axe.png",
     "twin_fangs": "NERO/weapons/twin_fangs/master_twin_fangs.png",

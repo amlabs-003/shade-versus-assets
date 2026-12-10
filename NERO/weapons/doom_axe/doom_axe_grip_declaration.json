@@ -1,0 +1,26 @@
+{
+  "family": "doom_axe",
+  "kind": "grip_declaration",
+  "master": "NERO/weapons/doom_axe/master_doom_axe.png",
+  "master_sha256": "a434a4ec2e527616d4bf05380714eaadb4092c2e1a74cd9b362aed7edc98e311",
+  "declared_point_px": [
+    376,
+    680
+  ],
+  "declared_by": "NERO foundation lane",
+  "declared_at": "2026-12-10",
+  "method": "declared by eye on a 3x crop of the master, not computed. The candidate finder in NERO/tools/sprite_grip.py was rejected on 2026-12-10 because it missed shadow_blade's known grip by 765 px, so the grip is a declaration a person places on a drawing, not a value a rule derives.",
+  "evidence_crop": "NERO/weapons/doom_axe/doom_axe_grip_crop.png",
+  "evidence_note": "the crop is the master at 3x around the declared point, with the row marked in cyan and the point circled in red. It is kept because the evidence for a declaration is a picture.",
+  "check": {
+    "script": "NERO/tools/sprite_grip.check_declaration",
+    "rules": [
+      "the declared point lies on ink at or above alpha 24",
+      "the cross-section at the declared row is ONE contiguous run containing the point, not two structures",
+      "that run is at most a quarter of the weapon's widest row, because a hand cannot close on a part wider than a quarter of the weapon's widest point",
+      "the run belongs to the weapon's largest connected component, so a floating ornament cannot be declared a grip"
+    ],
+    "can_fail": true
+  },
+  "status": "declared"
+}

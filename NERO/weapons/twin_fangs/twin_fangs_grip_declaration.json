@@ -1,0 +1,24 @@
+{
+  "family": "twin_fangs",
+  "kind": "grip_declaration",
+  "status": "undeclared",
+  "master": "NERO/weapons/twin_fangs/master_twin_fangs.png",
+  "master_sha256": "6b666f3d1e7e9bdb1102338c18f39617818f44b300b1c2d617428222755010cc",
+  "declared_point_px": null,
+  "declared_by": null,
+  "declared_at": null,
+  "evidence_crop": "NERO/weapons/twin_fangs/twin_fangs_grip_crop.png",
+  "evidence_note": "two candidate hilts marked A and B; which blade is in the hand is the user's decision",
+  "candidates_px": [
+    [
+      300,
+      180
+    ],
+    [
+      85,
+      780
+    ]
+  ],
+  "blocked_on": "the weapon is a pair. Which blade the character holds is a design decision, not a measurement, so no default is built.",
+  "check": null
+}
