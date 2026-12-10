@@ -40,6 +40,6 @@
   "quarter_rule_applies": false,
   "note": "not applicable to war_claws: a worn gauntlet has no haft for a hand to close on and no row of it is under a quarter of its widest row. The substitute rule used here is that the declared point is on the gauntlet measured axis at the wrist, and it is checked by the axis measurement above."
  },
- "sprite_choice_note": "composed from the tier-3 sprite rather than the family master, the same choice the shadow_blade rows make (t3 v09). The twinblade master exists in three versions (master, v02, v03) with no ruling on which is authoritative, while the t3 sprite is the drawing that was judged, so the sprite is the file with no ambiguity about what it is.",
+ "sprite_choice_note": "composed from the tier-3 sprite rather than the family master, the same choice the shadow_blade rows make (t3 v09). The master is the pre-tier paste of the weapon (it came from the lean5 raw paste under NERO/raws/war_claws/MASTER); the t3 sprite is the drawing that was judged at tier 3, with the gauntlet's cracks lit. The row is the drawing the game shows, so it is composed from that sprite.",
  "status": "declared"
 }
