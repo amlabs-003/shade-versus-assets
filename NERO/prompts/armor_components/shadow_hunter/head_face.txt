@@ -8,8 +8,8 @@ Family silhouette identity for Shadow Hunter: agile hunter armor: layered dark l
 
 Tier escalation for this set, applied to this component only:
   tier 1: practical and worn, minimal ornament, plainly cut plates, visible scuffs | fracture lines: none | energy: faint red rim only
-  tier 2: strapped plates on shoulders and thighs, a second leather layer over the chest | fracture lines: thin lines along the seams | energy: stronger red rim
-  tier 3: full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder | fracture lines: crisp lines across chest and near forearm | energy: red and violet rim
+  tier 2: strapped plates on shoulders and thighs, a second leather layer over the chest | fracture lines: splits along the seams showing pale steel under the leather | energy: stronger red rim
+  tier 3: full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder | fracture lines: crisp splits across the chest and near forearm, steel bright in the split | energy: red and violet rim
 
 This component must composite into the existing Shadow Hunter showcase master without a relight:
 same shared character scale (figure height 900 px on a 1024 frame, the soles of both feet at

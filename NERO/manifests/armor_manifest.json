@@ -11,19 +11,19 @@
         {
           "tier": 1,
           "summary": "practical and worn, minimal ornament, plainly cut plates, visible scuffs",
-          "gold_fracture": "none",
+          "fracture": "none",
           "energy": "faint red rim only"
         },
         {
           "tier": 2,
           "summary": "strapped plates on shoulders and thighs, a second leather layer over the chest",
-          "gold_fracture": "thin lines along the seams",
+          "fracture": "splits along the seams showing pale steel under the leather",
           "energy": "stronger red rim"
         },
         {
           "tier": 3,
           "summary": "full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder",
-          "gold_fracture": "crisp lines across chest and near forearm",
+          "fracture": "crisp splits across the chest and near forearm, steel bright in the split",
           "energy": "red and violet rim"
         }
       ]
@@ -36,19 +36,19 @@
         {
           "tier": 1,
           "summary": "blunt and heavy, thick unornamented plates, wide simple pauldrons, low collar",
-          "gold_fracture": "none",
+          "fracture": "none",
           "energy": "cold red rim only"
         },
         {
           "tier": 2,
           "summary": "raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets",
-          "gold_fracture": "along the rib motif",
+          "fracture": "cracks along the rib motif, dull red heat inside the crack",
           "energy": "red rim with dull heat in the cracks"
         },
         {
           "tier": 3,
           "summary": "tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt",
-          "gold_fracture": "chest, ribs, both forearms",
+          "fracture": "cracks across the chest, the ribs and both forearms, heat in the plate edges",
           "energy": "red and violet rim, heat in the plate edges"
         }
       ]
@@ -61,19 +61,19 @@
         {
           "tier": 1,
           "summary": "mostly cloth and thin leather with a few small plates, matte and light-absorbing",
-          "gold_fracture": "none",
+          "fracture": "none",
           "energy": "faintest red edge light"
         },
         {
           "tier": 2,
           "summary": "overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips",
-          "gold_fracture": "one thin gold thread on a seam",
+          "fracture": "a split seam in the cloth, dark beneath it",
           "energy": "restrained violet bleed"
         },
         {
           "tier": 3,
           "summary": "dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees",
-          "gold_fracture": "chest and near forearm",
+          "fracture": "splits across the chest and near forearm, dark beneath the cloth",
           "energy": "red and violet rim"
         }
       ]
@@ -86,19 +86,19 @@
         {
           "tier": 1,
           "summary": "restrained infernal detail, a few narrow ember seams in the chest and one forearm",
-          "gold_fracture": "none",
+          "fracture": "none",
           "energy": "dull orange ember seams"
         },
         {
           "tier": 2,
           "summary": "wider ember channels branching across chest, pauldrons and thighs, cracked plate edges",
-          "gold_fracture": "faint lines merging with the embers",
+          "fracture": "ember-orange fractures merging with the channels",
           "energy": "dull red cracked edges, faint heat shimmer"
         },
         {
           "tier": 3,
           "summary": "lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates",
-          "gold_fracture": "merged with the ember veins",
+          "fracture": "ember-orange fractures merged with the ember veins",
           "energy": "controlled infernal glow, red and violet rim"
         }
       ]
@@ -111,19 +111,19 @@
         {
           "tier": 1,
           "summary": "angular plain plates with sharp edges, simple eclipse sigil, two floating shards at one shoulder",
-          "gold_fracture": "none",
+          "fracture": "none",
           "energy": "cold violet rim"
         },
         {
           "tier": 2,
           "summary": "layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders",
-          "gold_fracture": "thin lines on the bevels",
+          "fracture": "violet light in the splits along the bevels",
           "energy": "violet light bleeding from seams"
         },
         {
           "tier": 3,
           "summary": "intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back",
-          "gold_fracture": "chest and both forearms",
+          "fracture": "violet light through the splits on the chest and both forearms",
           "energy": "void light through every seam, dominant violet rim with red near side"
         }
       ]
@@ -346,7 +346,7 @@
       "tier": 2,
       "design": "agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots",
       "tier_summary": "strapped plates on shoulders and thighs, a second leather layer over the chest",
-      "gold_fracture": "thin lines along the seams",
+      "gold_fracture": "splits along the seams showing pale steel under the leather",
       "energy": "stronger red rim",
       "showcase_path": "armor/shadow_hunter/t2/armor_shadow_hunter_t2_showcase_front_v01.png",
       "showcase_status": "delivered",
@@ -555,7 +555,7 @@
       "tier": 3,
       "design": "agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots",
       "tier_summary": "full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder",
-      "gold_fracture": "crisp lines across chest and near forearm",
+      "gold_fracture": "crisp splits across the chest and near forearm, steel bright in the split",
       "energy": "red and violet rim",
       "showcase_path": "armor/shadow_hunter/t3/armor_shadow_hunter_t3_showcase_front_v01.png",
       "showcase_status": "delivered",
@@ -973,7 +973,7 @@
       "tier": 2,
       "design": "dark-metal heavy plate: tall gorget, broad chest plate with a rib-cage reaper motif, heavy layered pauldrons, thick vambraces and plated gauntlets, wide segmented belt, heavy cuisses and greaves",
       "tier_summary": "raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets",
-      "gold_fracture": "along the rib motif",
+      "gold_fracture": "cracks along the rib motif, dull red heat inside the crack",
       "energy": "red rim with dull heat in the cracks",
       "showcase_path": "armor/iron_reaper/t2/armor_iron_reaper_t2_showcase_front_v01.png",
       "showcase_status": "delivered",
@@ -1181,7 +1181,7 @@
       "tier": 3,
       "design": "dark-metal heavy plate: tall gorget, broad chest plate with a rib-cage reaper motif, heavy layered pauldrons, thick vambraces and plated gauntlets, wide segmented belt, heavy cuisses and greaves",
       "tier_summary": "tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt",
-      "gold_fracture": "chest, ribs, both forearms",
+      "gold_fracture": "cracks across the chest, the ribs and both forearms, heat in the plate edges",
       "energy": "red and violet rim, heat in the plate edges",
       "showcase_path": "armor/iron_reaper/t3/armor_iron_reaper_t3_showcase_front_v01.png",
       "showcase_status": "delivered",
@@ -1598,7 +1598,7 @@
       "tier": 2,
       "design": "low-profile agile armor: wrapped cloth, soft leather, thin dark plates, wrapped collar that leaves the face open, thin layered shoulder plates, wrapped forearms and hands, low belt, wrapped thighs, slim boots",
       "tier_summary": "overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips",
-      "gold_fracture": "one thin gold thread on a seam",
+      "gold_fracture": "a split seam in the cloth, dark beneath it",
       "energy": "restrained violet bleed",
       "showcase_path": "armor/night_stalker/t2/armor_night_stalker_t2_showcase_front_v01.png",
       "showcase_status": "delivered",
@@ -1807,7 +1807,7 @@
       "tier": 3,
       "design": "low-profile agile armor: wrapped cloth, soft leather, thin dark plates, wrapped collar that leaves the face open, thin layered shoulder plates, wrapped forearms and hands, low belt, wrapped thighs, slim boots",
       "tier_summary": "dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees",
-      "gold_fracture": "chest and near forearm",
+      "gold_fracture": "splits across the chest and near forearm, dark beneath the cloth",
       "energy": "red and violet rim",
       "showcase_path": "armor/night_stalker/t3/armor_night_stalker_t3_showcase_front_v01.png",
       "showcase_status": "delivered",
@@ -2228,7 +2228,7 @@
       "tier": 2,
       "design": "blackened plate with infernal accents: heat vents and ember channels in the chest and forearms, heavy collar, broad pauldrons with cracked edges, ragged waist wrap, plated thighs, shins and boots",
       "tier_summary": "wider ember channels branching across chest, pauldrons and thighs, cracked plate edges",
-      "gold_fracture": "faint lines merging with the embers",
+      "gold_fracture": "ember-orange fractures merging with the channels",
       "energy": "dull red cracked edges, faint heat shimmer",
       "showcase_path": "armor/infernal/t2/armor_infernal_t2_showcase_front_v01.png",
       "showcase_status": "delivered",
@@ -2439,7 +2439,7 @@
       "tier": 3,
       "design": "blackened plate with infernal accents: heat vents and ember channels in the chest and forearms, heavy collar, broad pauldrons with cracked edges, ragged waist wrap, plated thighs, shins and boots",
       "tier_summary": "lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates",
-      "gold_fracture": "merged with the ember veins",
+      "gold_fracture": "ember-orange fractures merged with the ember veins",
       "energy": "controlled infernal glow, red and violet rim",
       "showcase_path": "armor/infernal/t3/armor_infernal_t3_showcase_front_v01.png",
       "showcase_status": "delivered",
@@ -2858,7 +2858,7 @@
       "tier": 2,
       "design": "black plate with void geometry: sharp angular plates, floating shard motifs at shoulders and back, high collar, layered chest plates with an eclipse sigil, long ragged skirt, plated thighs, shins and boots",
       "tier_summary": "layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders",
-      "gold_fracture": "thin lines on the bevels",
+      "gold_fracture": "violet light in the splits along the bevels",
       "energy": "violet light bleeding from seams",
       "showcase_path": "armor/void_sovereign/t2/armor_void_sovereign_t2_showcase_front_v01.png",
       "showcase_status": "delivered",
@@ -3066,7 +3066,7 @@
       "tier": 3,
       "design": "black plate with void geometry: sharp angular plates, floating shard motifs at shoulders and back, high collar, layered chest plates with an eclipse sigil, long ragged skirt, plated thighs, shins and boots",
       "tier_summary": "intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back",
-      "gold_fracture": "chest and both forearms",
+      "gold_fracture": "violet light through the splits on the chest and both forearms",
       "energy": "void light through every seam, dominant violet rim with red near side",
       "showcase_path": "armor/void_sovereign/t3/armor_void_sovereign_t3_showcase_front_v01.png",
       "showcase_status": "delivered",

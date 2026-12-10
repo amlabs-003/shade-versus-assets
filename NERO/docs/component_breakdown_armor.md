@@ -49,62 +49,91 @@ layers fitted to one rig, not a redrawn character.
 
 agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots.
 
-| tier | construction | gold fracture lines | energy | extra cloth |
+| tier | construction | fracture lines, in this family's own material | energy | extra cloth |
 |---|---|---|---|---|
 | 1 | practical and worn, minimal ornament, plainly cut plates, visible scuffs | none | faint red rim only | none |
-| 2 | strapped plates on shoulders and thighs, a second leather layer over the chest | thin lines along the seams | stronger red rim | none |
-| 3 | full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder | crisp lines across chest and near forearm | red and violet rim | short torn cloak |
+| 2 | strapped plates on shoulders and thighs, a second leather layer over the chest | splits along the seams showing pale steel under the leather | stronger red rim | none |
+| 3 | full layered plate over leather, articulated shoulders and thighs, short torn cloak on one shoulder | crisp splits across the chest and near forearm, steel bright in the split | red and violet rim | short torn cloak |
 
 ### Iron Reaper (`iron_reaper`)
 
 dark-metal heavy plate: tall gorget, broad chest plate with a rib-cage reaper motif, heavy layered pauldrons, thick vambraces and plated gauntlets, wide segmented belt, heavy cuisses and greaves.
 
-| tier | construction | gold fracture lines | energy | extra cloth |
+| tier | construction | fracture lines, in this family's own material | energy | extra cloth |
 |---|---|---|---|---|
 | 1 | blunt and heavy, thick unornamented plates, wide simple pauldrons, low collar | none | cold red rim only | none |
-| 2 | raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets | along the rib motif | red rim with dull heat in the cracks | none |
-| 3 | tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt | chest, ribs, both forearms | red and violet rim, heat in the plate edges | none |
+| 2 | raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets | cracks along the rib motif, dull red heat inside the crack | red rim with dull heat in the cracks | none |
+| 3 | tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt | cracks across the chest, the ribs and both forearms, heat in the plate edges | red and violet rim, heat in the plate edges | none |
 
 ### Night Stalker (`night_stalker`)
 
 low-profile agile armor: wrapped cloth, soft leather, thin dark plates, wrapped collar that leaves the face open, thin layered shoulder plates, wrapped forearms and hands, low belt, wrapped thighs, slim boots.
 
-| tier | construction | gold fracture lines | energy | extra cloth |
+| tier | construction | fracture lines, in this family's own material | energy | extra cloth |
 |---|---|---|---|---|
 | 1 | mostly cloth and thin leather with a few small plates, matte and light-absorbing | none | faintest red edge light | none |
-| 2 | overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips | one thin gold thread on a seam | restrained violet bleed | none |
-| 3 | dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees | chest and near forearm | red and violet rim | long torn scarf |
+| 2 | overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips | a split seam in the cloth, dark beneath it | restrained violet bleed | none |
+| 3 | dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees | splits across the chest and near forearm, dark beneath the cloth | red and violet rim | long torn scarf |
 
 ### Infernal Armor (`infernal`)
 
 blackened plate with infernal accents: heat vents and ember channels in the chest and forearms, heavy collar, broad pauldrons with cracked edges, ragged waist wrap, plated thighs, shins and boots.
 
-| tier | construction | gold fracture lines | energy | extra cloth |
+| tier | construction | fracture lines, in this family's own material | energy | extra cloth |
 |---|---|---|---|---|
 | 1 | restrained infernal detail, a few narrow ember seams in the chest and one forearm | none | dull orange ember seams | none |
-| 2 | wider ember channels branching across chest, pauldrons and thighs, cracked plate edges | faint lines merging with the embers | dull red cracked edges, faint heat shimmer | none |
-| 3 | lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates | merged with the ember veins | controlled infernal glow, red and violet rim | none |
+| 2 | wider ember channels branching across chest, pauldrons and thighs, cracked plate edges | ember-orange fractures merging with the channels | dull red cracked edges, faint heat shimmer | none |
+| 3 | lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates | ember-orange fractures merged with the ember veins | controlled infernal glow, red and violet rim | none |
 
 ### Void Sovereign (`void_sovereign`)
 
 black plate with void geometry: sharp angular plates, floating shard motifs at shoulders and back, high collar, layered chest plates with an eclipse sigil, long ragged skirt, plated thighs, shins and boots.
 
-| tier | construction | gold fracture lines | energy | extra cloth |
+| tier | construction | fracture lines, in this family's own material | energy | extra cloth |
 |---|---|---|---|---|
 | 1 | angular plain plates with sharp edges, simple eclipse sigil, two floating shards at one shoulder | none | cold violet rim | none |
-| 2 | layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders | thin lines on the bevels | violet light bleeding from seams | none |
-| 3 | intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back | chest and both forearms | void light through every seam, dominant violet rim with red near side | none |
+| 2 | layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders | violet light in the splits along the bevels | violet light bleeding from seams | none |
+| 3 | intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back | violet light through the splits on the chest and both forearms | void light through every seam, dominant violet rim with red near side | none |
 
 ## Progression rules across tiers
 
-- Tier 1 is the plainest construction of the family: fewer plates, no gold fracture lines,
-  weakest energy.
-- Tier 2 adds reinforcement and the first gold fracture lines, without changing the family's
-  silhouette identity.
-- Tier 3 is the finished harness: full plate coverage, crisp gold lines, both rim lights, and
-  the family's signature cloth piece where it has one.
+The structure of the ladder is set-wide and the material of it is the family's own. Those are two
+rules, and conflating them is how a gold line got into a matte cloth set.
+
+- **What changes at a tier is set-wide.** Tier 1 is the plainest construction of the family: fewer
+  plates, no fracture lines, weakest energy. Tier 2 adds reinforcement and the first fracture lines,
+  without changing the family's silhouette identity. Tier 3 is the finished harness: full plate
+  coverage, crisp fractures, both rim lights, and the family's signature cloth piece where it has one.
+  That shape holds for every family and should.
+- **What the change is made of is the family's own, and it is named in that family's language.** The
+  fracture in shadow_hunter's leather shows pale steel beneath it; iron_reaper's crack carries dull
+  red heat; night_stalker's cloth splits and something dark shows through; infernal's fractures are
+  ember-orange because that family is ember heat; void_sovereign's splits carry violet light because
+  that family is void geometry. None of the fifteen sets carries gold in its own description, so no
+  set's fracture is gold.
+- **Where a family has no material for a cell, the cell is a gap and says so.** A plausible filler
+  borrowed from the nearest family is how violet got into a set that has no violet, and a gap in the
+  ladder is a question for the next person, which a filler is not.
+- **The red and violet rim at tier 3 is not a family material.** It is the character's own two-sided
+  lighting, red rim light on the near side and violet on the far side, fixed in the character identity
+  lock and the same in every family and every row. void_sovereign reads violet-dominant because violet
+  is that family's material as well; the others keep the convention's rim and nothing more.
 - A tier never adds height or changes the baseline. Shoulder width may grow by at most 6 percent
   from tier 1 to tier 3.
+
+## Where the gold rule actually lives, and how far it travelled
+
+Gold fracture lines are real in this set, and they belong to one thing: the character's own canonical
+armour, which `NERO/docs/character_block.md` fixes as matte black plate carrying thin gold fracture
+lines in a web across the chest, the pauldrons and the greaves, with the sentence that settles the
+boundary, "the gold belongs to the armour and never to the weapon". That is the authority, and the
+weapon blocks' paragraph about gold on the armour is correct because it is about that armour.
+
+The fifteen modular sets are a different thing, and none of their own descriptions carries gold. So
+the gold column in their tier tables was the character's armour rule copied into five sets whose
+language does not carry it, and it landed worst where it fitted least, a thin gold thread on a matte
+cloth seam. That is the same class of defect as the weapon negative that forbade gold on every weapon:
+one sentence about the character's armour, applied to things it was not about.
 
 ## Restrictions
 

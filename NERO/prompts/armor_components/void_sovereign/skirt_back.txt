@@ -8,8 +8,8 @@ Family silhouette identity for Void Sovereign: black plate with void geometry: s
 
 Tier escalation for this set, applied to this component only:
   tier 1: angular plain plates with sharp edges, simple eclipse sigil, two floating shards at one shoulder | fracture lines: none | energy: cold violet rim
-  tier 2: layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders | fracture lines: thin lines on the bevels | energy: violet light bleeding from seams
-  tier 3: intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back | fracture lines: chest and both forearms | energy: void light through every seam, dominant violet rim with red near side
+  tier 2: layered angular plates with deep bevels, sigil ringed by fine lines, shard clusters at both shoulders | fracture lines: violet light in the splits along the bevels | energy: violet light bleeding from seams
+  tier 3: intricate angular platework, full eclipse ring behind the shoulders, floating shard crown at the back | fracture lines: violet light through the splits on the chest and both forearms | energy: void light through every seam, dominant violet rim with red near side
 
 This component must composite into the existing Void Sovereign showcase master without a relight:
 same shared character scale (figure height 900 px on a 1024 frame, the soles of both feet at

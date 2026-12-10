@@ -8,8 +8,8 @@ Family silhouette identity for Night Stalker: low-profile agile armor: wrapped c
 
 Tier escalation for this set, applied to this component only:
   tier 1: mostly cloth and thin leather with a few small plates, matte and light-absorbing | fracture lines: none | energy: faintest red edge light
-  tier 2: overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips | fracture lines: one thin gold thread on a seam | energy: restrained violet bleed
-  tier 3: dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees | fracture lines: chest and near forearm | energy: red and violet rim
+  tier 2: overlapping cloth wraps, thin segmented plates down the spine and ribs, wrapped hands with claw-like fingertips | fracture lines: a split seam in the cloth, dark beneath it | energy: restrained violet bleed
+  tier 3: dense layered cloth with narrow articulated plates, long torn scarf from the collar, sharp plated points at elbows and knees | fracture lines: splits across the chest and near forearm, dark beneath the cloth | energy: red and violet rim
 
 This component must composite into the existing Night Stalker showcase master without a relight:
 same shared character scale (figure height 900 px on a 1024 frame, the soles of both feet at

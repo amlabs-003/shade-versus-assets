@@ -103,7 +103,7 @@ def tier_language(fam):
     out = []
     for t in (1, 2, 3):
         info = fam["tiers"][t]
-        out.append(f"  tier {t}: {info['summary']} | fracture lines: {info['gold_fracture']} | energy: {info['energy']}")
+        out.append(f"  tier {t}: {info['summary']} | fracture lines: {info['fracture']} | energy: {info['energy']}")
     return "\n".join(out)
 
 # ---------------------------------------------------------------- 1. armor components

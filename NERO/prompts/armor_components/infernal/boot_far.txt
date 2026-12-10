@@ -8,8 +8,8 @@ Family silhouette identity for Infernal Armor: blackened plate with infernal acc
 
 Tier escalation for this set, applied to this component only:
   tier 1: restrained infernal detail, a few narrow ember seams in the chest and one forearm | fracture lines: none | energy: dull orange ember seams
-  tier 2: wider ember channels branching across chest, pauldrons and thighs, cracked plate edges | fracture lines: faint lines merging with the embers | energy: dull red cracked edges, faint heat shimmer
-  tier 3: lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates | fracture lines: merged with the ember veins | energy: controlled infernal glow, red and violet rim
+  tier 2: wider ember channels branching across chest, pauldrons and thighs, cracked plate edges | fracture lines: ember-orange fractures merging with the channels | energy: dull red cracked edges, faint heat shimmer
+  tier 3: lattice of ember channels across chest, both forearms and both shins, heavy spiked collar, layered skirt plates | fracture lines: ember-orange fractures merged with the ember veins | energy: controlled infernal glow, red and violet rim
 
 This component must composite into the existing Infernal Armor showcase master without a relight:
 same shared character scale (figure height 900 px on a 1024 frame, the soles of both feet at

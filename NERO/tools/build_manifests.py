@@ -366,7 +366,7 @@ for fam in D.ARMOR:
             "tier": tier,
             "design": fam["design"],
             "tier_summary": fam["tiers"][tier]["summary"],
-            "gold_fracture": fam["tiers"][tier]["gold_fracture"],
+            "gold_fracture": fam["tiers"][tier]["fracture"],
             "energy": fam["tiers"][tier]["energy"],
             "showcase_path": armor_path(fam["id"], tier),
             "showcase_status": "delivered" if measure(f"armor_{fam['id']}_t{tier}") else "planned",

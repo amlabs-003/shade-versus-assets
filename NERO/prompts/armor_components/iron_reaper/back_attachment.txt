@@ -8,8 +8,8 @@ Family silhouette identity for Iron Reaper: dark-metal heavy plate: tall gorget,
 
 Tier escalation for this set, applied to this component only:
   tier 1: blunt and heavy, thick unornamented plates, wide simple pauldrons, low collar | fracture lines: none | energy: cold red rim only
-  tier 2: raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets | fracture lines: along the rib motif | energy: red rim with dull heat in the cracks
-  tier 3: tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt | fracture lines: chest, ribs, both forearms | energy: red and violet rim, heat in the plate edges
+  tier 2: raised gorget, second rib plate layer, ridged reaper ribs, heavier gauntlets | fracture lines: cracks along the rib motif, dull red heat inside the crack | energy: red rim with dull heat in the cracks
+  tier 3: tall spiked gorget, layered shoulder plates with a rising rib cage, segmented plate skirt | fracture lines: cracks across the chest, the ribs and both forearms, heat in the plate edges | energy: red and violet rim, heat in the plate edges
 
 This component must composite into the existing Iron Reaper showcase master without a relight:
 same shared character scale (figure height 900 px on a 1024 frame, the soles of both feet at
