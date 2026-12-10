@@ -1,0 +1,47 @@
+{
+ "family": "void_spear",
+ "row_measured": "SPECIAL_ATTACK",
+ "reference": "full 1024 trail",
+ "display_sizes_px": [
+  360,
+  480
+ ],
+ "cases": [
+  {
+   "name": "half of 512 (quarter of 1024)",
+   "effective_px": 256,
+   "diff_360": {
+    "mean": 0.95,
+    "p99": 10.3,
+    "max": 30.0
+   },
+   "diff_480": {
+    "mean": 0.98,
+    "p99": 10.7,
+    "max": 37.0
+   },
+   "family_png_mb": 1.25,
+   "family_rgba_mb": 6.1,
+   "verdict": "indistinguishable from full at 480 tall"
+  },
+  {
+   "name": "quarter of 512",
+   "effective_px": 128,
+   "diff_360": {
+    "mean": 1.73,
+    "p99": 17.7,
+    "max": 57.3
+   },
+   "diff_480": {
+    "mean": 1.78,
+    "p99": 18.3,
+    "max": 58.3
+   },
+   "family_png_mb": 0.39,
+   "family_rgba_mb": 1.5,
+   "verdict": "rejected: the trail's individual shapes blur together at the tips at 480 tall"
+  }
+ ],
+ "chosen": "half of 512",
+ "note": "The earlier quarter-linear proof was taken on the 1024 build (256 effective px). Shipping at 512 makes quarter linear 128 effective, which is half the resolution the proof covered, so the proof did not cover the shipping number. Re-taken here against the full 1024 trail at display size. Two earlier trail totals reported to the parent (194 MB RGBA / 3.5 MB png for the family) were built on a half-cell canvas with a reduced factor, which is not the shipping construction, and are withdrawn."
+}

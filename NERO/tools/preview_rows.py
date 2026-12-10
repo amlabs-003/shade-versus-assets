@@ -50,9 +50,22 @@ def draw_cell(cell, pf, label):
             th = math.radians(float(ang))
             # the frame's own angle: 0 is blade straight down, positive toward +X
             ux, uy = math.sin(th), math.cos(th)
-            L = min(w, h) * 0.5
+            # The line is drawn only over the weapon's own ink, found by walking the axis and asking the cell where it
+            # has alpha. Clipping to the cell is not enough: a line that reaches the cell edge draws into the empty
+            # space beside the weapon and, on a contact sheet where the next frame begins there, reads as one line
+            # crossing several frames.
+            import numpy as _np
+            arr = _np.asarray(cell)
             x, y = float(hand[0]), float(hand[1])
-            d.line([(x - ux * L, y - uy * L), (x + ux * L, y + uy * L)], fill=MARK, width=2)
+            ts = range(-int(min(w, h) * 0.5), int(min(w, h) * 0.5) + 1)
+            inked = []
+            for tt in ts:
+                px_, py_ = int(round(x + ux * tt)), int(round(y + uy * tt))
+                if 0 <= px_ < w and 0 <= py_ < h and arr[py_, px_, 3] > 24:
+                    inked.append(tt)
+            if inked:
+                t0, t1 = min(inked), max(inked)
+                d.line([(x + ux * t0, y + uy * t0), (x + ux * t1, y + uy * t1)], fill=MARK, width=2)
             r = 7
             d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 90, 90), width=2)
     if label:
