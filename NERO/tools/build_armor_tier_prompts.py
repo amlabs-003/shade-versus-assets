@@ -113,7 +113,19 @@ def check():
         if not os.path.exists(path):
             problems.append("%s: missing" % path)
             continue
-        problems += S.verify(path, src)
+        side = S.read_sidecar(path)
+        if side is None:
+            problems.append("%s: no stamp beside it, so whoever holds it cannot tell which text it is" % path)
+            continue
+        body = open(path).read().rstrip("\n")
+        if S.sha(body) != side.get("stamp"):
+            problems.append("%s: its sidecar says %s and the file hashes to %s - the file was edited by hand"
+                            % (path, side.get("stamp"), S.sha(body)))
+        for label, rel, h in src:
+            said = (side.get("built_from") or {}).get(label, {}).get("hash")
+            if said != h:
+                problems.append("%s: built from %s %s, but that file is now %s - the text is stale"
+                                % (path, label, said, h))
     for p in problems:
         print("FAIL " + p)
     print("\nheaders: %d files, %d problems" % (len(paths()), len(problems)))
@@ -136,10 +148,14 @@ def main():
                 written += 1
             else:
                 kept += 1
+            # the provenance lives beside the prompt, never inside it: a prompt file is the thing a lane feeds to
+            # the model, and a header in it goes to the model with the instructions
+            S.write_sidecar(path, body, src, MANIFEST_REL,
+                            prompt_rel="NERO/prompts/armor_tiers/%s_t%d.txt" % (fam_id, tier))
             rows.append({"family": fam_id, "tier": tier, "stamp": st,
                          "path": "NERO/prompts/armor_tiers/%s_t%d.txt" % (fam_id, tier),
-                         "stamp_is": "sha256 of the file body below the header block, first twelve characters, "
-                                     "and the STAMP line at the top of the file",
+                         "stamp_is": "sha256 of the prompt file's own text, first twelve characters, recorded "
+                                     "beside the prompt in its .stamp.json",
                          "built_from": {label: h for label, _, h in src},
                          "light_from_tier": A.light_from_tier(fam_id), "hue": A.hue(fam_id),
                          "large_change_at_3": A.entry(fam_id)["large_change_at_3"]})

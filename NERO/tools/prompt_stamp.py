@@ -35,22 +35,55 @@ def source_hash(path):
 
 
 def render(body, sources, manifest_rel=None):
-    """The header block and the body as one file.
+    """The prompt body alone. The stamp lives beside the file, not in it.
 
-    sources is a list of (label, repo-relative path, hash). manifest_rel is where else the stamp is recorded, or None
-    when the file is the only record of it.
+    It used to come back as a header block glued to the body, and the file was the only record of its own provenance.
+    That made the obvious thing unsafe: a lane holding a prompt and feeding it to the model sent "STAMP f0e17db3a66c,
+    this is the sha256 of the text below" along with the drawing instructions. The provenance is real and it is worth
+    keeping, so it moved rather than went: `write_sidecar` writes it to `<name>.stamp.json` next to the prompt, and
+    the prompt file now contains nothing but the prompt.
+
+    sources is a list of (label, repo-relative path, hash). manifest_rel is where else the stamp is recorded, or None.
     """
-    body = body.rstrip("\n")
-    lines = ["STAMP " + sha(body),
-             "This is the sha256 of the text below this block, first twelve characters."]
-    if manifest_rel:
-        lines.append("The same number is recorded in " + manifest_rel + ".")
-    lines.append("If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.")
-    for label, rel, h in sources:
-        lines.append("BUILT FROM %s %s (%s). If that is not the current hash of that file, this text came from an"
-                     % (label, h, rel))
-        lines.append("older source and is stale: rebuild it before drawing from it.")
-    return "\n".join(lines) + HEADER_SEP + body
+    return body.rstrip("\n")
+
+
+def sidecar_path(path):
+    """Where a prompt's provenance lives: beside it, same stem, .stamp.json."""
+    base, _ = os.path.splitext(path)
+    return base + ".stamp.json"
+
+
+def sidecar(body, sources, manifest_rel=None, prompt_rel=None):
+    """The provenance record for one prompt, as a dict a person can read."""
+    return {"schema": "nero.prompt_stamp/v1",
+            "stamp": sha(body.rstrip("\n")),
+            "prompt": prompt_rel,
+            "manifest": manifest_rel,
+            "built_from": {label: {"path": rel, "hash": h} for label, rel, h in sources},
+            "rule": "the stamp is the sha256 of the prompt file's own text, first twelve characters; a body that no "
+                    "longer hashes to it was edited by hand, and a built_from hash that no longer matches its source "
+                    "means this text came from an older source and is stale"}
+
+
+def write_sidecar(path, body, sources, manifest_rel=None, prompt_rel=None):
+    """Write the provenance beside the prompt and return its path."""
+    import json
+    p = sidecar_path(path)
+    with open(p, "w") as fh:
+        json.dump(sidecar(body, sources, manifest_rel, prompt_rel), fh, indent=1)
+        fh.write("\n")
+    return p
+
+
+def read_sidecar(path):
+    """The sidecar for a prompt path, or None when it has none."""
+    import json
+    p = sidecar_path(path)
+    if not os.path.exists(p):
+        return None
+    with open(p) as fh:
+        return json.load(fh)
 
 
 def split(text):

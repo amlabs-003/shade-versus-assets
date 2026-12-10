@@ -1,11 +1,3 @@
-STAMP b5f0a5834190
-This is the sha256 of the text below this block, first twelve characters.
-If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
-BUILT FROM limb_spec a60904283782 (NERO/tools/limb_spec.py). If that is not the current hash of that file, this text came from an
-older source and is stale: rebuild it before drawing from it.
-BUILT FROM weapon_model f100c121b1ee (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
-older source and is stale: rebuild it before drawing from it.
-
 NERO weapon master, one weapon only: a violet spear with a lit diamond window in the blade, two ravens on a filigree collar and lotus blooms on a vine-wrapped haft
 
 Weapon: a violet spear with a lit diamond window in the blade, two ravens on a filigree collar and lotus blooms on a vine-wrapped haft. a long narrow closed spire blade, pale lavender-pink, with a long diamond-shaped window down its centre filled with red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft

@@ -1,0 +1,13 @@
+{
+ "schema": "nero.prompt_stamp/v1",
+ "stamp": "a3b5a09c3421",
+ "prompt": null,
+ "manifest": null,
+ "built_from": {
+  "lean_prompt": {
+   "path": "NERO/tools/lean_prompt.py",
+   "hash": "ef0acb410b35"
+  }
+ },
+ "rule": "the stamp is the sha256 of the prompt file's own text, first twelve characters; a body that no longer hashes to it was edited by hand, and a built_from hash that no longer matches its source means this text came from an older source and is stale"
+}

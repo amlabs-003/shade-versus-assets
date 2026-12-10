@@ -35,7 +35,7 @@ import prompt_stamp as S
 
 PROMPTS = os.path.join(ROOT, "NERO", "prompts")
 
-RECORDS = re.compile(r"(as_drawn|\.note\.|^README\.md$|^forms/base_side\.txt$|^trials_.*\.md$)")
+RECORDS = re.compile(r"(as_drawn|\.note\.|^README\.md$|^forms/base_side\.txt$|^trials_.*\.md$|^armor_samples/)")
 
 
 def weapon_block(family):
@@ -83,6 +83,32 @@ def sources_named(text):
     return out
 
 
+def sidecar_problems(path, rel, text):
+    """Check one prompt against the provenance recorded beside it.
+
+    The stamp moved out of the prompt file and into <name>.stamp.json, because a header inside the file went to the
+    model with the instructions. The two questions are unchanged: does the body still hash to the stamp it was built
+    with, and is every source it was built from still the source in the tree.
+    """
+    side = S.read_sidecar(path)
+    out = []
+    body = text.rstrip("\n")
+    if S.sha(body) != side.get("stamp"):
+        out.append("%s: its sidecar says %s and the prompt file hashes to %s - the file was edited by hand"
+                   % (rel, side.get("stamp"), S.sha(body)))
+    for label, info in (side.get("built_from") or {}).items():
+        src_rel = info.get("path")
+        try:
+            now = S.source_hash(os.path.join(ROOT, src_rel))
+        except OSError:
+            out.append("%s: its sidecar names source %s, which is not in the tree" % (rel, src_rel))
+            continue
+        if info.get("hash") != now:
+            out.append("%s: built from %s %s, but that file is now %s - the text is stale"
+                       % (rel, label, info.get("hash"), now))
+    return out
+
+
 def main():
     problems, exempt, frozen, checked = [], 0, 0, 0
     for dirpath, _, names in os.walk(PROMPTS):
@@ -98,7 +124,10 @@ def main():
             if rel.startswith("compact" + os.sep):
                 frozen += 1
                 continue
-            if S.read_stamp(text):
+            if S.read_sidecar(path) is not None:
+                checked += 1
+                problems += sidecar_problems(path, rel, text)
+            elif S.read_stamp(text):
                 checked += 1
                 live = [(label, r, S.source_hash(os.path.join(ROOT, r))) for label, r in sources_named(text)]
                 problems += S.verify(path, live)
@@ -109,12 +138,12 @@ def main():
                 checked += 1
                 problems += frame_problems(rel, path, text, require_weapon=False)
             else:
-                problems.append("%s: no stamp block and no frame header, so whoever holds it cannot tell which "
-                                "text it is" % rel)
+                problems.append("%s: no sidecar and no header, so whoever holds it cannot tell which text it is" % rel)
     for p in problems:
         print("FAIL " + p)
     print("\n%d prompts checked, %d problems" % (checked, len(problems)))
-    print("%d records exempt (as_drawn copies, the side form that was sent, the README)" % exempt)
+    print("%d records exempt (as_drawn copies, the side form that was sent, the hand-written sample prompts, "
+          "the README)" % exempt)
     print("%d compact files frozen by the composer limit refusal, reported and not failed" % frozen)
     return 1 if problems else 0
 

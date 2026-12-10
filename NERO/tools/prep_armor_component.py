@@ -44,13 +44,24 @@ CANVAS = 1024
 MARGIN = 24          # the component contract's clear canvas on every side
 ALPHA_FIG = 24       # a pixel is figure at or above this alpha, the same threshold the gates use
 
-# the slot names the rig gives a bone and a second end for; a piece with no span is placed, not scaled
+# The slots the rig gives two ends for, and how it gives them. A bare bone id takes the bone's own child as the
+# second end, which is how every limb segment is already described in the manifest; a pair names both ends where
+# the rig's chain does not run the way the piece does (a collar runs neck to chest, a chest plate chest to pelvis,
+# a head runs from its pivot to the crown the scale block already fixes). A slot in neither is placed as drawn and
+# says so in its record rather than taking a scale this tool invented for it.
 SLOT_BONE = {
     "upper_arm_near": "upper_arm_near", "upper_arm_far": "upper_arm_far",
     "forearm_guard_near": "forearm_near", "forearm_guard_far": "forearm_far",
     "thigh_near": "thigh_near", "thigh_far": "thigh_far",
     "shin_near": "shin_near", "shin_far": "shin_far",
+    "boot_near": "foot_near", "boot_far": "foot_far",
 }
+SLOT_PAIR = {
+    "chest_plate": ("chest", "pelvis"),
+    "torso_underlayer": ("chest", "pelvis"),
+    "collar": ("neck", "chest"),
+}
+SLOT_CROWN = {"head_face", "hair", "helmet"}
 
 
 def rig():
@@ -61,17 +72,24 @@ def rig():
 def bone_span(rg, slot):
     """(pivot_a, pivot_b, length, name_a, name_b) for the piece's bone, or None where the rig gives no second
     end. Read from the manifest so the number is the rig's, not this tool's."""
-    bone = SLOT_BONE.get(slot)
-    if not bone:
-        return None
     piv = {b["id"]: (float(b["pivot"]["x"]), float(b["pivot"]["y"])) for b in rg["bones"]}
     notes = {b["id"]: b.get("notes", "").split(";")[0].replace("near ", "").replace("far ", "")
              for b in rg["bones"]}
-    child = None
-    for b in rg["bones"]:
-        if b.get("parent") == bone:
-            child = b["id"]
-            break
+    if slot in SLOT_CROWN:
+        bone, child = "head", "crown"
+        piv["crown"] = (float(rg["scale"]["body_center_x"]), float(rg["scale"]["crown_y"]))
+        notes["crown"] = "crown"
+    elif slot in SLOT_PAIR:
+        bone, child = SLOT_PAIR[slot]
+    else:
+        bone = SLOT_BONE.get(slot)
+        if not bone:
+            return None
+        child = None
+        for b in rg["bones"]:
+            if b.get("parent") == bone:
+                child = b["id"]
+                break
     if child is None or bone not in piv or child not in piv:
         return None
     (x0, y0), (x1, y1) = piv[bone], piv[child]

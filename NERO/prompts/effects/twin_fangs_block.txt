@@ -1,13 +1,3 @@
-STAMP 05dff6a702da
-This is the sha256 of the text below this block, first twelve characters.
-If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
-BUILT FROM nero_data 199c19ecefe9 (NERO/tools/nero_data.py). If that is not the current hash of that file, this text came from an
-older source and is stale: rebuild it before drawing from it.
-BUILT FROM weapon_model 4fc9977f3373 (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
-older source and is stale: rebuild it before drawing from it.
-BUILT FROM character_model 6e33a3699c36 (NERO/tools/character_model.py). If that is not the current hash of that file, this text came from an
-older source and is stale: rebuild it before drawing from it.
-
 NERO effect layer: twin_fangs_block
 
 A single effect layer, drawn on its own with nothing else in the image: a small braced flare where the shaft or head takes the hit, hugging the guard line.

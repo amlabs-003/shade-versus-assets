@@ -1,0 +1,13 @@
+{
+ "schema": "nero.prompt_stamp/v1",
+ "stamp": "63e7dd0ac999",
+ "prompt": "NERO/prompts/armor_tiers/infernal_t1.txt",
+ "manifest": "NERO/manifests/armor_tier_stamps_2026-12-10.json",
+ "built_from": {
+  "armour_model": {
+   "path": "NERO/tools/armor_model.py",
+   "hash": "d4a758df6fb3"
+  }
+ },
+ "rule": "the stamp is the sha256 of the prompt file's own text, first twelve characters; a body that no longer hashes to it was edited by hand, and a built_from hash that no longer matches its source means this text came from an older source and is stale"
+}

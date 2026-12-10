@@ -272,6 +272,7 @@ def main(argv):
         if not check_only:
             with open(p, "w") as fh:
                 fh.write(S.render(text, MASTER_SOURCES()) + "\n")
+            S.write_sidecar(p, text, MASTER_SOURCES(), prompt_rel="NERO/prompts/masters/master_%s.txt" % fam)
             written += 1
         print("%-12s %4d chars  object-description body words (exempt): %s"
               % (fam, len(text), ", ".join(obj_only) if obj_only else "none"))

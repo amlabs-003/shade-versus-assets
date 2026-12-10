@@ -156,11 +156,19 @@ NO_STAMP = {"forms/base_side.txt", "README.md"}
 
 
 def write(rel, text):
+    """The prompt file holds the prompt and nothing else. Its provenance goes beside it.
+
+    The header used to live inside this file, so a lane that did the obvious thing - open the prompt, feed it to the
+    model - sent the stamp line along with the drawing instructions. The stamp is now in <name>.stamp.json, which is
+    where a person reads it and where the header check looks for it.
+    """
     body = textwrap.dedent(text).strip()
     p = os.path.join(PROMPTS, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w") as f:
-        f.write((body if rel in NO_STAMP else S.render(body, stamp_sources())) + "\n")
+        f.write(body + "\n")
+    if rel not in NO_STAMP:
+        S.write_sidecar(p, body, stamp_sources(), prompt_rel="NERO/prompts/" + rel)
     return p
 
 def slot_info(slot_id):

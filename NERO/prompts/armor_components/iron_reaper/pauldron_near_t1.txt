@@ -1,13 +1,3 @@
-STAMP bec3a0225706
-This is the sha256 of the text below this block, first twelve characters.
-If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
-BUILT FROM nero_data 199c19ecefe9 (NERO/tools/nero_data.py). If that is not the current hash of that file, this text came from an
-older source and is stale: rebuild it before drawing from it.
-BUILT FROM weapon_model 4fc9977f3373 (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
-older source and is stale: rebuild it before drawing from it.
-BUILT FROM character_model 6e33a3699c36 (NERO/tools/character_model.py). If that is not the current hash of that file, this text came from an
-older source and is stale: rebuild it before drawing from it.
-
 NERO armor component: Iron Reaper / pauldron_near / tier 1
 
 One isolated armor piece, drawn on its own. near shoulder. Bone it mounts on: shoulders. Role in the set: armor.

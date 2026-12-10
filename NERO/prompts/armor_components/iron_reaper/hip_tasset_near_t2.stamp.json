@@ -1,0 +1,21 @@
+{
+ "schema": "nero.prompt_stamp/v1",
+ "stamp": "d07235d4dc62",
+ "prompt": "NERO/prompts/armor_components/iron_reaper/hip_tasset_near_t2.txt",
+ "manifest": null,
+ "built_from": {
+  "nero_data": {
+   "path": "NERO/tools/nero_data.py",
+   "hash": "199c19ecefe9"
+  },
+  "weapon_model": {
+   "path": "NERO/tools/weapon_model.py",
+   "hash": "4fc9977f3373"
+  },
+  "character_model": {
+   "path": "NERO/tools/character_model.py",
+   "hash": "6e33a3699c36"
+  }
+ },
+ "rule": "the stamp is the sha256 of the prompt file's own text, first twelve characters; a body that no longer hashes to it was edited by hand, and a built_from hash that no longer matches its source means this text came from an older source and is stale"
+}

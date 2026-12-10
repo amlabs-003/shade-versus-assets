@@ -131,6 +131,7 @@ def write(fam):
             S.source_hash(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lean_prompt.py")))]
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(S.render(text, src) + "\n")
+    S.write_sidecar(path, text, src)
     return path, len(text)
 
 

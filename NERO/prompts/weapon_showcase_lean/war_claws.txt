@@ -1,9 +1,3 @@
-STAMP fa72ef287d24
-This is the sha256 of the text below this block, first twelve characters.
-If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
-BUILT FROM lean_prompt b74261696948 (NERO/tools/lean_prompt.py). If that is not the current hash of that file, this text came from an
-older source and is stale: rebuild it before drawing from it.
-
 NERO weapon showcase pose: War Claws, tier 1.
 
 Front-facing, full-body showcase pose of NERO wearing the War Claws on one armoured forearm, looking

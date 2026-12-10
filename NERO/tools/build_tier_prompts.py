@@ -674,6 +674,7 @@ def main():
                 written += 1
             else:
                 kept += 1
+            S.write_sidecar(path, text, TIER_SOURCES(), prompt_rel=os.path.relpath(path, os.path.join(ROOT, "NERO")))
             for clause in delta_flags(fam, tier):
                 delta_hits.append("%s tier %d: %r names a part the family already has and changes no "
                                   "material, finish, colour or shape" % (fam["id"], tier, clause))
