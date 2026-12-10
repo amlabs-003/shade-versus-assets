@@ -139,7 +139,7 @@
    "tiers": [
     {
      "tier": 1,
-     "summary": "simple forged construction, matte dark steel, plain iron fittings, the fissures unlit, dark cracks in the steel, and the cross burst a dark cut at the guard centre",
+     "summary": "simple forged construction, matte dark steel, plain iron fittings, the red fissures lit only in the lower third of the blade nearest the guard and the thin red lines lit through the guard, the upper two thirds of the blade and the whole flat stay dark, the fuller and the cross burst stay dark, and none of the red leaves the blade",
      "path": "weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -199,7 +199,7 @@
     },
     {
      "tier": 2,
-     "summary": "fuller groove, gold fracture lines on the steel, longer crossguard with a ward spike",
+     "summary": "the fissures lit the full length of the blade body with the thin red lines lit through the guard, the fuller groove lit red down the blade and the cross burst burning red at the guard centre, the flat between the fissures still dark, and still no light leaving the blade",
      "path": "weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -259,7 +259,7 @@
     },
     {
      "tier": 3,
-     "summary": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge",
+     "summary": "layered black steel, violet-grey etched fuller, severe ornate guard, the whole flat of the blade burning deep red between the fissures, lit from within so the blade reads as a red blade rather than a dark blade with bright lines on it, and the fissures and the guard lines brighter still inside that red, the cross burst burning red at the guard centre, the light leaving the weapon past the tip as a saturated red glow hanging in the air just beyond the point, unmistakably red rather than pale or pink, large enough to be seen from across a room, entirely outside the weapon's outline and brighter than any light on the weapon itself, and no new light inside the guard's openwork, which is a hole and not a light source, so the voids stay dark and the light does not gather in them, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the tip and around the whole weapon, so that light leaving the tip has room to fall into",
      "path": "weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -640,7 +640,7 @@
     },
     {
      "tier": 2,
-     "summary": "gold fracture lines along both blades, the red edge glow deepened to a hot crimson",
+     "summary": "the two blades with red-orange flame along their cutting edges, white-hot at the core with the pale band along the edge, the flats the dark charcoal-ember material, and the gold fittings carrying no fire at all",
      "path": "weapons/twin_fangs/t2/weapon_twin_fangs_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -702,7 +702,7 @@
     },
     {
      "tier": 3,
-     "summary": "black flame blade with gold-etched spines, bright red edges",
+     "summary": "the same fire over the whole of both blades and rising past their tips outside the weapon's outline, so the silhouette itself is on fire, and the gold fittings carrying it as well, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the tips and around the whole weapon, so that the flames standing past the tips have room inside the frame",
      "path": "weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -1029,7 +1029,7 @@
    "tiers": [
     {
      "tier": 1,
-     "summary": "plain dark shaft, matte iron head, single thin red edge",
+     "summary": "plain dark shaft, the head in its own pale lavender-pink held matte, the diamond window and the keyhole core dark and unlit so their crack lines read as dark cracks rather than as light, a single thin red edge, and no glow anywhere on the weapon",
      "path": "weapons/void_spear/t1/weapon_void_spear_t1_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -1088,7 +1088,7 @@
     },
     {
      "tier": 2,
-     "summary": "segmented shaft with dark bands, gold fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft",
+     "summary": "segmented shaft with dark bands, thin silver fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft",
      "path": "weapons/void_spear/t2/weapon_void_spear_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -1147,7 +1147,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards, the two ravens on the collar and the violet flame coil at the lower haft",
+     "summary": "black steel head with a void slit, silver-etched shaft bands, red edges, the two ravens on the collar and the violet flame coil at the lower haft, and the light leaving the blade along the line of the thrust as a short violet-pink flare, brighter than any light on the weapon itself, entirely outside the blade's outline, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the weapon and around it, so that the light leaving it has room inside the frame",
      "path": "weapons/void_spear/t3/weapon_void_spear_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -1652,7 +1652,7 @@
     },
     {
      "tier": 3,
-     "summary": "a heavy spiked crown, spine barbs of varying length, red veining across the black blade face, ribbons wrapping the haft, a spiked star ferrule, restrained red motes at the edge",
+     "summary": "a heavy spiked crown, spine barbs of varying length, red veining across the black blade face, ribbons wrapping the haft, a spiked star ferrule, and a soft red smear of light trailing behind the curve of the blade, outside the weapon's outline, red rather than white, thicker than the blade's own edge line and fading outward as it goes, so it reads as light the blade has left behind rather than a line drawn behind it, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the weapon and around it, so that the light leaving it has room inside the frame",
      "path": "weapons/soul_reaper/t3/weapon_soul_reaper_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -2171,7 +2171,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel head with gold band, glowing red cracks, spiked reverse",
+     "summary": "black steel head with a plum band, glowing red cracks, spiked reverse, the red heat rising off the four spikes on the armoured cap as short red tongues, each still attached at its base and standing outside the head's outline, so the head grows teeth of light, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the weapon and around it, so that the light leaving it has room inside the frame",
      "path": "weapons/war_hammer/t3/weapon_war_hammer_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -2568,7 +2568,7 @@
     },
     {
      "tier": 2,
-     "summary": "reinforced cheek, gold fracture lines on the crescent, dull teal heat",
+     "summary": "reinforced cheek, pale blue fracture lines on the crescent, dull teal heat",
      "path": "weapons/doom_axe/t2/weapon_doom_axe_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -2635,7 +2635,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel crescent with gold-etched cheek, a glowing teal-cyan edge",
+     "summary": "black steel crescent with pale blue scrollwork across the cheek, a glowing teal-cyan edge, the flame standing off the outer arc lifted off the edge as longer lit tongues that trail past the crescent's outline, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the weapon and around it, so that the light leaving it has room inside the frame",
      "path": "weapons/doom_axe/t3/weapon_doom_axe_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3028,7 +3028,7 @@
     },
     {
      "tier": 2,
-     "summary": "gold fracture lines on the braces",
+     "summary": "cyan fracture lines across the braces",
      "path": "weapons/war_claws/t2/weapon_war_claws_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3086,7 +3086,7 @@
     },
     {
      "tier": 3,
-     "summary": "black crystal blades with gold-etched bases, glowing cyan edges",
+     "summary": "black crystal blades with cyan-etched bases, glowing cyan edges, and each claw leaving a short cyan streak hanging in the air behind it, brighter than the glow on the claws, entirely outside the hand's outline, four separate streaks following four separate paths with nothing filling the space between them, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the weapon and around it, so that the light leaving it has room inside the frame",
      "path": "weapons/war_claws/t3/weapon_war_claws_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3277,12 +3277,12 @@
    "reach_px": 700,
    "mass": "medium",
    "balance": "each blade balanced at its own grip, the chain the link between them",
-   "construction": "two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them",
+   "construction": "two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them",
    "identity_parts": [
     "two black crescent kama blades with a bright blue-white inner edge",
     "hooked rear spur on each blade",
     "faint blue floral engraving on each upper flat",
-    "short grip of lilac cord wrapped over a dark core on each blade",
+    "short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on each blade",
     "spiked star head end weights with blue tassels",
     "dark link chains between them"
    ],
@@ -3438,7 +3438,7 @@
       "two black crescent kama blades with a bright blue-white inner edge",
       "hooked rear spur on each blade",
       "faint blue floral engraving on each upper flat",
-      "short grip of lilac cord wrapped over a dark core on each blade",
+      "short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on each blade",
       "spiked star head end weights with blue tassels",
       "dark link chains between them"
      ],
@@ -3449,11 +3449,12 @@
        [
         "two black crescent kama blades with a bright blue-white inner edge",
         "faint blue floral engraving on each upper flat",
-        "short grip of lilac cord wrapped over a dark core on each blade",
         "spiked star head end weights with blue tassels",
         "dark link chains between them"
        ],
-       []
+       [
+        "short grip of lilac cord wrapped over a dark core on each blade"
+       ]
       ],
       "present": [
        [],
@@ -3470,7 +3471,7 @@
     },
     {
      "tier": 2,
-     "summary": "gold fracture lines on both blades, reinforced grip collars",
+     "summary": "blue-white fracture lines along both blades, reinforced grip collars",
      "path": "weapons/twinblade/t2/weapon_twinblade_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3498,7 +3499,7 @@
       "two black crescent kama blades with a bright blue-white inner edge",
       "hooked rear spur on each blade",
       "faint blue floral engraving on each upper flat",
-      "short grip of lilac cord wrapped over a dark core on each blade",
+      "short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on each blade",
       "spiked star head end weights with blue tassels",
       "dark link chains between them"
      ],
@@ -3509,11 +3510,12 @@
        [
         "two black crescent kama blades with a bright blue-white inner edge",
         "faint blue floral engraving on each upper flat",
-        "short grip of lilac cord wrapped over a dark core on each blade",
         "spiked star head end weights with blue tassels",
         "dark link chains between them"
        ],
-       []
+       [
+        "short grip of lilac cord wrapped over a dark core on each blade"
+       ]
       ],
       "present": [
        [],
@@ -3530,7 +3532,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel blades with gold-etched fullers, ornate grip collars, brighter blue-white edges",
+     "summary": "black steel blades with blue-white etched fullers, ornate grip collars, brighter blue-white edges, and the small blue light in each star head brightening, and the light running the whole length of the chain and past the end weights, so the chain reads lit outside the blades' outline, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the weapon and around it, so that the light leaving it has room inside the frame",
      "path": "weapons/twinblade/t3/weapon_twinblade_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3558,7 +3560,7 @@
       "two black crescent kama blades with a bright blue-white inner edge",
       "hooked rear spur on each blade",
       "faint blue floral engraving on each upper flat",
-      "short grip of lilac cord wrapped over a dark core on each blade",
+      "short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on each blade",
       "spiked star head end weights with blue tassels",
       "dark link chains between them"
      ],
@@ -3569,11 +3571,12 @@
        [
         "two black crescent kama blades with a bright blue-white inner edge",
         "faint blue floral engraving on each upper flat",
-        "short grip of lilac cord wrapped over a dark core on each blade",
         "spiked star head end weights with blue tassels",
         "dark link chains between them"
        ],
-       []
+       [
+        "short grip of lilac cord wrapped over a dark core on each blade"
+       ]
       ],
       "present": [
        [],
