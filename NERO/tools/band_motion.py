@@ -42,10 +42,15 @@ adjacent step and is measured against the same adjacent tolerance as every other
 
 usage:  python3 NERO/tools/band_motion.py <strip.png> [frames]
 """
+import os
+import re
 import sys
 
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import limb_spec
 
 # SPEC PARAMETER, not a lane choice: the alpha level above which a pixel counts as figure.
 # Pinned at 64 because the key leaves a faint fringe at the silhouette (alpha 15-20 on the sole of
@@ -58,6 +63,11 @@ ALPHA_MIN = 64
 # it is measured, and every number states the canvas it was taken at the same way it states
 # ALPHA_MIN. Two numbers taken at different scales are not comparable.
 CANVAS = 1024
+
+# The cell the delivered sheets were built at. Kept because those files are records of what was delivered, and a sheet
+# measured at a cell it was not built at is measured on the wrong ruler. A new sheet built at a per-row cell matches its
+# row's declared cell and never reads this table.
+LEGACY_CELLS = {1024: 968}
 MIN_WEIGHT = 500.0
 BAND_FRACTIONS = (
     ("head", 0.00, 0.10),
@@ -291,7 +301,7 @@ def contact_reference():
     return LAST_CONTACT_REFERENCE
 
 
-def contact_groups(alpha, ground_row=None):
+def contact_groups(alpha, ground_row):
     """[(x, y, mass)] of the figure's ground contact groups in one frame, lowest first.
 
     The figure's bottom band is labelled into connected groups, so each group is a place where the
@@ -307,7 +317,7 @@ def contact_groups(alpha, ground_row=None):
     rows = np.where(fig.any(axis=1))[0]
     y_low, y_top = int(rows.max()), int(rows.min())
     band = max(CONTACT_BAND_MIN_PX, int(round(CONTACT_BAND_FRACTION * (y_low - y_top + 1))))
-    if ground_row is not None:
+    if True:
         # Anchored to the declared ground. The band is the rows a foot can occupy at that ground, and the ink below the
         # band is ignored: a blade hanging under the soles is not a foot. If nothing is in the band, this frame has no
         # ground contact and says so rather than returning whatever was lowest.
@@ -320,10 +330,7 @@ def contact_groups(alpha, ground_row=None):
             m[lo:hi + 1, :] = fig[lo:hi + 1, :]
         if not m.any():
             return []
-    else:
-        LAST_CONTACT_REFERENCE = "ink"
-        m = np.zeros_like(fig)
-        m[max(0, y_low - band + 1):y_low + 1, :] = fig[max(0, y_low - band + 1):y_low + 1, :]
+
     lab, n = ndi.label(m)
     cols = np.arange(alpha.shape[1], dtype=float)
     rws = np.arange(alpha.shape[0], dtype=float)
@@ -342,7 +349,7 @@ def contact_groups(alpha, ground_row=None):
 SUPPORT_HOW = "stance"      # "stance": the mass-weighted centre of every ground contact group
 
 
-def support_x(alpha, how=None, ground_row=None):
+def support_x(alpha, how=None, *, ground_row):
     """Column the body's position is measured from in one frame, or None without ground contact.
 
     "lowest" takes the single lowest contact group, which is the planted foot on a one-foot contact.
@@ -447,7 +454,8 @@ def strip_series(path, frames=None):
     masses = [p[1] for p in pairs]
     bad = {}
     abs_series = [dict(f) for f in series]
-    supports = [support_x(a[:, i * w:(i + 1) * w, 3]) for i in range(n)]
+    _g = declared_ground_row(path, family)
+    supports = [support_x(a[:, i * w:(i + 1) * w, 3], ground_row=_g) for i in range(n)]
     return relative_series(series, supports), masses, bad, abs_series, supports
 
 
@@ -1034,7 +1042,7 @@ def strip_series_aligned(path, frames, family=None, box_mode="frame", weapon="fr
         boxes.append(box)
         use = rowbox if box_mode == "fixed" else box
         pairs.append(frame_series(fr, use, mask=bmask))
-        groups.append(contact_groups(fr[:, :, 3]))
+        groups.append(contact_groups(fr[:, :, 3], declared_ground_row(path, family)))
         shares.append(weapon_occlusion(fr, use, family, W=(Wrow if weapon == "row" else None), bmask=bmask))
     notes = list(notes) + ([rownote] if rownote else []) + ([wnote] if wnote else [])
     # the foot is tracked as one group carried forward by nearest column, not re-picked as "the
@@ -1083,7 +1091,7 @@ def foot_lengths_in(path, frames):
     for i in range(frames):
         fr = a[:, i * w:(i + 1) * w, :]
         alpha = fr[:, :, 3]
-        gs = contact_groups(alpha)
+        gs = contact_groups(alpha, declared_ground_row(path))
         if len(gs) != 1:
             out.append(None)
             continue
@@ -1137,10 +1145,46 @@ def foot_length(path, frames, family=None):
 
 
 def _frames_of_name(path):
-    import os
-    import re
-    m = re.search(r"_(\d+)x1024_", os.path.basename(path))
+    # The cell is not a constant in a sheet name. A sheet is <frames>x<cell>_vNN, so both numbers are read and the cell
+    # comes back with the count - the old pattern required "x1024" and would have reported 1 frame for a 1536 sheet.
+    m = re.search(r"_(\d+)x(\d+)_", os.path.basename(path))
     return int(m.group(1)) if m else 1
+
+
+def sheet_cell_of(path, family=None):
+    """(family, anim, frames, cell_px) from a sheet name, or what cannot be read as None."""
+    base = os.path.basename(path)
+    m = re.search(r"anim_([a-z_]+)_([A-Z_0-9]+)_(\d+)x(\d+)_", base)
+    if not m:
+        return (family, None, 1, None)
+    return (family or m.group(1), m.group(2), int(m.group(3)), int(m.group(4)))
+
+
+def declared_ground_row(path, family=None):
+    """The ground row this sheet declares, from row_cell, in the sheet's own pixel rows.
+
+    Required, with no default. A default here would be the silent fallback this change removes: an omitted argument would
+    quietly measure the ink again. A sheet whose name does not say which family and animation it holds, or whose cell the
+    spec cannot size, fails and names the sheet rather than guessing.
+    """
+    fam, anim, frames, cell_px = sheet_cell_of(path, family)
+    if not fam or not anim or cell_px is None:
+        raise SystemExit(
+            "band_motion: %s declares no ground row - its name does not read as anim_<family>_<ANIM>_<frames>x<cell>_vNN "
+            "and no family was given. A sheet with no declared ground is not measured on a reference rediscovered from "
+            "its own ink." % os.path.basename(path))
+    cell = limb_spec.row_cell(fam, anim, frames)
+    h = Image.open(path).size[1]
+    if h == cell["canvas"]:
+        return int(cell["ground"])
+    # A sheet built at a cell the spec no longer sizes: the delivered 1024 sheets are records of what was delivered at
+    # 1024, and their ground row is a declared fact of that cell, not something to rediscover from the ink. A height that
+    # is not a known cell fails naming itself rather than being measured on a guess.
+    if h in LEGACY_CELLS:
+        return int(LEGACY_CELLS[h])
+    raise SystemExit(
+        "band_motion: %s is %d px tall, which is neither the cell its row declares (%d) nor a cell this tool knows. "
+        "A sheet whose ground row cannot be declared is not measured." % (os.path.basename(path), h, cell["canvas"]))
 
 
 def report_aligned(path, frames, family=None, loop=True, box_mode="frame", weapon="frame"):
@@ -1231,7 +1275,8 @@ def strip_series_body(path, frames, family=None):
     masses = [p[1] for p in pairs]
     bad = {}
     abs_series = [dict(f) for f in series]
-    supports = [support_x(a[:, i * w:(i + 1) * w, 3]) for i in range(frames)]
+    _g = declared_ground_row(path, family)
+    supports = [support_x(a[:, i * w:(i + 1) * w, 3], ground_row=_g) for i in range(frames)]
     return (relative_series(series, supports), masses, bad, abs_series, supports,
             boxes, sorted(set(notes)))
 
@@ -1353,7 +1398,8 @@ def report_body_share(path, frames, family=None, loop=True):
         alpha[fr[:, :, 3] < ALPHA_MIN] = 0.0
         body_mass.append(float(alpha[box[1]:box[3] + 1, box[0]:box[2] + 1].sum()) if box else 0.0)
     abs_ser = [dict(f) for f in series]
-    supports = [support_x(fr[:, :, 3]) for fr in (a[:, i * w:(i + 1) * w, :] for i in range(frames))]
+    _g = declared_ground_row(path, family)
+    supports = [support_x(fr[:, :, 3], ground_row=_g) for fr in (a[:, i * w:(i + 1) * w, :] for i in range(frames))]
     series = relative_series(series, supports)
     bad, mshare = {}, {name: [None for _ in masses] for name, _, _ in BAND_FRACTIONS}
     hs = [b[3] - b[1] + 1 for b in boxes if b]

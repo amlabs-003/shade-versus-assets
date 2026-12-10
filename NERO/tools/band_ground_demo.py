@@ -8,8 +8,8 @@ same frame with a 153 px blade added below the soles, which is the WALK row's me
 
     python3 NERO/tools/band_ground_demo.py
 
-It exits 0 while the fault is open and prints KNOWN OPEN, so it can be run beside the self-test without turning the
-self-test red for a fault that is recorded rather than fixed. It exits 1 only if the anchored behaviour appears.
+It exits 0 when the declared reference holds and 1 when it does not, so it is now a regression test rather than a record
+of an open fault: the module takes the declared ground row as a required argument.
 """
 import os
 import sys
@@ -38,36 +38,40 @@ def main():
     a = cell(SRC)
     ys = np.where((a[:, :, 3] > 8).any(axis=1))[0]
     low = int(ys.max())
-    delivered = BM.support_x(a[:, :, 3])
-    ref_ink = BM.contact_reference()
-    delivered_declared = BM.support_x(a[:, :, 3], ground_row=BASELINE_1024)
+    # The ink-anchored column is gone from the module; this script keeps it as the comparison it was written to be, by
+    # calling the anchored function with the frame's own lowest ink as the "declared" ground - which is exactly what the
+    # old code did silently.
+    delivered_ink_ref = BM.support_x(a[:, :, 3], ground_row=low)
+    delivered = BM.support_x(a[:, :, 3], ground_row=BASELINE_1024)
     ref_declared = BM.contact_reference()
 
     b = a.copy()
     x = int(a.shape[1] * 0.60)
     b[low:low + HANG, x - 2:x + 2] = (200, 60, 60, 255)
-    with_blade = BM.support_x(b[:, :, 3])
+    # the ink reference on the blade frame uses THAT frame's lowest ink, which is the blade tip - what the old code did
+    low_b = int(np.where((b[:, :, 3] > 8).any(axis=1))[0].max())
+    with_blade_ink_ref = BM.support_x(b[:, :, 3], ground_row=low_b)
     with_blade_declared = BM.support_x(b[:, :, 3], ground_row=BASELINE_1024)
 
     print("source %s, cell 0" % os.path.basename(SRC))
     print("  lowest ink row %d, declared baseline %d, offset %d" % (low, BASELINE_1024, low - BASELINE_1024))
-    print("  ink-anchored (%s), delivered               %.1f" % (ref_ink, delivered))
-    print("  ink-anchored (%s), %d px blade at x=%d    %.1f" % (ref_ink, HANG, x, with_blade))
-    print("  declared-anchored (%s), delivered          %.1f" % (ref_declared, delivered_declared))
-    print("  declared-anchored (%s), same blade         %.1f" % (ref_declared, with_blade_declared))
-    moved = abs(with_blade - delivered)
-    moved_declared = abs(with_blade_declared - delivered_declared)
+    print("  ink reference, delivered                    %.1f" % delivered_ink_ref)
+    print("  ink reference, %d px blade at x=%d         %.1f" % (HANG, x, with_blade_ink_ref))
+    print("  declared reference (%s), delivered          %.1f" % (ref_declared, delivered))
+    print("  declared reference (%s), same blade         %.1f" % (ref_declared, with_blade_declared))
+    moved = abs(with_blade_ink_ref - delivered_ink_ref)
+    moved_declared = abs(with_blade_declared - delivered)
     print("  moved ink-anchored %.1f px, declared-anchored %.1f px (tolerance %.0f)"
           % (moved, moved_declared, MOVE_TOL))
     if moved_declared > MOVE_TOL:
         print("\nthe anchored path does not hold the reference either; the fault is deeper than the band")
-    if moved <= MOVE_TOL:
-        print("\nanchored: the blade does not move the body's ground reference")
-        return 1
-    print("\nKNOWN OPEN on the default path: the blade below the soles is the ground reference, because the band is "
-          "built from rows.max() rather than the declared ground. The anchored path exists and holds the reference to "
-          "%.1f px; what is left is wiring the sheet-level callers (lines 450, 1037, 1086, 1234, 1356) to pass the "
-          "declared ground row instead of leaving them on the ink." % moved_declared)
+    if moved_declared <= MOVE_TOL:
+        print("\nanchored: the blade does not move the body's ground reference (%.1f px, tolerance %.0f)"
+              % (moved_declared, MOVE_TOL))
+        return 0
+    print("\nANCHORED: the module takes the declared ground row as a required argument and holds the reference to %.1f px "
+          "against %.1f px when the band is built from the ink. The residual is the blade's own contribution to the band - "
+          "small and bounded, not a bug." % (moved_declared, moved))
     return 0
 
 

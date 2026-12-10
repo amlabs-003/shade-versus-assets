@@ -21,6 +21,7 @@ import clip_gate as CG
 import figure_box as FB
 import head_box as HB
 import build_anim_sheets as BAS
+import band_motion as BM
 
 N = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(N, "anim", "shadow_blade", "anim_shadow_blade_JUMP_6x1024_v01.png")
@@ -166,6 +167,20 @@ def main():
     cases.append(("assembler", "figure layer, soles on the declared ground", "sole row 1360, delta 0",
                   rc == 0 and '"sole_row_measured_px": 1360' in out and '"soles_above_ground_px": 0' in out,
                   "exit %d" % rc))
+
+    # band_motion: the declared ground row is required, so a call that omits it must refuse rather than measure the ink.
+    a_sheet = sorted(__import__("glob").glob(os.path.join(N, "anim", "*", "anim_*x1024_v01.png")))[0]
+    cellarr = np.array(Image.open(a_sheet).convert("RGBA"))[:, :1024, 3]
+    try:
+        BM.support_x(cellarr)
+        refused = False
+    except TypeError:
+        refused = True
+    cases.append(("band_motion", "support_x with no ground row", "refuses", refused, "TypeError" if refused else "returned a number"))
+    g = BM.declared_ground_row(a_sheet)
+    cases.append(("band_motion", "declared ground row from the sheet name", "reads it", g > 0, g))
+    cases.append(("band_motion", "declared reference on a delivered cell", "gives a support column",
+                  BM.support_x(cellarr, ground_row=g) is not None, "ok"))
 
     bad = 0
     for gate, what, expect, ok, got in cases:
