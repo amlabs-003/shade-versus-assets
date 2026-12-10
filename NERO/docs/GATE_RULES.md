@@ -152,6 +152,25 @@ Two numbers stay apart on purpose: the declared ground is the fact, the measured
 tolerance is a defect in the drawing and is reported, never corrected by the pin - a pin that also corrected the drawing
 would hide the frames a gate should catch.
 
+### Settled: the 620 is a swing envelope, not a blade length
+
+`limb_spec`'s own comment says the cell "leaves 460 px above the crown for a 620 px reach to swing through". The 620 is the
+reach the cell was sized to hold, not a length any blade was asked to be, and the delivered masters confirm it - their blade
+lengths are 395.1 px (twin_fangs), 411.6 (doom_axe), 504.4 (shadow_blade), 519.3 (void_spear) and 570.6 (soul_reaper). A
+blade shorter than the envelope is expected and is not a defect. Do not re-open this as one.
+
+What is a real question is why a delivered blade measures short of **its own master**, and that is answered next.
+
+### The length measure is rotation-invariant; the axis it is given is the suspect
+
+`NERO/tools/weapon_length_rotation_test.py` rotates a synthetic blade of known length through 180 degrees. On the true axis
+the measured length is flat - 391.0 to 393.2 px on a 400 px blade, a 0.5 percent spread that is the 1 to 99 percentile cut,
+not a drift. On an axis 10 degrees off it reads 0.965 to 0.967, which is cos(10) = 0.985 as the geometry predicts.
+
+So the measure does not explain the 6.3 to 16.4 percent shortfall, and an axis error does: cos(30 degrees) = 0.866, a 13.4
+percent shortfall, which sits in the middle of the observed range. The next measurement is the haft axis error per frame,
+not the length.
+
 ### weapon_gate fails everything, so it cannot be given a bad case yet
 
 Measured on the delivered sheets: **0 of 44 pass**. A sample of 8 sheets produced 145 failures - head overlap 28, blade
