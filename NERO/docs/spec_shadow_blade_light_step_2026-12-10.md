@@ -1,0 +1,98 @@
+# Shadow Blade: the t2 to t3 light step, re-specced
+
+Written 2026-12-10 at main's order after the user looked at the three tiers side by side and said there is no
+difference between tier 2 and tier 3. He is right, and the measurement agrees with him.
+
+## What the delivered pair actually measures
+
+Bright-red area and mean luminance of the weapon's own ink, on the delivered 1024 sprites:
+
+| tier | ink px | mean luminance | p95 luminance | red-hot fraction | bright fraction |
+|---|---|---|---|---|---|
+| t2 v03 (e9c74ce363e2) | 87475 | 50.6 | 147.1 | 0.0375 | 0.0343 |
+| t3 v03 (ebaa5db06070) | 89528 | 49.8 | 149.0 | 0.0311 | 0.0360 |
+
+Tier 3 is not a bigger light than tier 2. By red-hot area it is very slightly smaller, and by mean luminance it is
+0.8 lower. Two tiers of a ladder that only differ inside one clause measure the same, because that is what they are.
+
+These are reports, not gates, and red-hot area is not extent: a bloom will raise it without the weapon growing.
+
+## Why it happened: the light sentence is the same at every lit tier
+
+`build_tier_prompts.py` writes the light paragraph from `weapon_model.glow()`, which returns the bare word for the
+family: for shadow_blade, `red`. So tier 2 and tier 3 both receive the identical sentence
+
+    The weapon's own light is red.
+
+The only thing separating the two drawings was one clause inside the TIER line, and that line is a single sentence
+that also carries material and finish. The light gets the least of the sentence's attention, and the two tiers come
+out with the same amount of it. Moving both ends of the range has to happen in the sentence that carries the amount.
+
+## Tier 2: the first light
+
+Replace the tier summary `fuller groove, red fracture lines on the steel` with:
+
+    fuller groove, the red fracture lines lit but only just, a deep red glow lying low inside the cracks of the
+    blade body, no bloom and no halo around them, and the cross burst a faint red ember rather than a burning cross
+
+Replace the light sentence for tier 2 with:
+
+    The weapon's own light is red, and at this tier it is barely there: a deep red glow lying low inside the
+    fracture cracks, with no bloom, no halo around the cracks, and nothing lit on the guard beyond a faint red
+    ember in the cross burst.
+
+Tier parts for tier 2 keep their gates but lose the amount:
+
+    the red fissures through the blade body
+    the cross-shaped burst at the guard centre carrying red light
+
+The second one is the single word that had to change. It reads `burning red` today, and "burning" is tier 3's
+amount. In the identity list, which the prompt says overrides other construction wording, that word was pushing
+tier 2 toward the brightness the user just called indistinguishable. The gate stays, the amount moves to the tier
+line where it belongs.
+
+## Tier 3: the metal itself
+
+Replace the tier summary `layered black steel, violet-grey etched fuller, severe ornate guard, the red light escapes
+the fissures and bleeds through the plating in thin seams across the blade face and onto the guard` with:
+
+    layered black steel with visible bevels running down both sides of the blade and visible plate edges, the
+    violet-grey etched fuller carrying a continuous molten red line along its whole length, severe ornate guard,
+    the blade's edges running molten red along both bevels, the guard's openwork voids lit from inside, and the
+    light spilling as a visible red bloom onto the steel around every lit surface
+
+Replace the light sentence for tier 3 with:
+
+    The weapon's own light is red, and at this tier it is no longer only inside the cracks: the molten red runs
+    along both bevels of the blade as a continuous edge, the fuller carries one continuous molten line rather than
+    a broken crack, the guard's openwork voids are lit from inside, and a visible red bloom spills onto the steel
+    and the guard around each lit surface.
+
+Tier parts to add at tier 3:
+
+    the blade edges molten red along both bevels
+    the fuller carrying a continuous molten red line down its length
+    the guard openwork voids lit from inside
+    a visible red bloom on the steel around the lit edges
+
+and keep `the cross-shaped burst at the guard centre burning red` at tier 3, where "burning" is true.
+
+The finish step main allowed, and it is the one thing that makes the molten edges legible: give the blade visible
+bevels down both sides and visible plate edges on the layered steel. A bevel is a change of cross-section and a
+plate edge is a change of surface. Neither changes the outline: the blade stays straight, toothless, narrowing to
+the same point, the guard keeps its wings, its voids and its horn-and-crest silhouette, and no identity part moves.
+
+## One question for main, with a pick
+
+The tier 3 line carries `violet-grey etched fuller`, which main set at 02:34:43 as the replacement for the gold
+etching. The new instruction says the fuller becomes a continuous molten line. Those meet on the same part.
+
+My pick, and what the clauses above do: the fuller keeps its violet-grey etched metal as the steel's finish, and the
+molten red line runs along the groove inside it. A groove holding a line of light is coherent, and it keeps the
+accent main chose while giving tier 3 the continuous line it needs. If main reads the molten fuller as replacing the
+violet-grey etching instead, drop `violet-grey etched` from the summary and the fuller is molten metal.
+
+## After the stamps arrive
+
+Redraw tier 2 and tier 3 only, tier 1 untouched. Then put the three side by side and judge it by whether tier 2 and
+tier 3 can be told apart in one second. If they cannot, report that rather than sending it.
