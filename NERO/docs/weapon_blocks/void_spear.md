@@ -64,7 +64,28 @@ What a draw must meet, and these are the only rules that matter on this part:
 2. All three parts are present or the frame has not drawn the ferrule: collar, crown of spikes, tapering spire. A cone with no crown is not this ferrule, and a crown with no spire is not either.
 3. Where the flame coil sits over the haft's lowest section, the coil stays translucent and the steel reads through it. The loops pass in front of the haft above the collar and never in front of the spire. A frame whose pose brings the coil down over the ferrule shows the crown and the spire through the coil's glow, not a violet blob where the ferrule should be.
 
-No frame has been checked against this description yet. It is the reference the frame check is ordered against, and it is written from the master rather than from the reference sheet because the master is the thing the frames are supposed to match.
+This description is written from the master rather than from the reference sheet, because the master is the thing the frames are supposed to match. The frames were then checked against it: see the next section for what they carry and why it differs.
+
+## What the shipped frames carry, and why it is not the master's ferrule
+
+All thirteen rows were screened frame by frame against the description above. Main's ruling on 2026-12-10: the finial is accepted as the family's ferrule, and the master's steel is recorded as a master-only treatment. Three things, plainly.
+
+- **The shipped ferrule** is a small pale-violet ornate finial: a pointed cap with one or two small curved hooks and the vine's thorns, sitting at the base of the violet flame coil. It is the same object in all 80 frames, and what varies between frames is only how much of the coil covers it and the angle it is seen at.
+- **It meets this block's own words**: "a small ornate spiked ferrule low on the haft inside the flame" is what is drawn, and the forbidden plain flat butt cap appears nowhere in the family.
+- **The master's banded steel collar, crown of a dozen spikes and tapering spire is a master-only treatment.** It is not carried into the frames, on a part about 40 px tall in a 1024 cell, and it would cost all 80 frames to carry it. That is the reason, recorded so nobody orders the redraw as a defect fix without knowing its price.
+
+Method and count, so the screen can be re-run or challenged. Every cell of all thirteen sheets was read at 466 px per cell, whole cell in context, three per row of tiles, so the butt end is visible in each frame rather than cropped to a guess; plus one 1:1 confirmation at the butt on IDLE f1. The family is **80 frames**, not the 87 quoted earlier in the night: 6 + 8 + 4 + 6 + 4 + 5 + 3 + 6 + 6 + 8 + 10 + 6 + 8. Four mechanical localisers were tried first and each one lands on the blade, a boot or a hand on some rows, so this screen is by eye and is recorded as such rather than dressed as a measurement.
+
+## Four findings from one pass, and what they are evidence for
+
+A judging pass failed all thirteen rows on 2026-12-10 01:31. Every one of its findings dissolved on inspection:
+
+- **"The butt end is drawn four ways."** Not present. It is one finial, drawn the same way 80 times; the four apparent versions are the coil's occlusion and the camera.
+- **"The weapon renders at 1.7 to 1.9 times different sizes between rows."** 1.23x through the corrected finder (0614d274).
+- **"Feet sit 11 to 30 px above the ground line."** Measured on raws, which carry no ground line at all; their bottom margins run 37 to 183 px. On the sheets the soles sit at 966 to 968.
+- **The mask verdicts themselves.** The finder's map back multiplied where it had to divide, so every mask sat tens to hundreds of pixels beside the drawing (5364c0f8).
+
+This is not a complaint about the pass. It is the evidence for the rule the library now runs on: a measurement is evidence only with its instrument named, and when two instruments disagree the record says both. Each of the four was a real number produced by a ruler that was not touching the thing it claimed to measure.
 
 ## Stated deviations on the delivered master
 
