@@ -1980,6 +1980,19 @@
     "recall_median": 0.837,
     "uncovered_outside_px_max": 10035
    }
+  },
+  "cell_to_look_at": {
+   "row": "ATTACK_2",
+   "cell": {
+    "mask_px": 8897,
+    "precision_on_ink": 1.0,
+    "ink_outside_body_px": 18783,
+    "recall_of_ink_outside_body": 0.0202,
+    "uncovered_outside_px": 18403,
+    "cell": 8
+   },
+   "what": "recall of ink outside the body box at its lowest measured cell, with the largest uncovered count on the row",
+   "status": "a cell to look at, not a defect. The uncovered ink may be ribbon, cape, effect or hair, and this instrument cannot tell weapon ink from effect ink. When the re-judge lane next opens this family, this cell is the first thing it should put eyes on, and the answer is a look rather than a job."
   }
  }
 }
