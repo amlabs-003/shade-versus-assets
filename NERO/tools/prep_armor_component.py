@@ -54,14 +54,34 @@ SLOT_BONE = {
     "forearm_guard_near": "forearm_near", "forearm_guard_far": "forearm_far",
     "thigh_near": "thigh_near", "thigh_far": "thigh_far",
     "shin_near": "shin_near", "shin_far": "shin_far",
-    "boot_near": "foot_near", "boot_far": "foot_far",
 }
 SLOT_PAIR = {
     "chest_plate": ("chest", "pelvis"),
     "torso_underlayer": ("chest", "pelvis"),
     "collar": ("neck", "chest"),
+    # A BOOT IS SIZED BY THE SHAFT, NOT BY THE FOOT. The rig's foot bone runs ankle to toe, 79 px and almost
+    # horizontal, while the drawn boot's long axis is its shaft, so sizing it to the foot bone shrank the piece to a
+    # stub and then hung it off the bottom of the frame. The shaft covers the shin, so the boot takes the shin's span
+    # (knee to ankle, 240 px) and its top lands at the knee; the foot part then comes from the drawing's own
+    # proportion, not from a bone length the piece was never drawn along.
+    "boot_near": ("shin_near", "sole"),
+    "boot_far": ("shin_far", "sole"),
 }
 SLOT_CROWN = {"head_face", "hair", "helmet"}
+
+# THE NINE SLOTS THE RIG GIVES NO BONE SPAN FOR - gloves, belt, pauldrons, skirt, tassets, cape, scarf - are placed as
+# drawn, with no rotation, and scaled to the rig's torso width rather than to a bone. Main's rule, and the reason is
+# the pauldron: a pauldron is sized by the shoulder it covers, not by the length of a bone, and a belt by the waist it
+# goes round. The torso width is the shoulder yoke the rig already fixes, clavicle_near to clavicle_far, and each piece
+# is anchored on the bone of the region it belongs to so it lands on the body rather than at the frame centre.
+SLOT_ANCHOR = {
+    "pauldron_near": "clavicle_near", "pauldron_far": "clavicle_far",
+    "glove_near": "hand_near", "glove_far": "hand_far",
+    "belt": "pelvis", "skirt_front": "pelvis", "skirt_back": "pelvis",
+    "hip_tasset_near": "thigh_near", "hip_tasset_far": "thigh_far",
+    "cape": "chest", "scarf": "neck", "back_attachment": "chest",
+}
+TORSO_YOKE = ("clavicle_near", "clavicle_far")
 
 
 def rig():
@@ -79,6 +99,13 @@ def bone_span(rg, slot):
         bone, child = "head", "crown"
         piv["crown"] = (float(rg["scale"]["body_center_x"]), float(rg["scale"]["crown_y"]))
         notes["crown"] = "crown"
+    elif slot in SLOT_PAIR and SLOT_PAIR[slot][1] == "sole":
+        # THE BOOT RUNS KNEE TO SOLE. Its shaft covers the shin and its sole stands on the ground line, so the span is
+        # the shin's pivot down to the rig's own sole_y, taken under the ankle rather than at the frame centre.
+        bone = SLOT_PAIR[slot][0]
+        child = "sole"
+        piv["sole"] = (float(piv[bone][0]), float(rg["scale"]["sole_y"]))
+        notes["sole"] = "sole"
     elif slot in SLOT_PAIR:
         bone, child = SLOT_PAIR[slot]
     else:
@@ -151,40 +178,78 @@ def main():
                         "length_px": round(length, 1)},
            "rig": None}
 
+    fig_raw = rgba[..., 3] >= ALPHA_FIG
+
     if span is None:
-        # no second rig end: the piece is not scaled, it is placed as drawn and the record says so
-        placed = Image.fromarray(rgba, "RGBA")
+        # No bone span: place as drawn, no rotation, sized to the torso width and anchored on the region's bone.
+        piv = {b["id"]: (float(b["pivot"]["x"]), float(b["pivot"]["y"])) for b in rg["bones"]}
+        (x0, y0), (x1, y1) = piv[TORSO_YOKE[0]], piv[TORSO_YOKE[1]]
+        yoke = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+        ys0, xs0 = np.nonzero(fig)
+        width = float(xs0.max() - xs0.min() + 1)
+        s = yoke / width if width else 1.0
+        img = Image.fromarray(rgba, "RGBA").convert("RGBa").resize(
+            (max(1, round(rgba.shape[1] * s)), max(1, round(rgba.shape[0] * s))), Image.LANCZOS).convert("RGBA")
+        m = np.asarray(img)[..., 3] >= ALPHA_FIG
+        ys1, xs1 = np.nonzero(m)
+        anchor = piv.get(SLOT_ANCHOR.get(a.slot, "chest"), (rg["scale"]["body_center_x"], 480.0))
+        shift = np.array([anchor[0] - (xs1.min() + xs1.max()) / 2.0, anchor[1] - (ys1.min() + ys1.max()) / 2.0])
+        placed = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
+        placed.alpha_composite(img, (int(round(shift[0])), int(round(shift[1]))))
         out["rig"] = {"bone_span": None,
-                      "note": "the rig gives this piece no second end, so no scale is applied and the draw is "
-                              "placed as it came; a scale for this slot would be a number this tool invented"}
-        out["placed"] = {"scale": 1.0, "rotation_deg": 0.0, "translation_px": [0, 0]}
+                      "rule": "no bone span: placed as drawn, no rotation, scaled to the rig's torso width (the "
+                              "shoulder yoke, %0.1f px) and centred on the %s"
+                              % (yoke, SLOT_ANCHOR.get(a.slot, "chest")),
+                      "torso_yoke_px": round(yoke, 1),
+                      "anchor_px": [round(float(anchor[0]), 1), round(float(anchor[1]), 1)]}
+        out["placed"] = {"scale": round(float(s), 5), "rotation_deg": 0.0,
+                         "translation_px": [int(round(shift[0])), int(round(shift[1]))]}
     else:
         (ax, ay), (bx, by), rig_len, name_a, name_b = span
-        scale = rig_len / length
         bone = np.array([bx - ax, by - ay], float)
         bone /= np.linalg.norm(bone)
-        # rotate the piece's long axis onto the bone's axis
-        ang = np.degrees(np.arctan2(bone[1], bone[0]) - np.arctan2(axis[1], axis[0]))
+        # ROTATE ONLY WHERE THE PIECE'S OWN LONG AXIS IS THE BONE'S. A limb segment is drawn hanging, so its long axis
+        # and its bone agree to within a few degrees and the rotation is a correction. A chest plate or a collar is
+        # wider than it is tall: its long axis is across the body, not along the bone, and rotating it onto the bone
+        # turned the piece ninety degrees and then sized it off the wrong extent. So a piece whose long axis is more
+        # than forty-five degrees off its bone is placed as drawn and scaled by its extent ALONG the bone.
+        # both angles in degrees before they are compared: mixing one in radians with one in degrees turned a
+        # two-degree disagreement into an eighty-degree one and refused to rotate pieces that should have been
+        deg_axis = float(np.degrees(np.arctan2(axis[1], axis[0])))
+        deg_bone = float(np.degrees(np.arctan2(bone[1], bone[0])))
+        off = abs(((deg_axis - deg_bone + 90.0) % 180.0) - 90.0)
+        rotate = off <= 45.0
+        # the rotation is normalised into (-90, 90]: a piece whose axis reads as pointing up rather than down is the
+        # same axis, and rotating it by -167 degrees turned the thigh pieces upside down while the number still
+        # looked like a small disagreement once it was taken modulo 180.
+        ang = ((deg_bone - deg_axis + 90.0) % 180.0 - 90.0) if rotate else 0.0
+        rotation_rule = ("the piece's long axis is %0.1f degrees off its bone, so %s"
+                         % (off, "it is rotated onto the bone" if rotate
+                            else "it is placed as drawn and scaled along the bone"))
         img = Image.fromarray(rgba, "RGBA").rotate(-ang, resample=Image.BICUBIC, expand=True,
                                                    fillcolor=(0, 0, 0, 0))
         m = np.asarray(img)[..., 3] >= ALPHA_FIG
-        c2, axis2, length2, lo2, hi2 = principal_axis(m)
-        # scale to the rig's length, on premultiplied colour so transparent neighbours cannot bleed
-        s = rig_len / length2
+        # SCALE FROM THE EXTENT ALONG THE BONE, not from the long axis of the mask: on a piece that is wider than it
+        # is tall the long axis is the wrong side of it, and the scale came out of that wrong side.
+        ys2, xs2 = np.nonzero(m)
+        proj_bone = (np.stack([xs2, ys2], axis=1).astype(float) - np.array([ax, ay])) @ bone
+        extent_along = float(proj_bone.max() - proj_bone.min())
+        s = rig_len / extent_along
         w2, h2 = img.size
         img = img.convert("RGBa").resize((max(1, round(w2 * s)), max(1, round(h2 * s))), Image.LANCZOS)
         img = img.convert("RGBA")
         m = np.asarray(img)[..., 3] >= ALPHA_FIG
-        c3, axis3, length3, lo3, hi3 = principal_axis(m)
         pts = np.stack(np.nonzero(m)[::-1], axis=1).astype(float)
-        proj = (pts - c3) @ axis3
-        # proximal end: the end of the piece higher in the image, recorded rather than assumed silently
-        low_end = pts[proj < lo3 + 0.02 * length3].mean(axis=0)
-        high_end = pts[proj > hi3 - 0.02 * length3].mean(axis=0)
-        proximal, distal = (high_end, low_end) if high_end[1] <= low_end[1] else (low_end, high_end)
-        perp = np.array([-axis3[1], axis3[0]])
-        off_axis = float(((pts - c3) @ perp).mean())
+        proj = (pts - np.array([ax, ay])) @ bone
+        lo3, hi3 = float(proj.min()), float(proj.max())
+        # the proximal end is the end at the low side of the bone's own axis, and it is placed AT the bone's start.
+        # The piece then spans the bone from its first joint to its second, which is what the fit is for: the earlier
+        # rule chose whichever end happened to sit nearer the pivot and put the chest plate above the chest.
+        proximal = pts[proj < lo3 + 0.02 * (hi3 - lo3)].mean(axis=0)
+        perp = np.array([-bone[1], bone[0]])
+        off_axis = float(((pts - np.array([ax, ay])) @ perp).mean())
         shift = np.array([ax, ay]) - proximal
+        length3 = hi3 - lo3
         placed = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
         placed.alpha_composite(img, (int(round(shift[0])), int(round(shift[1]))))
         out["rig"] = {"bone_span_px": round(rig_len, 1),
@@ -192,9 +257,26 @@ def main():
                       "pivot_a": [ax, ay], "pivot_b": [bx, by],
                       "proximal_end_chosen": "the end higher in the image",
                       "proximal_end_px": [round(float(proximal[0]), 1), round(float(proximal[1]), 1)],
-                      "off_axis_px": round(off_axis, 1)}
+                      "off_axis_px": round(off_axis, 1),
+                      "rotation_rule": rotation_rule}
         out["placed"] = {"scale": round(float(s), 5), "rotation_deg": round(float(-ang), 2),
                          "translation_px": [int(round(shift[0])), int(round(shift[1]))]}
+
+    # ONE PIECE PER DRAW. A component draw that holds two objects - the chest plate raw draws the same plate from the
+    # front and from the back, side by side - gets fitted as one object and lands on the body twice, once either side
+    # of the centre line, and nothing in the margins or the edge test notices. So the piece count is measured on the
+    # matted raw and a draw holding two comparable pieces is refused by name rather than placed.
+    from scipy import ndimage as _ndi
+    lab, n_blobs = _ndi.label(fig_raw)
+    sizes = sorted((int((lab == i).sum()) for i in range(1, n_blobs + 1)), reverse=True)
+    pieces = [z for z in sizes if z >= 0.05 * sizes[0]] if sizes else []
+    out["pieces_in_draw"] = {"blobs": int(n_blobs), "comparable_pieces": len(pieces),
+                             "sizes_px": sizes[:6],
+                             "note": "a piece counts when it is at least 5% of the largest blob's area"}
+    if len(pieces) > 1:
+        print(json.dumps({"slot": a.slot, "pieces_in_draw": out["pieces_in_draw"]}, indent=1))
+        print("FAIL: the draw holds %d pieces; a component draw must hold one" % len(pieces))
+        return 2
 
     arr = np.asarray(placed)
     fig = arr[..., 3] >= ALPHA_FIG
