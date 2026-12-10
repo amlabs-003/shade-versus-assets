@@ -152,7 +152,8 @@ if share < SUBJECT_SHARE_MIN:
              "(a pair fused into one shape, a missing half, a chain drawn in links with gaps, or a blade "
              "detached from its grip). Nothing is fitted to a fragment; draw it again with the whole weapon "
              "connected or with all %d objects present."
-             % (n_take, subject_px, ink_px, 100.0 * share, 100.0 * SUBJECT_SHARE_MIN, n_objects, n_objects))
+             % (n_take, subject_px, ink_px, 100.0 * share, 100.0 * SUBJECT_SHARE_MIN, n_objects, n_objects,
+                n_objects))
 subject_id = subject_ids[0] if n_take == 1 else -1
 subject_mask = np.isin(lab, subject_ids)
 ys, xs = np.where(subject_mask)

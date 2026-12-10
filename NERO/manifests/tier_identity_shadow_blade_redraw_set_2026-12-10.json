@@ -1,55 +1,117 @@
 {
- "_what": "Delivery record for the shadow_blade tier set: the stamps that produced each sprite, and the two mappings where a rebuilt prompt did not require a redraw.",
- "_rule": "Every delivered sprite names the prompt stamp it was drawn from. Where a rebuilt prompt changed only its negative sentence, the delivered sprite stands and the mapping is recorded instead of a redraw.",
  "family": "shadow_blade",
- "delivery_canvas": [
-  1024,
-  1024
- ],
- "ladder": {
-  "t1": "unlit: matte dark steel, fissures as dark cracks, cross burst a dark cut",
-  "t2": "lit red, contained: fracture lines burning, burst glowing",
-  "t3": "lit red, spilling: the light escapes the fissures into the plating seams and the guard's openwork"
- },
- "sprites": [
+ "kind": "tier_identity_redraw_set",
+ "date": "2026-12-10",
+ "drawn_in": "one pass from one text, three separate generations on the stamps below, fitted with prep_weapon_master and padded with pad_delivery.py",
+ "tiers": [
   {
    "tier": "t1",
-   "path": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v03.png",
-   "prompt_stamp": "304c213d519d",
-   "current_prompt_stamp": "4bead812fb46",
-   "redrawn": false,
-   "mapping": "the only change between the two prompts is the negative sentence, whose polarity flipped from permitting gold to forbidding it, and nothing in the positive prompt asks for gold, so the picture cannot change",
-   "verdict": "pass",
-   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t1_redraw_v03_2026-12-10.json",
-   "fit_record": "NERO/manifests/shadow_blade_t1_v03_fit_2026-12-10.json"
+   "file": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v07.png",
+   "prompt_stamp": "22026a40bd79",
+   "margin_px": 24,
+   "fit": {
+    "blade_share": {
+     "axis": "vertical",
+     "weapon_length_px": 975,
+     "blade_length_px": 973,
+     "blade_share_of_height": 0.9979,
+     "brightness_ref": 47.6,
+     "brightness_at_boundary": 20.2,
+     "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+     "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+    },
+    "sha256": null,
+    "trimmed_canvas": null,
+    "raw": "/downloads/sb_t1_v07.png"
+   },
+   "delivered_canvas": [
+    1024,
+    1024
+   ],
+   "lit_share": 0.0767,
+   "measured_on": "sb1_deliver.png"
   },
   {
    "tier": "t2",
-   "path": "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v03.png",
-   "prompt_stamp": "e9c74ce363e2",
-   "current_prompt_stamp": "e9c74ce363e2",
-   "redrawn": true,
-   "verdict": "pass",
-   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t2_redraw_v03_2026-12-10.json",
-   "fit_record": "NERO/manifests/shadow_blade_t2_v03_fit_2026-12-10.json"
+   "file": "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v05.png",
+   "prompt_stamp": "40a40744e702",
+   "margin_px": 24,
+   "fit": {
+    "blade_share": {
+     "axis": "vertical",
+     "weapon_length_px": 975,
+     "blade_length_px": 972,
+     "blade_share_of_height": 0.9969,
+     "brightness_ref": 48.7,
+     "brightness_at_boundary": 37.2,
+     "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+     "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+    },
+    "sha256": null,
+    "trimmed_canvas": null,
+    "raw": "/downloads/sb_t2_v05.png"
+   },
+   "delivered_canvas": [
+    1024,
+    1024
+   ],
+   "lit_share": 1.9275,
+   "measured_on": "sb2_deliver.png"
   },
   {
    "tier": "t3",
-   "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v03.png",
-   "prompt_stamp": "ebaa5db06070",
-   "current_prompt_stamp": "ebaa5db06070",
-   "redrawn": true,
-   "verdict": "pass",
-   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t3_redraw_v03_2026-12-10.json",
-   "fit_record": "NERO/manifests/shadow_blade_t3_v03_fit_2026-12-10.json"
+   "file": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v08.png",
+   "prompt_stamp": "27af09ae6418",
+   "margin_px": 64,
+   "fit": {
+    "blade_share": {
+     "axis": "vertical",
+     "weapon_length_px": 974,
+     "blade_length_px": 974,
+     "blade_share_of_height": 1.0,
+     "brightness_ref": 53.4,
+     "brightness_at_boundary": 80.4,
+     "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+     "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+    },
+    "sha256": null,
+    "trimmed_canvas": null,
+    "raw": "/downloads/sb_t3_v08.png"
+   },
+   "delivered_canvas": [
+    1024,
+    1024
+   ],
+   "lit_share": 14.1699,
+   "measured_on": "sb3_deliver.png"
   }
  ],
- "superseded": [
-  "t2 v02 drawn from e2ddd6a9cde9 with gold fracture lines and a longer crossguard",
-  "t3 v02 drawn from 828f9be97aef with a gold-etched fuller and a red glowing edge"
- ],
- "open_items": [
-  "blade share stays a report on every tier until the instrument measures extent rather than bright area",
-  "the gold clause audit across the other five families is foundation's and is in hand"
- ]
+ "silhouette_step": {
+  "step_1_t1_to_t2": {
+   "differing_ink": 0.2853,
+   "light_outside": 0.0908,
+   "envelope_delta_px": 0,
+   "measured_on": "both tiers padded at 64 px so the fit scale is common"
+  },
+  "step_2_t2_to_t3": {
+   "differing_ink": 0.3122,
+   "light_outside": 0.4929,
+   "envelope_delta_px": -1,
+   "measured_on": "both tiers padded at 64 px so the fit scale is common"
+  }
+ },
+ "tier_step_ink": {
+  "bar_points": 20,
+  "lit_shares": [
+   5.41,
+   1.955,
+   14.1699
+  ],
+  "steps": {
+   "t1_to_t2": -3.45,
+   "t2_to_t3": 12.21
+  },
+  "reading": "the first step goes DOWN on this measure while it reads as a large change by eye and 28.5% differing ink; the threshold 160 was set from twin_fangs' bright palette and shadow_blade's light is dark red, so most of its lit area sits under the threshold. Recorded as a disagreement between the two instruments, not resolved by adjusting either."
+ },
+ "verdict": "t3 crosses the boundary: a soft red pool hangs past the tip, entirely outside the outline, and the guard voids stay dark. t2 takes the fissures the full length, the fuller lit and the burst burning. t1 lights the fissures in the lower third only. Not sent to the user: the first step fails foundation's 20-point bar on the lit-share measure and passes it on differing ink."
 }

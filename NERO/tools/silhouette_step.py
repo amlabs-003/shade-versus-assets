@@ -13,12 +13,14 @@ The rule, stated before it is run, because a measure the reference cannot state 
   * the upper tier is registered onto the lower by its ink box (scaled and translated so the two ink
     boxes coincide), because the two are separate generations fitted separately and an unregistered
     comparison measures the fit, not the drawing;
-  * the shape residual is the ink that disagrees after registration, as a share of the union, and its
-    reach is how many dilation steps of the lower tier's ink it takes to cover the added part - the
-    outward distance the outline moved;
+  * the differing ink is the ink that disagrees after registration, as a share of the union, and it is
+    the number that answers the question a person asks at arm's length: is a large part of the picture
+    different, or only a patch. The bar is 0.20, and a step under it fails even when the luminance rises.
+    Its reach is how many dilation steps of the lower tier's ink it takes to cover the added part;
   * the envelope is the ink box measured before any registration, and the question asked of it is
     whether the outline grew along the weapon's own long axis - the direction a tier reaches when it is
-    sent past the tips. It is reported, not judged: a middle tier that only lights the fissures inside
+    sent past the tips. Read it on files fitted the same way, because the fit sets the long edge and a
+    tier fitted smaller reads a smaller envelope for that reason alone. It is reported, not judged: a middle tier that only lights the fissures inside
     the blade is supposed to leave the envelope where it is, and a top tier is not, because the
     silhouette is the thing that has to change there. The caller states which kind of tier it is
     before reading the number;
@@ -183,10 +185,15 @@ def main():
           % (r["long_axis"], r["envelope_long_lower"], r["envelope_long_upper"],
              r["envelope_long_delta_px"], 100 * (r["envelope_long_delta_share"] or 0),
              r["envelope_short_delta_px"]))
-    print("shape  residual %.4f of the union after registration, %d px added, reach %d px"
+    print("differing ink %.4f of the union after registration (%d px added, reach %d px) - bar 0.20"
           % (r["shape_residual_share"] or 0, r["registered_added_px"], r["reach_px"]))
     print("light  %.4f of the upper tier's bright ink lies more than %d px outside the lower silhouette (%d px), box %s"
           % (r["light_outside_share"] or 0, r["outside_clearance_px"], r["light_outside_px"], r["light_outside_box"]))
+    diff = r["shape_residual_share"] or 0
+    print("large part %s" % (
+        "YES, %.1f%% of the picture differs" % (100 * diff) if diff >= 0.20 else
+        "NO, only %.1f%% differs against a 20%% bar - a change confined to a small patch fails however the "
+        "luminance steps" % (100 * diff)))
     grew = r["envelope_long_delta_share"] is not None and r["envelope_long_delta_share"] >= 0.02
     print("outline %s" % (
         "GREW %.2f%% along the long axis" % (100 * r["envelope_long_delta_share"]) if grew else
