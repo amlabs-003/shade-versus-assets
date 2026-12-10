@@ -179,5 +179,17 @@
    "war_hammer": "the tongues carry a white-hot core inside a red-orange flame, warmer than the last draw and still white at the centre",
    "void_spear": "the blade now reads pale lavender with the pink crack window, which is the identity colour"
   }
+ },
+ "final_sheet": {
+  "built": "2026-12-10 03:04",
+  "families": {
+   "soul_reaper": "v05 on a985cf806cca, envelope 900 to 970",
+   "war_hammer": "v04 on fe3cdfeeb77d, envelope 900 to 974",
+   "doom_axe": "v03 on a543a4aafef7, envelope 900 to 974",
+   "war_claws": "v03 on a8f4ae98fe0d, envelope 900 to 973",
+   "twinblade": "v03 on c00b8d322591, envelope 900 to 974",
+   "void_spear": "v04 on 454a87957c06, envelope 975 to 977"
+  },
+  "note": "the arc now reads as a soft smear following the blade's curve, red at its core and fading to pale at the outer fringe, which is what a red light does over white; no dots"
  }
 }
