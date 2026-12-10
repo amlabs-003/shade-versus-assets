@@ -117,11 +117,19 @@ FAMILIES = {
             'long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines',
             'two short pointed flares at the blade base',
             'dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side',
-            'two ravens on the collar, one each side, facing inward, wings raised and spread',
+
             'thin straight mauve haft with a small ornate silver ring sleeve at its top',
             'thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms',
+
             'small ornate spiked ferrule low on the haft',
         ],
+        # A part that appears from a stated tier up belongs to the ladder, not to the identity set. It is a
+        # delta by construction: named in a tier line at or above its tier it is legitimate, and named below
+        # it the build fails. Main's ruling of 2026-12-10, on the brief's own change: the first tier has to
+        # look visibly different from the second, so void_spear's ravens and its violet flame coil start at
+        # tier 2 and tier 1 carries neither.
+        tier_parts={2: ["two ravens on the collar, one each side, facing inward, wings raised and spread",
+                        "a violet-pink flame coil of two or three loops spiralling round the lower third of the haft"]},
         negatives=[GOLD_VEIN, "orange or red-orange flame", "teal light", "a plain flat butt cap",
                    "an openwork lattice blade", "a winged spearhead", "a crossguard",
                    "a regular saw edge", "an evenly notched edge"],
@@ -503,6 +511,27 @@ def negatives(fam_id):
 
 def identity(fam_id):
     return entry(fam_id)["identity"]
+
+
+def tier_parts(fam_id):
+    """Parts that appear from a stated tier up, keyed by the tier they first appear at.
+
+    A part here is a delta by construction: it belongs to the ladder, not to the family, so a tier line may
+    name it at or above its tier and may not name it below. This is the mechanism, not a void_spear special
+    case: any family can declare one, and the builder reads the same field for all of them.
+    """
+    return entry(fam_id).get("tier_parts") or {}
+
+
+def identity_parts_for_tier(fam_id, tier):
+    """The identity set a sprite at this tier is judged against: the family's parts plus the ones that have
+    appeared by this tier, in the order they are declared."""
+    parts = list(identity_parts(fam_id))
+    tp = tier_parts(fam_id)
+    for t in sorted(tp):
+        if t <= tier:
+            parts.extend(tp[t])
+    return parts
 
 
 def identity_parts(fam_id):

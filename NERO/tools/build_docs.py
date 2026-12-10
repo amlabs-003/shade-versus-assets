@@ -7,6 +7,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
 import nero_data as D
+import weapon_model as W
 
 def wtxt(rel, text):
     p = os.path.join(N, rel)
@@ -494,6 +495,9 @@ def weapons_doc():
         a(f"- Hands: {f['hands']}. Grip: {f['grip']}.")
         a(f"- Class: {f['class']}. Reach: {f['reach_px']} px. Mass: {f['mass']}. Balance: {f['balance']}.")
         a(f"- Construction: {f['construction']}.")
+        tp = W.tier_parts(f["id"]) if hasattr(W, "tier_parts") else {}
+        for t in sorted(tp):
+            a(f"- Appears at tier {t} and holds above it, so tier 1 does not carry it: " + "; ".join(tp[t]) + ".")
         a("")
         a("| animation | choreography |")
         a("|---|---|")

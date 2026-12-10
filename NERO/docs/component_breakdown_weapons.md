@@ -92,6 +92,7 @@ Effects: `twin_fangs_left_trail`, `twin_fangs_right_trail`, `twin_fangs_cross_sl
 - Hands: two. Grip: both hands on the shaft at spaced positions; the full length stays visible.
 - Class: polearm. Reach: 900 px. Mass: medium. Balance: long, momentum at the tip.
 - Construction: a long narrow closed spire blade, pale lavender-pink, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft.
+- Appears at tier 2 and holds above it, so tier 1 does not carry it: two ravens on the collar, one each side, facing inward, wings raised and spread; a violet-pink flame coil of two or three loops spiralling round the lower third of the haft.
 
 | animation | choreography |
 |---|---|
@@ -109,9 +110,9 @@ Effects: `twin_fangs_left_trail`, `twin_fangs_right_trail`, `twin_fangs_cross_sl
 | `DEATH` | stagger back, the Void Spear swinging loose, then collapse with it falling across the body |
 | `VICTORY` | stable two-handed display, butt planted |
 
-Tiers: T1 plain dark shaft, matte iron head, single thin red edge; T2 segmented shaft with dark bands, gold fracture lines on the head, violet light at the collar; T3 black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards.
+Tiers: T1 plain dark shaft, matte iron head, single thin red edge; T2 segmented shaft with dark bands, gold fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft; T3 black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards, the two ravens on the collar and the violet flame coil at the lower haft.
 
-Identity set, constant in every tier: long narrow closed spire blade, pale lavender-pink; long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines; two short pointed flares at the blade base; dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side; two ravens on the collar, one each side, facing inward, wings raised and spread; thin straight mauve haft with a small ornate silver ring sleeve at its top; thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms; small ornate spiked ferrule low on the haft.
+Identity set, constant in every tier: long narrow closed spire blade, pale lavender-pink; long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines; two short pointed flares at the blade base; dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side; thin straight mauve haft with a small ornate silver ring sleeve at its top; thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms; small ornate spiked ferrule low on the haft.
 
 Effects: `void_spear_thrust_trail`, `void_spear_sweep_trail`, `void_spear_charge`, `void_spear_impact`, `void_spear_special_burst`, `void_spear_block`.
 

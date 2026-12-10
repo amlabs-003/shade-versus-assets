@@ -67,12 +67,22 @@ def _literal(form, text):
     return re.search(r"\b%s(e?s|ed)?\b" % re.escape(stem), text) is not None
 
 
-def _carried(noun, text):
+def _carried(noun, text, fam_id=None, tier=None):
     """Is this part carried by the identity set? One-way: the tier line's word, then its alias target."""
     if _literal(noun, text):
         return True
     target = ALIASES.get(noun)
-    return bool(target) and target != noun and _literal(target, text)
+    if target and target != noun and _literal(target, text):
+        return True
+    # a ladder part that has appeared by this tier is carried too, or the tier line that names it reads as a
+    # part the family lacks
+    if fam_id is not None:
+        for t, ps in (W.tier_parts(fam_id) or {}).items():
+            if tier is not None and t > tier:
+                continue
+            if any(_literal(noun, p) for p in ps):
+                return True
+    return False
 
 
 
@@ -151,6 +161,25 @@ def fit_record(fid):
     return "NERO/weapons/%s/master_%s.fit.json" % (fid, fid)
 
 
+
+def tier_part_conflicts(fam, tier):
+    """Ladder parts this tier line names below the tier they first appear at."""
+    summary = fam["tiers"][tier]["summary"].lower()
+    out = []
+    for t, ps in (W.tier_parts(fam["id"]) or {}).items():
+        if t <= tier:
+            continue
+        ident = " ".join(W.identity_parts(fam["id"])).lower()
+        for p in ps:
+            # only the ladder part's own nouns: a raven part that says "on the collar" must not make "collar"
+            # a ladder part, because the collar is the family's at every tier
+            nouns = [n for n in PART_NOUNS if _literal(n, p) and not _literal(n, ident)]
+            for n in nouns:
+                if _literal(n, summary):
+                    out.append((n, t))
+    return out
+
+
 def tier_verdict(fid, tier):
     """The recorded verdict for one tier, read from the built manifest. Never invented, never defaulted."""
     try:
@@ -203,6 +232,8 @@ def delta_flags(fam, tier):
             continue
         if any(w in clause for w in MATERIAL_WORDS) or any(w in clause for w in SHAPE_CHANGE_WORDS):
             continue
+        if any(_carried(n, "", fam["id"], tier) for n in nouns):
+            continue          # a ladder part appearing at this tier is a delta by construction
         if not any(_carried(n, ident) or _carried(n, construction) for n in nouns):
             continue          # names a part the family lacks: the other check's job
         out.append(clause)
@@ -215,12 +246,14 @@ def stamp_of(text):
 
 def body_for(fam, tier):
     name = fam["name"]
-    parts = fam["identity_parts"]
+    parts = W.identity_parts_for_tier(fam["id"], tier)
     summary = fam["tiers"][tier]["summary"]
     master = "NERO/weapons/%s/master_%s.png" % (fam["id"], fam["id"])
     L = []
     a = L.append
     verdict = tier_verdict(fam["id"], tier)
+    parts = W.identity_parts_for_tier(fam["id"], tier)
+    appears = {p: t for t, ps in W.tier_parts(fam["id"]).items() for p in ps}
     a("ACCEPTANCE IS NOT IN THIS FILE. A generated prompt means the tier is ready to draw, never that the")
     a("tier is accepted. The verdict lives in NERO/manifests/weapon_manifest.json and its record in")
     a("NERO/manifests/tier_identity_*.json; this family's tier %d reads %s there today. Draw from this prompt;"
@@ -238,7 +271,11 @@ def body_for(fam, tier):
     a("in the drawing. A part that is missing, replaced or substituted is a failure of the drawing, not a")
     a("variation of the tier.")
     for i, p in enumerate(parts, start=1):
-        a("%2d. %s" % (i, p))
+        mark = ""
+        if p in appears:
+            mark = ("   [appears at tier %d: not present below it, and this tier's delta is that it is here]"
+                    % appears[p])
+        a("%2d. %s%s" % (i, p, mark))
     a("")
     a("CONSTRUCTION, verbatim from the brief for this family. The identity list says what the parts are; this")
     a("says where each one sits on the object, which part grows out of which, and what is on the left and the")
@@ -280,7 +317,7 @@ def disagreement_for(fam, tier):
     out = []
     for noun in PART_NOUNS:
         if re.search(r"\b%s\b" % re.escape(noun), summary):
-            if not _carried(noun, ident) and not _carried(noun, construction):
+            if not _carried(noun, ident, fam["id"], tier) and not _carried(noun, construction):
                 out.append(noun)
     return sorted(set(out))
 
@@ -292,7 +329,7 @@ def main():
     if os.path.exists(DISAGREE):
         open_list = {k: set(v) for k, v in json.load(open(DISAGREE)).get("open", {}).items()}
     written = kept = 0
-    disagreements, new_disagreements, negative_hits, delta_hits = {}, [], [], []
+    disagreements, new_disagreements, negative_hits, delta_hits, tier_conflicts = {}, [], [], [], []
     for fam in D.WEAPONS:
         if not fam.get("identity_parts"):
             raise SystemExit("refusing: %s has no identity set, so no tier of it can be drawn" % fam["id"])
@@ -310,6 +347,9 @@ def main():
             for clause in delta_flags(fam, tier):
                 delta_hits.append("%s tier %d: %r names a part the family already has and changes no "
                                   "material, finish, colour or shape" % (fam["id"], tier, clause))
+            for noun, t in tier_part_conflicts(fam, tier):
+                tier_conflicts.append("%s tier %d names %s, which first appears at tier %d"
+                                      % (fam["id"], tier, noun, t))
             n = negative_conflicts(fam, tier)
             if n:
                 negative_hits.append("%s tier %d asks for %s, which its own negatives forbid: %s"
@@ -323,6 +363,14 @@ def main():
             print("%-14s t%d  stamp %s  %s" % (fam["id"], tier, st,
                                                ("names parts the identity set lacks: " + ", ".join(d)) if d else "agrees"))
     print("\ntier prompts: wrote %d, kept %d" % (written, kept))
+    if tier_conflicts:
+        print("\nA TIER LINE NAMES A LADDER PART BELOW ITS TIER:")
+        for line in tier_conflicts:
+            print("  " + line)
+        print("\nA part declared to appear at a tier is not in the tiers below it, and a tier line naming it"
+              "\nthere asks for a part that is not in that drawing. Record the decision in %s."
+              % os.path.relpath(DISAGREE, ROOT))
+        return 1
     if delta_hits:
         print("\nA CLAUSE NAMES A PART AND CHANGES NOTHING, so it is not a tier delta:")
         for line in delta_hits:

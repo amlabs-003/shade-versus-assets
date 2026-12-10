@@ -900,7 +900,6 @@
     "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
     "two short pointed flares at the blade base",
     "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
-    "two ravens on the collar, one each side, facing inward, wings raised and spread",
     "thin straight mauve haft with a small ornate silver ring sleeve at its top",
     "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms",
     "small ornate spiked ferrule low on the haft"
@@ -1056,7 +1055,6 @@
       "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
       "two short pointed flares at the blade base",
       "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
-      "two ravens on the collar, one each side, facing inward, wings raised and spread",
       "thin straight mauve haft with a small ornate silver ring sleeve at its top",
       "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms",
       "small ornate spiked ferrule low on the haft"
@@ -1066,10 +1064,11 @@
       "family_verdict": "fail",
       "missing": [
        [
-        "two ravens on the collar, one each side, facing inward, wings raised and spread",
         "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
        ],
-       []
+       [
+        "two ravens on the collar, one each side, facing inward, wings raised and spread"
+       ]
       ],
       "present": [
        [],
@@ -1086,7 +1085,7 @@
     },
     {
      "tier": 2,
-     "summary": "segmented shaft with dark bands, gold fracture lines on the head, violet light at the collar",
+     "summary": "segmented shaft with dark bands, gold fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft",
      "path": "weapons/void_spear/t2/weapon_void_spear_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -1115,7 +1114,6 @@
       "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
       "two short pointed flares at the blade base",
       "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
-      "two ravens on the collar, one each side, facing inward, wings raised and spread",
       "thin straight mauve haft with a small ornate silver ring sleeve at its top",
       "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms",
       "small ornate spiked ferrule low on the haft"
@@ -1125,10 +1123,11 @@
       "family_verdict": "fail",
       "missing": [
        [
-        "two ravens on the collar, one each side, facing inward, wings raised and spread",
         "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
        ],
-       []
+       [
+        "two ravens on the collar, one each side, facing inward, wings raised and spread"
+       ]
       ],
       "present": [
        [],
@@ -1145,7 +1144,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards",
+     "summary": "black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards, the two ravens on the collar and the violet flame coil at the lower haft",
      "path": "weapons/void_spear/t3/weapon_void_spear_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -1174,7 +1173,6 @@
       "long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines",
       "two short pointed flares at the blade base",
       "dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
-      "two ravens on the collar, one each side, facing inward, wings raised and spread",
       "thin straight mauve haft with a small ornate silver ring sleeve at its top",
       "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms",
       "small ornate spiked ferrule low on the haft"
@@ -1184,10 +1182,11 @@
       "family_verdict": "fail",
       "missing": [
        [
-        "two ravens on the collar, one each side, facing inward, wings raised and spread",
         "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
        ],
-       []
+       [
+        "two ravens on the collar, one each side, facing inward, wings raised and spread"
+       ]
       ],
       "present": [
        [],
