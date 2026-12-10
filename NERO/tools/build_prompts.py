@@ -106,6 +106,22 @@ CANVAS_COMPONENT = (
     "anywhere in the image."
 )
 
+# THE READING EDGE. Judged at the size the asset ships at - 171 px tall on screen - the pieces that read were the
+# ones carrying a single bright specular ridge down the middle of a dark plate, and the pieces that failed all put
+# their brightest mark at a seam: a pale band at the top of a boot shaft, a bright line across the top of a shin, a
+# band across the throat. Same failure in three places, and none of them visible at full resolution. So the rule is
+# a prompt line rather than a redraw of the pieces that happen to show it: a bright edge on the lit side, running
+# down the piece's own form, and the brightest mark never on a seam, a cuff, a rim or a cut.
+READ_EDGE = (
+    "READING EDGE: this piece is seen at 171 px tall on screen, so it has to read as armour at that size and not "
+    "only at full resolution. Give it one bright reading edge on the side the light comes from, running down the "
+    "middle of the piece's own form, and let that edge carry the form's curve. The brightest mark on the piece must "
+    "never sit on a seam, a cuff, a strap, a cut edge or the top rim: a bright horizontal line at a cuff or a rim "
+    "reads as cloth - a sock, a rolled boot top, a choker - whatever the piece is drawn as. Boots and shins are "
+    "where this goes wrong most often, and their brightest mark belongs on the front of the shaft, not on the band "
+    "at the top of it."
+)
+
 # The rig knows both ends of each limb segment, so the prompt can say how long the piece is on the character
 # instead of leaving its proportions to the eye. Read from the rig manifest here rather than copied into a
 # sentence: a number written into prose in two places is two authorities for one fact.
@@ -231,6 +247,8 @@ the glove slot, a shoulder above the elbow is the pauldron slot, and neither is 
 shape would pull the drawing on.
 
 {TIER_WEIGHT[tier]}
+
+{READ_EDGE}
 
 {IDENTITY}
 
