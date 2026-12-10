@@ -1,0 +1,93 @@
+{
+ "_what": "1:1 identity verdict on the void_spear tier 1 redraw, drawn from the regenerated generated prompt (stamp 6b8e3f1c82df, builder 8796d378) with the family master as the reference image.",
+ "_authority": "identity_parts and construction from NERO/prompts/tier_sprites/void_spear_t1.txt as generated; placement measured against NERO/weapons/void_spear/master_void_spear.png and against construction_note in NERO/manifests/tier_identity_1to1_void_spear_2026-12-10.json.",
+ "_rule": "Judged at 1:1 on the delivered 1024 file. No resample, no thumbnail, no contact sheet. Positions are measured, not read: fractions are of the subject height (top of ink to bottom of ink).",
+ "family": "void_spear",
+ "tier": "t1",
+ "path": "NERO/weapons/void_spear/t1/weapon_void_spear_t1_sprite_v02.png",
+ "size_px": [
+  1024,
+  1024
+ ],
+ "mode": "RGBA",
+ "drawn_from": {
+  "prompt": "NERO/prompts/tier_sprites/void_spear_t1.txt",
+  "prompt_stamp": "6b8e3f1c82df",
+  "builder_commit": "8796d378",
+  "method": "tools image edit, master as reference image, 1:1, smart; source returned 1254x1254 and was resized to 1024 with Lanczos, no other edit"
+ },
+ "judged_at": "1:1 on the shipped file",
+ "verdict": "pass",
+ "bloom_count": {
+  "prompt_says": 4,
+  "measured": 4,
+  "centres_frac": [
+   0.503,
+   0.528,
+   0.621,
+   0.717
+  ],
+  "master_frac": [
+   0.549,
+   0.581,
+   0.675,
+   0.79
+  ],
+  "note": "four blooms, counted both by eye at 1:1 and by saturated-purple component analysis. The count the prompt states is the count the drawing carries, which the previous run failed at three of four."
+ },
+ "blade_spire": "reads as a narrow closed spire: a long narrow blade tapering from the tip to two short flares at the base, with the diamond window down its centre. Reservation: the shoulder where the blade meets the flares is a harder angular step than the master's, so the flares read as a short crossbar rather than two separate points. Called a pass, with that reservation recorded.",
+ "present": [
+  "1. long narrow closed spire blade, drawn as a narrow spire with a hard shoulder at the base",
+  "2. long diamond-shaped window down the blade centre with red-pink lightning-crack lines",
+  "3. two short pointed flares at the blade base",
+  "4. dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side",
+  "5. two ravens on the collar, one each side, facing inward, wings raised and spread",
+  "6. thin straight haft with a small ornate ring sleeve at its top",
+  "7. thorned vine wrapped from the sleeve down to the ferrule, carrying four purple lotus-like blooms",
+  "8. small ornate spiked ferrule low on the haft"
+ ],
+ "absent": [],
+ "wrong_in_shape": [],
+ "placement_notes": [
+  {
+   "part": "diamond window",
+   "measured": "rows 160-337, fractions 0.150 to 0.326 of the subject height",
+   "master": "rows 181-397, fractions 0.161 to 0.382",
+   "note": "the window stops above the collar where the master's runs down into it. The brief asks for a long window down the blade's centre and gives no length, so this is a placement note and not a fail."
+  },
+  {
+   "part": "collar and ravens",
+   "measured": "band rows 282-463, fractions 0.271 to 0.451",
+   "master": "rows 328-525, fractions 0.311 to 0.513",
+   "note": "the whole head assembly sits about 0.04 higher and the collar band is 0.18 of the weapon against the master's 0.20."
+  },
+  {
+   "part": "thorned vine and everything on it",
+   "measured": "blooms at 0.503, 0.528, 0.621, 0.717",
+   "master": "0.549, 0.581, 0.675, 0.790",
+   "note": "the four blooms are all present and in the right order and sides, and all four sit 0.05 to 0.07 higher than the master's. A consistent shift of the whole vine, not scatter."
+  },
+  {
+   "part": "keyhole",
+   "measured": "rows 391-426, fractions 0.380 to 0.415",
+   "master": "rows 449-487, fractions 0.435 to 0.474",
+   "note": "the keyhole is drawn at the middle of the collar where the master has it level with the ravens' feet at the top of the filigree."
+  },
+  {
+   "part": "extent",
+   "measured": "subject 1003 px tall, margins 10 px top and bottom, widest 335 px",
+   "master": "976 px tall, margins 24 px, 350 px wide",
+   "note": "the fit step has not been run on this file: it is the model's own 1254 canvas resized to 1024. The prompt says framing is applied by the family's fit record, so this file is a drawing, not a framed sprite."
+  }
+ ],
+ "ambiguous": [
+  {
+   "part": "blade colour",
+   "why": "the identity list says the blade is pale lavender-pink in every tier and T1's own tier line says matte iron head. The file is charcoal with a thin red edge, which is the tier line. The prompt itself says the tier overrides material wording, so it is not scored against the sprite, but the family's colour identity appears in no T1 sprite either way."
+  }
+ ],
+ "tier_delta_visible": true,
+ "tier_delta_note": "T1's own line reads in full at 1:1: plain dark shaft, matte iron head, one thin red edge along the blade.",
+ "vs_the_shipped_v01": "the v01 sprite for this tier had a flat broad spear blade with no spire, no ravens, no vine, no blooms and a plain butt cap. Every one of the eight parts is present in v02.",
+ "next": "Tier 2 and tier 3 are not drawn. The fit step and the gate are foundation's; this record is the verdict the gate reads."
+}
