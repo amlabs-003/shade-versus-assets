@@ -248,3 +248,37 @@ told us the finder cannot see a haft that never crosses the body. Recorded as a 
 | `clip_gate` | soul_reaper JUMP frames 3 and 4 flag `top` before the fix and nothing after | reproduces both ways |
 | `hand_locator.weapon_component` | void_spear IDLE frame 3, weapon 427.9 px | reproduces on recompute |
 | `hand_locator.anatomy` | it has no known answer to reproduce: it refuses on 98.5 per cent of cells, and it raises `IndexError` instead of refusing on any canvas narrower than 1024 px. It is not quoted as evidence anywhere in this file |
+
+## The condition under which the extent column becomes evidence
+
+A caveat is not a plan, so here is the test and the row count. Written as a condition, not a feeling.
+
+**The test, per row.** Run the 17-scale sweep the library already specifies for this finder
+(`weapon_mask_scale_check.py --sweep`, 0.9960 to 1.0040 in 0.0005 steps) on the row's median frame and on
+its first and last frame. The row passes when, at all 17 scales and on all three frames, the finder returns
+the same component: centroid within 2 px, area within 10 per cent, and length within 5 per cent of that row's
+own median length. Same component means same thing it means in the tool's own gate, so nothing new is being
+invented.
+
+**On how many rows.** A family's extent column becomes evidence when at least 90 per cent of its cells pass
+that test: 72 of 80 on shadow_blade, soul_reaper and void_spear, 17 of 18 on twin_fangs, 13 of 14 on doom_axe.
+Failing cells are named and their extents excluded, never averaged in.
+
+**Where that stands tonight: no family passes, and the reason is upstream of the families.** The pinned
+reference case fails the same test at 5364c0f8: frame 1 holds position at 15 of 17 scales and frame 2 at only
+7 of 17. So the flip condition is 0 of 5 families today, and the single number that would move it is the
+sweep pass rate, not any redraw.
+
+**Two cheaper tests were tried tonight and are rejected, with their numbers, so nobody adopts one thinking it
+was never examined.**
+
+- *Component dominance* - the largest component outside the body core against the second largest, on all 272
+  cells. It does not separate the cases: shadow_blade DEATH reads a ratio of 1.01 and a length of 659 px,
+  which is a whole weapon, while soul_reaper IDLE reads 4.6 to 5.06 at 447 px. A second component is as often
+  a boot or a hand as it is the other half of a split weapon.
+- *Both ends in the mask* - the selected component reaching the ink farthest from the body core and also
+  reaching the core, on two frames of each shadow_blade row. It does not separate either: BLOCK reads
+  tip=False, gap 1 px, 142 px, which is a fragment, but WALK reads tip=False, gap 0, 308 px and IDLE reads
+  tip=True, gap 113 px, 297 px. A spear held out sits 113 px from the torso core and is not a fragment.
+
+Both are cheap and both are wrong, which is why the condition above is the sweep and not either of them.
