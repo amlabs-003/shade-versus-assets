@@ -18,6 +18,30 @@ something the gate refuses.
 | R4 | there is no figure | largest component as a share of the canvas; 0.5 % minimum | `master_check.check_frame` |
 | R5 | the prompt set disagrees with its sources | every frame prompt re-derived from `limb_spec` and the weapon and character models, and the compact set re-checked against the full set; any mismatch fails | `master_check.check_prompt_set` |
 | R6 | the character is a different build | head width, head height, waist span and leg length as ratios of body height against `character_drift_baseline.json`, 12 % relative tolerance | `character_drift.py` (screen, see below) |
+| R7 | an armour tier does not grow | the top tier's ink that falls more than 6 px outside the tier below it, as a share of the top tier's own ink; **6 % minimum** from tier 2 to tier 3, reported beside the ink box width, which is reported but is not the gate | `prep_armor_tier.py --previous` |
+
+### Why R7 is the ink outside the previous tier and not the ink box width
+
+A bounding box cannot see a mass that arrives inside the box. On void_sovereign the tier 3 eclipse ring and
+shard crown both land inside the outline the pauldrons already set, so the width moved 2.27 % while 8.16 % of
+tier 3's ink sat where tier 2 had none. The width alone would have called that ladder flat.
+
+Two known answers decide it, both measured on delivered files on 2026-12-10 with the same 6 px rule:
+
+| family | ink box width t2 to t3 | new ink outside tier 2 | the eye |
+| --- | --- | --- | --- |
+| night_stalker | +23.65 % | 29.67 % | passes |
+| shadow_hunter | +10.88 % | 14.77 % | passes |
+| iron_reaper | +5.68 % | 10.53 % | passes |
+| void_sovereign | +2.27 % | 8.16 % | passes |
+| infernal | +3.69 % | **2.73 %** | **fails** |
+
+The accepted cases run 8.16 % to 29.67 % and the one failure sits at 2.73 %, so 6 % separates them with room
+on both sides. Infernal is the failure the metric was tested against: its tier 3 added a heavy spiked collar
+and layered skirt plates, both the right parts at the wrong scale, and the eye read tiers 2 and 3 as one
+picture. The width alone did not separate them either, at 3.69 % against void_sovereign's passing 2.27 %.
+
+R7 is a gate from 2026-12-10 on main's ruling, with both cases recorded above as its proof.
 
 ## Rules that are screens, not verdicts
 

@@ -95,6 +95,11 @@ def main():
     ap.add_argument("--raw", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--fit-json", default=None)
+    ap.add_argument("--previous", default=None,
+                    help="the delivered tier below this one. Adds the growth gate R7: the share of this tier's ink "
+                         "that falls more than 6 px outside the previous tier's silhouette, measured on the two "
+                         "fitted files, which share the grid. The ink box width is reported either way but is not "
+                         "the gate, because a new mass can arrive inside the box the shoulders already set.")
     args = ap.parse_args()
 
     base = key(Image.open(args.raw))
@@ -137,12 +142,25 @@ def main():
     a = np.array(out)
     ys, xs = np.where(a[:, :, 3] > ALPHA)
     envelope = int(max(xs.max() - xs.min() + 1, ys.max() - ys.min() + 1))
+    if args.previous:
+        from scipy import ndimage as ndi
+        prev = np.array(Image.open(args.previous).convert("RGBA"))[:, :, 3] > ALPHA
+        cur = a[:, :, 3] > ALPHA
+        new = cur & ~ndi.binary_dilation(prev, iterations=6)
+        share = round(100.0 * new.sum() / cur.sum(), 2)
+        rec_extra = {"previous": args.previous, "silhouette_new_ink_pct": share,
+                     "growth_gate_r7": "pass" if share >= 6.0 else "fail",
+                     "ink_area_pct_change": round(100.0 * (cur.sum() / prev.sum() - 1), 2)}
+    else:
+        rec_extra = {"previous": None, "silhouette_new_ink_pct": None, "growth_gate_r7": "not measured: no --previous"}
+
     rec = {"family": args.family, "raw": args.raw, "delivered": args.out,
            "canvas": [CANVAS, CANVAS], "body_height_px": int(bot - top + 1), "body_top": top, "body_bottom": bot,
            "shoulder_line_px": line, "plate_spread_px": spread, "envelope_px": envelope,
            "ink_box_width_px": int(xs.max() - xs.min() + 1), "ink_box_height_px": int(ys.max() - ys.min() + 1),
            "margins_px": mg,
            "scale": round(scale, 5), "convention_scale": round(conv, 5), "fit_note": note}
+    rec.update(rec_extra)
     p = args.fit_json or args.out.replace(".png", ".fit.json")
     json.dump(rec, open(p, "w"), indent=1)
     print(json.dumps(rec))
