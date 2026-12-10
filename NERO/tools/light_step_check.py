@@ -58,7 +58,8 @@ CARRY = ("as before", "as below", "as they did below", "as it did below", "as th
          "those three places", "the same three places")
 # A place named only to say it carries no light is not a lit place. doom_axe tier 2 names its fracture lines to say
 # they are still pale blue and unlit, and reading that as a lit place made tier 3 look like it dropped one.
-UNLIT = ("no light of their own", "no light of its own", "unlit", "carrying no light")
+UNLIT = ("no light of their own", "no light of its own", "unlit", "carrying no light", "stay dark",
+         "stays dark", "still dark", "dark cracks", "still a dark cut")
 
 
 def words_of(sentence):

@@ -68,8 +68,16 @@ FAMILIES = {
         # Tier 1 is unlit in every family: shape is identity, light is the ladder. The burst is identity as a
         # shape and its red is the ladder, the same move the fangs' white-hot core made. Main's ruling of
         # 2026-12-10, because shadow_blade was drawing a lit tier 1 while the fangs drew an unlit one.
-        tier_parts={2: ["the red fissures through the blade body",
-                        "the cross-shaped burst at the guard centre burning red"]},
+        # Main's two-ended ladder, 2026-12-10 02:45: both ends move, because the shipped pair stopped at the blade at
+        # both tiers and at arm's length read as the same picture. Tier 2 is now LOWER than what shipped (edge lines and
+        # fuller only) and tier 3 is HIGHER (the whole flat, the fissures filled, and the light finally leaving the
+        # weapon). The colour is constant across the three; the ladder is amount and extent.
+        #
+        # In this family's own carriers: it has no runes. Its glowing-crack language is the red fissures through the
+        # blade body and the cross burst at the guard centre, so "the runes stay dark" is built as those two staying
+        # dark, and "the runes filled" as the fissures filled and the burst burning.
+        tier_parts={2: ["the fuller groove lit red down the blade"],
+                    3: ["the red light leaving the blade past the tip"]},
         negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red",
                    "an even row of similar spikes on the crown", "a mirror-identical pair of crests",
                    "a crown with a fixed small number of identical spikes"],
@@ -578,10 +586,12 @@ def glow(fam_id):
 # check that it is an increase rather than only a difference is light_step_audit.py's step report.
 _GLOW_TIER = {
     "shadow_blade": {
-        2: "red, and at this tier it is contained: it sits in the fracture lines through the blade body and in the "
-           "cross burst at the guard centre, and stays inside them",
-        3: "red, and at this tier it escapes: the fissures burn as they did below and the red bleeds out of them into "
-           "thin seams across the blade face and onto the guard",
+        1: "red, and at this tier it is two lines: the edge of the blade carries red along both of its sides, and "
+           "nothing else on the weapon is lit",
+        2: "red, and at this tier it is the edge lines and the fuller: the groove down the blade carries red between "
+           "them, the fissures stay dark cracks, and none of it leaves the blade",
+        3: "red, and at this tier it fills the blade and leaves it: the flat, the edge lines and the fuller are all "
+           "lit, the fissures burn, and the light falls past the tip in a visible pool",
     },
     "void_spear": {
         2: "violet, and at this tier it is three places: the red-pink crack lines in the blade window, the pink-red "
@@ -631,7 +641,10 @@ _GLOW_TIER = {
 # band" to "carrying red light" removed the word orange, the test stopped finding it, and tier 1 came back lit directly
 # above a tier line that said the flame tongues were unlit shape. A boolean is not a guess; a test that infers a fact
 # from the wording of prose breaks every time somebody improves the prose.
-LIGHT_FROM_TIER = {"shadow_blade": 2, "twin_fangs": 2, "void_spear": 2, "soul_reaper": 1, "war_hammer": 2,
+#
+# shadow_blade moved from 2 to 1 on main's two-ended ladder of 02:45, which puts red light in the two edge lines at
+# tier 1 and makes the shipped pair's fault explicit: the old ladder stopped at the blade at both tiers.
+LIGHT_FROM_TIER = {"shadow_blade": 1, "twin_fangs": 2, "void_spear": 2, "soul_reaper": 1, "war_hammer": 2,
                    "doom_axe": 2, "war_claws": 2, "twinblade": 1}
 
 
@@ -641,7 +654,10 @@ LIGHT_FROM_TIER = {"shadow_blade": 2, "twin_fangs": 2, "void_spear": 2, "soul_re
 #
 # doom_axe is not in this set although its construction carries a flame plume, because adding it would change a tier 1
 # prompt that already has delivered rows behind it. Whether it belongs is a decision, and it is in the report.
-FLAME_SHAPED = {"twin_fangs", "void_spear"}
+# doom_axe added on main's ruling 02:45: its construction carries a flame plume off the back wing, and a tier 1 that
+# says nothing about it leaves the model free to light it. A delivered row that was told nothing is the defect, not a
+# reason to keep the prompt silent.
+FLAME_SHAPED = {"twin_fangs", "void_spear", "doom_axe"}
 
 
 def flame_shaped(fam_id):
