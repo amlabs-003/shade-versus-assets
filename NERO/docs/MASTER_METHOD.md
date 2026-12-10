@@ -1959,17 +1959,25 @@ So a green gate is evidence about the questions that were asked and nothing more
 covers, the answer is a new measure or a new shape for the row, never a lower voice in the report: the row that is wrong
 and green is the one that ships.
 
-## A sweep that under-reports is worse than no sweep
+## A sweep names what it searched and prints what it found
 
-The gate's row lookup globbed `NERO/weapons/<family>/*/rows`, which matches a tier directory and nothing else.
-shadow_blade keeps its rows in `t3/rows` and was found; void_spear, soul_reaper and doom_axe keep theirs in
-`weapons/<family>/rows` and were never seen, so for three of the four families the gate fell through to the draw lane's
-1024 anim sheet and reported on that instead. Nothing in the output said so. A gate that cannot find its input does not
-measure it wrongly: it measures something else and prints a number.
+A measure is only as good as the input it found, and every sweep begins with a glob. A glob is a claim about a directory
+layout, and a wrong claim does not make the sweep fail: it makes the sweep measure something else and print a number in
+the same typeface as a measurement. So the rule is two lines, and it holds for every sweep in this tree, not only the
+gate.
 
-The same shape of mistake is a sweep that counts 39 rows where the tree holds 52, because the glob that found
-shadow_blade's rows did not recurse and the flat families were silently absent from the total.
+  Name every layout a path can take, rather than the one layout the first family happened to use.
+  Print the count the sweep found next to the count it expected, so a short sweep reads as short.
 
-A glob is a claim about a directory layout, and the layout has to be read off the tree rather than assumed from the one
-family that was looked at first. Two rules follow. Name every layout a path can take, and print the count the sweep found
-next to the count it expected, so a short sweep is visible as a short sweep rather than as a clean result.
+The weapon gate broke the first line. Its row lookup globbed `weapons/<family>/*/rows`, which matches a tier directory
+and nothing else: shadow_blade, with its rows in `t3/rows`, was found, while void_spear, soul_reaper and doom_axe, with
+their rows in `weapons/<family>/rows`, were not, so for three of the four families the gate fell through to the draw
+lane's 1024 anim sheet and reported on that instead. Measured on IDLE, the same gate otherwise: void_spear FAIL on
+`anim_void_spear_IDLE_6x1024_v01.png` and PASS on `row_IDLE.png`; soul_reaper and doom_axe the same.
+
+A frame-lane sweep broke the second line. It counted 39 rows where the tree holds 52, because the glob that found
+shadow_blade's rows did not recurse and the three flat families were silently absent from the total. 39 of 39 identical
+was about to be reported as a clean result.
+
+Neither defect raised anything until the counts were printed next to each other. That is the argument for the second
+line: a sweep that under-reports is worse than no sweep, because it looks finished.

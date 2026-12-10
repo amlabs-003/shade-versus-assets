@@ -1,0 +1,144 @@
+{
+ "family": "twin_fangs",
+ "animation": "GET_UP",
+ "frames": 5,
+ "cell": 576,
+ "cell_w": 512,
+ "cell_h": 576,
+ "centre_x": 202.8,
+ "ground_y": 605.7,
+ "layer_origin_offset_px": [
+  -555.2,
+  -754.3
+ ],
+ "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_from_declaration.py",
+ "sprite": {
+  "path": "NERO/weapons/twin_fangs/master_twin_fangs.png",
+  "sha256": "6b666f3d1e7e9bdb1102338c18f39617818f44b300b1c2d617428222755010cc"
+ },
+ "measured": {
+  "grip_px": [
+   517.5,
+   222.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 768.0
+ },
+ "grip_declaration": {
+  "path": "NERO/weapons/twin_fangs/twin_fangs_grip_declaration.json",
+  "declared_point_px": [
+   517.5,
+   222.0
+  ],
+  "declared_by": "NERO foundation lane, on main's ruling of 2026-12-10",
+  "declared_at": "2026-12-10"
+ },
+ "hand": {
+  "hand": "right",
+  "declared_point_px": [
+   517.5,
+   222.0
+  ],
+  "sprite_carry_deg": 0,
+  "component_px": 123172,
+  "note": "this row is composed for one hand. The sprite is the master's connected component that the hand's declared grip sits on, so a master holding more than one object yields one object per hand rather than both. sprite_carry_deg is this hand's carry and includes any half turn the artwork needs on this hand: a row whose angle track reads 180 from its partner's is that carry and not a drawing difference."
+ },
+ "transform": {
+  "kind": "rotate_about_declared_grip",
+  "pivot": "declared grip",
+  "scale": 0.39062,
+  "pose_offset_deg": 0.0,
+  "reach_px": 300.0,
+  "grip_to_tip_px": 768.0,
+  "sprite_carry_deg": 0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "effects": "off: this row is a placement pilot, no smear and no bloom",
+ "note": "composed from the master by rotation, scale and translation about the declared grip. No generated pixels. The grip is the declaration, not a measurement, and the reach is the family's own number from the weapon manifest.",
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "on the ground",
+   "hand": [
+    350.8,
+    437.7
+   ],
+   "blade_angle_deg": -105.0,
+   "tip_est": [
+    67.0,
+    337.0
+   ],
+   "tip_measured_px": 300.2,
+   "clips": false,
+   "figure_present": false
+  },
+  {
+   "i": 2,
+   "beat": "push",
+   "hand": [
+    345.8,
+    357.7
+   ],
+   "blade_angle_deg": -95.0,
+   "tip_est": [
+    49.0,
+    308.0
+   ],
+   "tip_measured_px": 300.0,
+   "clips": false,
+   "figure_present": false
+  },
+  {
+   "i": 3,
+   "beat": "knee",
+   "hand": [
+    335.8,
+    257.7
+   ],
+   "blade_angle_deg": -75.0,
+   "tip_est": [
+    40.0,
+    313.0
+   ],
+   "tip_measured_px": 300.0,
+   "clips": false,
+   "figure_present": false
+  },
+  {
+   "i": 4,
+   "beat": "rising",
+   "hand": [
+    320.8,
+    157.7
+   ],
+   "blade_angle_deg": -45.0,
+   "tip_est": [
+    92.0,
+    353.0
+   ],
+   "tip_measured_px": 299.9,
+   "clips": false,
+   "figure_present": false
+  },
+  {
+   "i": 5,
+   "beat": "standing",
+   "hand": [
+    305.8,
+    107.7
+   ],
+   "blade_angle_deg": -20.0,
+   "tip_est": [
+    181.0,
+    381.0
+   ],
+   "tip_measured_px": 299.5,
+   "clips": false,
+   "figure_present": false
+  }
+ ]
+}

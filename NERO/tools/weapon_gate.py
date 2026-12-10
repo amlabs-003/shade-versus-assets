@@ -776,17 +776,35 @@ def run(family, anim, path=None, hand=None):
     # came to read 1.10 on area while the compositor read 0.999 on the same pixels.
     master_mask = master_info = None
     master_geom = None
+    locator_refused = None
     if HL is not None and compact:
         try:
             master_mask, master_info = HL.head_mask(frames[0], "master", prefer=prefer, anim=anim)
             master_geom = head_geometry(master_mask, master_info.get("haft_deg"))
         except Exception as e:
-            out["notes"].append(f"hand_locator refused the master ({type(e).__name__}: {e}); "
-                                f"the head measures fall back to the gate's own box")
+            locator_refused = f"{type(e).__name__}: {e}"
     elif HL is not None:
         out["notes"].append("blade class: the head measures stay on the gate's own box, because "
                             "hand_locator's head mask is defined for a compact head at the socket "
                             "and would clip a long blade")
+    if locator_refused is not None:
+        # A MEASURE THAT CANNOT BE ANCHORED IS NOT MEASURED, AND IS NOT REPLACED BY A BOX OF THE GATE'S OWN INVENTION.
+        # The head measures are anchored on a feature hand_locator finds in the master. When it refuses the master it is
+        # saying it cannot find that feature, and a fallback box is the instrument guessing at the thing it was supposed
+        # to measure and then reporting the guess in the same typeface as a measurement. On twin_fangs that box landed on
+        # a different flame lobe as the blade swung: 134.7 x 90.0 px on the master against 103.4 x 60.0 px on frame 2 of
+        # WALK, a 23.2 percent shorter and 31.3 percent narrower head, while the weapon's ink area across the same eight
+        # frames moved 0.29 percent and the sprite is provably one rigid drawing.
+        out["measurement"] = "not applicable: the head measures have no anchor on this master"
+        out["head_measures"] = dict(state="not applicable", reason=locator_refused,
+                                    measures=["overlap", "area", "head length", "head width", "head axis"])
+        out["notes"].append(
+            "head length, head area, head overlap and head width are NOT APPLICABLE on this row: hand_locator refused "
+            "the master (%s), so there is no head feature to anchor them to and the gate does not substitute a box of "
+            "its own. Reported, not passed and not failed. The blade length this row declares is still measured from "
+            "the row's own grip and angle, frame by frame, and printed below." % locator_refused)
+        out["verdict"] = "fail" if out["fails"] else "pass"
+        return out
     m_shoulder = figure_span(frames[0])
     m_head_width = master_geom["across"] if master_geom else infos[0]["width"]
     m_ratio = (m_head_width / m_shoulder) if m_shoulder else 0.0
@@ -1133,7 +1151,9 @@ def main():
                 print(f"note {n}")
             for f in out.get("fails", []):
                 print(f"FAIL {f}")
-            return 1
+            if out.get("verdict"):
+                print(f"weapon: {out['verdict']}")
+            return 1 if out.get("fails") else 0
         print(f"thresholds: {json.dumps(out['thresholds'], sort_keys=True)}")
         print(f"master: head area {out['master']['area']} px, width {out['master']['head_width']} px, "
               f"length {out['master']['length']} px, across {out['master']['across']} px, "

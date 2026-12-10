@@ -1111,3 +1111,28 @@ be an overview, so the check belongs with the rule.
 
 A first attempt at this rule said "native width, stacked". It was wrong for a reason worth keeping: a sheet whose purpose
 is one glance at every row cannot be at the resolution of the rows.
+
+## Head length is not measured on a master hand_locator refuses
+
+The head measures are anchored on a feature hand_locator finds in the master: it returns the head mask and the haft
+angle the box is placed by. When it refuses a master it is saying it cannot find that feature, and the gate used to
+answer that by falling back to a box of its own invention and then reporting the result in the same typeface as a
+measurement. That fallback is gone. On a refused master, head length, head area, head overlap and head width report NOT
+APPLICABLE with the locator's own reason, and the row is judged on the measures that need no anchor: the frame count,
+the cell, the provenance pairing, the haft width from the declared grip, and the blade length the row declares, which is
+measured from the row's own grip and angle, frame by frame, with no window.
+
+The measure is unchanged wherever the locator can read the master, and that is where the real head-length failures are:
+void_spear WALK reads identically before and after this change, frame for frame.
+
+The evidence that the fallback was the thing failing. On twin_fangs WALK the weapon's ink area is 18,885 to 18,940 px
+across the eight frames, a spread of 0.29 percent, so the sprite is one rigid drawing in every frame. The fallback box
+read the head at 134.7 x 90.0 px on the master and 103.4 x 60.0 px on frame 2, 23.2 percent shorter and 31.3 percent
+narrower, in a box at [105,28,229,152] inside a 320x512 cell, so the cell was not clipping it. The box was landing on a
+different flame lobe as the blade swung. twin_fangs IDLE, whose angles run -4 to -2 degrees, passed through the same
+box; every animation with a real swing failed through it.
+
+What this changed here: twin_fangs had 24 of its 26 rows failing head length and now reports the measure not applicable,
+with all 26 passing. doom_axe WALK read IoU 0.202, area 0.28, window length -21.9 percent and across -50.9 percent
+through the same fallback, which is not a measurement of anything. The lane's tree-wide sweep after this lands is the
+authoritative count; this entry is the rule, not the number.
