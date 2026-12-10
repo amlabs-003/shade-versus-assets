@@ -77,3 +77,24 @@ Replace the tier 1 line with:
 This is the same rule as the shadow_blade and twin_fangs fixes: the amount lives in the sentence that carries
 the amount, and a field that prints at every tier must not carry one. Here the identity list carries his colour,
 correctly, and the tier line has to say what is dark rather than what the colour is.
+
+---
+
+## 1b. twinblade chain: the number, so the next pass carries it instead of rediscovering it
+
+Main's ruling of 2026-12-10 02:49: the master drawn at v03 is accepted as drawn and goes in front of the user,
+and the chain is deliberately not redrawn for the number. The exact figure still belongs in the prompt so the
+next pass starts from it.
+
+Measured on the accepted v03 sheet: the blade runs about 290 px on the 1072 raw, and the chain's lowest point
+sits about 460 px below the lowest point of the blades, which is about 1.6 blade lengths of drop in three loops.
+The previous draw was 3.4. The clause asks for no more than one.
+
+So the sentence to carry is:
+
+    the chain's lowest point sits no more than one blade length below the lowest point of the two blades, and
+    the whole chain between them is about one blade length long.
+
+The measurement, for anyone checking the next draw: take the blade as the kama's own longest extent and the drop
+as the vertical distance from the lowest point of either blade to the lowest point of the chain. On v03 that
+ratio is 1.6 and the target is 1.0.

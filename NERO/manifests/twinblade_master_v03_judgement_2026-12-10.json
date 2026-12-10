@@ -2,7 +2,7 @@
  "_what": "1:1 judgement of the twinblade hero master v03, drawn from the restamped master prompt with the shorter chain and the lilac cord",
  "family": "twinblade",
  "path": "/downloads/twinblade_master_v03_2026-12-10.png",
- "delivered": false,
+ "delivered": true,
  "drawn_from": {
   "prompt": "NERO/prompts/masters/master_twinblade.txt",
   "sha1_flat": "e40a67951080",
@@ -78,6 +78,14 @@
    "note": "the clause asked for no more than one blade length and the draw came in over it. Better than the 3.4 of the previous draw and still not the number"
   }
  ],
- "verdict": "identity passes and the cord fix worked; two deviations recorded, neither of which is a missing part. Not delivered and no row may be built on it until main accepts it.",
- "next": "if main wants the chain and the star mounting exact, both are numbers for the master prompt: the drop to about one blade length and the end weight back at the butt"
+ "verdict": "identity passes, six of six; accepted by main 02:49 and sent to the user. No row may be built on it until the row method for a weapon-sheet master is decided, which is a separate decision recorded in the family record.",
+ "next": "if main wants the chain and the star mounting exact, both are numbers for the master prompt: the drop to about one blade length and the end weight back at the butt",
+ "accepted": {
+  "by": "main",
+  "when": "2026-12-10 02:49",
+  "what": "accepted as drawn and sent to the user",
+  "deviations_not_redrawn": "the star end weights on a short chain past the grip is recorded the same way as the 2026-12-09 deviation, symmetric this time, and main is not spending a draw on it",
+  "chain": "1.6 blade lengths of drop against a one-blade-length clause, accepted because 3.4 to 1.6 in three loops is close enough for the user to judge by looking, and the exact figure now sits in the master prompt spec so the next pass carries it",
+  "sheet_in_tree": "NERO/weapons/twinblade/master_twinblade_v03_2026-12-10.png"
+ }
 }
