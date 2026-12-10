@@ -53,6 +53,48 @@ def bar(w=40, h=400, angle=0.0, canvas=700):
     return np.array(im) > 127
 
 
+def width_mid(mask, frac=0.5):
+    """The width over the middle span of the component's own axis, discarding the ends.
+
+    Contamination enters at the ends - a guard at one, a pommel at the other - and the shave test above shows an end can be
+    discarded without biasing a mean width, because area and length fall together. So this measures the middle and ignores
+    what the locator may have attached there.
+    """
+    ys, xs = np.where(mask)
+    if len(xs) < 40:
+        return None
+    pts = np.stack([xs - xs.mean(), ys - ys.mean()], axis=1).astype(float)
+    w, v = np.linalg.eigh(pts.T @ pts / len(pts))
+    axis = v[:, int(np.argmax(w))]
+    t = pts @ axis
+    lo, hi = np.percentile(t, 2), np.percentile(t, 98)
+    a = lo + (hi - lo) * (0.5 - frac / 2.0)
+    b = lo + (hi - lo) * (0.5 + frac / 2.0)
+    sel = (t >= a) & (t <= b)
+    if sel.sum() < 20 or b <= a:
+        return None
+    return float(sel.sum()) / (b - a)
+
+
+def bar_with_ends(w=40, h=400, angle=0.0, guard=80, pommel=60, canvas=900):
+    """A bar with a guard blob at one end and a pommel blob at the other: the case that broke the whole-component
+    measure on a delivered row."""
+    m = bar(w, h, angle, canvas)
+    im = Image.fromarray((m * 255).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    a = np.radians(angle)
+    ux, uy = np.cos(a), np.sin(a)
+    px, py = -uy, ux
+    c = canvas // 2.0
+    for s, sgn in ((guard, 1), (pommel, -1)):
+        bx = c + ux * sgn * h / 2.0
+        by = c + uy * sgn * h / 2.0
+        corners = [(bx + ux * sx * s / 2 + px * sy * s / 2, by + uy * sx * s / 2 + py * sy * s / 2)
+                   for sx, sy in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
+        d.polygon(corners, fill=255)
+    return np.array(im) > 127
+
+
 def main():
     print("1. rotation: a 40 px bar must read 40 at every angle")
     vals = []
@@ -119,6 +161,19 @@ def main():
     if not reached:
         print("   shaving an end never moves it 5 percent, up to 199 px of a 400 px bar: area and length fall "
               "together, so trimming an end does not bias a mean width")
+    print("\n6. a haft with a guard blob and a pommel blob at its ends, rotated")
+    print("   the whole-component measure should swing; the middle span should not")
+    whole, mid = [], []
+    for ang in range(0, 180, 15):
+        m = bar_with_ends(40, 400, ang, 80, 60)
+        whole.append(width_of(m))
+        mid.append(width_mid(m))
+        print("   %3d deg   whole %6.2f   middle span %6.2f" % (ang, whole[-1], mid[-1]))
+    whole = np.array(whole); mid = np.array(mid)
+    print("   whole-component spread %.2f to %.2f px (%.1f percent of 40)"
+          % (whole.min(), whole.max(), 100 * (whole.max() - whole.min()) / 40.0))
+    print("   middle-span spread    %.2f to %.2f px (%.1f percent of 40)"
+          % (mid.min(), mid.max(), 100 * (mid.max() - mid.min()) / 40.0))
     return 0
 
 

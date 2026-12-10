@@ -187,6 +187,22 @@ haft being drawn at two thicknesses; it is the component sometimes carrying a pi
 contamination the synthetic test says costs 5 percent per blob of 1.5 times the width. Where the isolation is already
 clean the statistic is tight: doom_axe WALK reads 0.918 to 1.012 across its frames and void_spear IDLE 0.882 to 1.130.
 
+**The middle span was tried next, and it is right about the contamination and wrong about the master.** The synthetic
+case with a guard blob and a pommel blob at the ends settles what the whole-component measure does with them: it reads
+51.36 to 52.02 for a 40 px bar, a constant +30 percent, and it is stable to 1.6 percent across twelve angles. That is
+why a rotation test alone would never have caught it - end contamination is a constant bias, not a wobble. The middle
+span reads 40.24 to 41.22 on the same shapes, which is the bar's own width.
+
+On real rows it helps one family and not the one that failed. doom_axe WALK, middle span: 0.959 to 1.017, tighter than
+the whole component's 0.883 to 1.000. void_spear IDLE: 1.257 to 1.358, worse than 1.150 to 1.208. shadow_blade ATTACK_1:
+1.000, 0.501, 1.432, 0.526, 0.493, 0.503, still swinging - and the reason is visible in the raw widths, where the master
+frame reads 31.48 px and the other five read 15.53 to 16.55. **The master is the outlier, not the frames.** Trimming the
+ends cannot fix a contaminated master, because the master is trimmed the same way and stays wide.
+
+So the next thing to prove is not the statistic and not the span but the reference: the frame the row is measured against
+has to have a clean haft isolation of its own, and until the isolation can be checked, "frame 1 is the master" is an
+assumption about a drawing rather than a property of the instrument.
+
 So the width is reported beside the thickness in every per-frame record as `haft_width_ratio` and it does not gate. The
 gate still reads the quantised thickness, because switching to a number that fails five frames of five on shadow_blade
 would be a false-failure machine, and a false failure is as bad as a false pass. What has to be proved next is the

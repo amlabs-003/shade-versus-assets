@@ -1,5 +1,17 @@
 # How a family master is drawn
 
+## A false failure is as bad as a false pass
+
+This is the reason every case below mattered, and it belongs above them.
+
+A check that fails a good drawing does not stay in service as a check. It gets turned off, worked around, or read past,
+and the cost is not one wrong verdict: it is that nobody believes the instrument afterwards, including on the day it is
+right. So a false failure is not the safe direction to err in. It is the direction that destroys the instrument.
+
+What that asks of a measure: it has to be proved to pass what is good before it is allowed to fail anything, and a
+measure that fails a delivered row is evidence about the measure first and about the row second. Ten instances in one
+night, and not one of them was a drawing problem.
+
 ## Inventing a fixture to make a number look settled is the self-certifying mask, one level up
 
 An instrument with no known answer is a report, and the honest thing to do with a report is to label it. What is not honest is to build a fixture whose answer you already know, run the instrument on it, and call the instrument validated: that is the mask that certified itself by agreeing with the frame it was cut from, moved up a level, where the agreement is with a test the author wrote.
