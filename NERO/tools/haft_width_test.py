@@ -235,7 +235,7 @@ def main():
 SS = 8
 
 
-def aa_bar(w, h, angle_deg=0.0, off=(0.0, 0.0), N=400):
+def aa_bar(w, h, angle_deg=0.0, off=(0.0, 0.0), N=400, plateau=1.0, hot=False):
     """A bar of true width w, drawn at eight times resolution and box-filtered, so its edges carry real alpha."""
     big = np.zeros((N * SS, N * SS), float)
     r = np.radians(angle_deg)
@@ -245,15 +245,18 @@ def aa_bar(w, h, angle_deg=0.0, off=(0.0, 0.0), N=400):
     ys, xs = np.mgrid[0:N * SS, 0:N * SS]
     rel = np.stack([xs - c0[0], ys - c0[1]], -1)
     big[(np.abs(rel @ grip) <= h * SS / 2.0) & (np.abs(rel @ perp) <= w * SS / 2.0)] = 1.0
-    small = big.reshape(N, SS, N, SS).mean((1, 3))
+    small = big.reshape(N, SS, N, SS).mean((1, 3)) * plateau
+    if hot:
+        small[N // 2, int(round(N / 2.0 + w / 2.0 - 0.5))] = 1.0
     a = np.zeros((N, N, 4), np.uint8)
     a[:, :, 3] = np.clip(small * 255, 0, 255).astype(np.uint8)
     return a, np.array([N / 2.0, N / 2.0])
 
 
 def section9():
+    """The alpha-weighted width as full width at half maximum, and the three invariances that define it."""
     import head_box as HB
-    print("9. the alpha-weighted width on sub-pixel bars: it must read the width and not the offset")
+    print("9. the alpha-weighted width as full width at half maximum")
     worst = 0.0
     for w in (40.0, 40.4, 40.8, 41.2):
         for off in ((0.0, 0.0), (0.5, 0.0), (0.25, 0.25), (0.0, 0.5)):
@@ -262,9 +265,24 @@ def section9():
             m = float(np.median(pr))
             worst = max(worst, abs(m - w))
             print("   width %4.1f offset (%3.1f,%3.1f) -> %8.3f  error %+6.3f" % (w, off[0], off[1], m, m - w))
-    print("   worst error %.3f px on a 40 px bar, %.2f percent; the same reading at every offset"
-          % (worst, 100 * worst / 40.0))
-    assert worst < 0.25, "alpha width is off by more than a quarter pixel on a synthetic bar"
+    print("   worst error %.3f px on a 40 px bar, %.2f percent" % (worst, 100 * worst / 40.0))
+
+    print("   the three invariances: the same bar at a different brightness, and with one hot pixel at an edge")
+    base = None
+    for pl, hot, label in ((1.0, False, "plateau 1.00, no hot pixel"),
+                           (0.7, False, "plateau 0.70, no hot pixel"),
+                           (0.7, True, "plateau 0.70, one pixel at 1.00"),
+                           (1.0, True, "plateau 1.00, one pixel at 1.00")):
+        a, hand = aa_bar(40.4, 300, 0.0, (0.5, 0.0), plateau=pl, hot=hot)
+        pr = [v for s, v in HB.grip_profile_alpha(a, hand, 0.0, lo=60, hi=140, step=4) if v is not None]
+        m = float(np.median(pr))
+        if base is None:
+            base = m
+        print("   %-34s -> %8.3f  drift from the first %+6.3f" % (label, m, m - base))
+        assert abs(m - base) < 0.05, "the width moved with the drawing's brightness or a hot pixel"
+    print("   the width does not depend on the plateau or on a single hot pixel, because the threshold scales with")
+    print("   the median and the median ignores the hot pixel")
+    return worst
 
 
 if __name__ == "__main__":

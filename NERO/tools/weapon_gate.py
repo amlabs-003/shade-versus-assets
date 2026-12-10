@@ -363,12 +363,19 @@ GRIP_STEP_PX = 4
 
 
 def grip_width(a, hand, angle_deg, span=GRIP_SPAN_PX, step=GRIP_STEP_PX):
-    """Median run length across the declared blade angle over the grip span, or None if the profile is empty."""
+    """Median full-width-at-half-maximum of the alpha cross-section over the grip span, or None.
+
+    Full width at half maximum rather than an occupancy count, for a reason rather than by preference: a soft edge has
+    no single pixel that is "the edge", the plateau is the median of the inked values so one hot pixel cannot move it,
+    and the half-height threshold scales with the plateau, so a drawing at 0.9 alpha and the same drawing at 0.6 give the
+    same width. The haft is the run the grip axis passes through, not the brightest run on the line: the weapon is
+    winged, and at one station the cross-section crosses the haft and a wing on each side, each 12 to 20 px wide.
+    """
     if hand is None or angle_deg is None:
         return None
-    pr = dict(head_box.grip_profile(a, hand, float(angle_deg), hi=span + step, step=step))
-    vals = [pr[s] for s in range(0, span + 1, step) if pr.get(s) is not None]
-    return float(np.median(vals)) if vals else None
+    pr = [w for s, w in head_box.grip_profile_alpha(a, hand, float(angle_deg), lo=0, hi=span, step=step)
+          if w is not None]
+    return float(np.median(pr)) if pr else None
 
 
 def _place(mask, info, ref, angle, dx=0, dy=0):

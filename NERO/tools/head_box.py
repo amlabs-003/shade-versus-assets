@@ -89,15 +89,17 @@ def grip_profile(a, hand, angle_deg, lo=0, hi=160, step=4, half=80, mask=None):
 
 
 def grip_profile_alpha(a, hand, angle_deg, lo=0, hi=160, step=4, half=80):
-    """Alpha-weighted width across the grip axis, station by station: a continuous width, not an occupancy count.
+    """Width across the grip axis, station by station, as FULL WIDTH AT HALF MAXIMUM of the alpha cross-section.
 
-    The occupancy version counts integer positions across the axis, so its resolution is one pixel however finely the
-    stations are spaced - stepping the stations by a tenth still reads whole-pixel widths. An antialiased edge carries
-    its position in its alpha, so summing alpha across the axis and dividing by the plateau value recovers the width
-    the pixels actually carry. A bar of true width 40.4 between pixel centres reads 40.4 here and 40 or 41 there.
+    A soft edge has no single pixel that is "the edge", so the width of a soft-edged structure is conventionally taken
+    at half its plateau. That definition is chosen for a stated reason rather than tuned: the plateau is the median of
+    the inked values, which one hot pixel cannot move, and the half-height threshold scales with the plateau, so a
+    drawing at 0.9 alpha and the same drawing at 0.6 alpha give the same width. The crossings are interpolated linearly
+    between the pixel either side of each one, which is what makes the answer continuous rather than a pixel count.
 
-    Only the contiguous run of inked pixels around the peak is summed, so a separate structure across the axis is not
-    added into the width. Returns [(station, width or None), ...].
+    The occupancy count has a one-pixel resolution across the axis however finely the stations are spaced, and its
+    answer moves with where the structure falls between pixel centres; a peak divisor under-reads whenever the interior
+    plateaus below 1.0 or one edge pixel is hotter than the interior. Returns [(station, width or None), ...].
     """
     mask = _mask(a)
     if a.ndim == 3 and a.shape[2] == 4 and int(a[:, :, 3].max()) > 0:
@@ -122,35 +124,52 @@ def grip_profile_alpha(a, hand, angle_deg, lo=0, hi=160, step=4, half=80):
             continue
         v = np.zeros(len(ts))
         v[ok] = alpha[ys[ok], xs[ok]]
-        peak = float(v.max())
-        if peak <= 0:
+        inked = v[v > 0]
+        if len(inked) < 3:
             out.append((s, None))
             continue
-        # The drawn haft is not a flat bar: its interior alpha plateaus below 1.0 and a lit rim can spike to 1.0 at one
-        # pixel, so the peak is not the plateau and dividing by it under-reads. Small gaps are merged because a single
-        # faint pixel inside the silhouette would otherwise split the run, and the divisor is the median of the inked
-        # values rather than the maximum.
-        k = int(np.argmax(v))
+        # THE HAFT IS THE STRUCTURE THE AXIS PASSES THROUGH, not the brightest thing on the line. The weapon is winged:
+        # at a single station the cross-section crosses three separate solid runs - the haft in the middle and a wing on
+        # each side, each 12 to 20 px wide and each at 0.9 alpha. Selecting by maximum picks whichever run happens to be
+        # brightest, which is how a wing becomes the haft. The run containing the axis (ts = 0) is the one the grip
+        # passes through, and it is the only one of the three that is the haft by construction.
+        axis_i = int(np.argmin(np.abs(ts)))
+        k = axis_i
+        if v[k] <= 0:
+            nz = np.where(v > 0)[0]
+            if not len(nz):
+                out.append((s, None))
+                continue
+            k = int(nz[np.argmin(np.abs(nz - axis_i))])
         lo_i = k
-        gap = 0
-        while lo_i > 0:
+        while lo_i > 0 and v[lo_i - 1] > 0:
             lo_i -= 1
-            gap = gap + 1 if v[lo_i] <= 0 else 0
-            if gap > 2:
-                lo_i += gap
-                break
         hi_i = k
-        gap = 0
-        while hi_i < len(v) - 1:
+        while hi_i < len(v) - 1 and v[hi_i + 1] > 0:
             hi_i += 1
-            gap = gap + 1 if v[hi_i] <= 0 else 0
-            if gap > 2:
-                hi_i -= gap
-                break
         seg = v[lo_i:hi_i + 1]
         inked = seg[seg > 0]
-        plateau = float(np.median(inked[inked >= 0.5 * peak])) if (inked >= 0.5 * peak).any() else peak
-        out.append((s, float(inked.sum() / plateau)))
+        if len(inked) < 3:
+            out.append((s, None))
+            continue
+        plateau = float(np.median(inked))
+        half_h = 0.5 * plateau
+        # walk out from the peak until the profile falls below half the plateau, then interpolate the crossing
+        i = k
+        while i > 0 and v[i] >= half_h:
+            i -= 1
+        if v[i] >= half_h:
+            left = float(i)                      # the structure runs off the end of the window
+        else:
+            left = i + (half_h - v[i]) / (v[i + 1] - v[i])
+        j = k
+        while j < len(v) - 1 and v[j] >= half_h:
+            j += 1
+        if v[j] >= half_h:
+            right = float(j)
+        else:
+            right = j - (half_h - v[j]) / (v[j - 1] - v[j])
+        out.append((s, float(right - left)))
     return out
 
 

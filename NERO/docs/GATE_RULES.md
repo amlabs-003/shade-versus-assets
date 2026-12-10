@@ -378,6 +378,40 @@ sprite and on a row - before the divisor or the run definition is chosen again. 
 normalisation to make the number land, which is the mistake this whole line of work came from.
 
 
+### Full width at half maximum, and the winged structure that broke the first two attempts
+
+The alpha width as FWHM, with the definition stated so it cannot be read as a parameter: a soft edge has no single
+pixel that is "the edge", so the width of a soft-edged structure is taken at half its plateau. The plateau is the
+median of the inked values, which one hot pixel cannot move, and the half-height threshold scales with the plateau, so
+the same drawing at 0.9 alpha and at 0.6 alpha give the same width. The crossings are interpolated between the pixels
+either side of each one.
+
+**Proved on bars, including the two cases that separate a definition from a parameter.** Bars at true widths 40.0, 40.4,
+40.8 and 41.2 at four sub-pixel offsets: worst error 0.194 px, 0.49 percent. Then the same 40.4 px bar with its plateau
+set to 0.70 instead of 1.00, and with one pixel at an edge forced to 1.00: drift 0.002 px across all four variants. The
+width does not depend on how bright the drawing is, nor on a single hot pixel, and `haft_width_test.py` section 9 holds
+all of it.
+
+**What broke the first two attempts is worth more than the estimator.** At a single station the cross-section crosses
+three separate solid runs, each 12 to 20 px wide and each at about 0.9 alpha: the haft, and a wing on either side. The
+occupancy count kept the largest run and the first FWHM kept the run containing the brightest pixel, so on some stations
+the measure was of a wing. That is the original bug in miniature - a selector that keeps the wrong piece of the same
+object - and it survived two rewrites because both versions looked at the wrong end of the line. The haft is the run the
+grip axis passes through, which is a statement about the weapon's construction rather than about brightness or size.
+
+The far fragment the earlier cross-sections showed beyond the 0.22 step is a wing, not part of the haft. FWHM excludes
+it because it is a separate run, not because a gap-merging rule was invented to exclude it.
+
+**On the asset, with the axis-anchored run.** The sprite reads 18.71 px over stations 0 to 36 (stations 18.46 to 21.33,
+standard error 0.30), and at the declared scale 0.74519 that is 13.94 px expected on a row. All thirteen delivered
+shadow_blade rows, 80 frames: row medians 13.71 to 14.31 px, ratios 0.984 to 1.026, median 1.003, spread 4.3 percent.
+Within a row the frames agree to about one percent. No band was tuned to make that happen; the numbers came out of the
+definition.
+
+It is reported, not gated. A band is the next decision, and it should be set from the spread this measure actually has
+rather than from the band the withdrawn measure carried.
+
+
 ### The assembler pins the figure layer, not the composite's lowest ink
 
 The assembler used to place every cell by the composite's lowest ink, which on 12 of 13 shadow_blade rows is the blade:
