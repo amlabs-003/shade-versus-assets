@@ -1,0 +1,44 @@
+{
+ "family": "shadow_hunter",
+ "tier": 1,
+ "slot": "forearm_guard_near",
+ "kind": "cut-limb sample: one armour piece drawn on a body cut at the elbow, to prove the armour path before the five families are drawn",
+ "drawn_at": "2026-12-11T01:16:00+02:00",
+ "route": "image edit, model-mode smart, aspect-ratio 1:1, image-size 1K, free allowance, three draws",
+ "draws": {
+  "v01": "rejected, the cut end came back as an empty hollow cuff with no arm inside it",
+  "v02": "rejected, the opening was an angled dark ellipse but still read as an empty sleeve, and the rendering had drifted photographic",
+  "v03": "delivered"
+ },
+ "reference_images": [
+  "NERO/armor/shadow_hunter/t1/armor_shadow_hunter_t1_showcase_front_v01.png",
+  "NERO/armor/shadow_hunter/t1/armor_shadow_hunter_t1_forearm_guard_near_cutlimb_v01.png (v02 draw, as the first reference for v03)"
+ ],
+ "prompt_file": "NERO/prompts/armor_samples/shadow_hunter_t1_forearm_guard_near_cutlimb_v01.txt",
+ "canvas_px": [
+  1254,
+  1254
+ ],
+ "canvas_note": "the model returned 1254x1254 and not the requested 1024x1024, and it came back opaque on pure white rather than alpha-keyed, so this file is the draw as delivered and the fit step keys it and scales it to the shared character scale",
+ "subject_box_px": [
+  208,
+  53,
+  1019,
+  1173
+ ],
+ "sha256": "19722890a8c3816380aaba3a7c66a1df7a6410963b6e7c72caddbc3364e5b706",
+ "sha256_16": "19722890a8c38163",
+ "sprite_scale_evidence": "NERO/armor/shadow_hunter/t1/armor_shadow_hunter_t1_forearm_guard_near_cutlimb_v01_sprite_scale.png (the piece at 128 px tall, which is a normal enemy's size, beside the same at 2x nearest-neighbour)",
+ "key_fringe": {
+  "method": "straight white-distance key, alpha = (distance from white - 6) / 10, clipped",
+  "partial_px": 4574,
+  "partial_px_near_white": 4574,
+  "reading": "every partial pixel is near-white, so the boundary is antialiased white and a threshold key leaves a halo on a dark background: the production key needs the tree's matte pass, not this key"
+ },
+ "read": "reads: the cut is a limb cut at the elbow and not a hollow sleeve; the straps compress the leather and the splints throw a contact shadow, so the piece sits on the body; one key from the upper front with red near and violet far; the shape still reads at 128 px tall",
+ "reservations": [
+  "the fist is heavy next to the forearm",
+  "the loose strap end reads as a small tail at 128 px",
+  "a prompt line, not a redraw of the path"
+ ]
+}

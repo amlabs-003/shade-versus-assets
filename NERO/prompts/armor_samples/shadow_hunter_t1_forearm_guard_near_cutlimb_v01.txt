@@ -1,0 +1,50 @@
+HAND-WRITTEN SAMPLE PROMPT, NOT GENERATED. The generator's component prompt
+(NERO/prompts/armor_components/shadow_hunter/forearm_guard_near.txt) asks for an isolated piece and
+carries no cut-limb framing, and at this date it also carried the character canvas sentence, which
+pulls a component draw back toward a full body. This file is the exact text sent for the sample draw
+of 2026-12-11, recorded verbatim so the sample can be reproduced. The draw used image edit, reference
+images = the delivered shadow_hunter t1 showcase sprite, then the v02 draw, then the v02 draw plus
+the showcase sprite, 1:1, smart mode.
+
+--- v01 (not sent: the cut end came back as an empty hollow cuff with no arm inside it) ---
+Armour component sample, Shadow Hunter set, tier 1. Keep the material language, palette, light direction and rim lights of the reference exactly; replace the subject with a single isolated piece.
+
+What the image shows, and nothing else:
+- One limb only: the near forearm of this character, running from the elbow at the upper left down to a closed hand at the lower right, presented side-on to three-quarter and facing right, at the same camera and scale as the reference.
+- The body beneath the armour is cut off at the elbow. Above the elbow there is nothing: no upper arm, no shoulder, no torso, no head, no neck. The cut end at the elbow is a clean, flat, slightly rounded cross-section of dark under-layer, small and dark, with no bone, no torn flesh, no ragged sinew and no blood.
+- The armour piece: a worn dark leather bracer strapped over the forearm in two plain bands, with plain blackened steel splints along the outer side, plainly cut, matte, visibly scuffed, one strap end slightly loose. It begins just below the elbow and runs to the wrist, and its top band overlaps the elbow so the cut end is partly covered. At the wrist it meets the character's black plated gauntlet, fingers segmented in plate, closed into a loose fist. No bare skin anywhere.
+- The bracer sits on the arm: the straps compress the leather, the leather follows the taper of the forearm, the splints throw a soft contact shadow onto the leather beneath them, and the top edge lifts very slightly off the limb where the elbow bends. It must not look like a flat shape pasted over the arm.
+- Tier 1 of this set: practical and worn, minimal ornament, no fracture lines, no glow of its own, no gold.
+
+Light: one key from the upper front, the same direction as the reference, red rim light along the near edge and violet rim light along the far edge at the same strength as the reference, and no other light.
+
+Background: completely plain pure white (#FFFFFF), no gradient, no floor, no horizon, no cast shadow on the ground, no vignette, no grid, no text, no labels, no watermark, no border. Edges stay clean against white for a straight alpha key: no green screen, no dark backdrop, no white fringe baked into the silhouette.
+
+Canvas 1024x1024, the whole limb inside the frame with clear white space on every side, nothing touching or crossing an edge. One subject only.
+
+Style: the same dark-fantasy 2D game sprite rendering as the reference, clean readable shape that still reads at small sprite size, no photorealism, no 3D render look.
+
+--- v02 (not sent: the opening was an angled dark ellipse but still read as an empty sleeve, and the rendering had drifted photographic) ---
+Armour component sample, Shadow Hunter set, tier 1. Take the material language, palette, light direction and rim lights of the reference character, and the painted rendering style of the reference. Replace the subject with one isolated piece.
+
+What the image shows, and nothing else:
+- One limb only: the near forearm of this character, from the elbow at the upper left down to a closed hand at the lower right, side-on to three-quarter, facing right, at the same camera and scale as the reference.
+- The arm is a real limb inside the armour and it is cut off at the elbow. Above the elbow there is nothing: no upper arm, no shoulder, no torso, no head, no neck. At the elbow the cut face is seen at a slight angle as a flat oval cross-section of the arm's own dark wrapped under-layer, matte and near-black, filling the opening completely so the armour reads as worn on a limb and never as an empty sleeve or a hollow tube. Clean cut: no bone, no torn flesh, no ragged sinew, no blood.
+- The armour piece: a worn dark leather bracer strapped over the forearm in two plain bands, with plain blackened steel splints riveted along the outer side, plainly cut, matte, visibly scuffed, one strap end slightly loose and hanging. It starts just below the elbow and runs to the wrist, its top band overlapping the elbow so part of the cut face is covered by the leather. At the wrist it meets the character's black plated gauntlet, fingers segmented in plate, closed into a loose fist. No bare skin anywhere.
+- The bracer sits on the arm: the straps compress the leather, the leather follows the taper of the forearm and creases where the limb bends, the splints throw a soft contact shadow onto the leather beneath them, the top edge lifts very slightly off the limb. It must not look like a flat shape pasted over the arm.
+- Tier 1 of this set: practical and worn, minimal ornament, no fracture lines, no glow of its own, no gold.
+
+Light: one key from the upper front, the same direction as the reference, red rim light along the near edge and violet rim light along the far edge at the same strength as the reference, and no other light.
+
+Rendering: painted 2D game art in the reference's own style, flat blocks of colour with a few hard-edged shadow shapes and a clean readable silhouette. Not a photograph of a real object: no photographic leather grain, no specular studio highlights, no 3D render, no ray tracing, no product photography.
+
+Background: completely plain pure white (#FFFFFF), no gradient, no floor, no horizon, no cast shadow on the ground, no vignette, no grid, no text, no labels, no watermark, no border. Edges stay clean against white for a straight alpha key: no green screen, no dark backdrop, no white fringe baked into the silhouette.
+
+Canvas 1024x1024, the whole limb inside the frame with clear white space on every side, nothing touching or crossing an edge. One subject only.
+
+--- v03 (delivered: the sample) ---
+Keep the first reference exactly as it is: the same leather bracer, the same two strap bands and the loose strap end, the same blackened steel splints and rivets, the same plated fist, the same camera, the same scale, the same light, the same rim lights, the same rendering. Change one thing only.
+
+At the elbow, the arm must be visible inside the armour. The leather cuff at the top is a cut end, and inside it sits the forearm's own dark wrapped under-layer: matte near-black cloth-bound limb, seen at a slight angle as a flat oval cut face, sitting a little below the leather rim so the leather stands proud of it, and filling the whole opening with no gap between the limb and the leather. The cut face is flat and clean, the same dark tone as the character's under-cloth in the second reference, with no bone, no torn flesh, no sinew and no blood. The armour must read as worn on a real arm that has been cut off at the elbow, never as an empty sleeve or a hollow tube with nothing inside.
+
+Everything else stays as in the first reference: the bracer sitting on the arm with the straps compressing the leather and the splints casting a soft contact shadow, tier 1 of the set, practical and worn, no fracture lines, no glow of its own, no gold; one key light from the upper front, red rim light on the near edge and violet rim light on the far edge; the plain pure white background with no gradient, no floor, no cast shadow, no vignette, no grid, no text, no watermark, no border; nothing touching or crossing the edge of the frame; one subject only.
