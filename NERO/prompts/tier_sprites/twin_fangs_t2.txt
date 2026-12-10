@@ -1,3 +1,11 @@
+STAMP 9d261f49e735
+This is the sha256 of the text below this block, first twelve characters.
+If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
+BUILT FROM nero_data 199c19ecefe9 (NERO/tools/nero_data.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+BUILT FROM weapon_model f26cbbc82699 (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+
 ACCEPTANCE IS NOT IN THIS FILE. A generated prompt means the tier is ready to draw, never that the
 tier is accepted. The verdict lives in NERO/manifests/weapon_manifest.json and its record in
 NERO/manifests/tier_identity_*.json; this family's tier 2 reads fail there today. Draw from this prompt;

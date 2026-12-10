@@ -33,6 +33,8 @@ Usage:
 """
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prompt_stamp as S
 
 FAMILIES = {}
 
@@ -124,8 +126,11 @@ def write(fam):
     text = FAMILIES[fam]
     path = out_path(fam)
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    # The text of these two lives in this file, so this file is the source a holder has to compare against.
+    src = [("lean_prompt", "NERO/tools/lean_prompt.py",
+            S.source_hash(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lean_prompt.py")))]
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(text)
+        fh.write(S.render(text, src) + "\n")
     return path, len(text)
 
 

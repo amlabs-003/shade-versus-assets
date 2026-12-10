@@ -1,3 +1,11 @@
+STAMP 6fd2cbc89ad5
+This is the sha256 of the text below this block, first twelve characters.
+If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
+BUILT FROM limb_spec d1457fe02f74 (NERO/tools/limb_spec.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+BUILT FROM weapon_model f26cbbc82699 (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+
 NERO weapon master, one weapon only: one large crescent axe in a winged gothic head with two skulls and teal flame off the outer edge and the right wing
 
 Weapon: one large crescent axe in a winged gothic head with two skulls and teal flame off the outer edge and the right wing. a very large deep blue crescent filled with pale blue scrollwork, opening to the right, its outer convex edge a cream-white-cyan band running the whole outer arc from the head's lower tip round the top to where the edge meets the winged head, and a single continuous sheet of teal-cyan flame standing off that band along the same arc, touching it and reaching out about half the head's height beyond it, the upper tip running out into a long flame; the crescent set in a winged gothic dark blue head with one three-lobed cut-out on the blade side, one arched keyhole notch below the centre, and on the right a pointed back wing carrying a pedestal with one skull and one spiked finial on top, the back wing with one continuous plume of teal flame curling off it and staying attached to the wing, with no free-floating wisp anywhere off the weapon; the flame off the back wing leaves the wing only where the wing itself ends, and no part of that flame is separated from the wing by white anywhere along its length; below the head a spiked collar boss holding a second skull, a long thin plain dark blue-black shaft with a section of spiral wire wrap and ribbed rings in its lower half, and a dark winged cap at the butt holding one diamond-shaped bright cyan gem pointing down like an arrowhead

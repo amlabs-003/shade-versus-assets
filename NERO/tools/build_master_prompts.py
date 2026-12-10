@@ -36,9 +36,17 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import limb_spec
 import weapon_model as WM
+import prompt_stamp as S
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "NERO", "prompts", "masters")
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def MASTER_SOURCES():
+    """The files this text is generated from, hashed as they are now, for the prompt's own header."""
+    return [(os.path.splitext(f)[0], "NERO/tools/" + f, S.source_hash(os.path.join(HERE, f)))
+            for f in ("limb_spec.py", "weapon_model.py")]
 
 # Rendering words that put a body in the frame. Word-boundary matched, and the weapon's own class words are
 # removed first: a "two-handed" axe is a class of weapon, not an instruction to draw two hands.
@@ -263,7 +271,7 @@ def main(argv):
         p = os.path.join(OUT, "master_%s.txt" % fam)
         if not check_only:
             with open(p, "w") as fh:
-                fh.write(text)
+                fh.write(S.render(text, MASTER_SOURCES()) + "\n")
             written += 1
         print("%-12s %4d chars  object-description body words (exempt): %s"
               % (fam, len(text), ", ".join(obj_only) if obj_only else "none"))

@@ -34,15 +34,18 @@ def source_hash(path):
         return hashlib.sha256(fh.read()).hexdigest()[:12]
 
 
-def render(body, sources, manifest_rel):
+def render(body, sources, manifest_rel=None):
     """The header block and the body as one file.
 
-    sources is a list of (label, repo-relative path, hash). manifest_rel is where the stamp is recorded.
+    sources is a list of (label, repo-relative path, hash). manifest_rel is where else the stamp is recorded, or None
+    when the file is the only record of it.
     """
+    body = body.rstrip("\n")
     lines = ["STAMP " + sha(body),
-             "This is the sha256 of the text below this block, first twelve characters, and the same number is",
-             "recorded in " + manifest_rel + ".",
-             "If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it."]
+             "This is the sha256 of the text below this block, first twelve characters."]
+    if manifest_rel:
+        lines.append("The same number is recorded in " + manifest_rel + ".")
+    lines.append("If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.")
     for label, rel, h in sources:
         lines.append("BUILT FROM %s %s (%s). If that is not the current hash of that file, this text came from an"
                      % (label, h, rel))
@@ -91,7 +94,9 @@ def verify(path, sources=None):
     if not header:
         return ["%s carries no stamp block: whoever holds it cannot tell which text it is" % path]
     claimed = read_stamp(text)
-    actual = sha(body)
+    # A trailing newline at the end of the file is not a change to the text: the stamp is taken over the body with it
+    # removed, which is how the body is built, so a file that ends with or without one hashes to the same stamp.
+    actual = sha(body.rstrip("\n"))
     if claimed != actual:
         problems.append("%s: header says %s, the body below it hashes to %s - the file was edited by hand"
                         % (path, claimed, actual))

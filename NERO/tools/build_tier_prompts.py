@@ -24,8 +24,15 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import nero_data as D
 import weapon_model as W
+import prompt_stamp as S
 
 OUT = os.path.join(ROOT, "NERO", "prompts", "tier_sprites")
+
+
+def TIER_SOURCES():
+    """The files this text is generated from, hashed as they are now, for the prompt's own header."""
+    return [(os.path.splitext(f)[0], "NERO/tools/" + f, S.source_hash(os.path.join(HERE, f)))
+            for f in ("nero_data.py", "weapon_model.py")]
 DISAGREE = os.path.join(ROOT, "NERO", "manifests", "tier_disagreements_2026-12-10.json")
 
 # The nouns a tier line can use to name a part. A tier line is allowed to name a part only when the
@@ -659,10 +666,11 @@ def main():
             if not fam["tiers"][tier]["summary"].strip():
                 raise SystemExit("refusing: %s tier %d has no tier line" % (fam["id"], tier))
             text, st = prompt_for(fam, tier)
+            rendered = S.render(text, TIER_SOURCES()) + "\n"
             path = os.path.join(OUT, "%s_t%d.txt" % (fam["id"], tier))
             old = open(path).read() if os.path.exists(path) else None
-            if rewrite or old != text:
-                open(path, "w").write(text)
+            if rewrite or old != rendered:
+                open(path, "w").write(rendered)
                 written += 1
             else:
                 kept += 1

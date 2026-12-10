@@ -18,6 +18,7 @@ sys.path.insert(0, HERE)
 import nero_data as D
 import weapon_model as WM
 import character_model as CM
+import prompt_stamp as S
 
 if __name__ == "__main__":
     # refuse to write prompts from a source that is not the committed one
@@ -86,11 +87,28 @@ CHARACTER_LOCK_PERSON = CM.lock_paragraph(weapon=False)
 CANVAS = WM.canvas_clause()
 FORM_CANVAS = WM.canvas_clause(weapon=False, second_image=True)
 
+# The files every prompt written here is generated from. A prompt that cannot name the text it came from leaves the
+# lane holding it unable to tell a current copy from a stale one, which is how 640 frame prompts went stale tonight.
+STAMP_SOURCES = ["nero_data.py", "weapon_model.py", "character_model.py"]
+
+
+def stamp_sources():
+    return [(os.path.splitext(f)[0], "NERO/tools/" + f, S.source_hash(os.path.join(HERE, f)))
+            for f in STAMP_SOURCES]
+
+
+# Two files this builder writes are records rather than prompts and carry no stamp block: the side form is the sheet
+# that was sent (editing a record to match a later rule is how a history stops being evidence), and the README is a
+# document, not something a lane feeds to the model.
+NO_STAMP = {"forms/base_side.txt", "README.md"}
+
+
 def write(rel, text):
+    body = textwrap.dedent(text).strip()
     p = os.path.join(PROMPTS, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w") as f:
-        f.write(textwrap.dedent(text).strip() + "\n")
+        f.write((body if rel in NO_STAMP else S.render(body, stamp_sources())) + "\n")
     return p
 
 def slot_info(slot_id):

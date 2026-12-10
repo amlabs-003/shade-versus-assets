@@ -1,3 +1,11 @@
+STAMP c758a9364a05
+This is the sha256 of the text below this block, first twelve characters.
+If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
+BUILT FROM limb_spec d1457fe02f74 (NERO/tools/limb_spec.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+BUILT FROM weapon_model f26cbbc82699 (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+
 NERO weapon master, one weapon only: two black crescent kama joined by a chain
 
 Weapon: two black crescent kama joined by a chain. two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them
