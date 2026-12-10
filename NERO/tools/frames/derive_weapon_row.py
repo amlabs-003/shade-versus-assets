@@ -174,13 +174,18 @@ def arc(family, anim):
     frames share a pose.
     """
     A = {
+        # THE ANGLE TRACK IS AN EVEN OUT-AND-BACK, and it was not. The old track was -6, -3, 0, 3, 6, -6: frame 6
+        # returned to frame 1's pose, so the loop ended on a duplicate with 0 px of movement into the loop point and the
+        # 129.6 px return happened in one 83 ms frame against a 32 px drift step. A drift, a snap and a dead frame
+        # rather than a breath. Six frames kept, symmetry kept, and the return made part of the cycle: every step is
+        # 4 degrees, including the one across the loop from frame 6 back to frame 1, and no two frames share a pose.
         "IDLE": [
             (0, 600, 470, -6.0, "settle"),
-            (1, 600, 466, -3.0, "breath in"),
-            (2, 600, 463, 0.0, "top"),
-            (3, 600, 466, 3.0, "breath out"),
-            (4, 600, 470, 6.0, "settle"),
-            (5, 600, 470, -6.0, "wrap"),
+            (1, 600, 466, -2.0, "breath in"),
+            (2, 600, 463, 2.0, "top"),
+            (3, 600, 466, 6.0, "breath out"),
+            (4, 600, 470, 2.0, "settle"),
+            (5, 600, 468, -2.0, "wrap"),
         ],
         "WALK": [
             (0, 585, 478, -14.0, "contact"),

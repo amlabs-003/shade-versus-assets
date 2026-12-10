@@ -6,10 +6,10 @@
  "cell_w": 768,
  "cell_h": 1024,
  "centre_x": 285.3,
- "ground_y": 836.8,
+ "ground_y": 836.6,
  "layer_origin_offset_px": [
   -472.7,
-  -523.2
+  -523.4
  ],
  "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
  "provenance": "derived",
@@ -55,14 +55,14 @@
    "beat": "settle",
    "hand": [
     373.3,
-    338.8
+    338.6
    ],
    "blade_angle_deg": -6.0,
    "tip_est": [
     522.0,
-    957.0
+    956.0
    ],
-   "tip_measured_px": 599.3,
+   "tip_measured_px": 598.5,
    "clips": false
   },
   {
@@ -70,14 +70,14 @@
    "beat": "breath in",
    "hand": [
     373.3,
-    334.8
+    334.6
    ],
-   "blade_angle_deg": -3.0,
+   "blade_angle_deg": -2.0,
    "tip_est": [
-    554.0,
-    944.0
+    565.0,
+    940.0
    ],
-   "tip_measured_px": 598.9,
+   "tip_measured_px": 598.3,
    "clips": false
   },
   {
@@ -85,14 +85,14 @@
    "beat": "top",
    "hand": [
     373.3,
-    331.8
+    331.6
    ],
-   "blade_angle_deg": 0.0,
+   "blade_angle_deg": 2.0,
    "tip_est": [
-    586.0,
-    931.0
+    607.0,
+    922.0
    ],
-   "tip_measured_px": 599.2,
+   "tip_measured_px": 598.2,
    "clips": false
   },
   {
@@ -100,14 +100,14 @@
    "beat": "breath out",
    "hand": [
     373.3,
-    334.8
+    334.6
    ],
-   "blade_angle_deg": 3.0,
+   "blade_angle_deg": 6.0,
    "tip_est": [
-    617.0,
-    922.0
+    647.0,
+    908.0
    ],
-   "tip_measured_px": 599.1,
+   "tip_measured_px": 598.9,
    "clips": false
   },
   {
@@ -115,14 +115,14 @@
    "beat": "settle",
    "hand": [
     373.3,
-    338.8
+    338.6
    ],
-   "blade_angle_deg": 6.0,
+   "blade_angle_deg": 2.0,
    "tip_est": [
-    647.0,
-    912.0
+    607.0,
+    929.0
    ],
-   "tip_measured_px": 598.7,
+   "tip_measured_px": 598.2,
    "clips": false
   },
   {
@@ -130,14 +130,14 @@
    "beat": "wrap",
    "hand": [
     373.3,
-    338.8
+    336.6
    ],
-   "blade_angle_deg": -6.0,
+   "blade_angle_deg": -2.0,
    "tip_est": [
-    522.0,
-    957.0
+    565.0,
+    942.0
    ],
-   "tip_measured_px": 599.3,
+   "tip_measured_px": 598.3,
    "clips": false
   }
  ]

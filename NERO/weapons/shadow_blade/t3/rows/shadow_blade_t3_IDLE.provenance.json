@@ -7,7 +7,7 @@
  "animation": "IDLE",
  "frames": 6,
  "sprite": {
-  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+  "path": "weapon_shadow_blade_t3_sprite_v09.png",
   "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
  },
  "measured": {
@@ -22,17 +22,17 @@
  },
  "cell": {
   "canvas": 1600,
-  "centre_x": 758.0,
-  "ground_y": 1360.0,
+  "centre_x": 800.0,
+  "ground_y": 1544,
   "edge": 40,
   "sole_row": "declared from limb_spec.row_cell ground; a weapon layer has no figure, so this is the declared baseline, not a measured sole",
   "sizing": {
-   "deepest_ink_below_ground_px": 142,
-   "ground_plus_ink_plus_edge_px": 1542,
-   "canvas_below_lowest_ink_at_1536_px": 34,
-   "widest_ink_right_px": 959,
-   "horizontal_need_px": 1000,
-   "note": "the cell is the declared ground plus the deepest ink in the row plus the 40 edge, rounded up to the next multiple of 64 where the row is not already wider: 1360 ground + 142 deepest ink + 40 edge = 1542, and at 1536 the same frame would have sat 34 px from the bottom edge"
+   "deepest_ink_below_ground_px": 55,
+   "ground_plus_ink_plus_edge_px": 1639,
+   "canvas_below_lowest_ink_at_1536_px": -63,
+   "widest_ink_right_px": 1001,
+   "horizontal_need_px": 1042,
+   "note": "the cell is the declared ground plus the deepest ink in the row plus the 40 edge, rounded up to the next multiple of 64 where the row is not already wider: 1544 ground + 55 deepest ink + 40 edge = 1639, and at 1536 the same frame would have sat -63 px from the bottom edge"
   }
  },
  "transform": {
@@ -48,153 +48,145 @@
    "i": 1,
    "beat": "settle",
    "hand": [
-    846.0,
-    862.0
+    888.0,
+    1046
    ],
    "blade_angle_deg": -6.0,
    "tip_est": [
-    781.2,
-    1478.6
+    823.2,
+    1662.6
    ],
    "ink_box": [
-    734,
-    780,
-    940,
-    1502
+    776,
+    964,
+    982,
+    1599
    ],
-   "clips": false,
+   "clips": true,
    "arc": null,
-   "declared_ground": 1360,
-   "lowest_ink_vs_ground_px": 142,
-   "edge_gap_px": 97
+   "declared_ground": 1544,
+   "lowest_ink_vs_ground_px": 55,
+   "edge_gap_px": 0
   },
   {
    "i": 2,
    "beat": "breath in",
    "hand": [
-    846.0,
-    858.0
+    888.0,
+    1042
    ],
-   "blade_angle_deg": -3.0,
+   "blade_angle_deg": -2.0,
    "tip_est": [
-    813.6,
-    1477.2
+    866.4,
+    1661.6
    ],
    "ink_box": [
-    738,
-    776,
-    945,
-    1500
+    782,
+    960,
+    989,
+    1599
    ],
-   "clips": false,
+   "clips": true,
    "arc": null,
-   "declared_ground": 1360,
-   "lowest_ink_vs_ground_px": 140,
-   "edge_gap_px": 99
+   "declared_ground": 1544,
+   "lowest_ink_vs_ground_px": 55,
+   "edge_gap_px": 0
   },
   {
    "i": 3,
    "beat": "top",
    "hand": [
-    846.0,
-    855.0
+    888.0,
+    1039
    ],
-   "blade_angle_deg": 0.0,
+   "blade_angle_deg": 2.0,
    "tip_est": [
-    846.0,
-    1475.0
+    909.6,
+    1658.6
    ],
    "ink_box": [
-    742,
-    773,
-    950,
-    1498
+    788,
+    957,
+    995,
+    1599
    ],
-   "clips": false,
+   "clips": true,
    "arc": null,
-   "declared_ground": 1360,
-   "lowest_ink_vs_ground_px": 138,
-   "edge_gap_px": 101
+   "declared_ground": 1544,
+   "lowest_ink_vs_ground_px": 55,
+   "edge_gap_px": 0
   },
   {
    "i": 4,
    "beat": "breath out",
    "hand": [
-    846.0,
-    858.0
+    888.0,
+    1042
    ],
-   "blade_angle_deg": 3.0,
+   "blade_angle_deg": 6.0,
    "tip_est": [
-    878.4,
-    1477.2
+    952.8,
+    1658.6
    ],
    "ink_box": [
-    748,
-    776,
-    954,
-    1501
+    795,
+    960,
+    1001,
+    1599
    ],
-   "clips": false,
+   "clips": true,
    "arc": null,
-   "declared_ground": 1360,
-   "lowest_ink_vs_ground_px": 141,
-   "edge_gap_px": 98
+   "declared_ground": 1544,
+   "lowest_ink_vs_ground_px": 55,
+   "edge_gap_px": 0
   },
   {
    "i": 5,
    "beat": "settle",
    "hand": [
-    846.0,
-    862.0
+    888.0,
+    1046
    ],
-   "blade_angle_deg": 6.0,
+   "blade_angle_deg": 2.0,
    "tip_est": [
-    910.8,
-    1478.6
+    909.6,
+    1665.6
    ],
    "ink_box": [
-    753,
-    780,
-    959,
-    1502
+    788,
+    964,
+    995,
+    1599
    ],
-   "clips": false,
+   "clips": true,
    "arc": null,
-   "declared_ground": 1360,
-   "lowest_ink_vs_ground_px": 142,
-   "edge_gap_px": 97
+   "declared_ground": 1544,
+   "lowest_ink_vs_ground_px": 55,
+   "edge_gap_px": 0
   },
   {
    "i": 6,
    "beat": "wrap",
    "hand": [
-    846.0,
-    862.0
+    888.0,
+    1044
    ],
-   "blade_angle_deg": -6.0,
+   "blade_angle_deg": -2.0,
    "tip_est": [
-    781.2,
-    1478.6
+    866.4,
+    1663.6
    ],
    "ink_box": [
-    734,
-    780,
-    940,
-    1502
+    782,
+    962,
+    989,
+    1599
    ],
-   "clips": false,
-   "arc": {
-    "from_frame": 5,
-    "from_angle_deg": 6.0,
-    "to_angle_deg": -6.0,
-    "interpolated_to_deg": -6.0,
-    "raw_delta_deg": -12.0,
-    "step_deg": -12.0,
-    "note": "this frame carries the swept arc of the pose before it; step_deg is the shortest signed rotation between the two poses, raw_delta_deg is the plain difference and can exceed 180 across the wrap"
-   },
-   "declared_ground": 1360,
-   "lowest_ink_vs_ground_px": 142,
-   "edge_gap_px": 97
+   "clips": true,
+   "arc": null,
+   "declared_ground": 1544,
+   "lowest_ink_vs_ground_px": 55,
+   "edge_gap_px": 0
   }
  ],
  "note": "a derived row carries no new pose information: the sprite is the only source of pixels, so this is evidence about the sprite and the arc, not about the character",
@@ -207,13 +199,13 @@
    5,
    6
   ],
-  "deepest_below_ground_px": 142,
+  "deepest_below_ground_px": 55,
   "note": "the ground line is a placement anchor, not a floor: a weapon may cross it and draws in front. A frame listed here has ink below the declared ground by the number in its own lowest_ink_vs_ground_px. That is a property of the pose the arc table gives, recorded rather than corrected."
  },
  "smear": {
-  "method": "flat silhouette fill",
-  "fill": "flat colour [152, 33, 33] sampled from the blade's own lit pixels (alpha>=200 and red dominant)",
-  "samples": "max(144, ceil(step_deg * 4.0))",
+  "method": "textured repeat",
+  "fill": "the blade's own pixels, surface texture included",
+  "samples": "max(144, ceil(step_deg * 0.0))",
   "strength": "min(1, step_deg/70)",
   "alpha_per_sample": "strength * (0.012 + 0.10*t*t), tail heavy",
   "why": "a fast-moving surface texture smears out before its silhouette does, so a trail made of textured copies repeats the blade's crackle along the arc and the copies interfere: the fan reads as fine radial lines at 1:1, and a texture that repeats along the arc will shimmer when the sprite is scaled at runtime. Measured on the widest frames, the high-frequency residual inside the fan moved by under 4 percent across four smoothing knobs (copy blur 0.8 and 1.6, samples raised with the step, both together), which is why the fill was changed instead of the smoothing. A trail carries coverage, not texture. Do not restore the textured repeat because it looks richer at 1:1."
@@ -245,5 +237,26 @@
    }
   ],
   "note": "every path this record names was resolved in the tree at the commit above; a claim that did not resolve, or whose bytes differ from the hash recorded here, would say so in this block"
+ },
+ "idle_track_change": {
+  "at": "2026-12-10T05:24",
+  "what": "the shared IDLE angle track changed from -6,-3,0,3,6,-6 to -6,-2,2,6,2,-2 so the loop returns over the cycle instead of snapping in one frame",
+  "old_angles": [
+   -6.0,
+   -3.0,
+   0.0,
+   3.0,
+   6.0,
+   -6.0
+  ],
+  "new_angles": [
+   -6.0,
+   -2.0,
+   2.0,
+   6.0,
+   2.0,
+   -2.0
+  ],
+  "by": "NERO foundation lane"
  }
 }
