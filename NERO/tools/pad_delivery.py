@@ -36,6 +36,10 @@ def main():
     ap.add_argument("--margin", type=int, default=24)
     ap.add_argument("--canvas", type=int, default=1024)
     ap.add_argument("--alpha", type=int, default=ALPHA)
+    ap.add_argument("--target-long-edge", type=int, default=None,
+                    help="scale the subject so its measured ink long edge reaches this many px, instead of "
+                         "deriving the scale from --margin. Use it when the delivered envelope has a floor to "
+                         "meet, such as a top tier that must not be shorter than the tier below it.")
     args = ap.parse_args()
 
     im = Image.open(args.src).convert("RGBA")
@@ -50,13 +54,30 @@ def main():
     target = args.canvas - 2 * args.margin
     if target <= 0:
         sys.exit("pad_delivery: margin %d leaves no room on a %d px canvas." % (args.margin, args.canvas))
+    def render(scale):
+        w = max(1, int(round(subj.width * scale)))
+        h = max(1, int(round(subj.height * scale)))
+        im = subj.resize((w, h), Image.LANCZOS)
+        c = Image.new("RGBA", (args.canvas, args.canvas), (0, 0, 0, 0))
+        c.paste(im, ((args.canvas - w) // 2, (args.canvas - h) // 2), im)
+        return c
+
+    def ink_long_edge(c):
+        a = np.array(c)
+        m = a[:, :, 3] >= args.alpha
+        ys, xs = np.where(m)
+        return max(int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1))
+
     s = float(target) / long_edge
-    new = (max(1, int(round(subj.width * s))), max(1, int(round(subj.height * s))))
-    subj = subj.resize(new, Image.LANCZOS)
-    canvas = Image.new("RGBA", (args.canvas, args.canvas), (0, 0, 0, 0))
-    ox = (args.canvas - subj.width) // 2
-    oy = (args.canvas - subj.height) // 2
-    canvas.paste(subj, (ox, oy), subj)
+    canvas = render(s)
+    if args.target_long_edge:
+        # a resample moves the alpha edge, so measure the delivered file and correct once, then once more
+        for _ in range(3):
+            got = ink_long_edge(canvas)
+            if got >= args.target_long_edge:
+                break
+            s *= float(args.target_long_edge) / got
+            canvas = render(s)
     canvas.save(args.dst)
 
     d = np.array(canvas)
@@ -65,10 +86,16 @@ def main():
     mg = {"left": int(xs.min()), "top": int(ys.min()),
           "right": int(args.canvas - 1 - xs.max()), "bottom": int(args.canvas - 1 - ys.max())}
     out = {"src": args.src, "delivered": args.dst, "canvas": [args.canvas, args.canvas],
+           "target_long_edge": args.target_long_edge, "ink_long_edge": ink_long_edge(canvas),
            "margin_requested": args.margin, "margins": mg, "scale": round(s, 4),
            "subject_box_in_source": list(box), "subject_box_in_delivered": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]}
     print(json.dumps(out))
-    if min(mg.values()) < args.margin - 1:
+    if args.target_long_edge:
+        if min(mg.values()) < 8:
+            sys.exit("pad_delivery: reaching a %d px long edge left %s of margin, under the 8 px edge floor. "
+                     "The target and the canvas cannot both hold; say so rather than shipping an edge that "
+                     "touches the frame." % (args.target_long_edge, mg))
+    elif min(mg.values()) < args.margin - 1:
         sys.exit("pad_delivery: margins %s fall short of the %d px asked for. That is a fault in this step, "
                  "not in the drawing." % (mg, args.margin))
 
