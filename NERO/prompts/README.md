@@ -6,7 +6,9 @@ prompts cannot drift from the contracts they serve.
 
 - `armor_components/<family>/<slot>.txt` - 28 slots per set, 5 sets, 140 files. One isolated piece per
   prompt, scaled and lit to composite into that set's showcase master without a relight.
-- `forms/<form>.txt` - the 5 form previews, each asking for the assembled pose and the layer breakdown.
+- `forms/<form>.txt` - the 5 form previews, each asking for the assembled pose and naming the layer order that the
+  manifest records. They do not ask for a second image: the image route returns one image per creation, so a sentence
+  asking for two cannot be honoured as written and a draw made from it half-satisfies it without saying which half.
 - `weapon_showcase/<family>_t<tier>.txt` - front-facing showcase pose per tier, 6 families, 18 files.
   SHADOW BLADE and TWIN FANGS are the other weapons lane's, so they are not written here.
 - `effects/<effect>.txt` - 46 effect layers, each carrying its anchor, z-order, blend and frame count

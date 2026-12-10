@@ -170,6 +170,20 @@ is still wanted, the wording is:
 and the word "label" does not appear. Do not carry "labelled" into any replacement sentence: a replacement
 that keeps the word keeps the contradiction available.
 
+### Applied, 2026-12-10 04:10
+
+Both changes are in `build_prompts.py` and in the six generated prompts, which were rebuilt and rebuilt again with no
+file changed. The second-image paragraph is gone from the form prompt and from the profile form prompt; the sentence that
+replaced it names the fixed layer order, says the order lives in the manifest, and says nothing on the image carries a
+word. The canvas line no longer mentions a second image either - `weapon_model`'s `second_image` tail now reads "One
+figure only in the image", because a sentence asking for two images cannot be honoured by a route that returns one, and a
+prompt should not carry a sentence that is false.
+
+The word "labels" survives in exactly one place, the negative list ("no text, no labels, no watermark"), and that is
+deliberate: the ruling was about the positive instruction that said the layers are "labelled by position only (no text in
+the image)", which contradicted itself. A prohibition is prevention, and prevention is never cut to satisfy a wording
+rule.
+
 ### Also recorded here, because it decides how the five are judged when they are drawn
 
 The brief calls them forms and the prompts call them a progression: every form carries a "Progression for this

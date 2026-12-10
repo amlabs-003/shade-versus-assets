@@ -507,8 +507,10 @@ def _canvas(weapon=True, second_image=False, cell=None):
         subject = "The whole figure from the crown to the soles of both feet is inside the frame"
     tail = ("One subject only, nothing from another pose or another variant anywhere in the image.")
     if second_image:
-        tail = ("One figure only in the first image, nothing from another pose or another variant in it; the "
-                "breakdown sheet is a second image in the same request and is not part of the first.")
+        # a sentence asking for a second image in the same request cannot be honoured: the image route returns one
+        # image per creation. It is kept out of every prompt, and the flag is kept so a caller that passes it still
+        # gets a sentence that is true.
+        tail = ("One figure only in the image, nothing from another pose or another variant in it.")
     canvas = (cell or NERO_CELLS.CELL_SHOWCASE)["canvas"]
     return (f"Canvas: {canvas}x{canvas}. " + subject + ": no part of the subject touches or crosses an edge, because a "
             "draw clipped at an edge has lost pixels no fit can restore. " + tail)

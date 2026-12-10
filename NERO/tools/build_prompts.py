@@ -178,7 +178,7 @@ for form in D.FORMS:
     else:
         hand_sentence = (" Both hands are empty and plated: this sheet is the character and the armour, and each "
                          "family's weapon arrives with its own showcase.")
-    text = f"""NERO form preview and breakdown: {form['name']} ({form['id']})
+    text = f"""NERO form preview: {form['name']} ({form['id']})
 
 Full-body, front-facing assembled showcase pose of NERO in the {form['name']}, looking toward the
 viewer, the whole figure visible, standing with both soles level at the bottom of the frame and the
@@ -192,10 +192,10 @@ Silhouette delta against the base form: {form['silhouette_delta']}
 Reference anchor: {form['reference_anchor']}
 Identity checks that must hold: {", ".join(form['identity_checks'])}
 
-Second image in the same request: a breakdown sheet of the same form, showing the layers separated
-and labelled by position only (no text in the image): base body, head in shadow, hair mass, chest
-plate, pauldrons, arms, gauntlets, waist wrap, skirt, legs, shins, boots{breakdown_hand}. The breakdown
-exists to prove the layers are modular, so no layer may be fused into another.
+The layers are arranged in a fixed order, recorded in the manifest and not written on the image: base body, head in
+shadow, hair mass, chest plate, pauldrons, arms, gauntlets, waist wrap, skirt, legs, shins, boots{breakdown_hand}.
+Nothing on the image carries a word: no caption, no number, no callout. A layer fused into another is not modular, and
+the order is what says so - in the manifest, where a machine reads it, not on the picture, where it only distracts.
 
 {IDENTITY_PERSON}
 {BUILD}
@@ -277,10 +277,11 @@ Silhouette delta against the base form: {form['silhouette_delta']}
 Reference anchor: {form['reference_anchor']}
 Identity checks that must hold: {", ".join(form['identity_checks'])}
 
-Second image in the same request: a breakdown sheet of the same profile form, showing the layers separated
-and labelled by position only (no text in the image): base body, head in shadow, hair mass split into its
-tufts, chest plate, pauldrons, upper arms, forearms, gauntlets, waist wrap, skirt strips, thighs, shins,
-boots. The breakdown exists to prove the layers are modular, so no layer may be fused into another.
+The layers are arranged in a fixed order, recorded in the manifest and not written on the image: base body, head in
+shadow, hair mass split into its tufts, chest plate, pauldrons, upper arms, forearms, gauntlets, waist wrap, skirt
+strips, thighs, shins, boots. Nothing on the image carries a word: no caption, no number, no callout. A layer fused
+into another is not modular, and the order is what says so - in the manifest, where a machine reads it, not on the
+picture, where it only distracts.
 
 {CM.identity_paragraph(weapon=False, view="side", rim=False)}
 {CM.build_paragraph()}
@@ -413,7 +414,9 @@ prompts cannot drift from the contracts they serve.
 
 - `armor_components/<family>/<slot>.txt` - 28 slots per set, 5 sets, 140 files. One isolated piece per
   prompt, scaled and lit to composite into that set's showcase master without a relight.
-- `forms/<form>.txt` - the 5 form previews, each asking for the assembled pose and the layer breakdown.
+- `forms/<form>.txt` - the 5 form previews, each asking for the assembled pose and naming the layer order that the
+  manifest records. They do not ask for a second image: the image route returns one image per creation, so a sentence
+  asking for two cannot be honoured as written and a draw made from it half-satisfies it without saying which half.
 - `weapon_showcase/<family>_t<tier>.txt` - front-facing showcase pose per tier, 6 families, 18 files.
   SHADOW BLADE and TWIN FANGS are the other weapons lane's, so they are not written here.
 - `effects/<effect>.txt` - 46 effect layers, each carrying its anchor, z-order, blend and frame count
