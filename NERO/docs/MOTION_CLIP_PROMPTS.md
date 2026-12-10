@@ -122,7 +122,7 @@ Allowance at the end of pass 2, Muse's own figure: free weekly limit 98 per cent
 tokens untouched at 15 per cent used (852M left), reset 2026-12-16 22:41 EET. No third pass this
 week. Nothing was generated on the paid tokens at any point.
 
-## The reference motion, 2026-12-10 02:32, corrected 02:35: this is the spec now
+## The reference motion, 2026-12-10 02:32, corrected twice: this is the spec now
 
 He rejected both passes above, in his words neither one is right, and sent a reference clip showing
 the motion he means: `video-9bc88b86.mp4`, 1280x576, 3.52 s, no audio, a game capture with its own
@@ -134,18 +134,20 @@ a body in motion. A prompt that describes a chain whirl and a strike landing on 
 describes weight, stance or travel, gets a statue with a moving prop, which is exactly what came back
 twice.
 
-**Correction, 02:35.** My first reading of the strip called the strike a lunge into a split stance on
-the floor. It is a leap, and the frames at 1.40 to 1.70 show it: at 1.40 he is still crouched on the
-ground with the weapon out in front; at 1.50 both feet are off the floor and the body is carried
-forward nearly horizontal; at 1.60 to 1.70 he lands crouched on the far side. The distance in the
-reference comes from crossing ground in the air, not from reaching. A prompt that says lunge puts him
-back on the floor with his feet planted, which is what both rejected passes did.
+**Correction history, kept because both errors were mine.** My first reading of the strip called the
+strike a lunge into a split stance on the floor, which was too weak: it described a stance. Main then
+read the same strip as a leap with both feet off the ground, which was too strong. At 0.1 s steps and
+zoomed, from 1.35 to 1.65, the frames show neither. It is a deep travelling lunge: the body drives
+forward a long way, drops low at the far end with the weight over the front leg and the trailing leg
+long behind, and the weapon is fully extended in front with the chain taut at the peak. No clear gap
+under the feet survives the zoom, so the leap was over-read from a thumbnail-sized strip. The distance
+comes from covering ground low, not from reaching and not from air.
 
 What the reference is: a silhouette side view in a lit interior. The body reads as one dark shape and
-the weapon is the thing that catches the light. It is a fighting game's side-on attack, one leap and
-one follow-through, and the character ends in a different place from where he started. On the frame
-strip the feet begin around the left third of the frame and finish around the right third, and the
-airborne beat is what makes that travel read. The HUD in the capture belongs to the game, not to the
+the weapon is the thing that catches the light. It is a fighting game's side-on attack: one travelling
+lunge and one follow-through, and the character ends in a different place from where he started. On
+the frame strip the feet begin around the left third of the frame and finish around the right third,
+and the low travelling beat is what makes that read. The HUD in the capture belongs to the game, not to the
 motion.
 
 The reference's weapon is a single chained head. NERO's is two khopesh joined by one chain, so the
@@ -154,11 +156,11 @@ transfers; the weapon does not change.
 
 ### The beats, with timing
 
-Total 3.5 s. Six beats. The middle one, launch and strike, is the one both rejected passes were
-missing, and it is the only one that is not on the ground.
+Total 3.5 s. Six beats. The middle two, the lunge and the arrival, are what both rejected passes were
+missing: a body that covers ground and ends up low somewhere else.
 
 These are the reference's timings. If the render comes back longer, stretch every beat by the same
-factor and keep the launch and the strike at about 40 to 45 per cent of the clip. A strike in the
+factor and keep the strike at about 40 to 45 per cent of the clip. A strike in the
 first second leaves the rest of the clip with nothing to do, which is what a five second render of a
 3.5 second action tends to produce.
 
@@ -166,10 +168,15 @@ first second leaves the rest of the clip with nothing to do, which is what a fiv
 | --- | --- | --- |
 | 1 load | 0.00 to 0.75 | Crouches onto the back leg, weight down and back, hips turned away from the strike, shoulders coiling with them. The chain trails behind in a slack arc, blades low. Both feet planted. |
 | 2 drive | 0.75 to 1.25 | Rises off the back leg and steps forward. The hips lead the rotation, the shoulders follow. The weapon swings forward and begins to extend, the chain coming off its slack. Still on the ground, weight moving onto the front foot. |
-| 3 launch and strike | 1.25 to 1.50 | Both feet leave the ground. The body carries forward nearly horizontal, legs trailing, and the weapon is fully extended in front of the body with the chain taut at the peak. The strike happens in the air, not in a stance on the floor. |
-| 4 flight and landing | 1.50 to 2.00 | Descending forward, the leading foot reaching for the floor, the body arriving ahead of where it started. He lands crouched, weight low, the chain still out. |
-| 5 absorb and rise | 2.00 to 2.75 | The crouch takes the landing and the body rises out of it while the weapon swings back across on the horizontal arc, the chain slackening as it comes in. |
+| 3 lunge and strike | 1.25 to 1.50 | Drives forward off the back leg and covers a long distance, the body dropping low as it goes, weight over the front leg, the trailing leg long behind. At the far end the weapon is fully extended in front of the body, the chain taut at the peak, the blade the furthest thing forward. Not a swing from a stance in place. |
+| 4 arrival, low | 1.50 to 2.00 | The travel ends with the weight low over the front foot, the trailing leg long behind, the chain still out in front. He is in a different part of the frame from where he began and stays low rather than standing up. |
+| 5 rise | 2.00 to 2.75 | The low body rises out of the lunge while the weapon swings back across on the horizontal arc, the chain slackening as it comes in. |
 | 6 guard | 2.75 to 3.52 | Standing, weapon held ready and gathered in, head up, facing the way he struck, in a different place from where the clip began. |
+
+On the airborne question, since it was over-read once: if a render puts him briefly off the ground at
+the far end of the travel, that is acceptable and nothing in the prompt forbids it. What the prompt
+must not do is require a jump. A required jump is a different move, and asking for one would fail him
+for a reason nobody asked for. What both rejected passes lacked was travel and a low body, not air.
 
 ### Prompt text per beat
 
@@ -195,31 +202,30 @@ forward and begins to extend, the chain coming off its slack, the blades still b
 weight moves onto the front foot. He is still on the ground.
 ```
 
-**Beat 3, launch and strike.**
+**Beat 3, lunge and strike.**
 
 ```
-He launches. Both feet leave the ground and the body carries forward through the air, nearly
-horizontal, legs trailing behind him, the whole figure travelling forward rather than standing and
-reaching. The weapon is fully extended in front of the body, the chain taut at the peak, the far blade
-the furthest thing forward in the whole clip, on a horizontal arc at chest height. The strike happens
-in the air. He is not in a stance on the floor at the peak.
+He drives forward off the back leg and covers a long distance, the body dropping low as it goes,
+weight over the front leg, the trailing leg long behind him. At the far end of the travel the arm is
+fully extended in front of the body, the chain taut at the peak, the far blade the furthest thing
+forward in the whole clip, on a horizontal arc at chest height. He is low and he is far from where he
+started. This is a lunge that covers ground, not a swing from a stance in place.
 ```
 
-**Beat 4, flight and landing.**
+**Beat 4, arrival, low.**
 
 ```
-Still travelling forward through the air, he descends: the leading foot reaches down for the floor and
-the body arrives ahead of where it started. He lands crouched, knees bent deep, weight low over the
-front foot, the chain still out in front of him. The landing carries the travel rather than stopping
-it dead.
+The travel ends with his weight low over the front foot, the trailing leg long behind him, the chain
+still out in front. He stays low where he arrived rather than standing up out of it, and he is in a
+different part of the frame from where the clip began.
 ```
 
-**Beat 5, absorb and rise.**
+**Beat 5, rise.**
 
 ```
-The crouch takes the landing. He rises out of it while the weapon swings back across the body on the
-horizontal arc, the chain slackening as it comes in, the torso turning with the swing. The trailing
-leg comes under him.
+The low body rises out of the lunge while the weapon swings back across the body on the horizontal
+arc, the chain slackening as it comes in, the torso turning with the swing. The trailing leg comes
+under him.
 ```
 
 **Beat 6, guard.**
@@ -244,17 +250,17 @@ Chain, exact: dark steel, dark metal. Not gold, not brass.
 
 Gold, exact: the armour cracks are hairline gold filaments, thin, not glowing, no orange, no lava glow, no emissive light.
 
-One continuous action, a leaping chained weapon attack in six beats, and the body moves through all of them.
+One continuous action, a chained weapon attack in six beats, built on a travelling lunge, and the body moves through all of them.
 
 Beat 1, load. Start loaded, not standing. He crouches onto his back leg: weight down and back, knees bent, hips low and turned away from the direction he is about to strike, shoulders coiling back with the hips. Both feet planted. The chain trails behind him in a slack arc, its blades low near the ground. Nothing has swung yet.
 
 Beat 2, drive. He rises off the back leg and steps forward. The hips lead the rotation and the shoulders follow. The weapon swings forward and begins to extend, the chain coming off its slack, the blades still behind the hands. His weight moves onto the front foot. He is still on the ground.
 
-Beat 3, launch and strike. He launches: both feet leave the ground and the body carries forward through the air, nearly horizontal, legs trailing, the whole figure travelling forward rather than standing and reaching. The weapon is fully extended in front of the body, the chain taut at the peak, the far blade the furthest thing forward in the whole clip, on a horizontal arc at chest height. The strike happens in the air, not in a stance on the floor.
+Beat 3, lunge and strike. He drives forward off the back leg and covers a long distance, the body dropping low as it goes, weight over the front leg, the trailing leg long behind him. At the far end of the travel the arm is fully extended in front of the body, the chain taut at the peak, the far blade the furthest thing forward in the whole clip, on a horizontal arc at chest height. He is low and far from where he started, and this is a lunge that covers ground, not a swing from a stance in place.
 
-Beat 4, flight and landing. Still travelling forward through the air, he descends: the leading foot reaches down for the floor and the body arrives ahead of where it started. He lands crouched, knees bent deep, weight low over the front foot, the chain still out in front of him.
+Beat 4, arrival, low. The travel ends with his weight low over the front foot, the trailing leg long behind him, the chain still out in front. He stays low where he arrived rather than standing up out of it, and he is in a different part of the frame from where the clip began.
 
-Beat 5, absorb and rise. The crouch takes the landing. He rises out of it while the weapon swings back across the body on the horizontal arc, the chain slackening as it comes in, the torso turning with the swing. The trailing leg comes under him.
+Beat 5, rise. The low body rises out of the lunge while the weapon swings back across the body on the horizontal arc, the chain slackening as it comes in, the torso turning with the swing. The trailing leg comes under him.
 
 Beat 6, guard. He settles into a guard: standing, feet under him, the chain gathered back in short, weapon held ready, head up, facing the same way he struck, in a different place from where the clip began. He does not walk back to the start pose.
 
@@ -269,13 +275,15 @@ The camera is fixed, side view, and does not follow him: he travels through the 
   from.
 - **Beat 2 is new.** Neither pass had a beat between the start pose and the strike, so the model went
   from standing to swinging with nothing in between, and that gap is where the body stopped moving.
-- **Beat 3 replaces the flying blade and the stone pillar, and it is where my first reading of the
-  strip went wrong.** Both passes described an effect leaving a standing figure: the chain pays out
-  straight and long, the blade flies across the frame and lands on a dark stone pillar. Here the body
-  leaves the ground and carries the weapon with it. The earlier version of this beat said lunge into a
-  split stance, which would have put his feet back on the floor and lost the travel a third time.
-- **Beat 4 is new.** Nothing in either pass had the body crossing ground or landing, so the figure had
-  nowhere to arrive.
+- **Beat 3 replaces the flying blade and the stone pillar, and it is where both readings of the strip
+  went wrong.** Both passes described an effect leaving a standing figure: the chain pays out straight
+  and long, the blade flies across the frame and lands on a dark stone pillar. Here the body covers
+  ground and carries the weapon with it. My first version of this beat said a split stance, which
+  described a stance; the second said both feet off the ground, which required a jump. Both are
+  recorded because either one, written into a prompt, loses the thing that matters: a body that
+  travels low and ends up somewhere else.
+- **Beat 4 is new.** Nothing in either pass had the body crossing ground or ending low, so the figure
+  had nowhere to arrive.
 - **Beat 5 replaces "then he pulls the chain back in and settles into the start pose".** That clause
   failed in both passes, twice over, and it also produced the third-blade defect, because a blade left
   embedded in a pillar plus two in the hands is three blades. With no pillar there is nothing to leave
@@ -294,25 +302,25 @@ changes is how much of the travel fits.
 - The reference is 20:9 (1280x576), wider than either target, so both 16:9 and 9:16 are crops of its
   motion envelope rather than of its frame.
 - **16:9 gameplay** is the closest to the reference. Keep the figure at roughly a third of the frame
-  height and let the leap cross most of the width, which is what the reference does.
+  height and let the lunge cross most of the width, which is what the reference does.
 - **9:16 vertical showcase** cannot hold the same travel: the motion is horizontal, so a vertical
   frame holds about a third of the horizontal stage. Three ways, and they are not equivalent:
   shorten the stage and accept less travel, which keeps a fixed camera and loses the reference's sense
   of covering ground; let him travel out of the frame, which loses the landing and the last two beats;
   or track the camera, which the reference does not do and which changes the feel from a stage to a
   chase. My read is the first for a vertical showcase, with the figure kept small enough that the
-  airborne beat and the landing both fit.
+  low lunge and the arrival both fit.
 - Which of these the clip is for is his call, and main is asking him. Nothing above assumes an answer.
 
 ### The fan whirl was withdrawn, not deferred
 
 The 02:13 ask was two beats: the chain whirled like a fan, and a strike that reaches distance. The
-reference at 02:31 is one leap with a single horizontal arc, no sustained whirl and no distant target,
+reference at 02:31 is one travelling lunge with a single horizontal arc, no sustained whirl and no distant target,
 and he confirmed at 02:35 that the reference is the whole motion. So the whirl is withdrawn, not
 postponed.
 
 Do not add it back in any form. Not as a windmill before the crouch, not as a whirl between the drive
-and the launch, not as a "restrained" version of either. A withdrawn ask recorded as withdrawn is
+and the lunge, not as a "restrained" version of either. A withdrawn ask recorded as withdrawn is
 worth more than an open option, because an open option gets quietly re-added later, and a described
 effect standing in for a described body is exactly how the two rejected passes happened. If a fan
 whirl is ever wanted again it has to arrive as a new ask from him, with its own seconds in the clip.
