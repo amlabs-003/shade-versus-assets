@@ -80,14 +80,17 @@
    "note": "the fit step has not been run on this file: it is the model's own 1254 canvas resized to 1024. The prompt says framing is applied by the family's fit record, so this file is a drawing, not a framed sprite."
   }
  ],
- "ambiguous": [
-  {
-   "part": "blade colour",
-   "why": "the identity list says the blade is pale lavender-pink in every tier and T1's own tier line says matte iron head. The file is charcoal with a thin red edge, which is the tier line. The prompt itself says the tier overrides material wording, so it is not scored against the sprite, but the family's colour identity appears in no T1 sprite either way."
-  }
- ],
+ "ambiguous": [],
  "tier_delta_visible": true,
  "tier_delta_note": "T1's own line reads in full at 1:1: plain dark shaft, matte iron head, one thin red edge along the blade.",
  "vs_the_shipped_v01": "the v01 sprite for this tier had a flat broad spear blade with no spire, no ravens, no vine, no blooms and a plain butt cap. Every one of the eight parts is present in v02.",
- "next": "Tier 2 and tier 3 are not drawn. The fit step and the gate are foundation's; this record is the verdict the gate reads."
+ "next": "Tier 2 and tier 3 are not drawn. The fit step and the gate are foundation's; this record is the verdict the gate reads.",
+ "resolved_by_ruling": [
+  {
+   "part": "blade colour",
+   "ruling": "main, 2026-12-10: T1 is matte iron, and the pale lavender-pink is the family's colour that T1 desaturates rather than contradicts. T1 reads matte iron with a cold pale grey-pink sheen where the light catches it; T2 and T3 carry the lavender-pink properly, so the ladder is iron, then the colour arriving, then black steel with the red edge.",
+   "against_the_drawing": "the blade's upper flat measures RGB 108/92/105 and its lower flat 117/83/92 on the delivered file, a cold desaturated violet-grey with red above green. That is the sheen the ruling describes, so the drawing satisfies the ruling as it stands and no redraw is owed for colour."
+  }
+ ],
+ "blade_shoulder_reservation": "main, 2026-12-10: keep the reservation on the record and leave the drawing. If the user says the hard shoulder bothers him it comes back as a flare adjustment, not a redraw."
 }
