@@ -98,8 +98,9 @@ FORM_CANVAS = WM.canvas_clause(weapon=False, second_image=True, cell=limb_spec.C
 CANVAS_COMPONENT = (
     "Canvas: 1024x1024. The piece is drawn worn on the part of the body it covers, and that part is cut cleanly "
     "where the piece ends: nothing of the figure above or below the cut, no head, no torso, no other limb, and at "
-    "each cut the body's own dark under-layer shows as a flat face filling the opening, so the armour reads as worn "
-    "and never as an empty shell. Draw the piece as large as the frame holds while keeping clear white space on "
+    "each cut the body's own dark wrapped under-layer shows as a flat face filling the opening - near-black and "
+    "matte, never pale, never a lit disc and never a bare bone end - so the armour reads as worn and never as an "
+    "empty shell. Draw the piece as large as the frame holds while keeping clear white space on "
     "every side, because the fit brings it down to the rig's bone length and a draw clipped at an edge has lost "
     "pixels no fit can restore. One piece only, nothing from another slot, another tier or another variant "
     "anywhere in the image."
@@ -197,7 +198,13 @@ for fam in D.ARMOR:
 THIS DRAW IS TIER {tier} OF THIS SET AND ONLY TIER {tier}: {info['summary']} | fracture lines: {info['fracture']} | energy: {info['energy']}
 Tiers 1, 2 and 3 of this piece are three separate drawings. This one carries tier {tier}'s construction,
 tier {tier}'s fracture and tier {tier}'s light, and nothing that belongs to another tier: a draw that mixes two
-tiers is not a tier.
+tiers is not a tier. Where the identity text below names something this tier's line says is not there yet - the
+gold fracture web is the case, because the identity is the character's plate and the tier decides how much of it
+has cracked - the tier wins on this piece.
+
+Draw this slot and no other. The pieces either side of this one are their own prompts: a hand below the wrist is
+the glove slot, a shoulder above the elbow is the pauldron slot, and neither is drawn here even where the body's
+shape would pull the drawing on.
 
 {IDENTITY}
 
