@@ -301,9 +301,9 @@ WEAPONS = [
         },
         "effects": ["shadow_blade_trail", "shadow_blade_charge", "shadow_blade_impact", "shadow_blade_block", "shadow_blade_special_burst"],
         "tiers": {
-            1: {"summary": "simple forged construction, matte dark steel, plain iron fittings, red light in the two edge lines only, the fissures unlit as dark cracks in the steel, and the cross burst a dark cut at the guard centre", "grip_anchor_px": [300, 760]},
-            2: {"summary": "the fuller groove lit red down the blade with the two edge lines lit with it, the fissures still dark cracks in the steel, and the cross burst still a dark cut at the guard centre", "grip_anchor_px": [300, 760]},
-            3: {"summary": "layered black steel, violet-grey etched fuller, severe ornate guard, the whole flat of the blade lit red with the edge lines and the fuller, the fissures filled and burning, the cross burst burning red at the guard centre, and the light leaving the weapon past the tip in a visible pool", "grip_anchor_px": [300, 760]},
+            1: {"summary": "simple forged construction, matte dark steel, plain iron fittings, the red fissures lit through the blade body and the thin red lines lit through the guard, the fuller and the cross burst still dark, and no light leaving the blade", "grip_anchor_px": [300, 760]},
+            2: {"summary": "the fuller groove lit red down the blade and the cross burst burning red at the guard centre, with the fissures and the guard lines lit as below, and still no light leaving the blade", "grip_anchor_px": [300, 760]},
+            3: {"summary": "layered black steel, violet-grey etched fuller, severe ornate guard, the whole flat of the blade lit with the fissures and the guard lines, the cross burst burning red at the guard centre, and the light leaving the weapon past the tip in a visible pool", "grip_anchor_px": [300, 760]},
         },
     },
     {

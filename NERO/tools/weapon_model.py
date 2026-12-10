@@ -73,10 +73,13 @@ FAMILIES = {
         # fuller only) and tier 3 is HIGHER (the whole flat, the fissures filled, and the light finally leaving the
         # weapon). The colour is constant across the three; the ladder is amount and extent.
         #
-        # In this family's own carriers: it has no runes. Its glowing-crack language is the red fissures through the
-        # blade body and the cross burst at the guard centre, so "the runes stay dark" is built as those two staying
-        # dark, and "the runes filled" as the fissures filled and the burst burning.
-        tier_parts={2: ["the fuller groove lit red down the blade"],
+        # In this family's own carriers, on main's ruling 02:46: the ladder starts where his weapon already is. His
+        # colour line names the red through the blade body, the cross burst and thin red lines through the guard, and
+        # no lit edge, so tier 1 lights the fissures and the guard lines; tier 2 adds the fuller groove and the burst;
+        # tier 3 adds the whole flat and lets the light leave the weapon. No place loses light going up, and the block
+        # gains no line: the tier 1 lit edge the first build invented is gone.
+        tier_parts={2: ["the fuller groove lit red down the blade",
+                        "the cross-shaped burst at the guard centre burning red"],
                     3: ["the red light leaving the blade past the tip"]},
         negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red",
                    "an even row of similar spikes on the crown", "a mirror-identical pair of crests",
@@ -586,12 +589,12 @@ def glow(fam_id):
 # check that it is an increase rather than only a difference is light_step_audit.py's step report.
 _GLOW_TIER = {
     "shadow_blade": {
-        1: "red, and at this tier it is two lines: the edge of the blade carries red along both of its sides, and "
-           "nothing else on the weapon is lit",
-        2: "red, and at this tier it is the edge lines and the fuller: the groove down the blade carries red between "
-           "them, the fissures stay dark cracks, and none of it leaves the blade",
-        3: "red, and at this tier it fills the blade and leaves it: the flat, the edge lines and the fuller are all "
-           "lit, the fissures burn, and the light falls past the tip in a visible pool",
+        1: "red, and at this tier it is the fissures and the guard lines: the red runs through the blade body and in "
+           "thin lines through the guard, and nothing else on the weapon is lit",
+        2: "red, and at this tier it is those places and two more: the fuller groove down the blade and the cross "
+           "burst at the guard centre light with them, and still none of it leaves the blade",
+        3: "red, and at this tier it fills the blade and leaves it: the whole flat is lit with the fissures, the guard "
+           "lines and the fuller, the burst burns, and the light falls past the tip in a visible pool",
     },
     "void_spear": {
         2: "violet, and at this tier it is three places: the red-pink crack lines in the blade window, the pink-red "

@@ -55,7 +55,7 @@ def light_line(path):
 
 CARRY = ("as before", "as below", "as they did below", "as it did below", "as they do below",
          "as it does in the construction", "keeps its line", "as the construction says",
-         "those three places", "the same three places")
+         "those three places", "the same three places", "those places", "those places and two more")
 # A place named only to say it carries no light is not a lit place. doom_axe tier 2 names its fracture lines to say
 # they are still pale blue and unlit, and reading that as a lit place made tier 3 look like it dropped one.
 UNLIT = ("no light of their own", "no light of its own", "unlit", "carrying no light", "stay dark",

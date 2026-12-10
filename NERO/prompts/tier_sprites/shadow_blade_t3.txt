@@ -20,7 +20,8 @@ variation of the tier.
  6. straight black blade with no teeth, narrowing to a point
  7. small diamond where the fuller ends near the point
  8. the fuller groove lit red down the blade   [appears at tier 2: not present below it, and this tier's delta is that it is here]
- 9. the red light leaving the blade past the tip   [appears at tier 3: not present below it, and this tier's delta is that it is here]
+ 9. the cross-shaped burst at the guard centre burning red   [appears at tier 2: not present below it, and this tier's delta is that it is here]
+10. the red light leaving the blade past the tip   [appears at tier 3: not present below it, and this tier's delta is that it is here]
 
 CONSTRUCTION, verbatim from the brief for this family. The identity list says what the parts are; this
 says where each one sits on the object, which part grows out of which, and what is on the left and the
@@ -31,11 +32,11 @@ charcoal-violet and black steel with a black central fuller and red fissures cra
 THE REFERENCE is this family's master, NERO/weapons/shadow_blade/master_shadow_blade.png. Draw this tier from that weapon: its
 construction is fixed by the identity list above, and the tier changes only what the tier line names.
 
-TIER, and it overrides any other material wording: T3 layered black steel, violet-grey etched fuller, severe ornate guard, the whole flat of the blade lit red with the edge lines and the fuller, the fissures filled and burning, the cross burst burning red at the guard centre, and the light leaving the weapon past the tip in a visible pool.
+TIER, and it overrides any other material wording: T3 layered black steel, violet-grey etched fuller, severe ornate guard, the whole flat of the blade lit with the fissures and the guard lines, the cross burst burning red at the guard centre, and the light leaving the weapon past the tip in a visible pool.
 Materials, finish, glow and colour change between tiers freely. A part changes only where this line
 names that part, and no tier may drop or replace an identity part.
 
-The weapon's own light is red, and at this tier it fills the blade and leaves it: the flat, the edge lines and the fuller are all lit, the fissures burn, and the light falls past the tip in a visible pool.
+The weapon's own light is red, and at this tier it fills the blade and leaves it: the whole flat is lit with the fissures, the guard lines and the fuller, the burst burns, and the light falls past the tip in a visible pool.
 
 Not in the drawing: gold fracture veins or gold etching anywhere on the weapon, and the armour's gold veins, which are the armour's identity and not this weapon's; violet, purple or teal light; a second glow colour besides red; an even row of similar spikes on the crown; a mirror-identical pair of crests; a crown with a fixed small number of identical spikes.
 
@@ -45,5 +46,5 @@ FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin
 set by the family's fit record, NERO/weapons/shadow_blade/master_shadow_blade.fit.json, and applied by the fit step; this
 prompt states no framing number, because a sentence the model can ignore is not a fit.
 
-Tier prompt 4a0a87d9fa1b (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+Tier prompt 7ede6238a7d6 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.
