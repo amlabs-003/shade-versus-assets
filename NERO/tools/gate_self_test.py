@@ -339,12 +339,25 @@ def main():
     # haft thickness is the one measure carrying a real gate, calibrated from the accepted set (0.80 to 1.20). Both
     # directions: a ratio inside the band passes, one outside it is named. The comparison is the gate's own.
     cls_c, _ = WG.gate_class("doom_axe")
-    tol = cls_c.get("haft_thickness_tol")
+    tol = cls_c.get("haft_width_tol")
     inside = abs(0.844 - 1.0) <= tol
     outside = abs(1.25 - 1.0) > tol
-    cases.append(("weapon_gate", "haft thickness 0.844, the accepted p10", "inside the band",
+    cases.append(("weapon_gate", "haft width 0.844", "inside the band",
                   inside, "tol %s" % tol))
-    cases.append(("weapon_gate", "haft thickness 1.25, a quarter over", "outside the band", outside, "tol %s" % tol))
+    cases.append(("weapon_gate", "haft width 1.25, a quarter over", "outside the band", outside, "tol %s" % tol))
+
+    # the replacement instrument must read a bar it knows the width of, before the gate is trusted to use it
+    try:
+        import haft_measure as HM
+        bar = HM._bar()
+        bw = HM.width(bar, (450.0, 150.0), 0.0, 60.0, scale=1.0, mode="axis")
+        cases.append(("haft_measure", "a 38 px bar, axis stations", "38 px within 1",
+                      bw is not None and abs(bw - 38.0) <= 1.0, bw))
+        pw = HM.width(bar, (450.0, 150.0), 0.0, 60.0, scale=1.0, mode="page")
+        cases.append(("haft_measure", "the same bar, page stations", "38 px within 1 too, on an unrotated bar",
+                      pw is not None and abs(pw - 38.0) <= 1.0, pw))
+    except Exception as e:
+        cases.append(("haft_measure", "instrument importable", "imports", False, repr(e)))
 
     # haft angle is a pose descriptor: it must be present in per_frame and must never appear in a row's fails
     r_idle = WG.run("shadow_blade", "IDLE")

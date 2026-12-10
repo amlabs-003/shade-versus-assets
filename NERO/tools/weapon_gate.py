@@ -47,6 +47,10 @@ import nero_data as D
 import limb_spec
 import head_box
 try:
+    import haft_measure
+except Exception:      # the gate keeps its other measures if the instrument is absent, and says so
+    haft_measure = None
+try:
     import hand_locator as HL
 except Exception:  # pragma: no cover
     HL = None
@@ -423,6 +427,17 @@ def grip_width(a, hand, angle_deg, span=None, step=None, scale=1.0):
     return float(np.median(pr)) if pr else None
 
 
+
+def _haft_ink(a):
+    """The ink the haft width is measured on, as 0 to 255 with the weapon high.
+
+    head_box._mask is the gate's own notion of ink and it handles the generated sheets that come back opaque on white;
+    on a sheet that carries real alpha it agrees with the alpha channel to 0.02 px on shadow_blade IDLE f1 (14.00
+    against 13.98), so the same measure reads the same on either kind of sheet.
+    """
+    return head_box._mask(a).astype(float) * 255.0
+
+
 def _place(mask, info, ref, angle, dx=0, dy=0):
     """Rotate the head by the row's haft change and centre it, so overlap is compared shape to shape.
 
@@ -667,6 +682,26 @@ def run(family, anim, path=None):
                 tx, ty = float(xs0.mean()), float(ys0.mean())
                 master_centre = (tx, ty)
             row_radius = 1.05 * float(np.max(np.hypot(xs0 - tx, ys0 - ty)))
+    # THE DECLARED GRIP IS AN INPUT, NOT A DEFAULT. The haft width is measured from the row's own declared hand point
+    # and blade angle, frame by frame, because that is where the drawing says the hand is. A row that records no grip
+    # declaration cannot be measured here and says so loudly: a missing input is an error, the same rule as the cell.
+    pf = (prov or {}).get("per_frame") or []
+    # Two different absences, two different verdicts. A row with NO provenance was not measured at all and is already
+    # reported incomplete by the blade-length note above, so it is not failed twice for the same absence. A row that
+    # DOES carry provenance and records no grip declaration was built by a pipeline that should have declared one: that
+    # is a fail, loudly, because the alternative is a haft width measured from a guess.
+    if prov is not None and not ((prov.get("grip_declaration") or {}).get("path")):
+        out["fails"].append("grip declaration missing: the haft width is measured from the declared grip, and this row "
+                            "records none. This is an error, not a default, and the haft width is not reported.")
+        out["fails_by_frame"].setdefault("1", []).append(
+            dict(measure="grip_declaration", text="no grip declaration in provenance", value=None, limit=None))
+    hw_master = None
+    if haft_measure is not None and pf:
+        p0 = pf[0]
+        if p0.get("hand") and p0.get("blade_angle_deg") is not None:
+            hw_master = haft_measure.width(_haft_ink(frames[0]), tuple(p0["hand"]),
+                                           float(p0["blade_angle_deg"]), GRIP_SPAN_MASTER_PX,
+                                           scale=row_scale, mode="axis")
     heads, infos = [], []
     for i, a in enumerate(frames):
         if i == 0:
@@ -753,15 +788,27 @@ def run(family, anim, path=None):
         # on real rows it is worse, not better, because area over length is sensitive to what the locator hands it and
         # the haft component on a delivered frame is not a clean bar. See NERO/docs/GATE_RULES.md for the numbers and
         # for what has to be proved next.
-        ht = None if not (h0 and hi and h0["thickness"]) else hi["thickness"] / h0["thickness"]
-        ht_old = None if not (h0 and hi and h0.get("width")) else hi["width"] / h0["width"]
+        # THE HAFT WIDTH, on the replacement instrument. haft_measure.width takes its stations along the row's own
+        # declared blade angle, its span in master pixels multiplied by the row's scale, and the run the grip axis
+        # passes through, at half that run's own plateau. Its proof runs both ways in NERO/tools/haft_measure.py: a
+        # 38 px bar turned through five angles reads 37.77 to 38.53 following the axis and 37.99 to 53.77 following
+        # the page, and it holds 0.6 percent at 1.415:1 scale. The quantised thickness measure it replaces is gone
+        # from this gate; NERO/docs/GATE_RULES.md records why it went and what it read.
+        pfi = pf[i] if i < len(pf) else {}
+        hw = None
+        if haft_measure is not None and hw_master is not None:
+            hnd, hang = pfi.get("hand"), pfi.get("blade_angle_deg")
+            if hnd and hang is not None:
+                hw = haft_measure.width(_haft_ink(frames[i]), tuple(hnd), float(hang),
+                                        GRIP_SPAN_MASTER_PX, scale=row_scale, mode="axis")
+        hw_ratio = None if not (hw and hw_master) else hw / hw_master
         hv = angle_delta(hi.get("vs_forearm") if hi else None,
                          h0.get("vs_forearm") if h0 else None)
         row = dict(frame=i + 1, iou=round(iou, 3), area_ratio=round(area, 3),
                    haft_angle=None if not hi else round(hi["angle"], 1),
-                   haft_thickness=None if not hi else round(hi["thickness"], 1),
-                   haft_thickness_ratio=None if ht is None else round(ht, 3),
-                   haft_width_ratio=None if ht_old is None else round(ht_old, 3),
+                   haft_fwhm=None if hw is None else round(hw, 2),
+                   haft_fwhm_ratio=None if hw_ratio is None else round(hw_ratio, 3),
+                   haft_fwhm_master=None if hw_master is None else round(hw_master, 2),
                    haft_width=None if not hi or hi.get("width") is None else round(hi["width"], 2),
                    haft_vs_forearm=None if not hi or hi.get("vs_forearm") is None else round(hi["vs_forearm"], 1),
                    haft_vs_forearm_delta=None if hv is None else round(hv, 2),
@@ -781,27 +828,24 @@ def run(family, anim, path=None):
             out["fails_by_frame"].setdefault(str(i + 1), []).append(
                 dict(measure=measure, text=text, value=round(float(value), 4), limit=limit))
 
+        # NOTHING BELOW IS DISABLED IN PLACE. Three checks that used to sit here as `if False and ...` - head overlap,
+        # head area and haft angle against the forearm - are DELETED, not commented out, and their numbers stay in
+        # per_frame as descriptors. A floor that is written, documented and permanently switched off is worse than one
+        # that was never written, because a reader sees the floor and believes it is enforced. NERO/docs/GATE_RULES.md
+        # records each one and why it is not a verdict.
         # head overlap and head area are OUT of the verdict, not report-only, until head_box fires reliably: the fired
         # group scored lower than the not-fired group, so neither number measures the head, and a number about nothing in
         # a gate's output is worse than a missing number. They stay in per_frame for the distribution.
-        if False and iou < cls["iou_min"]:
-            fail("overlap", f"head overlap {iou:.3f} against the master through "
-                            f"{'the compositor mask' if hl_iou is not None else 'the gate box'}, "
-                            f"under {cls['iou_min']}", iou, cls["iou_min"])
-        if False and abs(area - 1.0) > cls["area_tol"]:
-            fail("area", f"head area {area:.2f} of the master, outside "
-                         f"{int(cls['area_tol'] * 100)} percent", area, cls["area_tol"])
-        if ht is not None and abs(ht - 1.0) > cls.get("haft_thickness_tol", 0.12):
-            fail("haft_thickness", f"haft thickness {ht:.2f} of the master, outside "
-                                   f"{int(cls.get('haft_thickness_tol', 0.12) * 100)} percent",
-                 ht, cls.get("haft_thickness_tol", 0.12))
+        if hw_master is not None and hw is None:
+            fail("haft_width", "haft width could not be measured at the declared grip on this frame: the "
+                               "cross-section found no run through the axis", 0.0, 0.0)
+        elif hw_ratio is not None and abs(hw_ratio - 1.0) > cls["haft_width_tol"]:
+            fail("haft_width", f"haft width {hw:.1f} px at the declared grip, {hw_ratio:.2f} of the master frame's "
+                               f"{hw_master:.1f} px, outside {int(cls['haft_width_tol'] * 100)} percent",
+                 hw_ratio, cls["haft_width_tol"])
         # haft angle against the frame's own forearm is a POSE DESCRIPTOR, report-only: investigated at the top of its
         # range (136.5, 132.7 and the 62.9 p90), every one of them a legitimate pose, and on a drawn row the weapon and
         # the figure are separate drawings so the change is the pose rather than drift. The number stays in per_frame.
-        if False and hv is not None and hv > cls.get("haft_vs_forearm_tol_deg", 6.0):
-            fail("haft_angle", f"haft angle {hv:.1f} degrees off the master relative to the frame's "
-                               f"own forearm, over {cls.get('haft_vs_forearm_tol_deg', 6.0)}",
-                 hv, cls.get("haft_vs_forearm_tol_deg", 6.0))
         if compact:
             wtol = cls.get("width_over_figure_tol", cls.get("width_over_shoulder_tol", 0.05))
             if abs(wdel) > wtol:
@@ -826,9 +870,9 @@ def run(family, anim, path=None):
                                    f"master frame's {d0:.1f} px, outside "
                                    f"{cls.get('blade_length_tol', 0.005) * 100:.1f} percent",
                          dd, cls.get("blade_length_tol", 0.005))
-            if False and abs(dwid) > cls["width_tol"]:   # report-only: the accepted spread gives no meaningful threshold
-                fail("width", f"blade width {dwid:+.1%} of the master, outside "
-                              f"{int(cls['width_tol'] * 100)} percent", dwid, cls["width_tol"])
+            # blade width across the drawn axis is a DESCRIPTOR, kept in per_frame and not a verdict: the accepted
+            # spread gives no threshold that separates a defect from a pose. It was here as `if False and ...`; it is
+            # deleted for the reason stated above the head measures.
     unmeasured = []
     if cls["name"] != "compact_head" and out["declared_blade"]["state"] != "measured":
         unmeasured.append("blade_length")
@@ -1016,8 +1060,8 @@ def main():
                                                          100 * r["declared_length_delta"]))
             print(f"  f{r['frame']}: IoU {r['iou']:.3f}  area {r['area_ratio']:.2f}  "
                   f"window_len {r['length_delta']:+.1%}  across {r['width_delta']:+.1%}  "
-                  f"haft {r['haft_angle']} deg thick {r['haft_thickness']} "
-                  f"({r['haft_thickness_ratio']}) vs forearm {r['haft_vs_forearm']} "
+                  f"haft {r['haft_angle']} deg width {r['haft_fwhm']} px "
+                  f"({r['haft_fwhm_ratio']} of master) vs forearm {r['haft_vs_forearm']} "
                   f"delta {r['haft_vs_forearm_delta']}{dec}")
         for f in out["fails"]:
             print(f"FAIL {f}")

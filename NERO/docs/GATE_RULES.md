@@ -981,3 +981,37 @@ of the thirteen rows are clean on every measure except the one that has been wit
 
 Containment after the re-derivation: 52 rows checked across all four families, 0 failed. Before it, shadow_blade's IDLE
 was the one row whose ink ran to the cell edge and whose declared tips sat outside the cell.
+
+## The haft gate: the withdrawn measure is gone, and four checks are recorded as deleted rather than disabled
+
+`haft_measure.width` now carries the haft verdict. The gate measures the full width at half maximum of the run the
+declared grip axis passes through, from the row's own declared hand point and blade angle, with the span in master
+pixels multiplied by the row's scale, and compares each frame to that row's own master frame. The instrument and its
+both-ways proof are in `NERO/tools/haft_measure.py`: a 38 px bar turned through five angles reads 37.77 to 38.53
+following the axis and 37.99 to 53.77 following the page, and it holds 0.6 percent at 1.415:1 scale. That proof is
+cited in the gate beside the call, not only here.
+
+The quantised `haft_thickness` measure is REMOVED from the gate, not kept beside the replacement as an alternative.
+Its input, the ratio it produced and its class key `haft_thickness_tol` are all gone; the class key is now
+`haft_width_tol`. Why it went is the worked example above: the same thirteen rows changed verdict on eight of them when
+only the cell changed, in both directions at once.
+
+The tolerance is the one the withdrawn measure declared, 20 percent, and it has NOT been recalibrated against the new
+instrument. That is stated in the manifest note beside it rather than left to be assumed, because a band carried over
+from a withdrawn measure is a flag until the replacement's own fire rate has been observed, and on the gated rows it
+has never fired: across 52 rows and every frame, the haft width ratio on a derived row is 1.000, because a derived row
+is a rigid transform of one sprite. The measure earns its place on a drawn row, and it is honest to say that no drawn
+row has yet exercised it.
+
+A row with no grip declaration is an ERROR and the haft width is not reported at all. There is no fallback to the
+master's axis, to a measured grip, or to a page-vertical scan: a missing input is an error, the same rule as the cell.
+The first full-tree run of the new gate demonstrated it without being asked to, because the gate's default sheet for
+three families resolves to the old `NERO/anim/` sheet, which carries no provenance, and every one of those rows failed
+loudly on the missing declaration instead of silently reporting a haft width measured from nothing.
+
+Four checks that were present in the gate as `if False and ...` are now DELETED rather than left in place: head overlap
+against the master, head area against the master, haft angle against the frame's own forearm, and blade width across the
+drawn axis. Each one is either a pose descriptor or a number no threshold in its range separates, each is recorded with
+its reasoning in the class notes, and each keeps its number in `per_frame` as a descriptor. A floor that is written,
+documented and permanently switched off is worse than one that was never written, because a reader sees the floor and
+believes it is enforced.
