@@ -16,7 +16,7 @@ Colour and glow:
 
 Ornament vocabulary, allowed: S-shaped flame blade, flame band along the edges, round gold boss with one blue cabochon at the blade base, flared gold guard curl and small spur, gold scroll engraving on the blade base, crescent-curved gold filigree handle with blue enamel panels, gold beast or bird head with a blue eye at the handle end.
 
-Ornament vocabulary, forbidden: **gold fracture veins or gold etching anywhere on the weapon**, red, violet or teal light, a single deep belly curve with a hooked tip, a gem at the pommel, a third blade, wrapped cord grips, dark steel, left-right mirroring of the pair.
+Ornament vocabulary, forbidden: **gold fracture veins, not gold filigree metal** (main's ruling 2026-12-10: the explanation below already says the negative has to name the veins and not the metal, so this line was the one that was wrong), red, violet or teal light, a single deep belly curve with a hooked tip, a gem at the pommel, a third blade, wrapped cord grips, dark steel, left-right mirroring of the pair.
 
 Tier progression (same core construction at every tier; tiers raise material, finish and restrained effect
 only, and the tier wording below is unmeasured: the reference shows one tier):

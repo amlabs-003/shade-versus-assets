@@ -31,6 +31,12 @@ generator needs. If they disagree, the block wins and this file is corrected.
 GOLD_VEIN = ("gold fracture veins or gold etching anywhere on the weapon, and the armour's gold veins, which "
              "are the armour's identity and not this weapon's")
 
+# twin_fangs' block allows gold filigree metal and forbids only the armour's gold veins, and main ruled the block
+# line narrowed to say so (2026-12-10). Its negative is therefore not the shared sentence: the same words applied
+# here would delete the gold scroll engraving and the gold filigree handle that block requires.
+GOLD_VEINS_ONLY = ("gold fracture veins or gold etching anywhere on the weapon, but not gold filigree metal; the "
+                   "armour's glowing gold veins are the armour's identity and not this weapon's")
+
 FAMILIES = {
     "shadow_blade": dict(
         objects=[dict(name="greatsword", mount="haft", hands=1)],
@@ -108,7 +114,7 @@ FAMILIES = {
         # block forbids gold etching anywhere on the weapon, and a negative cannot widen itself. The gold filigree
         # this family's identity asks for is a conflict with the block, recorded in
         # manifests/tier_disagreements_2026-12-10.json under gold_filigree, not exempted here.
-        negatives=[GOLD_VEIN,
+        negatives=[GOLD_VEINS_ONLY,
                    "violet or teal light",
                    # Narrowed 2026-12-10, the same way the gold sentence was. The intent is "this is not a
                    # steel weapon", and it was written as a ban on the material, which then forbade the only

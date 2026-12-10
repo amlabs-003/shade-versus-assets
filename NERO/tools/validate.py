@@ -43,6 +43,9 @@ except ImportError:
 #
 # A hold is at most two frames of the same drawing, side by side. Anything longer is a static segment, and anything not
 # side by side is a frame that was pasted in the wrong place or never redrawn.
+# Set on the drawings in the tree, not against a known-good hold, so this is a report and not a validated gate. The
+# first real hold - an animation that is supposed to hold and visibly does - becomes the reference case the tolerance
+# is checked against, the same way the first redrawn family becomes the anatomy instrument's known answer.
 SAME_DRAWING_TOL = 0.02
 
 

@@ -1,0 +1,15 @@
+{
+ "family": "shadow_blade",
+ "tier": 1,
+ "_what": "Tier 1 was drawn and delivered from prompt 304c213d519d. The gold work changed its stamp. This records whether the picture could have changed, so the record does not name a stamp the sprite was not drawn from.",
+ "delivered_stamp": "304c213d519d",
+ "current_stamp": "4bead812fb46",
+ "prompt_diff": "Two hunks. (1) the stamp line at the foot of the file. (2) the sentence under 'Not in the drawing': it read 'a glowing gold vein or a gold light source; gold as built, etched or inlaid metal is not forbidden where the family's own tier line asks for it' and now reads 'gold fracture veins or gold etching anywhere on the weapon, and the armour's gold veins, which are the armour's identity and not this weapon's'.",
+ "positive_prompt_changed": "no. The construction, the size comparison, the delta clause, the tier line, the framing paragraph and the ladder sentence are byte-identical between 304c213d519d and 4bead812fb46.",
+ "could_the_picture_change": "Only through the negative sentence, and that sentence bans gold in both versions. The vocabulary is the same nouns (gold vein, gold etching) with the polarity flipped from permission to prohibition, and nothing in the positive prompt asks for gold at this tier. A prohibition on a thing the positive prompt does not describe cannot add it to the drawing.",
+ "decision": "no redraw for tier 1; redraw tiers 2 and 3, whose positive prompts did change (tier 2 loses the crossguard growth and its gold fracture lines become red, tier 3 takes the violet-grey fuller and the seam light clause).",
+ "delivered_t2_stamp": "e2ddd6a9cde9",
+ "current_t2_stamp": "e9c74ce363e2",
+ "delivered_t3_stamp": "828f9be97aef",
+ "current_t3_stamp": "ebaa5db06070"
+}

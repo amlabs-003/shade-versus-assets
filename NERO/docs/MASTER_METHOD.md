@@ -7,6 +7,21 @@ An instrument with no known answer is a report, and the honest thing to do with 
 The path to a known answer runs through the work, not around it. The first redrawn family gives frames whose grip can be inspected by eye, and one of those becomes the answer the instrument is checked against. Until then every number it produces is a report and says so. This is the first thing in this document because it is the failure that looks most like diligence.
 
 
+## A negative belongs to the thing it was written about
+
+A negative is a claim about one object, and applying it to another category does not make it stricter: it makes it
+destructive in exactly the direction where the other category's own material is the thing it forbids. Five weapon
+light negatives would forbid the violet and the red that night_stalker, infernal and void_sovereign are made of, so
+they are never pointed at a set. The gold defect ran the other way, one sentence about the character's armour turned
+into a rule about every weapon.
+
+So a negative is applied to the category it was written about. Pointing one at another category is a report about the
+boundary, never a gate: the answer wanted is which negatives would have to be kept away and why, not a pass. A shared
+noun is not a shared object either, since a plate and a guard are different parts on armour and on a weapon.
+
+The instance lives in `NERO/docs/component_breakdown_armor.md` under "What the weapon negatives do to these sets", and
+the instrument that produces it is `NERO/tools/armour_negative_check.py`.
+
 ## The one change that would have prevented most of tonight
 
 Every generated line names the sentence it came from and the object it is about, and the build refuses a line
