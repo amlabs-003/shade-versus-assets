@@ -1,0 +1,53 @@
+{
+ "_what": "The void_spear tier set redrawn from the corrected generated prompts, all three tiers from one prompt version, each with its own 1:1 verdict.",
+ "_authority": "prompts at NERO/prompts/tier_sprites/void_spear_t{1,2,3}.txt at repo commit d1aa1cfa; master NERO/weapons/void_spear/master_void_spear.png; construction note in NERO/manifests/tier_identity_1to1_void_spear_2026-12-10.json.",
+ "_why_this_set": "the 24 shipped tier sprites were judged fail on 2026-12-10 for carrying the tier ladder of the wrong weapon. This is the first family redrawn through the builder rather than by hand.",
+ "prompt_version": {
+  "repo_commit": "d1aa1cfa",
+  "stamps": {
+   "t1": "5ce852b2092e",
+   "t2": "289a989b9bec",
+   "t3": "0cb03926bed3"
+  },
+  "note": "all three sprites come from these three stamps. A superseded tier 1 sprite at v02 was drawn from 6b8e3f1c82df, which still said the blade was about a quarter of the weapon; it is left in the tree as history and is not part of this set."
+ },
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/void_spear/t1/weapon_void_spear_t1_sprite_v03.png",
+   "verdict": "pass",
+   "prompt_stamp": "5ce852b2092e",
+   "bloom_count": 4,
+   "record": "NERO/manifests/tier_identity_void_spear_t1_redraw_v03_2026-12-10.json"
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/void_spear/t2/weapon_void_spear_t2_sprite_v03.png",
+   "verdict": "pass",
+   "prompt_stamp": "289a989b9bec",
+   "bloom_count": 4,
+   "record": "NERO/manifests/tier_identity_void_spear_t2_redraw_v03_2026-12-10.json"
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/void_spear/t3/weapon_void_spear_t3_sprite_v03.png",
+   "verdict": "pass",
+   "prompt_stamp": "0cb03926bed3",
+   "bloom_count": 4,
+   "record": "NERO/manifests/tier_identity_void_spear_t3_redraw_v03_2026-12-10.json"
+  }
+ ],
+ "summary": {
+  "families": 1,
+  "tiers": 3,
+  "passes": 3,
+  "fails": 0,
+  "parts_present": "eight of eight in every tier",
+  "bloom_count": "four of four in every tier, counted by eye at 1:1 and again at 2x",
+  "tier_delta_visible": "in all three",
+  "shared_reservation": "the hard shoulder at the blade base, identical in all three tiers, recorded as a reservation and left alone as ordered",
+  "colour_ladder": "iron with a cold grey-pink sheen at t1, the pale lavender-pink arriving at t2, black steel with red edges at t3, which is main's ruling of 2026-12-10",
+  "framing": "fitted by hand to the family's fit record: subject long edge 976 px, margins 26 to 27 px top and bottom. Foundation's fit instrument has not been run on these files."
+ },
+ "next": "Foundation's gate reads the three verdicts. The other seven families are untouched."
+}
