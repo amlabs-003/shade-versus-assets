@@ -1,0 +1,339 @@
+{
+ "provenance": "derived",
+ "layer": "weapon",
+ "drawn": false,
+ "generated_by": "derive_weapon_row.py",
+ "family": "shadow_blade",
+ "animation": "WALK",
+ "frames": 8,
+ "sprite": {
+  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+  "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+ },
+ "measured": {
+  "grip_px": [
+   511.6,
+   128.0
+  ],
+  "guard_row": 251,
+  "top_row": 20,
+  "tip_row": 960,
+  "grip_to_tip_px": 832.0
+ },
+ "cell": {
+  "canvas": 1600,
+  "centre_x": 758.0,
+  "ground_y": 1360.0,
+  "edge": 40,
+  "sole_row": "declared from limb_spec.row_cell ground; a weapon layer has no figure, so this is the declared baseline, not a measured sole",
+  "sizing": {
+   "deepest_ink_below_ground_px": 153,
+   "ground_plus_ink_plus_edge_px": 1553,
+   "canvas_below_lowest_ink_at_1536_px": 23,
+   "widest_ink_right_px": 1043,
+   "horizontal_need_px": 1084,
+   "note": "the cell is the declared ground plus the deepest ink in the row plus the 40 edge, rounded up to the next multiple of 64 where the row is not already wider: 1360 ground + 153 deepest ink + 40 edge = 1553, and at 1536 the same frame would have sat 23 px from the bottom edge"
+  }
+ },
+ "transform": {
+  "kind": "rotate_about_grip",
+  "pivot": "grip",
+  "scale": 0.74519,
+  "reach_px": 620.0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "contact",
+   "hand": [
+    831.0,
+    870.0
+   ],
+   "blade_angle_deg": -14.0,
+   "tip_est": [
+    681.0,
+    1471.6
+   ],
+   "ink_box": [
+    651,
+    790,
+    910,
+    1494
+   ],
+   "clips": false,
+   "arc": null,
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 134,
+   "edge_gap_px": 105
+  },
+  {
+   "i": 2,
+   "beat": "down",
+   "hand": [
+    846.0,
+    862.0
+   ],
+   "blade_angle_deg": -6.0,
+   "tip_est": [
+    781.2,
+    1478.6
+   ],
+   "ink_box": [
+    733,
+    780,
+    940,
+    1502
+   ],
+   "clips": false,
+   "arc": {
+    "from_frame": 1,
+    "from_angle_deg": -14.0,
+    "to_angle_deg": -6.0,
+    "interpolated_to_deg": -6.0,
+    "raw_delta_deg": 8.0,
+    "step_deg": 8.0,
+    "note": "this frame carries the swept arc of the pose before it; step_deg is the shortest signed rotation between the two poses, raw_delta_deg is the plain difference and can exceed 180 across the wrap"
+   },
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 142,
+   "edge_gap_px": 97
+  },
+  {
+   "i": 3,
+   "beat": "pass",
+   "hand": [
+    861.0,
+    854.0
+   ],
+   "blade_angle_deg": 2.0,
+   "tip_est": [
+    882.6,
+    1473.6
+   ],
+   "ink_box": [
+    761,
+    772,
+    968,
+    1497
+   ],
+   "clips": false,
+   "arc": {
+    "from_frame": 2,
+    "from_angle_deg": -6.0,
+    "to_angle_deg": 2.0,
+    "interpolated_to_deg": 2.0,
+    "raw_delta_deg": 8.0,
+    "step_deg": 8.0,
+    "note": "this frame carries the swept arc of the pose before it; step_deg is the shortest signed rotation between the two poses, raw_delta_deg is the plain difference and can exceed 180 across the wrap"
+   },
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 137,
+   "edge_gap_px": 102
+  },
+  {
+   "i": 4,
+   "beat": "up",
+   "hand": [
+    871.0,
+    850.0
+   ],
+   "blade_angle_deg": 10.0,
+   "tip_est": [
+    978.7,
+    1460.6
+   ],
+   "ink_box": [
+    785,
+    769,
+    1014,
+    1484
+   ],
+   "clips": false,
+   "arc": {
+    "from_frame": 3,
+    "from_angle_deg": 2.0,
+    "to_angle_deg": 10.0,
+    "interpolated_to_deg": 10.0,
+    "raw_delta_deg": 8.0,
+    "step_deg": 8.0,
+    "note": "this frame carries the swept arc of the pose before it; step_deg is the shortest signed rotation between the two poses, raw_delta_deg is the plain difference and can exceed 180 across the wrap"
+   },
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 124,
+   "edge_gap_px": 115
+  },
+  {
+   "i": 5,
+   "beat": "contact far",
+   "hand": [
+    861.0,
+    854.0
+   ],
+   "blade_angle_deg": 14.0,
+   "tip_est": [
+    1011.0,
+    1455.6
+   ],
+   "ink_box": [
+    782,
+    774,
+    1043,
+    1478
+   ],
+   "clips": false,
+   "arc": null,
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 118,
+   "edge_gap_px": 121
+  },
+  {
+   "i": 6,
+   "beat": "down far",
+   "hand": [
+    846.0,
+    862.0
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    910.8,
+    1478.6
+   ],
+   "ink_box": [
+    753,
+    780,
+    961,
+    1502
+   ],
+   "clips": false,
+   "arc": {
+    "from_frame": 5,
+    "from_angle_deg": 14.0,
+    "to_angle_deg": 6.0,
+    "interpolated_to_deg": 6.0,
+    "raw_delta_deg": -8.0,
+    "step_deg": -8.0,
+    "note": "this frame carries the swept arc of the pose before it; step_deg is the shortest signed rotation between the two poses, raw_delta_deg is the plain difference and can exceed 180 across the wrap"
+   },
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 142,
+   "edge_gap_px": 97
+  },
+  {
+   "i": 7,
+   "beat": "pass far",
+   "hand": [
+    831.0,
+    870.0
+   ],
+   "blade_angle_deg": -2.0,
+   "tip_est": [
+    809.4,
+    1489.6
+   ],
+   "ink_box": [
+    725,
+    788,
+    932,
+    1513
+   ],
+   "clips": false,
+   "arc": {
+    "from_frame": 6,
+    "from_angle_deg": 6.0,
+    "to_angle_deg": -2.0,
+    "interpolated_to_deg": -2.0,
+    "raw_delta_deg": -8.0,
+    "step_deg": -8.0,
+    "note": "this frame carries the swept arc of the pose before it; step_deg is the shortest signed rotation between the two poses, raw_delta_deg is the plain difference and can exceed 180 across the wrap"
+   },
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 153,
+   "edge_gap_px": 86
+  },
+  {
+   "i": 8,
+   "beat": "wrap",
+   "hand": [
+    831.0,
+    870.0
+   ],
+   "blade_angle_deg": -14.0,
+   "tip_est": [
+    681.0,
+    1471.6
+   ],
+   "ink_box": [
+    650,
+    790,
+    910,
+    1494
+   ],
+   "clips": false,
+   "arc": {
+    "from_frame": 7,
+    "from_angle_deg": -2.0,
+    "to_angle_deg": -14.0,
+    "interpolated_to_deg": -14.0,
+    "raw_delta_deg": -12.0,
+    "step_deg": -12.0,
+    "note": "this frame carries the swept arc of the pose before it; step_deg is the shortest signed rotation between the two poses, raw_delta_deg is the plain difference and can exceed 180 across the wrap"
+   },
+   "declared_ground": 1360,
+   "lowest_ink_vs_ground_px": 134,
+   "edge_gap_px": 105
+  }
+ ],
+ "note": "a derived row carries no new pose information: the sprite is the only source of pixels, so this is evidence about the sprite and the arc, not about the character",
+ "ground_crossing": {
+  "frames_with_ink_below_ground": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "deepest_below_ground_px": 153,
+  "note": "the ground line is a placement anchor, not a floor: a weapon may cross it and draws in front. A frame listed here has ink below the declared ground by the number in its own lowest_ink_vs_ground_px. That is a property of the pose the arc table gives, recorded rather than corrected."
+ },
+ "smear": {
+  "method": "flat silhouette fill",
+  "fill": "flat colour [152, 33, 33] sampled from the blade's own lit pixels (alpha>=200 and red dominant)",
+  "samples": "max(144, ceil(step_deg * 4.0))",
+  "strength": "min(1, step_deg/70)",
+  "alpha_per_sample": "strength * (0.012 + 0.10*t*t), tail heavy",
+  "why": "a fast-moving surface texture smears out before its silhouette does, so a trail made of textured copies repeats the blade's crackle along the arc and the copies interfere: the fan reads as fine radial lines at 1:1, and a texture that repeats along the arc will shimmer when the sprite is scaled at runtime. Measured on the widest frames, the high-frequency residual inside the fan moved by under 4 percent across four smoothing knobs (copy blur 0.8 and 1.6, samples raised with the step, both together), which is why the fill was changed instead of the smoothing. A trail carries coverage, not texture. Do not restore the textured repeat because it looks richer at 1:1."
+ },
+ "rebuild_history": {
+  "replaces_sheet": "NERO/weapons/shadow_blade/t3/rows/row_WALK_8x1536.pre_rebuild.png",
+  "replaces_sidecar": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_WALK.pre_rebuild.provenance.json",
+  "frames_before": 8,
+  "cell_before": 1536,
+  "note": "this row replaces the sheet that was built at cell 1536 before the per-row cell ruling. The backup lane renamed that sheet to its .pre_rebuild name at commit af28935, so the pixels stay paired with the .pre_rebuild sidecar that describes them and the live name is free for this row. Checked against the tree at 5d6355dd: both paths resolve."
+ },
+ "path_claims": {
+  "path_claims_checked_against_tree": "5d6355dda84ccf41693fe4d1364cc4bd26445e0e",
+  "checked_at": "2026-12-10T04:26:56+02:00",
+  "claims": [
+   {
+    "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+    "resolves": true,
+    "sha256_in_tree": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e",
+    "matches": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/row_WALK_8x1536.pre_rebuild.png",
+    "resolves": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_WALK.pre_rebuild.provenance.json",
+    "resolves": true
+   }
+  ],
+  "note": "every path this record names was resolved in the tree at the commit above; a claim that did not resolve, or whose bytes differ from the hash recorded here, would say so in this block"
+ }
+}
