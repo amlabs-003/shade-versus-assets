@@ -604,7 +604,7 @@ def body_for(fam, tier):
         raise SystemExit("%s tier %d: the prose still describes %s, which first appears above this tier. "
                          "A prompt whose identity list drops a part and whose prose keeps it tells the model "
                          "to draw it." % (fam["id"], tier, ", ".join(sorted(_leak))))
-    _light, _dropped_l = _drop_ladder_prose(W.glow(fam["id"]), _keys)
+    _light, _dropped_l = _drop_ladder_prose(W.glow_tier(fam["id"], tier) or W.glow(fam["id"]), _keys)
     _leak_l = [w for w in _keys if _literal(w, _light)]
     if _leak_l:
         raise SystemExit("%s tier %d: the light line still describes %s." % (fam["id"], tier, ", ".join(_leak_l)))

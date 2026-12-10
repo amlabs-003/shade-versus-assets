@@ -80,8 +80,8 @@ FAMILIES = {
         glow="orange flame",
         grip="one dagger in each hand, each hand on its own grip",
         finish=("two matched daggers, the same dagger twice with the second turned half a way round, each an "
-                "S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame "
-                "band along its edges, narrowing to a sharp point at its end away from the handle with a few "
+                "S-shaped double-curved flame blade with a flame band along its edges, narrowing to a sharp "
+                "point at its end away from the handle with a few "
                 "small flame tongues standing off the edge and off that point, every one of them continuous with "
                 "the blade it comes off and none of them floating free of it, a round gold boss at the blade base holding one large swirled blue "
                 "cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on "
@@ -103,8 +103,24 @@ FAMILIES = {
         # ladder. The fangs keep their shape, their gold and their blue at every tier; what moves up is the
         # blade's light and finish, so the white-hot core and the orange-yellow band start at tier 2 and tier 1
         # carries the blade's silhouette and its tongues without them.
-        tier_parts={2: ["white-hot blade with a pale core and an orange-yellow flame band along its edges, "
-                        "the band's tongues continuous with the blade"]},
+        # Re-specced 2026-12-10 on main's order (NERO/docs/spec_twin_fangs_light_step_2026-12-10.md). The old
+        # part read "white-hot blade with a pale core", which put an amount in the identity list, and an amount in
+        # the identity list wins against a tier line that carries less - which is why tier 2 came back as bright as
+        # tier 3. The amount now lives in the light sentence for each tier, and the ladder parts carry what each
+        # tier adds: the whole-length fire at 2, the hotter core and the fire reaching off the blades at 3.
+        tier_parts={2: ["the blade burning with red-orange flame along its whole length, the flame tongues "
+                        "continuous with the blade"],
+                    3: ["the flame white-hot down the middle of each blade with its edges turning blue-white",
+                        "the fire reaching off the blades onto the guard and the hilt"]},
+        # One light sentence per tier, because a light sentence that does not change between tiers is a light that
+        # does not change: light_step_audit.py reads the generated text and found all eight families giving their
+        # lit tiers an identical sentence, which left the tier line as the only thing separating them.
+        glow_tier={2: "red-orange flame, and at this tier it is the whole blade: both blades burn bright and "
+                      "complete from base to point in one single colour of fire, with no white core and no second "
+                      "colour anywhere in the flame",
+                   3: "the same flame, and at this tier it has gone hotter: each blade is white-hot down its middle "
+                      "with its flame edges turning blue-white, and the fire reaches off the blades onto the guard "
+                      "curl, the boss and the hilt"},
         # "red, violet or teal light" was narrowed to the light source it was written against. Tiers 2 and 3
         # name a red edge, and under the ruling light is the ladder, so a negative banning red as a colour
         # forbids the ladder the family is supposed to climb. Violet and teal stay banned: nothing in this
@@ -544,6 +560,15 @@ def handedness_clause(fam_id):
 
 def glow(fam_id):
     return entry(fam_id)["glow"]
+
+
+def glow_tier(fam_id, tier):
+    """The light sentence for one tier, where the family's light changes amount tier to tier.
+
+    A family that has not been re-specced returns None and the builder falls back to the single sentence, which
+    light_step_audit.py then flags: one light sentence for two tiers is a light that does not step.
+    """
+    return (entry(fam_id).get("glow_tier") or {}).get(tier)
 
 
 def finish(fam_id):
