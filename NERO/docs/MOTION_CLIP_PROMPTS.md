@@ -55,7 +55,8 @@ Beat two, 4.5 to 8 seconds, the strike at distance. He snaps the whirl out of it
 Flat light grey background, no text, no logo, no subtitles.
 ```
 
-What came back, checked frame by frame at 0.5 s steps:
+What came back, read tile by tile off the frame sheets, which step at 0.25 s (sixteen tiles per four
+seconds, labelled f01 to f16):
 
 - The character and the weapon are the approved ones. Black plate with hairline gold, two khopesh on
   short grips, armour on the arms, side view for most of the clip.
@@ -67,8 +68,8 @@ What came back, checked frame by frame at 0.5 s steps:
 - The pull-back does not happen. He settles, the chain is still paid out to the pillar, and three
   blades are visible at the end: two in his hands plus the one in the stone.
 
-Evidence: `motion_clip_pass1_frames_0-4s.jpg`, `motion_clip_pass1_frames_4-8s.jpg` (frames at 0.5 s
-steps, labelled).
+Evidence: `motion_clip_pass1_frames_0-4s.jpg`, `motion_clip_pass1_frames_4-8s.jpg` (frames at 0.25 s
+steps, labelled f01 to f16).
 
 ## Pass 2: the fan reads, the character does not
 
@@ -125,8 +126,11 @@ week. Nothing was generated on the paid tokens at any point.
 ## The reference motion, 2026-12-10 02:32, corrected twice: this is the spec now
 
 He rejected both passes above, in his words neither one is right, and sent a reference clip showing
-the motion he means: `video-9bc88b86.mp4`, 1280x576, 3.52 s, no audio, a game capture with its own
-HUD.
+the motion he means: `video-9bc88b86.mp4`, 1280x576, measured with ffprobe at 3.5216 s of video in 169
+frames at 47.99 fps, a game capture with its own HUD. It carries an AAC track, but the track is digital
+silence, mean and max volume both -91 dB, and it runs to 3.88 s, so the container is a third of a second
+longer than the picture. Anyone timing a cut against this file has to go by the video stream, not the
+container duration.
 
 The reason both passes failed is the thing the reference makes obvious. In both passes the body stood
 in nearly the same pose for the whole clip and only the chain moved. That is an effect on a body, not
@@ -325,9 +329,25 @@ worth more than an open option, because an open option gets quietly re-added lat
 effect standing in for a described body is exactly how the two rejected passes happened. If a fan
 whirl is ever wanted again it has to arrive as a new ask from him, with its own seconds in the clip.
 
-### Not in this repo
+### Where the evidence lives
 
-The reference clip and the four frame sheets named above are not committed here. The browser upload
-page refused the commit twice with HTTP 400 and main has taken the job of getting them in through a
-lane that can push. Both were sent to main on 2026-12-10; the clips themselves are in the Muse thread
-named at the top.
+The reference clip and the frame sheets are committed in this repo, under `NERO/reference/motion/`, with
+a README beside them, added at commit 600650a by the lane that has push credentials. This document's own
+lane has none, and its browser upload page refused the binaries with HTTP 400 twice, which is why they
+arrived there from main's attachments rather than from here.
+
+- `video-9bc88b86.mp4`, his clip, unchanged.
+- `reference_launch_frames-bae69abe.jpg`, that clip sampled every 0.1 s from 1.0 s to 2.1 s, twelve
+  labelled tiles. This is the sheet the correction history above argues from.
+- The four pass sheets, cited here as `motion_clip_pass1_frames_0-4s.jpg`,
+  `motion_clip_pass1_frames_4-8s.jpg`, `motion_clip_pass2_frames_0-4s.jpg` and
+  `motion_clip_pass2_frames_4-8s.jpg`. At 600650a they carried content-hash suffixes
+  (`pass1_frames_0-4s-2b0be140.jpg` and so on) and the folder README maps the cited names to the files;
+  they are being renamed to the cited names, so the citations above resolve as written.
+
+The zoomed strip at 1.35 to 1.65 s that settled the airborne question is not in that folder. It exists
+only as an image sent to main on 2026-12-10. The launch sheet above spans that stretch at the same 0.1 s
+step, unzoomed, and is the evidence that stands in the repo.
+
+Nothing under `NERO/reference/motion/` is a render. All of it is evidence: his clip and the frames of
+the two rejected passes. The renders themselves are in the Muse thread named at the top.
