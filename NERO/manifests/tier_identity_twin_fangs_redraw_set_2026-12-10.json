@@ -1,53 +1,69 @@
 {
- "_what": "Delivery record for the twin_fangs tier set: which prompt version produced each sprite, and why the set is not all from one version.",
- "_rule": "Every delivered sprite names the prompt stamp it was drawn from. A sprite is not re-rolled because its prompt was rebuilt for another tier; a passing sprite keeps its own stamp and the record carries both.",
+ "_what": "Delivery record for the twin_fangs tier set drawn from the restamped prompts of 2026-12-10",
+ "_rule": "Every delivered sprite names the prompt stamp it was drawn from. This set is drawn from the restamped text of commits 888c5948 and 84fa9111, where tier 1 became unlit by declaration and tiers 2 and 3 separate on extent alone.",
  "family": "twin_fangs",
  "delivery_canvas": [
   1024,
   1024
  ],
+ "ladder": {
+  "t1": "unlit: dull charcoal-ember blades under a plain matte finish, the flame tongues unlit shape",
+  "t2": "lit on the blades: the whole blade carrying red-orange flame with a white-hot core, tongues lit with it, nothing on the guard, boss or hilt",
+  "t3": "the same fire reaching off the blades onto the guard curl, the boss and the hilt"
+ },
+ "measured_ladder": {
+  "t1": {
+   "mean_luminance": 80.9,
+   "red_hot_fraction": 0.1296,
+   "bright_fraction": 0.0647
+  },
+  "t2": {
+   "mean_luminance": 148.4,
+   "red_hot_fraction": 0.7188,
+   "bright_fraction": 0.4472
+  },
+  "t3": {
+   "mean_luminance": 158.5,
+   "red_hot_fraction": 0.7313,
+   "bright_fraction": 0.5022
+  },
+  "reading": "increases at both steps on all three measures, so the pair differs and also reads as an increase. The t2 to t3 step is the smaller of the two by design: the fire is the same fire and only its extent changes."
+ },
  "sprites": [
   {
    "tier": "t1",
-   "path": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v05.png",
-   "prompt_stamp": "fb98865f34dd",
-   "current_prompt_stamp": "fb98865f34dd",
-   "current": true,
+   "path": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v06.png",
+   "prompt_stamp": "187a02fa5055",
    "verdict": "pass",
-   "verdict_record": "NERO/manifests/tier_identity_twin_fangs_t1_redraw_v05_2026-12-10.json",
-   "fit_record": "NERO/manifests/twin_fangs_t1_v05_fit_2026-12-10.json"
+   "identity": "7 of 7",
+   "verdict_record": "NERO/manifests/tier_identity_twin_fangs_t1_redraw_v06_2026-12-10.json",
+   "fit_record": "NERO/manifests/twin_fangs_t1_v06_fit_2026-12-10.json"
   },
   {
    "tier": "t2",
-   "path": "NERO/weapons/twin_fangs/t2/weapon_twin_fangs_t2_sprite_v02.png",
-   "prompt_stamp": "2bad957a057a",
-   "current_prompt_stamp": "9d602b5ca327",
-   "current": false,
+   "path": "NERO/weapons/twin_fangs/t2/weapon_twin_fangs_t2_sprite_v04.png",
+   "prompt_stamp": "2016d9fbad17",
    "verdict": "pass",
-   "verdict_record": "NERO/manifests/tier_identity_twin_fangs_t2_redraw_v02_2026-12-10.json",
-   "fit_record": "NERO/manifests/twin_fangs_t2_v02_fit_2026-12-10.json"
+   "identity": "8 of 8",
+   "verdict_record": "NERO/manifests/tier_identity_twin_fangs_t2_redraw_v04_2026-12-10.json",
+   "fit_record": "NERO/manifests/twin_fangs_t2_v04_fit_2026-12-10.json"
   },
   {
    "tier": "t3",
-   "path": "NERO/weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v02.png",
-   "prompt_stamp": "9eabbdca04ff",
-   "current_prompt_stamp": "7f49d4f3f438",
-   "current": false,
+   "path": "NERO/weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v06.png",
+   "prompt_stamp": "65f704c6e5e6",
    "verdict": "pass",
-   "verdict_record": "NERO/manifests/tier_identity_twin_fangs_t3_redraw_v02_2026-12-10.json",
-   "fit_record": "NERO/manifests/twin_fangs_t3_v02_fit_2026-12-10.json"
+   "identity": "9 of 9",
+   "verdict_record": "NERO/manifests/tier_identity_twin_fangs_t3_redraw_v06_2026-12-10.json",
+   "fit_record": "NERO/manifests/twin_fangs_t3_v06_fit_2026-12-10.json"
   }
  ],
- "why_two_versions": "t2 and t3 passed on their stamps. The prompts were then rebuilt for t1: tier 1 had no legal blade material, its glow line was not tier-filtered, the steel negative was over-broad, and 'plain grips' and 'violet thread grips' were stale. Main ruled that t2 and t3 are not re-rolled on new stamps for nothing, so the set stands as two versions with the reason recorded here rather than as three sprites from one version.",
- "open_conflicts": [
-  "t3's 'violet thread grips' was removed from the prompt at e7e45502; the t3 sprite was drawn before that removal and kept the identity handle, which is the correct reading either way",
-  "the blade-share measure is degenerate on an unlit tier and on a half-turned pair; reported in each fit record, gated on nothing"
+ "superseded": [
+  "t1 v05 drawn from fb98865f34dd",
+  "t2 v03 drawn from 754c684649a3",
+  "t3 v03 drawn from e32dd0406bf5"
  ],
- "status": "superseded in part: main's ruling of 2026-12-10 02:39 holds this set back from the user until the t2 to t3 step runs upward",
- "held_back": {
-  "by": "main, 2026-12-10 02:39",
-  "why": "tier 3 measures less lit than tier 2 (mean luminance 112.2 against 141.6, red-hot area 0.569 against 0.744), so the ladder runs backwards. A change of light is not an increase in it",
-  "re_spec": "NERO/docs/spec_twin_fangs_light_step_2026-12-10.md",
-  "what_stands": "both sprites pass identity at 1:1, seven of seven parts, and the stamps and fits recorded here are unchanged; the drawing is not the fault, the tier text is"
- }
+ "open_items": [
+  "blade share is degenerate on a half-turned pair and stays a report"
+ ]
 }

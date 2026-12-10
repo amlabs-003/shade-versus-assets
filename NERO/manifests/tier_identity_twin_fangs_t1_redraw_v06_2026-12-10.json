@@ -1,0 +1,89 @@
+{
+ "_what": "1:1 identity verdict on the twin_fangs tier 1 redraw, drawn from the restamped generated prompt and delivered square.",
+ "_authority": "NERO/prompts/tier_sprites/twin_fangs_t1.txt as generated, stamp 187a02fa5055.",
+ "_rule": "Judged at 1:1 on the delivered 1024 file. No resample, no thumbnail, no contact sheet.",
+ "family": "twin_fangs",
+ "tier": "t1",
+ "path": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v06.png",
+ "size_px": [
+  1024,
+  1024
+ ],
+ "mode": "RGBA",
+ "drawn_from": {
+  "prompt": "NERO/prompts/tier_sprites/twin_fangs_t1.txt",
+  "prompt_stamp": "187a02fa5055",
+  "builder": "NERO/tools/build_tier_prompts.py",
+  "repo_commit_at_draw": "84fa9111",
+  "method": "tools image edit with the family master as the reference image, 1:1, smart mode"
+ },
+ "fit": {
+  "instrument": "NERO/tools/prep_weapon_master.py",
+  "trimmed_canvas": [
+   683,
+   1024
+  ],
+  "subject_px": [
+   635,
+   976
+  ],
+  "delivery_canvas": [
+   1024,
+   1024
+  ],
+  "delivered_margins_px": {
+   "left": 194,
+   "right": 194,
+   "top": 24,
+   "bottom": 24
+  },
+  "provenance": "NERO/manifests/twin_fangs_t1_v06_fit_2026-12-10.json",
+  "blade_share": 0.0,
+  "blade_share_note": "The blade-share measure spans the whole subject height on a half-turned pair, so it reads about 1.0 here and is degenerate on this family. It is a report on every tier and nothing gates on it."
+ },
+ "judged_at": "1:1 on the shipped file",
+ "parts_at_1to1": [
+  {
+   "part": "two matched daggers, the second turned half a way round",
+   "result": "present",
+   "note": "left dagger blade up with its head at the bottom, right dagger head up with its blade down"
+  },
+  {
+   "part": "S-shaped double-curved blade in the family's flame silhouette",
+   "result": "present",
+   "note": "two clean curves each"
+  },
+  {
+   "part": "a few small flame tongues standing off the blade edge and off its point, continuous with the blade",
+   "result": "present",
+   "note": "continuous, none floating free; the fit found two components and no debris"
+  },
+  {
+   "part": "round gold boss at the blade base holding one large swirled blue cabochon",
+   "result": "present",
+   "note": ""
+  },
+  {
+   "part": "flared gold guard curl and one small gold spur at the blade base",
+   "result": "present",
+   "note": ""
+  },
+  {
+   "part": "crescent-curved gold filigree handle with small blue enamel inlays of varying size",
+   "result": "present",
+   "note": ""
+  },
+  {
+   "part": "gold beast or bird head with a small crest and one blue eye at the handle end",
+   "result": "present",
+   "note": ""
+  }
+ ],
+ "identity_result": "7 of 7",
+ "verdict": "pass",
+ "tier_line": "simple forged pair, the blades a dull charcoal-ember under a plain matte finish, the flame tongues standing off the edge as unlit shape",
+ "light_result": "unlit: dull charcoal-ember blades, the flame tongues reading as unlit silhouette in the same dull material, no glow anywhere.",
+ "notes": [
+  "the light sentence now suppresses by declaration rather than by a colour word surviving an edit, and the drawing follows it"
+ ]
+}
