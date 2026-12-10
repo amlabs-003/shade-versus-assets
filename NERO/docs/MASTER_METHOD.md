@@ -12,6 +12,27 @@ What that asks of a measure: it has to be proved to pass what is good before it 
 measure that fails a delivered row is evidence about the measure first and about the row second. Ten instances in one
 night, and not one of them was a drawing problem.
 
+## Two copies of the same mistake agree with each other
+
+This sits above the cases, because it is the general form of most of them.
+
+A measure is compared against something. If the thing it is compared against was produced by the same instrument, the
+comparison cannot find an error in the instrument: it finds agreement, and that agreement is stable, reproducible and
+internally consistent, because both numbers are wrong in the same way. This is worse than a noisy measure, because a
+noisy measure at least looks like a problem.
+
+The haft gate is the case that made it explicit. The per-frame thickness and the sprite reference it was judged against
+were both produced by `head_box.haft`, the selector that was quietly keeping the largest piece of armour instead of the
+haft. The ratio between them was stable across rows and frames, which read as an instrument that worked. What it
+measured was the consistency of a mistake with itself. It is why the sprite ratio never landed near 1.0, and why the
+master frame looked like an outlier: the master was the frame where the selector caught a different piece, so the one
+honest number in the comparison was the one that looked wrong.
+
+So name what a measure is compared against, and check that the reference was not made by the measure. A stable number
+is not the finding; the finding is what it agrees with that it did not produce. The void_spear case below, "An
+instrument that only agrees with itself certifies nothing", is the same shape one level down, inside a single
+instrument's fixture.
+
 ## Inventing a fixture to make a number look settled is the self-certifying mask, one level up
 
 An instrument with no known answer is a report, and the honest thing to do with a report is to label it. What is not honest is to build a fixture whose answer you already know, run the instrument on it, and call the instrument validated: that is the mask that certified itself by agreeing with the frame it was cut from, moved up a level, where the agreement is with a test the author wrote.

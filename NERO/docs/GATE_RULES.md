@@ -297,6 +297,40 @@ So the change is confined to one function and its two callers - and the second c
 never caught.
 
 
+### The grip profile's bands, named after looking at them
+
+Crops first, at 10 px stations either side of the axis, on shadow_blade IDLE frame 1: `/tmp/gp_near.png` covers stations
+-40 to 40, `/tmp/gp_far.png` covers 40 to 90, `/tmp/gp_ticks.png` is the whole frame with a station line every 20 px.
+The full frame shows a red-glowing blade pointing down, a winged crossguard at the hand, and a pommel spike pointing up.
+
+What is actually there, station by station from the hand point along the declared blade angle, positive away from the
+blade:
+
+- **0 to 36 px** - the narrow lit shaft the hand closes on. That is the haft as drawn. The profile reads 14 to 18 px
+  across it, with a 3 px spread over nine frames.
+- **40 to 56 px** - a widening to 26 to 35 px where the shaft meets the pommel collar. The spread across frames grows
+  to 11 px here (25 to 36 at station 52), so this band is pose-dependent and is not part of the haft measure.
+- **60 to 84 px** - a red-lit spike tapering to nothing. There is no ink within 80 px of the axis past station 84.
+- Negative stations are the blade, which is why they are not haft: the blade continues for the whole 620 px reach.
+
+So the haft as drawn is the 0 to 36 band. Span 36 px, ten stations at a 4 px step, nine frames agreeing within 3 px. At
+the declared scale 0.74519 that is 48 sprite px, which is what the sprite's own profile shows: 20 to 23 px wide over
+stations 0 to 48.
+
+**The sprite and the rows agree over the whole hilt once the scale is applied**, not only over the grip. The rows' flare
+peaks at station 52 and the sprite's at 68, which projects to 50.7. The rows run out of ink at 84 and the sprite's at
+112, which projects to 83.5. This corrects an earlier report of mine that the two diverged past station 36: they do not,
+and that report was made from the 4 px stations without projecting the sprite's stations through the scale. The flare's
+own shape does differ past its peak - the rows drop from 35 to 12 between stations 52 and 64 where the sprite falls more
+slowly - which is drawing variation in a decorated pommel, not a scale error.
+
+A short span is the thing to be careful about. 36 px gives ten stations at 4 px, which is a mean over ten and not a
+two-station guess, but it is sensitive to where station 0 sits, and station 0 is the hand point. On this weapon the hand
+point lands on the haft rather than on a fist: the profile at station 0 reads 15 px, the same as the rest of the band,
+where a fist on the axis would read wide. That is the property to check on every family before the span is used, because
+a family whose hand point sits on the fist would put hand width into the grip mean.
+
+
 ### The assembler pins the figure layer, not the composite's lowest ink
 
 The assembler used to place every cell by the composite's lowest ink, which on 12 of 13 shadow_blade rows is the blade:
