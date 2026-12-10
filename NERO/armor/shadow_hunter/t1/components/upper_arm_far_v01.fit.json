@@ -46,7 +46,8 @@
    102.7,
    29.1
   ],
-  "off_axis_px": 0.0
+  "off_axis_px": 385.7,
+  "rotation_rule": "the piece's long axis is 22.3 degrees off its bone, so it is rotated onto the bone"
  },
  "placed": {
   "scale": 0.12035,
@@ -55,6 +56,14 @@
    377,
    239
   ]
+ },
+ "pieces_in_draw": {
+  "blobs": 1,
+  "comparable_pieces": 1,
+  "sizes_px": [
+   345574
+  ],
+  "note": "a piece counts when it is at least 5% of the largest blob's area"
  },
  "placed_box_px": [
   458,

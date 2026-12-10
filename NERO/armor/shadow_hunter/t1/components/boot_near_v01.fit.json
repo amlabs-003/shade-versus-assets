@@ -30,48 +30,57 @@
   "length_px": 1164.8
  },
  "rig": {
-  "bone_span_px": 79.1,
-  "from": "ankle",
-  "to": "toe",
+  "bone_span_px": 268.0,
+  "from": "knee",
+  "to": "sole",
   "pivot_a": [
-   544.0,
-   940.0
+   536.0,
+   700.0
   ],
   "pivot_b": [
-   620.0,
-   962.0
+   536.0,
+   968.0
   ],
   "proximal_end_chosen": "the end higher in the image",
   "proximal_end_px": [
-   18.0,
-   39.6
+   175.8,
+   24.8
   ],
-  "off_axis_px": 0.0
+  "off_axis_px": 374.4,
+  "rotation_rule": "the piece's long axis is 6.9 degrees off its bone, so it is rotated onto the bone"
  },
  "placed": {
-  "scale": 0.06789,
-  "rotation_deg": 66.96,
+  "scale": 0.23004,
+  "rotation_deg": -6.9,
   "translation_px": [
-   526,
-   900
+   360,
+   675
   ]
  },
+ "pieces_in_draw": {
+  "blobs": 1,
+  "comparable_pieces": 1,
+  "sizes_px": [
+   276408
+  ],
+  "note": "a piece counts when it is at least 5% of the largest blob's area"
+ },
  "placed_box_px": [
-  543,
-  935,
-  622,
-  975
+  480,
+  697,
+  576,
+  964
  ],
  "margins_px": {
-  "left": 543,
-  "top": 935,
-  "right": 401,
-  "bottom": 48
+  "left": 480,
+  "top": 697,
+  "right": 447,
+  "bottom": 59
  },
  "touches_edge": false,
  "margin_ok": true,
  "alpha": {
-  "figure_px": 1360,
-  "partial_px": 611
+  "figure_px": 14800,
+  "partial_px": 2291
  }
 }

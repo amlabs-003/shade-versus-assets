@@ -43,10 +43,11 @@
   ],
   "proximal_end_chosen": "the end higher in the image",
   "proximal_end_px": [
-   152.1,
+   152.2,
    20.4
   ],
-  "off_axis_px": 0.0
+  "off_axis_px": 361.7,
+  "rotation_rule": "the piece's long axis is 6.6 degrees off its bone, so it is rotated onto the bone"
  },
  "placed": {
   "scale": 0.20049,
@@ -55,6 +56,14 @@
    334,
    680
   ]
+ },
+ "pieces_in_draw": {
+  "blobs": 1,
+  "comparable_pieces": 1,
+  "sizes_px": [
+   259867
+  ],
+  "note": "a piece counts when it is at least 5% of the largest blob's area"
  },
  "placed_box_px": [
   444,

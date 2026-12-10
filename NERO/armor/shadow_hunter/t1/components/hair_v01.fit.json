@@ -43,30 +43,43 @@
   ],
   "proximal_end_chosen": "the end higher in the image",
   "proximal_end_px": [
-   55.5,
-   14.0
+   76.1,
+   130.5
   ],
-  "off_axis_px": 0.0
+  "off_axis_px": -442.6,
+  "rotation_rule": "the piece's long axis is 5.1 degrees off its bone, so it is rotated onto the bone"
  },
  "placed": {
   "scale": 0.10695,
   "rotation_deg": 5.07,
   "translation_px": [
-   456,
-   174
+   436,
+   57
   ]
  },
+ "pieces_in_draw": {
+  "blobs": 5,
+  "comparable_pieces": 1,
+  "sizes_px": [
+   628275,
+   1,
+   1,
+   1,
+   1
+  ],
+  "note": "a piece counts when it is at least 5% of the largest blob's area"
+ },
  "placed_box_px": [
-  476,
-  187,
-  578,
-  306
+  456,
+  70,
+  558,
+  189
  ],
  "margins_px": {
-  "left": 476,
-  "top": 187,
-  "right": 445,
-  "bottom": 717
+  "left": 456,
+  "top": 70,
+  "right": 465,
+  "bottom": 834
  },
  "touches_edge": false,
  "margin_ok": true,
