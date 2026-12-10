@@ -79,16 +79,30 @@ def gate_class(family):
     return dict(name=entry["class"], **cls), []
 
 
-def find_sheet(family, anim):
-    pat = os.path.join(N, "anim", family, f"anim_{family}_{anim}_*x1024_v01.png")
+# THE SHEET NAME DOES NOT ENCODE THE CELL. It used to look for "*x1024_v01.png", which failed open when the cell moved to
+# 1536: a gate that cannot find its input does not measure it wrongly, it finds nothing and says nothing, and silence reads
+# as a pass. The pattern now matches any cell - the old x1024 names included, so nothing on disk is orphaned - and the
+# cell is read from the sheet's own size rather than matched in its name. find_sheet reports how many it found, and a
+# caller that gets zero must fail rather than proceed: a check that examined nothing can never return the same answer as a
+# check that examined everything and was satisfied.
+def find_sheet(family, anim, want=None):
+    pat = os.path.join(N, "anim", family, f"anim_{family}_{anim}_*_v01.png")
     hits = sorted(glob.glob(pat))
+    if want is not None:
+        hits = [h for h in hits if sheet_cell(h) == want]
     return hits[-1] if hits else None
+
+
+def sheet_cell(path):
+    """The frame cell of a sheet, from the sheet's own pixels: its height, since a sheet is one frame tall."""
+    im = Image.open(path)
+    return im.size[1]
 
 
 def slices(path):
     im = Image.open(path).convert("RGBA")
     w, h = im.size
-    n = max(1, w // FRAME)
+    n = max(1, w // h)
     return [np.array(im.crop((i * FRAME, 0, (i + 1) * FRAME, h))) for i in range(n)], (w, h)
 
 

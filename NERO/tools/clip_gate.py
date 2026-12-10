@@ -26,16 +26,25 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figure_box as fb
 from PIL import Image
 
-FRAME = 1024
+# The cell is not a constant here either: a sheet is one frame tall, so its height is the frame size and its width is a
+# whole number of frames. FRAME = 1024 would have sliced a 1536 sheet into 1.5 frames and measured the seam.
+FRAME = None
 EDGE_MARGIN = 2
+
+
+def frame_px(im):
+    return im.size[1]
 
 
 def cells_clipping(path, margin=EDGE_MARGIN):
     im = Image.open(path).convert("RGBA")
-    n = im.size[0] // FRAME
+    frame = frame_px(im)
+    n = im.size[0] // frame
+    if n < 1:
+        raise SystemExit("clip_gate: %s is %dx%d, which is not a whole number of frames" % (path, im.size[0], im.size[1]))
     out = []
     for i in range(n):
-        b = fb.boxes(im.crop((i * FRAME, 0, (i + 1) * FRAME, im.size[1])))["content"]
+        b = fb.boxes(im.crop((i * frame, 0, (i + 1) * frame, im.size[1])))["content"]
         if not b:
             out.append((i + 1, "empty"))
             continue
@@ -43,7 +52,7 @@ def cells_clipping(path, margin=EDGE_MARGIN):
         edges = []
         if x0 <= margin:
             edges.append("left")
-        if x1 >= FRAME - 1 - margin:
+        if x1 >= frame - 1 - margin:
             edges.append("right")
         if y0 <= margin:
             edges.append("top")
