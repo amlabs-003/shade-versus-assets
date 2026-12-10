@@ -1,0 +1,55 @@
+{
+ "record_fields": [
+  "status",
+  "measured",
+  "reason",
+  "showcase_status",
+  "measured_note",
+  "state",
+  "do_not_measure"
+ ],
+ "non_record_keys_per_manifest": {
+  "armor_manifest.json": [
+   "note",
+   "path",
+   "present",
+   "slot"
+  ],
+  "asset_manifest.json": [
+   "category",
+   "description",
+   "expected_height",
+   "expected_width",
+   "family",
+   "form",
+   "frame_count",
+   "id",
+   "kind",
+   "path",
+   "tier"
+  ],
+  "weapon_manifest.json": [
+   "align",
+   "anchor",
+   "animation",
+   "blend",
+   "canvas",
+   "expected_height",
+   "expected_width",
+   "frames",
+   "grip_anchor_px",
+   "grip_anchor_status",
+   "id",
+   "identity_check",
+   "identity_parts",
+   "kind",
+   "path",
+   "summary",
+   "superseded_by",
+   "superseded_record",
+   "tier",
+   "z"
+  ]
+ },
+ "rule": "every key listed here is on a node that carries a path and is NOT a record field, so it is either declared in a tool or inferred from the tree. A new key is the moment to say which. An inferred field must move into RECORD_FIELDS or become a declaration"
+}
