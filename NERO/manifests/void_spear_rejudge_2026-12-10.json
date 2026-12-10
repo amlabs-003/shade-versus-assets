@@ -1,0 +1,1071 @@
+{
+ "_what": "the thirteen delivered void_spear sheets re-run through hand_locator after the map-back fix (5364c0f8), answering which of the 2026-12-10 judging pass's findings survive",
+ "date": "2026-12-10",
+ "instrument": "NERO/tools/hand_locator.weapon_component on each 1024 cell, first cell of each row and every cell measured",
+ "note": "this scratch pass keys rows by the first token of the animation name, so ATTACK_1 and ATTACK_2 are one entry; twelve entries for thirteen rows. Re-run with full keys before any per-row table is published.",
+ "measure": "mask px, the mask's share lying on the frame's own ink (alpha >= 24), and the mask's bounding box",
+ "rows": {
+  "ATTACK": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 27324,
+     "on_ink": 1.0,
+     "rows": [
+      80,
+      604
+     ],
+     "cols": [
+      31,
+      991
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 7982,
+     "on_ink": 1.0,
+     "rows": [
+      319,
+      544
+     ],
+     "cols": [
+      61,
+      926
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 22019,
+     "on_ink": 1.0,
+     "rows": [
+      254,
+      596
+     ],
+     "cols": [
+      73,
+      947
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 18159,
+     "on_ink": 1.0,
+     "rows": [
+      287,
+      517
+     ],
+     "cols": [
+      417,
+      933
+     ]
+    },
+    {
+     "cell": 5,
+     "px": 10582,
+     "on_ink": 1.0,
+     "rows": [
+      205,
+      613
+     ],
+     "cols": [
+      80,
+      974
+     ]
+    },
+    {
+     "cell": 6,
+     "px": 9934,
+     "on_ink": 1.0,
+     "rows": [
+      174,
+      675
+     ],
+     "cols": [
+      60,
+      928
+     ]
+    }
+   ],
+   "median_px": 14370,
+   "median_extent_px": 871,
+   "extent_range_px": [
+    516,
+    960
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "BLOCK": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 18655,
+     "on_ink": 1.0,
+     "rows": [
+      30,
+      522
+     ],
+     "cols": [
+      535,
+      809
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 16289,
+     "on_ink": 1.0,
+     "rows": [
+      48,
+      789
+     ],
+     "cols": [
+      274,
+      790
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 20051,
+     "on_ink": 1.0,
+     "rows": [
+      45,
+      754
+     ],
+     "cols": [
+      408,
+      825
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 16828,
+     "on_ink": 1.0,
+     "rows": [
+      50,
+      962
+     ],
+     "cols": [
+      234,
+      789
+     ]
+    }
+   ],
+   "median_px": 17741,
+   "median_extent_px": 725,
+   "extent_range_px": [
+    492,
+    912
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "DEATH": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 17645,
+     "on_ink": 1.0,
+     "rows": [
+      32,
+      779
+     ],
+     "cols": [
+      495,
+      759
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 20842,
+     "on_ink": 1.0,
+     "rows": [
+      45,
+      966
+     ],
+     "cols": [
+      287,
+      826
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 22625,
+     "on_ink": 1.0,
+     "rows": [
+      24,
+      647
+     ],
+     "cols": [
+      598,
+      823
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 19507,
+     "on_ink": 1.0,
+     "rows": [
+      51,
+      597
+     ],
+     "cols": [
+      611,
+      762
+     ]
+    },
+    {
+     "cell": 5,
+     "px": 24947,
+     "on_ink": 1.0,
+     "rows": [
+      44,
+      967
+     ],
+     "cols": [
+      610,
+      807
+     ]
+    },
+    {
+     "cell": 6,
+     "px": 35336,
+     "on_ink": 1.0,
+     "rows": [
+      37,
+      959
+     ],
+     "cols": [
+      607,
+      911
+     ]
+    }
+   ],
+   "median_px": 21733,
+   "median_extent_px": 834,
+   "extent_range_px": [
+    546,
+    923
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "FALL": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 17640,
+     "on_ink": 1.0,
+     "rows": [
+      34,
+      714
+     ],
+     "cols": [
+      504,
+      779
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 19795,
+     "on_ink": 1.0,
+     "rows": [
+      32,
+      481
+     ],
+     "cols": [
+      535,
+      810
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 21327,
+     "on_ink": 1.0,
+     "rows": [
+      35,
+      759
+     ],
+     "cols": [
+      413,
+      840
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 20811,
+     "on_ink": 1.0,
+     "rows": [
+      33,
+      546
+     ],
+     "cols": [
+      578,
+      802
+     ]
+    }
+   ],
+   "median_px": 20303,
+   "median_extent_px": 596,
+   "extent_range_px": [
+    449,
+    724
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "GET": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 21848,
+     "on_ink": 1.0,
+     "rows": [
+      54,
+      618
+     ],
+     "cols": [
+      676,
+      839
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 12729,
+     "on_ink": 1.0,
+     "rows": [
+      38,
+      949
+     ],
+     "cols": [
+      698,
+      769
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 24586,
+     "on_ink": 1.0,
+     "rows": [
+      44,
+      967
+     ],
+     "cols": [
+      556,
+      853
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 17095,
+     "on_ink": 1.0,
+     "rows": [
+      67,
+      522
+     ],
+     "cols": [
+      526,
+      774
+     ]
+    },
+    {
+     "cell": 5,
+     "px": 19181,
+     "on_ink": 1.0,
+     "rows": [
+      75,
+      967
+     ],
+     "cols": [
+      293,
+      773
+     ]
+    }
+   ],
+   "median_px": 19181,
+   "median_extent_px": 892,
+   "extent_range_px": [
+    455,
+    923
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "HIT": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 17657,
+     "on_ink": 1.0,
+     "rows": [
+      30,
+      440
+     ],
+     "cols": [
+      513,
+      777
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 29551,
+     "on_ink": 1.0,
+     "rows": [
+      51,
+      710
+     ],
+     "cols": [
+      269,
+      830
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 27397,
+     "on_ink": 1.0,
+     "rows": [
+      37,
+      853
+     ],
+     "cols": [
+      431,
+      816
+     ]
+    }
+   ],
+   "median_px": 27397,
+   "median_extent_px": 659,
+   "extent_range_px": [
+    410,
+    816
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "IDLE": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 7411,
+     "on_ink": 1.0,
+     "rows": [
+      316,
+      756
+     ],
+     "cols": [
+      233,
+      532
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 7190,
+     "on_ink": 1.0,
+     "rows": [
+      317,
+      751
+     ],
+     "cols": [
+      233,
+      526
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 18400,
+     "on_ink": 1.0,
+     "rows": [
+      82,
+      756
+     ],
+     "cols": [
+      281,
+      791
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 19385,
+     "on_ink": 1.0,
+     "rows": [
+      71,
+      758
+     ],
+     "cols": [
+      269,
+      790
+     ]
+    },
+    {
+     "cell": 5,
+     "px": 18602,
+     "on_ink": 1.0,
+     "rows": [
+      78,
+      757
+     ],
+     "cols": [
+      273,
+      791
+     ]
+    },
+    {
+     "cell": 6,
+     "px": 18416,
+     "on_ink": 1.0,
+     "rows": [
+      70,
+      760
+     ],
+     "cols": [
+      273,
+      791
+     ]
+    }
+   ],
+   "median_px": 18408,
+   "median_extent_px": 676,
+   "extent_range_px": [
+    434,
+    690
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "JUMP": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 31275,
+     "on_ink": 1.0,
+     "rows": [
+      40,
+      924
+     ],
+     "cols": [
+      553,
+      839
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 17130,
+     "on_ink": 1.0,
+     "rows": [
+      26,
+      454
+     ],
+     "cols": [
+      565,
+      832
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 23218,
+     "on_ink": 1.0,
+     "rows": [
+      20,
+      450
+     ],
+     "cols": [
+      540,
+      802
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 18695,
+     "on_ink": 1.0,
+     "rows": [
+      21,
+      721
+     ],
+     "cols": [
+      350,
+      806
+     ]
+    },
+    {
+     "cell": 5,
+     "px": 16803,
+     "on_ink": 1.0,
+     "rows": [
+      28,
+      761
+     ],
+     "cols": [
+      325,
+      830
+     ]
+    },
+    {
+     "cell": 6,
+     "px": 26535,
+     "on_ink": 1.0,
+     "rows": [
+      27,
+      855
+     ],
+     "cols": [
+      453,
+      819
+     ]
+    }
+   ],
+   "median_px": 20956,
+   "median_extent_px": 716,
+   "extent_range_px": [
+    428,
+    884
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "RUN": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 24187,
+     "on_ink": 1.0,
+     "rows": [
+      46,
+      736
+     ],
+     "cols": [
+      417,
+      965
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 25425,
+     "on_ink": 1.0,
+     "rows": [
+      24,
+      728
+     ],
+     "cols": [
+      372,
+      961
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 21291,
+     "on_ink": 1.0,
+     "rows": [
+      41,
+      495
+     ],
+     "cols": [
+      553,
+      964
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 21607,
+     "on_ink": 1.0,
+     "rows": [
+      21,
+      691
+     ],
+     "cols": [
+      442,
+      968
+     ]
+    },
+    {
+     "cell": 5,
+     "px": 20417,
+     "on_ink": 1.0,
+     "rows": [
+      28,
+      793
+     ],
+     "cols": [
+      370,
+      963
+     ]
+    },
+    {
+     "cell": 6,
+     "px": 19323,
+     "on_ink": 1.0,
+     "rows": [
+      27,
+      322
+     ],
+     "cols": [
+      714,
+      972
+     ]
+    },
+    {
+     "cell": 7,
+     "px": 25179,
+     "on_ink": 1.0,
+     "rows": [
+      56,
+      968
+     ],
+     "cols": [
+      164,
+      991
+     ]
+    },
+    {
+     "cell": 8,
+     "px": 20761,
+     "on_ink": 1.0,
+     "rows": [
+      41,
+      434
+     ],
+     "cols": [
+      539,
+      949
+     ]
+    }
+   ],
+   "median_px": 21449,
+   "median_extent_px": 680,
+   "extent_range_px": [
+    295,
+    912
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "SPECIAL": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 21751,
+     "on_ink": 1.0,
+     "rows": [
+      93,
+      376
+     ],
+     "cols": [
+      542,
+      965
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 21848,
+     "on_ink": 1.0,
+     "rows": [
+      68,
+      512
+     ],
+     "cols": [
+      189,
+      985
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 21399,
+     "on_ink": 1.0,
+     "rows": [
+      59,
+      340
+     ],
+     "cols": [
+      598,
+      977
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 21498,
+     "on_ink": 1.0,
+     "rows": [
+      301,
+      609
+     ],
+     "cols": [
+      90,
+      933
+     ]
+    },
+    {
+     "cell": 5,
+     "px": 17661,
+     "on_ink": 1.0,
+     "rows": [
+      228,
+      399
+     ],
+     "cols": [
+      638,
+      965
+     ]
+    },
+    {
+     "cell": 6,
+     "px": 26134,
+     "on_ink": 1.0,
+     "rows": [
+      250,
+      595
+     ],
+     "cols": [
+      65,
+      956
+     ]
+    },
+    {
+     "cell": 7,
+     "px": 21217,
+     "on_ink": 1.0,
+     "rows": [
+      188,
+      487
+     ],
+     "cols": [
+      479,
+      986
+     ]
+    },
+    {
+     "cell": 8,
+     "px": 18911,
+     "on_ink": 1.0,
+     "rows": [
+      318,
+      629
+     ],
+     "cols": [
+      110,
+      910
+     ]
+    },
+    {
+     "cell": 9,
+     "px": 25602,
+     "on_ink": 1.0,
+     "rows": [
+      231,
+      627
+     ],
+     "cols": [
+      58,
+      964
+     ]
+    },
+    {
+     "cell": 10,
+     "px": 19284,
+     "on_ink": 1.0,
+     "rows": [
+      139,
+      645
+     ],
+     "cols": [
+      261,
+      971
+     ]
+    }
+   ],
+   "median_px": 21448,
+   "median_extent_px": 753,
+   "extent_range_px": [
+    327,
+    906
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "VICTORY": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 5638,
+     "on_ink": 1.0,
+     "rows": [
+      167,
+      788
+     ],
+     "cols": [
+      215,
+      670
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 18040,
+     "on_ink": 1.0,
+     "rows": [
+      27,
+      792
+     ],
+     "cols": [
+      264,
+      820
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 18167,
+     "on_ink": 1.0,
+     "rows": [
+      29,
+      412
+     ],
+     "cols": [
+      494,
+      838
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 18679,
+     "on_ink": 1.0,
+     "rows": [
+      26,
+      374
+     ],
+     "cols": [
+      542,
+      794
+     ]
+    },
+    {
+     "cell": 5,
+     "px": 21813,
+     "on_ink": 1.0,
+     "rows": [
+      22,
+      729
+     ],
+     "cols": [
+      264,
+      870
+     ]
+    },
+    {
+     "cell": 6,
+     "px": 6777,
+     "on_ink": 1.0,
+     "rows": [
+      125,
+      731
+     ],
+     "cols": [
+      174,
+      689
+     ]
+    }
+   ],
+   "median_px": 18103,
+   "median_extent_px": 613,
+   "extent_range_px": [
+    348,
+    765
+   ],
+   "min_on_ink_share": 1.0
+  },
+  "WALK": {
+   "cells": [
+    {
+     "cell": 1,
+     "px": 16927,
+     "on_ink": 1.0,
+     "rows": [
+      41,
+      941
+     ],
+     "cols": [
+      349,
+      790
+     ]
+    },
+    {
+     "cell": 2,
+     "px": 19856,
+     "on_ink": 1.0,
+     "rows": [
+      68,
+      961
+     ],
+     "cols": [
+      346,
+      836
+     ]
+    },
+    {
+     "cell": 3,
+     "px": 20125,
+     "on_ink": 1.0,
+     "rows": [
+      31,
+      769
+     ],
+     "cols": [
+      224,
+      800
+     ]
+    },
+    {
+     "cell": 4,
+     "px": 20825,
+     "on_ink": 1.0,
+     "rows": [
+      52,
+      810
+     ],
+     "cols": [
+      273,
+      824
+     ]
+    },
+    {
+     "cell": 5,
+     "px": 18752,
+     "on_ink": 1.0,
+     "rows": [
+      43,
+      490
+     ],
+     "cols": [
+      522,
+      810
+     ]
+    },
+    {
+     "cell": 6,
+     "px": 15984,
+     "on_ink": 1.0,
+     "rows": [
+      40,
+      336
+     ],
+     "cols": [
+      595,
+      803
+     ]
+    },
+    {
+     "cell": 7,
+     "px": 17625,
+     "on_ink": 1.0,
+     "rows": [
+      60,
+      787
+     ],
+     "cols": [
+      308,
+      792
+     ]
+    }
+   ],
+   "median_px": 18752,
+   "median_extent_px": 738,
+   "extent_range_px": [
+    296,
+    900
+   ],
+   "min_on_ink_share": 1.0
+  }
+ },
+ "findings": {
+  "on_ink": "every measured cell's mask lies wholly on the artwork's ink, minimum share 1.00, where the multiplying map put it beside the weapon at 1.4 to 3.0 percent. The pass's centroid and area verdicts were taken on the displaced mask, so none of them is evidence of anything.",
+  "idle_vs_death": "the pass reported the spear at about 140 px in IDLE against about 270 px in DEATH, a factor of 1.9. Through the corrected finder the row medians are 676 px and 834 px, a factor of 1.23. The 1.9 does not survive.",
+  "row_spread": "the row medians run 596 px to 892 px, a factor of 1.50, and that is a real spread to look at rather than an artefact: it is not a pass or fail, because extent cannot gate (a spear pointing at the camera is genuinely shorter).",
+  "within_row": "the within-row spread is large, for example 295 to 912 px on RUN, which is pose and foreshortening, and is the reason the extent is a report.",
+  "not_claimed": "no row is passed or failed here. This record replaces the pass's numbers with measured ones and leaves the verdict to the judging lane."
+ }
+}
