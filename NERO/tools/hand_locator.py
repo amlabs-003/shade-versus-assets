@@ -67,11 +67,20 @@ def figure_mask(a):
 
 
 def profile(fig, D, p, u, t0, t1, step=2):
+    """Thickness along the rod line, or -1 off the frame.
+
+    The bound is the array it was handed, not the module constant. It used to be N=1024, which is right for a
+    canonical cell and wrong for every other frame: soul_reaper's master is 760 px wide and war_hammer's 854, so
+    a rod line that ran past the real edge indexed outside the array and raised IndexError instead of returning
+    -1 and letting the caller refuse. A constant that describes one canvas cannot police a function that takes
+    any canvas.
+    """
+    h, w = D.shape
     out = []
     for t in range(int(t0), int(t1), step):
         q = p + t * u
         x, y = int(round(q[0])), int(round(q[1]))
-        v = float(D[y, x]) if (0 <= y < N and 0 <= x < N) else -1.0
+        v = float(D[y, x]) if (0 <= y < h and 0 <= x < w) else -1.0
         out.append((t, v))
     return out
 
@@ -126,8 +135,24 @@ def fit_rod(fig, D, box, hc, seed=0):
 
 
 def anatomy(a, name=None, prefer="compact", anim="IDLE"):
-    """Rod, socket, grip and spans for one frame, or Refuse."""
-    fig = figure_mask(a)
+    """Rod, socket, grip and spans for one frame, or Refuse.
+
+    The contract is refusal, not exception. Anything the instrument cannot read comes back as a Refuse with a
+    code, because a caller that has to catch IndexError is a caller that will one day catch it in the wrong
+    place and record a crash as a measurement.
+    """
+    try:
+        fig = figure_mask(a)
+    except Exception as exc:                                    # noqa: BLE001 - a refusal, by contract
+        raise Refuse(name, [0, 0, 0, 0], "frame_not_readable",
+                     "the frame could not be read as an image: %s: %s" % (type(exc).__name__, exc))
+    if getattr(fig, "ndim", 0) != 2 or min(fig.shape) < 64:
+        raise Refuse(name, [0, 0, 0, 0], "frame_not_readable",
+                     "the frame is %r, which is not a readable 2D frame"
+                     % (getattr(fig, "shape", type(fig).__name__),))
+    if not fig.any():
+        raise Refuse(name, [0, 0, fig.shape[1], fig.shape[0]], "no_figure",
+                     "the frame carries no ink at or above alpha %d" % ALPHA_MIN)
     # one length scale for the whole finder, so every tolerance below is a fraction of the figure
     D = ndi.distance_transform_edt(fig)
     # figure_head, not head_box. head_box is fixed-cell (BODY_X 512, BASELINE 968 in a 1024 cell), so
@@ -135,7 +160,14 @@ def anatomy(a, name=None, prefer="compact", anim="IDLE"):
     # the frame it is given and is therefore space-free. Two head finders was one too many, and the one
     # that stays is the one that cannot be handed the wrong space.
     import figure_head as FH
-    raw = FH.find(a)
+    try:
+        raw = FH.find(a)
+    except Exception as exc:                                    # noqa: BLE001 - a refusal, by contract
+        # figure_head raises rather than refuses on a frame it cannot parse, and it is handed whole sheets
+        # as well as single frames: on a 6x1024 strip it dies with UnboundLocalError on an unset crown. The
+        # caller cannot tell that from a measurement, so it becomes a refusal here.
+        raise Refuse(name, [0, 0, 0, 0], "frame_not_readable",
+                     "figure_head.find raised %s: %s" % (type(exc).__name__, exc))
     box = raw.get("box")
     if box is None:
         raise Refuse(name, [0, 0, 0, 0], "no_head_box", "figure_head.find refused: %s" % (raw.get("reasons"),))
