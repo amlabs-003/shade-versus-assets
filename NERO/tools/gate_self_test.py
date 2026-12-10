@@ -268,6 +268,14 @@ def main():
     cases.append(("weapon_gate", "a row whose provenance names no sprite", "says it is not checked, not frame 1",
                   ref2.get("expected") is None and bool(ref2.get("note")), (ref2.get("note") or "")[:40]))
 
+    # both row name forms are found, and the rebuilt one (no cell in the name) is the live one
+    found_idle = WG.find_sheet("shadow_blade", "IDLE")
+    cases.append(("weapon_gate", "a rebuilt row named row_<ANIM>.png beside a pre-rebuild row", "the rebuilt row is used",
+                  os.path.basename(found_idle) == "row_IDLE.png", os.path.basename(found_idle)))
+    found_block = WG.find_sheet("shadow_blade", "BLOCK")
+    cases.append(("weapon_gate", "a row with only the pre-rebuild form", "it is found and used",
+                  os.path.basename(found_block).startswith("row_BLOCK"), os.path.basename(found_block)))
+
     # a record that does not hold its own weapon is never returned by find_sheet
     q = WG.quarantined(sorted(glob.glob(os.path.join(N, "anim", "shadow_blade", "anim_shadow_blade_ATTACK_1_*x1024_v01.png"))))
     cases.append(("weapon_gate", "a record the audit says is not this weapon", "never returned",

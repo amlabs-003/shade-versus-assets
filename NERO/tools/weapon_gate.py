@@ -140,7 +140,13 @@ def find_sheet(family, anim, want=None):
     measuring the record after a rebuild would report yesterday's drawing as today's. So the rows directory is searched
     first, any tier, and which one was used is returned with the path for the caller to report.
     """
-    built = quarantined(sorted(glob.glob(os.path.join(N, "weapons", family, "*", "rows", "row_%s_*.png" % anim))))
+    # Both forms are live in the tree: the pre-rebuild build carries its cell in the name (row_<ANIM>_<n>x1536.png) and
+    # the rebuilt row carries none (row_<ANIM>.png). A pattern for either form alone silently skips the other, and the
+    # form that arrived last is the rebuilt one, so matching only the first would have reported the old build as current.
+    rows_dir = os.path.join(N, "weapons", family, "*", "rows")
+    built = sorted(glob.glob(os.path.join(rows_dir, "row_%s.png" % anim))
+                   + glob.glob(os.path.join(rows_dir, "row_%s_*.png" % anim)))
+    built = quarantined(built)
     if want is not None:
         built = [h for h in built if sheet_cell(h) == want]
     if built:
