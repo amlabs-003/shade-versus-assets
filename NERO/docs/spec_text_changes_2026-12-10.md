@@ -137,3 +137,52 @@ with:
 In the TIER line, delete "restrained red motes at the edge, " entirely. Nothing replaces it. Main's words: no
 dots at all, not even faint ones, because the test is whether the arc looks like something the weapon did or
 like a line drawn behind it, and a dusting of dots reads as neither.
+
+## 5. The five NERO form prompts: the breakdown sheet and the word "labelled", 2026-12-10 03:30
+
+Two changes, both ruled by main at 03:29, neither drawn yet. Foundation owns the builders; this section is
+the exact wording, not an edit to any generated file.
+
+### Change 1. The second image comes out of the form prompt
+
+Every form prompt (`NERO/prompts/forms/base.txt`, `base_side.txt`, `awakened.txt`, `elite.txt`,
+`ascended.txt`, `eclipse.txt`) ends with a paragraph asking for a second image in the same request:
+
+    Second image in the same request: a breakdown sheet of the same form, showing the layers separated
+    and labelled by position only (no text in the image): base body, head in shadow, hair mass, chest
+    plate, pauldrons, arms, gauntlets, waist wrap, skirt, legs, shins, boots. The breakdown
+    exists to prove the layers are modular, so no layer may be fused into another.
+
+Delete that whole paragraph. The image route returns one image per creation, so the sentence cannot be
+honoured as written and a draw made from it half-satisfies it without saying which half. If layer breakdowns
+are wanted they are their own prompt and their own draw, which is a spend main puts to the user, not something
+folded into an existing prompt.
+
+### Change 2. The parts are in a fixed order, and the order lives in the manifest
+
+The same paragraph is the only place the word "labelled" appears, and it contradicts itself: "labelled by
+position only (no text in the image)". Main's ruling is that no text in the image wins, and position labels
+belong where a machine reads them rather than where a viewer is distracted by them. So where the layer order
+is still wanted, the wording is:
+
+    The layers are arranged in a fixed order, recorded in the manifest and not written on the image.
+
+and the word "label" does not appear. Do not carry "labelled" into any replacement sentence: a replacement
+that keeps the word keeps the contradiction available.
+
+### Also recorded here, because it decides how the five are judged when they are drawn
+
+The brief calls them forms and the prompts call them a progression: every form carries a "Progression for this
+form" line, an "Energy" line and a "Silhouette delta against the base form" line, and the deltas differ at
+every rung (base baseline; awakened one extra pauldron plate; elite broader shoulders and a two-layer skirt;
+ascended a taller collar and a longer skirt panel; eclipse an eclipse ring behind the shoulders). Main ruled at
+03:29 that R7 applies to them at 6% for that reason: they are one ladder in the pictures whether or not the
+manifest calls them tiers. The order is base first, judged on its own against the canonical reference, then
+each of the other four against the form below it. The manifest must say both words - the brief's "forms" and
+the text's "progression" - so nobody later reads tiers into a brief that never asked for them.
+
+Gold is not a conflict and is not to be escalated as one. The form's gold fracture lines are the character's own
+energy showing through the bare body; the armour families carry their own light, and the armour's surface is what
+shows when it is on. The armour prompt's ban on gold is what stops the armoured state carrying two identities at
+once. The one open taste question, for the user and not for tonight: whether a trace of gold should survive at
+the armour's joints where the body shows through.
