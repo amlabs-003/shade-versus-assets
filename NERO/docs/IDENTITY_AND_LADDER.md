@@ -53,6 +53,43 @@ crest, the hilt rod, the diamond at the fuller's end and the cross-shaped burst 
 red leaves the burst, and the glow leaves the fissures; both arrive at tier 2. Tier 1 is matte dark steel with
 plain iron fittings, the fissures as dark cracks and the burst as a dark cut.
 
+## The check a pair passes before it is delivered
+
+Written 2026-12-10 after twin_fangs tier 2 and tier 3 went to the user and came back with "there is no difference
+between tier 2 and tier 3". Every light measure had stepped upward - mean luminance 148.4 to 158.5, red-hot
+fraction 0.7188 to 0.7313, bright fraction 0.4472 to 0.5022 - and the picture had not changed, because the only
+thing that moved was the guard and the hilt, which is a small part of the frame. The fractions were right and the
+delivery was still wrong.
+
+So a pair gets one more check, and it is the one a person does with their eyes:
+
+**Cover the small parts and ask whether the outline changed.** If the two silhouettes are the same shape, the
+ladder is not readable at arm's length no matter what the fractions say. Differing is the cheap half; a tier must
+also read as an increase, and the increase has to be in something large enough to see.
+
+`NERO/tools/silhouette_step.py` is the instrument for the half of it that can be measured, run on the delivered
+files at 1:1, lower tier first:
+
+| what it prints | what it means |
+| --- | --- |
+| envelope, long axis, px and % | whether the outline grew along the weapon's own length, which is the direction a tier reaches when it is sent past the tips |
+| light outside, share and px | how much of the upper tier's bright ink lies more than 3 px outside the lower tier's ink. A tier lit entirely inside the weapon reads near zero here however bright it is |
+| shape residual after registration | the ink that disagrees once the two ink boxes coincide. Secondary: it is noisy across two separate generations, because every flame tongue is redrawn |
+
+The envelope is reported, not judged. A tier that lights only the fissures inside the blade is supposed to leave
+the envelope where it is; a tier whose own sentence says the light leaves the weapon is not. State which kind of
+tier it is before reading the number.
+
+Two known answers, so the instrument can be checked rather than trusted:
+
+| pair | envelope, long axis | light outside | what the user or the lane said |
+| --- | --- | --- | --- |
+| twin_fangs t2 v04 to t3 v06 | 975 to 974 px, -1 px | 0.0957 | the user: no difference between the two tiers. The change is inside the guard and hilt, and the envelope says so |
+| shadow_blade t2 v04 to t3 v04 | 976 to 968 px, -8 px | 0.0120 | the lane: no light off the weapon, t3 fails the boundary test. The instrument agrees on both counts |
+
+The second row is the one that matters most: the instrument finds the failure the lane already found by eye, on a
+pair that was never delivered, which is the only way to know the number is reading the thing it claims to read.
+
 ## What this does not decide
 
 It does not decide what a part is made of at a tier where the brief names no material, and it does not decide
