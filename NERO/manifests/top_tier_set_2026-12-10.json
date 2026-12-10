@@ -1,0 +1,129 @@
+{
+ "kind": "top_tier_set",
+ "date": "2026-12-10",
+ "rule": "main's third form: at the top tier a LARGE part of the picture changes, readable without comparing details",
+ "drawn": "five families in one pass from their t3 stamps; void_spear held, clipped at the top of the frame on two consecutive draws",
+ "tiers": [
+  {
+   "family": "soul_reaper",
+   "file": "NERO/weapons/soul_reaper/t3/weapon_soul_reaper_t3_sprite_v02.png",
+   "prompt_stamp": "92be3cb59b54",
+   "identity_parts_counted": 8,
+   "blade_share": {
+    "axis": "vertical",
+    "weapon_length_px": 975,
+    "blade_length_px": 81,
+    "blade_share_of_height": 0.0831,
+    "brightness_ref": 99.2,
+    "brightness_at_boundary": 78.7,
+    "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+    "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+   },
+   "delivered_canvas": [
+    1024,
+    1024
+   ],
+   "margin_px": 24,
+   "lit_share_percent": 5.33
+  },
+  {
+   "family": "war_hammer",
+   "file": "NERO/weapons/war_hammer/t3/weapon_war_hammer_t3_sprite_v02.png",
+   "prompt_stamp": "c43fafa6dd4f",
+   "identity_parts_counted": 9,
+   "blade_share": {
+    "axis": "vertical",
+    "weapon_length_px": 974,
+    "blade_length_px": 81,
+    "blade_share_of_height": 0.0832,
+    "brightness_ref": 109.6,
+    "brightness_at_boundary": 84.6,
+    "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+    "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+   },
+   "delivered_canvas": [
+    1024,
+    1024
+   ],
+   "margin_px": 24,
+   "lit_share_percent": 5.3282
+  },
+  {
+   "family": "doom_axe",
+   "file": "NERO/weapons/doom_axe/t3/weapon_doom_axe_t3_sprite_v02.png",
+   "prompt_stamp": "647d96391b15",
+   "identity_parts_counted": 10,
+   "blade_share": {
+    "axis": "vertical",
+    "weapon_length_px": 976,
+    "blade_length_px": 159,
+    "blade_share_of_height": 0.1629,
+    "brightness_ref": 159.6,
+    "brightness_at_boundary": 124.6,
+    "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+    "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+   },
+   "delivered_canvas": [
+    1024,
+    1024
+   ],
+   "margin_px": 24,
+   "lit_share_percent": 28.3399
+  },
+  {
+   "family": "war_claws",
+   "file": "NERO/weapons/war_claws/t3/weapon_war_claws_t3_sprite_v02.png",
+   "prompt_stamp": "dc2eb1702b4a",
+   "identity_parts_counted": 8,
+   "blade_share": {
+    "axis": "vertical",
+    "weapon_length_px": 970,
+    "blade_length_px": 99,
+    "blade_share_of_height": 0.1021,
+    "brightness_ref": 121.2,
+    "brightness_at_boundary": 93.3,
+    "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+    "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+   },
+   "delivered_canvas": [
+    1024,
+    1024
+   ],
+   "margin_px": 24,
+   "lit_share_percent": 16.9547
+  },
+  {
+   "family": "twinblade",
+   "file": "NERO/weapons/twinblade/t3/weapon_twinblade_t3_sprite_v02.png",
+   "prompt_stamp": "31e942e36c36",
+   "identity_parts_counted": 7,
+   "blade_share": {
+    "axis": "vertical",
+    "weapon_length_px": 976,
+    "blade_length_px": 178,
+    "blade_share_of_height": 0.1824,
+    "brightness_ref": 117.1,
+    "brightness_at_boundary": 91.1,
+    "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+    "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+   },
+   "delivered_canvas": [
+    1024,
+    1024
+   ],
+   "margin_px": 24,
+   "lit_share_percent": 27.852
+  }
+ ],
+ "pair_check": {
+  "instrument": "silhouette_step.py, differing ink against a 0.20 bar",
+  "caveat": "on these five the number is 61 to 95 percent, which is not a reading of the change: the tier 2 files in the tree and these tier 3 draws are not in the same pose or scale, so the bounding-box registration cannot align them and most of the difference it counts is the redraw. The number gates a pair only when both tiers were drawn to the same framing, which shadow_blade's were. Judged by eye here, and the eye is what decided."
+ },
+ "notes": {
+  "soul_reaper": "the red arc is there and reads, and it carries a spray of red specks along its back edge that a reader could call floating sparkles, which the family block forbids; flagged, not hidden",
+  "twinblade": "the chain lights and the change is large; the light between the blades reads as a soft white haze rather than as light on the chain, worth a second look",
+  "war_hammer": "the four cap spikes carry tongues as ruled; they read white-hot with pink rather than red heat",
+  "war_claws": "four streaks each trailing its own claw, nothing between them, as ruled",
+  "doom_axe": "the flame off the arc is the change and it is unmistakable; all ten identity parts present"
+ }
+}
