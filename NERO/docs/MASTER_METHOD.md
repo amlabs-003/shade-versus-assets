@@ -90,6 +90,31 @@ shadow_blade tier 1 to tier 2 at 53.9%, and a coarse-cell version inverted it th
 drawings, so a pixelwise difference mostly measures "this was drawn again". The share of ink carrying light, read inside
 each frame and compared as a step, does reproduce them: twin_fangs 6.5 / 44.7 / 50.2 and shadow_blade 2.2 / 3.4 / 3.6.
 
+## A family with no light of its own is a decision, not an omission
+
+shadow_hunter's description carries no glow: its energy column is the character's rim light and nothing else. The ladder
+is therefore construction and splits, and its top tier changes the silhouette the strongest way available - a short torn
+cloak and full layered plate over the leather. Inventing a glow for it so that every family has one would be the gold
+line again: a sentence about the other four families applied to a set whose language does not carry it. It is declared
+as `light_from_tier = None` in `NERO/tools/armor_model.py` with the reason beside it, and the checker fails any family
+that declares no light and then grows one.
+
+## A tier that supersedes a part takes it out of the list as well as the sentence
+
+The armour tier lines replace parts: a raised gorget replaces a low collar, a tall spiked gorget replaces the raised one,
+layered shoulder plates rising into a rib cage replace the simple pauldrons. The required-parts list is what the drawing
+is checked against, so a superseded part left in the list tells the model to draw two collars, and it will draw both or
+pick one at random. `armor_model.parts_for_tier` applies the family's replacement map, and
+`NERO/tools/armor_ladder_check.py` fails a list that names the same part twice.
+
+## The earlier armour prompt build is superseded, and the divergence is named
+
+`NERO/tools/build_armor_prompts.py` carries motifs that are in no description of these families: silver skulls on
+iron_reaper with glowing green eyes and cold green flame, faceted amber gems on night_stalker, a glowing cyan wave crest
+with cyan lightning cracks on void_sovereign, and a gold thread on a matte cloth seam. They are recorded in
+`armor_model.SUPERSEDED` and in the armour stamp manifest as "present in the earlier prompt build, absent from his
+description, dropped", so that if he says he wanted them, the record says exactly what came out.
+
 ## A hue belongs to the part that carries it
 
 A white-hot core inside the family's own red flame is heat, not a second hue. A hue on a part that carries no light is a

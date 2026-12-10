@@ -1,7 +1,7 @@
 {
  "_what": "The weapon negatives run against the armour progression. Main's ruling: re-run it when the armour progression is rewritten.",
  "_instrument": "NERO/tools/armour_negative_check.py, the same reader the tier prompt builder uses: every negative read whole, matched on the objects and kinds it names, not on how it opens.",
- "weapon_negatives": 43,
+ "weapon_negatives": 46,
  "armour_families": 5,
  "families": {
   "shadow_hunter": {

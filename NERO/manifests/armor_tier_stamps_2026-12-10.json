@@ -1,0 +1,142 @@
+{
+ "_what": "The fifteen armour tier prompts, stamped, with the declarations each was built from.",
+ "_rule": "His description is the authority and the ladder never overrides it. Tier 2 is contained; the top tier changes a large part of the picture in a way that belongs to that armour. Colour is constant between tiers. The rim light is the character's, not a tier step. A family with no light of its own declares none.",
+ "_superseded": "Motifs present in the earlier prompt build and absent from his description of these families, dropped: silver skulls on the chest, belt and pauldrons; glowing green eyes; cold green flame; faceted amber diamond gems; a glowing cyan wave crest; cyan lightning cracks; gold thread on a matte cloth seam.",
+ "sets": [
+  {
+   "family": "shadow_hunter",
+   "tier": 1,
+   "stamp": "8ce19fb8914e",
+   "path": "NERO/prompts/armor_tiers/shadow_hunter_t1.txt",
+   "light_from_tier": null,
+   "hue": null,
+   "large_change_at_3": "the short torn cloak on one shoulder and full layered plate over the leather"
+  },
+  {
+   "family": "shadow_hunter",
+   "tier": 2,
+   "stamp": "9254035a1493",
+   "path": "NERO/prompts/armor_tiers/shadow_hunter_t2.txt",
+   "light_from_tier": null,
+   "hue": null,
+   "large_change_at_3": "the short torn cloak on one shoulder and full layered plate over the leather"
+  },
+  {
+   "family": "shadow_hunter",
+   "tier": 3,
+   "stamp": "65405d07779d",
+   "path": "NERO/prompts/armor_tiers/shadow_hunter_t3.txt",
+   "light_from_tier": null,
+   "hue": null,
+   "large_change_at_3": "the short torn cloak on one shoulder and full layered plate over the leather"
+  },
+  {
+   "family": "iron_reaper",
+   "tier": 1,
+   "stamp": "c4617baf61c0",
+   "path": "NERO/prompts/armor_tiers/iron_reaper_t1.txt",
+   "light_from_tier": 2,
+   "hue": "red",
+   "large_change_at_3": "layered shoulder plates rising into a rib cage, and the segmented plate skirt"
+  },
+  {
+   "family": "iron_reaper",
+   "tier": 2,
+   "stamp": "de39a12ecc7d",
+   "path": "NERO/prompts/armor_tiers/iron_reaper_t2.txt",
+   "light_from_tier": 2,
+   "hue": "red",
+   "large_change_at_3": "layered shoulder plates rising into a rib cage, and the segmented plate skirt"
+  },
+  {
+   "family": "iron_reaper",
+   "tier": 3,
+   "stamp": "deac0906d1b1",
+   "path": "NERO/prompts/armor_tiers/iron_reaper_t3.txt",
+   "light_from_tier": 2,
+   "hue": "red",
+   "large_change_at_3": "layered shoulder plates rising into a rib cage, and the segmented plate skirt"
+  },
+  {
+   "family": "night_stalker",
+   "tier": 1,
+   "stamp": "ead556d4038b",
+   "path": "NERO/prompts/armor_tiers/night_stalker_t1.txt",
+   "light_from_tier": 2,
+   "hue": "violet",
+   "large_change_at_3": "the long torn scarf from the collar and the plated points at the elbows and knees"
+  },
+  {
+   "family": "night_stalker",
+   "tier": 2,
+   "stamp": "26aa8c225d56",
+   "path": "NERO/prompts/armor_tiers/night_stalker_t2.txt",
+   "light_from_tier": 2,
+   "hue": "violet",
+   "large_change_at_3": "the long torn scarf from the collar and the plated points at the elbows and knees"
+  },
+  {
+   "family": "night_stalker",
+   "tier": 3,
+   "stamp": "cf6b5da4d193",
+   "path": "NERO/prompts/armor_tiers/night_stalker_t3.txt",
+   "light_from_tier": 2,
+   "hue": "violet",
+   "large_change_at_3": "the long torn scarf from the collar and the plated points at the elbows and knees"
+  },
+  {
+   "family": "infernal",
+   "tier": 1,
+   "stamp": "63e7dd0ac999",
+   "path": "NERO/prompts/armor_tiers/infernal_t1.txt",
+   "light_from_tier": 1,
+   "hue": "orange",
+   "large_change_at_3": "the ember lattice across the chest, both forearms and both shins"
+  },
+  {
+   "family": "infernal",
+   "tier": 2,
+   "stamp": "fabc166ab2ea",
+   "path": "NERO/prompts/armor_tiers/infernal_t2.txt",
+   "light_from_tier": 1,
+   "hue": "orange",
+   "large_change_at_3": "the ember lattice across the chest, both forearms and both shins"
+  },
+  {
+   "family": "infernal",
+   "tier": 3,
+   "stamp": "f0915b0c584f",
+   "path": "NERO/prompts/armor_tiers/infernal_t3.txt",
+   "light_from_tier": 1,
+   "hue": "orange",
+   "large_change_at_3": "the ember lattice across the chest, both forearms and both shins"
+  },
+  {
+   "family": "void_sovereign",
+   "tier": 1,
+   "stamp": "53ba90f3b56d",
+   "path": "NERO/prompts/armor_tiers/void_sovereign_t1.txt",
+   "light_from_tier": 2,
+   "hue": "violet",
+   "large_change_at_3": "the full eclipse ring behind the shoulders and the floating shard crown at the back"
+  },
+  {
+   "family": "void_sovereign",
+   "tier": 2,
+   "stamp": "e75655339543",
+   "path": "NERO/prompts/armor_tiers/void_sovereign_t2.txt",
+   "light_from_tier": 2,
+   "hue": "violet",
+   "large_change_at_3": "the full eclipse ring behind the shoulders and the floating shard crown at the back"
+  },
+  {
+   "family": "void_sovereign",
+   "tier": 3,
+   "stamp": "187621b8c193",
+   "path": "NERO/prompts/armor_tiers/void_sovereign_t3.txt",
+   "light_from_tier": 2,
+   "hue": "violet",
+   "large_change_at_3": "the full eclipse ring behind the shoulders and the floating shard crown at the back"
+  }
+ ]
+}
