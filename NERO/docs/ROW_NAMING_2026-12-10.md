@@ -3,13 +3,25 @@
 Written 2026-12-10, when two builds of the same row began to share one directory. The convention is
 the only thing that separates them, so it has to be written down rather than remembered.
 
-A cell in the filename (`row_ATTACK_1_6x1536.png`) means the row was built **before** the per-row cell
-ruling and was composed at the cell in its name. No cell in the filename (`row_ATTACK_1.png`) means the
-row was built **at its own cell**, and the exact cell is in the sidecar beside it.
+A cell in the filename (`row_ATTACK_1_6x1536.pre_rebuild.png`) means the row was built **before** the
+per-row cell ruling and was composed at the cell in its name. No cell in the filename
+(`row_ATTACK_1.png`) means the row was built **at its own cell**, and the exact cell is in the sidecar
+beside it.
 
 A rebuilt row does not carry a cell in its name even when its cell is the default 1536. The absence of
 the cell is the signal that it is a rebuilt row; a 1536 in the name would make a rebuilt row look
 pre-rebuild, which is the one thing the convention exists to prevent.
+
+A sheet may also carry `.pre_rebuild` in its own name, as `row_IDLE_6x1536.pre_rebuild.png`, once its
+rebuilt counterpart exists or is imminent. The marker is the stronger of the two statements: the cell
+says which build composed the row, and `.pre_rebuild` says a live row is coming or already here. An
+unmarked cell name is not evidence that a row is live.
+
+As of af28935, six sheets carry a cell and `.pre_rebuild` - IDLE 6, WALK 8, JUMP 6, ATTACK_1 6,
+ATTACK_2 8, SPECIAL_ATTACK 10 - and seven carry a cell with no marker - HIT, BLOCK, FALL, GET_UP,
+DEATH, VICTORY, RUN - because no rebuilt counterpart exists for them yet. That is a dated statement
+about the tree rather than a rule: it will be wrong the moment the six land, and being checkable
+against the tree is the point of writing it down.
 
 Beside the row:
 
