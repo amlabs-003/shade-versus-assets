@@ -324,9 +324,9 @@ WEAPONS = [
         },
         "effects": ["twin_fangs_left_trail", "twin_fangs_right_trail", "twin_fangs_cross_slash", "twin_fangs_special_burst", "twin_fangs_block"],
         "tiers": {
-            1: {"summary": "simple forged pair, plain matte finish on both blades", "grip_anchor_px": [330, 700]},
+            1: {"summary": "simple forged pair, the blades a dull charcoal-ember under a plain matte finish, the flame tongues standing off the edge as unlit shape", "grip_anchor_px": [330, 700]},
             2: {"summary": "gold fracture lines along both blades, the red edge glow deepened to a hot crimson", "grip_anchor_px": [330, 700]},
-            3: {"summary": "black flame blade with gold-etched spines, violet thread grips, bright red edges", "grip_anchor_px": [330, 700]},
+            3: {"summary": "black flame blade with gold-etched spines, bright red edges", "grip_anchor_px": [330, 700]},
         },
     },
     {

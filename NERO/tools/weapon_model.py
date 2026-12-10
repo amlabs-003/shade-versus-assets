@@ -100,7 +100,13 @@ FAMILIES = {
         # forbids the ladder the family is supposed to climb. Violet and teal stay banned: nothing in this
         # family's identity or its ladder is either.
         negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a glowing vein)",
-                   "violet or teal light", "dark steel or white metal", "a third blade",
+                   "violet or teal light",
+                   # Narrowed 2026-12-10, the same way the gold sentence was. The intent is "this is not a
+                   # steel weapon", and it was written as a ban on the material, which then forbade the only
+                   # material available at the lowest tier: with the light moved onto the ladder, tier 1 has
+                   # no legal metal at all. It now names what it was written against, and a dull unlit blade
+                   # in a flame silhouette is not a steel weapon.
+                   "a polished flat, a ground bevel or white metal highlights", "a third blade",
                    "wrapped cord grips", "a regular row of identical blue enamel panels",
                    "an unadorned gold handle"],
     ),

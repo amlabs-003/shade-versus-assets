@@ -377,6 +377,10 @@ LADDER_KEY_WORDS = tuple(PART_NOUNS) + ("core", "band", "coil", "loop", "sleeve"
                                         "plating", "engraving")
 
 
+def _ladder_absent_parts(fam_id, tier):
+    return [p for t, ps in (W.tier_parts(fam_id) or {}).items() if t > tier for p in ps]
+
+
 def _ladder_keys(fam_id, tier):
     """For each part that first appears above this tier, the noun a clause would lead with to describe it."""
     present = " ".join(W.identity_parts_for_tier(fam_id, tier)).lower()
@@ -435,6 +439,23 @@ def _filter_fragments(text, keys, dropped):
         if j < len(kept) - 1:
             out += sep if sep.strip() else "; "
     return re.sub(r"(,\s*and|,|;)\s*$", "", out.strip()).strip()
+
+
+def _light_arrives_with_ladder(fam_id, tier, remaining_light):
+    """Is every colour in what is left of the light line carried by a part this tier does not have?
+
+    The filter above drops the clauses that name an absent part, and for void_spear that is enough: its collar
+    keeps its own red-pink light and only the coil's violet goes. twin_fangs is the other case. Its whole light
+    is "orange flame", the ladder part that carries it is the orange-yellow band, and after filtering nothing
+    is left but a colour that belongs to a part the tier does not have. Then the honest line is not a shorter
+    light, it is no light: the blades are matte and unlit, and a prompt that tells a tier it has a light while
+    its own tier line says matte is a prompt the model resolves by lighting the blade.
+    """
+    colours = {w for w in _neg_words(remaining_light) if w in NEG_MATERIALS}
+    if not colours:
+        return False
+    absent = " ".join(p for t, ps in (W.tier_parts(fam_id) or {}).items() if t > tier for p in ps).lower()
+    return bool(absent) and all(_literal(c, absent) for c in colours)
 
 
 def _drop_ladder_prose(text, keys):
@@ -528,11 +549,34 @@ def body_for(fam, tier):
     a("Materials, finish, glow and colour change between tiers freely. A part changes only where this line")
     a("names that part, and no tier may drop or replace an identity part.")
     a("")
+    # The guard main asked for, and it is a guard rather than a habit: every sentence in this prompt that
+    # describes the weapon is checked for the parts this tier does not have, and the build stops rather than
+    # emitting a prompt whose prose contradicts its own identity list. The negatives are exempt, because a
+    # negative has to name the thing it forbids.
+    _leak = [w for w in _keys
+             if _literal(w, _construction) or _literal(w, " ".join(parts))]
+    if _leak:
+        raise SystemExit("%s tier %d: the prose still describes %s, which first appears above this tier. "
+                         "A prompt whose identity list drops a part and whose prose keeps it tells the model "
+                         "to draw it." % (fam["id"], tier, ", ".join(sorted(_leak))))
     _light, _dropped_l = _drop_ladder_prose(W.glow(fam["id"]), _keys)
-    a("The weapon's own light is %s." % _light)
+    _leak_l = [w for w in _keys if _literal(w, _light)]
+    if _leak_l:
+        raise SystemExit("%s tier %d: the light line still describes %s." % (fam["id"], tier, ", ".join(_leak_l)))
+    if _light_arrives_with_ladder(fam["id"], tier, _light):
+        a("The weapon carries no light of its own at this tier. Every light this family names arrives with a")
+        a("part the ladder adds above it, so the blades are matte and unlit, and a light in this drawing is a")
+        a("failure of the drawing rather than a choice of finish.")
+    else:
+        a("The weapon's own light is %s." % _light)
     if _dropped_l:
         a("A light this family's ladder adds at a higher tier is omitted from that sentence for the same")
         a("reason: it is not on this drawing.")
+    for _part in _ladder_absent_parts(fam["id"], tier):
+        if "flame" in _part.lower() or "tongue" in _part.lower():
+            a("A flame-shaped part is shape and not light at the tiers below the one that lights it: the flame")
+            a("tongues here stand off the edge as unlit silhouette, the same dull material as the blade, with no")
+            a("glow, no brightening at the tips and no lit inner face.")
     a("")
     a("Not in the drawing: %s." % "; ".join(W.negatives(fam["id"])))
     a("")

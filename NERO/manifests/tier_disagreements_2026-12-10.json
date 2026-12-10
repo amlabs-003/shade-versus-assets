@@ -39,7 +39,7 @@
    "status": "resolved: the tier line loses 'plain grips'",
    "tier_line": "simple forged pair, plain matte finish on both blades, plain grips",
    "negative": "an unadorned gold handle",
-   "decision": "main's ruling: the handle is identity and identity wins. Tier 1 now reads 'simple forged pair, plain matte finish on both blades', and the crescent gold filigree handle with blue enamel inlays stands at every tier. The tier 1 delta is therefore light alone, which the shape-and-light rule allows but is thin; recorded as thin rather than repaired by inventing an ornament move, and the guard curl starting at tier 2 is a question for the user."
+   "decision": "main's ruling: the handle is identity and identity wins. Tier 1 now reads 'simple forged pair, the blades a dull charcoal-ember under a plain matte finish, the flame tongues standing off the edge as unlit shape', and the crescent gold filigree handle with blue enamel stands at every tier. The material is named because tier 1 had none: with the light on the ladder and both dark steel and white metal banned, the first draw filled the hole with the one metal the brief forbids."
   },
   "war_hammer::t3": {
    "status": "resolved: the tier line loses the violet",
@@ -79,6 +79,12 @@
    "negative": "red or violet glow",
    "decision": "The reader could not see this pair until its light vocabulary had a word for a lit surface: 'dull red heat' is a red light and the old reader had no way to say so. doom_axe's block says 'No gold, no red, no violet', so the block wins as it did for tier 3, and tier 2 now reads 'dull teal heat', in the family's own deep blue and teal-cyan. Reported to main as a tier the red ruling did not name."
   },
-  "reader_vocabulary": "The light vocabulary was widened from a reading of the 24 tier lines rather than from a guess. The surfaces they actually name are band, bands, blade, claws, collar, cracks, edge, edges, face, ferrule, fuller, groove, slit, spine and spines, and the words they use for a lit surface are glow, glowing, heat and cracks; rim, seam and tip are added because the next tier line will use one. A colour counts as lit when it comes first and touches a surface or a light word, which is what keeps twin_fangs' violet thread grips out of a question about violet light. One thing the reader still misses: a surface named before its colour ('edges in red'). No tier line in the tree does that, and it is written here rather than left for the next person to discover."
+  "reader_vocabulary": "The light vocabulary was widened from a reading of the 24 tier lines rather than from a guess. The surfaces they actually name are band, bands, blade, claws, collar, cracks, edge, edges, face, ferrule, fuller, groove, slit, spine and spines, and the words they use for a lit surface are glow, glowing, heat and cracks; rim, seam and tip are added because the next tier line will use one. A colour counts as lit when it comes first and touches a surface or a light word, which is what keeps twin_fangs' violet thread grips out of a question about violet light. One thing the reader still misses: a surface named before its colour ('edges in red'). No tier line in the tree does that, and it is written here rather than left for the next person to discover.",
+  "twin_fangs::t3": {
+   "status": "resolved: the tier line loses the violet thread grips",
+   "tier_line": "black flame blade with gold-etched spines, bright red edges",
+   "negative": "violet or teal light",
+   "decision": "A violet thread grip replaces the identity handle, so it cannot be drawn. The handle stands at every tier and tier 3's delta is the blade alone."
+  }
  }
 }

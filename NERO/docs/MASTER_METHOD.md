@@ -22,6 +22,25 @@ the object stops a measurement lying. Tonight needed both, and provenance is the
 places out of nine.
 
 
+### A prompt whose identity list drops a part and whose prose keeps it tells the model to draw it
+
+void_spear tier 1 came back with the ravens because the identity list had dropped them and the construction
+paragraph still described them. twin_fangs tier 1 came back lit because the identity list had moved the light onto
+the ladder and the light line still said "the weapon's own light is orange flame", while the tier line said matte.
+
+The same defect twice in two families is a rule, not two bugs. Every sentence in a prompt that describes the weapon
+is filtered by that part's tier, and the build now refuses to emit a prompt whose prose still names a part the tier
+does not have: the construction paragraph, the identity list and the light line are each checked against the ladder
+keys, and a hit stops the build with the part named. The negatives are exempt, because a negative has to name the
+thing it forbids.
+
+Two things that only came out because the filter was pushed to the light line. A family's whole light can live on a
+ladder part, and then the honest line below that tier is not a shorter light but no light: the blades are matte and
+unlit. And a tier can end up with no legal material at all, which is a gap in the brief rather than a model failure:
+with the light moved up and both dark steel and white metal banned, twin_fangs' tier 1 had nothing left, and the draw
+filled the hole with the one metal the brief forbids. A banned material has to leave a material behind.
+
+
 ### A reader is only as wide as its vocabulary
 
 The negative check reported nothing about "glowing red edge" against a negative forbidding red glow, and it was not

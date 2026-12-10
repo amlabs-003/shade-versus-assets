@@ -578,7 +578,7 @@
    "tiers": [
     {
      "tier": 1,
-     "summary": "simple forged pair, plain matte finish on both blades",
+     "summary": "simple forged pair, the blades a dull charcoal-ember under a plain matte finish, the flame tongues standing off the edge as unlit shape",
      "path": "weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -702,7 +702,7 @@
     },
     {
      "tier": 3,
-     "summary": "black flame blade with gold-etched spines, violet thread grips, bright red edges",
+     "summary": "black flame blade with gold-etched spines, bright red edges",
      "path": "weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {

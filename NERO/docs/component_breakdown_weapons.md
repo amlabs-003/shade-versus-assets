@@ -82,7 +82,7 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 | `DEATH` | stagger, the Twin Fangs blades dropping from the grip, then collapse onto the side |
 | `VICTORY` | both daggers displayed, one high one low |
 
-Tiers: T1 simple forged pair, plain matte finish on both blades; T2 gold fracture lines along both blades, the red edge glow deepened to a hot crimson; T3 black flame blade with gold-etched spines, violet thread grips, bright red edges.
+Tiers: T1 simple forged pair, the blades a dull charcoal-ember under a plain matte finish, the flame tongues standing off the edge as unlit shape; T2 gold fracture lines along both blades, the red edge glow deepened to a hot crimson; T3 black flame blade with gold-etched spines, bright red edges.
 
 Identity set, constant in every tier: two matched daggers, the second turned half a way round; S-shaped double-curved blade in the family's flame silhouette; a few small flame tongues standing off the blade edge and off its point, continuous with the blade; round gold boss at the blade base holding one large swirled blue cabochon; flared gold guard curl and one small gold spur at the blade base; crescent-curved gold filigree handle with small blue enamel inlays of varying size; gold beast or bird head with a small crest and one blue eye at the handle end.
 
