@@ -33,7 +33,9 @@ TIER, and it overrides any other material wording: T1 simple forged pair, the bl
 Materials, finish, glow and colour change between tiers freely. A part changes only where this line
 names that part, and no tier may drop or replace an identity part.
 
-The weapon's own light is orange flame.
+The weapon carries no light of its own at this tier. Every light this family names arrives with a
+part the ladder adds above it, so the weapon is matte and unlit, and a light in this drawing is a
+failure of the drawing rather than a choice of finish.
 A flame-shaped part is shape and not light at the tiers below the one that lights it: the flame
 tongues here stand off the edge as unlit silhouette, the same dull material as the blade, with no
 glow, no brightening at the tips and no lit inner face.
@@ -46,5 +48,5 @@ FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin
 set by the family's fit record, NERO/weapons/twin_fangs/master_twin_fangs.fit.json, and applied by the fit step; this
 prompt states no framing number, because a sentence the model can ignore is not a fit.
 
-Tier prompt a92b2badaa32 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+Tier prompt 187a02fa5055 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.

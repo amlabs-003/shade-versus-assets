@@ -112,6 +112,8 @@ FAMILIES = {
         # lit tier, because our ladder never overrides his description of the weapon, and the two tiers separate on
         # EXTENT alone. So the parts say where the fire is and not how hot it is, and "burning" became "carrying red
         # light" on main's approval: an amount word in a per-set field is the same class as the gold sentence.
+        # "carrying red light" rather than "burning", on main's approval: an amount word in a per-set field is the same
+        # class as the gold sentence. Tier 1 stays unlit on the declared LIGHT_FROM_TIER, not on this wording.
         tier_parts={2: ["the blades carrying red light along their whole length, the flame tongues continuous with "
                         "the blade"],
                     3: ["the fire reaching off the blades onto the guard curl, the boss and the hilt"]},
@@ -564,13 +566,102 @@ def glow(fam_id):
     return entry(fam_id)["glow"]
 
 
+# The light sentence for each tier of the seven families that do not carry one inline, authored from each family's
+# own ladder and reviewed by main on 2026-12-10. Each sentence says how much of the family's light the drawing
+# carries and where it sits, and nothing about hue: the family's colour is fixed by its construction, so a tier that
+# shifted the colour would be a change a player cannot rank. The step is extent or number of lit places, and the
+# check that it is an increase rather than only a difference is light_step_audit.py's step report.
+_GLOW_TIER = {
+    "shadow_blade": {
+        2: "red, and at this tier it is contained: it sits in the fracture lines through the blade body and in the "
+           "cross burst at the guard centre, and stays inside them",
+        3: "red, and at this tier it escapes: the fissures burn as they did below and the red bleeds out of them into "
+           "thin seams across the blade face and onto the guard",
+    },
+    "void_spear": {
+        2: "violet, and at this tier it is three places: the red-pink crack lines in the blade window, the pink-red "
+           "keyhole core in the collar, and the violet-pink flame coil on the lower third of the haft",
+        3: "violet, and at this tier it is those three places and two more: the coil's light drifts off the haft as "
+           "loose violet shards, and the blade's edges carry red along their length",
+    },
+    "soul_reaper": {
+        1: "red, and at this tier it is one line: the thin bright red edge running clean along the inner curve from "
+           "socket to tip, and nothing else on the weapon is lit",
+        2: "red, and at this tier it is four places: the edge line as before, the red star core in the crown, and the "
+           "red cores in the five haft clusters",
+        3: "red, and at this tier it is the whole blade face: the veining runs red across the black blade as the "
+           "construction says, the edge keeps its line, and a few restrained motes lift off the edge",
+    },
+    "war_hammer": {
+        2: "red, and at this tier it is one fissure and a dull heat: a glowing red fissure across the face, and a dull "
+           "red heat sitting in the cracks, going no further",
+        3: "red, and at this tier it is every crack: the fissure burns as it did below and the red runs the whole set "
+           "of cracks across the head, brighter than the heat below",
+    },
+    "doom_axe": {
+        2: "teal-cyan, and at this tier it is the band only: a dull teal heat along the cream-white-cyan band on the "
+           "outer arc, and nowhere else, with the fracture lines still pale blue and carrying no light of their own",
+        3: "teal-cyan, and at this tier it is the whole outer arc: the band glows bright teal-cyan the whole way "
+           "round, and the flame standing off it is lit with it",
+    },
+    "war_claws": {
+        2: "cyan, and at this tier it is the seams, the horns and the claws: the hexagonal seams across the braces, "
+           "the cyan edges of the two horns, and the four cyan-white crystal claws",
+        3: "cyan, and at this tier it is the blades as well: the seams, horns and claws glow as below, and the "
+           "cyan-etched bases and edges of the black crystal blades carry it too",
+    },
+    "twinblade": {
+        1: "blue-white, and at this tier it is two thin lines: the inner cutting edge of each blade, and nothing else",
+        2: "blue-white, and at this tier it is three places: the two edge lines as before, fracture lines running "
+           "along both blades, and a small blue light in the centre of each star head",
+        3: "blue-white, and at this tier it is the whole face: the edge lines brighter than below, the etched "
+           "fullers lit with them, and the star heads as before",
+    },
+}
+
+
+# The tier at which each family's light arrives, declared rather than inferred. The builder used to decide this by
+# asking whether every colour in the family's light belonged to a part the ladder adds above the tier, which meant the
+# suppression rested on a colour word surviving an edit to prose: rewording twin_fangs' tier 2 part from "orange-yellow
+# band" to "carrying red light" removed the word orange, the test stopped finding it, and tier 1 came back lit directly
+# above a tier line that said the flame tongues were unlit shape. A boolean is not a guess; a test that infers a fact
+# from the wording of prose breaks every time somebody improves the prose.
+LIGHT_FROM_TIER = {"shadow_blade": 2, "twin_fangs": 2, "void_spear": 2, "soul_reaper": 1, "war_hammer": 2,
+                   "doom_axe": 2, "war_claws": 2, "twinblade": 1}
+
+
+# Families whose weapon carries a part shaped like flame. The builder tells the model that a flame-shaped part is shape
+# and not light at the tiers below the one that lights it, and it used to decide that by looking for the word "flame"
+# inside a ladder part: the same fault as the light suppression, a fact read off prose. Declared here instead.
+#
+# doom_axe is not in this set although its construction carries a flame plume, because adding it would change a tier 1
+# prompt that already has delivered rows behind it. Whether it belongs is a decision, and it is in the report.
+FLAME_SHAPED = {"twin_fangs", "void_spear"}
+
+
+def flame_shaped(fam_id):
+    return fam_id in FLAME_SHAPED
+
+
+def light_from_tier(fam_id):
+    """The first tier at which this family carries light. Refuses rather than defaulting: a family with no declared
+    answer would silently be given the family sentence at every tier, which is the flat ladder again."""
+    try:
+        return LIGHT_FROM_TIER[fam_id]
+    except KeyError:
+        raise SystemExit("weapon_model: no LIGHT_FROM_TIER entry for %r. Declare the tier this family's light "
+                         "arrives at; inferring it from the light sentence is how twin_fangs tier 1 came back lit."
+                         % fam_id)
+
+
 def glow_tier(fam_id, tier):
     """The light sentence for one tier, where the family's light changes amount tier to tier.
 
     A family that has not been re-specced returns None and the builder falls back to the single sentence, which
     light_step_audit.py then flags: one light sentence for two tiers is a light that does not step.
     """
-    return (entry(fam_id).get("glow_tier") or {}).get(tier)
+    inline = (entry(fam_id).get("glow_tier") or {}).get(tier)
+    return inline if inline is not None else _GLOW_TIER.get(fam_id, {}).get(tier)
 
 
 def finish(fam_id):

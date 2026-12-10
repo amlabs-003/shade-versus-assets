@@ -469,39 +469,12 @@ def _filter_fragments(text, keys, dropped):
 
 
 def _light_arrives_with_ladder(fam_id, tier, remaining_light, tier_line):
-    """Is every colour in what is left of the light line carried by a part this tier does not have?
-
-    The filter above drops the clauses that name an absent part, and for void_spear that is enough: its collar
-    keeps its own red-pink light and only the coil's violet goes. twin_fangs is the other case. Its whole light
-    is "orange flame", the ladder part that carries it is the orange-yellow band, and after filtering nothing
-    is left but a colour that belongs to a part the tier does not have. Then the honest line is not a shorter
-    light, it is no light: the blades are matte and unlit, and a prompt that tells a tier it has a light while
-    its own tier line says matte is a prompt the model resolves by lighting the blade.
+    """RETIRED 2026-12-10. It decided whether a tier carries light by asking whether the family's colour appeared in a
+    ladder part, which is a fact inferred from the wording of prose. It returned the right answer only while the prose
+    happened to contain the word, and it gave twin_fangs tier 1 a lit sentence the moment tier 2's part was reworded.
+    The answer now comes from weapon_model.LIGHT_FROM_TIER. Kept only so the next reader can see what replaced it.
     """
-    # a compound colour is its parts: "teal-cyan" is teal and cyan, and the ladder part may carry one of them
-    words = _neg_words(remaining_light)
-    colours = set()                                    # the parts of every compound colour, for the carry test
-    whole = set()                                      # the colour as written, for the tier-line test
-    for w in words:
-        parts = [x for x in [w] + w.split("-") if x in NEG_MATERIALS]
-        if parts:
-            colours.update(parts)
-            whole.add(w)
-    if not colours:
-        return False
-    absent = " ".join(p for t, ps in (W.tier_parts(fam_id) or {}).items() if t > tier for p in ps).lower()
-    def carried(c):
-        # a compound colour is carried by either half: "teal-cyan" is carried by a part that says cyan
-        return any(_literal(part, absent) for part in ([c] + c.split("-")) if part)
-
-    # A colour this tier's own line names belongs to this tier and not to the ladder: twinblade's tier 1 says
-    # "thin blue-white edge lines" and its blue-white inner edge is identity at every tier, so its light line
-    # stays while its star head's light goes. A colour the tier line does not name and that only a higher
-    # tier's part carries is the ladder's light, and the line is suppressed.
-    if any(_literal(c, tier_line) for c in whole):
-        return False
-    return bool(absent) and all(carried(c) for c in colours)
-
+    return False
 
 def _drop_ladder_prose(text, keys):
     """Drop the clauses that describe a part absent at this tier, and return the text with what was dropped.
@@ -608,20 +581,24 @@ def body_for(fam, tier):
     _leak_l = [w for w in _keys if _literal(w, _light)]
     if _leak_l:
         raise SystemExit("%s tier %d: the light line still describes %s." % (fam["id"], tier, ", ".join(_leak_l)))
-    if _light_arrives_with_ladder(fam["id"], tier, _light, fam["tiers"][tier]["summary"].lower()):
+    # The declaration decides, not the prose. _light_arrives_with_ladder used to decide this by looking for the
+    # family's colour inside a ladder part, and it was wrong the moment the part was reworded.
+    if tier < W.light_from_tier(fam["id"]):
         a("The weapon carries no light of its own at this tier. Every light this family names arrives with a")
-        a("part the ladder adds above it, so the blades are matte and unlit, and a light in this drawing is a")
+        a("part the ladder adds above it, so the weapon is matte and unlit, and a light in this drawing is a")
         a("failure of the drawing rather than a choice of finish.")
     else:
         a("The weapon's own light is %s." % _light)
     if _dropped_l:
         a("A light this family's ladder adds at a higher tier is omitted from that sentence for the same")
         a("reason: it is not on this drawing.")
-    for _part in _ladder_absent_parts(fam["id"], tier):
-        if "flame" in _part.lower() or "tongue" in _part.lower():
-            a("A flame-shaped part is shape and not light at the tiers below the one that lights it: the flame")
-            a("tongues here stand off the edge as unlit silhouette, the same dull material as the blade, with no")
-            a("glow, no brightening at the tips and no lit inner face.")
+    # Declared, not read off the prose: FLAME_SHAPED says which families carry a flame-shaped part, and the sentence is
+    # emitted below the tier that lights it. Reading it from the word "flame" inside a ladder part meant a reworded part
+    # silently lost the paragraph.
+    if W.flame_shaped(fam["id"]) and tier < W.light_from_tier(fam["id"]):
+        a("A flame-shaped part is shape and not light at the tiers below the one that lights it: the flame")
+        a("tongues here stand off the edge as unlit silhouette, the same dull material as the blade, with no")
+        a("glow, no brightening at the tips and no lit inner face.")
     a("")
     a("Not in the drawing: %s." % "; ".join(W.negatives(fam["id"])))
     a("")
