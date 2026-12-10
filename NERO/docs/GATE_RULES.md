@@ -126,7 +126,7 @@ one and it passes the first and reports the second.
 | `clip_gate` | the weapon leaving the frame | yes: delivered frame clean, ink slid to an edge reported as `(1, 'left')`; margin is `limb_spec.EDGE_PX`, not a constant of its own | - |
 | `figure_box` | the figure being the size the cell declared | yes: delivered frame measures 616, squashed to 60% measures 0.601 of source | - |
 | `head_box` | anatomy: the weapon head found where the pose puts it | yes: a delivered frame where the finder fires, and the same frame with the head erased reporting no head with a reason | fires on only part of what it is handed - see below |
-| `weapon_gate` | weapon size and place | **no known-good case exists**: it fails all 44 delivered sheets | thresholds not calibrated to the drawings it judges - see below |
+| `weapon_gate` | weapon size and place | the angle measure: -5 and +355 now give the same 5 degrees; head overlap, head area and blade width are out of the verdict | blade length fails the delivered set and is under investigation - see below |
 | `pad_delivery` | the delivered margin | no | no pinned case |
 | `band_motion` | the row moving through its bands, on the ground row its cell declares | yes: omitted ground row refuses, declared row read from the sheet name, support column on a delivered cell; the blade case holds to 1.5 px against 19.9 px ink-anchored | - |
 | `build_anim_sheets` | content inside the top margin and the bottom canvas edge, and the figure layer pinned to the declared ground | yes: both edges, a weapon layer refused with exit 2, a figure layer pinned with `sole_pin_px` 0, JUMP excluded by name | the weapon layer's pose transform is not owned by this tool |
@@ -157,6 +157,14 @@ would hide the frames a gate should catch.
 Measured on the delivered sheets: **0 of 44 pass**. A sample of 8 sheets produced 145 failures - head overlap 28, blade
 length 26, head area 24, haft angle 22, blade width 22, haft thickness 3. The most common failure is head overlap under
 0.7 (values seen 0.588, 0.613, 0.650).
+
+Update, same night. The angle measure was unwrapped: `abs(a - b)` reported 355 degrees for an error of -5, which is why
+p90 came out at 284 degrees in both the fired and not-fired groups. `angle_delta` now wraps to [-180, 180] and the self
+test proves -5 and +355 give the same 5 degrees. head overlap and head area are **out of the verdict** - not report-only -
+because the fired group scored lower than the not-fired group, so neither number measures the head, and a number about
+nothing in a gate's output is worse than a missing number; they stay in `per_frame` for the distribution. Blade width is
+out as report-only. What still fails the delivered set is blade length, and that is a question about the drawings and the
+declared reach rather than a threshold.
 
 That is a finding in its own right and it blocks the both-directions rule: a gate that rejects everything is as useless
 as one that accepts everything, and a known-bad case proves nothing while there is no known-good one. Two candidate

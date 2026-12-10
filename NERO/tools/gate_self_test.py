@@ -22,6 +22,7 @@ import figure_box as FB
 import head_box as HB
 import build_anim_sheets as BAS
 import band_motion as BM
+import weapon_gate as WG
 
 N = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(N, "anim", "shadow_blade", "anim_shadow_blade_JUMP_6x1024_v01.png")
@@ -181,6 +182,13 @@ def main():
     cases.append(("band_motion", "declared ground row from the sheet name", "reads it", g > 0, g))
     cases.append(("band_motion", "declared reference on a delivered cell", "gives a support column",
                   BM.support_x(cellarr, ground_row=g) is not None, "ok"))
+
+    # weapon_gate's angle wrap: an error of -5 degrees and an error of +355 degrees are the same error. The unwrapped
+    # form reported 355 for one of them, which is how p90 came out at 284 degrees across the delivered set.
+    cases.append(("weapon_gate", "angle -5 vs 0", "5 degrees", WG.angle_delta(-5, 0) == 5.0, WG.angle_delta(-5, 0)))
+    cases.append(("weapon_gate", "angle 355 vs 0", "the same 5 degrees", WG.angle_delta(355, 0) == WG.angle_delta(-5, 0),
+                  WG.angle_delta(355, 0)))
+    cases.append(("weapon_gate", "angle 180 vs -180", "0 degrees", WG.angle_delta(180, -180) == 0.0, WG.angle_delta(180, -180)))
 
     bad = 0
     for gate, what, expect, ok, got in cases:

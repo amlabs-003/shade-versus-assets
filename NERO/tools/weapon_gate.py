@@ -62,6 +62,20 @@ GRIP_ANCHORED = False
 GATE_MANIFEST = os.path.join(N, "manifests/weapon_gate.json")
 
 
+def angle_delta(a, b):
+    """The difference between two angles in degrees, wrapped to [-180, 180] and returned as a magnitude.
+
+    The unwrapped form was a bug, not a tolerance: an error of -5 degrees and an error of +355 degrees are the same
+    error, and abs(a - b) reported 355 for one of them. Measured on the delivered sheets, p90 was 284 degrees and the
+    maximum 354 in both the frames where the head locator fired and the frames where it did not - a signature that
+    belongs to the arithmetic rather than to any drawing.
+    """
+    if a is None or b is None:
+        return None
+    d = (float(a) - float(b) + 180.0) % 360.0 - 180.0
+    return abs(d)
+
+
 def gate_class(family):
     """The recorded shape class for a family, or a refusal. One number cannot serve every shape."""
     try:
@@ -483,8 +497,8 @@ def run(family, anim, path=None):
         ratio = (head_width / sh) if sh else 0.0
         wdel = (ratio / m_ratio - 1.0) if m_ratio else 0.0
         ht = None if not (h0 and hi and h0["thickness"]) else hi["thickness"] / h0["thickness"]
-        hv = None if not (h0 and hi and h0.get("vs_forearm") is not None
-                          and hi.get("vs_forearm") is not None) else abs(hi["vs_forearm"] - h0["vs_forearm"])
+        hv = angle_delta(hi.get("vs_forearm") if hi else None,
+                         h0.get("vs_forearm") if h0 else None)
         row = dict(frame=i + 1, iou=round(iou, 3), area_ratio=round(area, 3),
                    haft_angle=None if not hi else round(hi["angle"], 1),
                    haft_thickness=None if not hi else round(hi["thickness"], 1),
@@ -507,11 +521,14 @@ def run(family, anim, path=None):
             out["fails_by_frame"].setdefault(str(i + 1), []).append(
                 dict(measure=measure, text=text, value=round(float(value), 4), limit=limit))
 
-        if iou < cls["iou_min"]:
+        # head overlap and head area are OUT of the verdict, not report-only, until head_box fires reliably: the fired
+        # group scored lower than the not-fired group, so neither number measures the head, and a number about nothing in
+        # a gate's output is worse than a missing number. They stay in per_frame for the distribution.
+        if False and iou < cls["iou_min"]:
             fail("overlap", f"head overlap {iou:.3f} against the master through "
                             f"{'the compositor mask' if hl_iou is not None else 'the gate box'}, "
                             f"under {cls['iou_min']}", iou, cls["iou_min"])
-        if abs(area - 1.0) > cls["area_tol"]:
+        if False and abs(area - 1.0) > cls["area_tol"]:
             fail("area", f"head area {area:.2f} of the master, outside "
                          f"{int(cls['area_tol'] * 100)} percent", area, cls["area_tol"])
         if ht is not None and abs(ht - 1.0) > cls.get("haft_thickness_tol", 0.12):
@@ -535,7 +552,7 @@ def run(family, anim, path=None):
             if abs(dlen) > cls["length_tol"]:
                 fail("length", f"blade length {dlen:+.1%} of the master, outside "
                                f"{int(cls['length_tol'] * 100)} percent", dlen, cls["length_tol"])
-            if abs(dwid) > cls["width_tol"]:
+            if False and abs(dwid) > cls["width_tol"]:   # report-only: the accepted spread gives no meaningful threshold
                 fail("width", f"blade width {dwid:+.1%} of the master, outside "
                               f"{int(cls['width_tol'] * 100)} percent", dwid, cls["width_tol"])
     out["window_radius"] = None if row_radius is None else round(row_radius, 1)
