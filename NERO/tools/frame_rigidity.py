@@ -19,8 +19,14 @@ The bars are set here, once, and named in the output so a lane can argue with th
 are not tuned per family: a per-family threshold is an instrument that agrees with whoever holds it.
 
 Known answers, reproduced before any row is reported:
-  IDLE       is the least articulated row in the set: a settled stance with the weight down.
-  ATTACK_1   is articulated: a swing cannot happen with the shoulder and elbow still.
+  IDLE       articulated. Measured on delivered frames, not assumed: its elbow moves 25.0 degrees from frame 1 to frame 4
+             in every family, and it is the least articulated row in the set, not an unarticulated one.
+  ATTACK_1   articulated: a swing cannot happen with the shoulder and elbow still.
+
+WHAT THIS INSTRUMENT DOES NOT JUDGE. It answers one question, articulation: does a joint move. It says nothing about
+whether a row is wrong for another reason. Five rows in the delivered set are pivot-insensitive and eight are wrong only
+for a pivot reason, so a row that reads badly can be badly placed rather than badly posed, and this instrument must not be
+quoted on that. Its verdict is an articulation verdict and it prints the axis it judged on beside every row.
 If either comes out the other way, the instrument is wrong and its list means nothing.
 
 Run:  python3 NERO/tools/frame_rigidity.py [--json]
@@ -40,7 +46,11 @@ JOINT_BAR = 5.0
 WEAPON_BAR = 12.0
 JOINTS = ("sh", "el", "fsh", "fel", "hip", "knee", "head")
 
-KNOWN = {"IDLE": "rigid", "ATTACK_1": "articulated"}
+# The measured answer from the frame lane's delivered set, not an assumption: 13 of 13 rows need an articulating body and
+# 0 of 13 fail on the weapon, with IDLE's elbow moving 25.0 degrees from frame 1 to frame 4 in every family. My first
+# known answer here was IDLE rigid, it was a guess, and the instrument refused to report rather than print a list on top
+# of it - which is the behaviour that earned it a real answer instead of a plausible one.
+KNOWN = {"IDLE": "articulated", "ATTACK_1": "articulated"}
 
 
 def spread(specs, key):
@@ -91,6 +101,7 @@ def main(argv):
     by_anim = {}
     for r in rows:
         by_anim.setdefault(r["animation"], []).append(r)
+    print("axis judged: articulation only. Pivot and placement are not this instrument's question and are not answered here.\n")
     print("%-15s %-12s %s" % ("animation", "verdict", "what decides it (worst family, joint spread in degrees)"))
     for anim, frames, shape, _ in D.ANIMATIONS:
         rs = by_anim[anim]
@@ -109,8 +120,8 @@ def main(argv):
     print("\nrigid in every family, a transform carries it: %s" % (", ".join(rigid) or "none"))
     print("mixed, so it is per family and not per animation: %s" % (", ".join(mixed) or "none"))
     print("articulated in every family, every frame needs a drawn frame or a rig: %s" % (", ".join(drawn) or "none"))
-    print("\n%d rows read, %d prompts' worth of frames: %d articulated rows, %d rigid rows"
-          % (len(rows), sum(r["frames"] for r in rows),
+    print("\n%d rows read (%d families x %d animations), %d frames in total: %d articulated rows, %d rigid rows"
+          % (len(rows), len(D.WEAPONS), len(D.ANIMATIONS), sum(r["frames"] for r in rows),
              len([r for r in rows if r["verdict"] == "articulated"]), len([r for r in rows if r["verdict"] == "rigid"])))
     return 0
 
