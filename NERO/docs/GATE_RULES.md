@@ -127,6 +127,17 @@ through a picture of another one.
 This is the same fault as a pointer that resolves to nothing, one step earlier: a name that resolves to the wrong
 object. The check is a look, it costs minutes, and it is the only thing that can establish it.
 
+**The rule that follows, and it is the important half: a record does not enter this tree until it has passed its
+family's identity test.** Not audited afterwards - tested before it is accepted. The failure here was never that the
+check was wrong; no check ran at generation time, the names were taken as evidence of contents, and it went unnoticed
+for two days across thirteen files. An identity test per family already exists as a sentence in every weapon block
+("one broad straight greatsword with an openwork winged guard ... is this weapon"), and a record that cannot show the
+sentence's features is refused at the door rather than quarantined later.
+
+The cost is on the debt list in `NERO/docs/draw_debt_2026-12-10.md`: 13 draws, parked behind the user's answer on the
+Muse allowance, and the pipeline's shadow_blade row named there as the only true picture of that weapon until they are
+redrawn.
+
 ## Which gates are trusted and which are waiting
 
 A gate that has never rejected anything is a formality. This list is the record of that, so a reader opening this
