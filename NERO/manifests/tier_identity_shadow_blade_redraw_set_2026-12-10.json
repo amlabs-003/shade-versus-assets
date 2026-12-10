@@ -102,16 +102,17 @@
  },
  "tier_step_ink": {
   "bar_points": 20,
-  "lit_shares": [
-   5.41,
-   1.955,
+  "lit_shares_percent": [
+   0.0767,
+   1.9275,
    14.1699
   ],
-  "steps": {
-   "t1_to_t2": -3.45,
-   "t2_to_t3": 12.21
+  "steps_points": {
+   "t1_to_t2": 1.85,
+   "t2_to_t3": 12.24
   },
-  "reading": "the first step goes DOWN on this measure while it reads as a large change by eye and 28.5% differing ink; the threshold 160 was set from twin_fangs' bright palette and shadow_blade's light is dark red, so most of its lit area sits under the threshold. Recorded as a disagreement between the two instruments, not resolved by adjusting either."
+  "reading": "Both steps are under the 20-point bar on this measure, the second by far the larger of the two. LIT_MIN is 160 and was set from twin_fangs' bright palette; shadow_blade's light is dark red, so most of its lit area sits under that threshold. On differing ink the same two steps read 28.5% and 31.2%. The instruments disagree about whether the change is large, and neither was adjusted to make the pair pass.",
+  "correction": "The first version of this record carried 5.41 for tier 1, which was a misread of 0.0541 from the instrument's own output; the shares are percent and tier 1 is under a tenth of one percent. Corrected before any report carried the number."
  },
  "verdict": "t3 crosses the boundary: a soft red pool hangs past the tip, entirely outside the outline, and the guard voids stay dark. t2 takes the fissures the full length, the fuller lit and the burst burning. t1 lights the fissures in the lower third only. Not sent to the user: the first step fails foundation's 20-point bar on the lit-share measure and passes it on differing ink."
 }
