@@ -179,13 +179,27 @@ def arc(family, anim):
         # 129.6 px return happened in one 83 ms frame against a 32 px drift step. A drift, a snap and a dead frame
         # rather than a breath. Six frames kept, symmetry kept, and the return made part of the cycle: every step is
         # 4 degrees, including the one across the loop from frame 6 back to frame 1, and no two frames share a pose.
+        # TWELVE FRAMES, because six read as a tick. At six the tip moved two tip-widths per frame; at twelve the step
+        # is one tip width, the travel from -6 to +6 is unchanged, and the cycle is one second rather than half a
+        # second. Eight at half sway was rejected because it trades a tick for a freeze, and eight at full sway because
+        # it halves the tick without removing it. The track is the same even out-and-back, every step 2 degrees
+        # including the one across the loop from frame 12 back to frame 1, and no two frames share a pose.
+        #
+        # The hand height is the breath and follows the sway: 470 px at either extreme of -6 and +6, 463 px at the top,
+        # linearly in the angle's magnitude, so the breath cannot disagree with the blade.
         "IDLE": [
-            (0, 600, 470, -6.0, "settle"),
-            (1, 600, 466, -2.0, "breath in"),
-            (2, 600, 463, 2.0, "top"),
-            (3, 600, 466, 6.0, "breath out"),
-            (4, 600, 470, 2.0, "settle"),
-            (5, 600, 468, -2.0, "wrap"),
+            (0, 600, 470.0, -6.0, "settle"),
+            (1, 600, 468.8, -4.0, "breath in"),
+            (2, 600, 467.7, -2.0, "breath in"),
+            (3, 600, 466.5, 0.0, "level"),
+            (4, 600, 465.3, 2.0, "breath out"),
+            (5, 600, 464.2, 4.0, "breath out"),
+            (6, 600, 463.0, 6.0, "top"),
+            (7, 600, 464.2, 4.0, "breath out"),
+            (8, 600, 465.3, 2.0, "breath out"),
+            (9, 600, 466.5, 0.0, "level"),
+            (10, 600, 467.7, -2.0, "breath in"),
+            (11, 600, 468.8, -4.0, "wrap"),
         ],
         "WALK": [
             (0, 585, 478, -14.0, "contact"),

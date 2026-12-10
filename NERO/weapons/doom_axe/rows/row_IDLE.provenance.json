@@ -1,15 +1,15 @@
 {
  "family": "doom_axe",
  "animation": "IDLE",
- "frames": 6,
+ "frames": 12,
  "cell": 1024,
  "cell_w": 768,
  "cell_h": 1024,
  "centre_x": 285.3,
- "ground_y": 836.6,
+ "ground_y": 835.2,
  "layer_origin_offset_px": [
   -472.7,
-  -523.4
+  -524.8
  ],
  "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
  "provenance": "derived",
@@ -55,14 +55,14 @@
    "beat": "settle",
    "hand": [
     373.3,
-    338.6
+    337.2
    ],
    "blade_angle_deg": -6.0,
    "tip_est": [
     522.0,
-    956.0
+    955.0
    ],
-   "tip_measured_px": 598.5,
+   "tip_measured_px": 598.9,
    "clips": false
   },
   {
@@ -70,75 +70,201 @@
    "beat": "breath in",
    "hand": [
     373.3,
-    334.6
+    336.0
+   ],
+   "blade_angle_deg": -4.0,
+   "tip_est": [
+    543.0,
+    948.0
+   ],
+   "tip_measured_px": 598.7,
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "breath in",
+   "hand": [
+    373.3,
+    334.9
    ],
    "blade_angle_deg": -2.0,
    "tip_est": [
     565.0,
-    940.0
+    941.0
+   ],
+   "tip_measured_px": 599.0,
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "level",
+   "hand": [
+    373.3,
+    333.7
+   ],
+   "blade_angle_deg": 0.0,
+   "tip_est": [
+    586.0,
+    932.0
    ],
    "tip_measured_px": 598.3,
    "clips": false
   },
   {
-   "i": 3,
-   "beat": "top",
+   "i": 5,
+   "beat": "breath out",
    "hand": [
     373.3,
-    331.6
+    332.5
    ],
    "blade_angle_deg": 2.0,
    "tip_est": [
     607.0,
-    922.0
+    923.0
    ],
-   "tip_measured_px": 598.2,
+   "tip_measured_px": 598.3,
    "clips": false
   },
   {
-   "i": 4,
+   "i": 6,
    "beat": "breath out",
    "hand": [
     373.3,
-    334.6
+    331.4
    ],
-   "blade_angle_deg": 6.0,
+   "blade_angle_deg": 4.0,
    "tip_est": [
-    647.0,
-    908.0
+    627.0,
+    914.0
    ],
    "tip_measured_px": 598.9,
    "clips": false
   },
   {
-   "i": 5,
-   "beat": "settle",
+   "i": 7,
+   "beat": "top",
    "hand": [
     373.3,
-    338.6
+    330.2
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    647.0,
+    903.0
+   ],
+   "tip_measured_px": 598.3,
+   "clips": false
+  },
+  {
+   "i": 8,
+   "beat": "breath out",
+   "hand": [
+    373.3,
+    331.4
+   ],
+   "blade_angle_deg": 4.0,
+   "tip_est": [
+    627.0,
+    914.0
+   ],
+   "tip_measured_px": 598.9,
+   "clips": false
+  },
+  {
+   "i": 9,
+   "beat": "breath out",
+   "hand": [
+    373.3,
+    332.5
    ],
    "blade_angle_deg": 2.0,
    "tip_est": [
     607.0,
-    929.0
+    923.0
    ],
-   "tip_measured_px": 598.2,
+   "tip_measured_px": 598.3,
    "clips": false
   },
   {
-   "i": 6,
-   "beat": "wrap",
+   "i": 10,
+   "beat": "level",
    "hand": [
     373.3,
-    336.6
+    333.7
+   ],
+   "blade_angle_deg": 0.0,
+   "tip_est": [
+    586.0,
+    932.0
+   ],
+   "tip_measured_px": 598.3,
+   "clips": false
+  },
+  {
+   "i": 11,
+   "beat": "breath in",
+   "hand": [
+    373.3,
+    334.9
    ],
    "blade_angle_deg": -2.0,
    "tip_est": [
     565.0,
-    942.0
+    941.0
    ],
-   "tip_measured_px": 598.3,
+   "tip_measured_px": 599.0,
+   "clips": false
+  },
+  {
+   "i": 12,
+   "beat": "wrap",
+   "hand": [
+    373.3,
+    336.0
+   ],
+   "blade_angle_deg": -4.0,
+   "tip_est": [
+    543.0,
+    948.0
+   ],
+   "tip_measured_px": 598.7,
    "clips": false
   }
- ]
+ ],
+ "rebuild_history": [
+  {
+   "at": "2026-12-10",
+   "by": "NERO foundation lane",
+   "what": "IDLE rebuilt at twelve frames",
+   "why": "the six-frame track moved the blade tip two tip-widths per frame and read as a tick; the twelve-frame track keeps the same -6 to +6 travel at one tip-width per step and gives a one-second cycle",
+   "previous_record": "row_IDLE.pre_idle12.provenance.json"
+  }
+ ],
+ "previous_build": {
+  "cell_w": 768,
+  "cell_h": 1024,
+  "centre_x": 285.3,
+  "ground_y": 836.6,
+  "frames": 6,
+  "layer_origin_offset_px": [
+   -472.7,
+   -523.4
+  ],
+  "transform": {
+   "kind": "rotate_about_declared_grip",
+   "pivot": "declared grip",
+   "scale": 0.91463,
+   "pose_offset_deg": 0.0,
+   "reach_px": 600.0,
+   "grip_to_tip_px": 656.0,
+   "sprite_carry_deg": 180,
+   "angle_zero": "blade straight down",
+   "positive_angle": "blade toward +X"
+  },
+  "sprite": {
+   "path": "NERO/weapons/doom_axe/master_doom_axe.png",
+   "sha256": "a434a4ec2e527616d4bf05380714eaadb4092c2e1a74cd9b362aed7edc98e311"
+  },
+  "record": "row_IDLE.pre_idle12.provenance.json"
+ }
 }

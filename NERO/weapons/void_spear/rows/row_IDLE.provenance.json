@@ -1,15 +1,15 @@
 {
  "family": "void_spear",
  "animation": "IDLE",
- "frames": 6,
+ "frames": 12,
  "cell": 1472,
  "cell_w": 704,
  "cell_h": 1472,
  "centre_x": 242.7,
- "ground_y": 1024.4,
+ "ground_y": 1022.3,
  "layer_origin_offset_px": [
   -515.3,
-  -335.6
+  -337.7
  ],
  "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
  "provenance": "derived",
@@ -55,14 +55,14 @@
    "beat": "settle",
    "hand": [
     330.7,
-    526.4
+    524.3
    ],
    "blade_angle_deg": -6.0,
    "tip_est": [
     235.0,
-    1420.0
+    1418.0
    ],
-   "tip_measured_px": 898.7,
+   "tip_measured_px": 898.8,
    "clips": false
   },
   {
@@ -70,75 +70,201 @@
    "beat": "breath in",
    "hand": [
     330.7,
-    522.4
+    523.1
    ],
-   "blade_angle_deg": -2.0,
+   "blade_angle_deg": -4.0,
    "tip_est": [
-    297.0,
-    1420.0
+    266.0,
+    1419.0
    ],
    "tip_measured_px": 898.2,
    "clips": false
   },
   {
    "i": 3,
-   "beat": "top",
+   "beat": "breath in",
    "hand": [
     330.7,
-    519.4
+    522.0
    ],
-   "blade_angle_deg": 2.0,
+   "blade_angle_deg": -2.0,
    "tip_est": [
-    361.0,
-    1417.0
+    298.0,
+    1420.0
    ],
-   "tip_measured_px": 898.1,
+   "tip_measured_px": 898.6,
    "clips": false
   },
   {
    "i": 4,
-   "beat": "breath out",
+   "beat": "level",
    "hand": [
     330.7,
-    522.4
+    520.8
    ],
-   "blade_angle_deg": 6.0,
+   "blade_angle_deg": 0.0,
    "tip_est": [
-    424.0,
-    1416.0
+    329.0,
+    1419.0
    ],
-   "tip_measured_px": 898.5,
+   "tip_measured_px": 898.2,
    "clips": false
   },
   {
    "i": 5,
-   "beat": "settle",
+   "beat": "breath out",
    "hand": [
     330.7,
-    526.4
+    519.6
    ],
    "blade_angle_deg": 2.0,
    "tip_est": [
     361.0,
-    1424.0
+    1418.0
    ],
-   "tip_measured_px": 898.1,
+   "tip_measured_px": 898.9,
    "clips": false
   },
   {
    "i": 6,
-   "beat": "wrap",
+   "beat": "breath out",
    "hand": [
     330.7,
-    524.4
+    518.5
+   ],
+   "blade_angle_deg": 4.0,
+   "tip_est": [
+    392.0,
+    1415.0
+   ],
+   "tip_measured_px": 898.6,
+   "clips": false
+  },
+  {
+   "i": 7,
+   "beat": "top",
+   "hand": [
+    330.7,
+    517.3
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    424.0,
+    1411.0
+   ],
+   "tip_measured_px": 898.6,
+   "clips": false
+  },
+  {
+   "i": 8,
+   "beat": "breath out",
+   "hand": [
+    330.7,
+    518.5
+   ],
+   "blade_angle_deg": 4.0,
+   "tip_est": [
+    392.0,
+    1415.0
+   ],
+   "tip_measured_px": 898.6,
+   "clips": false
+  },
+  {
+   "i": 9,
+   "beat": "breath out",
+   "hand": [
+    330.7,
+    519.6
+   ],
+   "blade_angle_deg": 2.0,
+   "tip_est": [
+    361.0,
+    1418.0
+   ],
+   "tip_measured_px": 898.9,
+   "clips": false
+  },
+  {
+   "i": 10,
+   "beat": "level",
+   "hand": [
+    330.7,
+    520.8
+   ],
+   "blade_angle_deg": 0.0,
+   "tip_est": [
+    329.0,
+    1419.0
+   ],
+   "tip_measured_px": 898.2,
+   "clips": false
+  },
+  {
+   "i": 11,
+   "beat": "breath in",
+   "hand": [
+    330.7,
+    522.0
    ],
    "blade_angle_deg": -2.0,
    "tip_est": [
-    297.0,
-    1422.0
+    298.0,
+    1420.0
+   ],
+   "tip_measured_px": 898.6,
+   "clips": false
+  },
+  {
+   "i": 12,
+   "beat": "wrap",
+   "hand": [
+    330.7,
+    523.1
+   ],
+   "blade_angle_deg": -4.0,
+   "tip_est": [
+    266.0,
+    1419.0
    ],
    "tip_measured_px": 898.2,
    "clips": false
   }
- ]
+ ],
+ "rebuild_history": [
+  {
+   "at": "2026-12-10",
+   "by": "NERO foundation lane",
+   "what": "IDLE rebuilt at twelve frames",
+   "why": "the six-frame track moved the blade tip two tip-widths per frame and read as a tick; the twelve-frame track keeps the same -6 to +6 travel at one tip-width per step and gives a one-second cycle",
+   "previous_record": "row_IDLE.pre_idle12.provenance.json"
+  }
+ ],
+ "previous_build": {
+  "cell_w": 704,
+  "cell_h": 1472,
+  "centre_x": 242.7,
+  "ground_y": 1024.4,
+  "frames": 6,
+  "layer_origin_offset_px": [
+   -515.3,
+   -335.6
+  ],
+  "transform": {
+   "kind": "rotate_about_declared_grip",
+   "pivot": "declared grip",
+   "scale": 1.41509,
+   "pose_offset_deg": 0.0,
+   "reach_px": 900.0,
+   "grip_to_tip_px": 636.0,
+   "sprite_carry_deg": 180,
+   "angle_zero": "blade straight down",
+   "positive_angle": "blade toward +X"
+  },
+  "sprite": {
+   "path": "NERO/weapons/void_spear/master_void_spear.png",
+   "sha256": "494ef0b543bb5d30801cbeb5710a9baf812d54b469155c1bc8f7881ae7deb6f2"
+  },
+  "record": "row_IDLE.pre_idle12.provenance.json"
+ }
 }

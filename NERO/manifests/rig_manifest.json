@@ -1,1014 +1,1014 @@
 {
-  "schema": "nero.rig_manifest/v1",
-  "library": "NERO",
-  "generated": "2026-12-08",
-  "reference": {
-    "identity_authority": "NERO/NERO_reference_approved.jpg (repo amlabs-003/shade-versus-prompts, NERO/NERO_reference_approved.jpg)",
-    "identity_anchors": [
-      "spiky black hair with a violet edge light",
-      "face held in shadow under the fringe, no readable facial features",
-      "layered matte black plate with thin gold fracture lines",
-      "red rim light on the near side, violet rim light on the far side",
-      "ragged waist wrap and torn skirt of cloth strips",
-      "spiked pauldron on the character's right shoulder",
-      "spiked shin and boot plates",
-      "long straight blade with a red glowing edge, held in the right hand"
-    ],
-    "reference_crop_note": "the reference is a full-body front view on a flat dark backdrop; proportions and silhouette are read from it, exact pixel pivots are derived from the canonical proportions below"
-  },
-  "canvas": {
-    "width": 1024,
-    "height": 1024,
-    "origin": "top-left (0,0)",
-    "x_axis": "+X is screen right (the direction NERO faces in gameplay)",
-    "y_axis": "+Y is screen down",
-    "color_space": "sRGB",
-    "alpha": "straight (non-premultiplied) alpha, genuine transparency",
-    "frame_rule": "every frame of every sheet is exactly 1024x1024"
-  },
-  "orientation": {
-    "gameplay": "2D side view, NERO faces +X (screen right)",
-    "showcase": "front view, facing the viewer, full body",
-    "camera_side": "the camera sits on NERO's right side, so his right limbs are the near limbs",
-    "naming": {
-      "near": "character's RIGHT side, closest to the camera in the gameplay side view",
-      "far": "character's LEFT side, furthest from the camera in the gameplay side view",
-      "left_asset / right_asset": "used only for paired weapons (Twin Fangs, War Claws) and means the character's left and right, never screen left/right"
-    }
-  },
-  "scale": {
-    "character_height_px": 900,
-    "head_height_px": 120,
-    "head_units": 7.5,
-    "baseline_y": 968,
-    "sole_y": 968,
-    "crown_y": 68,
-    "body_center_x": 512,
-    "pixels_per_meter": 450,
-    "character_height_m": 2.0,
-    "note": "900 px from crown to sole inside a 1024 px frame leaves 56 px above the crown and 56 px below the sole for jump, crouch and weapon travel."
-  },
-  "baseline": {
-    "ground_y": 968,
-    "sole_y": 968,
-    "crown_y": 68,
-    "rule": "in every gameplay frame the planted foot's sole sits on y=968; the rig root stays on the body centre line x=512"
-  },
-  "origin": {
-    "x": 512,
-    "y": 480,
-    "bone": "root",
-    "rule": "every layer is authored on the full 1024x1024 frame, so a layer's own origin is the frame corner and its content lands where the rig says it should"
-  },
-  "bones": [
-    {
-      "id": "root",
-      "parent": null,
-      "pivot": {
-        "x": 512,
-        "y": 480
-      },
-      "notes": "whole-character transform; every other bone is a child of this"
-    },
-    {
-      "id": "pelvis",
-      "parent": "root",
-      "pivot": {
-        "x": 512,
-        "y": 480
-      },
-      "notes": "hip centre"
-    },
-    {
-      "id": "spine_01",
-      "parent": "pelvis",
-      "pivot": {
-        "x": 512,
-        "y": 430
-      },
-      "notes": "lower spine"
-    },
-    {
-      "id": "spine_02",
-      "parent": "spine_01",
-      "pivot": {
-        "x": 512,
-        "y": 372
-      },
-      "notes": "mid spine"
-    },
-    {
-      "id": "chest",
-      "parent": "spine_02",
-      "pivot": {
-        "x": 512,
-        "y": 300
-      },
-      "notes": "upper chest / ribcage"
-    },
-    {
-      "id": "neck",
-      "parent": "chest",
-      "pivot": {
-        "x": 512,
-        "y": 216
-      },
-      "notes": "neck base"
-    },
-    {
-      "id": "head",
-      "parent": "neck",
-      "pivot": {
-        "x": 512,
-        "y": 188
-      },
-      "notes": "head pivot at the jaw line; rotates about the neck"
-    },
-    {
-      "id": "hair_01",
-      "parent": "head",
-      "pivot": {
-        "x": 512,
-        "y": 120
-      },
-      "notes": "hair root, secondary motion"
-    },
-    {
-      "id": "hair_02",
-      "parent": "hair_01",
-      "pivot": {
-        "x": 512,
-        "y": 84
-      },
-      "notes": "hair tip cluster, secondary motion"
-    },
-    {
-      "id": "clavicle_near",
-      "parent": "chest",
-      "pivot": {
-        "x": 540,
-        "y": 258
-      },
-      "notes": "near shoulder yoke"
-    },
-    {
-      "id": "upper_arm_near",
-      "parent": "clavicle_near",
-      "pivot": {
-        "x": 548,
-        "y": 268
-      },
-      "notes": "near shoulder joint"
-    },
-    {
-      "id": "forearm_near",
-      "parent": "upper_arm_near",
-      "pivot": {
-        "x": 556,
-        "y": 404
-      },
-      "notes": "near elbow"
-    },
-    {
-      "id": "hand_near",
-      "parent": "forearm_near",
-      "pivot": {
-        "x": 566,
-        "y": 540
-      },
-      "notes": "near wrist; weapon grip pivot"
-    },
-    {
-      "id": "clavicle_far",
-      "parent": "chest",
-      "pivot": {
-        "x": 486,
-        "y": 258
-      },
-      "notes": "far shoulder yoke"
-    },
-    {
-      "id": "upper_arm_far",
-      "parent": "clavicle_far",
-      "pivot": {
-        "x": 480,
-        "y": 268
-      },
-      "notes": "far shoulder joint"
-    },
-    {
-      "id": "forearm_far",
-      "parent": "upper_arm_far",
-      "pivot": {
-        "x": 474,
-        "y": 404
-      },
-      "notes": "far elbow"
-    },
-    {
-      "id": "hand_far",
-      "parent": "forearm_far",
-      "pivot": {
-        "x": 468,
-        "y": 540
-      },
-      "notes": "far wrist; secondary grip pivot"
-    },
-    {
-      "id": "thigh_near",
-      "parent": "pelvis",
-      "pivot": {
-        "x": 528,
-        "y": 486
-      },
-      "notes": "near hip joint"
-    },
-    {
-      "id": "shin_near",
-      "parent": "thigh_near",
-      "pivot": {
-        "x": 536,
-        "y": 700
-      },
-      "notes": "near knee"
-    },
-    {
-      "id": "foot_near",
-      "parent": "shin_near",
-      "pivot": {
-        "x": 544,
-        "y": 940
-      },
-      "notes": "near ankle"
-    },
-    {
-      "id": "toe_near",
-      "parent": "foot_near",
-      "pivot": {
-        "x": 620,
-        "y": 962
-      },
-      "notes": "near toe"
-    },
-    {
-      "id": "thigh_far",
-      "parent": "pelvis",
-      "pivot": {
-        "x": 494,
-        "y": 486
-      },
-      "notes": "far hip joint"
-    },
-    {
-      "id": "shin_far",
-      "parent": "thigh_far",
-      "pivot": {
-        "x": 486,
-        "y": 700
-      },
-      "notes": "far knee"
-    },
-    {
-      "id": "foot_far",
-      "parent": "shin_far",
-      "pivot": {
-        "x": 478,
-        "y": 940
-      },
-      "notes": "far ankle"
-    },
-    {
-      "id": "toe_far",
-      "parent": "foot_far",
-      "pivot": {
-        "x": 554,
-        "y": 962
-      },
-      "notes": "far toe"
-    },
-    {
-      "id": "cape_01",
-      "parent": "chest",
-      "pivot": {
-        "x": 500,
-        "y": 300
-      },
-      "notes": "cape root, secondary motion"
-    },
-    {
-      "id": "cape_02",
-      "parent": "cape_01",
-      "pivot": {
-        "x": 492,
-        "y": 430
-      },
-      "notes": "cape mid, secondary motion"
-    },
-    {
-      "id": "cape_03",
-      "parent": "cape_02",
-      "pivot": {
-        "x": 486,
-        "y": 560
-      },
-      "notes": "cape hem, secondary motion"
-    },
-    {
-      "id": "skirt_01",
-      "parent": "pelvis",
-      "pivot": {
-        "x": 512,
-        "y": 470
-      },
-      "notes": "skirt root, secondary motion"
-    },
-    {
-      "id": "skirt_02",
-      "parent": "skirt_01",
-      "pivot": {
-        "x": 512,
-        "y": 560
-      },
-      "notes": "skirt hem, secondary motion"
-    }
+ "schema": "nero.rig_manifest/v1",
+ "library": "NERO",
+ "generated": "2026-12-08",
+ "reference": {
+  "identity_authority": "NERO/NERO_reference_approved.jpg (repo amlabs-003/shade-versus-prompts, NERO/NERO_reference_approved.jpg)",
+  "identity_anchors": [
+   "spiky black hair with a violet edge light",
+   "face held in shadow under the fringe, no readable facial features",
+   "layered matte black plate with thin gold fracture lines",
+   "red rim light on the near side, violet rim light on the far side",
+   "ragged waist wrap and torn skirt of cloth strips",
+   "spiked pauldron on the character's right shoulder",
+   "spiked shin and boot plates",
+   "long straight blade with a red glowing edge, held in the right hand"
   ],
-  "attachment_points": [
-    {
-      "id": "grip_near",
-      "bone": "hand_near",
-      "pos": {
-        "x": 566,
-        "y": 540
-      },
-      "rotation_deg": 0,
-      "kind": "weapon",
-      "notes": "primary weapon grip; every weapon family uses this"
-    },
-    {
-      "id": "grip_far",
-      "bone": "hand_far",
-      "pos": {
-        "x": 468,
-        "y": 540
-      },
-      "rotation_deg": 0,
-      "kind": "weapon",
-      "notes": "secondary grip; used by two-handed weapons (Void Spear, Soul Reaper, War Hammer, Doom Axe, Twinblade) and by the off-hand dagger of Twin Fangs"
-    },
-    {
-      "id": "grip_near_alt",
-      "bone": "hand_near",
-      "pos": {
-        "x": 566,
-        "y": 540
-      },
-      "rotation_deg": 0,
-      "kind": "weapon",
-      "notes": "reverse-grip socket for War Claws and for inverted Twin Fang holds"
-    },
-    {
-      "id": "back_mount",
-      "bone": "chest",
-      "pos": {
-        "x": 500,
-        "y": 320
-      },
-      "rotation_deg": 0,
-      "kind": "mount",
-      "notes": "sheathed weapon and back ornaments"
-    },
-    {
-      "id": "pauldron_mount_near",
-      "bone": "upper_arm_near",
-      "pos": {
-        "x": 548,
-        "y": 262
-      },
-      "rotation_deg": 0,
-      "kind": "armor",
-      "notes": "near pauldron"
-    },
-    {
-      "id": "pauldron_mount_far",
-      "bone": "upper_arm_far",
-      "pos": {
-        "x": 480,
-        "y": 262
-      },
-      "rotation_deg": 0,
-      "kind": "armor",
-      "notes": "far pauldron"
-    },
-    {
-      "id": "waist_mount_near",
-      "bone": "pelvis",
-      "pos": {
-        "x": 540,
-        "y": 476
-      },
-      "rotation_deg": 0,
-      "kind": "armor",
-      "notes": "near hip tasset and pouches"
-    },
-    {
-      "id": "waist_mount_far",
-      "bone": "pelvis",
-      "pos": {
-        "x": 484,
-        "y": 476
-      },
-      "rotation_deg": 0,
-      "kind": "armor",
-      "notes": "far hip tasset and pouches"
-    },
-    {
-      "id": "cape_root",
-      "bone": "chest",
-      "pos": {
-        "x": 500,
-        "y": 300
-      },
-      "rotation_deg": 0,
-      "kind": "cloth",
-      "notes": "cape and long scarf root"
-    },
-    {
-      "id": "fx_weapon_tip",
-      "bone": "grip_near",
-      "pos": {
-        "x": 566,
-        "y": 540
-      },
-      "rotation_deg": 0,
-      "kind": "fx",
-      "notes": "weapon-local tip anchor, offset is defined per weapon family"
-    },
-    {
-      "id": "fx_ground_impact",
-      "bone": "root",
-      "pos": {
-        "x": 512,
-        "y": 968
-      },
-      "rotation_deg": 0,
-      "kind": "fx",
-      "notes": "ground contact point for shockwaves and dust"
-    },
-    {
-      "id": "fx_aura_centre",
-      "bone": "chest",
-      "pos": {
-        "x": 512,
-        "y": 320
-      },
-      "rotation_deg": 0,
-      "kind": "fx",
-      "notes": "body aura centre"
-    },
-    {
-      "id": "head_anchor",
-      "bone": "head",
-      "pos": {
-        "x": 512,
-        "y": 150
-      },
-      "rotation_deg": 0,
-      "kind": "identity",
-      "notes": "face and helmet registration point"
-    }
-  ],
-  "part_pivots": [
-    {
-      "slot": "head_face",
-      "bone": "head",
-      "pivot_rule": "pivot on the head bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "hair",
-      "bone": "head",
-      "pivot_rule": "pivot on the head bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "helmet",
-      "bone": "head",
-      "pivot_rule": "pivot on the head bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "torso_underlayer",
-      "bone": "torso",
-      "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "chest_plate",
-      "bone": "torso",
-      "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "collar",
-      "bone": "torso",
-      "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "back_attachment",
-      "bone": "torso",
-      "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "pauldron_near",
-      "bone": "shoulders",
-      "pivot_rule": "pivot on the shoulders bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "pauldron_far",
-      "bone": "shoulders",
-      "pivot_rule": "pivot on the shoulders bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "upper_arm_near",
-      "bone": "arms",
-      "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "upper_arm_far",
-      "bone": "arms",
-      "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "forearm_guard_near",
-      "bone": "arms",
-      "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "forearm_guard_far",
-      "bone": "arms",
-      "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "glove_near",
-      "bone": "hands",
-      "pivot_rule": "pivot on the hands bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "glove_far",
-      "bone": "hands",
-      "pivot_rule": "pivot on the hands bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "belt",
-      "bone": "waist",
-      "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "skirt_front",
-      "bone": "waist",
-      "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "skirt_back",
-      "bone": "waist",
-      "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "hip_tasset_near",
-      "bone": "waist",
-      "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "hip_tasset_far",
-      "bone": "waist",
-      "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "thigh_near",
-      "bone": "legs",
-      "pivot_rule": "pivot on the legs bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "thigh_far",
-      "bone": "legs",
-      "pivot_rule": "pivot on the legs bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "shin_near",
-      "bone": "legs",
-      "pivot_rule": "pivot on the legs bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "shin_far",
-      "bone": "legs",
-      "pivot_rule": "pivot on the legs bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "boot_near",
-      "bone": "feet",
-      "pivot_rule": "pivot on the feet bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "boot_far",
-      "bone": "feet",
-      "pivot_rule": "pivot on the feet bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "cape",
-      "bone": "cloth",
-      "pivot_rule": "pivot on the cloth bone pivot; the component rotates with that bone and never with the parent"
-    },
-    {
-      "slot": "scarf",
-      "bone": "cloth",
-      "pivot_rule": "pivot on the cloth bone pivot; the component rotates with that bone and never with the parent"
-    }
-  ],
-  "layer_order": [
-    {
-      "z": 0,
-      "slot": "cape_back",
-      "notes": "cape and long trailing cloth, behind everything"
-    },
-    {
-      "z": 5,
-      "slot": "hair_back",
-      "notes": "hair mass behind the head silhouette"
-    },
-    {
-      "z": 10,
-      "slot": "back_attachment",
-      "notes": "back ornaments, sheathed weapon"
-    },
-    {
-      "z": 12,
-      "slot": "pauldron_far",
-      "notes": "far pauldron, behind the torso"
-    },
-    {
-      "z": 14,
-      "slot": "arm_far_upper",
-      "notes": "far upper arm"
-    },
-    {
-      "z": 16,
-      "slot": "arm_far_forearm",
-      "notes": "far forearm guard"
-    },
-    {
-      "z": 18,
-      "slot": "glove_far",
-      "notes": "far hand and glove"
-    },
-    {
-      "z": 20,
-      "slot": "leg_far",
-      "notes": "far thigh, shin, boot"
-    },
-    {
-      "z": 24,
-      "slot": "torso_underlayer",
-      "notes": "body base layer, always present"
-    },
-    {
-      "z": 28,
-      "slot": "skirt_back",
-      "notes": "rear cloth panels of the waist wrap"
-    },
-    {
-      "z": 32,
-      "slot": "belt",
-      "notes": "belt and pouches"
-    },
-    {
-      "z": 36,
-      "slot": "chest_plate",
-      "notes": "chest and back plates"
-    },
-    {
-      "z": 40,
-      "slot": "collar",
-      "notes": "collar, gorget, neck cloth"
-    },
-    {
-      "z": 44,
-      "slot": "leg_near",
-      "notes": "near thigh, shin, boot"
-    },
-    {
-      "z": 48,
-      "slot": "skirt_front",
-      "notes": "front cloth panels of the waist wrap"
-    },
-    {
-      "z": 52,
-      "slot": "head_face",
-      "notes": "face and head identity layer"
-    },
-    {
-      "z": 56,
-      "slot": "hair_front",
-      "notes": "front hair mass and fringe"
-    },
-    {
-      "z": 60,
-      "slot": "helmet",
-      "notes": "helmet or headgear, optional and removable"
-    },
-    {
-      "z": 64,
-      "slot": "arm_near_upper",
-      "notes": "near upper arm"
-    },
-    {
-      "z": 68,
-      "slot": "arm_near_forearm",
-      "notes": "near forearm guard"
-    },
-    {
-      "z": 72,
-      "slot": "glove_near",
-      "notes": "near hand and glove"
-    },
-    {
-      "z": 76,
-      "slot": "pauldron_near",
-      "notes": "near pauldron"
-    },
-    {
-      "z": 80,
-      "slot": "fx_aura_back",
-      "notes": "energy aura behind the character"
-    },
-    {
-      "z": 84,
-      "slot": "weapon_far",
-      "notes": "weapon or off-hand weapon drawn behind the body"
-    },
-    {
-      "z": 88,
-      "slot": "weapon_near",
-      "notes": "primary weapon in the near hand"
-    },
-    {
-      "z": 92,
-      "slot": "fx_weapon_front",
-      "notes": "weapon trails, impact flashes, charge effects"
-    },
-    {
-      "z": 96,
-      "slot": "scarf_front",
-      "notes": "front scarf and loose cloth in front of the body"
-    }
-  ],
-  "slots": [
-    {
-      "id": "head_face",
-      "region": "head",
-      "role": "identity",
-      "notes": "face and head; never fully covered by any armor set"
-    },
-    {
-      "id": "hair",
-      "region": "head",
-      "role": "identity",
-      "notes": "hair mass; never covered by any armor set"
-    },
-    {
-      "id": "helmet",
-      "region": "head",
-      "role": "optional",
-      "notes": "helmet or headgear; absent on all 15 sets so the face stays visible, provided as an optional layer"
-    },
-    {
-      "id": "torso_underlayer",
-      "region": "torso",
-      "role": "base",
-      "notes": "bodysuit under everything"
-    },
-    {
-      "id": "chest_plate",
-      "region": "torso",
-      "role": "armor",
-      "notes": "chest and back plate"
-    },
-    {
-      "id": "collar",
-      "region": "torso",
-      "role": "armor",
-      "notes": "collar, gorget, neck cloth"
-    },
-    {
-      "id": "back_attachment",
-      "region": "torso",
-      "role": "armor",
-      "notes": "back ornaments, sheathed weapon mount"
-    },
-    {
-      "id": "pauldron_near",
-      "region": "shoulders",
-      "role": "armor",
-      "notes": "near shoulder"
-    },
-    {
-      "id": "pauldron_far",
-      "region": "shoulders",
-      "role": "armor",
-      "notes": "far shoulder"
-    },
-    {
-      "id": "upper_arm_near",
-      "region": "arms",
-      "role": "armor",
-      "notes": "near upper arm"
-    },
-    {
-      "id": "upper_arm_far",
-      "region": "arms",
-      "role": "armor",
-      "notes": "far upper arm"
-    },
-    {
-      "id": "forearm_guard_near",
-      "region": "arms",
-      "role": "armor",
-      "notes": "near forearm"
-    },
-    {
-      "id": "forearm_guard_far",
-      "region": "arms",
-      "role": "armor",
-      "notes": "far forearm"
-    },
-    {
-      "id": "glove_near",
-      "region": "hands",
-      "role": "armor",
-      "notes": "near hand"
-    },
-    {
-      "id": "glove_far",
-      "region": "hands",
-      "role": "armor",
-      "notes": "far hand"
-    },
-    {
-      "id": "belt",
-      "region": "waist",
-      "role": "armor",
-      "notes": "belt and pouches"
-    },
-    {
-      "id": "skirt_front",
-      "region": "waist",
-      "role": "cloth",
-      "notes": "front waist cloth"
-    },
-    {
-      "id": "skirt_back",
-      "region": "waist",
-      "role": "cloth",
-      "notes": "rear waist cloth"
-    },
-    {
-      "id": "hip_tasset_near",
-      "region": "waist",
-      "role": "armor",
-      "notes": "near hip plate"
-    },
-    {
-      "id": "hip_tasset_far",
-      "region": "waist",
-      "role": "armor",
-      "notes": "far hip plate"
-    },
-    {
-      "id": "thigh_near",
-      "region": "legs",
-      "role": "armor",
-      "notes": "near thigh"
-    },
-    {
-      "id": "thigh_far",
-      "region": "legs",
-      "role": "armor",
-      "notes": "far thigh"
-    },
-    {
-      "id": "shin_near",
-      "region": "legs",
-      "role": "armor",
-      "notes": "near shin"
-    },
-    {
-      "id": "shin_far",
-      "region": "legs",
-      "role": "armor",
-      "notes": "far shin"
-    },
-    {
-      "id": "boot_near",
-      "region": "feet",
-      "role": "armor",
-      "notes": "near boot"
-    },
-    {
-      "id": "boot_far",
-      "region": "feet",
-      "role": "armor",
-      "notes": "far boot"
-    },
-    {
-      "id": "cape",
-      "region": "cloth",
-      "role": "cloth",
-      "notes": "cape, secondary motion"
-    },
-    {
-      "id": "scarf",
-      "region": "cloth",
-      "role": "cloth",
-      "notes": "long scarf, secondary motion"
-    }
-  ],
-  "animation_frame_counts": [
-    {
-      "animation": "IDLE",
-      "frames": 6,
-      "type": "loop",
-      "notes": "balanced ready stance, weight settled, weapon in its own guard angle"
-    },
-    {
-      "animation": "WALK",
-      "frames": 8,
-      "type": "loop",
-      "notes": "grounded stride with contact, down, pass and up poses per step"
-    },
-    {
-      "animation": "RUN",
-      "frames": 8,
-      "type": "loop",
-      "notes": "committed sprint, torso pitched forward, weapon carried to clear the legs"
-    },
-    {
-      "animation": "BLOCK",
-      "frames": 4,
-      "type": "hold",
-      "notes": "guard pose entered, held, and absorbing a hit"
-    },
-    {
-      "animation": "HIT",
-      "frames": 3,
-      "type": "one-shot",
-      "notes": "impact, recoil, partial recovery"
-    },
-    {
-      "animation": "ATTACK_1",
-      "frames": 6,
-      "type": "one-shot",
-      "notes": "anticipation, active frames, impact, recovery"
-    },
-    {
-      "animation": "ATTACK_2",
-      "frames": 8,
-      "type": "one-shot",
-      "notes": "second attack with distinct body rotation and footwork"
-    },
-    {
-      "animation": "SPECIAL_ATTACK",
-      "frames": 10,
-      "type": "one-shot",
-      "notes": "charge, weapon-specific path, impact, finish"
-    },
-    {
-      "animation": "JUMP",
-      "frames": 6,
-      "type": "one-shot",
-      "notes": "crouch, launch, rise"
-    },
-    {
-      "animation": "FALL",
-      "frames": 4,
-      "type": "loop",
-      "notes": "airborne descent"
-    },
-    {
-      "animation": "GET_UP",
-      "frames": 5,
-      "type": "one-shot",
-      "notes": "from the ground to standing"
-    },
-    {
-      "animation": "DEATH",
-      "frames": 6,
-      "type": "one-shot",
-      "notes": "stagger, collapse, settle"
-    },
-    {
-      "animation": "VICTORY",
-      "frames": 6,
-      "type": "one-shot",
-      "notes": "weapon displayed, identity readable"
-    }
-  ],
-  "frames_per_weapon_family": 80,
-  "pivot_verification": {
-    "status": "declared, not hand-placed against the artwork",
-    "detail": "bone pivots are derived from canonical 7.5-head proportions on the 900 px character; they are the contract every layer is authored to. They are not yet measured against a hand-painted layer set, because no layer set exists yet."
+  "reference_crop_note": "the reference is a full-body front view on a flat dark backdrop; proportions and silhouette are read from it, exact pixel pivots are derived from the canonical proportions below"
+ },
+ "canvas": {
+  "width": 1024,
+  "height": 1024,
+  "origin": "top-left (0,0)",
+  "x_axis": "+X is screen right (the direction NERO faces in gameplay)",
+  "y_axis": "+Y is screen down",
+  "color_space": "sRGB",
+  "alpha": "straight (non-premultiplied) alpha, genuine transparency",
+  "frame_rule": "every frame of every sheet is exactly 1024x1024"
+ },
+ "orientation": {
+  "gameplay": "2D side view, NERO faces +X (screen right)",
+  "showcase": "front view, facing the viewer, full body",
+  "camera_side": "the camera sits on NERO's right side, so his right limbs are the near limbs",
+  "naming": {
+   "near": "character's RIGHT side, closest to the camera in the gameplay side view",
+   "far": "character's LEFT side, furthest from the camera in the gameplay side view",
+   "left_asset / right_asset": "used only for paired weapons (Twin Fangs, War Claws) and means the character's left and right, never screen left/right"
   }
+ },
+ "scale": {
+  "character_height_px": 900,
+  "head_height_px": 120,
+  "head_units": 7.5,
+  "baseline_y": 968,
+  "sole_y": 968,
+  "crown_y": 68,
+  "body_center_x": 512,
+  "pixels_per_meter": 450,
+  "character_height_m": 2.0,
+  "note": "900 px from crown to sole inside a 1024 px frame leaves 56 px above the crown and 56 px below the sole for jump, crouch and weapon travel."
+ },
+ "baseline": {
+  "ground_y": 968,
+  "sole_y": 968,
+  "crown_y": 68,
+  "rule": "in every gameplay frame the planted foot's sole sits on y=968; the rig root stays on the body centre line x=512"
+ },
+ "origin": {
+  "x": 512,
+  "y": 480,
+  "bone": "root",
+  "rule": "every layer is authored on the full 1024x1024 frame, so a layer's own origin is the frame corner and its content lands where the rig says it should"
+ },
+ "bones": [
+  {
+   "id": "root",
+   "parent": null,
+   "pivot": {
+    "x": 512,
+    "y": 480
+   },
+   "notes": "whole-character transform; every other bone is a child of this"
+  },
+  {
+   "id": "pelvis",
+   "parent": "root",
+   "pivot": {
+    "x": 512,
+    "y": 480
+   },
+   "notes": "hip centre"
+  },
+  {
+   "id": "spine_01",
+   "parent": "pelvis",
+   "pivot": {
+    "x": 512,
+    "y": 430
+   },
+   "notes": "lower spine"
+  },
+  {
+   "id": "spine_02",
+   "parent": "spine_01",
+   "pivot": {
+    "x": 512,
+    "y": 372
+   },
+   "notes": "mid spine"
+  },
+  {
+   "id": "chest",
+   "parent": "spine_02",
+   "pivot": {
+    "x": 512,
+    "y": 300
+   },
+   "notes": "upper chest / ribcage"
+  },
+  {
+   "id": "neck",
+   "parent": "chest",
+   "pivot": {
+    "x": 512,
+    "y": 216
+   },
+   "notes": "neck base"
+  },
+  {
+   "id": "head",
+   "parent": "neck",
+   "pivot": {
+    "x": 512,
+    "y": 188
+   },
+   "notes": "head pivot at the jaw line; rotates about the neck"
+  },
+  {
+   "id": "hair_01",
+   "parent": "head",
+   "pivot": {
+    "x": 512,
+    "y": 120
+   },
+   "notes": "hair root, secondary motion"
+  },
+  {
+   "id": "hair_02",
+   "parent": "hair_01",
+   "pivot": {
+    "x": 512,
+    "y": 84
+   },
+   "notes": "hair tip cluster, secondary motion"
+  },
+  {
+   "id": "clavicle_near",
+   "parent": "chest",
+   "pivot": {
+    "x": 540,
+    "y": 258
+   },
+   "notes": "near shoulder yoke"
+  },
+  {
+   "id": "upper_arm_near",
+   "parent": "clavicle_near",
+   "pivot": {
+    "x": 548,
+    "y": 268
+   },
+   "notes": "near shoulder joint"
+  },
+  {
+   "id": "forearm_near",
+   "parent": "upper_arm_near",
+   "pivot": {
+    "x": 556,
+    "y": 404
+   },
+   "notes": "near elbow"
+  },
+  {
+   "id": "hand_near",
+   "parent": "forearm_near",
+   "pivot": {
+    "x": 566,
+    "y": 540
+   },
+   "notes": "near wrist; weapon grip pivot"
+  },
+  {
+   "id": "clavicle_far",
+   "parent": "chest",
+   "pivot": {
+    "x": 486,
+    "y": 258
+   },
+   "notes": "far shoulder yoke"
+  },
+  {
+   "id": "upper_arm_far",
+   "parent": "clavicle_far",
+   "pivot": {
+    "x": 480,
+    "y": 268
+   },
+   "notes": "far shoulder joint"
+  },
+  {
+   "id": "forearm_far",
+   "parent": "upper_arm_far",
+   "pivot": {
+    "x": 474,
+    "y": 404
+   },
+   "notes": "far elbow"
+  },
+  {
+   "id": "hand_far",
+   "parent": "forearm_far",
+   "pivot": {
+    "x": 468,
+    "y": 540
+   },
+   "notes": "far wrist; secondary grip pivot"
+  },
+  {
+   "id": "thigh_near",
+   "parent": "pelvis",
+   "pivot": {
+    "x": 528,
+    "y": 486
+   },
+   "notes": "near hip joint"
+  },
+  {
+   "id": "shin_near",
+   "parent": "thigh_near",
+   "pivot": {
+    "x": 536,
+    "y": 700
+   },
+   "notes": "near knee"
+  },
+  {
+   "id": "foot_near",
+   "parent": "shin_near",
+   "pivot": {
+    "x": 544,
+    "y": 940
+   },
+   "notes": "near ankle"
+  },
+  {
+   "id": "toe_near",
+   "parent": "foot_near",
+   "pivot": {
+    "x": 620,
+    "y": 962
+   },
+   "notes": "near toe"
+  },
+  {
+   "id": "thigh_far",
+   "parent": "pelvis",
+   "pivot": {
+    "x": 494,
+    "y": 486
+   },
+   "notes": "far hip joint"
+  },
+  {
+   "id": "shin_far",
+   "parent": "thigh_far",
+   "pivot": {
+    "x": 486,
+    "y": 700
+   },
+   "notes": "far knee"
+  },
+  {
+   "id": "foot_far",
+   "parent": "shin_far",
+   "pivot": {
+    "x": 478,
+    "y": 940
+   },
+   "notes": "far ankle"
+  },
+  {
+   "id": "toe_far",
+   "parent": "foot_far",
+   "pivot": {
+    "x": 554,
+    "y": 962
+   },
+   "notes": "far toe"
+  },
+  {
+   "id": "cape_01",
+   "parent": "chest",
+   "pivot": {
+    "x": 500,
+    "y": 300
+   },
+   "notes": "cape root, secondary motion"
+  },
+  {
+   "id": "cape_02",
+   "parent": "cape_01",
+   "pivot": {
+    "x": 492,
+    "y": 430
+   },
+   "notes": "cape mid, secondary motion"
+  },
+  {
+   "id": "cape_03",
+   "parent": "cape_02",
+   "pivot": {
+    "x": 486,
+    "y": 560
+   },
+   "notes": "cape hem, secondary motion"
+  },
+  {
+   "id": "skirt_01",
+   "parent": "pelvis",
+   "pivot": {
+    "x": 512,
+    "y": 470
+   },
+   "notes": "skirt root, secondary motion"
+  },
+  {
+   "id": "skirt_02",
+   "parent": "skirt_01",
+   "pivot": {
+    "x": 512,
+    "y": 560
+   },
+   "notes": "skirt hem, secondary motion"
+  }
+ ],
+ "attachment_points": [
+  {
+   "id": "grip_near",
+   "bone": "hand_near",
+   "pos": {
+    "x": 566,
+    "y": 540
+   },
+   "rotation_deg": 0,
+   "kind": "weapon",
+   "notes": "primary weapon grip; every weapon family uses this"
+  },
+  {
+   "id": "grip_far",
+   "bone": "hand_far",
+   "pos": {
+    "x": 468,
+    "y": 540
+   },
+   "rotation_deg": 0,
+   "kind": "weapon",
+   "notes": "secondary grip; used by two-handed weapons (Void Spear, Soul Reaper, War Hammer, Doom Axe, Twinblade) and by the off-hand dagger of Twin Fangs"
+  },
+  {
+   "id": "grip_near_alt",
+   "bone": "hand_near",
+   "pos": {
+    "x": 566,
+    "y": 540
+   },
+   "rotation_deg": 0,
+   "kind": "weapon",
+   "notes": "reverse-grip socket for War Claws and for inverted Twin Fang holds"
+  },
+  {
+   "id": "back_mount",
+   "bone": "chest",
+   "pos": {
+    "x": 500,
+    "y": 320
+   },
+   "rotation_deg": 0,
+   "kind": "mount",
+   "notes": "sheathed weapon and back ornaments"
+  },
+  {
+   "id": "pauldron_mount_near",
+   "bone": "upper_arm_near",
+   "pos": {
+    "x": 548,
+    "y": 262
+   },
+   "rotation_deg": 0,
+   "kind": "armor",
+   "notes": "near pauldron"
+  },
+  {
+   "id": "pauldron_mount_far",
+   "bone": "upper_arm_far",
+   "pos": {
+    "x": 480,
+    "y": 262
+   },
+   "rotation_deg": 0,
+   "kind": "armor",
+   "notes": "far pauldron"
+  },
+  {
+   "id": "waist_mount_near",
+   "bone": "pelvis",
+   "pos": {
+    "x": 540,
+    "y": 476
+   },
+   "rotation_deg": 0,
+   "kind": "armor",
+   "notes": "near hip tasset and pouches"
+  },
+  {
+   "id": "waist_mount_far",
+   "bone": "pelvis",
+   "pos": {
+    "x": 484,
+    "y": 476
+   },
+   "rotation_deg": 0,
+   "kind": "armor",
+   "notes": "far hip tasset and pouches"
+  },
+  {
+   "id": "cape_root",
+   "bone": "chest",
+   "pos": {
+    "x": 500,
+    "y": 300
+   },
+   "rotation_deg": 0,
+   "kind": "cloth",
+   "notes": "cape and long scarf root"
+  },
+  {
+   "id": "fx_weapon_tip",
+   "bone": "grip_near",
+   "pos": {
+    "x": 566,
+    "y": 540
+   },
+   "rotation_deg": 0,
+   "kind": "fx",
+   "notes": "weapon-local tip anchor, offset is defined per weapon family"
+  },
+  {
+   "id": "fx_ground_impact",
+   "bone": "root",
+   "pos": {
+    "x": 512,
+    "y": 968
+   },
+   "rotation_deg": 0,
+   "kind": "fx",
+   "notes": "ground contact point for shockwaves and dust"
+  },
+  {
+   "id": "fx_aura_centre",
+   "bone": "chest",
+   "pos": {
+    "x": 512,
+    "y": 320
+   },
+   "rotation_deg": 0,
+   "kind": "fx",
+   "notes": "body aura centre"
+  },
+  {
+   "id": "head_anchor",
+   "bone": "head",
+   "pos": {
+    "x": 512,
+    "y": 150
+   },
+   "rotation_deg": 0,
+   "kind": "identity",
+   "notes": "face and helmet registration point"
+  }
+ ],
+ "part_pivots": [
+  {
+   "slot": "head_face",
+   "bone": "head",
+   "pivot_rule": "pivot on the head bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "hair",
+   "bone": "head",
+   "pivot_rule": "pivot on the head bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "helmet",
+   "bone": "head",
+   "pivot_rule": "pivot on the head bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "torso_underlayer",
+   "bone": "torso",
+   "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "chest_plate",
+   "bone": "torso",
+   "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "collar",
+   "bone": "torso",
+   "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "back_attachment",
+   "bone": "torso",
+   "pivot_rule": "pivot on the torso bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "pauldron_near",
+   "bone": "shoulders",
+   "pivot_rule": "pivot on the shoulders bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "pauldron_far",
+   "bone": "shoulders",
+   "pivot_rule": "pivot on the shoulders bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "upper_arm_near",
+   "bone": "arms",
+   "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "upper_arm_far",
+   "bone": "arms",
+   "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "forearm_guard_near",
+   "bone": "arms",
+   "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "forearm_guard_far",
+   "bone": "arms",
+   "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "glove_near",
+   "bone": "hands",
+   "pivot_rule": "pivot on the hands bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "glove_far",
+   "bone": "hands",
+   "pivot_rule": "pivot on the hands bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "belt",
+   "bone": "waist",
+   "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "skirt_front",
+   "bone": "waist",
+   "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "skirt_back",
+   "bone": "waist",
+   "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "hip_tasset_near",
+   "bone": "waist",
+   "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "hip_tasset_far",
+   "bone": "waist",
+   "pivot_rule": "pivot on the waist bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "thigh_near",
+   "bone": "legs",
+   "pivot_rule": "pivot on the legs bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "thigh_far",
+   "bone": "legs",
+   "pivot_rule": "pivot on the legs bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "shin_near",
+   "bone": "legs",
+   "pivot_rule": "pivot on the legs bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "shin_far",
+   "bone": "legs",
+   "pivot_rule": "pivot on the legs bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "boot_near",
+   "bone": "feet",
+   "pivot_rule": "pivot on the feet bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "boot_far",
+   "bone": "feet",
+   "pivot_rule": "pivot on the feet bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "cape",
+   "bone": "cloth",
+   "pivot_rule": "pivot on the cloth bone pivot; the component rotates with that bone and never with the parent"
+  },
+  {
+   "slot": "scarf",
+   "bone": "cloth",
+   "pivot_rule": "pivot on the cloth bone pivot; the component rotates with that bone and never with the parent"
+  }
+ ],
+ "layer_order": [
+  {
+   "z": 0,
+   "slot": "cape_back",
+   "notes": "cape and long trailing cloth, behind everything"
+  },
+  {
+   "z": 5,
+   "slot": "hair_back",
+   "notes": "hair mass behind the head silhouette"
+  },
+  {
+   "z": 10,
+   "slot": "back_attachment",
+   "notes": "back ornaments, sheathed weapon"
+  },
+  {
+   "z": 12,
+   "slot": "pauldron_far",
+   "notes": "far pauldron, behind the torso"
+  },
+  {
+   "z": 14,
+   "slot": "arm_far_upper",
+   "notes": "far upper arm"
+  },
+  {
+   "z": 16,
+   "slot": "arm_far_forearm",
+   "notes": "far forearm guard"
+  },
+  {
+   "z": 18,
+   "slot": "glove_far",
+   "notes": "far hand and glove"
+  },
+  {
+   "z": 20,
+   "slot": "leg_far",
+   "notes": "far thigh, shin, boot"
+  },
+  {
+   "z": 24,
+   "slot": "torso_underlayer",
+   "notes": "body base layer, always present"
+  },
+  {
+   "z": 28,
+   "slot": "skirt_back",
+   "notes": "rear cloth panels of the waist wrap"
+  },
+  {
+   "z": 32,
+   "slot": "belt",
+   "notes": "belt and pouches"
+  },
+  {
+   "z": 36,
+   "slot": "chest_plate",
+   "notes": "chest and back plates"
+  },
+  {
+   "z": 40,
+   "slot": "collar",
+   "notes": "collar, gorget, neck cloth"
+  },
+  {
+   "z": 44,
+   "slot": "leg_near",
+   "notes": "near thigh, shin, boot"
+  },
+  {
+   "z": 48,
+   "slot": "skirt_front",
+   "notes": "front cloth panels of the waist wrap"
+  },
+  {
+   "z": 52,
+   "slot": "head_face",
+   "notes": "face and head identity layer"
+  },
+  {
+   "z": 56,
+   "slot": "hair_front",
+   "notes": "front hair mass and fringe"
+  },
+  {
+   "z": 60,
+   "slot": "helmet",
+   "notes": "helmet or headgear, optional and removable"
+  },
+  {
+   "z": 64,
+   "slot": "arm_near_upper",
+   "notes": "near upper arm"
+  },
+  {
+   "z": 68,
+   "slot": "arm_near_forearm",
+   "notes": "near forearm guard"
+  },
+  {
+   "z": 72,
+   "slot": "glove_near",
+   "notes": "near hand and glove"
+  },
+  {
+   "z": 76,
+   "slot": "pauldron_near",
+   "notes": "near pauldron"
+  },
+  {
+   "z": 80,
+   "slot": "fx_aura_back",
+   "notes": "energy aura behind the character"
+  },
+  {
+   "z": 84,
+   "slot": "weapon_far",
+   "notes": "weapon or off-hand weapon drawn behind the body"
+  },
+  {
+   "z": 88,
+   "slot": "weapon_near",
+   "notes": "primary weapon in the near hand"
+  },
+  {
+   "z": 92,
+   "slot": "fx_weapon_front",
+   "notes": "weapon trails, impact flashes, charge effects"
+  },
+  {
+   "z": 96,
+   "slot": "scarf_front",
+   "notes": "front scarf and loose cloth in front of the body"
+  }
+ ],
+ "slots": [
+  {
+   "id": "head_face",
+   "region": "head",
+   "role": "identity",
+   "notes": "face and head; never fully covered by any armor set"
+  },
+  {
+   "id": "hair",
+   "region": "head",
+   "role": "identity",
+   "notes": "hair mass; never covered by any armor set"
+  },
+  {
+   "id": "helmet",
+   "region": "head",
+   "role": "optional",
+   "notes": "helmet or headgear; absent on all 15 sets so the face stays visible, provided as an optional layer"
+  },
+  {
+   "id": "torso_underlayer",
+   "region": "torso",
+   "role": "base",
+   "notes": "bodysuit under everything"
+  },
+  {
+   "id": "chest_plate",
+   "region": "torso",
+   "role": "armor",
+   "notes": "chest and back plate"
+  },
+  {
+   "id": "collar",
+   "region": "torso",
+   "role": "armor",
+   "notes": "collar, gorget, neck cloth"
+  },
+  {
+   "id": "back_attachment",
+   "region": "torso",
+   "role": "armor",
+   "notes": "back ornaments, sheathed weapon mount"
+  },
+  {
+   "id": "pauldron_near",
+   "region": "shoulders",
+   "role": "armor",
+   "notes": "near shoulder"
+  },
+  {
+   "id": "pauldron_far",
+   "region": "shoulders",
+   "role": "armor",
+   "notes": "far shoulder"
+  },
+  {
+   "id": "upper_arm_near",
+   "region": "arms",
+   "role": "armor",
+   "notes": "near upper arm"
+  },
+  {
+   "id": "upper_arm_far",
+   "region": "arms",
+   "role": "armor",
+   "notes": "far upper arm"
+  },
+  {
+   "id": "forearm_guard_near",
+   "region": "arms",
+   "role": "armor",
+   "notes": "near forearm"
+  },
+  {
+   "id": "forearm_guard_far",
+   "region": "arms",
+   "role": "armor",
+   "notes": "far forearm"
+  },
+  {
+   "id": "glove_near",
+   "region": "hands",
+   "role": "armor",
+   "notes": "near hand"
+  },
+  {
+   "id": "glove_far",
+   "region": "hands",
+   "role": "armor",
+   "notes": "far hand"
+  },
+  {
+   "id": "belt",
+   "region": "waist",
+   "role": "armor",
+   "notes": "belt and pouches"
+  },
+  {
+   "id": "skirt_front",
+   "region": "waist",
+   "role": "cloth",
+   "notes": "front waist cloth"
+  },
+  {
+   "id": "skirt_back",
+   "region": "waist",
+   "role": "cloth",
+   "notes": "rear waist cloth"
+  },
+  {
+   "id": "hip_tasset_near",
+   "region": "waist",
+   "role": "armor",
+   "notes": "near hip plate"
+  },
+  {
+   "id": "hip_tasset_far",
+   "region": "waist",
+   "role": "armor",
+   "notes": "far hip plate"
+  },
+  {
+   "id": "thigh_near",
+   "region": "legs",
+   "role": "armor",
+   "notes": "near thigh"
+  },
+  {
+   "id": "thigh_far",
+   "region": "legs",
+   "role": "armor",
+   "notes": "far thigh"
+  },
+  {
+   "id": "shin_near",
+   "region": "legs",
+   "role": "armor",
+   "notes": "near shin"
+  },
+  {
+   "id": "shin_far",
+   "region": "legs",
+   "role": "armor",
+   "notes": "far shin"
+  },
+  {
+   "id": "boot_near",
+   "region": "feet",
+   "role": "armor",
+   "notes": "near boot"
+  },
+  {
+   "id": "boot_far",
+   "region": "feet",
+   "role": "armor",
+   "notes": "far boot"
+  },
+  {
+   "id": "cape",
+   "region": "cloth",
+   "role": "cloth",
+   "notes": "cape, secondary motion"
+  },
+  {
+   "id": "scarf",
+   "region": "cloth",
+   "role": "cloth",
+   "notes": "long scarf, secondary motion"
+  }
+ ],
+ "animation_frame_counts": [
+  {
+   "animation": "IDLE",
+   "frames": 12,
+   "type": "loop",
+   "notes": "balanced ready stance, weight settled, weapon in its own guard angle [12 frames: the six-frame track moved the tip two tip-widths per frame and read as a tick; the twelve-frame track keeps the same -6 to +6 travel at one tip-width per step.]"
+  },
+  {
+   "animation": "WALK",
+   "frames": 8,
+   "type": "loop",
+   "notes": "grounded stride with contact, down, pass and up poses per step"
+  },
+  {
+   "animation": "RUN",
+   "frames": 8,
+   "type": "loop",
+   "notes": "committed sprint, torso pitched forward, weapon carried to clear the legs"
+  },
+  {
+   "animation": "BLOCK",
+   "frames": 4,
+   "type": "hold",
+   "notes": "guard pose entered, held, and absorbing a hit"
+  },
+  {
+   "animation": "HIT",
+   "frames": 3,
+   "type": "one-shot",
+   "notes": "impact, recoil, partial recovery"
+  },
+  {
+   "animation": "ATTACK_1",
+   "frames": 6,
+   "type": "one-shot",
+   "notes": "anticipation, active frames, impact, recovery"
+  },
+  {
+   "animation": "ATTACK_2",
+   "frames": 8,
+   "type": "one-shot",
+   "notes": "second attack with distinct body rotation and footwork"
+  },
+  {
+   "animation": "SPECIAL_ATTACK",
+   "frames": 10,
+   "type": "one-shot",
+   "notes": "charge, weapon-specific path, impact, finish"
+  },
+  {
+   "animation": "JUMP",
+   "frames": 6,
+   "type": "one-shot",
+   "notes": "crouch, launch, rise"
+  },
+  {
+   "animation": "FALL",
+   "frames": 4,
+   "type": "loop",
+   "notes": "airborne descent"
+  },
+  {
+   "animation": "GET_UP",
+   "frames": 5,
+   "type": "one-shot",
+   "notes": "from the ground to standing"
+  },
+  {
+   "animation": "DEATH",
+   "frames": 6,
+   "type": "one-shot",
+   "notes": "stagger, collapse, settle"
+  },
+  {
+   "animation": "VICTORY",
+   "frames": 6,
+   "type": "one-shot",
+   "notes": "weapon displayed, identity readable"
+  }
+ ],
+ "frames_per_weapon_family": 80,
+ "pivot_verification": {
+  "status": "declared, not hand-placed against the artwork",
+  "detail": "bone pivots are derived from canonical 7.5-head proportions on the 900 px character; they are the contract every layer is authored to. They are not yet measured against a hand-painted layer set, because no layer set exists yet."
+ }
 }

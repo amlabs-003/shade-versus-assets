@@ -1,0 +1,147 @@
+{
+ "family": "void_spear",
+ "animation": "IDLE",
+ "frames": 6,
+ "cell": 1472,
+ "cell_w": 704,
+ "cell_h": 1472,
+ "centre_x": 242.7,
+ "ground_y": 1024.4,
+ "layer_origin_offset_px": [
+  -515.3,
+  -335.6
+ ],
+ "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_from_declaration.py",
+ "sprite": {
+  "path": "NERO/weapons/void_spear/master_void_spear.png",
+  "sha256": "494ef0b543bb5d30801cbeb5710a9baf812d54b469155c1bc8f7881ae7deb6f2"
+ },
+ "measured": {
+  "grip_px": [
+   198.5,
+   660.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 636.0
+ },
+ "grip_declaration": {
+  "path": "NERO/weapons/void_spear/void_spear_grip_declaration.json",
+  "declared_point_px": [
+   198.5,
+   660
+  ],
+  "declared_by": "NERO foundation lane",
+  "declared_at": "2026-12-10"
+ },
+ "transform": {
+  "kind": "rotate_about_declared_grip",
+  "pivot": "declared grip",
+  "scale": 1.41509,
+  "pose_offset_deg": 0.0,
+  "reach_px": 900.0,
+  "grip_to_tip_px": 636.0,
+  "sprite_carry_deg": 180,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "effects": "off: this row is a placement pilot, no smear and no bloom",
+ "note": "composed from the master by rotation, scale and translation about the declared grip. No generated pixels. The grip is the declaration, not a measurement, and the reach is the family's own number from the weapon manifest.",
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "settle",
+   "hand": [
+    330.7,
+    526.4
+   ],
+   "blade_angle_deg": -6.0,
+   "tip_est": [
+    235.0,
+    1420.0
+   ],
+   "tip_measured_px": 898.7,
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "breath in",
+   "hand": [
+    330.7,
+    522.4
+   ],
+   "blade_angle_deg": -2.0,
+   "tip_est": [
+    297.0,
+    1420.0
+   ],
+   "tip_measured_px": 898.2,
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "top",
+   "hand": [
+    330.7,
+    519.4
+   ],
+   "blade_angle_deg": 2.0,
+   "tip_est": [
+    361.0,
+    1417.0
+   ],
+   "tip_measured_px": 898.1,
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "breath out",
+   "hand": [
+    330.7,
+    522.4
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    424.0,
+    1416.0
+   ],
+   "tip_measured_px": 898.5,
+   "clips": false
+  },
+  {
+   "i": 5,
+   "beat": "settle",
+   "hand": [
+    330.7,
+    526.4
+   ],
+   "blade_angle_deg": 2.0,
+   "tip_est": [
+    361.0,
+    1424.0
+   ],
+   "tip_measured_px": 898.1,
+   "clips": false
+  },
+  {
+   "i": 6,
+   "beat": "wrap",
+   "hand": [
+    330.7,
+    524.4
+   ],
+   "blade_angle_deg": -2.0,
+   "tip_est": [
+    297.0,
+    1422.0
+   ],
+   "tip_measured_px": 898.2,
+   "clips": false
+  }
+ ],
+ "source_state": "superseded",
+ "superseded_by": "row_IDLE.provenance.json",
+ "superseded_reason": "the IDLE track went from six frames to twelve; this record describes the six-frame build"
+}

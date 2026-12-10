@@ -1,15 +1,15 @@
 {
  "family": "shadow_blade",
  "animation": "IDLE",
- "frames": 6,
+ "frames": 12,
  "cell": 832,
  "cell_w": 320,
  "cell_h": 832,
  "centre_x": 63.0,
- "ground_y": 625.4,
+ "ground_y": 625.0,
  "layer_origin_offset_px": [
   -695.0,
-  -734.6
+  -735.0
  ],
  "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
  "provenance": "derived",
@@ -55,14 +55,14 @@
    "beat": "settle",
    "hand": [
     151.0,
-    127.4
+    127.0
    ],
    "blade_angle_deg": -6.0,
    "tip_est": [
-    88.0,
-    744.0
+    87.0,
+    743.0
    ],
-   "tip_measured_px": 619.8,
+   "tip_measured_px": 619.3,
    "clips": false
   },
   {
@@ -70,96 +70,207 @@
    "beat": "breath in",
    "hand": [
     151.0,
-    123.4
+    125.8
    ],
-   "blade_angle_deg": -2.0,
+   "blade_angle_deg": -4.0,
    "tip_est": [
-    133.0,
-    743.0
+    109.0,
+    744.0
    ],
-   "tip_measured_px": 619.9,
+   "tip_measured_px": 619.6,
    "clips": false
   },
   {
    "i": 3,
-   "beat": "top",
+   "beat": "breath in",
    "hand": [
     151.0,
-    120.4
+    124.7
    ],
-   "blade_angle_deg": 2.0,
+   "blade_angle_deg": -2.0,
    "tip_est": [
-    178.0,
-    739.0
+    131.0,
+    744.0
    ],
-   "tip_measured_px": 619.2,
+   "tip_measured_px": 619.6,
    "clips": false
   },
   {
    "i": 4,
-   "beat": "breath out",
+   "beat": "level",
    "hand": [
     151.0,
-    123.4
+    123.5
    ],
-   "blade_angle_deg": 6.0,
+   "blade_angle_deg": 0.0,
    "tip_est": [
-    220.0,
-    739.0
+    152.0,
+    743.0
    ],
-   "tip_measured_px": 619.4,
+   "tip_measured_px": 619.5,
    "clips": false
   },
   {
    "i": 5,
-   "beat": "settle",
+   "beat": "breath out",
    "hand": [
     151.0,
-    127.4
+    122.3
    ],
    "blade_angle_deg": 2.0,
    "tip_est": [
-    178.0,
-    746.0
+    177.0,
+    741.0
    ],
    "tip_measured_px": 619.2,
    "clips": false
   },
   {
    "i": 6,
-   "beat": "wrap",
+   "beat": "breath out",
    "hand": [
     151.0,
-    125.4
+    121.2
+   ],
+   "blade_angle_deg": 4.0,
+   "tip_est": [
+    198.0,
+    739.0
+   ],
+   "tip_measured_px": 619.6,
+   "clips": false
+  },
+  {
+   "i": 7,
+   "beat": "top",
+   "hand": [
+    151.0,
+    120.0
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    219.0,
+    736.0
+   ],
+   "tip_measured_px": 619.7,
+   "clips": false
+  },
+  {
+   "i": 8,
+   "beat": "breath out",
+   "hand": [
+    151.0,
+    121.2
+   ],
+   "blade_angle_deg": 4.0,
+   "tip_est": [
+    198.0,
+    739.0
+   ],
+   "tip_measured_px": 619.6,
+   "clips": false
+  },
+  {
+   "i": 9,
+   "beat": "breath out",
+   "hand": [
+    151.0,
+    122.3
+   ],
+   "blade_angle_deg": 2.0,
+   "tip_est": [
+    177.0,
+    741.0
+   ],
+   "tip_measured_px": 619.2,
+   "clips": false
+  },
+  {
+   "i": 10,
+   "beat": "level",
+   "hand": [
+    151.0,
+    123.5
+   ],
+   "blade_angle_deg": 0.0,
+   "tip_est": [
+    152.0,
+    743.0
+   ],
+   "tip_measured_px": 619.5,
+   "clips": false
+  },
+  {
+   "i": 11,
+   "beat": "breath in",
+   "hand": [
+    151.0,
+    124.7
    ],
    "blade_angle_deg": -2.0,
    "tip_est": [
-    133.0,
-    745.0
+    131.0,
+    744.0
    ],
-   "tip_measured_px": 619.9,
+   "tip_measured_px": 619.6,
+   "clips": false
+  },
+  {
+   "i": 12,
+   "beat": "wrap",
+   "hand": [
+    151.0,
+    125.8
+   ],
+   "blade_angle_deg": -4.0,
+   "tip_est": [
+    109.0,
+    744.0
+   ],
+   "tip_measured_px": 619.6,
    "clips": false
   }
  ],
- "rebuild_history": {
-  "replaces_sheet": "NERO/weapons/shadow_blade/t3/rows/row_IDLE_6x1536.pre_rebuild.png",
-  "replaces_sidecar": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_IDLE.pre_rebuild.provenance.json",
-  "frames_before": 6,
-  "cell_before": 1536,
-  "note": "this row replaces the sheet that was built at cell 1536 before the per-row cell ruling. The backup lane renamed that sheet to its .pre_rebuild name at commit af28935, so the pixels stay paired with the .pre_rebuild sidecar that describes them and the live name is free for this row. Checked against the tree at 5d6355dd: both paths resolve."
- },
- "previous_sidecar": "shadow_blade_t3_IDLE.provenance.json",
+ "rebuild_history": [
+  "replaces_sheet",
+  "replaces_sidecar",
+  "frames_before",
+  "cell_before",
+  "note",
+  {
+   "at": "2026-12-10",
+   "by": "NERO foundation lane",
+   "what": "IDLE rebuilt at twelve frames",
+   "why": "the six-frame track moved the blade tip two tip-widths per frame and read as a tick; the twelve-frame track keeps the same -6 to +6 travel at one tip-width per step and gives a one-second cycle",
+   "previous_record": "row_IDLE.pre_idle12.provenance.json"
+  }
+ ],
  "previous_build": {
-  "generated_by": "derive_weapon_row.py",
-  "cell": 1600,
-  "centre_x": 800.0,
-  "ground_y": 1544,
-  "layer_origin_offset_px": null,
-  "grip_px": [
-   511.6,
-   128.0
+  "cell_w": 320,
+  "cell_h": 832,
+  "centre_x": 63.0,
+  "ground_y": 625.4,
+  "frames": 6,
+  "layer_origin_offset_px": [
+   -695.0,
+   -734.6
   ],
-  "note": "the previous composer sized a fixed cell and placed the row from ground_y = cell - 56, and emitted no layer_origin_offset_px. This build is on the declared-grip composer, which sizes the cell to this row's own ink plus the declared edge and records the offset."
+  "transform": {
+   "kind": "rotate_about_declared_grip",
+   "pivot": "declared grip",
+   "scale": 0.74519,
+   "pose_offset_deg": 0.0,
+   "reach_px": 620.0,
+   "grip_to_tip_px": 832.0,
+   "sprite_carry_deg": 0,
+   "angle_zero": "blade straight down",
+   "positive_angle": "blade toward +X"
+  },
+  "sprite": {
+   "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+   "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+  },
+  "record": "row_IDLE.pre_idle12.provenance.json"
  },
  "path_claims": {
   "path_claims_checked_against_tree": "5d6355dda84ccf41693fe4d1364cc4bd26445e0e",
@@ -182,5 +293,5 @@
   ],
   "note": "every path this record names was resolved in the tree at the commit above; a claim that did not resolve, or whose bytes differ from the hash recorded here, would say so in this block"
  },
- "path_claims_note": "these path claims were checked against the tree at the commit named inside them, before this rebuild; the row and sidecar paths they name have changed, so they are kept as the record of what was checked then and not as a claim about this build"
+ "path_claims_note": "carried from the six-frame build and checked against the tree before that rebuild; the cell changed with this rebuild, so a path that named a cell coordinate has moved"
 }
