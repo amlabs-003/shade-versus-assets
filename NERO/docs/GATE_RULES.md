@@ -1106,11 +1106,11 @@ The sweep, 2026-12-10 07:10, every row found by both layouts, each measure eithe
 
 | family | class | rows | measures run per row | not applicable | verdict |
 | --- | --- | --- | --- | --- | --- |
-| shadow_blade | long_blade | 13 | blade length, haft width | head length, area, overlap, width (locator refuses the master) | pass 13 |
+| shadow_blade | long_blade | 13 | blade length, haft width | head length, area, overlap, width: computed through the gate's own fallback box and out of the verdict (`head_box` fired on part of what it was given), kept in `per_frame` as descriptors | pass 13 |
 | soul_reaper | long_blade | 13 | blade length, haft width | same | pass 13 |
 | void_spear | long_blade | 13 | blade length, haft width | same | pass 13 |
-| doom_axe | compact_head | 13 | blade length, haft width | same | pass 13 |
-| twin_fangs | compact_head | 26 | blade length, haft width | same | pass 23, fail 3 |
+| doom_axe | compact_head | 13 | blade length, haft width | head measures not applicable: `Refuse: master: no_haft`, so `head_measures.state = not applicable` and no box is substituted | pass 13 |
+| twin_fangs | compact_head | 26 | blade length, haft width | same as doom_axe: `Refuse: master: no_haft` | pass 23, fail 3 |
 
 78 rows: 75 pass, 3 fail, 0 incomplete. Every row runs two measures and no more. `per_frame` is populated on all 78
 rows now, so the "empty per_frame" state recorded here before is gone, and the early return that produced it is gone with
