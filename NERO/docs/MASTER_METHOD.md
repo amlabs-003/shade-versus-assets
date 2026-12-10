@@ -34,11 +34,14 @@ that reads as the same picture. twin_fangs proved it with numbers that agreed wi
 place that changed was the guard and the hilt, a small part of the picture. He said there was no difference, and he was
 right.
 
-The requirement is not that light physically leaves the object. The requirement is that the SILHOUETTE changes at the
-top tier, so that two tiers cannot be mistaken for each other at arm's length. How the outline changes belongs to the
-weapon: a pool past the tip, flame past the blade tips, tongues off the spikes of a hammer's cap, four streaks behind
-four claws, a chain that reads lit along its whole arc. What the rule forbids is a top tier whose change is a brighter
-version of the same shape. The middle tier stays contained, which is what makes the two silhouettes different.
+The requirement was never the outline specifically. It is that a LARGE part of the picture changes at the top tier,
+and that the change is readable without comparing details. Growing the outline is the strongest form of it: a pool past
+the tip, flame past the blade tips, tongues off the spikes of a hammer's cap, four streaks behind four claws. A large
+part of the weapon going from dark to lit is another, and twinblade's chain is exactly that, a big piece of the picture
+going from unlit to lit that nobody can miss. What fails is a change confined to a small part, which is what twin_fangs
+did with the guard and the hilt: a real increase in measured light, invisible in the picture. How the change is made
+belongs to the weapon; that it is large is the rule. The middle tier stays contained, which is what makes the two
+readable as different.
 
 Two consequences, both of them written down here because they are the easy ones to undo by accident:
 
@@ -50,11 +53,26 @@ Two consequences, both of them written down here because they are the easy ones 
   paragraph states the master's extent as a comparison and nothing computes a size from it, so the only change needed
   was the sentence above. The fit step is the draw lane's.
 
-The instrument is `NERO/tools/light_step_check.py`, and it reports two things per family: whether each step adds a lit
-place or says the same place carries more, and whether the top tier's sentence puts light outside the outline. It reads
-a boundary phrase within four words of "outline" (outside, past, beyond, clear of) rather than a list of the shapes
-built so far, because a literal list of "past the tip" and "in a pool" answered no to every other way of crossing an
-outline, and it carries seven known answers in both directions: a test that says yes to everything is no test.
+Two instruments, and they answer different halves.
+
+`NERO/tools/light_step_check.py` reads the sentences: whether each step adds a lit place or says the same place carries
+more, and whether the top tier's sentence puts light outside the outline. It reads a boundary phrase within four words
+of "outline" (outside, past, beyond, clear of) rather than a list of the shapes built so far, because a literal list of
+"past the tip" and "in a pool" answered no to every other way of crossing an outline, and it carries seven known
+answers in both directions: a test that says yes to everything is no test.
+
+`NERO/tools/tier_step_ink.py` reads the delivered frames and asks the measurable question: what share of the weapon's
+own ink changes state between two tiers. The bar is a fifth of the ink, 20 points. It carries three known answers, the
+pair the user rejected and the pair he accepted, plus a check on its own threshold: at LIT_MIN 160 it reproduces the
+recorded bright_fraction values 0.0647, 0.4472 and 0.5022 to four decimals, so the threshold is the draw lane's own and
+not a number chosen here.
+
+The definition this measure first had is recorded as rejected, because it did not reproduce the known answers and a
+measure that scores the rejected pair above a pair that reads is not a measure. A pixelwise comparison of two tiers -
+pixels whose luminance moved by a threshold, over the union of their ink - put twin_fangs tier 2 to tier 3 at 68.5% and
+shadow_blade tier 1 to tier 2 at 53.9%, and a coarse-cell version inverted it the same way. Two tiers are independent
+drawings, so a pixelwise difference mostly measures "this was drawn again". The share of ink carrying light, read inside
+each frame and compared as a step, does reproduce them: twin_fangs 6.5 / 44.7 / 50.2 and shadow_blade 2.2 / 3.4 / 3.6.
 
 ## A negative belongs to the thing it was written about
 
