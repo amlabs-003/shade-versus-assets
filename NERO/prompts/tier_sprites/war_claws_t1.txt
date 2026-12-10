@@ -16,7 +16,7 @@ variation of the tier.
 THE REFERENCE is this family's master, NERO/weapons/war_claws/master_war_claws.png. Draw this tier from that weapon: its
 construction is fixed by the identity list above, and the tier changes only what the tier line names.
 
-TIER, and it overrides any other material wording: T1 three plain curved blades per assembly, strapped leather and iron brace.
+TIER, and it overrides any other material wording: T1 four plain curved claws per assembly, strapped leather and iron brace.
 Materials, finish, glow and colour change between tiers freely. A part changes only where this line
 names that part, and no tier may drop or replace an identity part.
 
@@ -28,5 +28,5 @@ Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear wh
 measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
 along the frame's own edge, so the head and the butt both sit clear of the border.
 
-Tier prompt 343521fcf5b9 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+Tier prompt 9831908e1ad7 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.

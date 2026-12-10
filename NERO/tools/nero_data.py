@@ -325,8 +325,8 @@ WEAPONS = [
         "effects": ["twin_fangs_left_trail", "twin_fangs_right_trail", "twin_fangs_cross_slash", "twin_fangs_special_burst", "twin_fangs_block"],
         "tiers": {
             1: {"summary": "simple forged pair, matte dark steel, plain grips", "grip_anchor_px": [330, 700]},
-            2: {"summary": "gold fracture lines, hooked tips, red edge glow", "grip_anchor_px": [330, 700]},
-            3: {"summary": "black steel with gold-etched spines, sharp hooks, violet thread grips, bright red edges", "grip_anchor_px": [330, 700]},
+            2: {"summary": "gold fracture lines along both blades, the red edge glow deepened to a hot crimson", "grip_anchor_px": [330, 700]},
+            3: {"summary": "black steel with gold-etched spines, violet thread grips, bright red edges", "grip_anchor_px": [330, 700]},
         },
     },
     {
@@ -348,7 +348,7 @@ WEAPONS = [
         "effects": ["void_spear_thrust_trail", "void_spear_sweep_trail", "void_spear_charge", "void_spear_impact", "void_spear_special_burst", "void_spear_block"],
         "tiers": {
             1: {"summary": "plain dark shaft, matte iron head, single thin red edge", "grip_anchor_px": [420, 620]},
-            2: {"summary": "segmented shaft with dark bands, gold fracture lines on the head, violet socket light", "grip_anchor_px": [420, 620]},
+            2: {"summary": "segmented shaft with dark bands, gold fracture lines on the head, violet light at the collar", "grip_anchor_px": [420, 620]},
             3: {"summary": "black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards", "grip_anchor_px": [420, 620]},
         },
     },
@@ -371,7 +371,7 @@ WEAPONS = [
         "effects": ["soul_reaper_trail", "soul_reaper_charge", "soul_reaper_arc", "soul_reaper_impact", "soul_reaper_special_burst", "soul_reaper_block"],
         "tiers": {
             1: {"summary": "plain dark shaft, matte iron blade, thin red edge along the curve", "grip_anchor_px": [400, 640]},
-            2: {"summary": "reinforced socket, gold fracture lines along the curve, violet light in the beard", "grip_anchor_px": [400, 640]},
+            2: {"summary": "reinforced socket, gold fracture lines along the curve, a violet void slit opening at the socket", "grip_anchor_px": [400, 640]},
             3: {"summary": "black steel blade with gold-etched spine, violet void slit, red edge, drifting soul motes", "grip_anchor_px": [400, 640]},
         },
     },
@@ -394,7 +394,7 @@ WEAPONS = [
         "effects": ["war_hammer_charge", "war_hammer_swing_trail", "war_hammer_impact", "war_hammer_ground_shockwave", "war_hammer_special_burst", "war_hammer_block"],
         "tiers": {
             1: {"summary": "plain iron head with chipped edges, plain dark haft", "grip_anchor_px": [380, 700]},
-            2: {"summary": "banded iron head, gold fracture line across the face, dull red heat in the cracks", "grip_anchor_px": [380, 700]},
+            2: {"summary": "banded iron head, a glowing orange-red fissure across the face, dull red heat in the cracks", "grip_anchor_px": [380, 700]},
             3: {"summary": "black steel head with gold band, glowing red cracks, spiked reverse, violet embers", "grip_anchor_px": [380, 700]},
         },
     },
@@ -439,8 +439,8 @@ WEAPONS = [
         },
         "effects": ["war_claws_left_trail", "war_claws_right_trail", "war_claws_cross_slash", "war_claws_special_burst", "war_claws_impact", "war_claws_block"],
         "tiers": {
-            1: {"summary": "three plain curved blades per assembly, strapped leather and iron brace", "grip_anchor_px": [330, 620]},
-            2: {"summary": "four blades per hand with a hooked outer blade, gold fracture lines on the braces", "grip_anchor_px": [330, 620]},
+            1: {"summary": "four plain curved claws per assembly, strapped leather and iron brace", "grip_anchor_px": [330, 620]},
+            2: {"summary": "four claws per hand, gold fracture lines on the braces", "grip_anchor_px": [330, 620]},
             3: {"summary": "black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light", "grip_anchor_px": [330, 620]},
         },
     },

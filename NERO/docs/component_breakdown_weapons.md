@@ -81,7 +81,7 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 | `DEATH` | stagger, the Twin Fangs blades dropping from the grip, then collapse onto the side |
 | `VICTORY` | both daggers displayed, one high one low |
 
-Tiers: T1 simple forged pair, matte dark steel, plain grips; T2 gold fracture lines, hooked tips, red edge glow; T3 black steel with gold-etched spines, sharp hooks, violet thread grips, bright red edges.
+Tiers: T1 simple forged pair, matte dark steel, plain grips; T2 gold fracture lines along both blades, the red edge glow deepened to a hot crimson; T3 black steel with gold-etched spines, violet thread grips, bright red edges.
 
 Identity set, constant in every tier: two matched daggers, the second turned half a way round; S-shaped double-curved flame blade, white-hot with a pale core; orange-yellow flame band along the edges, its flame tongues continuous with the blade; round gold boss at the blade base holding one large swirled blue cabochon; flared gold guard curl and one small gold spur at the blade base; crescent-curved gold filigree handle with small blue enamel inlays of varying size; gold beast or bird head with a small crest and one blue eye at the handle end.
 
@@ -109,7 +109,7 @@ Effects: `twin_fangs_left_trail`, `twin_fangs_right_trail`, `twin_fangs_cross_sl
 | `DEATH` | stagger back, the Void Spear swinging loose, then collapse with it falling across the body |
 | `VICTORY` | stable two-handed display, butt planted |
 
-Tiers: T1 plain dark shaft, matte iron head, single thin red edge; T2 segmented shaft with dark bands, gold fracture lines on the head, violet socket light; T3 black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards.
+Tiers: T1 plain dark shaft, matte iron head, single thin red edge; T2 segmented shaft with dark bands, gold fracture lines on the head, violet light at the collar; T3 black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards.
 
 Identity set, constant in every tier: long narrow closed spire blade, pale lavender-pink, about a quarter of the spear's height; long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines; two short pointed flares at the blade base; dark violet openwork filigree collar with a glowing pink-red keyhole core and one claw hook at each lower side; two ravens on the collar, one each side, facing inward, wings raised and spread; thin straight mauve haft with a small ornate silver ring sleeve at its top; thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms; small ornate spiked ferrule low on the haft.
 
@@ -137,7 +137,7 @@ Effects: `void_spear_thrust_trail`, `void_spear_sweep_trail`, `void_spear_charge
 | `DEATH` | stagger back, the Soul Reaper swinging loose, then collapse with it falling across the body |
 | `VICTORY` | stable display of the full scythe, butt planted |
 
-Tiers: T1 plain dark shaft, matte iron blade, thin red edge along the curve; T2 reinforced socket, gold fracture lines along the curve, violet light in the beard; T3 black steel blade with gold-etched spine, violet void slit, red edge, drifting soul motes.
+Tiers: T1 plain dark shaft, matte iron blade, thin red edge along the curve; T2 reinforced socket, gold fracture lines along the curve, a violet void slit opening at the socket; T3 black steel blade with gold-etched spine, violet void slit, red edge, drifting soul motes.
 
 Identity set, constant in every tier: solid black crescent blade with a bright red cutting edge on the inner curve only, no barb on it; five barbs along the outer edge at the stated positions, the point itself bare; four-pointed bright red star core at the blade root with one very long thin spike; two crescent counter-blades and hooks on the left of the socket; five thin dark chain strands hanging at five different depths, each ending in a four-pointed spiked star pendant; five spiked star clusters down the haft with glowing red cores, unevenly spaced; one torn crimson ribbon running between the clusters down the whole shaft.
 
@@ -165,7 +165,7 @@ Effects: `soul_reaper_trail`, `soul_reaper_charge`, `soul_reaper_arc`, `soul_rea
 | `DEATH` | stagger back, the War Hammer swinging loose, then collapse with it falling across the body |
 | `VICTORY` | grounded two-handed display, head down |
 
-Tiers: T1 plain iron head with chipped edges, plain dark haft; T2 banded iron head, gold fracture line across the face, dull red heat in the cracks; T3 black steel head with gold band, glowing red cracks, spiked reverse, violet embers.
+Tiers: T1 plain iron head with chipped edges, plain dark haft; T2 banded iron head, a glowing orange-red fissure across the face, dull red heat in the cracks; T3 black steel head with gold band, glowing red cracks, spiked reverse, violet embers.
 
 Identity set, constant in every tier: heavy dark plum-charcoal head lying across the top of the haft, both ends horizontal; stacked angular armoured cap carrying four spikes at the outer end; carved relief centre block over a glowing red-orange panel with one small spike on top; large flat striking plate with a curved flange, a notched outer edge and a large cone spike from its face; haft with a wide flared disc collar at the head, a band set with one red rectangular gem, and a crimson cord-wrapped grip; lower shaft in a dark diamond lattice with thin red lines; faceted pommel with small spikes and one large arrowhead point.
 
@@ -221,7 +221,7 @@ Effects: `doom_axe_trail`, `doom_axe_charge`, `doom_axe_impact`, `doom_axe_cleav
 | `DEATH` | stagger, arms falling open, then collapse onto the side with the claws splayed |
 | `VICTORY` | both claws shown with natural hands |
 
-Tiers: T1 three plain curved blades per assembly, strapped leather and iron brace; T2 four blades per hand with a hooked outer blade, gold fracture lines on the braces; T3 black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light.
+Tiers: T1 four plain curved claws per assembly, strapped leather and iron brace; T2 four claws per hand, gold fracture lines on the braces; T3 black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light.
 
 Identity set, constant in every tier: one armoured forearm gauntlet from elbow to a closed knuckled hand; dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams; two curved horns at the elbow end, the taller one at the upper right; four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down; the right claw hooked like a thumb, curving up and inward.
 
@@ -279,9 +279,10 @@ The rule, corrected:
    as reference image, with its tier delta applied to it. A tier drawn from the family name plus the
    materials ladder comes back as a different weapon, which is what the 2026-12-08 tier sprites did.
 4. **Acceptance is the identity set, part by part.** A tier sprite is accepted only when every identity
-   part is present, each one judged and recorded. The record is
-   `manifests/tier_identity_2026-12-10.json`; it names the scale each verdict was taken at, because a
-   contact-sheet read cannot see a diamond window's rim and a 1:1 read can.
+   part is present, each one judged and recorded. The records are `manifests/tier_identity_*.json` and
+   each names the scale its verdict was taken at, because a contact-sheet read cannot see a diamond
+   window's rim and a 1:1 read can. A 1:1 pass outranks a contact-sheet pass on the same family, and the
+   build refuses to write a manifest at all for a family whose tier sprites have no recorded verdict.
 
 The rule covers weapons. Armour tiers (`component_breakdown_armor.md`) are a separate progression and
 are not governed by it.

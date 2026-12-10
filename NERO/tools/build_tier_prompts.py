@@ -35,25 +35,44 @@ PART_NOUNS = ("point", "taper", "tip", "finial", "spike", "barb", "tongue", "not
               "collar", "ferrule", "pommel", "grip", "guard", "blade", "haft", "hilt", "claw", "skull",
               "wing", "horn", "crest", "raven", "lotus", "flange", "plate", "cap", "band", "sleeve",
               "vine", "flame", "tassel", "weight", "engraving", "lattice", "panel", "scythe", "crescent",
-              "chain", "socket", "crossguard", "thumbs")
+              "chain", "socket", "crossguard", "thumbs", "beard", "quillon", "ricasso", "langet",
+              "knuckle bow", "backspike", "langets")
 
 
 # A tier line may name a part under a different word for the same part. These are the aliases that are
 # the same part and not a new one; anything not listed here and not carried by the identity set is the
 # brief contradicting itself and stops the build.
+#
+# DIRECTION: each entry reads TIER-LINE WORD -> PART WORD THE IDENTITY SET USES, and the map runs that way
+# only. It lets a tier line say "haft" where the identity set says "shaft"; it does not let a tier line
+# say "shaft" where the identity set says "haft", and it never lets an alias introduce a part the family
+# does not have. Where a construction really does carry both words as two different parts, neither word
+# is aliased to the other and each is judged on its own; a tier line cannot borrow one part's presence
+# to cover a different part's absence.
 ALIASES = {
     "crossguard": "guard",     # the guard is the shield-shaped openwork guard
     "haft": "shaft",           # a haft is the shaft
     "blade": "claw",           # on a hand-mounted family the claw is the blade
 }
 
+# Pairs that are one word to a dictionary and two parts in some constructions. An alias between them holds
+# only in the direction above, and only while the identity set uses one of the two words and not both.
+DISTINCT_PARTS = (("haft", "shaft"), ("blade", "claw"), ("guard", "crossguard"))
+
+
+def _literal(form, text):
+    """The word, as a word. A part is not carried because its name sits inside another part's name:
+    "guard" is not carried by "crossguard", and "haft" is not carried by "shaft"."""
+    stem = form[:-1] if form.endswith("s") else form
+    return re.search(r"\b%s(e?s|ed)?\b" % re.escape(stem), text) is not None
+
 
 def _carried(noun, text):
-    for form in {noun, ALIASES.get(noun, noun)}:
-        stem = form[:-1] if form.endswith("s") else form
-        if re.search(r"%s" % re.escape(stem), text):
-            return True
-    return False
+    """Is this part carried by the identity set? One-way: the tier line's word, then its alias target."""
+    if _literal(noun, text):
+        return True
+    target = ALIASES.get(noun)
+    return bool(target) and target != noun and _literal(target, text)
 
 
 def stamp_of(text):

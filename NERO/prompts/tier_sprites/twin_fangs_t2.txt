@@ -18,7 +18,7 @@ variation of the tier.
 THE REFERENCE is this family's master, NERO/weapons/twin_fangs/master_twin_fangs.png. Draw this tier from that weapon: its
 construction is fixed by the identity list above, and the tier changes only what the tier line names.
 
-TIER, and it overrides any other material wording: T2 gold fracture lines, hooked tips, red edge glow.
+TIER, and it overrides any other material wording: T2 gold fracture lines along both blades, the red edge glow deepened to a hot crimson.
 Materials, finish, glow and colour change between tiers freely. A part changes only where this line
 names that part, and no tier may drop or replace an identity part.
 
@@ -30,5 +30,5 @@ Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear wh
 measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
 along the frame's own edge, so the head and the butt both sit clear of the border.
 
-Tier prompt a210bfa5a823 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+Tier prompt 5a0eced6455b (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.

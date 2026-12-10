@@ -8,15 +8,19 @@
   "haft": "shaft",
   "blade": "claw"
  },
- "open": {
-  "void_spear": ["socket"]
- },
+ "open": {},
  "notes": {
   "void_spear": "The tier 2 line reads 'segmented shaft with dark bands, gold fracture lines on the head, violet socket light'. The identity set has a collar, not a socket, so the line names a part the family does not have. Two readings: the socket light is the keyhole core's light seen at the collar, in which case the tier line should say collar; or the tier 2 head really carries a socket, in which case the identity set is incomplete. Decision owed before void_spear tiers are drawn. Recorded as open so the build runs; not resolved here."
  },
  "resolved_here": {
   "shadow_blade": "tier 2 'longer crossguard with a ward spike' names the guard the identity set already carries; crossguard is an alias of guard, not a new part",
   "doom_axe": "tier 1 'plain dark haft' names the shaft the identity set carries; haft is an alias of shaft",
-  "war_claws": "tiers 2 and 3 'four blades' and 'a thumb blade' name the claws the identity set carries; on a hand-mounted family the claw is the blade, and the blade count is the tier delta the line is allowed to state"
- }
+  "war_claws": "t1 said 'three plain curved blades per assembly'; the family carries four claws at the fingertips at every tier, three long and the right one hooked like a thumb, and the file draws four. The tier line was wrong, not the drawing. t1 now reads 'four plain curved claws per assembly'. t2's 'hooked outer blade' was the same error one tier up, calling the family's own thumb claw a tier delta, and is now 'four claws per hand'.",
+  "void_spear": "tier 2 read 'violet socket light' and the family has a collar, not a socket: the socket is another family's word. Main's ruling of 2026-12-10 changes it to 'violet light at the collar'. The artistic intent, a violet light on that tier, survives the correction, and the tier line now names a part the family has.",
+  "soul_reaper": "t2 said 'violet light in the beard' against an identity set that states a bright red cutting edge on the inner curve in every tier, and 'beard' is not a part this family has. The cutting edge colour is not a legitimate tier delta, because the identity set states it as an identity part and identity parts hold at every tier; the violet delta survives as the void slit t3 already establishes, so t2 now reads 'a violet void slit opening at the socket' and the red edge is intact in all three tiers.",
+  "twin_fangs": "t2 said 'hooked tips' and t3 said 'sharp hooks'; both name the hook that the flame blade carries at every tier, so neither was a delta. t2 now says 'gold fracture lines along both blades, the red edge glow deepened to a hot crimson' and t3 drops 'sharp hooks' and keeps its black steel, gold-etched spines, violet thread grips and bright red edges. The lines are shorter because a clause that named a part is not a change.",
+  "war_hammer": "t2 said 'gold fracture line across the face' and the file draws a glowing orange-red fissure. This family's damage reads as heat everywhere else: a glowing red-orange panel, red rim light on every edge, thin red lines on the lower shaft, glowing red cracks at t3. A gold line and 'dull red heat in the cracks' also contradict each other inside one tier line. t2 now reads 'a glowing orange-red fissure across the face, dull red heat in the cracks'; gold as fracture inlay belongs to other families' vocabulary, not this one's.",
+  "part_nouns_blind_spot": "The disagreement check found the socket and missed the beard: 'beard' was not in its list of part nouns, so a tier line could name a part the family does not have and the build would pass. The list now carries beard, quillon, ricasso, langet, knuckle bow and backspike, and the class is recorded here rather than fixed silently."
+ },
+ "aliases_direction": "An alias runs one way only: the key is a word a TIER LINE uses, the value is the part word the family's identity set uses. The check never maps in the other direction, so a tier line saying 'shaft' is not accepted because 'haft' aliases to it, and a family in which a haft and a shaft are two different parts cannot have one silently stand for the other. An alias whose target word is absent from the identity set and the construction is inert and changes nothing, so an alias cannot create a part."
 }

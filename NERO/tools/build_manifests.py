@@ -412,8 +412,59 @@ w("manifests/armor_manifest.json", preserve("manifests/armor_manifest.json", arm
 # The verdict on a tier sprite lives in one record, written by hand from an eye read, and it names the
 # model's identity parts by prefix rather than copying them. A prefix that no longer resolves to exactly
 # one part is a build failure: that is how a judgement stops being silently attached to a part that moved.
-TIER_IDENTITY_PATH = os.path.join(N, "manifests", "tier_identity_2026-12-10.json")
-TIER_IDENTITY = json.load(open(TIER_IDENTITY_PATH)) if os.path.exists(TIER_IDENTITY_PATH) else {}
+import glob as _glob
+
+TIER_IDENTITY_GLOB = os.path.join(N, "manifests", "tier_identity_*.json")
+
+
+def _identity_rank(rec, body=None):
+    """How much a tier identity record is worth: a 1:1 pass beats a contact-sheet read, a later beats an earlier.
+
+    A record that carries a per-sprite verdict outranks one that carries a single family verdict at the same
+    scale, because it is the more specific statement.
+    """
+    scale = str(rec.get("instrument", {}).get("scale", "")).lower()
+    text = " ".join([scale, str(rec.get("_rule", "")), str(rec.get("_what", ""))]).lower()
+    one_to_one = 2 if ("1:1" in text or "full resolution" in text) else 1
+    per_sprite = 1 if (body or {}).get("per_sprite") else 0
+    return (one_to_one, per_sprite, str(rec.get("date", "")))
+
+
+def _load_tier_identity():
+    """Every tier identity record in the tree, merged per family, best rank first.
+
+    One record per family per pass is expected, and a full-resolution pass supersedes a contact-sheet one.
+    Merging here rather than editing one file keeps each pass's record intact as the thing it is: what one
+    person measured, at a stated scale, on a stated date.
+    """
+    out = {}
+    for path in sorted(_glob.glob(TIER_IDENTITY_GLOB)):
+        try:
+            rec = json.load(open(path))
+        except ValueError as e:
+            raise SystemExit("tier identity record %s is not valid JSON: %s" % (path, e))
+        # Two shapes are in the tree and both are honest: a contact-sheet pass keyed by family with the parts
+        # it judged, and a 1:1 pass whose index carries a per-sprite verdict and whose per-family file carries
+        # the parts. The adapter below is deliberately tolerant of both rather than asking either pass to
+        # rewrite what it measured.
+        families = dict(rec.get("families") or {})
+        if rec.get("family") and rec.get("family") not in families:
+            families[rec["family"]] = dict(rec, verdict=rec.get("verdict") or "not_judged")
+        for fam, body in families.items():
+            body = dict(body)
+            body["_record"] = "manifests/" + os.path.basename(path)
+            body["_rank"] = _identity_rank(rec, body)
+            body["_instrument_scale"] = (rec.get("instrument", {}).get("scale")
+                                         or ("1:1 on the shipped file" if "1:1" in str(rec.get("_rule", "")) else None))
+            if "missing" not in body and "parts_absent_in_every_tier" in body:
+                body["missing"] = body["parts_absent_in_every_tier"]
+            if fam not in out or body["_rank"] > out[fam]["_rank"]:
+                out[fam] = body
+    return out
+
+
+TIER_IDENTITY = {"families": _load_tier_identity()}
+TIER_IDENTITY_PATH = TIER_IDENTITY_GLOB
 
 def _resolve_tier_parts(fam, parts, prefixes, kind):
     out = []
@@ -424,18 +475,30 @@ def _resolve_tier_parts(fam, parts, prefixes, kind):
         out.append(hits[0])
     return out
 
-def tier_identity(fam, parts):
+def tier_identity(fam, parts, tier=None):
     rec = TIER_IDENTITY.get("families", {}).get(fam)
     if not rec:
-        return {"verdict": "not_judged", "record": os.path.relpath(TIER_IDENTITY_PATH, N) if TIER_IDENTITY else None}
+        # A delivered tier sprite with no verdict is the defect this whole record exists to stop. It is not
+        # a blank field: it stops the build.
+        raise SystemExit("tier identity: %s has no recorded verdict in any manifests/tier_identity_*.json, "
+                         "and a tier sprite without one is not accepted" % fam)
+    if not str(rec.get("verdict", "")).strip():
+        raise SystemExit("tier identity: %s has a record with an empty verdict, which is not a verdict" % fam)
+    def _norm(v):
+        v = str(v or "").strip().lower()
+        return {"fails": "fail", "passes": "pass", "partly": "partly"}.get(v, v)
+
+    per_sprite = {k: _norm(v) for k, v in (rec.get("per_sprite") or {}).items()}
+    verdict = per_sprite.get("t%d" % tier, _norm(rec["verdict"])) if tier else _norm(rec["verdict"])
     return {
-        "verdict": rec["verdict"],
-        "missing": _resolve_tier_parts(fam, parts, rec["missing"], "missing"),
-        "present": _resolve_tier_parts(fam, parts, rec["present"], "present"),
-        "not_judged_at_this_scale": _resolve_tier_parts(fam, parts, rec["not_judged_at_this_scale"], "not_judged"),
-        "what_the_tiers_show_instead": rec["what_the_tiers_show_instead"],
-        "record": "manifests/" + os.path.basename(TIER_IDENTITY_PATH),
-        "scale": TIER_IDENTITY.get("instrument", {}).get("scale"),
+        "verdict": verdict,
+        "family_verdict": _norm(rec["verdict"]),
+        "missing": _resolve_tier_parts(fam, parts, rec.get("missing", []), "missing"),
+        "present": _resolve_tier_parts(fam, parts, rec.get("present", []), "present"),
+        "not_judged_at_this_scale": _resolve_tier_parts(fam, parts, rec.get("not_judged_at_this_scale", []), "not_judged"),
+        "what_the_tiers_show_instead": rec.get("what_the_tiers_show_instead"),
+        "record": rec["_record"],
+        "scale": rec.get("_instrument_scale"),
     }
 
 # ---------------------------------------------------------------- weapon manifest
@@ -454,7 +517,7 @@ for f in D.WEAPONS:
             "grip_anchor_status": "declared_nominal; the exact grip pixel is measured per sprite when the animation sheets are cut",
             "measured": m,
             "identity_parts": f["identity_parts"],
-            "identity_check": tier_identity(f["id"], f["identity_parts"]),
+            "identity_check": tier_identity(f["id"], f["identity_parts"], tier),
         })
     weapon_families.append({
         "id": f["id"],
