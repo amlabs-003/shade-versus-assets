@@ -146,5 +146,57 @@
   "thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms"
  ],
  "what_the_tiers_show_instead": "three conventional spears on a dark shaft with a red or purple cord wrap: a matte leaf head, a faceted blade with gold cracks and a violet socket gem, and a black blade with a violet slit and red edges. The tier ladder is legible and correct in all three; the family's own construction is absent in all three.",
- "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it."
+ "next": "Not ordered. When the redraw is ordered, the acceptance checklist is identity_parts above, and the tier delta is applied on top of it rather than instead of it.",
+ "construction_note": {
+  "_what": "Where each part of the void_spear sits on the weapon, measured on the family master, written to become the construction paragraph of the tier prompts.",
+  "_who": "the void_spear lane, written at main's order on 2026-12-10 from its own 1:1 record plus a measurement of the master. Not a brief edit: foundation owns the brief.",
+  "_where_it_lives": "this file, key construction_note. A builder that wants the paragraph reads construction_note.prompt_paragraph; the numbers behind it are in the_weapon_top_to_bottom and placement.",
+  "_measured_on": "NERO/weapons/void_spear/master_void_spear.png, 398x1024 RGBA. Ink rows 24-999, so the subject is 976 px tall with the 24 px margin the master was fitted to. Rows below are rows on that canvas; the fraction in brackets is of the 976 px subject height, which is the form to use on any other canvas.",
+  "the_weapon_top_to_bottom": [
+   "blade tip, row 24 (0.00 of the subject height). The blade runs down to row 328 (0.31), so it is 305 px long, very close to a third of the weapon and not the quarter the identity list says.",
+   "the blade's flat is pale dusty lavender-pink, measured mean RGB 200/165/195 over rows 40-300, with a lighter edge and no gold on it anywhere. The only saturated colour on the blade is the red-pink of the window's lightning.",
+   "diamond window, rows 181-397 (0.16 to 0.38), 42 px wide at its widest, centred on the weapon's axis. It starts at 51 per cent of the blade's length and runs all the way down into the collar, so the lower half of the blade is window.",
+   "blade base flares, rows 300-328 (0.28 to 0.31), the blade widening to 94 px just above the collar. These are the two short pointed flares the identity list asks for.",
+   "collar, rows 328-525 (0.31 to 0.51), 198 px tall, a fifth of the weapon. This band is the widest part of the whole weapon.",
+   "keyhole core, rows 449-487 (0.44 to 0.47), on the axis, at the bottom third of the collar. It is the second red-pink element on the weapon and it is small: 38 rows tall, one ninth of the collar's height.",
+   "ravens, rows 330-470 (0.31 to 0.46), one each side of the axis, perched on the collar's shoulders, heads turned in toward the keyhole, wings raised and spread. Their wingtips are the widest point of the weapon: x 24 to 374, the full 350 px of the canvas's inner width, 88 per cent of the canvas.",
+   "claw hooks, rows 470-525 (0.46 to 0.51), one at each lower corner of the collar, curving down and out, well below the ravens' feet and level with the keyhole's lower half.",
+   "ring sleeve, rows 526-570 (0.51 to 0.56), immediately below the collar, ornate and pale against the dark haft. Measured mean over the band is RGB 94/78/102, so the ring reads dark violet with pale ornament on it rather than silver all through.",
+   "haft, rows 570-960 (0.56 to 0.96), thin and straight, on the same axis as the blade.",
+   "thorned vine, rows 570-946 (0.56 to 0.94), so it wraps 39 per cent of the weapon's height, from the ring sleeve all the way down to the ferrule and no further up.",
+   "four lotus blooms on the vine, measured centres: (244,560) right of the haft at the top, (161,591) left of the haft just below it, (220,683) centred on the axis at the middle, (168,795) left of the haft low down. Each bloom is 26 to 29 px across, about 3 per cent of the subject height. Two near the top one either side, one at the middle on the axis, one low.",
+   "violet-pink flame coil, rows 738-946 (0.76 to 0.94), on the lower haft, hugging it and rising off its left side, ending above the ferrule and never in front of the blade.",
+   "ferrule, rows 940-999 (0.94 to 1.00), 60 px tall, a small spiked star: the width tapers from 49 px to 3 px between rows 959 and 999, so it is a crown of spikes over a short tapering spire."
+  ],
+  "placement": {
+   "blade": "on the weapon's own axis, a third of the whole height, pale dusty lavender-pink flat, two pointed flares at its base where it meets the collar.",
+   "window": "inside the blade, on the axis, from just above the blade's midpoint all the way down into the collar, a long narrow diamond, glowing red-pink with lightning-crack lines, never gold.",
+   "collar": "directly under the blade's flares, a fifth of the whole weapon's height, the widest band on the weapon, dark violet openwork filigree.",
+   "keyhole": "in the collar's lower third, on the axis, a small glowing pink-red keyhole, not a gem and not a socket.",
+   "ravens": "perched on the collar's shoulders one each side, heads turned in to the keyhole, wings up and spread so the wingtips set the weapon's full width.",
+   "hooks": "at the collar's two lower corners, below the ravens, curling down and outward.",
+   "sleeve": "the first thing under the collar, a short ornate ring between the collar and the haft.",
+   "vine": "wrapping the haft from the ring sleeve down to the ferrule, nowhere else.",
+   "blooms": "four on the vine, two near the top one either side of the haft, one at the middle on the axis, one low on the left, each about 3 per cent of the weapon's height.",
+   "ferrule": "at the very bottom, a small spiked crown over a short tapering spire, about 6 per cent of the weapon's height.",
+   "coil": "on the lower haft, rising off its left side, stopping above the ferrule."
+  },
+  "prompt_paragraph": "Construction, measured on the family master. The weapon is one straight object on its own axis. The blade is the top third: a narrow closed spire whose flat is pale dusty lavender-pink, with two short pointed flares at its base; a long narrow diamond window runs down its centre from just above the blade's midpoint into the collar, glowing red-pink with lightning-crack lines and no gold. The collar sits under the blade's flares and is a fifth of the weapon's height, dark violet openwork, with a small glowing pink-red keyhole on the axis in its lower third. Two ravens perch on the collar's shoulders one each side, heads turned in to the keyhole, wings raised and spread so the wingtips set the weapon's full width, and one claw hook curls down and out from each lower corner of the collar. Below the collar is a short ornate ring sleeve, then the thin straight haft with the thorned vine wrapping it all the way down to the ferrule: four lotus blooms on the vine, two near the top one either side of the haft, one at the middle on the axis, one low on the left, each about 3 per cent of the weapon's height. A violet-pink flame coil rises off the lower haft's left side and stops above the ferrule, which is a small spiked crown over a short tapering spire, about 6 per cent of the weapon's height.",
+  "size_facts": {
+   "subject": "976 px tall on a 1024 canvas, 95.3 per cent of the canvas height, 24 px clear on every side",
+   "blade": "305 px, 0.31 of the subject height",
+   "collar_band": "198 px, 0.20 of the subject height, the widest part of the weapon",
+   "ravens": "140 px tall each, wingtips spanning 350 px, 0.88 of the canvas width",
+   "blooms": "26 to 29 px across each, about 0.03 of the subject height",
+   "ferrule": "60 px, 0.06 of the subject height",
+   "vine": "377 px of wrap, 0.39 of the subject height",
+   "coil": "209 px, 0.21 of the subject height"
+  },
+  "per_tier": {
+   "t1": "Tier 1 is the same weapon with plain materials and nothing moved: the blade is the top third on the axis, its window running from just above the blade's midpoint into the collar, two flares at the base; the collar is the fifth under it with the small keyhole on the axis in its lower third, a raven perched on each shoulder facing the keyhole with wings spread to the weapon's full width, a claw hook curling down from each lower corner; the ring sleeve, the bare haft, the thorned vine from the sleeve to the ferrule with four blooms (two up one either side, one at the middle on the axis, one low on the left), the flame coil off the lower haft's left side, and the spiked crown and spire at the bottom. Tier 1 changes the finish only: matte iron on the blade and the collar, a plain dark haft, one thin red line along the blade's edge, and the red-pink window and keyhole still lit.",
+   "t2": "Tier 2 keeps every part in the place tier 1 puts it and changes the materials: the shaft is banded in dark segments, the blade's flat goes pale lavender-pink with gold fracture lines running down its length, and the collar's keyhole light spreads to a violet glow at the collar. The window still runs from just above the blade's midpoint into the collar, the ravens still perch on the collar's shoulders with wings spread to the weapon's full width, the vine still wraps from the ring sleeve to the ferrule with its four blooms in the same four places, and the coil still rises off the lower haft's left side.",
+   "t3": "Tier 3 keeps every part in the same place and goes to black steel: a black head with the void slit in place of the lit window, gold-etched bands on the shaft, red edges on the blade, violet shards drifting off the weapon and the keyhole still lit. Nothing moves: blade top third on the axis with its two base flares, collar a fifth of the weapon under it, ravens on the shoulders facing the keyhole with wingtips at the weapon's full width, hooks at the lower corners, ring sleeve, vine from sleeve to ferrule with four blooms, coil off the lower haft's left side, spiked crown and spire at the bottom."
+  },
+  "_what_this_note_does_not_do": "It does not settle the two brief conflicts it runs into. The identity list says the blade is pale lavender-pink in every tier and T1 and T3's tier lines say matte iron and black steel; this note gives the placement and leaves the colour decision where it belongs. It also does not decide the T2 socket wording, which is still open in NERO/manifests/tier_disagreements_2026-12-10.json."
+ }
 }
