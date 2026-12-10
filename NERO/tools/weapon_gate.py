@@ -650,6 +650,20 @@ def pommel_to_tip_row(frames, spec):
 
 
 
+def _note(out, frame_no, measure, text, value, limit):
+    """Record a reading that is REPORTED and does not carry the verdict.
+
+    On a composed row the declared-angle length and the haft width are distances compared with themselves under a rigid
+    transform. Their floor is the raster: NERO/tools/declared_length_floor.py measures a known bar rotated through the
+    angle range and reads a spread of 0.49 percentage points at scale 1.0 and 0.86 at scale 0.65, which is at or above the
+    0.5 percent band the measure used to gate on. A band narrower than the instrument's own floor cannot separate a defect
+    from the raster, so the number is recorded here with its floor and the verdict waits for the reproduction measure.
+    """
+    out.setdefault("descriptors", []).append(dict(frame=frame_no, measure=measure, text=text,
+                                                  value=None if value is None else round(float(value), 4),
+                                                  band=limit))
+
+
 def _unanchored_row(frames, prov, row_scale, out, cls):
     """Every measure that carries its own anchor, on a row whose head the locator cannot read.
 
@@ -670,12 +684,9 @@ def _unanchored_row(frames, prov, row_scale, out, cls):
             if not v:
                 continue
             dd = v / d[0] - 1.0
-            if abs(dd) > tol:
-                out["fails"].append(f"f{i + 1}: blade length {v:.1f} px along the declared angle, {dd:+.2%} of the "
-                                    f"master frame's {d[0]:.1f} px, outside {tol * 100:.1f} percent")
-                out["fails_by_frame"].setdefault(str(i + 1), []).append(
-                    dict(measure="length", text="declared blade length off the master frame", value=round(dd, 4),
-                         limit=tol))
+            _note(out, i + 1, "blade_length",
+                  f"blade length {v:.1f} px along the declared angle, {dd:+.2%} of the master frame's {d[0]:.1f} px "
+                  f"(band {tol * 100:.1f} percent, inside the measure's own raster floor)", dd, tol)
         ran.append("blade_length")
     if haft_measure is not None and len(pf) >= 2 and (prov or {}).get("grip_declaration"):
         def _hw(k):
@@ -690,17 +701,13 @@ def _unanchored_row(frames, prov, row_scale, out, cls):
             for k in range(1, len(pf)):
                 w = _hw(k)
                 if w is None:
-                    out["fails"].append(f"f{k + 1}: haft width could not be measured at the declared grip: the "
-                                        f"cross-section found no run through the axis")
-                    out["fails_by_frame"].setdefault(str(k + 1), []).append(
-                        dict(measure="haft_width", text="no run through the axis at the declared grip", value=0.0,
-                             limit=0.0))
-                elif abs(w / w0 - 1.0) > tol:
-                    out["fails"].append(f"f{k + 1}: haft width {w:.1f} px at the declared grip, {w / w0:.2f} of the "
-                                        f"master frame's {w0:.1f} px, outside {int(tol * 100)} percent")
-                    out["fails_by_frame"].setdefault(str(k + 1), []).append(
-                        dict(measure="haft_width", text="haft width off the master frame", value=round(w / w0, 3),
-                             limit=tol))
+                    _note(out, k + 1, "haft_width",
+                          "haft width could not be measured at the declared grip: the cross-section found no run "
+                          "through the axis", None, None)
+                else:
+                    _note(out, k + 1, "haft_width",
+                          f"haft width {w:.1f} px at the declared grip, {w / w0:.2f} of the master frame's {w0:.1f} px",
+                          w / w0, tol)
             out["haft_width_master"] = round(w0, 2)
             ran.append("haft_width")
     # A MEASURE THAT CANNOT FAIL ON A ROW IS NOT EVIDENCE FROM THAT ROW. On a derived row every frame is a rigid
@@ -772,6 +779,11 @@ def run(family, anim, path=None, hand=None):
     # the row's own scale, from its provenance, so every scale-dependent threshold inside the head and haft measures is
     # a length of the drawing rather than a length of the page
     row_scale = float(((prov or {}).get("transform") or {}).get("scale") or 1.0)
+    # A COMPOSED ROW IS NOT THE DRAWING. Its frames are one sprite placed by a rigid transform, so every measure that
+    # compares a distance on the row with the same distance on the master is a tautology, and every measure that is not a
+    # tautology is the reproduction measure, which does not exist yet. This flag is what routes the tautologies to
+    # descriptors instead of the verdict. See NERO/docs/GATE_RULES.md, "the gate validates the machine, not the drawing".
+    derived = bool((prov or {}).get("generated_by"))
     m0, info0 = _head(frames[0], prefer=prefer, anim=anim, scale=row_scale)
     row_radius = None
     master_centre = None
@@ -869,8 +881,14 @@ def run(family, anim, path=None, hand=None):
         # run; and a row where nothing ran is INCOMPLETE rather than PASS, because a verdict of pass on a row that was
         # never asked is the one kind of wrong answer that reads exactly like a right one.
         ran = _unanchored_row(frames, prov, row_scale, out, cls)
-        out["unmeasured"] = [] if ran else ["every measure: no anchor available"]
-        out["verdict"] = "fail" if out["fails"] else ("pass" if ran else "incomplete")
+        # The measures that ran here are the two that cannot fail for a reason in the drawing on a composed row, so they
+        # are descriptors and the row is waiting on the reproduction measure. A composed row is never PASS on them.
+        unmeasured = [] if ran else ["every measure: no anchor available"]
+        if (prov or {}).get("generated_by"):
+            unmeasured.append("reproduction")
+        out["unmeasured"] = unmeasured
+        out["verdict_basis"] = ("reproduction: not built" if (prov or {}).get("generated_by") else "measured")
+        out["verdict"] = "fail" if out["fails"] else ("incomplete" if unmeasured else "pass")
         out["notes"].append(
             "verdict %s: measures run %s%s. The head measures are not applicable on this master; nothing here is a "
             "substitute for them." % (out["verdict"], ", ".join(ran) if ran else "none",
@@ -954,6 +972,9 @@ def run(family, anim, path=None, hand=None):
                    box=[int(v) for v in infos[i]["box"]])
         out["per_frame"].append(row)
         def fail(measure, text, value, limit):
+            if derived:
+                _note(out, i + 1, measure, text, value, limit)
+                return
             out["fails"].append(f"f{i + 1}: {text}")
             out["fails_by_frame"].setdefault(str(i + 1), []).append(
                 dict(measure=measure, text=text, value=round(float(value), 4), limit=limit))
@@ -1027,8 +1048,11 @@ def run(family, anim, path=None, hand=None):
         ran.append("haft_width")
     if compact and (prov or {}).get("figure_present"):
         ran.append("width_over_figure")
+    if derived:
+        unmeasured.append("reproduction")
     out["measures_run"] = ran
     out["unmeasured"] = unmeasured
+    out["verdict_basis"] = ("reproduction: not built" if derived else "measured")
     # the same marking as the unanchored path: on a derived row the declared blade length is a distance compared with
     # itself under a rigid transform, so it is recorded as a measure that ran and cannot fail
     if (prov or {}).get("generated_by") and out["declared_blade"]["state"] == "measured":

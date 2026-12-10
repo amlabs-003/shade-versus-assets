@@ -60,6 +60,24 @@ Armour is the case the rule fits: the same body in the same pose, so the previou
 baseline and the ink outside it is the mass that arrived. The weapon ladders stay on their own rule - the envelope
 along the long axis, checked on the delivered file, plus the eye, which is how all eight were accepted.
 
+## The gate validates the machine, not the drawing
+
+This goes above every other rule in this file, because it is what the two days of green numbers were actually about.
+
+Every row in this tree is composed. A master sprite is placed by a declared transform - grip, angle, scale, carry, layer
+offset - and the composer writes the row. So a measure that compares a distance on the row with the same distance on the
+master is comparing a rigid transform with itself. It reads 1.000 because the transform is rigid, not because the drawing
+is right, and it cannot fail for any reason that lives in the art.
+
+What the gate can honestly check is the machine: that the composer put the sprite where the declaration says it should be,
+at the angle, scale and carry it says, inside the cell it says. That check is falsifiable and it is ours to get right.
+Whether the weapon is drawn well is judged by looking at it, which is what the strips are for, and no measure we can build
+will tell us that.
+
+Two days of green numbers were being read as though they said something about the art. They never did. The honest
+structure is a gate that checks the pipeline and a person who checks the drawing, and a report that says which of the two
+it is reporting on.
+
 ## A measure names its anchor, and reports not applicable when the anchor is missing
 
 This is the rule the three withdrawals below are instances of, and it goes first because it is the general one.
@@ -1130,7 +1148,24 @@ declared grip are distances compared with themselves. They are recorded in `self
 that marker is the honest headline of this sweep: 78 rows pass, and both measures that carried the verdict on all 78 are
 measures that cannot fail for a reason in the drawing.
 
-### The three twin_fangs failures, and why they are not being tuned away
+### The two measures are now reports, and the floor is why
+
+Ruled 2026-12-10 07:11: declared-angle length and haft width are descriptors on a composed row, not verdict-bearing. The
+proof that decides it is `NERO/tools/declared_length_floor.py`: a bar of known length is drawn, rotated through the whole
+angle range, downsampled to a row scale and measured with the same `declared_length` the gate calls.
+
+| anchoring | scale 1.0 | scale 0.65 |
+| --- | --- | --- |
+| the bar's own angle (right) | -0.07% to +0.42%, spread 0.49 pp | -0.28% to +0.58%, spread 0.86 pp |
+| an angle 10 degrees off (wrong) | -0.46% to -1.04%, systematic shortfall | -0.39% to -1.20% |
+| the page axis (wrong) | -100% to 0% | -100% to 0% |
+
+Right anchoring is flat and wrong anchoring visibly fails, so the anchoring is correct and what is left is the raster. At
+a row scale the floor is 0.58 to 0.86 percentage points, which is wider than the 0.5 percent band these measures were
+gating on. A band narrower than the instrument's own floor cannot separate a defect from the raster, so the three
+twin_fangs readings below were never evidence of anything, and they are no longer failures.
+
+### The three twin_fangs failures, as they were read before the floor was proved
 
 | row | frame | reading | band |
 | --- | --- | --- | --- |
@@ -1153,7 +1188,10 @@ to know which is being taken:
 - If it stays in the verdict, then three delivered twin_fangs rows are red at the resolution of the raster, and the
   correct next move is to re-compose those frames and see whether the reading follows the sprite or the resampling.
 
-Nothing was re-composed and nothing was re-tuned while writing this. The rows stand as delivered.
+Nothing was re-composed and nothing was re-tuned while writing this. The rows stand as delivered. After the floor was
+proved they are descriptors in `per_frame` with the floor stated beside them, and the rows are INCOMPLETE rather than PASS
+because the measure that can fail on a composed row, reproduction, is not built yet. INCOMPLETE here means exactly what it
+says: the row has not been checked, not that it is wrong.
 
 ## ALL.png is a contact sheet, not a reconstruction
 
