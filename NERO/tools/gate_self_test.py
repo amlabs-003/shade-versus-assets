@@ -254,6 +254,17 @@ def main():
         cases.append(("weapon_gate", "the row directory is where it looks", "names the beside-the-row path",
                       why is not None and beside in why, os.path.basename(beside)))
 
+    # a live sheet wins over a .pre_rebuild record of a superseded build, whichever way the names sort
+    pair = [os.path.join(N, "weapons", "x", "t3", "rows", "row_IDLE_6x1536.pre_rebuild.png"),
+            os.path.join(N, "weapons", "x", "t3", "rows", "row_IDLE_6x1536.png")]
+    picked = WG.prefer_live(list(reversed(pair)))
+    cases.append(("weapon_gate", "a .pre_rebuild record beside the live sheet", "the live name is chosen",
+                  os.path.basename(picked[-1]) == "row_IDLE_6x1536.png", os.path.basename(picked[-1])))
+    only = [os.path.join(N, "weapons", "x", "t3", "rows", "row_WALK_8x1536.pre_rebuild.png")]
+    cases.append(("weapon_gate", "a row not yet rebuilt, only a pre_rebuild sheet", "it is used and named as such",
+                  os.path.basename(WG.prefer_live(only)[-1]).endswith(".pre_rebuild.png"),
+                  os.path.basename(WG.prefer_live(only)[-1])))
+
     # a row with no declared angle must read incomplete, never pass: a measure that examined nothing cannot return the
     # answer of a measure that examined everything and was satisfied
     # the scenario is a sheet with no sidecar beside it. find_sheet now prefers the pipeline's rows, which do carry

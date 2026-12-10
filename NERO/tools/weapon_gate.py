@@ -99,6 +99,17 @@ def gate_class(family):
 # cell is read from the sheet's own size rather than matched in its name. find_sheet reports how many it found, and a
 # caller that gets zero must fail rather than proceed: a check that examined nothing can never return the same answer as a
 # check that examined everything and was satisfied.
+def prefer_live(paths):
+    """The live sheet out of a set that may include a .pre_rebuild record of a superseded build.
+
+    The frame lane marks the earlier half of a rebuilt pair by putting .pre_rebuild in its name, so the live name stays
+    free for the rebuilt row. A record that names itself superseded must never be chosen as current while a live sheet
+    is present, and sorting would decide it by where "png" falls against "pre_rebuild" - a coin flip, not a rule.
+    """
+    live = [h for h in paths if ".pre_rebuild" not in os.path.basename(h)]
+    return sorted(live) if live else sorted(paths)
+
+
 def find_sheet(family, anim, want=None):
     """The sheet for a row: the pipeline's own build if it is there, the delivered 1024 record otherwise.
 
@@ -111,7 +122,11 @@ def find_sheet(family, anim, want=None):
     if want is not None:
         built = [h for h in built if sheet_cell(h) == want]
     if built:
-        return built[-1]
+        # A sheet that names itself .pre_rebuild is a record of a superseded build: the frame lane marks the earlier
+        # half of a pair that way so the live name stays free for the rebuilt row. So the live name wins and a
+        # pre_rebuild sheet is only used when it is the only one there, which is the case for a row not yet rebuilt.
+        # Sorting alone would decide this by where "png" falls against "pre_rebuild", and a coin flip is not a rule.
+        return prefer_live(built)[-1]
     pat = os.path.join(N, "anim", family, f"anim_{family}_{anim}_*_v01.png")
     hits = sorted(glob.glob(pat))
     if want is not None:
