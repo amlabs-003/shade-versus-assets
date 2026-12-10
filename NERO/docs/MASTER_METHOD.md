@@ -22,6 +22,19 @@ the object stops a measurement lying. Tonight needed both, and provenance is the
 places out of nine.
 
 
+### The other half of the instrument lesson: too strict is also wrong
+
+An instrument can be wrong by being too loose or too strict, and only a measurement of the instrument itself
+tells you which. The displaced mask was too loose: it agreed with itself and nobody asked what it agreed with.
+The 2 px gate was too strict: the legs band reproduces to 4.2 to 8.7 px through the canonical round trip at
+every scale except exactly 1.0, so a 2 px tolerance failed correct artwork at 16 of 17 scales, and the next
+person would have tuned the tolerance instead of reading the number.
+
+A tolerance below the instrument's floor does not make the instrument precise; it makes every correct frame a
+failure. Before a gate is set, the instrument is run on something known-good and the numbers it produces there
+are the floor. A gate tighter than that floor is not a stricter gate, it is a broken one.
+
+
 ## A rule written for a reason, then carried past the reason
 
 The same night produced a second shape, and it is the more dangerous one because nothing in it looks wrong.
