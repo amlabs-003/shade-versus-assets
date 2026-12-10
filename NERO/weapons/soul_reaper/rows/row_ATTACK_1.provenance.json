@@ -1,0 +1,144 @@
+{
+ "family": "soul_reaper",
+ "animation": "ATTACK_1",
+ "frames": 6,
+ "cell": 1536,
+ "cell_w": 1920,
+ "cell_h": 1536,
+ "centre_x": 795.2,
+ "ground_y": 1286.8,
+ "layer_origin_offset_px": [
+  37.2,
+  -73.2
+ ],
+ "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_from_declaration.py",
+ "sprite": {
+  "path": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+  "sha256": "4b423127fd5e70343652efff578c93cf9e0c2d21f16497528b0e69ed84dff7e6"
+ },
+ "measured": {
+  "grip_px": [
+   344.5,
+   700.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 676.0
+ },
+ "grip_declaration": {
+  "path": "NERO/weapons/soul_reaper/soul_reaper_grip_declaration.json",
+  "declared_point_px": [
+   344.5,
+   700
+  ],
+  "declared_by": "NERO foundation lane",
+  "declared_at": "2026-12-10"
+ },
+ "transform": {
+  "kind": "rotate_about_declared_grip",
+  "pivot": "declared grip",
+  "scale": 1.15385,
+  "pose_offset_deg": 0.0,
+  "reach_px": 780.0,
+  "grip_to_tip_px": 676.0,
+  "sprite_carry_deg": 180,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "effects": "off: this row is a placement pilot, no smear and no bloom",
+ "note": "composed from the master by rotation, scale and translation about the declared grip. No generated pixels. The grip is the declaration, not a measurement, and the reach is the family's own number from the weapon manifest.",
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "anticipation",
+   "hand": [
+    903.2,
+    678.8
+   ],
+   "blade_angle_deg": -115.0,
+   "tip_est": [
+    40.0,
+    683.0
+   ],
+   "tip_measured_px": 780.5,
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "load",
+   "hand": [
+    883.2,
+    663.8
+   ],
+   "blade_angle_deg": -130.0,
+   "tip_est": [
+    48.0,
+    445.0
+   ],
+   "tip_measured_px": 780.4,
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "accelerate",
+   "hand": [
+    963.2,
+    718.8
+   ],
+   "blade_angle_deg": -60.0,
+   "tip_est": [
+    471.0,
+    1426.0
+   ],
+   "tip_measured_px": 779.9,
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "contact",
+   "hand": [
+    1018.2,
+    763.8
+   ],
+   "blade_angle_deg": 20.0,
+   "tip_est": [
+    1631.0,
+    1370.0
+   ],
+   "tip_measured_px": 779.2,
+   "clips": false
+  },
+  {
+   "i": 5,
+   "beat": "follow through",
+   "hand": [
+    955.2,
+    788.8
+   ],
+   "blade_angle_deg": 62.0,
+   "tip_est": [
+    1816.0,
+    829.0
+   ],
+   "tip_measured_px": 778.9,
+   "clips": false
+  },
+  {
+   "i": 6,
+   "beat": "recover",
+   "hand": [
+    953.2,
+    798.8
+   ],
+   "blade_angle_deg": 34.0,
+   "tip_est": [
+    1693.0,
+    1239.0
+   ],
+   "tip_measured_px": 778.6,
+   "clips": false
+  }
+ ]
+}

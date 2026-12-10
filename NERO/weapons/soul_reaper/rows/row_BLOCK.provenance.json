@@ -1,0 +1,114 @@
+{
+ "family": "soul_reaper",
+ "animation": "BLOCK",
+ "frames": 4,
+ "cell": 1216,
+ "cell_w": 1088,
+ "cell_h": 1216,
+ "centre_x": 344.2,
+ "ground_y": 953.2,
+ "layer_origin_offset_px": [
+  -413.8,
+  -406.8
+ ],
+ "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_from_declaration.py",
+ "sprite": {
+  "path": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+  "sha256": "4b423127fd5e70343652efff578c93cf9e0c2d21f16497528b0e69ed84dff7e6"
+ },
+ "measured": {
+  "grip_px": [
+   344.5,
+   700.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 676.0
+ },
+ "grip_declaration": {
+  "path": "NERO/weapons/soul_reaper/soul_reaper_grip_declaration.json",
+  "declared_point_px": [
+   344.5,
+   700
+  ],
+  "declared_by": "NERO foundation lane",
+  "declared_at": "2026-12-10"
+ },
+ "transform": {
+  "kind": "rotate_about_declared_grip",
+  "pivot": "declared grip",
+  "scale": 1.15385,
+  "pose_offset_deg": 0.0,
+  "reach_px": 780.0,
+  "grip_to_tip_px": 676.0,
+  "sprite_carry_deg": 180,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "effects": "off: this row is a placement pilot, no smear and no bloom",
+ "note": "composed from the master by rotation, scale and translation about the declared grip. No generated pixels. The grip is the declaration, not a measurement, and the reach is the family's own number from the weapon manifest.",
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "guard entered",
+   "hand": [
+    472.2,
+    385.2
+   ],
+   "blade_angle_deg": 4.0,
+   "tip_est": [
+    894.0,
+    1136.0
+   ],
+   "tip_measured_px": 778.4,
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "held",
+   "hand": [
+    477.2,
+    383.2
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    925.0,
+    1119.0
+   ],
+   "tip_measured_px": 778.6,
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "absorb",
+   "hand": [
+    484.2,
+    387.2
+   ],
+   "blade_angle_deg": 12.0,
+   "tip_est": [
+    1005.0,
+    1073.0
+   ],
+   "tip_measured_px": 779.1,
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "held again",
+   "hand": [
+    477.2,
+    385.2
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    925.0,
+    1121.0
+   ],
+   "tip_measured_px": 778.6,
+   "clips": false
+  }
+ ]
+}
