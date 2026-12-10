@@ -1,0 +1,52 @@
+{
+ "_what": "Record of a failed void_spear tier 1 draw, kept as evidence of a text conflict rather than as a delivery",
+ "family": "void_spear",
+ "tier": "t1",
+ "path": "/downloads/void_spear_t1_v06.png",
+ "delivered": false,
+ "drawn_from": {
+  "prompt": "NERO/prompts/tier_sprites/void_spear_t1.txt",
+  "prompt_stamp": "1a258b1088de",
+  "reference": "NERO/weapons/void_spear/master_void_spear.png",
+  "method": "tools image edit, smart mode, 1:1, 1K"
+ },
+ "fit": {
+  "instrument": "NERO/tools/prep_weapon_master.py",
+  "trimmed_canvas": [
+   251,
+   1024
+  ],
+  "scale": 0.80728,
+  "subject_px": [
+   203,
+   976
+  ],
+  "margins_px": {
+   "left": 24,
+   "right": 24,
+   "top": 24,
+   "bottom": 24
+  },
+  "note": "tight at 18 px on the raw before the fit's own 24 px floor; not clipped"
+ },
+ "parts_at_1to1": "7 of 7 present: spire blade, diamond window with crack lines, two flares at the blade base, openwork collar with keyhole core and a claw hook each side, mauve haft with the silver ring sleeve, thorned vine with four purple lotus blooms counted, spiked ferrule",
+ "why_it_is_not_delivered": [
+  "the tier line asks for a matte iron head while identity part 1 requires a pale lavender-pink head, so the drawing cannot satisfy both and it followed the identity list",
+  "the diamond window reads as a red-lit window rather than as dark cracks, which the general 'no light of its own' sentence did not prevent, because the tier line says nothing about the window and the identity colour prints at every tier"
+ ],
+ "measurement": {
+  "saturated_red_fraction": {
+   "v06": 0.0076,
+   "delivered_v05": 0.0354,
+   "master": 0.0241
+  },
+  "mean_luminance": {
+   "v06": 91.0,
+   "delivered_v05": 86.7,
+   "master": 105.7
+  },
+  "reading": "the direction is right: v06 carries less saturated red than either the master or the sprite it would replace. It is not a lighting failure so much as a text conflict, and the text is what has to be settled before another draw"
+ },
+ "text_fix": "NERO/docs/spec_text_changes_2026-12-10.md, section 3",
+ "what_stands": "the delivered v05 stays in the tree and stays marked as needing a redraw; see NERO/manifests/void_spear_t1_stamp_change_2026-12-10.json"
+}
