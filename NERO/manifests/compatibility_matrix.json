@@ -30,11 +30,11 @@
       {
         "weapon_family": "twin_fangs",
         "delivered": [
-          "IDLE",
           "RUN",
           "BLOCK"
         ],
         "missing": [
+          "IDLE",
           "WALK",
           "HIT",
           "ATTACK_1",
@@ -46,7 +46,7 @@
           "DEATH",
           "VICTORY"
         ],
-        "frames_delivered": 18,
+        "frames_delivered": 12,
         "frames_contracted": 80,
         "playable": false
       },

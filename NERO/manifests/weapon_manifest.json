@@ -806,13 +806,12 @@
     {
      "animation": "IDLE",
      "frames": 6,
-     "path": "anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png",
-     "expected_width": 6144,
-     "expected_height": 1024,
-     "status": "delivered",
-     "state": "planned",
-     "do_not_measure": false,
-     "superseded_by": "the frame lane's build (row_<ANIM>_<n>x1536.png + provenance.json beside the row)",
+     "path": "anim/twin_fangs/superseded/",
+     "status": "record",
+     "state": "record",
+     "do_not_measure": true,
+     "superseded_record": "row_IDLE_left.png and row_IDLE_right.png, twelve frames each",
+     "reason": "the 1024 sheet and its strip were moved to superseded/ and the family's record is the per-hand rows; nothing reads the old path. The row is accepted final and must not be measured",
      "measured": null
     },
     {

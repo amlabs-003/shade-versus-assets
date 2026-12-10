@@ -89,6 +89,22 @@ def effect_def(fam, fx):
 def anim_path(fam, anim, frames):
     return f"anim/{fam}/anim_{fam}_{anim}_{frames}x1024_v01.png"
 
+# A SHEET WHOSE RECORD IS NO LONGER A SHEET IN THE TREE. twin_fangs IDLE is the case: the 1024 sheet and its strip
+# were moved to anim/twin_fangs/superseded/, and the family's record is now the two per-hand rows, row_IDLE_left.png
+# and row_IDLE_right.png, at twelve frames. Deriving state from "does the canonical path exist" turned that row into
+# planned and measurable on the next rebuild, which is a wrong answer arrived at honestly: the sheet did not disappear,
+# its record changed shape. So the substitution is declared here rather than inferred, and the entry carries the record
+# it now has.
+SUPERSEDED_SHEETS = {
+    ("twin_fangs", "IDLE"): {
+        "record": "row_IDLE_left.png and row_IDLE_right.png, twelve frames each",
+        "where": "anim/twin_fangs/superseded/",
+        "reason": "the 1024 sheet and its strip were moved to superseded/ and the family's record is the per-hand rows; "
+                  "nothing reads the old path. The row is accepted final and must not be measured",
+    },
+}
+
+
 def sheet_measure(fam, anim, frames):
     """Measure a built sheet on disk: None when the sheet does not exist."""
     p = os.path.join(N, anim_path(fam, anim, frames))
@@ -110,7 +126,11 @@ def fx_path(fam, fx):
 # first and must not touch the second, or it silently flips a delivered row back to planned and rewrites a
 # measurement. The fields are listed here explicitly rather than guessed at runtime, and a node is a file
 # record when it carries a path field beside them.
-RECORD_FIELDS = ("status", "measured", "reason", "showcase_status", "measured_note")
+#
+# state and do_not_measure belong to the second kind and were missing from this list, which is how a rebuild flipped
+# twin_fangs IDLE from a record to planned: they were being derived from whether the canonical path still holds a file,
+# and that file had been moved to superseded/. A derived record field is a field with two authorities.
+RECORD_FIELDS = ("status", "measured", "reason", "showcase_status", "measured_note", "state", "do_not_measure")
 RECORD_OWNERS = ("path", "showcase_path")
 
 def _is_record(node):
@@ -273,6 +293,18 @@ for f in D.WEAPONS:
 for f in D.WEAPONS:
     for a in D.ANIMATIONS:
         sm = sheet_measure(f["id"], a[0], a[1])
+        sup = SUPERSEDED_SHEETS.get((f["id"], a[0]))
+        if sup:
+            # The sheet is gone from the tree and the family's record is something else. Recorded as a record, at the
+            # place the record now lives, with the substitution declared - not left as delivered against a path that
+            # holds no file, which is what made an hourly check flag an accepted row every hour.
+            add(id=f"anim_{f['id']}_{a[0]}", category="animation_sheet", kind="sheet", family=f["id"],
+                path=sup["where"], expected_width=a[1] * 1024, expected_height=1024,
+                frame_count=a[1], status="record",
+                reason=sup["reason"] + "; record: " + sup["record"],
+                description=f"{f['name']} {a[0]} sheet, {a[1]} frames of 1024x1024 in one horizontal row",
+                measured=None)
+            continue
         add(id=f"anim_{f['id']}_{a[0]}", category="animation_sheet", kind="sheet", family=f["id"],
             path=anim_path(f["id"], a[0], a[1]), expected_width=a[1] * 1024, expected_height=1024,
             frame_count=a[1], status="delivered" if sm else "planned",
@@ -301,6 +333,20 @@ for form in D.FORMS:
 # file is a manifest object while this list is not.
 assets = preserve("manifests/asset_manifest.json", {"assets": assets})["assets"]
 
+# A DECLARED RECORD WINS OVER THE PRESERVED ONE. preserve() keeps status and reason from the committed file, which is
+# right for a delivered file and wrong for a sheet that has been superseded by a different kind of record: the committed
+# status still says delivered against a path that holds no sheet. So the substitution declared in SUPERSEDED_SHEETS is
+# applied after the preserve, and it is the one place that decides.
+for _a in assets:
+    if _a["category"] != "animation_sheet":
+        continue
+    _sup = SUPERSEDED_SHEETS.get((_a["family"], _a["id"].replace("anim_%s_" % _a["family"], "")))
+    if _sup:
+        _a["path"] = _sup["where"]
+        _a["status"] = "record"
+        _a["reason"] = _sup["reason"] + "; record: " + _sup["record"]
+        _a["measured"] = None
+
 # A preserved record that the tree contradicts is named here rather than silently resolved in either
 # direction: the record is kept, and the disagreement is printed so the lane can settle it. The generator
 # does not get to decide which one is right.
@@ -308,6 +354,8 @@ _disagree = []
 for a in assets:
     if a["category"] != "animation_sheet":
         continue
+    if a["status"] == "record":
+        continue      # a declared record, not a delivered file: the substitution is named in its reason
     on_disk = os.path.exists(os.path.join(N, a["path"]))
     if on_disk != (a["status"] == "delivered"):
         _disagree.append((a["id"], a["status"], "file exists" if on_disk else "no file"))
@@ -559,7 +607,13 @@ for f in D.WEAPONS:
         "effects": [effect_def(f["id"], fx) for fx in f["effects"]],
         "tiers": tiers,
         "animation_sheets": [
-            {"animation": a[0], "frames": a[1], "path": anim_path(f["id"], a[0], a[1]),
+            ({"animation": a[0], "frames": a[1],
+              "path": SUPERSEDED_SHEETS[(f["id"], a[0])]["where"],
+              "status": "record", "state": "record", "do_not_measure": True,
+              "superseded_record": SUPERSEDED_SHEETS[(f["id"], a[0])]["record"],
+              "reason": SUPERSEDED_SHEETS[(f["id"], a[0])]["reason"], "measured": None}
+             if (f["id"], a[0]) in SUPERSEDED_SHEETS else
+             {"animation": a[0], "frames": a[1], "path": anim_path(f["id"], a[0], a[1]),
              "expected_width": a[1] * 1024, "expected_height": 1024,
              "status": "delivered" if sheet_measure(f["id"], a[0], a[1]) else "planned",
              # THE 1024 SHEETS ARE RECORDS, NOT CURRENT OUTPUT. Every anim_*_v0* sheet in this tree is the draw
@@ -571,7 +625,7 @@ for f in D.WEAPONS:
              "state": "record" if sheet_measure(f["id"], a[0], a[1]) else "planned",
              "do_not_measure": bool(sheet_measure(f["id"], a[0], a[1])),
              "superseded_by": "the frame lane's build (row_<ANIM>_<n>x1536.png + provenance.json beside the row)",
-             "measured": sheet_measure(f["id"], a[0], a[1])}
+             "measured": sheet_measure(f["id"], a[0], a[1])})
             for a in D.ANIMATIONS
         ],
         "frames_total": sum(a[1] for a in D.ANIMATIONS),

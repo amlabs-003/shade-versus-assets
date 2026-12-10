@@ -10,8 +10,8 @@
  },
  "counts": {
   "assets_total": 197,
-  "delivered": 86,
-  "planned": 111,
+  "delivered": 85,
+  "planned": 112,
   "by_category": {
    "animation_sheet": 104,
    "armor": 15,
@@ -21,7 +21,7 @@
    "weapon": 24
   },
   "by_category_delivered": {
-   "animation_sheet": 44,
+   "animation_sheet": 43,
    "armor": 15,
    "character_base": 3,
    "effect": 0,
@@ -1488,12 +1488,12 @@
    "category": "animation_sheet",
    "kind": "sheet",
    "family": "twin_fangs",
-   "path": "anim/twin_fangs/anim_twin_fangs_IDLE_6x1024_v01.png",
+   "path": "anim/twin_fangs/superseded/",
    "expected_width": 6144,
    "expected_height": 1024,
    "frame_count": 6,
-   "status": "delivered",
-   "reason": null,
+   "status": "record",
+   "reason": "the 1024 sheet and its strip were moved to superseded/ and the family's record is the per-hand rows; nothing reads the old path. The row is accepted final and must not be measured; record: row_IDLE_left.png and row_IDLE_right.png, twelve frames each",
    "description": "Twin Fangs IDLE sheet, 6 frames of 1024x1024 in one horizontal row",
    "measured": null
   },
