@@ -89,13 +89,14 @@ def airborne_for(anim, family=None, asked=False):
             f"animation class says {derived}. Airborne is derived, not chosen per row.")
     return derived
 
-CHAR_H = limb_spec.STANDING_FIGURE_PX
+CHAR_H = limb_spec.FIGURE_PX   # the standing figure height; STANDING_FIGURE_PX was removed in 8fa1a3ad and this module stopped importing
 ALPHA_MIN = 24
 # The margin is headroom for the effects layer and it is also what keeps a frame off the
 # cell edge. The old width fit was (FRAME - 2) over the widest frame, which lands the
 # content at x=1..1023: inside a 2 px test while filling the cell completely, so every
 # frame that hit the width cap was clipped on both edges by construction.
-MARGIN = limb_spec.TOP_MARGIN_PX
+MARGIN = limb_spec.TOP_MARGIN_PX       # headroom above the content; the sides and the bottom use EDGE_PX
+EDGE = limb_spec.EDGE_PX
 
 
 def assert_content_fits(family, anim, frame_no, h, scale):
@@ -112,8 +113,27 @@ def assert_content_fits(family, anim, frame_no, h, scale):
 
 
 def fits_cell(w, left):
-    """A frame fits when its content stays inside the margin on both sides."""
-    return left >= MARGIN and left + w <= FRAME - MARGIN
+    """A frame fits when its content stays inside the declared edge on both sides."""
+    return left >= EDGE and left + w <= FRAME - EDGE
+
+
+def assert_content_edges(family, anim, frame_no, top, bottom):
+    """The content's top and bottom against the declared edges, reporting the measured value.
+
+    This used to be top-only: CONTENT_CEILING_PX refuses content taller than GROUND_Y - TOP_MARGIN_PX, and there was no
+    lower bound at all, so a weapon 2 px off the bottom of the cell passed the assembler and was caught by nothing. The
+    bottom is the canvas edge plus EDGE_PX, which is the only wall there is - the ground line is an anchor for the soles
+    and a blade crossing it draws in front of it.
+    """
+    if top < MARGIN:
+        raise SystemExit(
+            f"refusing to write {family} {anim}: frame {frame_no} starts at row {top} and the top margin is "
+            f"{MARGIN} px, {MARGIN - top} px short. The prompt asks for {MARGIN} px of white above the content.")
+    limit = FRAME - EDGE
+    if bottom > limit:
+        raise SystemExit(
+            f"refusing to write {family} {anim}: frame {frame_no} ends at row {bottom} and the bottom canvas edge "
+            f"plus the {EDGE} px margin is row {limit}, {bottom - limit} px past it.")
 
 
 def _selftest():
@@ -125,9 +145,12 @@ def _selftest():
     """
     # The same function serves both axes, so each case is asserted for a width and again for a
     # height. The last one is content exactly as large as the cell: it must not fit.
-    cases = ((FRAME - 2 * MARGIN, MARGIN, True), (FRAME - 2, 1, False),
-             (FRAME, 0, False), (984, MARGIN, True), (FRAME - 2 * MARGIN + 1, MARGIN, False),
-             (FRAME, MARGIN, False), (FRAME - MARGIN, MARGIN, False))
+    # The sides are the declared EDGE_PX, not the top margin: two named limits, and the fit is tested against each.
+    cases = ((FRAME - 2 * EDGE, EDGE, True), (FRAME - 2, 1, False),
+             (FRAME, 0, False), (984, EDGE, True), (FRAME - 2 * EDGE + 1, EDGE, False),
+             (FRAME, EDGE, False), (FRAME - EDGE, EDGE, False),
+             (FRAME - 2 * MARGIN, MARGIN, False),      # 20 px of side margin is inside the declared 40, so it fails
+             (FRAME - 2 * MARGIN, EDGE, False))        # 1496 wide at the declared 40 edge runs 40 px over
     for w, left, want in cases:
         got = fits_cell(w, left)
         if got is not want:
@@ -427,6 +450,7 @@ def main():
             raise SystemExit(
                 f"refusing to write {a.family} {a.anim}: frame {i + 1} is {h} px tall at top {top} "
                 f"at scale {scale:.3f} and does not fit one {FRAME} px cell inside a {MARGIN} px margin")
+        assert_content_edges(a.family, a.anim, i + 1, top, top + h - 1)
         sheet.paste(sub, (FRAME * i + left, top), sub)
         blobs = components(np.array(sub)[:, :, 3] > ALPHA_MIN, 40)
         report.append({"frame": i + 1, "row": c["row"], "scale": round(scale, 3),

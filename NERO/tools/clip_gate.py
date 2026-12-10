@@ -24,12 +24,18 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figure_box as fb
+import limb_spec
 from PIL import Image
 
 # The cell is not a constant here either: a sheet is one frame tall, so its height is the frame size and its width is a
 # whole number of frames. FRAME = 1024 would have sliced a 1536 sheet into 1.5 frames and measured the seam.
+# The declared edge is limb_spec's, and no gate carries its own margin. It used to be 2 here, so a pass meant "not
+# within 2 px of the edge" while the cell declared 40: the same shape as the width gate, a clean number about a
+# different question. Top and sides differ, and both are named in limb_spec: EDGE_PX for the sides and the bottom,
+# TOP_MARGIN_PX for the top.
 FRAME = None
-EDGE_MARGIN = 2
+EDGE_MARGIN = limb_spec.EDGE_PX
+TOP_MARGIN = limb_spec.TOP_MARGIN_PX
 
 
 def frame_px(im):

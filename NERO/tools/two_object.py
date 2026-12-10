@@ -202,9 +202,11 @@ def refusals(s, limit=None, crown=None, ceiling=None):
         _bottom = -((limit if limit is not None else 512) - 40)
         if y < _bottom:
             out.append("%s y=%d is past the bottom canvas edge (limit %d)" % (tag, y, _bottom))
-    if s["chain_low_y"] < GROUND_CLEARANCE:
-        out.append("the chain's lowest point would be %s px above the ground (floor %d)"
-                   % (s["chain_low_y"], GROUND_CLEARANCE))
+    # GROUND_CLEARANCE used to refuse a chain sagging within 30 px of the ground line. That is the ground line used as a
+    # wall, which GATE_RULES forbids: a chain lying on the floor is a pose, not a defect, and readability is a composition
+    # note rather than a gate failure. Measured before removing it: it refused 0 of the 60 chain-family frames, so nothing
+    # delivered changes. GROUND_CLEARANCE stays defined as the number a composition note quotes.
+    _ = GROUND_CLEARANCE
     if s["chain_span_px"] <= 0:
         out.append("the two chain anchors coincide, so there is no chain to draw")
     return out

@@ -123,13 +123,13 @@ one and it passes the first and reports the second.
 
 | Gate | Proxy for | Proved | Waiting |
 |---|---|---|---|
-| `clip_gate` | the weapon leaving the frame | yes: delivered frame clean, ink slid to an edge reported as `(1, 'left')` | - |
+| `clip_gate` | the weapon leaving the frame | yes: delivered frame clean, ink slid to an edge reported as `(1, 'left')`; margin is `limb_spec.EDGE_PX`, not a constant of its own | - |
 | `figure_box` | the figure being the size the cell declared | yes: delivered frame measures 616, squashed to 60% measures 0.601 of source | - |
 | `head_box` | anatomy: the weapon head found where the pose puts it | yes: a delivered frame where the finder fires, and the same frame with the head erased reporting no head with a reason | fires on only part of what it is handed - see below |
 | `weapon_gate` | weapon size and place | no | finds sheets since `d337d21e`, but nothing proves it rejects a bad one |
 | `pad_delivery` | the delivered margin | no | no pinned case |
 | `band_motion` | the row moving through its bands | no | no pinned case |
-| `build_anim_sheets` | content under the ceiling with soles on the baseline | no | no pinned case |
+| `build_anim_sheets` | content inside the top margin and the bottom canvas edge | yes: content inside both edges passes, content 2 px past the bottom edge refuses and names the row | the assembler's sole pin is still lowest-ink (see below) |
 | `weapon_mask_scale_check` | mask scale | one pinned case | bad case not yet built |
 
 ### head_box fires on part of what it is given

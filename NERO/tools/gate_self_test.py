@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clip_gate as CG
 import figure_box as FB
 import head_box as HB
+import build_anim_sheets as BAS
 
 N = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(N, "anim", "shadow_blade", "anim_shadow_blade_JUMP_6x1024_v01.png")
@@ -121,6 +122,22 @@ def main():
         rb = HB.find(d)
         cases.append(("head_box", "same frame, head erased", "reports no head",
                       rb.get("box") is None and bool(rb.get("reasons")), rb.get("reasons")))
+
+    # build_anim_sheets.assert_content_edges: it used to be top-only, so content 2 px off the bottom of the cell passed
+    # and nothing caught it. Good case inside both edges, bad case past the bottom edge, reported with the number.
+    def edges(top, bottom):
+        try:
+            BAS.assert_content_edges("selftest", "IDLE", 1, top, bottom)
+            return None
+        except SystemExit as e:
+            return str(e)
+
+    cases.append(("edges", "content inside both edges", "no refusal",
+                  edges(BAS.MARGIN, BAS.FRAME - BAS.EDGE) is None, "top %d bottom %d" % (BAS.MARGIN, BAS.FRAME - BAS.EDGE)))
+    past = BAS.FRAME - BAS.EDGE + 2
+    msg = edges(900, past)
+    cases.append(("edges", "content 2 px past the bottom edge", "refuses and names the row",
+                  msg is not None and str(past) in msg, (msg or "no refusal")[:60]))
 
     bad = 0
     for gate, what, expect, ok, got in cases:
