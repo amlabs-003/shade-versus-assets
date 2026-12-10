@@ -204,6 +204,68 @@ px, which is 23.8 px at a 620 px reach. `ALPHA_FRINGE_PX = 23` in `limb_spec.py`
 definitions in one place. No threshold may mix them: the manifest's reach keeps the declared 620 and says which definition
 it is, and a pixel measure holds to the outermost-ink definition because that is the one that needs no tuned threshold.
 
+### Blade length measured on the pipeline's own rows: 0.38 percent
+
+The frame lane's 1536 rows landed at `NERO/weapons/shadow_blade/t3/rows/` with their sidecars beside them, so the measure
+that was built and idle now has input. Measured grip to outermost ink at ALPHA_MIN along each frame's declared angle, on
+11 of the 13 rows (the other two were skipped by the harness's animation-name parsing, not by the gate): 51 frames,
+636.42 to 638.78 px, a 2.36 px spread, 0.38 percent of the 620 reach. The worst frame-to-master deviation inside a row is
+0.34 percent. That reproduces the frame lane's own 0.36 percent on independent code, which is the agreement that makes the
+0.5 percent tolerance safe rather than convenient.
+
+### The four fates, and the numbers that decided three of them
+
+Distributions over the accepted set with every frame fired (223 frames, 44 sheets; the locator fires on all of them once
+it is asked with the family's class and the row's animation):
+
+| measure | min | p10 | median | p90 | max |
+|---|---|---|---|---|---|
+| head overlap | 0.059 | 0.201 | 0.460 | 0.731 | 0.939 |
+| head area | 0.111 | 0.477 | 0.779 | 1.037 | 2.638 |
+| haft angle vs forearm (deg) | 0.01 | 1.12 | 9.01 | 62.44 | 136.52 |
+| haft thickness | 0.412 | 0.844 | 1.000 | 1.165 | 2.219 |
+| windowed blade length | -0.319 | -0.244 | -0.134 | +0.009 | +0.214 |
+| blade width | -0.922 | -0.435 | -0.057 | +0.111 | +6.461 |
+
+**head overlap and head area: report-only, both.** A set running 0.059 to 0.939 on overlap and 0.111 to 2.638 on area
+cannot support a threshold that separates a defect from a pose: an arm across the face in a swing is a legitimate 0.06
+and a head turned away is a legitimate 0.94. They stay in `per_frame` as descriptors and never enter the verdict. The 0.85
+overlap floor this class used to carry was never a standard he met; it was a number that looked like one, and it is
+written down here so nobody sets it again.
+
+**haft thickness: a real gate, calibrated.** The band is 0.80 to 1.20, the accepted set's own spread (p10 0.844, p90
+1.165) opened slightly at both ends, labelled calibrated in the manifest with the accepted set named as the standard it
+was calibrated against. It measures drawing variation across the flattened sheets rather than a transform, so the spread
+is expected, not noise to squeeze.
+
+**haft angle against the forearm: report-only, and the investigation is what decided it.**, because a median of 9 degrees with a p90 of 62
+and a maximum of 136 is either a measure that is mostly pose or a set of rows that really move the weapon against the arm.
+The investigation was visual and it started at the maximum, not at the mean, and the high values are legitimate
+poses: void_spear ATTACK_2 f7 at 136.5 degrees is a two-handed sideways thrust with the shaft pointing away from the
+forearms; soul_reaper SPECIAL_ATTACK f6 at 132.7 is the scythe raised overhead with the blade arcing over the head;
+soul_reaper VICTORY f2 at 62.9, the p90, is the upright carry with both hands across the body. Nothing at the top of the
+distribution is a blade pointing backwards out of a forward swing. The measure also reads a change against the row's own
+master frame, and on a drawn row the weapon and the figure are separate drawings, so that change is the pose rather than
+drift. It stays in `per_frame` as a descriptor.
+
+### head_box's nine refusals: a named limitation, not a bug to route around
+
+The rest-pose rule looks for a head outboard of the shoulder spikes and above the shoulder line, which assumes a figure
+standing on the ground line. A weapon-alone sprite has neither, so the rule cannot apply and the finder refuses with the
+reason it saw. That is right and it stays: 9 of the 67 weapon sprites in this tree refuse that way, all t1 and t2 v01
+compact families, and the refusal names the quadrant it looked in. A caller that knows it holds a weapon-alone sprite
+passes `weapon_alone=True` and gets the tip method, recorded in the result as `head-tip-weapon-alone`. What must not
+happen is a weapon-alone sprite passing the head check because the finder was handed a rule that cannot apply to it.
+
+### An instrument that defaults to the most specific rule it has will report the general case as a failure
+
+`weapon_gate_distribution` asked `head_box` whether it fired by calling `HB.find(a)` with no class and no animation. That
+selects the rest-pose quadrant rule, which only means anything for a compact head in an idle pose, so it ran on every
+frame of every family: it fired on 164 of the 310 delivered cells, and the number was read as a defect in the locator.
+Asked the way the gate asks - the family's class and the row's animation - it fires on 310 of 310. The tell was in the
+call itself. A distribution that measures an instrument through a different call than the one under test reports the
+call, not the instrument.
+
 ### What the 1024 sheets are, and a pairing that must not be repeated
 
 Every `anim_*_v0*` sheet in this tree - all 112 of them, including the 44 accepted ones - is the draw lane's flattened

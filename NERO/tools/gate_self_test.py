@@ -234,7 +234,9 @@ def main():
     # provenance is read from the row's own directory and nowhere else: a file in NERO/manifests must not be paired with
     # a sheet of the same name somewhere else
     sheet_attack = WG.find_sheet("shadow_blade", "ATTACK_1")
-    stray = os.path.join(N, "manifests", "shadow_blade_t3_ATTACK_1.provenance.json")
+    stray = os.path.join(N, "manifests", "superseded", "shadow_blade_t3_ATTACK_1.provenance.json")
+    if not os.path.exists(stray):
+        stray = os.path.join(N, "manifests", "shadow_blade_t3_ATTACK_1.provenance.json")
     if sheet_attack and os.path.exists(stray):
         pv, why = WG.provenance_for("shadow_blade", "ATTACK_1", sheet_attack)
         cases.append(("weapon_gate", "provenance in manifests, sheet in anim", "not paired",
@@ -269,6 +271,23 @@ def main():
     r2 = pad("--cell", "showcase", "--canvas", "1536")
     cases.append(("pad_delivery", "canvas disagrees with the named cell", "refused",
                   r2.returncode != 0 and "disagrees" in (r2.stdout + r2.stderr), r2.returncode))
+
+    # haft thickness is the one measure carrying a real gate, calibrated from the accepted set (0.80 to 1.20). Both
+    # directions: a ratio inside the band passes, one outside it is named. The comparison is the gate's own.
+    cls_c, _ = WG.gate_class("doom_axe")
+    tol = cls_c.get("haft_thickness_tol")
+    inside = abs(0.844 - 1.0) <= tol
+    outside = abs(1.25 - 1.0) > tol
+    cases.append(("weapon_gate", "haft thickness 0.844, the accepted p10", "inside the band",
+                  inside, "tol %s" % tol))
+    cases.append(("weapon_gate", "haft thickness 1.25, a quarter over", "outside the band", outside, "tol %s" % tol))
+
+    # haft angle is a pose descriptor: it must be present in per_frame and must never appear in a row's fails
+    r_idle = WG.run("shadow_blade", "IDLE")
+    has_angle = any(f.get("haft_vs_forearm_delta") is not None for f in r_idle.get("per_frame", []))
+    angle_fails = [f for f in r_idle.get("fails", []) if "haft angle" in f]
+    cases.append(("weapon_gate", "haft angle on a delivered row", "recorded, never a failure",
+                  has_angle and not angle_fails, "%d angle fails" % len(angle_fails)))
 
     bad = 0
     for gate, what, expect, ok, got in cases:

@@ -49,7 +49,7 @@ def _body_centre(mask):
     return float(xs[core].mean()), float(ys[core].mean())
 
 
-def find(a, prefer="compact", anim=None, radius=None):
+def find(a, prefer="compact", anim=None, radius=None, weapon_alone=False):
     """Return the head box for one RGBA frame, and refuse when the head is not where it belongs.
 
     compact, rest pose (anim IDLE): the head is the mass outboard of the shoulder spikes and above
@@ -76,7 +76,13 @@ def find(a, prefer="compact", anim=None, radius=None):
         return dict(box=None, method="none", reasons=["frame is nearly empty"], touches_body=True)
     cx, cy = _body_centre(mask)
     ys_all, xs_all = np.where(mask)
-    rest = prefer == "compact" and (anim in (None, "IDLE"))
+    # NAMED LIMITATION, measured: the rest-pose rule looks for a head outboard of the shoulder spikes and above the
+    # shoulder line, which assumes a figure standing on the ground line. A weapon-alone sprite has neither, so the rule
+    # cannot apply and the finder refuses - correctly, with the reason it saw: 9 of the 67 weapon sprites in this tree
+    # refuse that way, all t1 and t2 v01 compact families. A caller that knows it holds a weapon-alone sprite says so and
+    # gets the tip method instead. What must not happen is a sprite passing the head check because the finder was handed
+    # a rule that cannot apply to it.
+    rest = prefer == "compact" and (anim in (None, "IDLE")) and not weapon_alone
     tip = None
 
     if rest:
@@ -107,7 +113,7 @@ def find(a, prefer="compact", anim=None, radius=None):
         R = float(radius) if radius else (BLADE_R if prefer == "blade" else COMPACT_R) * fig_h
         keep = ((xs_all - tip[0]) ** 2 + (ys_all - tip[1]) ** 2) <= R * R
         xs, ys = xs_all[keep], ys_all[keep]
-        method = "blade-tip" if prefer == "blade" else "head-tip"
+        method = ("blade-tip" if prefer == "blade" else "head-tip") + ("-weapon-alone" if weapon_alone else "")
         if len(xs) < 200:
             return dict(box=None, method=method, tip=tuple(int(v) for v in tip),
                         reasons=[f"no silhouette within {R:.0f} px of the farthest point "
