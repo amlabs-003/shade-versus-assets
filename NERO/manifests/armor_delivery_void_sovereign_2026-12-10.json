@@ -1,0 +1,80 @@
+{
+ "id": "armor_delivery_void_sovereign_2026-12-10",
+ "family": "void_sovereign",
+ "what": "the three tier showcase sprites, drawn from the stamped armour tier prompts and fitted to the figure grid",
+ "drawn_at": "2026-12-10T03:28:00+02:00",
+ "prompt_stamps": {
+  "t1": "53ba90f3b56d",
+  "t2": "e75655339543",
+  "t3": "187621b8c193"
+ },
+ "prompt_stamp_source": "reported by main at 03:10:20; the prompt files carry no stamp line inside them",
+ "fit_tool": "NERO/tools/prep_armor_tier.py",
+ "gate": "main's ruling at 03:22: the gate measures upward, tier 2 to tier 3; tier 1 is a floor, not a ceiling; the envelope is the clipping check; the six percent bar applies to the shoulder line",
+ "tiers": [
+  {
+   "tier": 1,
+   "delivered": "NERO/armor/void_sovereign/t1/armor_void_sovereign_t1_showcase_front_v01.png",
+   "body_height_px": 805,
+   "shoulder_line_px": 295,
+   "envelope_px": 806,
+   "ink_box_width_px": 393,
+   "ink_box_height_px": 806,
+   "margins_px": {
+    "left": 316,
+    "top": 163,
+    "right": 315,
+    "bottom": 55
+   },
+   "sha256_16": "2b3e579d2c7090aa"
+  },
+  {
+   "tier": 2,
+   "delivered": "NERO/armor/void_sovereign/t2/armor_void_sovereign_t2_showcase_front_v01.png",
+   "body_height_px": 805,
+   "shoulder_line_px": 285,
+   "envelope_px": 807,
+   "ink_box_width_px": 397,
+   "ink_box_height_px": 807,
+   "margins_px": {
+    "left": 314,
+    "top": 162,
+    "right": 313,
+    "bottom": 55
+   },
+   "sha256_16": "f6de441adf4c3ac5"
+  },
+  {
+   "tier": 3,
+   "delivered": "NERO/armor/void_sovereign/t3/armor_void_sovereign_t3_showcase_front_v01.png",
+   "body_height_px": 804,
+   "shoulder_line_px": 375,
+   "envelope_px": 805,
+   "ink_box_width_px": 406,
+   "ink_box_height_px": 805,
+   "margins_px": {
+    "left": 310,
+    "top": 164,
+    "right": 308,
+    "bottom": 55
+   },
+   "sha256_16": "60f7bd1735aa1a9a"
+  }
+ ],
+ "width_gate": {
+  "t2_to_t3_pct": 2.27,
+  "t3_at_least_t2": true,
+  "silhouette_delta": {
+   "width_pct": 2.27,
+   "height_pct": -0.25
+  },
+  "new_mass_or_surface": "new mass. Tier 3 adds two masses that tier 2 does not have at all: a full eclipse ring arcing behind the head and down behind both shoulders, and a floating shard crown above and around the head. Everything else at tier 3 is surface - the intricate platework and the light in every seam.",
+  "but": "both new masses sit inside the outline the pauldrons already set. The ring's own span is about 295 px against an ink box 406 px wide, and the crown's highest shard is level with the top of the hair, so the ink box height does not move at all (807 to 805, inside the fit's 1 px rounding). By main's own test - if it does not move the outline, it has not happened - the parts are delivered and the outline change is not. The ring reads at sheet size because it is bright violet, not because it is big."
+ },
+ "shoulder_line_pct": {
+  "t1_to_t2": -3.39,
+  "t2_to_t3": 31.58,
+  "note": "the shoulder line reading is not usable at tier 3: the ring passes behind the shoulders at that height and the body mask takes it in as body, which is why 285 becomes 375. It is the ring, not a wider body, and the ink box width is the honest number here."
+ },
+ "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his"
+}

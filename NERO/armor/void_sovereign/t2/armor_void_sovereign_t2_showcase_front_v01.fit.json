@@ -1,0 +1,28 @@
+{
+ "family": "void_sovereign",
+ "raw": "/downloads/vsov_t2_v01.png",
+ "delivered": "NERO/armor/void_sovereign/t2/armor_void_sovereign_t2_showcase_front_v01.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "body_height_px": 805,
+ "body_top": 164,
+ "body_bottom": 968,
+ "shoulder_line_px": 285,
+ "plate_spread_px": 322,
+ "envelope_px": 807,
+ "ink_box_width_px": 397,
+ "ink_box_height_px": 807,
+ "margins_px": {
+  "left": 314,
+  "top": 162,
+  "right": 313,
+  "bottom": 55
+ },
+ "scale": 0.66374,
+ "convention_scale": 0.66374,
+ "fit_note": "body height set to the convention",
+ "prompt_stamp": "e75655339543",
+ "sha256_16": "f6de441adf4c3ac5"
+}

@@ -1,0 +1,28 @@
+{
+ "family": "void_sovereign",
+ "raw": "/downloads/vsov_t3_v01.png",
+ "delivered": "NERO/armor/void_sovereign/t3/armor_void_sovereign_t3_showcase_front_v01.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "body_height_px": 804,
+ "body_top": 165,
+ "body_bottom": 968,
+ "shoulder_line_px": 375,
+ "plate_spread_px": 375,
+ "envelope_px": 805,
+ "ink_box_width_px": 406,
+ "ink_box_height_px": 805,
+ "margins_px": {
+  "left": 310,
+  "top": 164,
+  "right": 308,
+  "bottom": 55
+ },
+ "scale": 0.66374,
+ "convention_scale": 0.66374,
+ "fit_note": "body height set to the convention",
+ "prompt_stamp": "187621b8c193",
+ "sha256_16": "60f7bd1735aa1a9a"
+}
