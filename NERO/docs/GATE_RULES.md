@@ -81,3 +81,36 @@ along the long axis, checked on the delivered file, plus the eye, which is how a
    gate printed "2 component(s)" and passed because the second component was a 4 px speck and the
    figure-plus-weapon were one blob where the haft touched the arm. R2 now fails any second object at or
    above 200 px, and the note about the speck is a note, not a pass.
+
+## Which gates are trusted and which are waiting
+
+A gate that has never rejected anything is a formality. This list is the record of that, so a reader opening this
+file can see which checks are proved and which are waiting, instead of inferring it from what is missing. A gate moves
+to the trusted column only when `NERO/tools/gate_self_test.py` builds it a known-good case and a deliberately broken
+one and it passes the first and reports the second.
+
+| Gate | Proxy for | Proved | Waiting |
+|---|---|---|---|
+| `clip_gate` | the weapon leaving the frame | yes: delivered frame clean, ink slid to an edge reported as `(1, 'left')` | - |
+| `figure_box` | the figure being the size the cell declared | yes: delivered frame measures 616, squashed to 60% measures 0.601 of source | - |
+| `head_box` | anatomy: the weapon head found where the pose puts it | yes: a delivered frame where the finder fires, and the same frame with the head erased reporting no head with a reason | - |
+| `weapon_gate` | weapon size and place | no | finds sheets since `d337d21e`, but nothing proves it rejects a bad one |
+| `pad_delivery` | the delivered margin | no | no pinned case |
+| `band_motion` | the row moving through its bands | no | no pinned case |
+| `build_anim_sheets` | content under the ceiling with soles on the baseline | no | no pinned case |
+| `weapon_mask_scale_check` | mask scale | one pinned case | bad case not yet built |
+
+Two rules that came out of this list:
+
+1. **A gate that discovers its inputs by a filename pattern reports how many it found and fails at zero.** A check
+   that examined nothing must never return the same answer as a check that examined everything and was satisfied.
+   `weapon_gate` looked for `*x1024_v01.png`, found nothing on a 1536 tree, and said nothing; its silence read as a
+   pass. The cell is now read off the sheet itself, and a sheet's height is its cell.
+2. **A cell never goes into a filename.** A number in a name goes stale silently and takes every reader of that name
+   with it. New sheets are `anim_<family>_<anim>_<frames>x_v01.png`: frame count stays, cell does not appear. The
+   cell lives in the provenance and the manifest, where it is read rather than matched. The delivered `x1024` names
+   stay as they are, because they record what was delivered at a 1024 cell.
+
+The proof travels with the change: any commit that touches a gate runs `gate_self_test.py` and pastes its output into
+the commit message. Cases proved once and then edited leave the gate a formality again, and the commit message is the
+only place that cannot drift away from the change it describes.

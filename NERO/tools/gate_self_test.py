@@ -19,6 +19,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clip_gate as CG
 import figure_box as FB
+import head_box as HB
 
 N = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(N, "anim", "shadow_blade", "anim_shadow_blade_JUMP_6x1024_v01.png")
@@ -92,6 +93,34 @@ def main():
     cases.append(("figure_box", "delivered frame", "height measured", h_good > 0, h_good))
     cases.append(("figure_box", "figure squashed to %d%%" % int(SQUASH * 100), "height reports the squash",
                   abs(ratio - SQUASH) < 0.06, "%.3f of source" % ratio))
+
+    # head_box: good case is a delivered frame where the finder does fire, bad case is that same frame with the head
+    # erased. A gate that only ever sees a good case proves nothing, so the pair is chosen by the good case existing.
+    good_head = None
+    for path in sorted(__import__("glob").glob(os.path.join(N, "anim", "*", "*.png"))):
+        sheet = Image.open(path).convert("RGBA")
+        f = sheet.size[1]
+        for i in range(sheet.size[0] // f):
+            a = np.array(sheet.crop((i * f, 0, (i + 1) * f, f)))
+            r = HB.find(a)
+            if r.get("box"):
+                good_head = (path, a, r)
+                break
+        if good_head:
+            break
+    if good_head is None:
+        cases.append(("head_box", "no delivered frame yields a head", "a good case exists", False, "none found"))
+    else:
+        path, a, r = good_head
+        cases.append(("head_box", "delivered frame %s" % os.path.basename(path)[:24], "finds a head", True, r["method"]))
+        ys, xs = np.where(a[:, :, 3] > 8)
+        y0 = ys.min()
+        h = ys.max() - y0
+        d = a.copy()
+        d[y0:y0 + int(h * 0.22), :, :] = 0
+        rb = HB.find(d)
+        cases.append(("head_box", "same frame, head erased", "reports no head",
+                      rb.get("box") is None and bool(rb.get("reasons")), rb.get("reasons")))
 
     bad = 0
     for gate, what, expect, ok, got in cases:
