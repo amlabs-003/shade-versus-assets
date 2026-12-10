@@ -771,6 +771,45 @@ def run(family, anim, path=None):
         "thickness": round(infos[0]["haft"]["thickness"], 1),
         "vs_forearm": None if infos[0]["haft"].get("vs_forearm") is None
         else round(infos[0]["haft"]["vs_forearm"], 1)}
+    # TWO REFERENCES, because they answer two different questions. Frame 1 is a drawing, not a standard: on
+    # shadow_blade ATTACK_1 it reads 31.48 px of haft while the other five frames read 15.53 to 16.55, so dividing by it
+    # failed five drawings that agreed with each other. Within-row consistency asks whether a frame departs from its own
+    # row's consensus, which catches a locator that jumped to another structure. Correctness asks whether the drawn haft
+    # is the specified weapon, and its reference is the weapon's own sprite scaled by the row's declared scale.
+    widths = [f.get("haft_width") for f in out["per_frame"] if f.get("haft_width")]
+    row_median = float(np.median(widths)) if widths else None
+    for f in out["per_frame"]:
+        w = f.get("haft_width")
+        f["haft_width_vs_row"] = None if not (w and row_median) else round(w / row_median, 3)
+    sprite_ref = dict(row_median=None if row_median is None else round(row_median, 2), sprite=None,
+                      sprite_width=None, scale=None, expected=None, note=None)
+    sp = (prov or {}).get("sprite") or {}
+    tr = (prov or {}).get("transform") or {}
+    spath, scale = sp.get("path"), tr.get("scale")
+    if not spath:
+        sprite_ref["note"] = "no sprite named in the row's provenance, so the drawn haft is not checked against the weapon"
+    elif not scale:
+        sprite_ref["note"] = "the provenance names a sprite but no scale, so the sprite width cannot be projected"
+    elif not os.path.exists(os.path.join(ROOT, spath)):
+        sprite_ref["note"] = "the provenance names %s, which is not in the tree" % spath
+    else:
+        sa = np.array(Image.open(os.path.join(ROOT, spath)).convert("RGBA"))
+        sfound = head_box.find(sa, prefer="blade")
+        shf = head_box.haft(sa, sfound, mask=head_box._mask(sa)) if sfound and sfound.get("box") else None
+        if not shf or not shf.get("width"):
+            sprite_ref["note"] = "the sprite's own haft could not be isolated, so there is no expected width"
+        else:
+            exp = shf["width"] * scale
+            sprite_ref.update(sprite=spath, sprite_width=round(shf["width"], 2), scale=round(scale, 5),
+                              expected=round(exp, 2))
+            for f in out["per_frame"]:
+                w = f.get("haft_width")
+                f["haft_width_vs_sprite"] = None if not w else round(w / exp, 3)
+    out["haft_reference"] = sprite_ref
+    out["master_haft_frame1_note"] = (
+        "frame 1 is the row's first drawing and is reported as the master for the head measures; it is not the standard "
+        "the haft is measured against, because on shadow_blade ATTACK_1 it reads 31.48 px against 15.53 to 16.55 for "
+        "the other five frames")
     out["master"] = dict(area=infos[0]["area"], head_width=round(infos[0]["width"], 1),
                          length=round(infos[0]["length"], 1), across=round(infos[0]["across"], 1),
                          shoulder_span=round(m_shoulder, 1),

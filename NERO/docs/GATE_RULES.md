@@ -199,9 +199,16 @@ the whole component's 0.883 to 1.000. void_spear IDLE: 1.257 to 1.358, worse tha
 frame reads 31.48 px and the other five read 15.53 to 16.55. **The master is the outlier, not the frames.** Trimming the
 ends cannot fix a contaminated master, because the master is trimmed the same way and stays wide.
 
-So the next thing to prove is not the statistic and not the span but the reference: the frame the row is measured against
-has to have a clean haft isolation of its own, and until the isolation can be checked, "frame 1 is the master" is an
-assumption about a drawing rather than a property of the instrument.
+So the next thing to prove is not the statistic and not the span but the reference, and it is now split into the two
+questions it always was. **Within-row consistency** divides each frame by the row's own median haft width: shadow_blade
+ATTACK_1 comes out 0.925, 0.999, 1.000, 1.018 and one frame at 2.415, so the row agrees with itself to within 1.5
+percent apart from a single frame where the locator clearly jumped. **Correctness against the weapon** divides by the
+weapon's own sprite width scaled by the row's declared scale: sprite 19.48 px at scale 0.74519 gives an expected 14.51
+px, and the frames read 1.054 to 1.160 of it, with the same frame at 2.752. A row whose provenance names no sprite
+reports that it is not checked rather than falling back to frame 1 - soul_reaper ATTACK_2 is in that state today.
+
+Frame 1 stops being special in either check. That was the point: "frame 1 is the master" was a fact about a drawing
+that the gate treated as a property of the instrument.
 
 So the width is reported beside the thickness in every per-frame record as `haft_width_ratio` and it does not gate. The
 gate still reads the quantised thickness, because switching to a number that fails five frames of five on shadow_blade

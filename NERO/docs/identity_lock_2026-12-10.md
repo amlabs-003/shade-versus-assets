@@ -38,6 +38,25 @@ Numbers, tables and limits in `identity_feature_gold_web_2026-12-10.md`.
 | five spiked star clusters down the haft | count clusters along the haft axis | **not built** |
 | the layers are modular and none is fused | nothing: a flattened delivered frame has no layers | **unmeasurable on delivered assets by construction.** It is a claim about the source file, and the only place it can be checked is a layer breakdown, which is its own draw |
 
+## A row's frame 1 is a drawing, not a standard
+
+Every weapon measure in the gate is taken against the row's first frame. On shadow_blade ATTACK_1 that frame reads
+31.48 px of haft while the other five read 15.53 to 16.55 - five drawings agreeing with each other to within about six
+percent, divided by one that is nearly twice their width. The gate was failing them for disagreeing with the outlier.
+
+So the reference is split into the two questions it was always two of, and frame 1 stops being special in both:
+
+- **Consistency within the row**: the reference is the row's own median haft width, and the question is whether a frame
+  departs from its row's consensus. That catches a locator that jumped to another structure. It cannot catch a row that
+  is uniformly wrong, and it does not try.
+- **Correctness against the weapon**: the reference is the weapon's own sprite, whose haft width is a property of the
+  design and not of any drawing, scaled by the row's declared scale. shadow_blade ATTACK_1: sprite 19.48 px at scale
+  0.74519 gives an expected 14.51 px, and the frames read 1.054 to 1.160 of it, with one at 2.752. That is the number
+  that says whether the drawn haft is the specified weapon.
+
+Where a row's provenance names no sprite, the second check reports that it is not checked rather than falling back to
+frame 1. The haft gate stays in the waiting column until the sprite reference is proved the way the others were.
+
 ## What this table says
 
 One feature is measured and it turned out to be present everywhere; the check that said otherwise was the defect. One

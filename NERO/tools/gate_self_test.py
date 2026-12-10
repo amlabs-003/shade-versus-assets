@@ -254,6 +254,20 @@ def main():
         cases.append(("weapon_gate", "the row directory is where it looks", "names the beside-the-row path",
                       why is not None and beside in why, os.path.basename(beside)))
 
+    # the haft has two references and frame 1 is neither of them
+    r_sb = WG.run("shadow_blade", "ATTACK_1")
+    ref = r_sb.get("haft_reference") or {}
+    cases.append(("weapon_gate", "a row whose provenance names a sprite", "the sprite width and expected width are reported",
+                  ref.get("expected") is not None and ref.get("sprite_width") is not None,
+                  "%s px expected" % ref.get("expected")))
+    cases.append(("weapon_gate", "the same row against its own consensus", "a frame that jumped is named by ratio",
+                  any((f.get("haft_width_vs_row") or 1) > 2.0 for f in r_sb["per_frame"]),
+                  max((f.get("haft_width_vs_row") or 0) for f in r_sb["per_frame"])))
+    r_sr = WG.run("soul_reaper", "ATTACK_2")
+    ref2 = r_sr.get("haft_reference") or {}
+    cases.append(("weapon_gate", "a row whose provenance names no sprite", "says it is not checked, not frame 1",
+                  ref2.get("expected") is None and bool(ref2.get("note")), (ref2.get("note") or "")[:40]))
+
     # a record that does not hold its own weapon is never returned by find_sheet
     q = WG.quarantined(sorted(glob.glob(os.path.join(N, "anim", "shadow_blade", "anim_shadow_blade_ATTACK_1_*x1024_v01.png"))))
     cases.append(("weapon_gate", "a record the audit says is not this weapon", "never returned",
