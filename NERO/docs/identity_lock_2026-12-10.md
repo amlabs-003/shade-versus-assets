@@ -57,6 +57,12 @@ So the reference is split into the two questions it was always two of, and frame
 Where a row's provenance names no sprite, the second check reports that it is not checked rather than falling back to
 frame 1. The haft gate stays in the waiting column until the sprite reference is proved the way the others were.
 
+**Every haft number in this document is withdrawn, 2026-12-10.** The thickness ratios, the continuous widths, the
+station widths, the master's 31.48 against 15.53 to 16.55 and the sprite's 19.48 against an expected 14.51 were all
+measured on a component that is not the haft: the selector keeps every mask pixel under 32 px thick, which is 30,320 of
+the figure's 38,478 pixels on shadow_blade ATTACK_1 frame 1, and returns a 12,504 px piece of the figure in a 384 by
+212 box. They are kept here rather than deleted so the old figures and the withdrawal are found together.
+
 **And there is a larger caveat under all of that, found on 2026-12-10:** the component the haft measures are taken on is
 not the haft. On shadow_blade ATTACK_1 frame 1 it is 12,504 px in a 384 by 212 box, a piece of the figure, because 79
 percent of the character's mask passes the "under 32 px thick" rule that selects it. So the haft thickness ratio, the

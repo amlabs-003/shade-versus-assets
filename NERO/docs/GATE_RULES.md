@@ -157,6 +157,20 @@ one and it passes the first and reports the second.
 | `build_anim_sheets` | content inside the top margin and the bottom canvas edge, and the figure layer pinned to the declared ground | yes: both edges, a weapon layer refused with exit 2, a figure layer pinned with `sole_pin_px` 0, JUMP excluded by name | the weapon layer's pose transform is not owned by this tool |
 | `weapon_mask_scale_check` | mask scale | one pinned case | bad case not yet built |
 
+### Every haft number in this file is withdrawn
+
+**Read this before the three sections below.** The haft thickness ratio, the continuous width, the station widths, the
+0.412 to 1.220 spreads, the master's 31.48 against 15.53 to 16.55, the 12.2 and 26.7 percent fire rates, the sprite's
+19.48 px, the expected 14.51 px and every ratio computed against it were all measured on a component that is not the
+haft. `head_box.haft` selects every mask pixel under 32 px thick and then takes the largest connected component; on
+shadow_blade ATTACK_1 frame 1 that is 30,320 of the figure's 38,478 pixels, and the component it returns is 12,504 px
+in a 384 by 212 box - a piece of the figure.
+
+None of those numbers is evidence about a weapon and none should be quoted. They are kept below rather than deleted
+because the reasoning that produced them is the record of how the isolation fault was found, and because a reader who
+finds the old figures in the git history needs to find the withdrawal beside them. The sections below are the trail, in
+order, ending in the discovery.
+
 ### The haft thickness measure is quantised, so its band has about one step of resolution
 
 `head_box.haft` returns `2 * median(distance transform)` over the haft pixels, and a distance transform on a mask only
