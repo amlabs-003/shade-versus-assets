@@ -34,6 +34,13 @@ the order they block the plan:
    soul_reaper master and the 854 px war_hammer master it raises `IndexError` instead of refusing. Two of
    the eight families cannot be measured part by part until this is a refusal or a bounds-correct read.
    Found here, not fixed here: it is foundation's file.
+   **Fixed 2026-12-10 02:3x, foundation lane.** `profile()` now bounds against the frame it was given, and the
+   anatomy wrap turns an unreadable frame into a refusal with a code instead of an exception:
+   `frame_not_readable` when the frame cannot be read, `no_figure` when no figure is found. Verified on the four
+   masters: soul_reaper reads (haft 39.5 degrees), war_hammer and twinblade refuse `no_fist`, the void_spear
+   6x1024 strip refuses `no_head_box`. A refusal is a result the row can carry; a crash was not. The read is
+   still UNVALIDATED against a known grip answer, because the tree holds no single gameplay frame to check it
+   against, so it is a report and the first redrawn family supplies that frame.
 2. **The weapon component choice is unstable**, which is why shadow_blade BLOCK reads 142 px and its master's
    family cousin war_claws reads 167 px. Until it is stable the extent column is a fact about the finder,
    not about the drawing, and it says so on every row.
