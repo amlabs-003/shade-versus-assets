@@ -1,0 +1,174 @@
+{
+ "family": "doom_axe",
+ "animation": "WALK",
+ "frames": 8,
+ "cell": 1024,
+ "cell_w": 896,
+ "cell_h": 1024,
+ "centre_x": 317.4,
+ "ground_y": 837.6,
+ "layer_origin_offset_px": [
+  -440.6,
+  -522.4
+ ],
+ "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_from_declaration.py",
+ "sprite": {
+  "path": "NERO/weapons/doom_axe/master_doom_axe.png",
+  "sha256": "a434a4ec2e527616d4bf05380714eaadb4092c2e1a74cd9b362aed7edc98e311"
+ },
+ "measured": {
+  "grip_px": [
+   376.5,
+   680.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 656.0
+ },
+ "grip_declaration": {
+  "path": "NERO/weapons/doom_axe/doom_axe_grip_declaration.json",
+  "declared_point_px": [
+   376.5,
+   680
+  ],
+  "declared_by": "NERO foundation lane",
+  "declared_at": "2026-12-10"
+ },
+ "transform": {
+  "kind": "rotate_about_declared_grip",
+  "pivot": "declared grip",
+  "scale": 0.91463,
+  "pose_offset_deg": 0.0,
+  "reach_px": 600.0,
+  "grip_to_tip_px": 656.0,
+  "sprite_carry_deg": 180,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "effects": "off: this row is a placement pilot, no smear and no bloom",
+ "note": "composed from the master by rotation, scale and translation about the declared grip. No generated pixels. The grip is the declaration, not a measurement, and the reach is the family's own number from the weapon manifest.",
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "contact",
+   "hand": [
+    390.4,
+    347.6
+   ],
+   "blade_angle_deg": -14.0,
+   "tip_est": [
+    452.0,
+    980.0
+   ],
+   "tip_measured_px": 598.7,
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "down",
+   "hand": [
+    405.4,
+    339.6
+   ],
+   "blade_angle_deg": -6.0,
+   "tip_est": [
+    554.0,
+    957.0
+   ],
+   "tip_measured_px": 598.5,
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "pass",
+   "hand": [
+    420.4,
+    331.6
+   ],
+   "blade_angle_deg": 2.0,
+   "tip_est": [
+    654.0,
+    922.0
+   ],
+   "tip_measured_px": 598.2,
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "up",
+   "hand": [
+    430.4,
+    327.6
+   ],
+   "blade_angle_deg": 10.0,
+   "tip_est": [
+    744.0,
+    880.0
+   ],
+   "tip_measured_px": 598.5,
+   "clips": false
+  },
+  {
+   "i": 5,
+   "beat": "contact far",
+   "hand": [
+    420.4,
+    331.6
+   ],
+   "blade_angle_deg": 14.0,
+   "tip_est": [
+    772.0,
+    861.0
+   ],
+   "tip_measured_px": 598.7,
+   "clips": false
+  },
+  {
+   "i": 6,
+   "beat": "down far",
+   "hand": [
+    405.4,
+    339.6
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    679.0,
+    913.0
+   ],
+   "tip_measured_px": 598.9,
+   "clips": false
+  },
+  {
+   "i": 7,
+   "beat": "pass far",
+   "hand": [
+    390.4,
+    347.6
+   ],
+   "blade_angle_deg": -2.0,
+   "tip_est": [
+    582.0,
+    953.0
+   ],
+   "tip_measured_px": 598.3,
+   "clips": false
+  },
+  {
+   "i": 8,
+   "beat": "wrap",
+   "hand": [
+    390.4,
+    347.6
+   ],
+   "blade_angle_deg": -14.0,
+   "tip_est": [
+    452.0,
+    980.0
+   ],
+   "tip_measured_px": 598.7,
+   "clips": false
+  }
+ ]
+}
