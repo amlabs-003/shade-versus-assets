@@ -1,0 +1,46 @@
+{
+ "_what": "Delivery record for the twin_fangs tier set: which prompt version produced each sprite, and why the set is not all from one version.",
+ "_rule": "Every delivered sprite names the prompt stamp it was drawn from. A sprite is not re-rolled because its prompt was rebuilt for another tier; a passing sprite keeps its own stamp and the record carries both.",
+ "family": "twin_fangs",
+ "delivery_canvas": [
+  1024,
+  1024
+ ],
+ "sprites": [
+  {
+   "tier": "t1",
+   "path": "NERO/weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v05.png",
+   "prompt_stamp": "fb98865f34dd",
+   "current_prompt_stamp": "fb98865f34dd",
+   "current": true,
+   "verdict": "pass",
+   "verdict_record": "NERO/manifests/tier_identity_twin_fangs_t1_redraw_v05_2026-12-10.json",
+   "fit_record": "NERO/manifests/twin_fangs_t1_v05_fit_2026-12-10.json"
+  },
+  {
+   "tier": "t2",
+   "path": "NERO/weapons/twin_fangs/t2/weapon_twin_fangs_t2_sprite_v02.png",
+   "prompt_stamp": "2bad957a057a",
+   "current_prompt_stamp": "9d602b5ca327",
+   "current": false,
+   "verdict": "pass",
+   "verdict_record": "NERO/manifests/tier_identity_twin_fangs_t2_redraw_v02_2026-12-10.json",
+   "fit_record": "NERO/manifests/twin_fangs_t2_v02_fit_2026-12-10.json"
+  },
+  {
+   "tier": "t3",
+   "path": "NERO/weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v02.png",
+   "prompt_stamp": "9eabbdca04ff",
+   "current_prompt_stamp": "7f49d4f3f438",
+   "current": false,
+   "verdict": "pass",
+   "verdict_record": "NERO/manifests/tier_identity_twin_fangs_t3_redraw_v02_2026-12-10.json",
+   "fit_record": "NERO/manifests/twin_fangs_t3_v02_fit_2026-12-10.json"
+  }
+ ],
+ "why_two_versions": "t2 and t3 passed on their stamps. The prompts were then rebuilt for t1: tier 1 had no legal blade material, its glow line was not tier-filtered, the steel negative was over-broad, and 'plain grips' and 'violet thread grips' were stale. Main ruled that t2 and t3 are not re-rolled on new stamps for nothing, so the set stands as two versions with the reason recorded here rather than as three sprites from one version.",
+ "open_conflicts": [
+  "t3's 'violet thread grips' was removed from the prompt at e7e45502; the t3 sprite was drawn before that removal and kept the identity handle, which is the correct reading either way",
+  "the blade-share measure is degenerate on an unlit tier and on a half-turned pair; reported in each fit record, gated on nothing"
+ ]
+}
