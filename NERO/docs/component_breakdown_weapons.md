@@ -113,7 +113,7 @@ Effects: `twin_fangs_left_trail`, `twin_fangs_right_trail`, `twin_fangs_cross_sl
 | `DEATH` | stagger back, the Void Spear swinging loose, then collapse with it falling across the body |
 | `VICTORY` | stable two-handed display, butt planted |
 
-Tiers: T1 plain dark shaft, matte iron head, single thin red edge; T2 segmented shaft with dark bands, thin silver fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft; T3 black steel head with a void slit, silver-etched shaft bands, red edges, drifting violet shards, the two ravens on the collar and the violet flame coil at the lower haft.
+Tiers: T1 plain dark shaft, the head in its own pale lavender-pink held matte, the diamond window and the keyhole core dark and unlit so their crack lines read as dark cracks rather than as light, a single thin red edge, and no glow anywhere on the weapon; T2 segmented shaft with dark bands, thin silver fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft; T3 black steel head with a void slit, silver-etched shaft bands, red edges, drifting violet shards, the two ravens on the collar and the violet flame coil at the lower haft.
 
 Identity set, constant in every tier: long narrow closed spire blade, pale lavender-pink; long diamond-shaped window down the blade centre with red-pink lightning-crack lines; two short pointed flares at the blade base; dark violet openwork filigree collar with a pink-red keyhole core and one claw hook at each lower side; thin straight mauve haft with a small ornate silver ring sleeve at its top; thorned vine wrapped the whole way down the haft, carrying four purple lotus-like blooms; small ornate spiked ferrule low on the haft.
 
@@ -239,7 +239,7 @@ Effects: `war_claws_left_trail`, `war_claws_right_trail`, `war_claws_cross_slash
 
 - Hands: two. Grip: one hand on each short grip, the chain running between the two blades.
 - Class: chained pair. Reach: 700 px. Mass: medium. Balance: each blade balanced at its own grip, the chain the link between them.
-- Construction: two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them.
+- Construction: two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them.
 - Appears at tier 2 and holds above it, so tier 1 does not carry it: a small blue light in the centre of each star head.
 
 | animation | choreography |
@@ -260,7 +260,7 @@ Effects: `war_claws_left_trail`, `war_claws_right_trail`, `war_claws_cross_slash
 
 Tiers: T1 two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin blue-white edge lines; T2 blue-white fracture lines along both blades, reinforced grip collars; T3 black steel blades with blue-white etched fullers, ornate grip collars, brighter blue-white edges.
 
-Identity set, constant in every tier: two black crescent kama blades with a bright blue-white inner edge; hooked rear spur on each blade; faint blue floral engraving on each upper flat; short grip of lilac cord wrapped over a dark core on each blade; spiked star head end weights with blue tassels; dark link chains between them.
+Identity set, constant in every tier: two black crescent kama blades with a bright blue-white inner edge; hooked rear spur on each blade; faint blue floral engraving on each upper flat; short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on each blade; spiked star head end weights with blue tassels; dark link chains between them.
 
 Effects: `twinblade_spin_trail`, `twinblade_end_trails`, `twinblade_charge`, `twinblade_impact`, `twinblade_special_burst`, `twinblade_block`.
 

@@ -12,6 +12,6 @@ Canvas: 1024x1024, one object only. The whole weapon, from its outermost point o
 
 Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.
 
-Never: a glowing gold vein or a gold light source; gold as built, etched or inlaid metal is not forbidden where the family's own tier line asks for it; orange or red-orange flame; teal light; a plain flat butt cap; an openwork lattice blade; a winged spearhead; a crossguard; a regular saw edge; an evenly notched edge.
+Never: gold fracture veins or gold etching anywhere on the weapon, and the armour's gold veins, which are the armour's identity and not this weapon's; orange or red-orange flame; teal light; a plain flat butt cap; an openwork lattice blade; a winged spearhead; a crossguard; a regular saw edge; an evenly notched edge.
 
 One weapon, one rendering, one object in the frame.

@@ -73,11 +73,11 @@ POSE = {
     # 0.8 to 1.2) that stood here from 16:39, which described a short chain.
     "twinblade": ("Composition: the weapon alone on a clean pure white studio background, caught in motion: the two "
                   "crescent blades near each other in the air with the chain hanging slack below them in loops. The "
-                  "chain is far longer than the space between the two blades, about eleven times that gap, so it "
-                  "cannot run straight across: it falls into several overlapping loops that hang below the pair by "
-                  "about the length of one blade, the way a long chain hangs when it is gathered to be thrown and "
-                  "reeled back. It is a chain hanging in loops, never a taut span between the blades and never a "
-                  "short chain that only crosses the gap. Every loop is closed and the chain is one continuous "
+                  "chain is slack and hangs in four overlapping loops that fall below the pair by no more than the "
+                  "length of one blade, the way a chain hangs when it is gathered to be thrown and reeled back: the "
+                  "blades sit close together with about one blade length of chain between them, the loops stay "
+                  "shallow, and the chain never trails away below the weapon. It is a chain hanging in loops, never a "
+                  "taut span between the blades. Every loop is closed and the chain is one continuous "
                   "strand joined to both blades, the whole pair and the entire chain inside the frame. The sheet is "
                   "the weapon by itself: one object made of two blades and the chain that joins them, white ground "
                   "on all four sides, and nothing else in the image."),

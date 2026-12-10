@@ -14,6 +14,6 @@ Never: a figure, a character, a body, hands, an arm, a portrait, or any part of 
 
 Side: Handedness, fixed for this family: with the haft upright and the head at the top, the blade lies to the right of the haft, and its point ends low and to the right of the socket while the two crescent counter-blades both sit on the left of the socket. Every drawing of this weapon has it on that side. The same weapon with it on the other side is a mirrored drawing and is wrong, so check the side before the pose.
 
-Never: a glowing gold vein or a gold light source; gold as built, etched or inlaid metal is not forbidden where the family's own tier line asks for it; violet or purple light; a white metal rim; a hooked or double-curved blade; an even comb of evenly spaced teeth of similar size; a dense row of small teeth; a regular saw edge; a starburst hub at the flash with barbs radiating out of it.
+Never: gold fracture veins or gold etching anywhere on the weapon, and the armour's gold veins, which are the armour's identity and not this weapon's; violet or purple light; a white metal rim; a hooked or double-curved blade; an even comb of evenly spaced teeth of similar size; a dense row of small teeth; a regular saw edge; a starburst hub at the flash with barbs radiating out of it.
 
 One weapon, one rendering, one object in the frame.

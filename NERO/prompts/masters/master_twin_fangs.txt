@@ -12,6 +12,6 @@ Canvas: 1024x1024, the weapon's two objects and nothing else. Every part of both
 
 Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.
 
-Never: a glowing gold vein or a gold light source; gold as built, etched or inlaid metal is not forbidden where the family's own tier line asks for it (this family's gold is built filigree metal, not a vein); violet or teal light; a polished flat, a ground bevel or white metal highlights; a third blade; wrapped cord grips; a regular row of identical blue enamel panels; an unadorned gold handle.
+Never: gold fracture veins or gold etching anywhere on the weapon, but not gold filigree metal; the armour's glowing gold veins are the armour's identity and not this weapon's; violet or teal light; a polished flat, a ground bevel or white metal highlights; a third blade; wrapped cord grips; a regular row of identical blue enamel panels; an unadorned gold handle.
 
 One weapon, one rendering, both of its objects in the frame.

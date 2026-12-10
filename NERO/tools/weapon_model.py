@@ -370,20 +370,25 @@ FAMILIES = {
               "red anywhere on the weapon"),
         grip="one hand on each short grip, the chain running between the two blades",
         finish=("two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint "
-                "blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on "
-                "each blade, spiked star head end weights with blue tassels, and dark link chains between them"),
+                "blue floral engraving on each upper flat, a short grip of lilac cord, a pale pink-violet and never a "
+                "blue-violet, wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them"),
         identity="two black crescent kama joined by a chain",
         identity_parts=[
             'two black crescent kama blades with a bright blue-white inner edge',
             'hooked rear spur on each blade',
             'faint blue floral engraving on each upper flat',
-            'short grip of lilac cord wrapped over a dark core on each blade',
+            'short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on '
+            'each blade',
             'spiked star head end weights with blue tassels',
             'dark link chains between them',
         ],
         tier_parts={2: ["a small blue light in the centre of each star head"]},
         negatives=[GOLD_VEIN, "red or violet glow", "a straight blade", "a central grip or shaft",
-                   "a detached blade", "a chain that trails into empty space"],
+                   "a detached blade", "a chain that trails into empty space",
+                   # Added 2026-12-10 on the draw lane's report: two consecutive masters came back with a blue-violet
+                   # cord. "lilac" is a pale purple the model resolves to the adjacent blue-violet when nothing stops
+                   # it, so the neighbour is closed by name as well as described in the construction.
+                   "blue-violet or periwinkle cord on the grips, which is the adjacent colour and not lilac"],
     ),
 }
 

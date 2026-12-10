@@ -347,7 +347,7 @@ WEAPONS = [
         },
         "effects": ["void_spear_thrust_trail", "void_spear_sweep_trail", "void_spear_charge", "void_spear_impact", "void_spear_special_burst", "void_spear_block"],
         "tiers": {
-            1: {"summary": "plain dark shaft, matte iron head, single thin red edge", "grip_anchor_px": [420, 620]},
+            1: {"summary": "plain dark shaft, the head in its own pale lavender-pink held matte, the diamond window and the keyhole core dark and unlit so their crack lines read as dark cracks rather than as light, a single thin red edge, and no glow anywhere on the weapon", "grip_anchor_px": [420, 620]},
             2: {"summary": "segmented shaft with dark bands, thin silver fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft", "grip_anchor_px": [420, 620]},
             3: {"summary": "black steel head with a void slit, silver-etched shaft bands, red edges, drifting violet shards, the two ravens on the collar and the violet flame coil at the lower haft", "grip_anchor_px": [420, 620]},
         },
