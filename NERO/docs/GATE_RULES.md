@@ -161,15 +161,57 @@ blade shorter than the envelope is expected and is not a defect. Do not re-open 
 
 What is a real question is why a delivered blade measures short of **its own master**, and that is answered next.
 
-### The length measure is rotation-invariant; the axis it is given is the suspect
+### Blade length: a real quantity measured on the wrong axis
 
-`NERO/tools/weapon_length_rotation_test.py` rotates a synthetic blade of known length through 180 degrees. On the true axis
-the measured length is flat - 391.0 to 393.2 px on a 400 px blade, a 0.5 percent spread that is the 1 to 99 percentile cut,
-not a drift. On an axis 10 degrees off it reads 0.965 to 0.967, which is cos(10) = 0.985 as the geometry predicts.
+This was the first gate tonight that measured a **real quantity on the wrong axis** rather than the wrong object, and the
+two look identical in the output: a clean number, plausible, wrong. The tell is that the error is a cosine of the pose
+angle, so it varies with the pose and reads like a per-family drawing problem. It was not one. shadow_blade BLOCK f2 to f4
+read 16.2 to 16.4 percent short, and the frames are whole.
 
-So the measure does not explain the 6.3 to 16.4 percent shortfall, and an axis error does: cos(30 degrees) = 0.866, a 13.4
-percent shortfall, which sits in the middle of the observed range. The next measurement is the haft axis error per frame,
-not the length.
+The measure that shipped projected the weapon's ink onto a window around the tip. The window is a disc, so a rotated blade
+fills a different share of it, and the extent along any axis inside it is bounded by the window rather than by the blade.
+Grown from the gate's own radius to 6x, the same row reads -16.4 percent at 1x, +4.8 percent at 2x, +1.3 percent at 4x and
+-0.5 percent at 6x. A number that moves with the window is not a length.
+
+The measure that replaces it: **grip to the outermost ink along the row's own declared blade angle, with no window.** The
+declared angle is a fact the derivation writes down (`derive_weapon_row.py` records `hand` and `blade_angle_deg` per frame
+in the row's provenance), so the gate reads it rather than guessing it. The proof, from the frame lane, on the assets:
+
+- the master through 13 angles from 0 to 180 degrees: 643.00 to 644.24 px, a 1.24 px spread, 0.20 percent
+- all 80 delivered frames, each along its own row's declared angle: 642.85 to 645.18 px, a 2.34 px spread, 0.36 percent
+- ATTACK_1 f6 at 34 degrees: 643.46 cos 34 = 533.45 against a vertical span of 534.00, a 0.55 px difference
+- ATTACK_2 f1 at 30 degrees: 557.18 against 557.00, a 0.18 px difference
+
+So the derivation does not scale, and blade length closes as a tight tolerance (0.5 percent, `blade_length_tol` in
+`NERO/manifests/weapon_gate.json`) on the right axis, not as a calibrated standard. The windowed extent stays in
+`per_frame` as `window_len`, labelled, because it is the number that read a whole blade as short and it must stay visible
+as the evidence for this rule.
+
+**The vertical span is unusable and the gate is blind to it.** The frame lane reports that on large-step frames the PNG
+contains the arc from the previous pose, which extends the vertical span by up to 228 px on some frames. Baked smear is
+deliberate in animation, so that is a fact about the assets, not a defect; a measure that reads the span measures the
+smear.
+
+**A row with no declared angle is incomplete, not passed.** The gate reports `verdict: incomplete` and names
+`blade_length` in `unmeasured`. A measure that examined nothing cannot return the answer of a measure that examined
+everything and was satisfied. The provenance is also checked against the pixels before it is used: if the recorded tip
+does not land on the sheet's ink on more than half the frames, the provenance describes some other build and the row is
+incomplete.
+
+**Two tip definitions, stated together.** The declared 620 is grip to the tip row (832 px above the grip on the pipeline's
+sprite, tip row 960). The outermost ink at `ALPHA_MIN` 24 sits beyond it, because the sprite's edge is feathered: 32 sprite
+px, which is 23.8 px at a 620 px reach. `ALPHA_FRINGE_PX = 23` in `limb_spec.py` carries that measurement and states both
+definitions in one place. No threshold may mix them: the manifest's reach keeps the declared 620 and says which definition
+it is, and a pixel measure holds to the outermost-ink definition because that is the one that needs no tuned threshold.
+
+### A test that reports a dramatic drift is as likely to be wrong as the thing it tests
+
+`weapon_length_rotation_test.py` was built to catch the other instruments and its first version reported a blade reading
+cos(60) = 0.53 at 30 degrees, a dramatic drift that would have condemned every drawing in the library. The cause was its
+own sign: it passed +deg to a measure whose axis is in image coordinates, so it measured an axis error of twice the angle
+it applied. That is the tenth instance of this theme tonight and the first one from the instrument built to catch the
+others. The sign is commented in the code rather than quietly fixed, and the rule is general: when a check returns a
+result that is too dramatic to be plausible, suspect the check before the asset.
 
 ### weapon_gate fails everything, so it cannot be given a bad case yet
 

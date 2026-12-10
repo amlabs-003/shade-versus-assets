@@ -190,6 +190,83 @@ def main():
                   WG.angle_delta(355, 0)))
     cases.append(("weapon_gate", "angle 180 vs -180", "0 degrees", WG.angle_delta(180, -180) == 0.0, WG.angle_delta(180, -180)))
 
+    # weapon_gate's blade length along the DECLARED angle. The measure that shipped read a window around the tip, and a
+    # window holds a different share of a rotated blade, so a whole blade came back 16 percent short. The declared
+    # measure is proved in both directions: it must reproduce a known length at every angle, and it must fail when the
+    # angle it is given is wrong by the amount the old measure was effectively wrong by.
+    import math
+    L, W, HAND = 400.0, 40.0, np.array([200.0, 100.0])
+
+    def blade_frame(theta_deg, length=L, width=W):
+        a = np.zeros((900, 900, 4), np.uint8)
+        th = math.radians(theta_deg)
+        u = np.array([math.sin(th), math.cos(th)])
+        v = np.array([-u[1], u[0]])
+        ts = np.linspace(0.0, length, int(length) + 1)
+        ws = np.linspace(-width / 2.0, width / 2.0, int(width) + 1)
+        for t in ts[::2]:
+            for w in ws[::2]:
+                x, y = HAND + t * u + w * v
+                if 0 <= int(y) < 900 and 0 <= int(x) < 900:
+                    a[int(y), int(x)] = (220, 220, 220, 255)
+        a[int(HAND[1]), int(HAND[0])] = (220, 220, 220, 255)
+        return a
+
+    got = [WG.declared_length(blade_frame(t), HAND, t) for t in (0, 15, 30, 45, 90)]
+    cases.append(("weapon_gate", "declared blade length, 0 to 90 degrees", "400 px at every angle",
+                  all(abs(v - L) <= 2.0 for v in got), [round(v, 1) for v in got]))
+    wrong = WG.declared_length(blade_frame(30), HAND, 0)
+    # cos(30) for the axis, plus half the blade's width times sin(30) because the far corner of a 40 px blade sits
+    # off the axis: 0.8660 + 0.05 * 0.5 = 0.8910. The correction is stated rather than absorbed into a tolerance.
+    want = math.cos(math.radians(30)) + (W / 2.0 / L) * math.sin(math.radians(30))
+    cases.append(("weapon_gate", "declared measure given the wrong angle", "under-reads by cos(30) + w/2L sin(30)",
+                  abs(wrong / L - want) < 0.005, "%s vs %.4f" % (round(wrong / L, 4), want)))
+
+    # provenance must describe the pixels it is read against. A tip that lands where the sheet has no ink is evidence
+    # about a different build, and measuring through it would report a length for a frame that was never drawn that way.
+    f_on = blade_frame(0)
+    prov_on = {"per_frame": [{"i": 1, "hand": [200, 100], "blade_angle_deg": 0, "tip_est": [200, 500]}]}
+    prov_off = {"per_frame": [{"i": 1, "hand": [200, 100], "blade_angle_deg": 0, "tip_est": [700, 800]}]}
+    ok_on, why_on = WG.provenance_matches_sheet(prov_on, [f_on])
+    ok_off, why_off = WG.provenance_matches_sheet(prov_off, [f_on])
+    cases.append(("weapon_gate", "provenance whose tip is on the ink", "accepted", ok_on, why_on))
+    cases.append(("weapon_gate", "provenance whose tip is on blank ground", "refused", not ok_off, why_off))
+    real = os.path.join(N, "manifests", "shadow_blade_t3_ATTACK_1.provenance.json")
+    if os.path.exists(real):
+        import json as _json
+        pv = _json.load(open(real))
+        fr, _ = WG.slices(WG.find_sheet("shadow_blade", "ATTACK_1"))
+        ok_real, why_real = WG.provenance_matches_sheet(pv, fr)
+        cases.append(("weapon_gate", "the tree's own ATTACK_1 provenance", "refused against its sheet",
+                      not ok_real, why_real))
+
+    # a row with no declared angle must read incomplete, never pass: a measure that examined nothing cannot return the
+    # answer of a measure that examined everything and was satisfied
+    r_block = WG.run("shadow_blade", "BLOCK")
+    cases.append(("weapon_gate", "long_blade row with no provenance", "incomplete, blade_length unmeasured",
+                  r_block.get("verdict") == "incomplete" and "blade_length" in (r_block.get("unmeasured") or []),
+                  r_block.get("verdict")))
+
+    # pad_delivery: the cell is declared. Naming the gameplay cell must produce its canvas, and a --canvas that
+    # disagrees with the named cell must be refused rather than silently preferred.
+    pad_src = os.path.join(OUT, "pad_in.png")
+    arr = np.zeros((400, 300, 4), np.uint8)
+    arr[50:350, 100:200] = (200, 200, 200, 255)
+    Image.fromarray(arr).save(pad_src)
+    pad_out = os.path.join(OUT, "pad_out.png")
+    script = os.path.join(N, "tools", "pad_delivery.py")
+
+    def pad(*extra):
+        return subprocess.run([sys.executable, script, pad_src, pad_out] + list(extra),
+                              capture_output=True, text=True)
+
+    r = pad("--cell", "gameplay")
+    size = Image.open(pad_out).size if r.returncode == 0 and os.path.exists(pad_out) else None
+    cases.append(("pad_delivery", "gameplay cell named", "1536 square", size == (1536, 1536), size))
+    r2 = pad("--cell", "showcase", "--canvas", "1536")
+    cases.append(("pad_delivery", "canvas disagrees with the named cell", "refused",
+                  r2.returncode != 0 and "disagrees" in (r2.stdout + r2.stderr), r2.returncode))
+
     bad = 0
     for gate, what, expect, ok, got in cases:
         print("%-11s %-32s %-28s %s  (got %s)" % (gate, what, expect, "PASS" if ok else "FAIL", got))

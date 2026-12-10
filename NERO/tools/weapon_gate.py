@@ -120,6 +120,79 @@ def slices(path):
     return [np.array(im.crop((i * FRAME, 0, (i + 1) * FRAME, h))) for i in range(n)], (w, h)
 
 
+PROV_DIR = os.path.join(N, "manifests")
+
+
+def provenance_for(family, anim, sheet):
+    """The row's declared per-frame blade angle and hand point, or a refusal naming where it looked.
+
+    The declared angle is a fact the derivation writes down (derive_weapon_row.py records hand and
+    blade_angle_deg per frame). The gate must not guess it: measuring along the master's axis, or along the
+    vertical span, under-reads a rotated blade by cos of the pose angle, which looks exactly like a drawing
+    that came back short.
+    """
+    cand = []
+    if sheet:
+        cand.append(os.path.splitext(sheet)[0] + ".provenance.json")
+    cand += sorted(glob.glob(os.path.join(PROV_DIR, "%s_*_%s.provenance.json" % (family, anim))))
+    if not cand:
+        return None, "no provenance path to try for %s %s" % (family, anim)
+    for p in cand:
+        if not os.path.exists(p):
+            continue
+        try:
+            d = json.load(open(p))
+        except (OSError, ValueError) as e:
+            return None, "%s cannot be read (%s)" % (p, e)
+        pf = d.get("per_frame") or []
+        if not pf:
+            return None, "%s carries no per_frame records" % p
+        return d, None
+    return None, "no provenance in the tree for %s %s: looked for %s" % (family, anim, ", ".join(cand))
+
+
+def provenance_matches_sheet(prov, frames):
+    """Does this provenance describe these pixels? A provenance that names a tip the sheet has no ink at is
+    evidence about some other build, and measuring through it would report a length for a frame that was
+    never drawn that way. Checked as: the recorded tip lands on ink on more than half the frames."""
+    pf = prov.get("per_frame") or []
+    if len(pf) != len(frames):
+        return False, "provenance holds %d frames, the sheet holds %d" % (len(pf), len(frames))
+    hits = 0
+    for f in pf:
+        i = int(f.get("i", 0))
+        if not (1 <= i <= len(frames)):
+            continue
+        tip = f.get("tip_est")
+        if not tip:
+            continue
+        a = frames[i - 1][:, :, 3]
+        tx, ty = int(round(tip[0])), int(round(tip[1]))
+        if 0 <= ty < a.shape[0] and 0 <= tx < a.shape[1]:
+            sub = a[max(0, ty - 6):ty + 7, max(0, tx - 6):tx + 7]
+            if sub.size and (sub >= ALPHA_MIN).any():
+                hits += 1
+    ok = hits * 2 > len(pf)
+    return ok, ("the recorded tip lands on ink on %d of %d frames" % (hits, len(pf)))
+
+
+def declared_length(frame, hand, angle_deg, alpha=ALPHA_MIN):
+    """Grip to the outermost ink along the row's own declared blade angle.
+
+    No window, so nothing is clipped: the gate's box is a disc around the tip and the amount of blade it holds
+    changes with the pose, which is how a rotated blade came to read 16 percent short while the drawing was
+    whole.
+    """
+    a = frame[:, :, 3]
+    ys, xs = np.nonzero(a >= alpha)
+    if not len(xs):
+        return None
+    th = np.radians(float(angle_deg))
+    u = np.array([np.sin(th), np.cos(th)])
+    proj = np.stack([xs, ys], 1).astype(float) @ u
+    return float(proj.max() - np.array(hand, float) @ u)
+
+
 def frame_count(anim):
     rig = json.load(open(os.path.join(N, "manifests/rig_manifest.json")))
     for a in rig["animation_frame_counts"]:
@@ -398,6 +471,29 @@ def run(family, anim, path=None):
     if h != FRAME:
         out["fails"].append(f"sheet height {h}, every frame must be {FRAME}x{FRAME}")
 
+    # the row's declared blade angle, from provenance, or a stated refusal. Never the master's axis and never the
+    # vertical span: both under-read a rotated blade by cos of the pose angle.
+    prov, prov_why = provenance_for(family, anim, path)
+    prov_ok, prov_check = (False, "no provenance") if prov is None else provenance_matches_sheet(prov, frames)
+    declared = []
+    if prov is not None and prov_ok:
+        for f in prov["per_frame"]:
+            i = int(f.get("i", 0))
+            if not (1 <= i <= len(frames)) or not f.get("hand") or f.get("blade_angle_deg") is None:
+                declared.append(None)
+                continue
+            declared.append(declared_length(frames[i - 1], f["hand"], f["blade_angle_deg"]))
+    out["declared_blade"] = dict(
+        state="measured" if any(v is not None for v in declared) else "not measured",
+        why=prov_why or prov_check,
+        per_frame=None if not declared else [None if v is None else round(v, 2) for v in declared])
+    if prov is not None and not prov_ok:
+        out["notes"].append("blade length is not measured on this row: %s (%s). The row is reported incomplete "
+                            "rather than passed, because a measure that examined nothing must not read as a "
+                            "measure that was satisfied." % (prov_check, prov_why or "provenance found"))
+    elif prov is None:
+        out["notes"].append("blade length is not measured on this row: %s. Reported incomplete, not passed." % prov_why)
+
     prefer = "compact" if cls["name"] == "compact_head" else "blade"
     # the master sets the window size for the whole row: one radius, measured on the master's own
     # head, so a frame is never judged through a window that changed size with its pose
@@ -549,12 +645,28 @@ def run(family, anim, path=None):
                 fail("length", f"head length {dlen:+.1%} of the master, outside "
                                f"{int(cls['length_tol'] * 100)} percent", dlen, cls["length_tol"])
         else:
-            if abs(dlen) > cls["length_tol"]:
-                fail("length", f"blade length {dlen:+.1%} of the master, outside "
-                               f"{int(cls['length_tol'] * 100)} percent", dlen, cls["length_tol"])
+            # the blade length is the DECLARED measure when provenance gives it: grip to outermost ink along the
+            # row's own blade angle, no window. The windowed extent stays in per_frame as length_delta, labelled,
+            # because it is the number that read a rotated blade as short.
+            d = declared[i] if i < len(declared) else None
+            d0 = next((v for v in declared if v is not None), None)
+            if d is not None and d0:
+                dd = d / d0 - 1.0
+                row["declared_length"] = round(d, 2)
+                row["declared_length_delta"] = round(dd, 4)
+                if abs(dd) > cls.get("blade_length_tol", 0.005):
+                    fail("length", f"blade length {d:.1f} px along the declared angle, {dd:+.2%} of the "
+                                   f"master frame's {d0:.1f} px, outside "
+                                   f"{cls.get('blade_length_tol', 0.005) * 100:.1f} percent",
+                         dd, cls.get("blade_length_tol", 0.005))
             if False and abs(dwid) > cls["width_tol"]:   # report-only: the accepted spread gives no meaningful threshold
                 fail("width", f"blade width {dwid:+.1%} of the master, outside "
                               f"{int(cls['width_tol'] * 100)} percent", dwid, cls["width_tol"])
+    unmeasured = []
+    if cls["name"] != "compact_head" and out["declared_blade"]["state"] != "measured":
+        unmeasured.append("blade_length")
+    out["unmeasured"] = unmeasured
+    out["verdict"] = "fail" if out["fails"] else ("incomplete" if unmeasured else "pass")
     out["window_radius"] = None if row_radius is None else round(row_radius, 1)
     if GRIP_ANCHORED:
         out["measurement"] = "grip_anchored"
@@ -633,15 +745,19 @@ def main():
               f"length {out['master']['length']} px, across {out['master']['across']} px, "
               f"width/shoulder {out['master']['width_over_shoulder']}")
         for r in out["per_frame"]:
+            dec = ("" if r.get("declared_length") is None else
+                   "  declared_len %.1f px (%+.2f%%)" % (r["declared_length"],
+                                                         100 * r["declared_length_delta"]))
             print(f"  f{r['frame']}: IoU {r['iou']:.3f}  area {r['area_ratio']:.2f}  "
-                  f"length {r['length_delta']:+.1%}  across {r['width_delta']:+.1%}  "
+                  f"window_len {r['length_delta']:+.1%}  across {r['width_delta']:+.1%}  "
                   f"haft {r['haft_angle']} deg thick {r['haft_thickness']} "
                   f"({r['haft_thickness_ratio']}) vs forearm {r['haft_vs_forearm']} "
-                  f"delta {r['haft_vs_forearm_delta']}")
+                  f"delta {r['haft_vs_forearm_delta']}{dec}")
         for f in out["fails"]:
             print(f"FAIL {f}")
         if not out["fails"]:
-            print("weapon: pass")
+            print(f"weapon: {out.get('verdict', 'pass')}"
+                  + (f" (not measured: {', '.join(out['unmeasured'])})" if out.get("unmeasured") else ""))
         for n in out["notes"]:
             print(f"note {n}")
     return 1 if out.get("fails") else 0

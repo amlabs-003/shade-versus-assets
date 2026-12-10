@@ -20,7 +20,9 @@
    "haft_vs_forearm_tol_deg": 8.0,
    "iou_min": 0.7,
    "length_tol": 0.04,
-   "width_tol": 0.05
+   "width_tol": 0.05,
+   "blade_length_tol": 0.005,
+   "note_blade_length": "Blade length is measured grip to outermost ink along the row's own DECLARED blade angle, read from the row's provenance (hand and blade_angle_deg per frame), with no window. The windowed extent that used to carry this verdict is kept per frame as window_len and is not a verdict: the window is a disc around the tip, so a rotated blade fills a different share of it and a whole blade read 16 percent short (shadow_blade BLOCK f2 to f4). The tolerance is 0.5 percent because the measure that has been proved on the assets does not need more: the frame lane's run over 13 angles and all 80 delivered frames reads 642.85 to 645.18 px against a master of 643.5, a 2.34 px spread or 0.36 percent. A row with no provenance, or a provenance whose recorded tip does not land on the sheet's ink, is reported INCOMPLETE rather than passed: a measure that examined nothing cannot return the answer of one that examined everything. The absolute reach keeps the declared 620 grip-to-tip definition in the manifest and is checked separately from this ratio; ALPHA_FRINGE_PX in limb_spec relates the two (620 declared = 643 at ALPHA_MIN 24)."
   }
  },
  "families": {

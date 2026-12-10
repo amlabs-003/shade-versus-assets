@@ -743,6 +743,17 @@ CENTRE_X = 758
 EDGE_PX = 40
 TOP_MARGIN_PX = 20
 CONTENT_CEILING_PX = GROUND_Y - TOP_MARGIN_PX      # 1340
+# THE TWO TIP DEFINITIONS, stated in one place because a threshold that mixes them measures nothing. The declared reach is
+# grip to the tip row: 620 px is the reach the cell was sized to hold, and on the pipeline's own sprite that row is 832 px
+# above the grip (grip 511.6,128, tip row 960). The outermost ink sits beyond that row, because the sprite's edge is
+# feathered. At ALPHA_MIN 24 the ink reaches 32 sprite px past the declared tip, which is 23.8 px once the sprite is placed
+# at a 620 px reach (scale 620/832 = 0.74519). Measured on shadow_blade t3 sprite v09, sha256 02fd4258..., rotated about the
+# grip on a 3000 px canvas so nothing clips: 643.40 to 644.12 px grip to outermost ink through 0 to 135 degrees, a 0.72 px
+# spread, i.e. 23.4 to 24.1 px beyond the declared 620. The frame lane's independent run reads 642.85 to 645.18 over 13
+# angles and all 80 delivered frames against a master of 643.5. So the two numbers are one relation, not two conventions:
+#   declared reach 620 = grip to the tip row, the number the manifest keeps and the game reads as reach
+#   outermost ink 643 = grip to the last pixel at ALPHA_MIN, which is what a pixel measure can hold to a tight tolerance
+ALPHA_FRINGE_PX = 23
 # A row whose weapon travel does not fit the default cell gets its own, sized to its own reach, declared in the manifest
 # and recorded in the frame's provenance. Attack rows are routinely on their own canvas, larger than the idle rows,
 # because a long weapon on a big arc travels further than the body is tall; one oversized cell for the whole library
