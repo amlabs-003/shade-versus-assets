@@ -365,18 +365,27 @@ The gate's own check caught this and refused rather than measuring, which is wha
 tip does not land on the sheet's ink on more than half the frames is not used, and the row reports `verdict: incomplete`.
 That check would catch a real mismatch too, so it stays.
 
-### Rows are discovered by path today, and a future pattern needs the wildcard
+### Rows are discovered by path today, and a future pattern has to match both forms
 
 Nothing globs `NERO/weapons/shadow_blade/t3/rows/`. `weapon_gate.find_sheet` looks only in `NERO/anim/<family>/` for
 `anim_<family>_<anim>_*_v01.png`, and a row reaches the gate because a caller passes its path. That is why the
 `.pre_rebuild` marker could be added to six sheets without breaking anything: no code was reading them by name.
 
-It will not stay that way. Any future discovery pattern for these rows has to be `row_<ANIM>_<n>x1536*.png`, and it
-has to read the cell and the `.pre_rebuild` marker off the name rather than assume either. A pattern without the
-wildcard, `row_<ANIM>_<n>x1536.png`, matches the seven unmarked sheets and silently skips the six marked ones, so a run
-would measure half the library and report a clean result. That is rule 1 above with a different spelling: the pattern
-was complete when it was written and stopped being complete when a marker was added to the name. The wildcard is there
-so that a marked row cannot be lost that way.
+It will not stay that way, and there are two forms to match. The pre-rebuild row is `row_<ANIM>_<n>x1536*.png`:
+the cell in the name records which build composed it, and the wildcard is there because the same row carries a
+`.pre_rebuild` marker after its name once a rebuilt row exists. The rebuilt row is `row_<ANIM>.png`, with no cell at
+all, because a rebuilt row's cell is its own and lives in the sidecar beside it. A discovery pattern has to match both
+forms, and neither form may be read as evidence that a row is live: the `.pre_rebuild` marker and the sidecar decide
+that, not the name.
+
+A pattern that matches only the pre-rebuild form skips every rebuilt row, and one that matches only
+`row_<ANIM>_<n>x1536.png` without the wildcard also skips the six marked sheets, so either mistake measures part of the
+library and reports a clean result on what it found. That is rule 1 above with a different spelling, and it is more
+likely now rather than less, because the two builds of a row no longer share a name shape.
+
+The pipeline script, `NERO/tools/frames/derive_weapon_row.py`, is source rather than a tool: it carries the pose table
+in its own `arc()` function instead of reading it from the prompts, so for the eleven rows that had no row it is the
+only record of the arc. Read it as the record of what the arc was, not as something to run and then throw away.
 
 ### A test that reports a dramatic drift is as likely to be wrong as the thing it tests
 
