@@ -177,6 +177,22 @@ def slot_info(slot_id):
             return s
     return (slot_id, "body", "optional", slot_id)
 
+# WEIGHT, said out loud, because a tier ladder has nowhere to go if the bottom rung is already heavy. The first
+# component drawn from these prompts came back with a tier-1 bracer as heavy as a tier-3 one, and main's ruling is
+# that it is a prompt line rather than a redraw: tier 1 is the plainest of the three sets, so the other two have to
+# have room above it. The weight is construction and cloth, never a bigger body, which is the same rule the armour
+# ladder is judged on.
+TIER_WEIGHT = {
+    1: "Weight: tier 1 is the lightest of the three on the body. One layer over the cloth, thin plate plainly cut, "
+       "no second band of plate anywhere, and the limb underneath still reads through the armour's shape. If this "
+       "piece would pass as tier 2 of the same set, it is drawn too heavy.",
+    2: "Weight: tier 2 adds to tier 1 - a second layer, strapping, a raised plate - and it must read heavier than "
+       "tier 1 of the same piece without the body growing. What it adds is construction, never a bigger limb.",
+    3: "Weight: tier 3 is the heaviest of the three and it is heaviest by construction and cloth, never by a bigger "
+       "body: the limb keeps its build and its length, and the mass arrives as layered plate, articulation and "
+       "cloth, exactly as the set's own growth rule says.",
+}
+
 # ---------------------------------------------------------------- 1. armor components
 ARMOR_SLOTS = [s[0] for s in D.SLOTS]  # 28 slots x 5 sets x 3 tiers = 420 prompts
 counts = {}
@@ -213,6 +229,8 @@ has cracked - the tier wins on this piece.
 Draw this slot and no other. The pieces either side of this one are their own prompts: a hand below the wrist is
 the glove slot, a shoulder above the elbow is the pauldron slot, and neither is drawn here even where the body's
 shape would pull the drawing on.
+
+{TIER_WEIGHT[tier]}
 
 {IDENTITY}
 
