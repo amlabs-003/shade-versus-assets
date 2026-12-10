@@ -445,6 +445,15 @@ Two rules are baked into every file because both cost a day to rediscover:
    the previous frame. The numbers come from an arc profile per animation in `tools/limb_spec.py`, so
    every frame of every row carries different values. Mood-only frame text returns near-identical
    frames, which is a row that passes every static check and does not animate.
+
+Every prompt carries its own stamp in its header, and the frames carry a different one on purpose. A stamped
+prompt names the sha256 of its body and the hash of each file it was generated from, so a holder can tell a
+hand-edited file from a rebuilt one and a current prompt from a stale one; `tools/prompt_header_check.py`
+checks all of them. The frames name the family's rendered weapon block rather than the weapon model file,
+because that is the thing a frame actually consumes: a comment added to the model changes no frame, and
+re-stamping 640 files for a comment teaches everyone to ignore the number. The stamped groups name the model
+file, which does fire on a comment - that is the cheap side of the trade, and the other side is 640 frame
+prompts quietly telling the model a clause that was changed hours earlier.
 """
 write("README.md", index)
 print(json.dumps(counts, indent=1))
