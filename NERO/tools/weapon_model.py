@@ -595,10 +595,12 @@ def glow(fam_id):
 # check that it is an increase rather than only a difference is light_step_audit.py's step report.
 _GLOW_TIER = {
     "shadow_blade": {
-        1: "red, and at this tier it is the fissures and the guard lines: the red runs through the blade body and in "
-           "thin lines through the guard, and nothing else on the weapon is lit",
-        2: "red, and at this tier it is those places and two more: the fuller groove down the blade and the cross "
-           "burst at the guard centre light with them, and still none of it leaves the blade",
+        1: "red, and at this tier it is a small patch of the blade and the guard lines: the red runs only in the lower "
+           "third of the blade nearest the guard and in thin lines through the guard, the upper two thirds of the blade "
+           "and the whole flat stay dark, and nothing else on the weapon is lit",
+        2: "red, and at this tier it is the full length of the blade: the fissures run the whole blade body, the fuller "
+           "groove lights red down it and the cross burst burns at the guard centre, the flat between them stays dark, "
+           "and still none of it leaves the blade",
         3: "red, and at this tier it fills the blade and leaves it: the whole flat is lit with the fissures, the guard "
            "lines and the fuller, the burst burns, and the light leaves the tip as a soft red glow hanging in the air "
            "just beyond the point, brighter than anything on the weapon",

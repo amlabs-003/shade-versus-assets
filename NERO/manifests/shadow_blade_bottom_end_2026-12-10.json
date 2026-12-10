@@ -1,0 +1,30 @@
+{
+  "_what": "The shadow_blade ladder after main's 02:54 ruling: tier 1 and tier 2 restamped by moving the bottom end down, tier 3 untouched.",
+  "_rule": "At the top tier a large part of the picture changes; a step confined to a small patch fails even when the luminance rises. tier_step_ink.py measures the share of the weapon's own ink that carries light in each tier and the step between tiers; the bar is a fifth of the ink, 20 points.",
+  "family": "shadow_blade",
+  "ruling": "Main, 2026-12-10 02:54: tier 1 is carrying too much. Fissures in the lower third of the blade nearest the guard and the thin red lines through the guard only; tier 2 runs the fissures the full length of the body and adds the fuller groove and the cross burst; tier 3 unchanged.",
+  "stamps": {"t1": "22026a40bd79", "t2": "40a40744e702", "t3": "27af09ae6418"},
+  "superseded": {
+    "t1": "9983f98fdce5",
+    "t2": "1dadd6e7cac9",
+    "t3": "27af09ae6418 unchanged, but it was restamped twice earlier tonight: ac54de1792a8 (addendum clauses) then 27af09ae6418 (growth clause)"
+  },
+  "measured_before_the_change": {
+    "instrument": "NERO/tools/tier_step_ink.py",
+    "frames": {
+      "t1": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v03.png",
+      "t2": "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v03.png",
+      "t3": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v03.png"
+    },
+    "lit_share_pct": {"t1": 2.2, "t2": 3.4, "t3": 3.6},
+    "steps_points": {"t1_to_t2": 1.2, "t2_to_t3": 0.2},
+    "bar_points": 20.0,
+    "verdict": "both steps are a small patch on the delivered frames, which is the defect main found by eye in twin_fangs"
+  },
+  "expected_after_the_change": {
+    "status": "not measurable yet: tier_step_ink reads delivered frames and these tiers have not been drawn",
+    "first_step": "a small patch becoming a large area; the same shape as twin_fangs t1 to t2, which measured +38.3 points",
+    "second_step": "a large area becoming the whole weapon and out past the tip"
+  },
+  "next": "when the lane delivers, run tier_step_ink on t1->t2 and t2->t3 before the pair goes to main; a first step under 20 points goes back to the text, not to him."
+}
