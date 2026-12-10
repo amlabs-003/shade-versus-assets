@@ -24,5 +24,8 @@
  "convention_scale": 0.66581,
  "fit_note": "body height set to the convention",
  "prompt_stamp": "65405d07779d",
- "sha256_16": "00076e00e24ea867"
+ "sha256_16": "00076e00e24ea867",
+ "silhouette_new_ink_pct": 14.77,
+ "ink_box_width_pct": 10.88,
+ "r7": "pass"
 }

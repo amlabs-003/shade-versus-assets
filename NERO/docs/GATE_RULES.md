@@ -41,7 +41,24 @@ on both sides. Infernal is the failure the metric was tested against: its tier 3
 and layered skirt plates, both the right parts at the wrong scale, and the eye read tiers 2 and 3 as one
 picture. The width alone did not separate them either, at 3.69 % against void_sovereign's passing 2.27 %.
 
-R7 is a gate from 2026-12-10 on main's ruling, with both cases recorded above as its proof.
+R7 is a gate from 2026-12-10 on main's ruling, with both cases recorded above as its proof. The ink box width
+stays in every delivery as a sanity check only: it catches an outline that balloons or collapses absurdly, and it
+is not the ladder gate. The two numbers that demote it are void_sovereign passing at +2.27 % width while infernal
+failed at +3.69 %, so the width ordered the two cases backwards. A check that orders its cases backwards is worse
+than no check, because it hands out a clean number to hide behind.
+
+### R7 does not transfer to the weapon ladders
+
+Measured on the eight delivered weapon ladders on 2026-12-10, the same 6 px rule: width change from tier 2 to tier
+3 runs -55.44 % (war_claws) to +6.44 % (twinblade), and new ink outside the previous tier runs 8.21 % (void_spear)
+to 94.12 % (twinblade). Both numbers are noise on weapons, and the reason is structural rather than a bad
+threshold: a weapon's tiers are separate drawings of the same object in different poses, so the tier below is not
+a baseline the tier above stands in. Two different poses barely overlap, which is why twinblade reads 94 %, and a
+blade that turns end-on reads 8 %, and neither says anything about whether the ladder grew.
+
+Armour is the case the rule fits: the same body in the same pose, so the previous tier's silhouette is a real
+baseline and the ink outside it is the mass that arrived. The weapon ladders stay on their own rule - the envelope
+along the long axis, checked on the delivered file, plus the eye, which is how all eight were accepted.
 
 ## Rules that are screens, not verdicts
 

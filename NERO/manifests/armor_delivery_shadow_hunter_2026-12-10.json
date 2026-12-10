@@ -86,5 +86,12 @@
   "top_tier_rule_met": true,
   "note": "on a fitted figure the long edge is the body height, so this rule passes on all three by construction; the ink box width is the number that moves and it is recorded beside it"
  },
- "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his, not this record's"
+ "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his, not this record's",
+ "growth_gate_r7": {
+  "silhouette_new_ink_pct": 14.77,
+  "ink_box_width_pct": 10.88,
+  "r7": "pass",
+  "how_measured": "tier 3 ink falling more than 6 px outside the tier 2 silhouette, as a share of tier 3's own ink, measured on the two delivered 1024 files after the fit; backfilled from files on disk at main's instruction at 03:29",
+  "gate": "R7 in NERO/docs/GATE_RULES.md, 6 percent minimum, adopted 2026-12-10. The ink box width is a sanity check, not the ladder gate"
+ }
 }

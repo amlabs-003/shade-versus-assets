@@ -76,5 +76,12 @@
   "ruling": "main at 03:24",
   "words": "the lock is invariants, the family's own text overrides defaults, and no bare skin is the invariant",
   "detail": "The identity lock is not a garment list. It is what must never vary between the five families so they read as one character: no bare skin, red rim left, violet rim right, the silhouette language, the mask. Everything in it that names a specific piece of equipment is a default, not an invariant, and a family's own text is the more specific instruction and wins. So night_stalker's wrapped clawed hands are correct, and so is the wrapped collar weakening the lock's red-and-violet lining. Do not add plated gauntlets to night_stalker and do not soften the wrapped hands toward plate. The lock sentence itself is being rewritten at the source so the conflict stops being generated."
+ },
+ "growth_gate_r7": {
+  "silhouette_new_ink_pct": 29.67,
+  "ink_box_width_pct": 23.65,
+  "r7": "pass",
+  "how_measured": "tier 3 ink falling more than 6 px outside the tier 2 silhouette, as a share of tier 3's own ink, measured on the two delivered 1024 files after the fit; backfilled from files on disk at main's instruction at 03:29",
+  "gate": "R7 in NERO/docs/GATE_RULES.md, 6 percent minimum, adopted 2026-12-10. The ink box width is a sanity check, not the ladder gate"
  }
 }

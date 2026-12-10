@@ -68,5 +68,12 @@
   "t2_to_t3": 5.69
  },
  "light_check": "ember orange only, and it stays inside the plate at all three tiers: no haze, no motes, nothing cast onto the air",
- "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his"
+ "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his",
+ "growth_gate_r7": {
+  "silhouette_new_ink_pct": 2.73,
+  "ink_box_width_pct": 3.69,
+  "r7": "fail",
+  "how_measured": "tier 3 ink falling more than 6 px outside the tier 2 silhouette, as a share of tier 3's own ink, measured on the two delivered 1024 files after the fit; backfilled from files on disk at main's instruction at 03:29",
+  "gate": "R7 in NERO/docs/GATE_RULES.md, 6 percent minimum, adopted 2026-12-10. The ink box width is a sanity check, not the ladder gate"
+ }
 }

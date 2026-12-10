@@ -91,5 +91,12 @@
    "evidence": "the ink box is 409 px wide with 308 px of margin either side, so nothing was clipped or squeezed; a second draw on the same words came back narrower (378) and with the same chest-only ribs",
    "ruling": "main at 03:22: leave it, record it as named-not-delivered, and if it is ever redrawn the fix is words that put the arch where the chest motif cannot be confused with it. Do not rewrite the text to match what came back."
   }
- ]
+ ],
+ "growth_gate_r7": {
+  "silhouette_new_ink_pct": 10.53,
+  "ink_box_width_pct": 5.68,
+  "r7": "pass",
+  "how_measured": "tier 3 ink falling more than 6 px outside the tier 2 silhouette, as a share of tier 3's own ink, measured on the two delivered 1024 files after the fit; backfilled from files on disk at main's instruction at 03:29",
+  "gate": "R7 in NERO/docs/GATE_RULES.md, 6 percent minimum, adopted 2026-12-10. The ink box width is a sanity check, not the ladder gate"
+ }
 }
