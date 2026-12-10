@@ -61,18 +61,42 @@ of "outline" (outside, past, beyond, clear of) rather than a list of the shapes 
 "past the tip" and "in a pool" answered no to every other way of crossing an outline, and it carries seven known
 answers in both directions: a test that says yes to everything is no test.
 
+**Which measure is the bar, and which is a diagnostic (main, 02:57).** Differing ink is the bar: `silhouette_step.py`
+at 20 points is what a pair must clear. `tier_step_ink.py` is a diagnostic until it is hue-aware, and it is not the
+gate: its threshold is a luminance of 160 read off twin_fangs' bright palette, which cannot rule on a dark-red family
+like shadow_blade, and a per-family threshold adjusted after the fact is an instrument that agrees with whoever holds
+it. The lit-share number stays useful for describing a step and for noticing a flat one; it does not decide.
+
+**A passing number is not proof that a ladder reads (main, 02:57, on the draw lane's caveat).** Differing ink across
+two separate generations includes redraw noise, not only change: the same pair that was judged unreadable has been
+read at 31 percent on the draw lane's run and 18.95 percent on this lane's default thresholds. So the instrument
+gates and the eye decides, in that order, and nobody quotes a passing number as proof a pair reads. The one-sided
+calibration is worth stating beside the bar too: at 20 points the known answers are all failures - twin_fangs t2 to
+t3 at 18.95 and shadow_blade t2 to t3 at 15.10 - and no top step has yet passed by eye, so the first one that does
+becomes the pass-side known answer the bar is missing.
+
 `NERO/tools/tier_step_ink.py` reads the delivered frames and asks the measurable question: what share of the weapon's
 own ink changes state between two tiers. The bar is a fifth of the ink, 20 points. It carries three known answers, the
 pair the user rejected and the pair he accepted, plus a check on its own threshold: at LIT_MIN 160 it reproduces the
 recorded bright_fraction values 0.0647, 0.4472 and 0.5022 to four decimals, so the threshold is the draw lane's own and
 not a number chosen here.
 
-The definition this measure first had is recorded as rejected, because it did not reproduce the known answers and a
+The definition `tier_step_ink` first had is recorded as rejected, because it did not reproduce the known answers and a
 measure that scores the rejected pair above a pair that reads is not a measure. A pixelwise comparison of two tiers -
 pixels whose luminance moved by a threshold, over the union of their ink - put twin_fangs tier 2 to tier 3 at 68.5% and
 shadow_blade tier 1 to tier 2 at 53.9%, and a coarse-cell version inverted it the same way. Two tiers are independent
 drawings, so a pixelwise difference mostly measures "this was drawn again". The share of ink carrying light, read inside
 each frame and compared as a step, does reproduce them: twin_fangs 6.5 / 44.7 / 50.2 and shadow_blade 2.2 / 3.4 / 3.6.
+
+## A top tier that grows past the weapon needs room in the frame
+
+A prompt that asks the light to grow past the weapon and says nothing about where the weapon sits asks the model to
+run off the canvas. twin_fangs tier 3 clipped at the top of the frame on three consecutive draws and void_spear tier 3
+on its first, and the fault was the text, not the draw. So every family whose top tier grows past the weapon carries
+the room clause: the whole weapon at about four fifths of the canvas height, with clear white space above it and around
+it, so that the light leaving it has room inside the frame. shadow_blade states it in its own words about the tip,
+twin_fangs about the tips and the flames standing past them, and the rest in the neutral form. It is a composition
+clause, not a fit number: the margin and the blade share stay in the family's fit record.
 
 ## A negative belongs to the thing it was written about
 

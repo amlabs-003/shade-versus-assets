@@ -6,6 +6,13 @@ and the change has to be readable without comparing details... the measurable ve
 between the two tiers, not just its brightness. A pair whose differing ink is a small patch fails even when the
 luminance steps up." His reason is the one the user gave twice in five words: if he cannot see it, it is not there.
 
+STATUS: A DIAGNOSTIC, NOT THE BAR (main, 02:57). The gate is differing ink, `silhouette_step.py` at 20 points. This
+instrument reads the share of ink carrying light, and its threshold is a luminance of 160 taken from twin_fangs' bright
+palette: on shadow_blade, a dark-red family, the same threshold reports 2 to 4 percent lit and cannot tell a lit flat
+from a dark one. A per-family threshold adjusted after the fact would be an instrument that agrees with whoever holds
+it, so the number stays a description until the measure is hue-aware: the lit test should read each family's own glow
+hue and its own palette's range, not an absolute luminance. Until then, quote it as a diagnostic and never as a verdict.
+
 WHAT THIS MEASURES, AND WHAT IT REFUSES TO MEASURE
 The first reading of "share of ink that differs" was a pixelwise comparison of the two frames: pixels whose luminance
 moved by a threshold, or whose ink membership changed, over the union of their ink. On the delivered frames that does

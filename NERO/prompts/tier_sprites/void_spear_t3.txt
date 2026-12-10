@@ -33,7 +33,7 @@ a long narrow closed spire blade, pale lavender-pink, with a long diamond-shaped
 THE REFERENCE is this family's master, NERO/weapons/void_spear/master_void_spear.png. Draw this tier from that weapon: its
 construction is fixed by the identity list above, and the tier changes only what the tier line names.
 
-TIER, and it overrides any other material wording: T3 black steel head with a void slit, silver-etched shaft bands, red edges, the two ravens on the collar and the violet flame coil at the lower haft, and the light leaving the blade along the line of the thrust as a short violet-pink flare, brighter than any light on the weapon itself, entirely outside the blade's outline.
+TIER, and it overrides any other material wording: T3 black steel head with a void slit, silver-etched shaft bands, red edges, the two ravens on the collar and the violet flame coil at the lower haft, and the light leaving the blade along the line of the thrust as a short violet-pink flare, brighter than any light on the weapon itself, entirely outside the blade's outline, the whole weapon drawn at about four fifths of the canvas height, with clear white space above the weapon and around it, so that the light leaving it has room inside the frame.
 Materials, finish, glow and colour change between tiers freely. A part changes only where this line
 names that part, and no tier may drop or replace an identity part.
 
@@ -47,5 +47,5 @@ FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin
 set by the family's fit record, NERO/weapons/void_spear/master_void_spear.fit.json, and applied by the fit step; this
 prompt states no framing number, because a sentence the model can ignore is not a fit.
 
-Tier prompt fbaa48b1d6e0 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+Tier prompt 454a87957c06 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.
