@@ -25,8 +25,24 @@ COMPACT_R = 0.28
 OUTBOARD_X = 130
 # the haft is the thin structure between the head and the hand: a pixel is haft-thin when its
 # distance to the background is at most this
-HAFT_HALF_MAX = 16
-HAFT_MIN_PX = 150
+# THESE THREE ARE PIXEL LENGTHS OF A DRAWING, NOT OF A FRAME, and they were being used as if every row were at 1:1.
+# At 1.415:1 a real haft's half-width is 19 px, so HAFT_HALF_MAX = 16 would have selected everything EXCEPT the haft and
+# reported a correct drawing as a defect; and the two pixel-count floors scale with the SQUARE of the scale, so at 1.415
+# they sit a factor of two low, which makes the gate looser exactly where the art is bigger. Each is therefore stated in
+# MASTER pixels and multiplied by the row's own scale at the point of use. A caller that does not know the scale gets the
+# 1:1 value and should pass one: the row's scale is in its provenance.
+HAFT_HALF_MAX = 16          # master px: half-width of a haft, so 32 px across at 1:1
+HAFT_MIN_PX = 150           # master px^2: below this the thin structure is a fragment, not a haft
+
+
+def haft_half_max(scale=1.0):
+    """The thin-structure half-width threshold for a row at this scale, in row pixels."""
+    return HAFT_HALF_MAX * float(scale)
+
+
+def haft_min_px(scale=1.0):
+    """The minimum pixel count for a haft at this scale. An area, so the scale enters squared."""
+    return HAFT_MIN_PX * float(scale) ** 2
 
 
 def _mask(a):
@@ -274,7 +290,7 @@ def find(a, prefer="compact", anim=None, radius=None, weapon_alone=False):
                 touches_body=bool(reasons), reasons=reasons)
 
 
-def haft(a, found=None, mask=None):
+def haft(a, found=None, mask=None, scale=1.0):
     """The haft, found as the thin structure between the weapon head and the body.
 
     The head's own principal axis is useless for a crescent: a crescent is close to isotropic, so a
@@ -289,7 +305,7 @@ def haft(a, found=None, mask=None):
     if not found.get("box"):
         return None
     dt = ndimage.distance_transform_edt(mask)
-    thin = mask & (dt <= HAFT_HALF_MAX)
+    thin = mask & (dt <= haft_half_max(scale))
     hx, hy = found["head_centre"]
     cx, cy = found["body_centre"]
     u = np.array([cx - hx, cy - hy], dtype=float)
@@ -299,13 +315,13 @@ def haft(a, found=None, mask=None):
     u /= nu
     perp = np.array([-u[1], u[0]])
     ys, xs = np.where(thin)
-    if len(xs) < HAFT_MIN_PX:
+    if len(xs) < haft_min_px(scale):
         return None
     d = np.stack([xs - hx, ys - hy], axis=1).astype(float)
     along = d @ u
     across = d @ perp
     keep = (np.abs(across) <= 60) & (along >= 20) & (along <= 420)
-    if int(keep.sum()) < HAFT_MIN_PX:
+    if int(keep.sum()) < haft_min_px(scale):
         return None
     sub = np.zeros_like(mask)
     sub[ys[keep], xs[keep]] = True
@@ -316,7 +332,7 @@ def haft(a, found=None, mask=None):
     keep_i = int(np.argmax(sizes)) + 1
     px = lab == keep_i
     pys, pxs = np.where(px)
-    if len(pxs) < HAFT_MIN_PX:
+    if len(pxs) < haft_min_px(scale):
         return None
     # the axis of a thin line: its own principal direction
     mx, my = pxs.mean(), pys.mean()

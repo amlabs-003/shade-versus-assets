@@ -289,7 +289,7 @@ def frame_count(anim):
 GRID = 400
 
 
-def _head(a, prefer="compact", anim=None, radius=None, centre=None):
+def _head(a, prefer="compact", anim=None, radius=None, centre=None, scale=1.0):
     """Head mask and box for one frame, found from the pixels rather than from the limb numbers.
 
     prefer says what shape the family's head is: a compact head is found outboard of the shoulder,
@@ -332,7 +332,9 @@ def _head(a, prefer="compact", anim=None, radius=None, centre=None):
     # width, and unlike a bounding box they do not change when the blade tilts
     along = dx * axis[0] + dy * axis[1]
     across = dx * -axis[1] + dy * axis[0]
-    haft = head_box.haft(a, found, mask=mask)
+    # the row's own scale, so the haft's thin-structure threshold is a length of the DRAWING: at 1.415:1 a real
+    # haft is 38 px across and a 16 px half-width threshold would have excluded it and reported a defect
+    haft = head_box.haft(a, found, mask=mask, scale=scale)
     info = dict(box=found["box"], area=int(len(xs)), centroid=np.array([cx, cy]),
                 axis=axis, angle=float(np.arctan2(axis[1], axis[0])),
                 haft=haft,
@@ -369,8 +371,26 @@ def _best_place(mask, info, master, angle):
 # pommel and the guard, rows 35 to 221 on shadow_blade t3 v09, which is 48 px either side of its grip at the declared
 # scale 0.74519. Beyond station 36 the widening is the pommel collar, which is pose-dependent (11 px spread across nine
 # frames against 3 px over the grip), so it stays out of the number. See NERO/docs/GATE_RULES.md.
-GRIP_SPAN_PX = 36
-GRIP_STEP_PX = 4
+#
+# IN MASTER PIXELS, NOT ROW PIXELS. 36 px was measured off shadow_blade t3 v09, whose declared scale is 0.74519, so the
+# 36 was 48 px of the DRAWING read at 0.74519:1. Carried as a row-pixel number it was a different physical length on every
+# family - on void_spear at 1.41509:1 it was 25.4 px of the drawing, which walks into the winged collar and reads the
+# collar's width as the haft's. The span and the step are now declared in the master's units and multiplied by the row's
+# own scale, so shadow_blade reads exactly what it read before (48 x 0.74519 = 35.8, 5.37 x 0.74519 = 4.0) and every other
+# family reads the same physical length. See NERO/docs/MASTER_METHOD.md, "A length in pixels is only a length of the
+# drawing if it is in the drawing's own units".
+GRIP_SPAN_MASTER_PX = 48.0
+GRIP_STEP_MASTER_PX = 5.37
+
+
+def grip_span(scale=1.0):
+    """The grip window's span in this row's pixels, from a span declared in the master's pixels."""
+    return max(4.0, GRIP_SPAN_MASTER_PX * float(scale))
+
+
+def grip_step(scale=1.0):
+    """The grip window's station step in this row's pixels, from a step declared in the master's pixels."""
+    return max(1.0, GRIP_STEP_MASTER_PX * float(scale))
 # THE TOLERANCE IS DECLARED, NOT CALIBRATED. A tenth is about where a change stops reading as the same weapon at
 # gameplay scale, which is a reason that does not reference the drawings. It is NOT the observed spread of the accepted
 # rows: deriving a band from the population it judges is what the withdrawn haft gate did (p10 to p90 of the accepted
@@ -382,7 +402,7 @@ GRIP_STEP_PX = 4
 GRIP_TOL = 0.10
 
 
-def grip_width(a, hand, angle_deg, span=GRIP_SPAN_PX, step=GRIP_STEP_PX):
+def grip_width(a, hand, angle_deg, span=None, step=None, scale=1.0):
     """Median full-width-at-half-maximum of the alpha cross-section over the grip span, or None.
 
     Full width at half maximum rather than an occupancy count, for a reason rather than by preference: a soft edge has
@@ -393,7 +413,12 @@ def grip_width(a, hand, angle_deg, span=GRIP_SPAN_PX, step=GRIP_STEP_PX):
     """
     if hand is None or angle_deg is None:
         return None
-    pr = [w for s, w in head_box.grip_profile_alpha(a, hand, float(angle_deg), lo=0, hi=span, step=step)
+    span = grip_span(scale) if span is None else span
+    step = grip_step(scale) if step is None else step
+    # the station walk is integer pixels by construction, so the scale is applied and then rounded once, here, rather
+    # than inside the profile: a fractional step would make the station grid depend on the pose
+    pr = [w for s, w in head_box.grip_profile_alpha(a, hand, float(angle_deg), lo=0,
+                                                    hi=int(round(span)), step=max(1, int(round(step))))
           if w is not None]
     return float(np.median(pr)) if pr else None
 
@@ -627,7 +652,10 @@ def run(family, anim, path=None):
     # the master sets the window size for the whole row: one radius, measured on the master's own
     # head, so a frame is never judged through a window that changed size with its pose
     row_radius = None
-    m0, info0 = _head(frames[0], prefer=prefer, anim=anim)
+    # the row's own scale, from its provenance, so every scale-dependent threshold inside the head and haft measures is
+    # a length of the drawing rather than a length of the page
+    row_scale = float(((prov or {}).get("transform") or {}).get("scale") or 1.0)
+    m0, info0 = _head(frames[0], prefer=prefer, anim=anim, scale=row_scale)
     row_radius = None
     master_centre = None
     if m0 is not None:
@@ -651,7 +679,7 @@ def run(family, anim, path=None):
                 c = head_box.find(a, prefer=prefer, anim=anim, radius=row_radius)["head_centre"]
                 m, info = _head(a, prefer=prefer, anim=anim, radius=row_radius, centre=c)
             else:
-                m, info = _head(a, prefer=prefer, anim=anim, radius=row_radius)
+                m, info = _head(a, prefer=prefer, anim=anim, radius=row_radius, scale=row_scale)
         heads.append(m)
         infos.append(info)
         if m is None:
@@ -873,7 +901,7 @@ def run(family, anim, path=None):
     for row in out["per_frame"]:
         i = int(row["frame"]) - 1
         pf = pf_prov[i] if i < len(pf_prov) else {}
-        gw = grip_width(frames[i], pf.get("hand"), pf.get("blade_angle_deg"))
+        gw = grip_width(frames[i], pf.get("hand"), pf.get("blade_angle_deg"), scale=row_scale)
         row["grip_width"] = None if gw is None else round(gw, 2)
         row["grip_station"] = [pf.get("hand"), pf.get("blade_angle_deg")]
     gws = [r["grip_width"] for r in out["per_frame"] if r.get("grip_width")]
@@ -900,7 +928,7 @@ def run(family, anim, path=None):
         # the grip against the shaft below it, and on a vine-wrapped haft those are not the same width. The carry the
         # row was composed with is in its own provenance, so the reference is read in the same frame as the row.
         scarry = float(tr.get("sprite_carry_deg") or 0.0)
-        sw = grip_width(sa, tuple(sgrip), scarry)
+        sw = grip_width(sa, tuple(sgrip), scarry, scale=1.0)  # the sprite is measured at its own 1:1
         if sw is None:
             grip_ref["note"] = "the sprite's grip profile came back empty, so there is no expected width"
         else:

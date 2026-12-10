@@ -820,3 +820,59 @@ window covers the same length of weapon on the sprite and on the row.
 Still open, and it is a declaration rather than a measurement: the span itself. On this master the shaft above the declared
 grip is short and the winged collar starts 12 to 16 px up, so a 36 px window is not the grip on this family. The span has
 to be declared per family, and until it is, the measure's number is a width of something rather than the width of the grip.
+
+## The scale-dependent thresholds: corrected, and the re-run list
+
+The pixel-length sweep found four thresholds written as lengths of the page where they are lengths of the drawing.
+They are corrected here, and the correction was re-run against every row whose verdict reads them.
+
+| where | was | now |
+| --- | --- | --- |
+| `weapon_gate.GRIP_SPAN_PX` / `GRIP_STEP_PX` | 36 / 4, a row-pixel number measured off shadow_blade at 0.74519:1 | `GRIP_SPAN_MASTER_PX 48` / `GRIP_STEP_MASTER_PX 5.37`, times the row's own scale |
+| `head_box.HAFT_HALF_MAX` | 16, flat | master px, times the row's own scale (`haft_half_max(scale)`) |
+| `head_box.HAFT_MIN_PX` | 150, flat, and a pixel COUNT | master px², times scale squared (`haft_min_px(scale)`) |
+| `finish_gate.MIN_MASK_PX` | 200, flat, and a pixel COUNT | master px², times scale squared (`min_mask_px(scale)`) |
+| `haft_probe.THIN_HALF` / `MIN_SPAN` / `BAND` / `MIN_INLIERS` | flat | scaled, and the probe is marked `superseded_by: grip_profile_alpha, haft_measure.width` |
+
+The span is the case that shows why the unit matters: 36 row px on shadow_blade is 48 px of the drawing, and on
+void_spear at 1.41509:1 the same 36 row px is 25.4 px of the drawing, which walks into the winged collar and reads the
+collar's width as the haft's. At each family's own scale the window is the same physical length:
+
+| family | scale | span | step | haft_half_max | haft_min_area |
+| --- | --- | --- | --- | --- | --- |
+| shadow_blade t3 | 0.74519 | 35.77 px | 4.00 px | 11.9 px | 83 px² |
+| doom_axe | 0.91463 | 43.90 px | 4.91 px | 14.6 px | 125 px² |
+| void_spear | 1.41509 | 67.92 px | 7.60 px | 22.6 px | 300 px² |
+
+shadow_blade reproduces its old 36 / 4 to within the rounding of the master's own numbers, so the family the constant was
+chosen on is undisturbed by the correction. That is the first direction of the proof.
+
+### The re-run list, and what changed
+
+Each row was run twice on the same sheet: once with the correction in the tree, once with it stashed, and the two JSON
+outputs were compared field by field, not by eye.
+
+| row | verdict before | verdict after | fails before / after | haft_thickness before → after |
+| --- | --- | --- | --- | --- |
+| shadow_blade t3 ATTACK_1 (`t3/rows/row_ATTACK_1.png`) | fail (f3 haft 0.62) | fail (f3 haft 0.62) | 1 / 1 | 16.1, 10.0, 18.4, 16.1 → identical |
+| doom_axe ATTACK_1 (`rows/row_ATTACK_1.png`) | fail (9 fails) | fail (9 fails) | 9 / 9 | 16.1, 12.2, 16.1, 17.0 → identical |
+| void_spear ATTACK_1 (`rows/row_ATTACK_1.png`) | incomplete (blade_length unmeasured) | incomplete | 0 / 0 | 10.2, 10.8, 10.0 → identical |
+
+No verdict changed, and no per-frame number changed, on any row re-run. The correction is live (the rows carry
+`transform.scale` and the gate reads it) and it is inert on these three rows, because no structure on them has a
+distance-transform half-width above the old flat 16 px floor, so nothing was being excluded that the old threshold was
+wrongly excluding on these particular drawings. It remains a correction and not a tuning: it changes what the threshold
+MEANS, and it will bite on the first family drawn coarser than shadow_blade, which is the case it was written for.
+
+### The finding that came out of proving it: `head_box.haft` under-reads a bar of known width
+
+`NERO/tools/haft_scale_test.py` draws a haft of known width and asks the instrument for its width. On a 38 px bar at 1:1
+it returns **15.86 px**, 0.42 of the truth; on the same bar drawn at 1.41509:1 (53.8 px on the page) it returns 23.48 px.
+Both readings are unchanged by the threshold correction, which is how the test failed: the direction that was supposed to
+show the old threshold losing the haft did not fail, because the threshold is not what limits this instrument.
+
+So `head_box.haft`'s width is not a width. The haft thickness verdict that reads it is already withdrawn for the
+cell-dependence cause, and this is a second, independent reason not to bring it back: the number it reports is not the
+haft's width even on a bar where the width is known exactly. The replacement measure (`haft_measure.width`, proved both
+ways on the same 38 px bar reading 37.77 to 38.53 px across five angles) is the one any future verdict reads. The test is
+kept and its failing direction is kept as the record of how this was found, rather than deleted once it had served.

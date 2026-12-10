@@ -27,10 +27,19 @@ import numpy as np
 from PIL import Image, ImageFilter
 import imgload
 
-THIN_HALF = 12          # px: half-thickness of a haft; erosion by this removes it and keeps the head
-BAND = 3                # px: the width of the band the haft's pixels are counted in
-MIN_SPAN = 120          # px: shorter than this is not a haft
-MIN_INLIERS = 60        # px: fewer than this along the span is not a straight run
+# IN THE UNITS OF THE IMAGE HANDED IN, and the caller passes the scale that image was drawn at. These are lengths of
+# the DRAWING, not of the page: 12 px of half-thickness on a row drawn at 1.41509:1 is 17 px on the page, and a 12 px
+# erosion on that row erodes the haft to nothing and reports the blade as the longest thin run. See MASTER_METHOD.md,
+# "A length in pixels is only a length of the drawing if it is in the drawing's own units".
+#
+# SUPERSEDED FOR ROW MEASUREMENT. source_state: superseded, superseded_by: head_box.grip_profile_alpha and
+# haft_measure.width, which measure across the grip axis at the row's own declared angle instead of selecting a
+# component by a thickness threshold. This probe's number for doom_axe is a record of what was measured then, and it is
+# kept because the record is evidence; it is not the instrument any current verdict reads.
+THIN_HALF = 12          # px at 1:1: half-thickness of a haft; erosion by this removes it and keeps the head
+BAND = 3                # px at 1:1: the width of the band the haft's pixels are counted in
+MIN_SPAN = 120          # px at 1:1: shorter than this is not a haft
+MIN_INLIERS = 60        # px at 1:1: fewer than this along the span is not a straight run
 
 
 class Refuse(Exception):
@@ -48,7 +57,8 @@ def figure(arr):
     return (rgb.min(axis=2) < 245)
 
 
-def thin_pixels(mask, half=THIN_HALF):
+def thin_pixels(mask, half=None, scale=1.0):
+    half = max(2, int(round(THIN_HALF * float(scale)))) if half is None else half
     img = Image.fromarray((mask * 255).astype(np.uint8), mode="L")
     eroded = img.filter(ImageFilter.MinFilter(2 * half + 1))
     kept = np.array(eroded) > 127
@@ -59,25 +69,32 @@ def thin_pixels(mask, half=THIN_HALF):
     return xs.astype(np.float64), ys.astype(np.float64)
 
 
-def haft_length(arr):
-    """(length px, angle deg, ends) for the longest straight thin run in one frame."""
+def haft_length(arr, scale=1.0):
+    """(length px, angle deg, ends) for the longest straight thin run in one frame.
+
+    scale is the scale the image was drawn at, so the thresholds are lengths of the drawing; the inlier floor is an
+    area count and floors as scale squared.
+    """
+    s2 = float(scale) * float(scale)
+    min_span, min_inl = MIN_SPAN * float(scale), max(12.0, MIN_INLIERS * s2)
+    band = max(1.0, BAND * float(scale))
     mask = figure(arr)
-    xs, ys = thin_pixels(mask)
+    xs, ys = thin_pixels(mask, scale=scale)
     best = None
     for deg in range(0, 180, 1):
         th = math.radians(deg)
         ux, uy = math.cos(th), math.sin(th)
         s = xs * ux + ys * uy
         p = -xs * uy + ys * ux
-        bins = np.floor(p / BAND).astype(np.int64)
+        bins = np.floor(p / band).astype(np.int64)
         counts = np.bincount(bins - bins.min())
         k = int(counts.argmax())
         sel = bins - bins.min() == k
         n = int(sel.sum())
-        if n < MIN_INLIERS:
+        if n < min_inl:
             continue
         span = float(s[sel].max() - s[sel].min())
-        if span < MIN_SPAN:
+        if span < min_span:
             continue
         score = (n, span)
         if best is None or score > best[0]:

@@ -72,7 +72,13 @@ GOLD_SAT, GOLD_VAL = 0.35, 0.35
 VIOLET_SAT, VIOLET_VAL = 0.20, 0.20
 WHITE_VAL, WHITE_SAT = 0.85, 0.18
 LIT_VAL = 0.12
-MIN_MASK_PX = 200          # under this the mask is not a weapon, it is a fragment
+# A PIXEL COUNT IS AN AREA, SO IT SCALES WITH THE SQUARE OF THE ROW'S SCALE. Stated in master px^2 and multiplied by the
+# scale squared at the point of use; a caller with no scale gets the 1:1 floor.
+MIN_MASK_PX = 200          # master px^2: under this the mask is not a weapon, it is a fragment
+
+
+def min_mask_px(scale=1.0):
+    return MIN_MASK_PX * float(scale) ** 2
 # A weapon that is 0.3 to 1.9 percent of the figure is not a whole weapon: on the soul_reaper canonical
 # row the finder returns 1639 px against a 629202 px figure on frame 1 and refuses on four of six cells.
 # A mask that small is a fragment, and a region built on it measures a fragment. Below this share the
@@ -91,7 +97,7 @@ def _load(path):
     return B.load_rgba(path)
 
 
-def _mask(path, family):
+def _mask(path, family, scale=1.0):
     """(mask, why) of the weapon on one image. why is None when the mask was built."""
     try:
         import hand_locator as HL
@@ -106,16 +112,16 @@ def _mask(path, family):
     if W.shape[:2] != a.shape[:2]:
         return None, (f"the finder returned a mask on {W.shape[1]}x{W.shape[0]} for a "
                       f"{a.shape[1]}x{a.shape[0]} frame")
-    if int(W.sum()) < MIN_MASK_PX:
-        return None, f"the mask is {int(W.sum())} px, under the {MIN_MASK_PX} px floor"
+    if int(W.sum()) < min_mask_px(scale):
+        return None, f"the mask is {int(W.sum())} px, under the {min_mask_px(scale):.0f} px floor at scale {scale}"
     return W, None
 
 
-def _numbers(h, sat, val, region, fig):
+def _numbers(h, sat, val, region, fig, scale=1.0):
     """The finish numbers inside one region, and the shape numbers only where the region is a mask."""
     lit = region & (val > LIT_VAL)
     n = int(lit.sum())
-    if n < MIN_MASK_PX:
+    if n < min_mask_px(scale):
         return None
     gold = lit & (h >= HUE_GOLD[0]) & (h <= HUE_GOLD[1]) & (sat > GOLD_SAT) & (val > GOLD_VAL)
     violet = lit & (h >= HUE_VIOLET[0]) & (h <= HUE_VIOLET[1]) & (sat > VIOLET_SAT) & (val > VIOLET_VAL)
