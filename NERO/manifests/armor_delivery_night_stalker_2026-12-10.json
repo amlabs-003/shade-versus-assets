@@ -1,0 +1,75 @@
+{
+ "id": "armor_delivery_night_stalker_2026-12-10",
+ "family": "night_stalker",
+ "what": "the three tier showcase sprites, drawn from the stamped armour tier prompts and fitted to the figure grid",
+ "drawn_at": "2026-12-10T03:24:00+02:00",
+ "prompt_stamps": {
+  "t1": "ead556d4038b",
+  "t2": "26aa8c225d56",
+  "t3": "cf6b5da4d193"
+ },
+ "prompt_stamp_source": "reported by main at 03:10:20; the prompt files carry no stamp line inside them",
+ "fit_tool": "NERO/tools/prep_armor_tier.py",
+ "gate": "main's ruling at 03:22: the gate measures upward, tier 2 to tier 3; tier 1 is a floor, not a ceiling; the envelope is reported as the clipping check; the six percent bar applies to the shoulder line",
+ "tiers": [
+  {
+   "tier": 1,
+   "delivered": "NERO/armor/night_stalker/t1/armor_night_stalker_t1_showcase_front_v01.png",
+   "body_height_px": 805,
+   "shoulder_line_px": 296,
+   "envelope_px": 805,
+   "ink_box_width_px": 333,
+   "margins_px": {
+    "left": 346,
+    "top": 164,
+    "right": 345,
+    "bottom": 55
+   },
+   "sha256_16": "0ae630020375990a"
+  },
+  {
+   "tier": 2,
+   "delivered": "NERO/armor/night_stalker/t2/armor_night_stalker_t2_showcase_front_v01.png",
+   "body_height_px": 805,
+   "shoulder_line_px": 298,
+   "envelope_px": 807,
+   "ink_box_width_px": 351,
+   "margins_px": {
+    "left": 338,
+    "top": 162,
+    "right": 335,
+    "bottom": 55
+   },
+   "sha256_16": "5958e1aa35d0715a"
+  },
+  {
+   "tier": 3,
+   "delivered": "NERO/armor/night_stalker/t3/armor_night_stalker_t3_showcase_front_v01.png",
+   "body_height_px": 807,
+   "shoulder_line_px": 288,
+   "envelope_px": 807,
+   "ink_box_width_px": 434,
+   "margins_px": {
+    "left": 295,
+    "top": 162,
+    "right": 295,
+    "bottom": 55
+   },
+   "sha256_16": "2480fbd07731a66e"
+  }
+ ],
+ "width_gate": {
+  "t2_to_t3_pct": 23.65,
+  "t3_at_least_t2": true,
+  "driver": "the long torn scarf and the torn cloth skirt reach out on the viewer's right; the shoulder line does not move (296, 298, 288), so the growth is cloth, not body"
+ },
+ "shoulder_line_pct": {
+  "t1_to_t2": 0.68,
+  "t2_to_t3": -3.36
+ },
+ "read_charitably": [
+  "the hands: the identity lock says black plated gauntlets with the fingers segmented in plate, and this family's own text says wrapped forearms and hands and, from tier 2, hands wrapped with claw-like fingertips. The draws went with wrapped clawed hands and the fingers read as wrapped leather with small plates, not as plated segments. The two sentences are both in every night_stalker prompt and they cannot both hold; that is a wording conflict to settle, not a drawing fault",
+  "the collar: the identity lock's high dark collar with a red lining on the left and a violet lining on the right reads weakly because this family wears a wrapped collar and scarf over it"
+ ],
+ "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his"
+}

@@ -1,0 +1,28 @@
+{
+ "family": "night_stalker",
+ "raw": "/downloads/ns_t3_v01.png",
+ "delivered": "NERO/armor/night_stalker/t3/armor_night_stalker_t3_showcase_front_v01.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "body_height_px": 807,
+ "body_top": 162,
+ "body_bottom": 968,
+ "shoulder_line_px": 288,
+ "plate_spread_px": 288,
+ "envelope_px": 807,
+ "ink_box_width_px": 434,
+ "ink_box_height_px": 807,
+ "margins_px": {
+  "left": 295,
+  "top": 162,
+  "right": 295,
+  "bottom": 55
+ },
+ "scale": 0.66895,
+ "convention_scale": 0.66895,
+ "fit_note": "body height set to the convention",
+ "prompt_stamp": "cf6b5da4d193",
+ "sha256_16": "2480fbd07731a66e"
+}
