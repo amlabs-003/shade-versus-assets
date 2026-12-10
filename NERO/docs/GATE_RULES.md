@@ -1394,12 +1394,24 @@ the largest share of the five families (void_spear 2.78, soul_reaper 2.73, doom_
 the same 6.19 percent in two different cell sizes, 320x832 and 832x832, so it tracks the sprite's edge and not the cell.
 That is why one family carried the whole error and the other four did not.
 
-At a common threshold, DEATH reads 0.9478 against its ceiling of 0.9470 and IDLE 0.9627 against 0.9612, and every family
-sits within 0.0014 of its own ceiling. The sweep over all 78 rows reads 78 pass with the gap between -0.0001 and +0.0029.
+With the row read at ALPHA_INK, DEATH read 0.9483 against its ceiling of 0.9470 and IDLE 0.9638 against 0.9612, every
+family sat within 0.0014 of its own ceiling, and the sweep over all 78 rows read 78 pass with the gap between -0.0001
+and +0.0029.
 
-The measure still fails what it must, on the same row: the wrong hand's carry reads 0.0508, a grip 3 px off reads
-0.7978, a scale 1 percent off reads 0.9284, against a correct row at 0.9638 and a ceiling of 0.9612.
+Then the same defect was found one layer down, by the foundation lane: the rebuild still returned its mask at alpha > 0,
+so it was the one side of both comparisons still read at a looser threshold than the other two. It now returns at
+ALPHA_INK, and the ceilings were re-derived from it rather than carried over, because the ceiling is that rebuild
+compared with the composer's render. All 78 ceilings moved, by -0.0015 to +0.0237. At a common threshold on all three
+sides the sweep reads 78 pass with the gap between -0.0010 and +0.0004, every family sits within a thousandth of its own
+ceiling, and no row changed from pass to fail.
+
+The measure still fails what it must, on the row that was failing and on a green one. shadow_blade DEATH: correct row
+0.9544 against a ceiling of 0.9549; the wrong hand's carry 0.0420, a grip 3 px off 0.7953, a scale 1 percent off 0.9432.
+doom_axe IDLE: correct 0.9619; the same three read 0.0613, 0.8844 and 0.9101. Its floor, stated rather than smoothed: a
+0.5 percent scale error on shadow_blade DEATH reads 0.9579, above that row's correct 0.9544 and inside its margin, so a
+half percent of scale is below this measure's resolution on a soft edge.
 
 The rule this adds to the ones above it: a comparison that reads its two sides under different definitions is measuring
 its own asymmetry. Ink means alpha >= ALPHA_INK on every side of every comparison, or the number is not about the
-drawing.
+drawing. And a ceiling built out of one side of a comparison is re-derived whenever that side changes: keeping the old
+ceiling against a new rebuild would be a second asymmetry wearing the first one's fix.

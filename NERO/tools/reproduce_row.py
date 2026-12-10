@@ -29,18 +29,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ALPHA_INK = 24          # the composer's own component threshold: component_at() grows the seed at alpha >= 24
 # THE BAND COMES FROM THE INSTRUMENT, NOT FROM THE ROWS. reproduction_ceiling.py renders a row the way the composer does
 # and reads it back with this measure's own inverse map, both from the same declaration, so the only difference is the two
-# resamplers. Across the five family scales and seven angles the ceiling is 0.9638 (twin_fangs' 0.39062 at -30 degrees) to
-# 0.9851. A band of 0.955 sits 0.9 points under the worst ceiling and above the smallest perturbation this measure cannot
-# separate anyway (scale off by 0.5 percent reads 0.9526). Below it the measure sees: the wrong hand's carry (0.14), carry
-# 90 (0.03), angle off by 2 degrees (0.78) or 5 (0.62), grip off by 3 px (0.82 to 0.89), scale off by 1 percent (0.93).
-# THE BAND IS PER ROW, AGAINST THAT ROW'S OWN CEILING. A single tree-wide band was wrong: the ceiling runs from 0.911
-# (soul_reaper) to 0.959 (doom_axe) because the resampling fringe costs more on a long thin blade in a big cell. A row
-# passes when it is within MARGIN of its own ceiling, where the ceiling is the same row rebuilt the way the composer builds
-# one - same declaration, same cell, same angles - so the only difference between the two numbers is the two resamplers.
-# MARGIN comes from the spread of that gap across the families that sit at their ceiling: -0.0005 to +0.0020 over 65 rows.
-# 0.005 is five times the worst of them, so the worst good row uses a fifth of the allowance and shadow_blade's -0.0282
-# sits nearly six times outside it. A band that fails what is wrong and passes what is right with room on both sides.
-MARGIN = 0.005          # the composer's own component threshold: component_at() grows the seed at alpha >= 24
+# resamplers. Across the five family scales and seven angles the ceiling is 0.9647 (twin_fangs' 0.39062 at -30 degrees) to
+# 0.9940.
+# THE BAND IS PER ROW, AGAINST THAT ROW'S OWN CEILING. A single tree-wide band was wrong: the per-row ceiling runs from
+# 0.9162 (soul_reaper) to 0.9859 (shadow_blade) because the resampling fringe costs more on a long thin blade in a big
+# cell. A row passes when it is within MARGIN of its own ceiling, where the ceiling is the same row rebuilt the way the
+# composer builds one - same declaration, same cell, same angles - so the only difference between the two numbers is the
+# two resamplers. MARGIN comes from the spread of that gap across all 78 rows: -0.0010 to +0.0004. 0.005 is five times the
+# worst of them, so the worst good row uses a fifth of the allowance; before ink was read at ALPHA_INK on all three sides
+# of the comparison, shadow_blade sat 0.0282 under its ceiling, nearly six times outside it.
+# WHAT THE MEASURE CAN SEE, measured on this tree on shadow_blade DEATH, whose correct row reads 0.9544: the wrong hand's
+# carry 0.0420, carry 90 0.0321, angle off by 2 degrees 0.6134 or by 5 0.3423, grip off by 3 px 0.7953 (0.8844 on
+# doom_axe IDLE), scale off by 1 percent 0.9432 (0.9101 there). Its floor is half a percent of scale: 0.9579 on that row,
+# which clears the ceiling by 0.0030 and passes. That is the resolution of a pixel-overlap measure on a soft edge, and it
+# is written down rather than smoothed: this measure does not catch a 0.5 percent scale error on shadow_blade.
+MARGIN = 0.005          # five thousandths of IoU off a row's own ceiling, five times the worst good row's gap
 
 
 def component_at(sp, grip, thr=ALPHA_INK):
@@ -87,7 +90,13 @@ def rebuild(srcA, grip, scale, angle_deg, hand, CW, CH, map_variant="fixed"):
     fx = np.clip(px - x0, 0, 1); fy = np.clip(py - y0, 0, 1)
     out = (srcA[y0, x0] * (1 - fx) * (1 - fy) + srcA[y0, x0 + 1] * fx * (1 - fy) +
            srcA[y0 + 1, x0] * (1 - fx) * fy + srcA[y0 + 1, x0 + 1] * fx * fy) * ok
-    return out > 0
+    # THE REBUILD'S INK IS READ AT THE SAME THRESHOLD AS THE ROW AND THE CEILING. It used to be returned at alpha > 0,
+    # which made it the one side of both comparisons still read at a looser threshold than the others: the row's mask and
+    # the composer's render were both read at ALPHA_INK. Ink means alpha >= ALPHA_INK on every side of every comparison,
+    # which is also the composer's own component threshold, and the rule is worth nothing if the code disagrees with it.
+    # This is a threshold on the mask, not a change to the method: the forward map above is untouched, and the ceiling is
+    # re-derived from it rather than carried over, because the ceiling is built from this rebuild.
+    return out >= ALPHA_INK
 
 
 def check_row(png, side_path, perturb=None, map_variant="fixed"):
@@ -137,7 +146,7 @@ def check_row(png, side_path, perturb=None, map_variant="fixed"):
         u = (r | d).sum()
         ious.append(float((r & d).sum() / u) if u else 0.0)
         # the same frame, rebuilt the way the composer builds one, read back by this measure: the row's own ceiling
-        truth = composer_render(srcA, grip, ang, sc, h, CW, CH) >= 24
+        truth = composer_render(srcA, grip, ang, sc, h, CW, CH) >= ALPHA_INK
         u2 = (truth | r).sum()
         ceils.append(float((truth & r).sum() / u2) if u2 else 0.0)
         if r.sum() and d.sum():

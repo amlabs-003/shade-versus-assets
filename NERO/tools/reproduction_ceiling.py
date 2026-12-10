@@ -24,7 +24,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "NERO/tools"))
-from reproduce_row import component_at, rebuild  # noqa: E402
+from reproduce_row import ALPHA_INK, component_at, rebuild  # noqa: E402
 
 
 def composer_render(srcA, grip, angle_deg, scale, hand, CW, CH):
@@ -57,7 +57,7 @@ def main():
         row = []
         for ang in angles:
             hand = (CW / 2.0, CH / 2.0)
-            truth = composer_render(srcA, grip, ang, sc, hand, CW, CH) >= 24
+            truth = composer_render(srcA, grip, ang, sc, hand, CW, CH) >= ALPHA_INK
             recon = rebuild(srcA, grip, sc, ang, hand, CW, CH)
             u = (truth | recon).sum()
             iou = float((truth & recon).sum() / u) if u else 0.0
