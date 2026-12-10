@@ -1182,25 +1182,75 @@ twin_fangs composes at 0.39, the smallest scale in the tree, and its floor is 1.
 the measure gated on, and wider than every one of the three readings it used to fail. The family whose rows were red was
 the family whose instrument was noisiest, and the band was never a property of the drawing at all.
 
-### The reconstruction attempt, first pass: the sidecar does not yet reproduce its own row
+### The reconstruction: the sidecar does reproduce its own row, and the first pass was a reader error
 
-The test that decides whether a reproduction measure is even possible: throw away the delivered PNG and rebuild one frame
-from the sprite and the sidecar alone, with no composer code. Run on twin_fangs IDLE right frame 1, 2026-12-10 07:14:
+The test that decides whether a reproduction measure is possible: throw away the delivered PNG and rebuild a frame from
+the sprite and the sidecar alone, with no composer code in the path. Independent forward map, bilinear sampling, cell
+geometry read from the sidecar.
 
-- the sidecar states the transform: `kind: rotate_about_declared_grip`, `pivot: declared grip`, `scale 0.39062`,
-  `angle_zero: blade straight down`, `positive_angle: blade toward +X`, `sprite_carry_deg 0` for the right hand, the
-  declared grip (517.5, 222) on the sprite, and the destination hand point per frame (95.9, 125.0) in a 512 cell.
-- the connected component under alpha > 0 at the declared grip is 125,707 px; the sidecar says `component_px` 123,172.
-- rebuilding with scale about the grip, rotation by the declared angle about the grip, and the grip placed on the declared
-  hand point gives an alpha IoU of 0.4731 against the delivered cell, with 21,188 px of ink against the delivered 38,104.
-  The blade length in the rebuild is 300 px and the delivered frame measures 299.1, so the size along the blade agrees and
-  the missing ink is not the blade being short.
+twin_fangs IDLE right, twelve frames, cell 256 x 512, sheet 3072 x 512:
 
-So the declaration as recorded does not reconstruct its own output, which is a defect in the declaration and not a limit of
-the measure. Two candidates, neither settled: the component the composer takes is not the component under alpha > 0 at that
-point, and something in the chain from sprite to cell is not recorded (the delivered cell carries roughly 1.8 times the ink
-of one scaled dagger at the declared reach). Until that is settled, no reproduction measure is written, because a measure
-built on a declaration that cannot rebuild its row would go green by reproducing whatever the missing term is.
+| rebuild | mean alpha IoU | worst frame | best frame |
+| --- | --- | --- | --- |
+| declared grip (517.5, 222) | 0.9716 | 0.9697 | 0.9744 |
+| grip rounded to the whole pixel (518, 222) | 0.9795 | 0.9782 | 0.9822 |
+| grip floored (517, 222) | 0.9618 | 0.9590 | 0.9644 |
+
+So the row is reproducible from its declaration to about 0.98, and the half-pixel in the declared grip is worth 0.8 points
+of that: the delivered rows match a whole-pixel grip better than the declared half-pixel one. The composer places at the
+declared float, so either the rows were built with a rounded grip or the affine lands on the whole pixel either way. That
+is recorded as measured and not resolved.
+
+**The first pass of this test reported the opposite, and the error was in the reader.** It sliced columns 0 to 512 of a
+sheet whose cells are 256 wide, measured two adjacent frames as one cell, found two daggers in it, and reported a
+composition defect that did not exist. Every number in it was real and every one described a rectangle twice as wide as
+the cell it claimed. The sidecar held `cell_w: 256` and `cell_h: 512` the whole time.
+
+### The cell rule
+
+Any measure about a cell reads `cell_w` and `cell_h` from the sidecar, asserts that the sheet's width divides by `cell_w`
+and its height divides by `cell_h` with no remainder, asserts that the width divided by `cell_w` equals the declared frame
+count, and prints all four numbers - sheet width, sheet height, cell width, cell height - beside whatever it reports. The
+division check is what would have caught the error at the moment of the mistake instead of three messages later.
+
+### The class all five of tonight's defects belong to
+
+The page axis measured a bar in the wrong frame. The glob searched one of two layouts. The head box anchored to a flame
+lobe instead of a haft. The gate read anim sheets instead of pipeline rows. A reader sliced two cells and called them one.
+
+Not one of those was a bug in the drawing, the composer or the arithmetic. Every one was a tool making an assumption about
+the thing in front of it instead of reading the thing in front of it. So the rule is not "be careful": it is that every
+instrument reads its geometry, its path and its anchor from the artefact, and prints what it read next to what it
+measured.
+
+### The reproduction measure's sensitivity, on a real row
+
+Same independent rebuild, one declared term wrong at a time, twelve frames of twin_fangs IDLE right:
+
+| what is wrong | mean alpha IoU |
+| --- | --- |
+| nothing (its own row) | 0.9716 |
+| carry 180 (the other hand's carry) | 0.1427 |
+| carry 90 | 0.0311 |
+| angle off by 5 degrees | 0.6154 |
+| angle off by 2 degrees | 0.7822 |
+| grip off by 3 px in y | 0.8884 |
+| grip off by 1 px in x | 0.9155 |
+| angle off by 0.5 degrees | 0.9120 |
+| grip off by 3 px in x | 0.8227 |
+| scale off by 1 percent | 0.9316 |
+| scale off by 0.5 percent | 0.9526 |
+
+The wrong hand's carry fails hard, which is the defect the per-hand model exists to prevent and the one a future edit is
+most likely to reintroduce. The smallest perturbation tested - half a degree, one pixel, half a percent - reads 0.91 to
+0.95, and the row against its own declaration reads 0.97. A band anywhere between 0.955 and 0.968 separates every case in
+this table with margin on both sides. The band is not set yet: it gets set from the distribution over all 78 rows, not
+from this one row, and the value that goes in will be the lowest row's reading minus a margin rather than a number chosen
+because it looks comfortable.
+
+The composer now writes `rotation_sign: 1` and the forward map into every sidecar it produces, so a reader does not have
+to run the transform twice to find out which way it turns. Sidecars already in the tree do not carry it; that field
+arrives with the next rebuild rather than by re-composing 78 rows to add a key.
 
 ### The three twin_fangs failures, as they were read before the floor was proved
 

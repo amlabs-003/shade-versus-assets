@@ -314,7 +314,15 @@ def main():
                                   pose_offset_deg=args.pose_offset,
                                   reach_px=reach, grip_to_tip_px=round(grip_to_tip, 1),
                                   sprite_carry_deg=carry, angle_zero="blade straight down",
-                                  positive_angle="blade toward +X"),
+                                  positive_angle="blade toward +X",
+                                  # THE SIGN IS A NUMBER, NOT A SENTENCE. "blade toward +X" is executable only by
+                                  # someone who already knows which way the code turns, and a reader who guesses gets
+                                  # an IoU between 0.35 and 0.98 that varies with the frame's own angle instead of a
+                                  # flat 0.979 - a wrong answer that looks like a noisy one. +1 means the forward map
+                                  #   p_out = hand + scale * R * (p_in - grip),  R = [[cos, sin], [-sin, cos]]
+                                  # which sends a blade pointing straight down at angle 0 toward +X at positive angle.
+                                  rotation_sign=1,
+                                  forward_map="p_out = hand + scale * [[cos,sin],[-sin,cos]] * (p_in - grip)"),
                    effects="off: this row is a placement pilot, no smear and no bloom",
                    note=("composed from the master by rotation, scale and translation about the declared grip. No "
                          "generated pixels. The grip is the declaration, not a measurement, and the reach is the "
