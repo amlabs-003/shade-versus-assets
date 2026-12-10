@@ -1,5 +1,27 @@
 # How a family master is drawn
 
+## The one change that would have prevented most of tonight
+
+Every generated line names the sentence it came from and the object it is about, and the build refuses a line
+that names neither. That is the single change, and it is mechanical: a negative says which family and which
+document forbid this, a tier clause says which identity part or which block sentence it changes, a number says
+which instrument measured it and on what, and a prompt says which record owns the fact it is about to state.
+
+Almost every defect of 2026-12-10 is a line that lost that provenance somewhere between a careful document and
+a generated field. The gold negative was a paragraph about the armour turned into a rule about every weapon.
+soul_reaper's tier summaries asked for a violet its own block says the weapon does not have. Three tier lines
+called a part the family already carries a tier delta. A prompt stated a proportion nobody measured and framing
+numbers the fit already owned. A status field meaning "a file exists" was read as a verdict. In each one, the
+correct sentence existed somewhere in the tree and the generated line had no link back to it, so nothing could
+notice the drift.
+
+It would not have caught the `_unmap` bug, which was a measure that agreed with itself and needed a check
+against the drawing instead. That is the other half, and it is already written above: an instrument has to be
+checked at least once against the thing it claims to describe. Provenance stops a rule drifting; a check against
+the object stops a measurement lying. Tonight needed both, and provenance is the one that was missing in eight
+places out of nine.
+
+
 ## A rule written for a reason, then carried past the reason
 
 The same night produced a second shape, and it is the more dangerous one because nothing in it looks wrong.

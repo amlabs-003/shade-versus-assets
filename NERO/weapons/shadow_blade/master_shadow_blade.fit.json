@@ -48,5 +48,16 @@
     295,
     975
   ],
-  "clean_copy": "whitened with master_check --write-clean: four specks under the 200 px second-object floor, 12, 10, 8 and 7 px, all in the finial's shadow at the bottom of the sheet"
+  "clean_copy": "whitened with master_check --write-clean: four specks under the 200 px second-object floor, 12, 10, 8 and 7 px, all in the finial's shadow at the bottom of the sheet",
+  "blade_share": {
+    "axis": "vertical",
+    "weapon_length_px": 975,
+    "blade_length_px": 96,
+    "blade_share_of_height": 0.0985,
+    "brightness_ref": 99.0,
+    "brightness_at_boundary": 69.6,
+    "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+    "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+  },
+  "blade_share_source": "NERO/tools/blade_share.py, run on the master itself; prep_weapon_master.py calls the same function so a re-fit writes it again rather than dropping it"
 }

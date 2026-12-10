@@ -324,5 +324,18 @@ if os.path.exists(prev_path) and os.path.abspath(prev_path) != os.path.abspath(p
                                                                                   for k, v in jump)))
             print(line)
             prov["jump_note"] = line
+# The blade's own extent, measured on the frame this run produced, so a re-fit writes it again instead of
+# dropping it. It lives here rather than in a field a person types: a proportion stated rather than measured is
+# what the tier prompt carried for weeks ("about a quarter of the spear's height", where the spear measures 0.28).
+try:
+    import blade_share
+    m = blade_share.measure(p)
+    if m:
+        prov["blade_share"] = m
+        print("blade_share %.4f (%d of %d px, %s)" % (m["blade_share_of_height"], m["blade_length_px"],
+                                                      m["weapon_length_px"], m["axis"]))
+except Exception as e:      # a measurement that cannot be taken is reported, never invented
+    prov["blade_share"] = dict(error=str(e), caveat="the blade extent was not measured on this run")
+    print("blade_share not measured:", e)
 json.dump(prov, open(p.replace(".png", ".fit.json"), "w"), indent=2)
 print("provenance", p.replace(".png", ".fit.json"))
