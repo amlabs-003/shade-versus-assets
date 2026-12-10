@@ -1,0 +1,90 @@
+{
+ "_what": "Every place a colour, a glow, an emission or a light is fixed outside tier_parts, across the eight families' model fields and the prompts generated from them.",
+ "_rule": "Main's ruling of 2026-12-10: shape is identity, light is the ladder, and tier 1 is unlit in every family. So a light fixed in a model field prints at every tier and the tier line cannot take it away, which is the same bug as the gold sentence in prose.",
+ "_why": "shadow_blade had it in three places at once, which makes it a pattern and not an accident. Three instances of one bug shape tonight: the gold sentence, the light line that printed at every tier, and now this.",
+ "fixed": {
+  "shadow_blade": {
+   "finish": "'glowing red through the blade body' became 'red fissures cracking through the blade body'",
+   "identity_parts": [
+    "'red cross-shaped burst at the guard centre' became 'cross-shaped burst at the guard centre'"
+   ],
+   "tier_parts": "{2: the red fissures glowing through the blade body; the cross-shaped burst at the guard centre burning red}",
+   "tier_line": "tier 1 gained 'the fissures unlit, dark cracks in the steel, and the cross burst a dark cut at the guard centre'",
+   "glow": "unchanged as a field; the light rule now prints 'The weapon carries no light of its own at this tier' at tier 1 because every colour it names arrives with a tier 2 part",
+   "checked": "shadow_blade t1 prompt: the only 'glowing' left in it is inside the negatives line, where a negative has to name what it forbids."
+  },
+  "twin_fangs": {
+   "note": "already on the ladder at tier 2, from the earlier ruling: white-hot core and orange-yellow band, tier 1 matte and unlit"
+  }
+ },
+ "ladder_light_still_fixed": {
+  "void_spear": {
+   "phrases": [
+    "finish: 'filled with glowing red-pink lightning-crack lines'",
+    "finish: 'a glowing pink-red keyhole core at its upper centre'",
+    "identity[1]: 'long diamond-shaped window down the blade centre with glowing red-pink lightning-crack lines'",
+    "identity[3]: 'dark violet openwork filigree collar with a glowing pink-red keyhole core'"
+   ],
+   "class": "ladder light on an identity shape",
+   "proposal": "the window and the keyhole core stay identity as shapes; their glow moves to tier 2. Tier 1 then reads as a dark window and a dark core.",
+   "why_not_done": "this family passed its first tier an hour ago with that glow in its prompt, and moving it changes the checklist its delivered master is judged against. One word from main and it is a five-line edit."
+  },
+  "soul_reaper": {
+   "phrases": [
+    "finish: 'glowing red cores in each'",
+    "identity[5]: 'five spiked star clusters down the haft with glowing red cores'"
+   ],
+   "class": "ladder light on an identity shape",
+   "proposal": "the five clusters stay identity; the glow in their cores moves to tier 2. Its tier 1 line already says matte iron blade, so the tier line and the prose currently disagree."
+  },
+  "war_hammer": {
+   "phrases": [
+    "finish: 'with a red rim light on every edge'",
+    "finish: 'a glowing red-orange panel with one small spike on top'",
+    "identity[2]: 'carved relief centre block over a glowing red-orange panel with one small spike on top'"
+   ],
+   "class": "ladder light on an identity shape",
+   "proposal": "the panel stays identity; its glow and the rim light move to tier 2."
+  },
+  "doom_axe": {
+   "phrases": [
+    "finish: 'its outer convex edge a glowing cream-white-cyan band'",
+    "identity[1]: 'glowing cream-white-cyan band along the whole outer arc'"
+   ],
+   "class": "ladder light on an identity shape",
+   "proposal": "the band stays identity; the glow moves to tier 2. Tier 1 currently reads 'plain iron head, rough ground edge, plain dark haft' against a prose that lights the whole outer arc."
+  },
+  "war_claws": {
+   "phrases": [
+    "finish: 'long angular hexagonal outlines of glowing cyan seam'",
+    "finish: 'both with glowing cyan edges'",
+    "finish: 'four claws of glowing cyan-white crystal'",
+    "identity[1]: 'dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams'",
+    "identity[3]: 'four claws of glowing cyan-white crystal at the fingertips'"
+   ],
+   "class": "ladder light on identity shapes, and the closest call in the set",
+   "proposal": "the seams, the horns and the crystal claws stay identity as shapes; the glow moves to tier 2. The counterargument is that cyan light is what the family is, and the answer to it is that the shapes are what the family is and the light is how it is lit.",
+   "note": "its tier 1 line already says 'four plain curved claws per assembly, strapped leather and iron brace', which is a plain tier 1 against a glowing prose."
+  },
+  "twinblade": {
+   "phrases": [
+    "glow field: 'a small blue light in the centre of each star head'",
+    "identity[0]: 'two black crescent kama blades with a bright blue-white inner edge'"
+   ],
+   "class": "split: the edge colour is identity, the star-head light is the ladder",
+   "proposal": "the blue-white inner edge stays, because the two-tone blade is what the family is and its tier 1 line already says 'thin blue-white edge lines' as a colour; the small blue light in each star head moves to tier 2."
+  }
+ },
+ "identity_colours_left_alone": {
+  "note": "Colours that are the family's palette rather than its light, and which no tier line takes away. These are identity and stay in the prose at every tier.",
+  "shadow_blade": "charcoal-violet steel and violet-grey guard highlights, black fuller",
+  "twin_fangs": "gold filigree handle, gold boss, blue cabochon, blue enamel",
+  "void_spear": "pale lavender-pink blade, dark violet collar, mauve haft, purple lotus blooms",
+  "soul_reaper": "black blade, crimson ribbons, dark haft",
+  "war_hammer": "dark plum-charcoal head, crimson cord wrap, dark diamond lattice",
+  "doom_axe": "deep blue crescent, pale blue scrollwork, dark blue-black shaft",
+  "war_claws": "dark navy-black plate, cobalt-blue scale texture",
+  "twinblade": "black blades, lilac cord grip, blue tassels"
+ },
+ "pattern": "Six of the eight families fix a light outside tier_parts, and every one of them has a tier 1 line that is already plain and matte. So the tier line and the prose have been contradicting each other in six families at once, and the tier line lost each time, because the prose is longer and the model follows the longer sentence."
+}

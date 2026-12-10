@@ -37,14 +37,13 @@ FAMILIES = {
         connector=None,
         glow="red",
         grip="one hand on the long slender hilt rod, the free hand balances and defends",
-        finish=("charcoal-violet and black steel with a black central fuller and glowing red through the blade "
-                "body, a broad shield-shaped openwork guard with side wings in black with violet-grey "
+        finish=("charcoal-violet and black steel with a black central fuller and red fissures cracking through "
+                "the blade body, a broad shield-shaped openwork guard with side wings in black with violet-grey "
                 "highlights, pierced by openwork voids of irregular size and shape, carrying on its hilt "
                 "side two long horns sweeping along the hilt rod and curving inward over it, with a dense crest "
                 "of shorter curved spikes between them, "
                 "those spikes of clearly varying length, unevenly spaced, larger ones with smaller ones "
-                "between them, never a row of similar spikes and never a mirror-identical pair of crests, a red "
-                "cross-shaped burst at the guard centre, a long slender "
+                "between them, never a row of similar spikes and never a mirror-identical pair of crests, a cross-shaped burst at the guard centre, a long slender "
                 "near-black textured hilt rod set in the guard on the side away from the blade and passing "
                 "between the two horns, about a quarter of the sword's length, ending in a small spiked finial, and a "
                 "straight blade with no teeth narrowing to a point at its end away from the guard, the fuller "
@@ -55,11 +54,16 @@ FAMILIES = {
             'broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape',
             'two long horns sweeping along the hilt rod and curving inward over it',
             'crest of shorter curved spikes between the horns, uneven in length and spacing',
-            'red cross-shaped burst at the guard centre',
+            'cross-shaped burst at the guard centre',
             "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
             'straight black blade with no teeth, narrowing to a point',
             'small diamond where the fuller ends near the point',
         ],
+        # Tier 1 is unlit in every family: shape is identity, light is the ladder. The burst is identity as a
+        # shape and its red is the ladder, the same move the fangs' white-hot core made. Main's ruling of
+        # 2026-12-10, because shadow_blade was drawing a lit tier 1 while the fangs drew an unlit one.
+        tier_parts={2: ["the red fissures glowing through the blade body",
+                        "the cross-shaped burst at the guard centre burning red"]},
         negatives=[GOLD_VEIN, "violet, purple or teal light", "a second glow colour besides red",
                    "an even row of similar spikes on the crown", "a mirror-identical pair of crests",
                    "a crown with a fixed small number of identical spikes"],

@@ -301,7 +301,7 @@ WEAPONS = [
         },
         "effects": ["shadow_blade_trail", "shadow_blade_charge", "shadow_blade_impact", "shadow_blade_block", "shadow_blade_special_burst"],
         "tiers": {
-            1: {"summary": "simple forged construction, matte dark steel, plain iron fittings", "grip_anchor_px": [300, 760]},
+            1: {"summary": "simple forged construction, matte dark steel, plain iron fittings, the fissures unlit, dark cracks in the steel, and the cross burst a dark cut at the guard centre", "grip_anchor_px": [300, 760]},
             2: {"summary": "fuller groove, gold fracture lines on the steel, longer crossguard with a ward spike", "grip_anchor_px": [300, 760]},
             3: {"summary": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge", "grip_anchor_px": [300, 760]},
         },
