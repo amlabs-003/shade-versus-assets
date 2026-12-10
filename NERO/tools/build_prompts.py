@@ -114,7 +114,12 @@ CANVAS_COMPONENT = (
 # down the piece's own form, and the brightest mark never on a seam, a cuff, a rim or a cut.
 READ_EDGE = (
     "READING EDGE: this piece is seen at 171 px tall on screen, so it has to read as armour at that size and not "
-    "only at full resolution. Give it one bright reading edge on the side the light comes from, running down the "
+    "only at full resolution. SEPARATE FROM THE BODYSUIT IN VALUE FIRST: the suit underneath is near-black and so is "
+    "the plate, and a piece that is the same darkness as the body under it is texture, not armour, at any resolution. "
+    "A viewer has to be able to tell an armoured figure from an unarmoured one at that size. Do it either way round: a "
+    "plate clearly lighter than the suit, or a silhouette that stands off the limb so the dark plate is read against "
+    "the ground rather than against the body. Then give it one bright reading edge on the side the light comes from, "
+    "running down the "
     "middle of the piece's own form, and let that edge carry the form's curve. The brightest mark on the piece must "
     "never sit on a seam, a cuff, a strap, a cut edge or the top rim: a bright horizontal line at a cuff or a rim "
     "reads as cloth - a sock, a rolled boot top, a choker - whatever the piece is drawn as. Boots and shins are "

@@ -76,8 +76,17 @@ def read_piece(path, body, scale):
     piece_ink = int(piece_a.sum())
     figure_ink = int(base.sum())
 
+    # VALUE SEPARATION AT SPRITE SIZE. Main's read of the assembled figure: the plates and the bodysuit are both
+    # near-black, so at 171 px the armour is texture rather than armour. This measures it instead of arguing about it:
+    # the piece's own mean luminance at sprite scale against the body's mean luminance under the same pixels.
+    piece_l = luminance(piece_small[..., :3])
+    body_l = luminance(body_small[..., :3])
+    under = over & (piece_small[..., 3] >= ALPHA_FIG)
+    value_delta = float(piece_l[under].mean() - body_l[under].mean()) if under.any() else float("nan")
+
     return {
         "piece": os.path.basename(path),
+        "value_delta_at_sprite": round(value_delta, 1),
         "box_px": box,
         "height_px": height,
         "brightest_row_lum": round(peak_row_lum, 1),
@@ -109,12 +118,13 @@ def main():
 
     print("instrument: sprite_read, figure at %d px (scale %.4f of the %d canvas), body %s"
           % (a.sprite_height, scale, CANVAS, a.body))
-    print("%-26s %-14s %6s %6s %8s %8s  %s"
-          % ("piece", "box", "ownInk", "beyond", "brightRowY", "rimRatio", "flag"))
+    print("%-26s %-14s %6s %6s %8s %8s %7s  %s"
+          % ("piece", "box", "ownInk", "beyond", "brightRowY", "rimRatio", "valueD", "flag"))
     for r in rows:
-        print("%-26s %-14s %6d %6d %8.3f %8.3f  %s"
+        print("%-26s %-14s %6d %6d %8.3f %8.3f %7.1f  %s"
               % (r["piece"], "%d,%d" % (r["box_px"][0], r["box_px"][1]), r["piece_ink_at_sprite_px"],
-                 r["beyond_body_at_sprite_px"], r["brightest_row_rel_y"], r["rim_ratio"], r["flag"]))
+                 r["beyond_body_at_sprite_px"], r["brightest_row_rel_y"], r["rim_ratio"],
+                 r["value_delta_at_sprite"], r["flag"]))
     flagged = [r["piece"] for r in rows if r["flag"]]
     print("flagged %d of %d: %s" % (len(flagged), len(rows), ", ".join(flagged) or "none"))
 

@@ -7,6 +7,7 @@
  "rows": [
   {
    "piece": "boot_far_v01.png",
+   "value_delta_at_sprite": 22.7,
    "box_px": [
     436,
     697,
@@ -26,6 +27,7 @@
   },
   {
    "piece": "boot_near_v01.png",
+   "value_delta_at_sprite": 30.0,
    "box_px": [
     480,
     697,
@@ -44,45 +46,8 @@
    "flag": "BRIGHT-MARK-ON-RIM"
   },
   {
-   "piece": "collar_v01.png",
-   "box_px": [
-    456,
-    215,
-    570,
-    299
-   ],
-   "height_px": 85,
-   "brightest_row_lum": 53.1,
-   "brightest_row_rel_y": 0.274,
-   "brightest_row_abs_y": 238,
-   "rim_ratio": 0.755,
-   "piece_ink_at_sprite_px": 258,
-   "beyond_body_at_sprite_px": 83,
-   "figure_ink_at_sprite_px": 3913,
-   "beyond_body_share": 0.0212,
-   "flag": ""
-  },
-  {
-   "piece": "forearm_guard_far_v01.png",
-   "box_px": [
-    446,
-    403,
-    492,
-    539
-   ],
-   "height_px": 137,
-   "brightest_row_lum": 56.6,
-   "brightest_row_rel_y": 0.257,
-   "brightest_row_abs_y": 438,
-   "rim_ratio": 0.818,
-   "piece_ink_at_sprite_px": 194,
-   "beyond_body_at_sprite_px": 3,
-   "figure_ink_at_sprite_px": 3913,
-   "beyond_body_share": 0.0008,
-   "flag": ""
-  },
-  {
    "piece": "forearm_guard_near_v01.png",
+   "value_delta_at_sprite": 17.0,
    "box_px": [
     537,
     403,
@@ -102,6 +67,7 @@
   },
   {
    "piece": "hair_v01.png",
+   "value_delta_at_sprite": 5.6,
    "box_px": [
     456,
     70,
@@ -121,6 +87,7 @@
   },
   {
    "piece": "head_face_v01.png",
+   "value_delta_at_sprite": 17.6,
    "box_px": [
     439,
     70,
@@ -140,6 +107,7 @@
   },
   {
    "piece": "shin_far_v01.png",
+   "value_delta_at_sprite": 16.1,
    "box_px": [
     444,
     698,
@@ -159,6 +127,7 @@
   },
   {
    "piece": "shin_near_v01.png",
+   "value_delta_at_sprite": 25.2,
    "box_px": [
     500,
     697,
@@ -178,6 +147,7 @@
   },
   {
    "piece": "thigh_far_v01.png",
+   "value_delta_at_sprite": 10.8,
    "box_px": [
     450,
     484,
@@ -197,6 +167,7 @@
   },
   {
    "piece": "thigh_near_v01.png",
+   "value_delta_at_sprite": 17.4,
    "box_px": [
     486,
     483,
@@ -215,26 +186,8 @@
    "flag": ""
   },
   {
-   "piece": "upper_arm_far_v01.png",
-   "box_px": [
-    458,
-    267,
-    503,
-    402
-   ],
-   "height_px": 136,
-   "brightest_row_lum": 63.4,
-   "brightest_row_rel_y": 0.881,
-   "brightest_row_abs_y": 386,
-   "rim_ratio": 0.906,
-   "piece_ink_at_sprite_px": 204,
-   "beyond_body_at_sprite_px": 0,
-   "figure_ink_at_sprite_px": 3913,
-   "beyond_body_share": 0.0,
-   "flag": ""
-  },
-  {
    "piece": "upper_arm_near_v01.png",
+   "value_delta_at_sprite": 11.1,
    "box_px": [
     532,
     267,
@@ -252,22 +205,5 @@
    "beyond_body_share": 0.0266,
    "flag": ""
   }
- ],
- "read_on": "2026-12-11",
- "components": "NERO/armor/shadow_hunter/t1/components",
- "body": "NERO/base/body/nero_body_base_side_v01.png",
- "known_answer": {
-  "what": "the eye verdicts recorded in NERO/docs/REDRAW_LIST_shadow_hunter_t1.md, taken before this instrument existed",
-  "reproduced": [
-   "boot_near and boot_far flagged on the bright row at the top of the shaft, which is the cuff the eye found",
-   "shin_near flagged on the bright row at its top edge, the same defect in a second place",
-   "thigh_near, thigh_far, upper_arm_near and upper_arm_far not flagged, and none of them was called a fail"
-  ],
-  "not_reproduced": [
-   "the first version of this measure, the centroid of the brightest decile, put every piece at 0.40 to 0.59 of its height and separated nothing; it was replaced, not re-toleranced",
-   "shin_far sits at 0.162, just outside the 0.15 band, while its near pair is flagged at 0.113: the band is a screen, not a verdict",
-   "hair and head_face are flagged at 0.084 and 0.034 on a bright row that is real - the lit fringe and the mask top edge - but the fault the eye saw there is a different one"
-  ],
-  "note": "the flag says where a piece puts its bright row, never whether the piece is good"
- }
+ ]
 }

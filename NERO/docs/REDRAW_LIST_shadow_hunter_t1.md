@@ -31,6 +31,39 @@ done for the whole set at once. Nothing here is judged from the full-resolution 
 | `upper_arm_near` | passes | the shoulder-to-elbow plate reads. |
 | `upper_arm_far` | passes | reads, though the plate's lower edge stops mid-arm and leaves a dark gap above the forearm. |
 
+## The family-level requirement, above the bright ridge
+
+At 171 px the armour is almost invisible. The bodysuit is near-black and the plates are near-black, and what actually
+reads on the assembled figure is the hair, the boot cuffs and one pale edge on the arm. A viewer cannot tell an armoured
+character from an unarmoured one at the size the game is played at, and that will be true of tiers two and three for the
+same reason.
+
+So every piece in the family has to **separate from the bodysuit in value at 171 px**. A piece the same darkness as the
+body under it is texture, not armour, and no amount of specular ridge fixes it. Either the plate is clearly lighter than
+the suit, or its silhouette stands off the limb so the dark plate reads against the ground. The pieces that pass
+tonight do the second.
+
+The instrument reports the number rather than the verdict. `sprite_read.py` now prints `value_delta_at_sprite`, the
+piece's mean luminance at sprite scale less the body's under the same pixels:
+
+| piece | value delta at 171 px |
+| --- | --- |
+| boot_near | 30.0 |
+| shin_near | 25.2 |
+| boot_far | 22.7 |
+| head_face | 17.6 |
+| thigh_near | 17.4 |
+| forearm_guard_near | 17.0 |
+| shin_far | 16.1 |
+| upper_arm_near | 11.1 |
+| thigh_far | 10.8 |
+| hair | 5.6 |
+
+No threshold is set from these ten. A band drawn from the rows it judges is not a band, and the eye has not yet
+separated a passing value from a failing one at family level: the pieces that read here are the ones with silhouette,
+not the ones with the highest number. The number is recorded so the first draw can be compared with it, and so a
+family that comes back at a delta of five is caught before fifteen sprites exist.
+
 ## What the family-level read says
 
 The pieces that pass all pass the same way: one bright specular ridge down the middle of a dark plate, and a
