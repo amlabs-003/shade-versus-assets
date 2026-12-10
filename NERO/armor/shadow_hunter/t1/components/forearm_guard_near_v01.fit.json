@@ -1,0 +1,77 @@
+{
+ "schema": "nero.armor_component_fit/v1",
+ "family": "shadow_hunter",
+ "tier": 1,
+ "slot": "forearm_guard_near",
+ "raw": "NERO/raws/armor/shadow_hunter/t1/forearm_guard_near_t1_draw02.png",
+ "delivered": "NERO/armor/shadow_hunter/t1/components/forearm_guard_near_v01.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "matte": {
+  "pass": "matte_sheet.matte, the tree's own rule: edge alpha solved from the blend with the ground and the figure's colour kept at the edge",
+  "feathered_px": 6088,
+  "rim_px": 1697,
+  "pocket_px": 0,
+  "rim_note": "rim_px counts semi-transparent edge pixels brighter than 170 luminance after the matte; a high count is a pale rim left on the piece"
+ },
+ "as_drawn": {
+  "subject_box_px": [
+   407,
+   28,
+   911,
+   1177
+  ],
+  "long_axis_unit": [
+   0.2044,
+   0.9789
+  ],
+  "length_px": 1162.7
+ },
+ "rig": {
+  "bone_span_px": 136.4,
+  "from": "elbow",
+  "to": "wrist",
+  "pivot_a": [
+   556.0,
+   404.0
+  ],
+  "pivot_b": [
+   566.0,
+   540.0
+  ],
+  "proximal_end_chosen": "the end higher in the image",
+  "proximal_end_px": [
+   79.9,
+   12.3
+  ],
+  "off_axis_px": 0.0
+ },
+ "placed": {
+  "scale": 0.11727,
+  "rotation_deg": -7.59,
+  "translation_px": [
+   476,
+   392
+  ]
+ },
+ "placed_box_px": [
+  537,
+  403,
+  584,
+  539
+ ],
+ "margins_px": {
+  "left": 537,
+  "top": 403,
+  "right": 439,
+  "bottom": 484
+ },
+ "touches_edge": false,
+ "margin_ok": true,
+ "alpha": {
+  "figure_px": 4541,
+  "partial_px": 1113
+ }
+}
