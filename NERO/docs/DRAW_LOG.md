@@ -423,3 +423,25 @@ either. The burden was on the defect claim and it is not met.
 **Verdict: no per-row scale is warranted and none is run.** The 1.29x head spread, like the judging pass's 1.7 to 1.9x, is a
 property of the ruler. The family is already one character at one size to within 2.4 per cent on the rows where that can be
 measured. Nothing was written over the committed sheets; the staged scaled copies are discarded.
+
+### The ferrule screen, all 80 frames, 2026-12-10 02:02
+
+Screen: every cell of all thirteen sheets at 466 px per cell (whole cell, 3 per row of tiles, no crop), so the butt end is visible
+in context in each frame, plus one 1:1 confirmation on IDLE f1. The family is 80 frames, not the 87 I quoted earlier: 6 + 8 + 4 + 6
++ 4 + 5 + 3 + 6 + 6 + 8 + 10 + 6 + 8.
+
+**What every frame carries.** A small pale-violet ornate finial at the haft's end: a pointed cap with one or two small curved hooks
+and the vine's thorns, sitting at the base of the violet flame coil. It is violet, it is drawn consistently, and it is the same
+object in all 80 frames. What varies between frames is only how much of it the flame coil covers and the angle it is seen at.
+
+**What the master carries.** Desaturated steel: a banded collar 40 px across, a crown of about a dozen straight radiating spikes 90
+px across, and a 60 px tapering steel spire. Measured and written into `weapon_blocks/void_spear.md` earlier tonight.
+
+**So the list does not narrow.** There is no subset of frames with a different butt. Every frame has the violet finial and none has
+the master's steel assembly. The judging pass's "four different butt ends" is not visible in the drawings: the finial is one object
+drawn the same way 80 times, and the four apparent versions are the coil's occlusion and the camera.
+
+**Against the block's own words** the frames pass: "a small ornate spiked ferrule low on the haft inside the flame" is what is
+there, and the forbidden "plain flat butt cap" is nowhere in the family. What the frames do not match is the master's particular
+steel construction. Whether that matters is Main's call, not this lane's: matching the master exactly on a 40 px part is a
+draw-level ask that costs all 80 frames, which is the rebuild already declined once.
