@@ -98,18 +98,29 @@ def _master_extent():
         return {}
 
 
-def _size_facts(fid):
+def _size_facts(fid, tier=None):
     m = _master_extent().get(fid)
+    growth = ""
+    if tier is not None and W.light_outside_tier(fid) == tier:
+        # Main's ruling, 02:51: the top tier is free to grow past the object's own extent in the delivered file, and the
+        # fit sits slightly under the blade share rather than normalizing that growth away. Without this sentence the
+        # only size fact the prompt carries is the master's extent, and the honest reading of it is that the top tier
+        # should come out the same size as every tier below - which would shrink the light back inside the outline and
+        # undo the one change that makes the top tier separable at arm's length.
+        growth = (" At this tier the light stands outside the weapon's own outline, so the drawn extent will be "
+                  "larger than the master's and that is expected: the top tier is free to grow past the master's "
+                  "extent, and the fit sits slightly under the blade share rather than shrinking the light back "
+                  "inside the outline.")
     if not m:
         return ("The master's own extent is not measured yet, so this prompt carries no size comparison. "
-                "That is a gap, not a target.")
+                "That is a gap, not a target." + growth)
     return ("The master measures %d px tall by %d px wide on its %d canvas, %d px of ink, bounding box rows "
             "%d-%d and columns %d-%d, alpha at or above 24 on %s. That is a comparison, not a target: extent "
             "is a report, a weapon seen at an angle is legitimately shorter, and nothing gates on it. This "
             "sprite carries no figure; when the weapon is composited into a gameplay frame, its size reads "
             "against the figure, which holds %s."
             % (m["height_px"], m["width_px"], m["canvas"][0], m["ink_px"], m["rows"][0], m["rows"][1],
-               m["cols"][0], m["cols"][1], m["master"], FIGURE_HEIGHT_NOTE))
+               m["cols"][0], m["cols"][1], m["master"], FIGURE_HEIGHT_NOTE) + growth)
 
 
 
@@ -602,7 +613,7 @@ def body_for(fam, tier):
     a("")
     a("Not in the drawing: %s." % "; ".join(W.negatives(fam["id"])))
     a("")
-    a("SIZE. %s" % _size_facts(fam["id"]))
+    a("SIZE. %s" % _size_facts(fam["id"], tier))
     a("")
     a("FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin and the long edge are")
     a("set by the family's fit record, %s, and applied by the fit step; this" % fit_record(fam["id"]))

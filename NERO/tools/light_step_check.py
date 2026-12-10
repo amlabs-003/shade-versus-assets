@@ -153,24 +153,56 @@ def main():
     for fam, t, added, removed, verdict in rows:
         print("%-13s t%d  %-34s %-20s %s" % (fam, t, ",".join(added)[:34] or "-", ",".join(removed) or "-", verdict))
     print("\ntop tier, does the sentence put light outside the weapon's outline?")
+    # A boundary phrase, not a list of the shapes built so far. The two-ended ladder put its light past the tip and in
+    # a pool on the ground, and a literal list of those words said "no" to every other way of crossing the outline:
+    # void_spear's flare along the thrust line, the tongues off the war_hammer's cap, the four streaks behind the
+    # claws. The question is whether the sentence places light outside the silhouette, so it reads any of
+    # outside/past/beyond/clear of within four words of "outline", and keeps the literal shapes for the older text.
     OUTSIDE = ("past the tip", "past the tips", "outside the weapon", "beyond the", "on the ground", "in a pool",
                "visible pool")
+    # The possessive may be singular or plural: "the blade's outline" and "the blades' outline" are one question, and
+    # the singular-only pattern read twinblade's sentence as carrying no boundary at all.
+    BOUNDARY = re.compile(r"(outside|past|beyond|clear of)\s+(?:the\s+)?(?:[a-z-]+['\u2019]s?\s+)?(?:[a-z-]+\s+){0,3}outline")
+
+    def crosses_outline(sentence):
+        low = sentence.lower()
+        return any(k in low for k in OUTSIDE) or bool(BOUNDARY.search(low))
+
+    # Known answers, both directions: a test that answers yes to everything is no test. The "no" cases are real text
+    # this tree generated before the six were built, light that stayed inside the object; the "yes" cases are the two
+    # delivered two-ended shapes and one sentence from each new shape.
+    KNOWN = [
+        ("the light leaving the weapon past the tip as a soft red glow hanging in the air just beyond the point", True),
+        ("the light leaves the blade along the line of the thrust as a short violet-pink flare, brighter than any "
+         "light on the weapon itself, entirely outside the blade's outline", True),
+        ("each claw leaves a short cyan streak hanging in the air behind it, entirely outside the hand's outline", True),
+        ("the chain reads lit outside the blades' outline", True),
+        ("the band glows bright teal-cyan the whole way round, and the flame standing off it is lit with it", False),
+        ("the seams, horns and claws glow as below, and the cyan-etched bases and edges of the black crystal blades "
+         "carry it too", False),
+        ("the veining runs red across the black blade, the edge keeps its line, and a few restrained motes lift off "
+         "the edge", False),
+    ]
+    known_bad = [t for t, want in KNOWN if crosses_outline(t) != want]
     outside_yes, outside_no = [], []
     for fam in ("shadow_blade", "twin_fangs", "void_spear", "soul_reaper", "war_hammer", "doom_axe", "war_claws",
                 "twinblade"):
         top = light_line(os.path.join(ROOT, "NERO", "prompts", "tier_sprites", "%s_t3.txt" % fam))
         if not top:
             continue
-        (outside_yes if any(k in top.lower() for k in OUTSIDE) else outside_no).append(fam)
+        (outside_yes if crosses_outline(top) else outside_no).append(fam)
     print("  yes: %s" % (", ".join(outside_yes) or "none"))
     print("  no : %s" % (", ".join(outside_no) or "none"))
+    print("  known answers: %d of %d reproduced" % (len(KNOWN) - len(known_bad), len(KNOWN)))
+    for t in known_bad:
+        print("    DISAGREES WITH ITS RECORDED ANSWER: %s" % t)
 
     print("\nfamilies whose step is a difference and not an increase: %d of 8"
           % len({p.split()[0] for p in problems}))
     for p in problems:
         print("  " + p)
     print("\nA report, not a gate: it reads the sentence, and whether the drawing carries it is a measurement.")
-    return 0
+    return 1 if known_bad else 0
 
 
 if __name__ == "__main__":

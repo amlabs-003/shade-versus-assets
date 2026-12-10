@@ -26,7 +26,7 @@ he cannot say why, so it reads as a taste problem. twin_fangs was built the othe
 asked tier 2 for a single colour of fire with no white core, and it was rebuilt on his sentence with the tiers
 separated on extent alone.
 
-## At the top tier the light crosses the boundary of the object
+## At the top tier the silhouette changes
 
 A ladder whose tiers all stay inside the weapon separates on how much of the weapon is covered, and at arm's length
 that reads as the same picture. twin_fangs proved it with numbers that agreed with the eye: mean luminance 148.4 to
@@ -34,10 +34,27 @@ that reads as the same picture. twin_fangs proved it with numbers that agreed wi
 place that changed was the guard and the hilt, a small part of the picture. He said there was no difference, and he was
 right.
 
-So the top tier's light leaves the weapon: a pool of it past the tip, or flames standing above the blade tips outside
-the outline, so the silhouette itself changes. The middle tier stays contained, which is what makes the two silhouettes
-different. A family whose top tier is still contained has a difference and not a step, and
-`NERO/tools/light_step_check.py` now reports which families those are.
+The requirement is not that light physically leaves the object. The requirement is that the SILHOUETTE changes at the
+top tier, so that two tiers cannot be mistaken for each other at arm's length. How the outline changes belongs to the
+weapon: a pool past the tip, flame past the blade tips, tongues off the spikes of a hammer's cap, four streaks behind
+four claws, a chain that reads lit along its whole arc. What the rule forbids is a top tier whose change is a brighter
+version of the same shape. The middle tier stays contained, which is what makes the two silhouettes different.
+
+Two consequences, both of them written down here because they are the easy ones to undo by accident:
+
+- **The top tier is free to grow past the object's own extent in the delivered file.** The fit sits slightly under the
+  blade share rather than normalizing that growth away, and the prompt says so at the tier that declares it
+  (`weapon_model.LIGHT_OUTSIDE_TIER`), because the only other size fact the prompt carries is the master's extent and
+  the honest reading of that alone is that every tier comes out the same size.
+- **A builder or fit step that assumes a fixed subject size at every tier is wrong.** Checked in this lane: the SIZE
+  paragraph states the master's extent as a comparison and nothing computes a size from it, so the only change needed
+  was the sentence above. The fit step is the draw lane's.
+
+The instrument is `NERO/tools/light_step_check.py`, and it reports two things per family: whether each step adds a lit
+place or says the same place carries more, and whether the top tier's sentence puts light outside the outline. It reads
+a boundary phrase within four words of "outline" (outside, past, beyond, clear of) rather than a list of the shapes
+built so far, because a literal list of "past the tip" and "in a pool" answered no to every other way of crossing an
+outline, and it carries seven known answers in both directions: a test that says yes to everything is no test.
 
 ## A negative belongs to the thing it was written about
 

@@ -606,41 +606,49 @@ _GLOW_TIER = {
     "void_spear": {
         2: "violet, and at this tier it is three places: the red-pink crack lines in the blade window, the pink-red "
            "keyhole core in the collar, and the violet-pink flame coil on the lower third of the haft",
-        3: "violet, and at this tier it is those three places and two more: the coil's light drifts off the haft as "
-           "loose violet shards, and the blade's edges carry red along their length",
+        3: "violet, and at this tier it comes off the blade: the window, the collar core and the coil are lit as "
+           "below, and the light runs out along the line of the thrust as a short violet-pink flare, brighter than any "
+           "light on the weapon itself, entirely outside the blade's outline",
     },
     "soul_reaper": {
         1: "red, and at this tier it is one line: the thin bright red edge running clean along the inner curve from "
            "socket to tip, and nothing else on the weapon is lit",
         2: "red, and at this tier it is four places: the edge line as before, the red star core in the crown, and the "
            "red cores in the five haft clusters",
-        3: "red, and at this tier it is the whole blade face: the veining runs red across the black blade as the "
-           "construction says, the edge keeps its line, and a few restrained motes lift off the edge",
+        3: "red, and at this tier it is the whole blade face and the trail behind it: the veining runs red across the "
+           "black blade, the edge keeps its line, and a thin red arc trails behind the curve of the blade, outside the "
+           "weapon's outline",
     },
     "war_hammer": {
         2: "red, and at this tier it is one fissure and a dull heat: a glowing red fissure across the face, and a dull "
            "red heat sitting in the cracks, going no further",
-        3: "red, and at this tier it is every crack: the fissure burns as it did below and the red runs the whole set "
-           "of cracks across the head, brighter than the heat below",
+        3: "red, and at this tier it lifts off the spikes: every crack burns as it did below, and the red heat rises "
+           "off the four spikes on the armoured cap as short red tongues, each still attached at its base and standing "
+           "outside the head's outline, so the head grows teeth of light",
     },
     "doom_axe": {
         2: "teal-cyan, and at this tier it is the band only: a dull teal heat along the cream-white-cyan band on the "
            "outer arc, and nowhere else, with the fracture lines still pale blue and carrying no light of their own",
-        3: "teal-cyan, and at this tier it is the whole outer arc: the band glows bright teal-cyan the whole way "
-           "round, and the flame standing off it is lit with it",
+        3: "teal-cyan, and at this tier it comes off the arc: the band glows bright teal-cyan the whole way round, "
+           "and the flame standing off it lifts off the edge as longer lit tongues that trail past the crescent's "
+           "outline",
     },
     "war_claws": {
         2: "cyan, and at this tier it is the seams, the horns and the claws: the hexagonal seams across the braces, "
            "the cyan edges of the two horns, and the four cyan-white crystal claws",
-        3: "cyan, and at this tier it is the blades as well: the seams, horns and claws glow as below, and the "
-           "cyan-etched bases and edges of the black crystal blades carry it too",
+        3: "cyan, and at this tier it stays behind them: the seams, the horns and the claws glow as below, and each "
+           "claw leaves a short cyan streak hanging in the air behind it, brighter than the glow on the claws, "
+           "entirely outside the hand's outline, four separate streaks on four separate paths with nothing filling the "
+           "space between them",
     },
     "twinblade": {
         1: "blue-white, and at this tier it is two thin lines: the inner cutting edge of each blade, and nothing else",
         2: "blue-white, and at this tier it is three places: the two edge lines as before, fracture lines running "
            "along both blades, and a small blue light in the centre of each star head",
-        3: "blue-white, and at this tier it is the whole face: the edge lines brighter than below, the etched "
-           "fullers lit with them, and the star heads as before",
+        3: "blue-white, and at this tier it reaches the chain: the edge lines brighten, the etched fullers and the "
+           "fracture lines take the light with them, the small blue light in each star head brightens, and the glow "
+           "runs the whole length of the chain and past the end weights, so the chain reads lit outside the blades' "
+           "outline",
     },
 }
 
@@ -656,6 +664,21 @@ _GLOW_TIER = {
 # tier 1 and makes the shipped pair's fault explicit: the old ladder stopped at the blade at both tiers.
 LIGHT_FROM_TIER = {"shadow_blade": 1, "twin_fangs": 2, "void_spear": 2, "soul_reaper": 1, "war_hammer": 2,
                    "doom_axe": 2, "war_claws": 2, "twinblade": 1}
+
+
+# The tier at which the light stops being contained by the object and the silhouette changes. Declared, because the
+# builder now says something about the drawn extent at that tier and a sentence that names a tier has to read the fact
+# rather than a word in another sentence: main's ruling, 02:51, "the requirement is not that light physically leaves the
+# object, the requirement is that the SILHOUETTE changes at the top tier", and with it the draw lane's ruling that the
+# fit sits slightly under the blade share instead of normalizing the growth away. Every family's light crosses at tier 3
+# today; a family whose top tier stayed contained would declare nothing here and its prompt would carry no growth clause.
+LIGHT_OUTSIDE_TIER = {"shadow_blade": 3, "twin_fangs": 3, "void_spear": 3, "soul_reaper": 3, "war_hammer": 3,
+                      "doom_axe": 3, "war_claws": 3, "twinblade": 3}
+
+
+def light_outside_tier(fam_id):
+    """The tier at which this family's light stands outside the weapon's outline, or None when it never does."""
+    return LIGHT_OUTSIDE_TIER.get(fam_id)
 
 
 # Families whose weapon carries a part shaped like flame. The builder tells the model that a flame-shaped part is shape

@@ -349,7 +349,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "plain dark shaft, the head in its own pale lavender-pink held matte, the diamond window and the keyhole core dark and unlit so their crack lines read as dark cracks rather than as light, a single thin red edge, and no glow anywhere on the weapon", "grip_anchor_px": [420, 620]},
             2: {"summary": "segmented shaft with dark bands, thin silver fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft", "grip_anchor_px": [420, 620]},
-            3: {"summary": "black steel head with a void slit, silver-etched shaft bands, red edges, drifting violet shards, the two ravens on the collar and the violet flame coil at the lower haft", "grip_anchor_px": [420, 620]},
+            3: {"summary": "black steel head with a void slit, silver-etched shaft bands, red edges, the two ravens on the collar and the violet flame coil at the lower haft, and the light leaving the blade along the line of the thrust as a short violet-pink flare, brighter than any light on the weapon itself, entirely outside the blade's outline", "grip_anchor_px": [420, 620]},
         },
     },
     {
@@ -372,7 +372,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "plain dark shaft, matte iron blade, thin red edge along the curve", "grip_anchor_px": [400, 640]},
             2: {"summary": "a reinforced crown carrying a red star core, barbs added along the spine, star pendants hung on the five chain strands, longer crimson ribbons", "grip_anchor_px": [400, 640]},
-            3: {"summary": "a heavy spiked crown, spine barbs of varying length, red veining across the black blade face, ribbons wrapping the haft, a spiked star ferrule, restrained red motes at the edge", "grip_anchor_px": [400, 640]},
+            3: {"summary": "a heavy spiked crown, spine barbs of varying length, red veining across the black blade face, ribbons wrapping the haft, a spiked star ferrule, restrained red motes at the edge, and a thin red arc trailing behind the curve of the blade, outside the weapon's outline", "grip_anchor_px": [400, 640]},
         },
     },
     {
@@ -395,7 +395,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "plain iron head with chipped edges, plain dark haft", "grip_anchor_px": [380, 700]},
             2: {"summary": "banded iron head, a glowing orange-red fissure across the face, dull red heat in the cracks", "grip_anchor_px": [380, 700]},
-            3: {"summary": "black steel head with a plum band, glowing red cracks, spiked reverse", "grip_anchor_px": [380, 700]},
+            3: {"summary": "black steel head with a plum band, glowing red cracks, spiked reverse, the red heat rising off the four spikes on the armoured cap as short red tongues, each still attached at its base and standing outside the head's outline, so the head grows teeth of light", "grip_anchor_px": [380, 700]},
         },
     },
     {
@@ -418,7 +418,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "plain iron head, rough ground edge, plain dark haft", "grip_anchor_px": [380, 690]},
             2: {"summary": "reinforced cheek, pale blue fracture lines on the crescent, dull teal heat", "grip_anchor_px": [380, 690]},
-            3: {"summary": "black steel crescent with pale blue scrollwork across the cheek, a glowing teal-cyan edge", "grip_anchor_px": [380, 690]},
+            3: {"summary": "black steel crescent with pale blue scrollwork across the cheek, a glowing teal-cyan edge, the flame standing off the outer arc lifted off the edge as longer lit tongues that trail past the crescent's outline", "grip_anchor_px": [380, 690]},
         },
     },
     {
@@ -441,7 +441,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "four plain curved claws per assembly, strapped leather and iron brace", "grip_anchor_px": [330, 620]},
             2: {"summary": "cyan fracture lines across the braces", "grip_anchor_px": [330, 620]},
-            3: {"summary": "black crystal blades with cyan-etched bases, glowing cyan edges", "grip_anchor_px": [330, 620]},
+            3: {"summary": "black crystal blades with cyan-etched bases, glowing cyan edges, and each claw leaving a short cyan streak hanging in the air behind it, brighter than the glow on the claws, entirely outside the hand's outline, four separate streaks following four separate paths with nothing filling the space between them", "grip_anchor_px": [330, 620]},
         },
     },
     {
@@ -464,7 +464,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin blue-white edge lines", "grip_anchor_px": [512, 640]},
             2: {"summary": "blue-white fracture lines along both blades, reinforced grip collars", "grip_anchor_px": [512, 640]},
-            3: {"summary": "black steel blades with blue-white etched fullers, ornate grip collars, brighter blue-white edges", "grip_anchor_px": [512, 640]},
+            3: {"summary": "black steel blades with blue-white etched fullers, ornate grip collars, brighter blue-white edges, and the small blue light in each star head brightening, and the light running the whole length of the chain and past the end weights, so the chain reads lit outside the blades' outline", "grip_anchor_px": [512, 640]},
         },
     },
 ]
