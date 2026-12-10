@@ -33,10 +33,21 @@ import limb_spec
 import nero_data as D
 import weapon_model as WM
 import build_family_prompts as BFP
+import prompt_stamp as S
 
 FAMILY = "void_spear"
 MANIFEST = os.path.join(N, "manifests", "redraw_void_spear.json")
 OUT_DIR = os.path.join(N, "prompts", "redraw", FAMILY)
+
+
+# Every file this text is built from. A prompt that cannot name the text it came from leaves the lane holding it
+# unable to tell a current copy from a stale one, and these 50 were stale for exactly that reason.
+STAMP_SOURCES = ["limb_spec.py", "nero_data.py", "weapon_model.py", "build_family_prompts.py", "character_model.py"]
+
+
+def SOURCES():
+    return [(os.path.splitext(f)[0], "NERO/tools/" + f, S.source_hash(os.path.join(HERE, f)))
+            for f in STAMP_SOURCES]
 
 
 def preflight(spec):
@@ -114,8 +125,6 @@ def main():
             s = limb_spec.frame_spec(anim, frames, FAMILY, i)
             limb = limb_spec.limb_line(s, i, frames, family=FAMILY, anim=anim)
             text = f"""NERO gameplay frame, one pose only: {fam['name']} {anim}, frame {i + 1} of {frames}
-Limb spec {stamp} (NERO/tools/limb_spec.py). A prompt whose hash is not the current
-spec is stale: rebuild it rather than drawing from it.
 This prompt belongs to the REDRAW of {anim}: it replaces a delivered row that fails, and the delivered
 sheet is not a reference for this pose.
 
@@ -156,8 +165,19 @@ weight and leverage, not a generic sword swing.
 
 {BFP.CANVAS}"""
             p = os.path.join(OUT_DIR, f"{anim}_f{i + 1:02d}.txt")
+            body = textwrap.dedent(text).strip()
             with open(p, "w") as fh:
-                fh.write(textwrap.dedent(text).strip() + "\n")
+                fh.write(body + "\n")
+            # THE SPEC HASH MOVES OUT OF THE PROMPT. A header inside the file goes to the model with the
+            # instructions, which is the defect that was fixed in the component prompts and is the same defect here
+            # in a second place. The provenance goes beside the prompt instead, and it names every source the text
+            # was built from, so a stale copy is caught by hashing rather than by reading a number.
+            side = S.sidecar(body, SOURCES(), manifest_rel=os.path.relpath(MANIFEST, ROOT),
+                             prompt_rel=os.path.relpath(p, ROOT))
+            side["limb_spec_fingerprint"] = stamp
+            with open(S.sidecar_path(p), "w") as fh:
+                json.dump(side, fh, indent=1)
+                fh.write("\n")
             written.append(p)
     print(f"{FAMILY}: {len(written)} redraw prompts written to {os.path.relpath(OUT_DIR, ROOT)}, stamped {stamp}")
 

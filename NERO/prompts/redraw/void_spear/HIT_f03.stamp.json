@@ -1,0 +1,30 @@
+{
+ "schema": "nero.prompt_stamp/v1",
+ "stamp": "f96d3fb2b73a",
+ "prompt": "NERO/prompts/redraw/void_spear/HIT_f03.txt",
+ "manifest": "NERO/manifests/redraw_void_spear.json",
+ "built_from": {
+  "limb_spec": {
+   "path": "NERO/tools/limb_spec.py",
+   "hash": "2e2efc1c421f"
+  },
+  "nero_data": {
+   "path": "NERO/tools/nero_data.py",
+   "hash": "199c19ecefe9"
+  },
+  "weapon_model": {
+   "path": "NERO/tools/weapon_model.py",
+   "hash": "4fc9977f3373"
+  },
+  "build_family_prompts": {
+   "path": "NERO/tools/build_family_prompts.py",
+   "hash": "923bf26af829"
+  },
+  "character_model": {
+   "path": "NERO/tools/character_model.py",
+   "hash": "6e33a3699c36"
+  }
+ },
+ "rule": "the stamp is the sha256 of the prompt file's own text, first twelve characters; a body that no longer hashes to it was edited by hand, and a built_from hash that no longer matches its source means this text came from an older source and is stale",
+ "limb_spec_fingerprint": "402c8c7aef27"
+}
