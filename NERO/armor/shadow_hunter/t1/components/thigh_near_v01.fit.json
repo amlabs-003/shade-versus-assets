@@ -1,0 +1,77 @@
+{
+ "schema": "nero.armor_component_fit/v1",
+ "family": "shadow_hunter",
+ "tier": 1,
+ "slot": "thigh_near",
+ "raw": "NERO/raws/armor/shadow_hunter/t1/thigh_near_t1_draw01.png",
+ "delivered": "NERO/armor/shadow_hunter/t1/components/thigh_near_v01.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "matte": {
+  "pass": "matte_sheet.matte, the tree's own rule: edge alpha solved from the blend with the ground and the figure's colour kept at the edge",
+  "feathered_px": 6586,
+  "rim_px": 1903,
+  "pocket_px": 0,
+  "rim_note": "rim_px counts semi-transparent edge pixels brighter than 170 luminance after the matte; a high count is a pale rim left on the piece"
+ },
+ "as_drawn": {
+  "subject_box_px": [
+   408,
+   72,
+   911,
+   1196
+  ],
+  "long_axis_unit": [
+   0.1818,
+   -0.9833
+  ],
+  "length_px": 1136.3
+ },
+ "rig": {
+  "bone_span_px": 214.1,
+  "from": "hip joint",
+  "to": "knee",
+  "pivot_a": [
+   528.0,
+   486.0
+  ],
+  "pivot_b": [
+   536.0,
+   700.0
+  ],
+  "proximal_end_chosen": "the end higher in the image",
+  "proximal_end_px": [
+   139.4,
+   34.1
+  ],
+  "off_axis_px": 0.0
+ },
+ "placed": {
+  "scale": 0.1884,
+  "rotation_deg": -167.38,
+  "translation_px": [
+   389,
+   452
+  ]
+ },
+ "placed_box_px": [
+  488,
+  484,
+  573,
+  698
+ ],
+ "margins_px": {
+  "left": 488,
+  "top": 484,
+  "right": 450,
+  "bottom": 325
+ },
+ "touches_edge": false,
+ "margin_ok": true,
+ "alpha": {
+  "figure_px": 14405,
+  "partial_px": 1800
+ }
+}
