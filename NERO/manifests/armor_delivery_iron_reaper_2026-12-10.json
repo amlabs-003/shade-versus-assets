@@ -66,7 +66,8 @@
   "t2_to_t3_pct": 5.68,
   "t3_at_least_t2": true,
   "t3_at_least_t1": false,
-  "note": "tier 1 is the widest of the three. Tier 1's text asks for wide simple pauldrons that flare outward; tier 3's asks for plates that rise over the shoulders, so the top tier grows upward and the width gate reads a text-driven shape change as a failure. The shoulder line falls 10.4 percent from t1 to t2 and rises 6.2 percent to t3, inside the prompt's own 12 percent build tolerance but not a clean ladder. Reported to main, not redrawn."
+  "note": "tier 1 is the widest of the three. Tier 1's text asks for wide simple pauldrons that flare outward; tier 3's asks for plates that rise over the shoulders, so the top tier grows upward and the width gate reads a text-driven shape change as a failure. The shoulder line falls 10.4 percent from t1 to t2 and rises 6.2 percent to t3, inside the prompt's own 12 percent build tolerance but not a clean ladder. Reported to main, not redrawn.",
+  "ruling": "main at 03:22: tier 1 is a floor, not a ceiling. The gate measures upward, tier 2 to tier 3, and a tier 1 wider than tier 2 because its own text names an outward flare is a granted exception. Tier 2 wider than tier 3 is not acceptable, and a top tier whose change is confined to a patch is not acceptable."
  },
  "shoulder_line_pct": {
   "t1_to_t2": -10.41,
@@ -82,5 +83,13 @@
  "misses": [
   "tier 3's 'layered shoulder plates rising into a rib cage over the shoulders' is not delivered by either draw: the plates are layered and they do rise, but the rib cage stays on the chest"
  ],
- "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his"
+ "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his",
+ "named_not_delivered": [
+  {
+   "part": "tier 3 'layered shoulder plates rising into a rib cage over the shoulders'",
+   "cause": "the wording names a rib cage in the same sentence as the chest rib motif, and two draws on the same stamp both put the ribs on the chest and left the shoulders as layered plates",
+   "evidence": "the ink box is 409 px wide with 308 px of margin either side, so nothing was clipped or squeezed; a second draw on the same words came back narrower (378) and with the same chest-only ribs",
+   "ruling": "main at 03:22: leave it, record it as named-not-delivered, and if it is ever redrawn the fix is words that put the arch where the chest motif cannot be confused with it. Do not rewrite the text to match what came back."
+  }
+ ]
 }
