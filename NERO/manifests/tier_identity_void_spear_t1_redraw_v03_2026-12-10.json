@@ -6,7 +6,7 @@
  "tier": "t1",
  "path": "NERO/weapons/void_spear/t1/weapon_void_spear_t1_sprite_v03.png",
  "size_px": [
-  386,
+  1024,
   1024
  ],
  "mode": "RGBA",
@@ -30,13 +30,22 @@
    976
   ],
   "delivered_margins_px": {
-   "left": 25,
-   "right": 24,
-   "top": 24,
-   "bottom": 24
+   "left": 344,
+   "top": 25,
+   "right": 343,
+   "bottom": 25
   },
   "provenance": "NERO/manifests/void_spear_t1_v03_fit_2026-12-10.json",
-  "note": "the instrument trims the canvas to the weapon's own aspect rather than delivering a 1024x1024 square, so the delivered tier sprites are now 386, 375 and 384 px wide. The drawing is unchanged: the instrument's scale and margins agree with the first hand fit to within 2 px. The builder's prompt still says 1024x1024, and the shipped v01 tier sprites are square, so the canvas shape is a convention question for foundation and not something this lane decides."
+  "note": "two canvases are recorded on purpose: trimmed_source_canvas is what NERO/tools/prep_weapon_master.py produced and delivery_canvas is what ships. The builder's prompt's 1024x1024 matches the delivery canvas, which is the brief.",
+  "trimmed_source_canvas": [
+   386,
+   1024
+  ],
+  "delivery_canvas": [
+   1024,
+   1024
+  ],
+  "delivery_rule": "main's ruling of 2026-12-10: delivered sprites are square 1024x1024. The instrument's trim is the prep step and the trimmed sprite is padded onto the square canvas, centred, with the 24 px margin floor respected."
  },
  "judged_at": "1:1 on the shipped file",
  "verdict": "pass",
