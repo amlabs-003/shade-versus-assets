@@ -1,6 +1,6 @@
 {
- "_what": "Delivery record for the shadow_blade tier set: one prompt version, three sprites, one ladder.",
- "_rule": "Every delivered sprite names the prompt stamp it was drawn from. This set is drawn in one pass from the rebuilt unlit prompts, so all three carry the same version.",
+ "_what": "Delivery record for the shadow_blade tier set: the stamps that produced each sprite, and the two mappings where a rebuilt prompt did not require a redraw.",
+ "_rule": "Every delivered sprite names the prompt stamp it was drawn from. Where a rebuilt prompt changed only its negative sentence, the delivered sprite stands and the mapping is recorded instead of a redraw.",
  "family": "shadow_blade",
  "delivery_canvas": [
   1024,
@@ -8,39 +8,48 @@
  ],
  "ladder": {
   "t1": "unlit: matte dark steel, fissures as dark cracks, cross burst a dark cut",
-  "t2": "lit: fissures burning red, cross burst glowing red",
-  "t3": "lit: as t2 plus a red glowing edge and layered plating"
+  "t2": "lit red, contained: fracture lines burning, burst glowing",
+  "t3": "lit red, spilling: the light escapes the fissures into the plating seams and the guard's openwork"
  },
  "sprites": [
   {
    "tier": "t1",
    "path": "NERO/weapons/shadow_blade/t1/weapon_shadow_blade_t1_sprite_v03.png",
    "prompt_stamp": "304c213d519d",
+   "current_prompt_stamp": "4bead812fb46",
+   "redrawn": false,
+   "mapping": "the only change between the two prompts is the negative sentence, whose polarity flipped from permitting gold to forbidding it, and nothing in the positive prompt asks for gold, so the picture cannot change",
    "verdict": "pass",
    "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t1_redraw_v03_2026-12-10.json",
    "fit_record": "NERO/manifests/shadow_blade_t1_v03_fit_2026-12-10.json"
   },
   {
    "tier": "t2",
-   "path": "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v02.png",
-   "prompt_stamp": "e2ddd6a9cde9",
-   "verdict": "pass on identity, two tier-line misses",
-   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t2_redraw_v02_2026-12-10.json",
-   "fit_record": "NERO/manifests/shadow_blade_t2_v02_fit_2026-12-10.json"
+   "path": "NERO/weapons/shadow_blade/t2/weapon_shadow_blade_t2_sprite_v03.png",
+   "prompt_stamp": "e9c74ce363e2",
+   "current_prompt_stamp": "e9c74ce363e2",
+   "redrawn": true,
+   "verdict": "pass",
+   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t2_redraw_v03_2026-12-10.json",
+   "fit_record": "NERO/manifests/shadow_blade_t2_v03_fit_2026-12-10.json"
   },
   {
    "tier": "t3",
-   "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v02.png",
-   "prompt_stamp": "828f9be97aef",
-   "verdict": "pass on identity, one tier-line miss",
-   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t3_redraw_v02_2026-12-10.json",
-   "fit_record": "NERO/manifests/shadow_blade_t3_v02_fit_2026-12-10.json"
+   "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v03.png",
+   "prompt_stamp": "ebaa5db06070",
+   "current_prompt_stamp": "ebaa5db06070",
+   "redrawn": true,
+   "verdict": "pass",
+   "verdict_record": "NERO/manifests/tier_identity_shadow_blade_t3_redraw_v03_2026-12-10.json",
+   "fit_record": "NERO/manifests/shadow_blade_t3_v03_fit_2026-12-10.json"
   }
  ],
+ "superseded": [
+  "t2 v02 drawn from e2ddd6a9cde9 with gold fracture lines and a longer crossguard",
+  "t3 v02 drawn from 828f9be97aef with a gold-etched fuller and a red glowing edge"
+ ],
  "open_items": [
-  "t2 and t3 ask for gold - gold fracture lines, gold-etched fuller - and the family's construction names no gold. Brief decision.",
-  "t2 asks for a ward spike and none is identifiable at 1:1.",
-  "the light step from t2 to t3 is thin; recorded, not adjusted.",
-  "blade share stays a report on every tier until the instrument measures extent rather than bright area."
+  "blade share stays a report on every tier until the instrument measures extent rather than bright area",
+  "the gold clause audit across the other five families is foundation's and is in hand"
  ]
 }

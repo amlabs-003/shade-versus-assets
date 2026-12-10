@@ -1,0 +1,96 @@
+{
+ "_what": "1:1 identity verdict on the shadow_blade tier 3 redraw, drawn from the current generated prompt and delivered square.",
+ "_authority": "NERO/prompts/tier_sprites/shadow_blade_t3.txt as generated, stamp ebaa5db06070.",
+ "_rule": "Judged at 1:1 on the delivered 1024 file. No resample, no thumbnail, no contact sheet.",
+ "family": "shadow_blade",
+ "tier": "t3",
+ "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v03.png",
+ "size_px": [
+  1024,
+  1024
+ ],
+ "mode": "RGBA",
+ "drawn_from": {
+  "prompt": "NERO/prompts/tier_sprites/shadow_blade_t3.txt",
+  "prompt_stamp": "ebaa5db06070",
+  "builder": "NERO/tools/build_tier_prompts.py",
+  "repo_commit_at_draw": "e7e45502",
+  "method": "tools image edit with the family master as the reference image, 1:1, smart mode; returned 1254x1254, then fitted and padded"
+ },
+ "fit": {
+  "instrument": "NERO/tools/prep_weapon_master.py",
+  "trimmed_source_canvas": [
+   340,
+   1024
+  ],
+  "scale": 0.80131,
+  "subject_px": [
+   292,
+   975
+  ],
+  "delivery_canvas": [
+   1024,
+   1024
+  ],
+  "delivered_margins_px": {
+   "left": 366,
+   "right": 366,
+   "top": 25,
+   "bottom": 24
+  },
+  "provenance": "NERO/manifests/shadow_blade_t3_v03_fit_2026-12-10.json",
+  "delivery_rule": "main's ruling of 2026-12-10: delivered sprites are square 1024x1024; the trim is the prep step and the trimmed sprite is padded onto the square canvas with the margin floor respected.",
+  "blade_share": 0.0923,
+  "blade_share_note": "Under main's rule of 2026-12-10 the blade-share measure is a report on every tier until the instrument measures extent rather than bright blade area. Readings tonight - 0.60 on lit fangs tiers, 0.09 to 0.11 on this family, 0.138 on an unlit charcoal blade, 0.266 on a matte spear - are four different quantities wearing one name. Nothing gates on it."
+ },
+ "judged_at": "1:1 on the shipped file",
+ "parts_at_1to1": [
+  {
+   "part": "broad shield-shaped openwork guard with side wings, pierced by voids of irregular size and shape",
+   "result": "present",
+   "note": "broad shield, wing flare each side, voids of irregular size and shape"
+  },
+  {
+   "part": "two long horns sweeping along the hilt rod and curving inward over it",
+   "result": "present",
+   "note": "one horn each side sweeping down beside the rod and curving in"
+  },
+  {
+   "part": "crest of shorter curved spikes between the horns, uneven in length and spacing",
+   "result": "present",
+   "note": "dense cluster, lengths and spacings uneven, no mirror-identical pair"
+  },
+  {
+   "part": "cross-shaped burst at the guard centre",
+   "result": "present",
+   "note": "four-pointed burst at the guard centre"
+  },
+  {
+   "part": "long slender near-black hilt rod about a quarter of the sword's length, ending in a small spiked finial",
+   "result": "present, with the length note",
+   "note": "exposed run reads about a fifth of the subject, matching the master rather than the brief's quarter; noted, not gated"
+  },
+  {
+   "part": "straight black blade with no teeth, narrowing to a point",
+   "result": "present",
+   "note": "straight, no teeth, clean point"
+  },
+  {
+   "part": "small diamond where the fuller ends near the point",
+   "result": "present",
+   "note": "diamond at the fuller's end just below the point"
+  }
+ ],
+ "identity_result": "7 of 7",
+ "verdict": "pass",
+ "tier_line": "layered black steel, violet-grey etched fuller, severe ornate guard, the red light escapes the fissures and bleeds through the plating in thin seams across the blade face and onto the guard",
+ "light_result": "lit red, and the light behaves differently from t2: the fissures burn and the red now escapes into the plating seams across the blade face and into the guard's openwork, so red reads along the plate lines and inside the guard voids. The step from t2 reads at a glance: at t2 the red is contained in the fissures, at t3 it spreads into the steel around them.",
+ "tier_line_result": {
+  "layered black steel": "present, the blade reads in stacked plates",
+  "violet-grey etched fuller": "present, a pale violet-grey etched line along the fuller",
+  "severe ornate guard": "present, heavier relief than t2",
+  "the light bleeds through the plating": "present: red seams across the blade face and red in the guard's openwork"
+ },
+ "light_step_reads": "yes, at 1:1 and in the side-by-side; the difference is where the light is, not how bright it is",
+ "instrument_caveat": "Under main's rule of 2026-12-10 the blade-share measure is a report on every tier until the instrument measures extent rather than bright blade area. Readings tonight - 0.60 on lit fangs tiers, 0.09 to 0.11 on this family, 0.138 on an unlit charcoal blade, 0.266 on a matte spear - are four different quantities wearing one name. Nothing gates on it."
+}
