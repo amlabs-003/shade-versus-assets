@@ -140,10 +140,32 @@ one and it passes the first and reports the second.
 | `figure_box` | the figure being the size the cell declared | yes: delivered frame measures 616, squashed to 60% measures 0.601 of source | - |
 | `head_box` | anatomy: the weapon head found where the pose puts it | yes: a delivered frame where the finder fires, and the same frame with the head erased reporting no head with a reason | fires on only part of what it is handed - see below |
 | `weapon_gate` | weapon size and place | the angle measure: -5 and +355 now give the same 5 degrees; head overlap, head area and blade width are out of the verdict | blade length fails the delivered set and is under investigation - see below |
+| `weapon_gate` haft thickness | the haft staying the same thickness as its own master | the band is calibrated 0.80 to 1.20 from the accepted p10/p90 | **not proved, and it cannot be until the measure is continuous - see below** |
 | `pad_delivery` | the delivered margin | no | no pinned case |
 | `band_motion` | the row moving through its bands, on the ground row its cell declares | yes: omitted ground row refuses, declared row read from the sheet name, support column on a delivered cell; the blade case holds to 1.5 px against 19.9 px ink-anchored | - |
 | `build_anim_sheets` | content inside the top margin and the bottom canvas edge, and the figure layer pinned to the declared ground | yes: both edges, a weapon layer refused with exit 2, a figure layer pinned with `sole_pin_px` 0, JUMP excluded by name | the weapon layer's pose transform is not owned by this tool |
 | `weapon_mask_scale_check` | mask scale | one pinned case | bad case not yet built |
+
+### The haft thickness measure is quantised, so its band has about one step of resolution
+
+`head_box.haft` returns `2 * median(distance transform)` over the haft pixels, and a distance transform on a mask only
+takes values at its own steps. One row's thickness, frame by frame: 14.5, 15.6, 8.5, 6.0, 10.0, 14.1, 14.0, 10.0. Near
+a 14.5 px master one step is about 14 percent, and the band is 20 percent, so the gate has roughly one and a half steps
+of resolution and cannot separate a real 20 percent thinning from one quantisation step. `HAFT_HALF_MAX` 16 also caps
+the measure at 32 px by construction.
+
+The obvious explanation was foreshortening, and it was tested and refused. Over 180 frame-to-master pairs across all
+five families: correlation between the ratio and cos of the haft angle change is 0.247; dividing by the cosine leaves
+only 1 of the 22 out-of-band frames inside the band and pushes the population out-of-band count from 12.2 to 26.7
+percent. The worst frames have almost no rotation to blame - soul_reaper ATTACK_2 f4 reads 0.412 at a 16.4 degree
+change, SPECIAL_ATTACK f10 reads 0.412 at 9.9 degrees. A distance transform does not change when a shape is rotated in
+the plane, so there was never a mechanism for a cosine in this measure.
+
+The replacement, when it is built: the haft component's area divided by its length along its own axis, which is a
+continuous mean width. It has to be proved on a synthetic haft of known width rotated through a range of angles with a
+flat reading expected, and its sensitivity proved by growing a guard blob at one end and shaving the other until the
+reading moves five percent. Then the distribution is re-run with the band untouched: if the fire rate falls on its own,
+the band was never the problem.
 
 ### The assembler pins the figure layer, not the composite's lowest ink
 
