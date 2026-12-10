@@ -82,6 +82,38 @@ along the long axis, checked on the delivered file, plus the eye, which is how a
    figure-plus-weapon were one blob where the haft touched the arm. R2 now fails any second object at or
    above 200 px, and the note about the speck is a note, not a pass.
 
+## The ground line is an anchor, not a floor
+
+Decided 2026-12-10, from the shadow_blade t3 frame set. The ground line is a placement anchor for the
+soles. It is not a floor. A weapon may cross it and draws in front of it, because the character is
+nearer the camera than whatever the game puts at that line, which is true of every sprite in a side
+view. On that set the blade crosses the line on 12 of 13 rows, by 74 px (BLOCK) to 153 px (WALK), with
+IDLE 142, JUMP 136, DEATH 132, VICTORY 126, HIT 124. That is geometry, not a defect: a 620 px blade
+held at waist height on a 900 px figure cannot hang without passing the line. The only hard limit is the
+canvas edge plus the declared margin: R3 on a delivered master, the cell's own `edge` on a composed
+frame. This was decided rather than measured, so it is not to be re-measured as a defect.
+
+### Three limits that are not the same limit
+
+The same night produced three numbers that each read as "the row fits" and each measure a different
+thing. They are written down together because confusing any two of them is how a clean report gets
+believed.
+
+- **The hand limit.** `WX`/`WY` in `limb_spec`, derived from the cell, and what the fit clamp measures.
+  A row can satisfy it and still be wrong.
+- **The row cell.** `limb_spec.row_cell` sizes the canvas to the row's declared travel. It does not see
+  the blade below the ground line: it returns 1536 for shadow_blade WALK, whose tip reaches y 1513,
+  153 px below the ground.
+- **The canvas edge plus margin.** The only wall.
+
+The evidence is that `clamp_audit.py` reports zero clamped frames for all thirteen shadow_blade rows
+while four of those rows are composed at a cell that does not hold their ink inside the declared 40 px
+edge: SPECIAL_ATTACK 25 px, WALK 22, IDLE 33, JUMP 39. Both numbers are right. The hand was measured
+and the blade was not.
+
+Rule: a check that reports "fits" must name which of the three it measured, and the answer that matters
+is always the third.
+
 ## Which gates are trusted and which are waiting
 
 A gate that has never rejected anything is a formality. This list is the record of that, so a reader opening this

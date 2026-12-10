@@ -195,8 +195,13 @@ def refusals(s, limit=None, crown=None, ceiling=None):
         _ceil = ceiling if ceiling is not None else CROWN_Y + 60
         if y > _ceil:
             out.append("%s y=%d is above the content ceiling (limit %d)" % (tag, y, _ceil))
-        if y < 0:
-            out.append("%s y=%d is below the ground line" % (tag, y))
+        # The ground line is an anchor for the soles, not a floor (GATE_RULES: the ground line is an anchor, not a
+        # floor). A blade below it draws in front of it and is a pose, not a defect; the only wall is the canvas edge
+        # plus the declared margin, so that is what this refuses. Refusing at y<0 measured the hand limit and called
+        # it the canvas.
+        _bottom = -((limit if limit is not None else 512) - 40)
+        if y < _bottom:
+            out.append("%s y=%d is past the bottom canvas edge (limit %d)" % (tag, y, _bottom))
     if s["chain_low_y"] < GROUND_CLEARANCE:
         out.append("the chain's lowest point would be %s px above the ground (floor %d)"
                    % (s["chain_low_y"], GROUND_CLEARANCE))
