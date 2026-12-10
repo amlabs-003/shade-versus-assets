@@ -1,0 +1,46 @@
+{
+ "family": "war_hammer",
+ "kind": "grip_declaration",
+ "master": "NERO/weapons/war_hammer/t3/weapon_war_hammer_t3_sprite_v04.png",
+ "master_sha256": "aa3b5bfc20e74430f49892623d2a722e31440ec825aaff48e178f74a72266fc0",
+ "declared_point_px": [
+  504.0,
+  470.0
+ ],
+ "declared_by": "NERO motion lane, 2026-12-11",
+ "declared_at": "2026-12-11",
+ "method": "declared by eye on a 3x crop of the sprite, not computed. The candidate finder in NERO/tools/sprite_grip.py was rejected on 2026-12-10 because it missed shadow_blade's known grip by 765 px, so the grip is a declaration a person places on a drawing, not a value a rule derives. The point was then placed on the measured axis of the part a hand closes on, because the pivot is what the whole row rotates about.",
+ "evidence_crop": "NERO/weapons/war_hammer/war_hammer_grip_crop.png",
+ "evidence_note": "the sprite at 3x around the declared point, 25 px grid, the declared row in cyan, the point circled in magenta.",
+ "axis_measurement": {
+  "method": "median left and right edge of the run containing the declared x, over 121 rows from y-60 to y+60, then the midpoint",
+  "left_edge_px": 480.0,
+  "right_edge_px": 528.0,
+  "centre_px": 504.0,
+  "width_px": 48,
+  "rows": 121
+ },
+ "sprite_carry_deg": 180,
+ "sprite_carry_note": "head ABOVE the grip, so the sprite is placed at angle+180 and angle 0 puts the head pointing down. The pixel count above and below the point does not decide this for a hafted weapon: the haft runs on below the hand to a butt spike, so both ends are inked. What decides it is which end the declared reach is measured to, and the 560 px in the weapon manifest is the head's reach, because the head is the end that strikes.",
+ "check": {
+  "script": "NERO/tools/sprite_grip.check_declaration",
+  "rules": [
+   "the declared point lies on ink at or above alpha 24",
+   "the cross-section at the declared row is ONE contiguous run containing the point, not two structures",
+   "that run is at most a quarter of the weapon widest row, because a hand cannot close on a part wider than a quarter of the weapon widest point",
+   "the run belongs to the weapon largest connected component, so a floating ornament cannot be declared a grip"
+  ],
+  "can_fail": true,
+  "run_at_declared_row_px": [
+   479,
+   527
+  ],
+  "run_width_px": 49,
+  "quarter_of_widest_px": 179.0,
+  "quarter_rule_applies": true,
+  "note": "applies as written"
+ },
+ "sprite_choice_note": "composed from the tier-3 sprite rather than the family master, the same choice the shadow_blade rows make (t3 v09). The twinblade master exists in three versions (master, v02, v03) with no ruling on which is authoritative, while the t3 sprite is the drawing that was judged, so the sprite is the file with no ambiguity about what it is.",
+ "status": "declared",
+ "carry_decided_by": "which end the declared reach is measured to, not by counting ink above and below the point"
+}
