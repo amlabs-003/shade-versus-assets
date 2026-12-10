@@ -42,5 +42,12 @@
  "open_conflicts": [
   "t3's 'violet thread grips' was removed from the prompt at e7e45502; the t3 sprite was drawn before that removal and kept the identity handle, which is the correct reading either way",
   "the blade-share measure is degenerate on an unlit tier and on a half-turned pair; reported in each fit record, gated on nothing"
- ]
+ ],
+ "status": "superseded in part: main's ruling of 2026-12-10 02:39 holds this set back from the user until the t2 to t3 step runs upward",
+ "held_back": {
+  "by": "main, 2026-12-10 02:39",
+  "why": "tier 3 measures less lit than tier 2 (mean luminance 112.2 against 141.6, red-hot area 0.569 against 0.744), so the ladder runs backwards. A change of light is not an increase in it",
+  "re_spec": "NERO/docs/spec_twin_fangs_light_step_2026-12-10.md",
+  "what_stands": "both sprites pass identity at 1:1, seven of seven parts, and the stamps and fits recorded here are unchanged; the drawing is not the fault, the tier text is"
+ }
 }
