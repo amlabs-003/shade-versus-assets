@@ -877,7 +877,7 @@ haft's width even on a bar where the width is known exactly. The replacement mea
 ways on the same 38 px bar reading 37.77 to 38.53 px across five angles) is the one any future verdict reads. The test is
 kept and its failing direction is kept as the record of how this was found, rather than deleted once it had served.
 
-## The pale rim: in the master, and it survives the 512 build
+## The pale rim, measured on soul_reaper: in the master, and it survives the 512 build
 
 The crescent's outer edge carries a pale rim, and on a near-black weapon going onto a dark HUD it is the only reason the
 weapon reads at all. A one or two pixel edge is exactly what an area-average downscale eats, so it is measured rather
@@ -898,7 +898,42 @@ The two criteria were declared before the numbers, from reasons rather than from
 - **survives**: the rim is at least 1.5 px thick in the export's own pixels, because a bilinear sample needs more than
   one source pixel for an edge to still read as an edge. Export reads 2 px - PASS.
 
-So the rim is in the master drawing and not something a preview adds, and it survives the shipping resolution. It thins
+So on soul_reaper the rim is in the master drawing and not something a preview adds, and it survives the shipping
+resolution. This is one family and not the library: doom_axe's flame edge and void_spear's blade edge have not been
+measured, so no sentence here may be read as a claim about all eight. It thins
 in luminance terms by 9 percent and does not thin in thickness terms at all, which is the right shape of result for an
 area average on a two-pixel edge. No change to the master is needed. The comparison at 5x nearest is beside the numbers
 at `NERO/weapons/soul_reaper/rim/`.
+
+## The head off the declared line: a constant of the drawing, not a drift
+
+The question was whether the head is drawn below the line the composition declares. Two things had to be separated
+first, because the earlier attempt at this measure ran a head locator on a composed row and produced nonsense - the same
+locator whose width reading a synthetic bar has already discredited:
+
+- **the offset** of the head's mass from the shaft axis. For an axe or a scythe this is a design property: the blade
+  side carries the mass, so the head hangs off the haft. It is a property of the MASTER, measured once, because the rows
+  are a rigid copy of the master.
+- **the variation** of that offset from frame to frame in a delivered row. That is the defect test, and it reads
+  `row_rigidity.json` rather than a new measurement.
+
+Head region: ink more than 45 percent of the drawn grip-to-tip distance from the grip. Axis: the declared grip
+declaration's own measured axis centre. Tolerance on the VARIATION, declared before the numbers: **2.5 master px**,
+because at the 512 build a character standing 360 px tall on a 900 px figure has 2.5 master px in one display pixel, and
+a movement smaller than a display pixel cannot show.
+
+| family | head centroid off the axis | as row px | as % of the head's own width | head reaches L / R of the axis | worst per-frame variation |
+| --- | --- | --- | --- | --- | --- |
+| doom_axe | -88.0 master px | -80.5 | -13.5% | 350 / 303 | 1.18 px |
+| soul_reaper | +73.5 master px | +84.9 | +10.4% | 320 / 385 | 0.96 px |
+| void_spear | +0.3 master px | +0.4 | +0.1% | 174 / 174 | 0.77 px |
+
+All three are inside the tolerance, so the offset is a constant of each drawing and not a per-frame drift. The numbers
+say what the eye saw: an axe head sits 80 row px to its blade side and a scythe head 85 row px to its own, which is what
+a hafted head does, while a spear's head is on the axis to within half a pixel. The "drawn down" reading was the axe's
+design, and it is the same amount in every frame.
+
+Also: the head's centroid sits at 64 percent of the drawn grip-to-tip distance on doom_axe (420.5 of 656), 70 percent on
+soul_reaper (474.0 of 676) and 64 percent on void_spear (406.2 of 636), so the mass of every head is nearer the hand than
+the tip is. That is a fact about where the mass sits, not a defect, and it is recorded so nobody measures it again and
+calls it one.

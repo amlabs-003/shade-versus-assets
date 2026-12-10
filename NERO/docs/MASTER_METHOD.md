@@ -1880,3 +1880,14 @@ Two rules follow, and they are the same rule twice. A measure states the build i
 resolution it covers, because a proof at 256 effective pixels says nothing about a number at 128. And a total is
 re-derived from its parts when any part changes, rather than adjusted by the difference, because an adjustment keeps the
 old error in place and a re-derivation does not.
+
+## A rebuild adds to a row's history; it never replaces it
+
+A generated row carries provenance, and some of that provenance cannot be produced again: which sheet it replaced, what
+the cell used to be, which paths were checked against the tree and at which commit, and why each earlier rebuild
+happened. A re-run of the composer writes a fresh sidecar and knows none of it.
+
+So a rebuild merges. The old sidecar's history and its claims are carried into the new one, and the reason for the
+rebuild is added as an entry rather than overwriting the record of the last one. A sidecar that only describes the
+current build is a sidecar that has lost the evidence of every build before it, and the current build is the one thing
+anyone can reproduce.
