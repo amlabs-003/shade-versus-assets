@@ -1,3 +1,11 @@
 __pycache__/
 *.pyc
 *.pyo
+
+# Build-resolution exports are arithmetic on the composed rows, regenerable in one command:
+#   python3 NERO/tools/export_res.py --family void_spear --res 1024,512,256
+# The size table and the display-size comparisons are kept; the exports themselves are not, because a
+git repo that stores every resolution of every row stores the same pixels many times over.
+NERO/weapons/*/res/1024/
+NERO/weapons/*/res/512/
+NERO/weapons/*/res/256/

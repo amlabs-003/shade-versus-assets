@@ -1,0 +1,34 @@
+{
+ "family": "void_spear",
+ "ceiling": 1024,
+ "table": [
+  {
+   "res": 1024,
+   "rows": 13,
+   "px": 159219712,
+   "png_bytes": 37469019,
+   "png_mb": 37.5,
+   "rgba_mb": 636.9,
+   "note": "ceiling"
+  },
+  {
+   "res": 512,
+   "rows": 13,
+   "px": 39804928,
+   "png_bytes": 11044807,
+   "png_mb": 11.0,
+   "rgba_mb": 159.2,
+   "note": "export"
+  },
+  {
+   "res": 256,
+   "rows": 13,
+   "px": 9951232,
+   "png_bytes": 3251946,
+   "png_mb": 3.3,
+   "rgba_mb": 39.8,
+   "note": "export"
+  }
+ ],
+ "note": "1024 is the ceiling: it is the size the sources were drawn at, and an export above it would need new drawings rather than a bigger number here."
+}
