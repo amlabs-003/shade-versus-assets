@@ -1,0 +1,65 @@
+{
+ "_what": "1:1 identity verdict on the twinblade hero master v02, judged on the delivered 1024x1024 file",
+ "_authority": "NERO/prompts/masters/master_twinblade.txt as generated, sha1 a7e45ef122a9 raw and e631f4a3ac8d flat",
+ "_rule": "Judged at 1:1 on the shipped file. No resample, no thumbnail, no contact sheet.",
+ "family": "twinblade",
+ "path": "NERO/weapons/twinblade/master_twinblade_v02_2026-12-10.png",
+ "size_px": [
+  1024,
+  1024
+ ],
+ "mode": "RGBA",
+ "judged_at": "1:1 on the shipped file",
+ "parts_at_1to1": [
+  {
+   "part": "two black crescent kama blades with a bright blue-white inner edge",
+   "result": "present",
+   "note": "both blades black and crescent, each carrying a strong blue-white inner edge along its whole cutting curve"
+  },
+  {
+   "part": "hooked rear spur on each blade",
+   "result": "present",
+   "note": "each blade terminates in a curled hook on its rear edge, and the two are drawn as one pair"
+  },
+  {
+   "part": "faint blue floral engraving on each upper flat",
+   "result": "present",
+   "note": "faint blue floral linework on the upper flat of both blades, legible at 1:1 and quiet enough to stay a surface detail"
+  },
+  {
+   "part": "short grip of lilac cord wrapped over a dark core on each blade",
+   "result": "present, with a colour caveat",
+   "note": "the wrap and the dark core are both there and correct; the cord reads blue-violet rather than lilac"
+  },
+  {
+   "part": "spiked star head end weights with blue tassels",
+   "result": "present",
+   "note": "a spiked star weight with a blue tassel at the butt of each grip, at the same point on both blades, so the both-ends rule holds on this sheet"
+  },
+  {
+   "part": "dark link chains between them",
+   "result": "present",
+   "note": "one continuous dark-link chain, every loop closed, joined to both star weights and trailing nowhere"
+  }
+ ],
+ "identity_result": "6 of 6",
+ "verdict": "pass on identity, with two judgement calls recorded below and neither of them hidden in the count",
+ "judgement_calls": [
+  {
+   "what": "the grip cord reads blue-violet rather than lilac",
+   "note": "the master prompt asks for lilac cord over a dark core, and the same reading was a recorded defect on the 2026-12-09 candidate. Here the part is present, correctly wrapped, over a dark core, and it is one colour on one part rather than a missing piece. Recorded as a colour caveat, not as a part failure."
+  },
+  {
+   "what": "the chain is much longer than the one blade length he asked for",
+   "measured": "one blade is 205 px of the delivered 976 px weapon height. The chain hangs about 700 px below the blade region, roughly 3.4 blade lengths of drop, in four loops",
+   "note": "the blades themselves sit close together with the chain slack, which is the shape he asked for, and the canvas came back near square at 952x1024 instead of the old 1024x512. So the rebuilt chain clause did what it was written to do and then went further on length. It is a judgement call and not a pass: a chain this long has to be kept inside every gameplay frame, and the frame prompts assume the chain stays between the blades."
+  }
+ ],
+ "the_note_main_asked_for": {
+  "what": "the library's animation rows are figure frames while this family's master is a weapon sheet",
+  "why_it_matters": "what is new is not the sheet's shape, it is that twinblade has never had a row. The row-drawing step for this family must be checked against the fact that its master carries no figure, no grip anchor and no haft length before it runs, rather than assumed",
+  "also": "NERO/docs/GRIP_LENGTH_AUDIT.md records twinblade's haft_px as NOT MEASURED and by design until a master is accepted, so the grip length is a refinement taken off this master once main accepts it"
+ },
+ "gates": "fit, clip, component and margin gates all pass; see NERO/manifests/twinblade_master_v02_fit_2026-12-10.json",
+ "supersedes_nothing": "NERO/weapons/twinblade/master_twinblade.png at 1024x512 is untouched, as ordered, and is not upscaled"
+}

@@ -35,71 +35,70 @@ amount, none of them the one that carries the amount for a given tier.
 That is the same class main named on shadow_blade's "burning": a word that belongs to another tier sitting in a
 field that prints at every tier.
 
-## Tier 2: one colour of fire, the whole blade
+## The rule this settles, and it outranks the ladder
+
+Main's ruling of 2026-12-10 02:41: **our ladder never overrides his own description of the weapon.** The brief's
+construction sentence for this family says the blade is `white-hot with a pale core and an orange-yellow flame
+band along its edges`. That stays true at every lit tier. A family that contradicts his sentence to satisfy our
+rule is a family that will fail his eye, and he will not be able to tell us why.
+
+So the step between tier 2 and tier 3 is extent, and nothing else. The fire is the same fire at both tiers; at
+tier 2 it stays on the blades and at tier 3 it reaches the guard and the hilt.
+
+This replaces an earlier draft of this document that cooled tier 2 to a single colour of fire. That draft is
+withdrawn: it bought the step by spending his description, which is the wrong currency.
+
+## Tier 2: the fire on the blades
 
 Replace the tier summary with:
 
-    the two blades burning with red-orange flame along their whole length, bright and complete from base to
-    point, one single colour of fire with no white core in it
+    the two blades white-hot with a pale core and an orange-yellow flame band along their edges, the fire held
+    to the blades and not reaching the guard, the boss or the hilt
 
 Replace tier 2's light sentence with:
 
-    The weapon's own light is red-orange flame, and at this tier it is the whole blade: both blades burn bright
-    and complete from base to point in one single colour of fire, with no white core and no second colour
-    anywhere in the flame.
+    The weapon's own light is the flame of the two blades: each blade white-hot with a pale core and an
+    orange-yellow flame band along its edges, and at this tier the fire is held to the blades, with nothing lit
+    on the guard, the boss or the hilt.
 
-Replace tier 2's tier part with:
+Tier 2's identity part stays exactly as it is: `white-hot blade with a pale core and an orange-yellow flame band
+along its edges, the band's tongues continuous with the blade`. It is his sentence and it is correct at this
+tier. The earlier draft changed it to a red-orange form and that change is withdrawn.
 
-    the blade burning with red-orange flame along its whole length, the flame tongues continuous with the blade
-
-The old part asked for `white-hot blade with a pale core`. That is an amount in the identity list, and it is the
-reason tier 2 came back as bright as it did: an identity list that carries an amount wins against a tier line
-that carries less.
-
-## Tier 3: the same fire, hotter and further
+## Tier 3: the same fire, further
 
 Replace the tier summary with:
 
-    the same fire gone hotter at the core, white-hot down the middle of each blade with the flame edges turning
-    blue-white, and the fire reaching beyond the blades onto the guard and the hilt
+    the same white-hot blade with its pale core and its orange-yellow flame band, and the fire now reaching
+    beyond the blades onto the guard curl, the boss and the hilt
 
 Replace tier 3's light sentence with:
 
-    The weapon's own light is the same flame, and at this tier it has gone hotter: each blade is white-hot down
-    its middle with its flame edges turning blue-white, and the fire reaches off the blades onto the guard curl,
-    the boss and the hilt.
+    The weapon's own light is the flame of the two blades, white-hot with a pale core and an orange-yellow band
+    along the edges, and at this tier the fire reaches beyond the blades onto the guard curl, the boss and the
+    hilt, so the light covers more of the weapon than at the tier below.
 
-Add at tier 3:
+Add at tier 3, and only at tier 3:
 
-    the flame white-hot down the middle of each blade with its edges turning blue-white
     the fire reaching off the blades onto the guard and the hilt
 
-Both ends move, so the increase is intensity and extent together, and it is one colour of fire getting hotter
-rather than a second colour arriving.
+Nothing else moves between the two tiers. Same colour, same temperature, same core: more of the weapon alight.
 
-## Three things for the builder to watch, all from this family's own negatives
+## How the step gets measured
 
-1. `a polished flat, a ground bevel or white metal highlights` - the blue-white at tier 3 is flame light on the
-   flame edges, not a white metal highlight on steel. If the negative reads it as metal, tier 3 loses the edge
-   colour. The tier part says "flame" and "its edges", which is the surface the negative was not written about.
-2. `violet or teal light` - blue-white sits close to both in wording and nowhere near them in the picture. It
-   must not drift to either.
-3. `an unadorned gold handle` - the fire reaching the hilt must leave the gold filigree, the blue enamel inlays
+Extent of light, not brightness of light: the red-hot and near-white area of the whole weapon, t3 against t2, on
+the delivered 1024 sprites. The step is upward when that area is larger at tier 3, and the increase is expected
+outside the blade region because that is where the new light is. It is a report and not a gate, as every area
+measure in this library now is.
+
+## Two negatives in this family that touch the new light
+
+1. `a polished flat, a ground bevel or white metal highlights` - this bans a highlight on steel, not the flame's
+   own pale core. His blade has a pale core at every lit tier and the negative must not delete it.
+2. `an unadorned gold handle` - the fire reaching the hilt must leave the gold filigree, the blue enamel inlays
    and the bird head intact and readable. Lit gold is still gold, and the handle is identity at every tier.
-
-## One conflict main should know about, with my read
-
-The brief's own construction sentence for this family is `white-hot with a pale core and an orange-yellow flame
-band along its edges`. Main's tier 2 asks for a single colour of fire with no white core. The tier line
-overrides material wording, so it can be drawn, but it means tier 2 draws a cooler blade than the user's own
-description of the weapon, and tier 3 restores it and goes past it.
-
-I am building it as ordered, because a hotter core at tier 3 needs a cooler core at tier 2 to be hotter than. If
-main would rather keep the brief's white-hot blade at both tiers, the two tiers then have to separate on extent
-alone: tier 2's fire stays on the blades and tier 3's reaches the guard and the hilt. That is a one-line change
-and it should be settled before foundation builds, not after.
 
 ## After the stamps arrive
 
 Redraw tier 2 and tier 3 only, tier 1 untouched. Judge the three at 1:1, then the one-second test on t2 against
-t3, and report the numbers with the pictures. The set does not go to the user until the step runs upward.
+t3, and report the extent numbers with the pictures. The set does not go to the user until the step runs upward.

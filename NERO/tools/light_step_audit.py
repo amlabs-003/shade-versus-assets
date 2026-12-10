@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Report whether a family's lit tiers are separated by more than one clause, and where its light words live.
+"""THE FINDING, and read this before drawing any family.
 
-Why this exists. On 2026-12-10 the user looked at the shadow_blade ladder and said there was no difference
-between tier 2 and tier 3. He was right and it was measurable: red-hot area 0.0375 at t2 against 0.0311 at
-t3. The cause was not the drawing. `build_tier_prompts.py` writes the light paragraph from
-`weapon_model.glow()`, which returns one bare colour word per family, so every lit tier of a family receives
-an identical light sentence, and the only thing separating the tiers is one clause inside the TIER line.
+Every family in this library separates its lit tiers with ONE clause inside a sentence that also carries
+material and finish. All eight of them. The light sentence itself is identical at every lit tier, because it
+is generated from one bare colour word per family. Every family's shared construction paragraph and its base
+identity list also carry light words, and those fields print at every tier.
 
-This script answers, for every family at once and without a draw:
-  - what light sentence each tier receives,
-  - whether the lit tiers' light sentences are identical,
-  - which sections of the prompt actually differ between the lit tiers,
-  - which light words sit in the shared construction paragraph, which prints at every tier.
+    A field that prints at every tier must not carry an amount.
+
+That is a schema problem, not a drawing problem. It was invisible until two families were looked at closely on
+2026-12-10, and it was measurable when they were: shadow_blade's tier 3 came out with LESS red-hot area than
+its tier 2 (0.0311 against 0.0375), and twin_fangs' tier 3 came out darker than its tier 2 (mean luminance
+112.2 against 141.6), so both ladders ran flat or backwards while every part of both weapons was correct.
+
+What this script does, for every family at once and without a draw:
+  - prints the light sentence each tier receives and whether the lit tiers' sentences are identical;
+  - prints which sections of the prompt actually differ between the lit tiers;
+  - prints the light words sitting in the fields that print at every tier: the base identity list and the
+    shared construction paragraph.
 
 IT IS A REPORT, NOT A GATE. Nothing here passes or fails a family, and no reading in it is evidence about a
 drawing: it reads generated text. Its job is to say where the next family would repeat the fault.
@@ -71,6 +77,24 @@ def _skip(line):
             or s.startswith("tier is accepted") or s.startswith("verdict lives in"))
 
 
+def _every_tier_fields(fam):
+    """Light words in the fields that print at every tier: the base identity list and the construction.
+
+    Tier parts are excluded on purpose. They first appear at their own tier, so they are filtered by tier and
+    are allowed to carry an amount; the base identity list and the construction print at all three.
+    """
+    body = B.body_for(fam, 1)
+    sec = _sections(body)
+    ident = " ".join(ln.strip() for name, ln in sec if name == "identity list" and ln.strip())
+    cons = _construction(sec)
+    out = {}
+    for field, text in (("identity list", ident), ("construction", cons)):
+        hits = sorted({w for w in LIGHT_WORDS if re.search(r"\b%s\b" % re.escape(w), text.lower())})
+        if hits:
+            out[field] = hits
+    return out
+
+
 def audit_family(fam):
     tiers = {}
     for t in (1, 2, 3):
@@ -82,8 +106,7 @@ def audit_family(fam):
     lit = [t for t in (1, 2, 3) if tiers[t]["lit"]]
     rec = dict(family=fam["id"], lit_tiers=lit, lights={t: tiers[t]["light"] for t in (1, 2, 3)},
                identical_lit=len({tiers[t]["light"] for t in lit}) <= 1 if len(lit) > 1 else None,
-               diffs={}, construction_light_words=sorted({w for w in LIGHT_WORDS
-                                                          if re.search(r"\b%s\b" % re.escape(w), _construction(tiers[1]["sec"]).lower())}))
+               diffs={}, every_tier_fields=_every_tier_fields(fam))
     for i, a in enumerate(lit):
         for b in lit[i + 1:]:
             la = [ln.strip() for ln in tiers[a]["body"].split("\n") if not _skip(ln)]
@@ -111,6 +134,11 @@ def main():
     verbose = "--verbose" in sys.argv
     recs = [audit_family(fam) for fam in D.WEAPONS]
     flagged = []
+    print("THE FINDING: every family separates its lit tiers with one clause inside a sentence that also")
+    print("carries material and finish, and the light sentence itself is identical at every lit tier.")
+    print("A field that prints at every tier must not carry an amount. This is a schema problem, not a")
+    print("drawing problem, and it is the first thing to read before drawing a family.")
+    print()
     print("%-14s %-9s %-8s %s" % ("family", "lit tiers", "lights", "what separates the lit tiers"))
     print("-" * 100)
     for r in recs:
@@ -125,9 +153,9 @@ def main():
                                       "SAME" if same else ("differs" if same is False else "-"), desc))
         if same:
             flagged.append(r)
-        if r["construction_light_words"]:
-            print("               light words in the shared construction: %s"
-                  % ", ".join(r["construction_light_words"]))
+        for field, words in sorted(r["every_tier_fields"].items()):
+            print("               amounts in a field that prints at every tier: %s -> %s"
+                  % (field, ", ".join(words)))
         if verbose:
             for t in (1, 2, 3):
                 print("               t%d light: %s" % (t, r["lights"][t][:150]))
@@ -139,8 +167,8 @@ def main():
                                              r["lights"][r["lit_tiers"][0]][:110]))
     print()
     print("A family flagged here is not broken and a family not flagged here is not proven: this reads the")
-    print("generated text, not the drawing. The fault it finds is structural - one light sentence for two")
-    print("tiers - and the fix is to put the amount in the sentence that carries the amount.")
+    print("generated text, not the drawing. The fault it finds is structural, and the fix is one rule: the")
+    print("amount lives in the sentence that carries the amount, and nowhere that prints at every tier.")
     return 0
 
 

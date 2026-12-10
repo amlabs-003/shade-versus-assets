@@ -1,0 +1,26 @@
+{
+ "_what": "The delivered void_spear tier 1 sprite does not stand as the current tier 1's drawing, and this is not a mapping.",
+ "family": "void_spear",
+ "tier": "t1",
+ "delivered": {
+  "path": "NERO/weapons/void_spear/t1/weapon_void_spear_t1_sprite_v05.png",
+  "drawn_from_stamp": "4bcecf814bc8",
+  "verdict": "pass at the time, seven of seven, judged 1:1"
+ },
+ "current_prompt_stamp": "1a258b1088de",
+ "stamps_this_file_has_passed_through": {
+  "4bcecf814bc8": "what v05 was drawn from",
+  "398c4ded0211": "the stamp main quoted at 02:28:09",
+  "df3fe67f09c7": "the light moves",
+  "1a258b1088de": "current, after the gold exemption closed"
+ },
+ "the_diff_is_positive_and_material": [
+  "the light sentence flipped from 'The weapon's own light is violet, with a red-pink glow in the blade window and the collar core' to 'The weapon carries no light of its own at this tier' - tier 1 became an unlit tier",
+  "two identity parts lost the word 'glowing': the blade window's lightning-crack lines and the collar's keyhole core",
+  "the negatives were rewritten from the gold exemption to the gold prohibition"
+ ],
+ "why_that_matters": "the delivered t1 was drawn with a lit blade window and a lit collar core. Under the current prompt a light at tier 1 is a failure of the drawing, so the sprite that passed is now the wrong picture for its own tier, and the family's ladder starts flat for the same reason shadow_blade's did: tier 1 was already lit.",
+ "conclusion": "redraw void_spear tier 1 from 1a258b1088de. It is not a mapping and no stamp map is recorded for it.",
+ "what_stands": "everything measured on the delivered sprite stands as measured; the drawing is not the fault, the tier text moved under it.",
+ "found": "2026-12-10, by diffing the prompt at the commit that produced v05 against the current file"
+}

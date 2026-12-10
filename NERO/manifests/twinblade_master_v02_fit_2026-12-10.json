@@ -1,0 +1,85 @@
+{
+ "_what": "fit and delivery record for the twinblade hero master v02, the family's first 1024x1024 weapon master",
+ "family": "twinblade",
+ "raw": {
+  "path": "/downloads/twinblade_master_2026-12-10.png"
+ },
+ "drawn_from": {
+  "prompt": "NERO/prompts/masters/master_twinblade.txt",
+  "sha1_raw": "a7e45ef122a9",
+  "sha1_flat": "e631f4a3ac8d",
+  "chars_raw": 2903,
+  "chars_flat": 2894,
+  "references": [
+   "NERO/reference/weapons/w_twinblade_chained_blades.jpg",
+   "NERO/reference/weapons/w_twinblade_ring_blade.jpg"
+  ],
+  "method": "tools image edit, smart mode, aspect 1:1, image size 1K, two reference images, the live generated master prompt as the instruction"
+ },
+ "instrument": "NERO/tools/prep_weapon_master.py",
+ "scale": 0.833476,
+ "subject_px": [
+  904,
+  976
+ ],
+ "trim_margins_px": {
+  "left": 24,
+  "right": 24,
+  "top": 24,
+  "bottom": 24
+ },
+ "delivered": {
+  "delivery_canvas": [
+   1024,
+   1024
+  ],
+  "trimmed_canvas": [
+   952,
+   1024
+  ],
+  "pad_offset": [
+   36,
+   0
+  ],
+  "delivered_margins_px": {
+   "left": 60,
+   "right": 60,
+   "top": 24,
+   "bottom": 24
+  },
+  "delivered_subject_px": [
+   904,
+   976
+  ],
+  "margin_floor_px": 24,
+  "rule": "the master prompt lets the frame follow the object's shape and the fit produced 952x1024; main asked for a 1024x1024 hero master, so the trimmed sheet is centred on a 1024x1024 canvas with no resampling and the 24 px margin floor is respected on all four sides"
+ },
+ "blade_share": {
+  "axis": "vertical",
+  "weapon_length_px": 976,
+  "blade_length_px": 205,
+  "blade_share_of_height": 0.21,
+  "brightness_ref": 101.8,
+  "brightness_at_boundary": 81.0,
+  "rule": "first sustained drop below 0.80 of the tip tenth's mean brightness",
+  "caveat": "a brightness boundary, and it only holds where the blade is a distinct bright segment of the weapon. On a greatsword or a scythe the blade is most of the object and this reads a guard or a collar instead; on a claw gauntlet there is no blade segment at all. Read the number only for a family whose blade is a segment, and read a share near zero as an absent measurement rather than a short blade"
+ },
+ "components": {
+  "measured": 152,
+  "subject_ink_share": 0.998621,
+  "debris_components": 151,
+  "debris_px": 348,
+  "debris_inside_box_px": 348,
+  "largest_debris_px": 16,
+  "outside_box_components": 0,
+  "reading": "151 fragments of 1 to 16 px, 348 px in total, about 0.2 per cent of the ink, none outside the subject box and none large enough to be a detached piece. A report; nothing gates on it."
+ },
+ "jump_against_previous_sheet": "jump against the sheet the family last carried, /home/sandbox/proj/assets/NERO/weapons/twinblade/master_twinblade.fit.json: debris_components 6 to 151. A jump on the ground is the ground; a jump on the body is a hole forming",
+ "gates": {
+  "clip": "pass, 24 px on every side of the trimmed canvas and 24 px top and bottom of the delivered canvas",
+  "components": "pass, one subject holding 99.86 per cent of the ink",
+  "margin_floor": "pass, every margin at or above 24 px"
+ },
+ "verdict_record": "NERO/weapons/twinblade/master_twinblade_v02_2026-12-10.json",
+ "supersedes_nothing": "NERO/weapons/twinblade/master_twinblade.png at 1024x512 is untouched, as ordered, and is not upscaled"
+}
