@@ -139,7 +139,14 @@ WALK would have lifted the soles 153 px. The fix is not "find the real sole row"
 pinned to the ground at all. `--layer figure|weapon` is required with no default. A figure layer's crop is placed on
 `row_cell`'s declared ground, and the report carries `declared_ground_px`, `sole_pin_px` (what the pin moved the crop
 by) and `pin_excluded`. A weapon layer is refused with exit 2, naming the pose transform as the thing that places it and
-this tool as not owning it. JUMP and FALL are excluded by name in `PIN_EXCLUDED`, not by being lowest.
+this tool as not owning it. That refusal is final: the frame lane's sheets are weapon-only and transparent, its builder
+never opens a body file, and the game composites the weapon layer at runtime. The figure branch's first real input is the
+draw lane's body layers, which are not in this tree yet - the frame lane's rebuild does not exercise it, because those
+are weapon layers and they refuse here.
+
+A mixed layer cannot reach the pin either: a blade below the soles on a figure layer is dropped as a fragment before
+placement (measured, a 40 px blade gives `dropped_fragments` 1), so the 153 px lift could only ever happen on the weapon
+path. Recorded here so the next reader does not try to build that case. JUMP and FALL are excluded by name in `PIN_EXCLUDED`, not by being lowest.
 
 Two numbers stay apart on purpose: the declared ground is the fact, the measured sole row is a measurement. A delta over
 tolerance is a defect in the drawing and is reported, never corrected by the pin - a pin that also corrected the drawing

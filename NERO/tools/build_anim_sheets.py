@@ -275,6 +275,13 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if a.layer == "weapon":
+        # A mixed layer cannot reach this pin in the first place: a blade below the soles on a figure layer is dropped as a
+        # fragment before placement (measured: a 40 px blade below the soles gives dropped_fragments 1), so the 153 px
+        # lift could only ever happen on the weapon path. That is why the refusal is the fix rather than a guard.
+        #
+        # The figure branch's first real input is the draw lane's body layers, which are not in this tree yet. The frame
+        # lane's rebuild does NOT exercise it - those are weapon layers, and they refuse here.
+        #
         # FINAL, not a placeholder. The pipeline settles it: the frame lane's sheets are weapon-only and transparent, its
         # builder never opens a body file, and no figure has ever been in them - the only flattened images it makes are a
         # look-check over a body and a contact sheet, neither shipped. The game composites the weapon layer onto the
