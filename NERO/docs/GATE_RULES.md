@@ -1071,3 +1071,27 @@ into every sidecar it produces, so the declaration travels with the row rather t
 
 Consequence for the record: doom_axe IDLE carries no row defect. The failure recorded against it at f4 of six and f7 of
 twelve was this measure, not the drawing, and the row-defect label is withdrawn with it.
+
+## What the withdrawal changed across the tree: 94 failures to 43, and a family that was never failing the way it read
+
+Every row gated twice, before and after the width-over-figure withdrawal, same sheets, same composer. Failures added:
+**0**. Failures removed: **51**, every one of them "head width over figure height". No other failure moved on any row.
+Tree-wide 94 to 43. Rows passing: 40 of 52.
+
+Eleven rows changed verdict, all of them doom_axe:
+
+| row | before | after | | row | before | after |
+| --- | --- | --- | --- | --- | --- | --- |
+| ATTACK_1 | fail 8 | fail 4 | | RUN | fail 8 | fail 5 |
+| ATTACK_2 | fail 12 | fail 5 | | SPECIAL_ATTACK | fail 16 | fail 7 |
+| DEATH | fail 10 | fail 5 | | VICTORY | fail 8 | fail 3 |
+| FALL | fail 3 | fail 1 | | WALK | fail 10 | fail 4 |
+| GET_UP | fail 6 | fail 2 | | IDLE | fail 1 | **pass** |
+| JUMP | fail 8 | fail 3 | | | | |
+
+doom_axe HIT and all thirteen rows of shadow_blade, soul_reaper and void_spear are unchanged.
+
+Read that as what it is: doom_axe carried 51 failures across twelve of its thirteen rows from a measure dividing by a
+denominator that moved with the pose, and the family was recorded as failing for as long as that measure was live. The
+43 failures that remain on it are head length, a measure taken along the row's own declared angle against the master's,
+and they are the first thing the gate has said about that family that is about the drawings.
