@@ -374,9 +374,11 @@ That check would catch a real mismatch too, so it stays.
 
 ### Rows are discovered by path today, and a future pattern has to match both forms
 
-Nothing globs `NERO/weapons/shadow_blade/t3/rows/`. `weapon_gate.find_sheet` looks only in `NERO/anim/<family>/` for
-`anim_<family>_<anim>_*_v01.png`, and a row reaches the gate because a caller passes its path. That is why the
-`.pre_rebuild` marker could be added to six sheets without breaking anything: no code was reading them by name.
+When the `.pre_rebuild` marker was first added, nothing searched the rows directory by name, which is why that rename
+broke nothing. That is no longer true: `weapon_gate.find_sheet` now searches `NERO/weapons/<family>/*/rows/` before the
+delivered sheets, matches both row name forms, and passes what it finds through `prefer_live`, which drops a
+`.pre_rebuild` sheet whenever a live one sits beside it. The marker is load-bearing in the gate now, and the pattern is
+what decides which build a row is measured from.
 
 It will not stay that way, and there are two forms to match. The pre-rebuild row is `row_<ANIM>_<n>x1536*.png`:
 the cell in the name records which build composed it, and the wildcard is there because the same row carries a
@@ -390,9 +392,18 @@ A pattern that matches only the pre-rebuild form skips every rebuilt row, and on
 library and reports a clean result on what it found. That is rule 1 above with a different spelling, and it is more
 likely now rather than less, because the two builds of a row no longer share a name shape.
 
-The pipeline script, `NERO/tools/frames/derive_weapon_row.py`, is source rather than a tool: it carries the pose table
-in its own `arc()` function instead of reading it from the prompts, so for the eleven rows that had no row it is the
-only record of the arc. Read it as the record of what the arc was, not as something to run and then throw away.
+The warning then came true inside the hour, which is worth recording because it is the clearest case in this tree of
+why these rules exist. It was written at `44a6aa41`, and by the time the six rebuilt rows landed, `find_sheet` was
+matching only the cell form: on IDLE, ATTACK_1, ATTACK_2, JUMP, SPECIAL_ATTACK and WALK it resolved to the
+pre-rebuild sheet, so the gate would have reported the old build as current on exactly the six rows that had just been
+rebuilt. Nothing was wrong with the sheets and nothing was measured wrongly - the gate found a sheet every time and
+said nothing about which one. Caught and fixed at `70dff05a`, which matches both forms and keeps `prefer_live` so a
+live sheet beats a `.pre_rebuild` record, with `gate_self_test` at 40 of 40 including a case for each form. A pattern
+that stops matching is silent, so the count of what it found is the only warning you get.
+
+`derive_weapon_row.py` is source, not a tool. Its pose table lives in its own `arc()` function, and for the eleven
+rows that had no sheet it is the only record of the arc those rows were built from. Treat it as the record, and change
+it the way a record is changed.
 
 ### A test that reports a dramatic drift is as likely to be wrong as the thing it tests
 
@@ -434,6 +445,13 @@ much of the old output was about the weapon. Per-cell numbers are in
 `NERO/docs/band_reference_superseded_2026-12-10.md`, which also lists the stored foot-slide figures taken on the old
 reference and not edited. That doc carries the full table - all 272 delivered cells with both references and the delta, no
 threshold applied - so nobody has to ask which side of a 1 px line a cell sat on.
+
+band_motion's hip and foot slide are figure-sheet measures. The slide is the movement of a frame's own ground
+contact group, which is a foot, taken only from frames with a single contact group and only on the idle and block
+classes. A weapon row is a layer with no body in it, so those measures do not exist there: do not read a weapon row as
+passing or failing them, and do not carry a body sheet's slide number onto one. BLOCK's 116 px foot slide against a
+20 px limit, measured on a body sheet on 2026-12-09, is a real defect that belongs to that body sheet. That defect is
+open: this paragraph records where the number belongs, not that the slide was fixed.
 
 ### head_box fires on part of what it is given
 

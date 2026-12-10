@@ -17,11 +17,12 @@ rebuilt counterpart exists or is imminent. The marker is the stronger of the two
 says which build composed the row, and `.pre_rebuild` says a live row is coming or already here. An
 unmarked cell name is not evidence that a row is live.
 
-As of af28935, six sheets carry a cell and `.pre_rebuild` - IDLE 6, WALK 8, JUMP 6, ATTACK_1 6,
-ATTACK_2 8, SPECIAL_ATTACK 10 - and seven carry a cell with no marker - HIT, BLOCK, FALL, GET_UP,
-DEATH, VICTORY, RUN - because no rebuilt counterpart exists for them yet. That is a dated statement
-about the tree rather than a rule: it will be wrong the moment the six land, and being checkable
-against the tree is the point of writing it down.
+As of 1383ff3, thirteen sheets carry a cell and `.pre_rebuild` - HIT 3, BLOCK 4, FALL 4, GET_UP 5,
+DEATH 6, VICTORY 6, RUN 8, IDLE 6, WALK 8, JUMP 6, ATTACK_1 6, ATTACK_2 8, SPECIAL_ATTACK 10 - and none
+carry a cell without a marker. Six rebuilt rows carry no cell at all, IDLE, WALK, JUMP, ATTACK_1,
+ATTACK_2 and SPECIAL_ATTACK, each with its cell in the sidecar beside it. That is a dated statement
+about the tree rather than a rule: it will be wrong the moment the remaining seven rebuilt rows land,
+and being checkable against the tree is the point of writing it down.
 
 Beside the row:
 
