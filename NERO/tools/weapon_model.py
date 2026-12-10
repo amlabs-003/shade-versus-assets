@@ -28,6 +28,12 @@ generator needs. If they disagree, the block wins and this file is corrected.
 # and pasted into all eight families it also forbade gold as a built material, which six families' own tier
 # lines ask for and which is twin_fangs' whole identity. A negative has to be about the thing it was written
 # against; a blanket sentence copied into eight families forbids six families' own brief.
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nero_cells as NERO_CELLS
+
 GOLD_VEIN = ("gold fracture veins or gold etching anywhere on the weapon, and the armour's gold veins, which "
              "are the armour's identity and not this weapon's")
 
@@ -473,7 +479,13 @@ def entry(fam_id):
                          "came back in the armour's palette." % fam_id)
 
 
-def canvas_clause(weapon=True, second_image=False):
+def canvas_clause(weapon=True, second_image=False, cell=None):
+    """The canvas sentence, rendered from a cell rather than from a literal.
+
+    The cell is a parameter because one renderer produces this sentence for two different cells: a gameplay frame is
+    1536 px square with its ground at 1360, a showcase is 1024 with its ground at 968. A constant that means two things is
+    the defect this sentence used to be.
+    """
     """The canvas sentence, in one place, because two generators carried two copies and they drifted.
 
     Two versions were tried before this one and both are recorded here so nobody re-adds them. "Generous
@@ -484,10 +496,10 @@ def canvas_clause(weapon=True, second_image=False):
     body height and loses nothing. So this asks for nothing but the whole subject inside the frame and
     nothing touching an edge.
     """
-    return _canvas(weapon=weapon, second_image=second_image)
+    return _canvas(weapon=weapon, second_image=second_image, cell=cell)
 
 
-def _canvas(weapon=True, second_image=False):
+def _canvas(weapon=True, second_image=False, cell=None):
     if weapon:
         subject = ("The whole figure from the crown to the soles of both feet, and the whole weapon including "
                    "its outermost point, are inside the frame")
@@ -497,7 +509,8 @@ def _canvas(weapon=True, second_image=False):
     if second_image:
         tail = ("One figure only in the first image, nothing from another pose or another variant in it; the "
                 "breakdown sheet is a second image in the same request and is not part of the first.")
-    return ("Canvas: 1024x1024. " + subject + ": no part of the subject touches or crosses an edge, because a "
+    canvas = (cell or NERO_CELLS.CELL_SHOWCASE)["canvas"]
+    return (f"Canvas: {canvas}x{canvas}. " + subject + ": no part of the subject touches or crosses an edge, because a "
             "draw clipped at an edge has lost pixels no fit can restore. " + tail)
 
 

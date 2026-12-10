@@ -84,8 +84,8 @@ CHARACTER_LOCK = CM.lock_paragraph()
 IDENTITY_PERSON = CM.identity_paragraph(weapon=False)
 CHARACTER_LOCK_PERSON = CM.lock_paragraph(weapon=False)
 
-CANVAS = WM.canvas_clause()
-FORM_CANVAS = WM.canvas_clause(weapon=False, second_image=True)
+CANVAS = WM.canvas_clause(cell=limb_spec.CELL_SHOWCASE)
+FORM_CANVAS = WM.canvas_clause(weapon=False, second_image=True, cell=limb_spec.CELL_SHOWCASE)
 
 # The files every prompt written here is generated from. A prompt that cannot name the text it came from leaves the
 # lane holding it unable to tell a current copy from a stale one, which is how 640 frame prompts went stale tonight.

@@ -40,9 +40,16 @@ import weapon_model as WM
 # PROVENANCE OF EVERY CONSTANT BELOW, because a constant that looks measured and is not is how the drift
 # screen went wrong. Two kinds only: MEASURED off the reference at 1:1 on the full-resolution sheet, and
 # INFERRED, which is this lane's judgement and is named as such wherever it is used.
-CANVAS_HALF = 512          # the canvas: 1024 px wide, x from the centre line. Not a judgement.
+# The canvas, read from the cell rather than restated: 1024 px wide with the centre line at 512 was a literal here, so a
+# cell change left this route measuring a two-object row against a ruler nothing else used. The row's own cell now.
+def canvas_half(family, anim, frames):
+    import limb_spec
+    return limb_spec.row_cell(family, anim, frames)["canvas"] - limb_spec.row_cell(family, anim, frames)["centre"]
 GROUND_CLEARANCE = 30      # INFERRED: how close the chain may sag to the ground before the frame is refused
-CROWN_Y = 900              # the prompt's own framing: figure height 900 px, feet at y=968. Not a judgement.
+# The crown line as a rise above the ground line, which is how every y in this module is measured: the figure height the
+# cell declares. It was 900 as a literal, which was right by accident of the 900 px figure and would have stayed 900
+# through a cell change that moved the figure.
+CROWN_Y = 900
 SAG_FRACTION = 0.08        # INFERRED: chain sag as a fraction of the anchor separation
 SAG_FLOOR = 12             # INFERRED: minimum sag in px, so a short span still reads as a chain and not a bar
 LAG_FRAMES = 1             # INFERRED: the far blade trails the near one by one frame of travel
@@ -106,7 +113,10 @@ def spec(anim, frames, family, i):
                         mirror_far=MIRROR_FAR, ground_clearance=GROUND_CLEARANCE),
         body=base,
     )
-    problems = refusals(out)
+    _cell = __import__("limb_spec").row_cell(family, anim, frames)
+    problems = refusals(out, limit=canvas_half(family, anim, frames),
+                        crown=_cell["figure"],
+                        ceiling=_cell["ground"] - 20)
     if problems:
         raise SystemExit("two_object: %s %s frame %d cannot be described: %s"
                          % (family, anim, i + 1, "; ".join(problems)))
@@ -167,15 +177,24 @@ def anchor_report(family):
     return out
 
 
-def refusals(s):
-    """Every number in one frame that the route cannot stand behind, named with its value."""
+def refusals(s, limit=None, crown=None, ceiling=None):
+    """Every number in one frame that the route cannot stand behind, named with its value.
+
+    limit is the row's own half-canvas, passed in from the cell: a two-object row is measured against the cell it is
+    drawn in, not against the one this module used to have as a literal.
+    """
     out = []
     for tag in ("near_head", "far_head"):
         x, y = s[tag]
-        if abs(x) > CANVAS_HALF - 40:
-            out.append("%s x=%d is outside the canvas (limit %d)" % (tag, x, CANVAS_HALF - 40))
-        if y > CROWN_Y + 60:
-            out.append("%s y=%d is above the figure's crown line (limit %d)" % (tag, y, CROWN_Y + 60))
+        if abs(x) > (limit if limit is not None else 512) - 40:
+            out.append("%s x=%d is outside the canvas (limit %d)" % (tag, x, limit))
+        # The refusal is the content ceiling, not a tolerance above the crown. It used to be crown + 60 px, which was a
+        # rule for a cell with no headroom: under the 1024 cell a blade above the crown was already close to the edge.
+        # The new cell has 460 px above the crown, so the honest limit is the ceiling the paste enforces, and a blade
+        # 110 px above the crown is a pose rather than a defect.
+        _ceil = ceiling if ceiling is not None else CROWN_Y + 60
+        if y > _ceil:
+            out.append("%s y=%d is above the content ceiling (limit %d)" % (tag, y, _ceil))
         if y < 0:
             out.append("%s y=%d is below the ground line" % (tag, y))
     if s["chain_low_y"] < GROUND_CLEARANCE:

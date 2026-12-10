@@ -731,31 +731,51 @@ REACH_REF = 600
 # 969 and 954 px of content against a 949 px ceiling and the row was refused at paste
 # (NERO/manifests/raw_boxes_void_spear_VICTORY.json, placement). The prompt therefore states the ceiling as
 # a line and the margin as a requirement, instead of asking for "margin" and leaving the number to a lane.
-CANVAS_PX = 1024
-SOLE_Y = 968
+# THE GAMEPLAY CELL. Declared as inputs, not as fractions that produce them: the weapon needs the room, so the figure is
+# 900 px with its soles on a ground line at 1360, which leaves 460 px above the crown for a 620 px reach to swing through,
+# and 176 px below the soles. The centre line is 758 and it is NOT canvas/2, which is 768 - ten pixels that would have been
+# quietly wrong in every frame of the library. Every renderer reads these, and a prompt that states a different cell is a
+# stale prompt rather than a variant one.
+CANVAS_PX = 1536
+GROUND_Y = 1360
+FIGURE_PX = 900
+CENTRE_X = 758
+EDGE_PX = 40
 TOP_MARGIN_PX = 20
-CONTENT_CEILING_PX = SOLE_Y - TOP_MARGIN_PX      # 948
-STANDING_FIGURE_PX = 900
-# A figure height in px does not bind a model that fits the content to the frame and gives the figure what
-# is left, so the prompt also states the margin as a share of the canvas, which it can honour. The px
-# number stays and wins where the two disagree, because px is what the paste measures.
-BAND_FRACTION = 0.05
-BAND_PX = int(round(CANVAS_PX * BAND_FRACTION))  # 51
-# A weapon-alone master is not a frame: prep_master.py bottom-anchors it at 968 and scales down until every side
-# has MARGIN px of clear canvas, so its ceiling is 968 - 24. Same shape of rule, its own number, and the number
-# comes from the step that measures it.
-# The figure as a share of the canvas, which is the form of the instruction that held in practice. A px figure
-# height did not bind a model that fits the content to the frame; the share does. The px equivalent is stated beside
-# it and wins where the paste measures, because px is what the paste can check.
-FIGURE_SHARE = 0.70
-FIGURE_SHARE_PX = int(round(CANVAS_PX * FIGURE_SHARE))       # 717
-# The lane's own wording, verbatim: it is the sentence that produced WALK 901 to 938, FALL 934 to 938 and JUMP 910
-# to 942 against the 948 ceiling, so it is carried as text rather than paraphrased.
+CONTENT_CEILING_PX = GROUND_Y - TOP_MARGIN_PX      # 1340
+# A row whose weapon travel does not fit the default cell gets its own, sized to its own reach, declared in the manifest
+# and recorded in the frame's provenance. Attack rows are routinely on their own canvas, larger than the idle rows,
+# because a long weapon on a big arc travels further than the body is tall; one oversized cell for the whole library
+# would cost disk and load time for seven rows out of a hundred and four.
+CELL_STEP_PX = 64
+# The shoulder line follows the ground rather than being restated as a y in three files: a 900 px figure carries its
+# shoulders 740 px above the ground line, which is a body proportion and not a cell number.
+SHOULDER_RISE_PX = 740
+# The lane's own wording, verbatim, with the two numbers it states read from the cell so the sentence cannot disagree
+# with the constant: it is the sentence that produced WALK 901 to 938, FALL 934 to 938 and JUMP 910 to 942 against the
+# old 948 ceiling, so it is carried as text rather than paraphrased.
 SIZE_PARAGRAPH = (
     "SIZE, and it overrides any other size wording in this prompt: the figure must not fill the canvas. Draw the "
-    "figure at about 70 percent of the canvas height from crown to soles, with the weapon tip well below the top "
-    "edge, leaving wide plain white space above the weapon, below the boots and on both sides. Nothing may touch or "
-    "come near an edge.")
+    "figure {figure} px from crown to soles in a {canvas} px square, which is {pct:.1f} percent of the cell, with the "
+    "weapon tip well below the top edge, leaving wide plain white space above the weapon, below the boots and on both "
+    "sides. Nothing may touch or come near an edge.")
+
+
+def size_paragraph(cell=None):
+    c = cell or CELL_DEFAULT
+    return SIZE_PARAGRAPH.format(figure=c["figure"], canvas=c["canvas"], pct=100.0 * c["figure"] / c["canvas"])
+
+
+# The showcase cell is declared separately and deliberately kept at the numbers the showcase sprites were drawn and
+# approved at, so a showcase prompt is never rendered from the gameplay cell.
+import nero_cells as NC
+CELL_DEFAULT = NC.CELL_DEFAULT
+CELL_SHOWCASE = NC.CELL_SHOWCASE
+cell_limits = NC.limits
+
+
+# The old name for the ground line. One name now, and this is the alias so a caller that says SOLE_Y still means it.
+SOLE_Y = GROUND_Y
 
 PREP_MARGIN_PX = 24
 OBJECT_CEILING_PX = SOLE_Y - PREP_MARGIN_PX      # 944
@@ -763,7 +783,7 @@ OBJECT_CEILING_PX = SOLE_Y - PREP_MARGIN_PX      # 944
 
 def content_top(family, anim, frames):
     """The highest point the row's own numbers put in the frame, weapon included, above the soles."""
-    top = STANDING_FIGURE_PX
+    top = FIGURE_PX
     for i in range(frames):
         s = frame_spec(anim, frames, family, i)
         for k in ("wy", "lead_y", "rear_y"):
@@ -777,18 +797,19 @@ def content_rise(family, anim, frames):
     """How far the row's own numbers put the weapon above the crown, in px. Zero for a row whose weapon
     never rises above the head, which is most of them: the drawn overshoot is the model's, not the spec's,
     and the ceiling line in the prompt is what bounds it."""
-    return max(0.0, content_top(family, anim, frames) - STANDING_FIGURE_PX)
+    return max(0.0, content_top(family, anim, frames) - FIGURE_PX)
 
 
 def figure_height_px(family, anim, frames):
     """The figure height the prompt asks for: the share of the canvas, lowered by whatever the row's own numbers
     put above the crown, so the content box is under the ceiling by construction."""
-    return int(round(min(FIGURE_SHARE_PX, CONTENT_CEILING_PX - content_rise(family, anim, frames))))
+    cell = row_cell(family, anim, frames)
+    return int(round(min(cell["figure"], cell["ground"] - TOP_MARGIN_PX - content_rise(family, anim, frames))))
 
 
 # Below half the canvas the figure has stopped being the subject of its own frame, so a row whose weapon rises so
 # far above the crown that the share has to be squeezed under this is a row to fix rather than emit.
-FIGURE_FLOOR_PX = int(round(CANVAS_PX * 0.50))       # 512
+FIGURE_FLOOR_PX = FIGURE_PX // 2
 
 
 def assert_fits(family, anim, frames):
@@ -803,9 +824,10 @@ def assert_fits(family, anim, frames):
     """
     figure = figure_height_px(family, anim, frames)
     rise = int(round(content_rise(family, anim, frames)))
-    assert figure + rise + TOP_MARGIN_PX <= SOLE_Y, (
+    cell = row_cell(family, anim, frames)
+    assert figure + rise + TOP_MARGIN_PX <= cell["ground"], (
         f"{family} {anim}: the figure cap no longer fits the cell "
-        f"({figure} + {rise} + {TOP_MARGIN_PX} > {SOLE_Y})")
+        f"({figure} + {rise} + {TOP_MARGIN_PX} > {cell['ground']})")
     if figure < FIGURE_FLOOR_PX:
         raise SystemExit(
             f"refusing to write {family} {anim}: the row's weapon rises {rise} px above the crown, so the figure "
@@ -814,10 +836,18 @@ def assert_fits(family, anim, frames):
     return figure
 
 
-def band_clause(subject="content"):
-    """The margin as a share of the canvas, which is what a model that fits content to the frame can honour."""
-    return (f"A clear band of plain white about one twentieth of the canvas height, {BAND_PX} px, runs the full "
-            f"width above the {subject} and again below it.")
+def band_clause(subject="content", cell=None):
+    """The clear white, computed from the cell rather than from a fraction of it.
+
+    It was "about one twentieth of the canvas height, 51 px" - a fraction whose only job was to produce a number, and a
+    number that was wrong in the second half of its own sentence: the white above the content and the white below the
+    soles are different amounts in any cell where the figure does not fill it. Both are stated, both are derived.
+    """
+    c = cell or CELL_DEFAULT
+    above = c["ground"] - c["figure"]
+    below = c["canvas"] - c["ground"]
+    return (f"The clear plain white above the {subject} and below the soles is the room the weapon needs: {above} px "
+            f"from the crown to the top edge and {below} px below the soles, full width.")
 
 
 def showcase_framing_paragraph(family):
@@ -827,10 +857,11 @@ def showcase_framing_paragraph(family):
     if clause.startswith("Framing: "):
         clause = clause[len("Framing: "):]
     clause = clause[:1].upper() + clause[1:]
+    c = CELL_SHOWCASE
     text = (f"Framing: the highest point of the whole content, weapon included, sits at least {TOP_MARGIN_PX} px "
-            f"below the top edge of the {CANVAS_PX} canvas, the soles of both feet at y={SOLE_Y} with no line "
-            f"drawn at them, centred on x=512, the figure about 70 percent of the canvas height from crown to "
-            f"soles, about {FIGURE_SHARE_PX} px. {band_clause()} "
+            f"below the top edge of the {c['canvas']} canvas, the soles of both feet at y={c['ground']} with no line "
+            f"drawn at them, centred on x={c['centre']}, the figure {c['figure']} px from crown to soles. "
+            f"{band_clause(cell=c)} "
             + clause + " " + WM.handedness_clause(family))
     return textwrap.fill(" ".join(text.split()), width=100)
 
@@ -844,27 +875,28 @@ def framing_paragraph(family, anim, frames):
     carries the prevention sentences (no cropped draw, the frame sized around the pair).
     """
     figure = assert_fits(family, anim, frames)
+    cell = row_cell(family, anim, frames)
     clause = WM.framing_clause(family)
     if clause.startswith("Framing: "):
         clause = clause[len("Framing: "):]
     clause = clause[:1].upper() + clause[1:]
     text = (f"Framing: the highest point of the whole content, weapon included, sits at least {TOP_MARGIN_PX} "
-            f"px below the top edge of the {CANVAS_PX} canvas, the soles of both feet at y={SOLE_Y} with no "
-            f"line drawn at them, centred on x=512, the figure about 70 percent of the canvas height from crown "
-            f"to soles, about {figure} px. "
-            f"{band_clause()} "
+            f"px below the top edge of the {cell['canvas']} canvas, the soles of both feet at y={cell['ground']} with "
+            f"no line drawn at them, centred on x={cell['centre']}, the figure {figure} px from crown to soles. "
+            f"{band_clause(cell=cell)} "
             + clause + " " + WM.handedness_clause(family))
     return textwrap.fill(" ".join(text.split()), width=100)
 
 
 def size_and_showcase_framing(family):
-    """SIZE immediately before the showcase Framing paragraph: a showcase is a figure on the same cell."""
-    return textwrap.fill(SIZE_PARAGRAPH, width=100) + "\n\n" + showcase_framing_paragraph(family)
+    """SIZE immediately before the showcase Framing paragraph: a showcase is a figure on the showcase cell."""
+    return textwrap.fill(size_paragraph(CELL_SHOWCASE), width=100) + "\n\n" + showcase_framing_paragraph(family)
 
 
 def size_and_framing(family, anim, frames):
     """SIZE immediately before Framing, which is the pair the lane found holds in practice."""
-    return textwrap.fill(SIZE_PARAGRAPH, width=100) + "\n\n" + framing_paragraph(family, anim, frames)
+    return (textwrap.fill(size_paragraph(row_cell(family, anim, frames)), width=100) + "\n\n"
+            + framing_paragraph(family, anim, frames))
 
 
 # The canvas every frame has to sit in. A weapon head outside it is not a pose: at x=980 px from the
@@ -943,14 +975,22 @@ def fingerprint(family=None):
     parts = [_text_sample(family)]
     block = json.dumps(_family_stance(family), sort_keys=True, separators=(",", ":"))
     parts.append(block.encode())
+    # The cell every row of this family is drawn in. Without it a cell change moved every prompt's framing sentences and
+    # moved no stamp, so the builder reported "wrote 0, kept 80" while every frame still said 1024 - the same silent
+    # staleness the header instrument exists to catch, one level down.
+    cells = json.dumps({a: row_cell(family, a, fr) for a, fr, _, _ in D.ANIMATIONS},
+                       sort_keys=True, separators=(",", ":")).encode()
+    parts.append(cells)
     return hashlib.sha1(b"\x00".join(parts)).hexdigest()[:12]
 
 
-CANVAS_W = 1024
-GROUND_Y = 968
-EDGE_MARGIN = 40
-X_LIMIT = CANVAS_W // 2 - EDGE_MARGIN      # 472 px either side of the centre line
-Y_LIMIT = GROUND_Y - EDGE_MARGIN           # 928 px up from the ground line
+# The old duplicate of the cell: CANVAS_W was a second width constant that was not CANVAS_PX, and GROUND_Y was the ground
+# line stated a second time as 968. Both are gone; these read the one cell. EDGE_MARGIN stays as the name the fit code
+# uses and is the cell's edge.
+EDGE_MARGIN = EDGE_PX
+CANVAS_W = CANVAS_PX
+X_LIMIT = CENTRE_X - EDGE_MARGIN           # px either side of the centre line
+Y_LIMIT = GROUND_Y - EDGE_MARGIN           # px up from the ground line
 WX_MIN, WX_MAX = -X_LIMIT, X_LIMIT
 WY_MIN, WY_MAX = 30, Y_LIMIT
 
@@ -960,7 +1000,7 @@ LEAD_OFFSET = 70
 REAR_OFFSET = 200
 MIN_HAND_GAP = 120
 # a 900 px figure with its feet on y=968 carries its shoulders about 740 px above the ground line
-SHOULDER_Y = 740
+SHOULDER_Y = GROUND_Y - SHOULDER_RISE_PX
 REST_HAFT_SPAN = 6.0
 REST_MIN_TRAVEL = 40
 
@@ -1119,6 +1159,38 @@ def _raw_geometry(anim, frames, family, boost):
 
 
 _FIT_CACHE = {}
+_ROW_CELL_CACHE = {}
+
+
+def row_cell(family, anim, frames):
+    """The cell this row is drawn in: the default, or one sized to the row's own reach.
+
+    Measured from the row's own numbers before any fitting, so the cell is sized to what the row asks for rather than the
+    row being squeezed into the cell. Seven rows in the library ask for more travel than the default cell holds, and an
+    attack row on its own larger canvas is how sprite sheets already work - the alternative, bringing the weapon head in,
+    is a row that is wrong rather than a row that is big.
+    """
+    key = (family, anim, frames)
+    if key in _ROW_CELL_CACHE:
+        return _ROW_CELL_CACHE[key]
+    boost, shift = _row_params(anim, frames, family)
+    pts = _raw_geometry(anim, frames, family, boost)
+    x_need = max([abs(p[0]) for p in pts] + [0.0]) + EDGE_PX
+    y_need = max([p[1] + shift for p in pts] + [0.0]) + EDGE_PX
+    cell = dict(CELL_DEFAULT)
+    if x_need > CELL_DEFAULT["centre"] - EDGE_PX:
+        cell["canvas"] = int(math.ceil((CELL_DEFAULT["centre"] + x_need) / CELL_STEP_PX) * CELL_STEP_PX)
+    if y_need > CELL_DEFAULT["ground"] - EDGE_PX:
+        cell["ground"] = int(math.ceil(y_need / CELL_STEP_PX) * CELL_STEP_PX)
+        cell["canvas"] = max(cell["canvas"],
+                             cell["ground"] + (CELL_DEFAULT["canvas"] - CELL_DEFAULT["ground"]))
+    _ROW_CELL_CACHE[key] = cell
+    return cell
+
+
+def row_limits(family, anim, frames):
+    cell = row_cell(family, anim, frames)
+    return cell["canvas"] - cell["centre"] - cell["edge"], cell["ground"] - cell["edge"]
 
 # Every place this module changes a pose number to make it fit is recorded here instead of happening quietly. A value
 # pulled back to a limit to keep a check green is the same defect as a threshold tuned after the fact: the row that was
@@ -1146,14 +1218,15 @@ def _fitted_geometry(anim, frames, family, boost):
     if key in _FIT_CACHE:
         return _FIT_CACHE[key]
     pts = _raw_geometry(anim, frames, family, boost)
+    x_limit, y_limit = row_limits(family, anim, frames)
     x_max = max(abs(p[0]) for p in pts) or 1.0
     y_max = max(p[1] for p in pts) or 1.0
-    sx = min(1.0, X_LIMIT / x_max)
-    sy = min(1.0, Y_LIMIT / y_max)
+    sx = min(1.0, x_limit / x_max)
+    sy = min(1.0, y_limit / y_max)
     if sx < 1.0 or sy < 1.0:
         FIT_REPORT.append({"family": family, "animation": anim, "frames": frames, "kind": "row scaled to fit",
                            "requested_x_max": round(x_max, 1), "requested_y_max": round(y_max, 1),
-                           "x_limit": X_LIMIT, "y_limit": Y_LIMIT, "scale_x": round(sx, 4),
+                           "x_limit": x_limit, "y_limit": y_limit, "scale_x": round(sx, 4),
                            "scale_y": round(sy, 4)})
     out = [(p[0] * sx, p[1] * sy) for p in pts]
     _FIT_CACHE[key] = out
@@ -1194,11 +1267,12 @@ def _spec(anim, frames, family, i, boost, shift=0.0):
         lead_y = int(round(_val(anchor["y"], u)))
         L = float(prof.get("lead_offset", LEAD_OFFSET))
         fit = min(1.0, X_LIMIT / max(1.0, abs(lead_x + math.sin(rad) * L)))
+        x_limit, y_limit = row_limits(family, anim, frames)
         want = (lead_x + math.sin(rad) * L) * fit
-        wx = int(round(max(WX_MIN, min(WX_MAX, want))))
+        wx = int(round(max(-x_limit, min(x_limit, want))))
         if abs(wx - want) > 0.5:
             FIT_REPORT.append({"family": family, "animation": anim, "frame": i, "kind": "weapon x clamped",
-                               "requested": round(want, 1), "kept": wx, "limit": [WX_MIN, WX_MAX]})
+                               "requested": round(want, 1), "kept": wx, "limit": [-x_limit, x_limit]})
         # a stance may rest the head lower than the global floor allows, which a hammer whose head
         # sits near the ground in front needs; the number is recorded per family, not loosened here
         wy_min = float(prof.get("wy_min", WY_MIN))
@@ -1206,14 +1280,15 @@ def _spec(anim, frames, family, i, boost, shift=0.0):
         wy = max(wy, int(prof["floor"]))
     else:
         raw = _fitted_geometry(anim, frames, family, boost)[i]
-        wx = int(round(max(WX_MIN, min(WX_MAX, raw[0]))))
-        wy = int(round(max(WY_MIN, min(WY_MAX, raw[1] + shift))))
+        x_limit, y_limit = row_limits(family, anim, frames)
+        wx = int(round(max(-x_limit, min(x_limit, raw[0]))))
+        wy = int(round(max(WY_MIN, min(y_limit, raw[1] + shift))))
         if abs(wx - raw[0]) > 0.5:
             FIT_REPORT.append({"family": family, "animation": anim, "frame": i, "kind": "weapon x clamped",
-                               "requested": round(raw[0], 1), "kept": wx, "limit": [WX_MIN, WX_MAX]})
+                               "requested": round(raw[0], 1), "kept": wx, "limit": [-x_limit, x_limit]})
         if abs(wy - (raw[1] + shift)) > 0.5:
             FIT_REPORT.append({"family": family, "animation": anim, "frame": i, "kind": "weapon y clamped",
-                               "requested": round(raw[1] + shift, 1), "kept": wy, "limit": [WY_MIN, WY_MAX]})
+                               "requested": round(raw[1] + shift, 1), "kept": wy, "limit": [WY_MIN, y_limit]})
         # the head never drops below the animation's floor: a guard is not a carry
         wy = max(wy, int(prof["floor"]))
         lead_x = int(round(wx - math.sin(rad) * LEAD_OFFSET))

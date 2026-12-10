@@ -1,9 +1,9 @@
-STAMP acc79bcc9c6a
+STAMP b5f0a5834190
 This is the sha256 of the text below this block, first twelve characters.
 If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
-BUILT FROM limb_spec d1457fe02f74 (NERO/tools/limb_spec.py). If that is not the current hash of that file, this text came from an
+BUILT FROM limb_spec a60904283782 (NERO/tools/limb_spec.py). If that is not the current hash of that file, this text came from an
 older source and is stale: rebuild it before drawing from it.
-BUILT FROM weapon_model f26cbbc82699 (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
+BUILT FROM weapon_model f100c121b1ee (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
 older source and is stale: rebuild it before drawing from it.
 
 NERO weapon master, one weapon only: a violet spear with a lit diamond window in the blade, two ravens on a filigree collar and lotus blooms on a vine-wrapped haft
@@ -16,7 +16,7 @@ Composition: the weapon alone on a clean pure white studio background, upright a
 
 The ground is clean and unshadowed: no cast shadow, no contact shadow where the weapon meets the ground, and no drop shadow under it.
 
-Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object. The whole weapon, from its outermost point on every side, sits at least 24 px of plain white inside every edge of the canvas. A clear band of plain white about one twentieth of the canvas height, 51 px, runs the full width above the object and again below it.
+Canvas: 1024x1024, one object only. The whole weapon, from its outermost point on every side, is inside the frame with clear margin on all four sides: nothing touches or crosses an edge, because a draw clipped at an edge has lost pixels that no fit can restore. One weapon and nothing else in the image: no second weapon, no duplicate head, no loose blade, no stray piece anywhere off the object. The whole weapon, from its outermost point on every side, sits at least 24 px of plain white inside every edge of the canvas. The clear plain white above the object and below the soles is the room the weapon needs: 460 px from the crown to the top edge and 176 px below the soles, full width.
 
 Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.
 

@@ -264,7 +264,11 @@ def write_family(family, rows):
             if os.path.exists(p) and "--rewrite" not in sys.argv:
                 with open(p) as fh:
                     head = fh.read(600)
-                if ("Weapon block " + wstamp) in head:
+                # BOTH stamps, not one. Checking only the weapon block let a limb-spec change rewrite no file at all:
+                # the builder reported "wrote 0, kept 80" while every frame still carried the old pose numbers and the
+                # old cell. A staleness check that reads one of the two hashes in its own header is a check that passes
+                # on a file it should refuse.
+                if ("Weapon block " + wstamp) in head and ("Limb spec " + stamp) in head:
                     skipped += 1
                     continue
             if family in two_object.families():
@@ -319,7 +323,7 @@ weight and leverage, not a generic sword swing.
 
 {STUDIO}
 
-{CANVAS}"""
+{WM.canvas_clause(cell=limb_spec.row_cell(family, anim, frames))}"""
             os.makedirs(os.path.dirname(p), exist_ok=True)
             with open(p, "w") as fh:
                 fh.write(textwrap.dedent(text).strip() + "\n")
