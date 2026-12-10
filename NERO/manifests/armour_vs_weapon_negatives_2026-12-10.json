@@ -1,0 +1,217 @@
+{
+ "_what": "The weapon negatives run against the armour progression. Main's ruling: re-run it when the armour progression is rewritten.",
+ "_instrument": "NERO/tools/armour_negative_check.py, the same reader the tier prompt builder uses: every negative read whole, matched on the objects and kinds it names, not on how it opens.",
+ "weapon_negatives": 43,
+ "armour_families": 5,
+ "families": {
+  "shadow_hunter": {
+   "would_lose_if_weapon_negatives_were_applied": [],
+   "vocabulary_collisions": [
+    {
+     "negative": "a crossguard",
+     "objects": [
+      "guard"
+     ],
+     "carried_by": [
+      "void_spear"
+     ],
+     "why_not_a_conflict": {
+      "guard": "a crossguard on a weapon, a shoulder or thigh guard on armour"
+     }
+    },
+    {
+     "negative": "a flange behind the plate with a smooth outer edge and no notches cut into it",
+     "objects": [
+      "plate"
+     ],
+     "carried_by": [
+      "war_hammer"
+     ],
+     "why_not_a_conflict": {
+      "plate": "a striking plate on a weapon, a chest or skirt plate on armour"
+     }
+    }
+   ],
+   "verdict": "0 would reach it if the weapon negatives were applied set-wide, 2 are the same noun on a different object"
+  },
+  "iron_reaper": {
+   "would_lose_if_weapon_negatives_were_applied": [],
+   "vocabulary_collisions": [],
+   "verdict": "no weapon negative reaches this set's own text"
+  },
+  "night_stalker": {
+   "would_lose_if_weapon_negatives_were_applied": [
+    {
+     "negative": "violet, purple or teal light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "shadow_blade"
+     ]
+    },
+    {
+     "negative": "violet or teal light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "twin_fangs",
+      "war_hammer"
+     ]
+    },
+    {
+     "negative": "violet or purple light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "soul_reaper"
+     ]
+    },
+    {
+     "negative": "red or violet glow",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "doom_axe",
+      "twinblade"
+     ]
+    },
+    {
+     "negative": "red or violet light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "war_claws"
+     ]
+    }
+   ],
+   "vocabulary_collisions": [],
+   "verdict": "5 would reach it if the weapon negatives were applied set-wide, 0 are the same noun on a different object"
+  },
+  "infernal": {
+   "would_lose_if_weapon_negatives_were_applied": [
+    {
+     "negative": "violet, purple or teal light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "shadow_blade"
+     ]
+    },
+    {
+     "negative": "violet or teal light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "twin_fangs",
+      "war_hammer"
+     ]
+    },
+    {
+     "negative": "violet or purple light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "soul_reaper"
+     ]
+    },
+    {
+     "negative": "red or violet glow",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "doom_axe",
+      "twinblade"
+     ]
+    },
+    {
+     "negative": "red or violet light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "war_claws"
+     ]
+    }
+   ],
+   "vocabulary_collisions": [],
+   "verdict": "5 would reach it if the weapon negatives were applied set-wide, 0 are the same noun on a different object"
+  },
+  "void_sovereign": {
+   "would_lose_if_weapon_negatives_were_applied": [
+    {
+     "negative": "violet, purple or teal light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "shadow_blade"
+     ]
+    },
+    {
+     "negative": "violet or teal light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "twin_fangs",
+      "war_hammer"
+     ]
+    },
+    {
+     "negative": "violet or purple light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "soul_reaper"
+     ]
+    },
+    {
+     "negative": "red or violet glow",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "doom_axe",
+      "twinblade"
+     ]
+    },
+    {
+     "negative": "red or violet light",
+     "objects": [
+      "light"
+     ],
+     "carried_by": [
+      "war_claws"
+     ]
+    }
+   ],
+   "vocabulary_collisions": [
+    {
+     "negative": "a flange behind the plate with a smooth outer edge and no notches cut into it",
+     "objects": [
+      "edge",
+      "plate"
+     ],
+     "carried_by": [
+      "war_hammer"
+     ],
+     "why_not_a_conflict": {
+      "edge": "a cutting edge on a weapon, a plate edge on armour",
+      "plate": "a striking plate on a weapon, a chest or skirt plate on armour"
+     }
+    }
+   ],
+   "verdict": "5 would reach it if the weapon negatives were applied set-wide, 1 are the same noun on a different object"
+  }
+ }
+}
