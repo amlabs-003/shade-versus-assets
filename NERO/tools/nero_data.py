@@ -302,8 +302,8 @@ WEAPONS = [
         "effects": ["shadow_blade_trail", "shadow_blade_charge", "shadow_blade_impact", "shadow_blade_block", "shadow_blade_special_burst"],
         "tiers": {
             1: {"summary": "simple forged construction, matte dark steel, plain iron fittings, the fissures unlit, dark cracks in the steel, and the cross burst a dark cut at the guard centre", "grip_anchor_px": [300, 760]},
-            2: {"summary": "fuller groove, gold fracture lines on the steel, longer crossguard with a ward spike", "grip_anchor_px": [300, 760]},
-            3: {"summary": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge", "grip_anchor_px": [300, 760]},
+            2: {"summary": "fuller groove, red fracture lines on the steel", "grip_anchor_px": [300, 760]},
+            3: {"summary": "layered black steel, violet-grey etched fuller, severe ornate guard, the red light escapes the fissures and bleeds through the plating in thin seams across the blade face and onto the guard", "grip_anchor_px": [300, 760]},
         },
     },
     {
@@ -325,8 +325,8 @@ WEAPONS = [
         "effects": ["twin_fangs_left_trail", "twin_fangs_right_trail", "twin_fangs_cross_slash", "twin_fangs_special_burst", "twin_fangs_block"],
         "tiers": {
             1: {"summary": "simple forged pair, the blades a dull charcoal-ember under a plain matte finish, the flame tongues standing off the edge as unlit shape", "grip_anchor_px": [330, 700]},
-            2: {"summary": "gold fracture lines along both blades, the red edge glow deepened to a hot crimson", "grip_anchor_px": [330, 700]},
-            3: {"summary": "black flame blade with gold-etched spines, bright red edges", "grip_anchor_px": [330, 700]},
+            2: {"summary": "the red edge glow deepened to a hot crimson", "grip_anchor_px": [330, 700]},
+            3: {"summary": "black flame blade with pale white-hot spines, bright red edges", "grip_anchor_px": [330, 700]},
         },
     },
     {
@@ -348,8 +348,8 @@ WEAPONS = [
         "effects": ["void_spear_thrust_trail", "void_spear_sweep_trail", "void_spear_charge", "void_spear_impact", "void_spear_special_burst", "void_spear_block"],
         "tiers": {
             1: {"summary": "plain dark shaft, matte iron head, single thin red edge", "grip_anchor_px": [420, 620]},
-            2: {"summary": "segmented shaft with dark bands, gold fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft", "grip_anchor_px": [420, 620]},
-            3: {"summary": "black steel head with a void slit, gold-etched shaft bands, red edges, drifting violet shards, the two ravens on the collar and the violet flame coil at the lower haft", "grip_anchor_px": [420, 620]},
+            2: {"summary": "segmented shaft with dark bands, thin silver fracture lines on the head, violet light at the collar, two ravens added on the collar and the violet flame coil spiralling the lower haft", "grip_anchor_px": [420, 620]},
+            3: {"summary": "black steel head with a void slit, silver-etched shaft bands, red edges, drifting violet shards, the two ravens on the collar and the violet flame coil at the lower haft", "grip_anchor_px": [420, 620]},
         },
     },
     {
@@ -395,7 +395,7 @@ WEAPONS = [
         "tiers": {
             1: {"summary": "plain iron head with chipped edges, plain dark haft", "grip_anchor_px": [380, 700]},
             2: {"summary": "banded iron head, a glowing orange-red fissure across the face, dull red heat in the cracks", "grip_anchor_px": [380, 700]},
-            3: {"summary": "black steel head with gold band, glowing red cracks, spiked reverse", "grip_anchor_px": [380, 700]},
+            3: {"summary": "black steel head with a plum band, glowing red cracks, spiked reverse", "grip_anchor_px": [380, 700]},
         },
     },
     {
@@ -417,8 +417,8 @@ WEAPONS = [
         "effects": ["doom_axe_trail", "doom_axe_charge", "doom_axe_impact", "doom_axe_cleave_arc", "doom_axe_special_burst", "doom_axe_block"],
         "tiers": {
             1: {"summary": "plain iron head, rough ground edge, plain dark haft", "grip_anchor_px": [380, 690]},
-            2: {"summary": "reinforced cheek, gold fracture lines on the crescent, dull teal heat", "grip_anchor_px": [380, 690]},
-            3: {"summary": "black steel crescent with gold-etched cheek, a glowing teal-cyan edge", "grip_anchor_px": [380, 690]},
+            2: {"summary": "reinforced cheek, pale blue fracture lines on the crescent, dull teal heat", "grip_anchor_px": [380, 690]},
+            3: {"summary": "black steel crescent with pale blue scrollwork across the cheek, a glowing teal-cyan edge", "grip_anchor_px": [380, 690]},
         },
     },
     {
@@ -440,8 +440,8 @@ WEAPONS = [
         "effects": ["war_claws_left_trail", "war_claws_right_trail", "war_claws_cross_slash", "war_claws_special_burst", "war_claws_impact", "war_claws_block"],
         "tiers": {
             1: {"summary": "four plain curved claws per assembly, strapped leather and iron brace", "grip_anchor_px": [330, 620]},
-            2: {"summary": "gold fracture lines on the braces", "grip_anchor_px": [330, 620]},
-            3: {"summary": "black crystal blades with gold-etched bases, glowing cyan edges", "grip_anchor_px": [330, 620]},
+            2: {"summary": "cyan fracture lines across the braces", "grip_anchor_px": [330, 620]},
+            3: {"summary": "black crystal blades with cyan-etched bases, glowing cyan edges", "grip_anchor_px": [330, 620]},
         },
     },
     {
@@ -463,8 +463,8 @@ WEAPONS = [
         "effects": ["twinblade_spin_trail", "twinblade_end_trails", "twinblade_charge", "twinblade_impact", "twinblade_special_burst", "twinblade_block"],
         "tiers": {
             1: {"summary": "two plain dark crescent blades on short wrapped grips, joined by a plain dark chain, thin blue-white edge lines", "grip_anchor_px": [512, 640]},
-            2: {"summary": "gold fracture lines on both blades, reinforced grip collars", "grip_anchor_px": [512, 640]},
-            3: {"summary": "black steel blades with gold-etched fullers, ornate grip collars, brighter blue-white edges", "grip_anchor_px": [512, 640]},
+            2: {"summary": "blue-white fracture lines along both blades, reinforced grip collars", "grip_anchor_px": [512, 640]},
+            3: {"summary": "black steel blades with blue-white etched fullers, ornate grip collars, brighter blue-white edges", "grip_anchor_px": [512, 640]},
         },
     },
 ]

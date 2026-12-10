@@ -86,5 +86,128 @@
    "negative": "violet or teal light",
    "decision": "A violet thread grip replaces the identity handle, so it cannot be drawn. The handle stands at every tier and tier 3's delta is the blade alone."
   }
+ },
+ "gold_template_phrase": {
+  "_what": "The template phrase 'gold fracture lines' / 'gold-etched' sat in the tier lines of seven families. It is ours, not his: the brief has no word gold for these weapons, and every block that forbids it forbids it as 'gold fracture veins or gold etching anywhere on the weapon'. Main's ruling 2026-12-10: close the exemption, then replace or drop the phrase family by family.",
+  "the_exemption_closed": "weapon_model.GOLD_VEIN used to end '... is not forbidden where the family's own tier line asks for it', and build_tier_prompts.negative_conflicts skipped any negative containing 'not forbidden'. Both are gone. A tier line cannot grant what the weapon's own block withholds; a tier line that asks for a forbidden thing is a conflict, resolved in favour of the block and reported.",
+  "the_second_exemption": "twin_fangs' negative carried '(this family's gold is built filigree metal, not a vein)' - the same shape, in the negative file. Removed. See twin_fangs_gold_filigree below.",
+  "the_reader_hole": "With the exemption closed the guard still passed, because GOLD_VEIN's objects are veins and etching and no tier line says either, so the reader's shared-object-noun gate matched nothing and gold read as legal. Fixed: a negative that bans a material 'anywhere on the weapon' is read as a ban on the whole object, and the material has to be in the banned form (vein, fracture, etching) beside it, so a solid gold fitting is still legal, which is what twin_fangs' block argues. Hyphenated compounds are split, or 'gold-etched' hides both the material and the form.",
+  "proof_both_directions": [
+   "'gold fracture lines on the braces' -> caught",
+   "'gold-etched bases' -> caught",
+   "'gold band on the braces' -> passes (metal, not a vein or etching)",
+   "'cyan fracture lines across the braces' -> passes",
+   "'cyan-etched bases' -> passes"
+  ],
+  "replacements": [
+   {
+    "family": "shadow_blade",
+    "tier": 2,
+    "was": "gold fracture lines on the steel",
+    "now": "red fracture lines on the steel",
+    "why": "the block's red is the family's own glow language and it already has a glowing-crack language of its own, in red"
+   },
+   {
+    "family": "shadow_blade",
+    "tier": 2,
+    "was": "longer crossguard with a ward spike",
+    "now": "dropped",
+    "why": "shape is identity; the guard does not grow between tiers. Tier 2's visible step is its red fracture lines."
+   },
+   {
+    "family": "shadow_blade",
+    "tier": 3,
+    "was": "gold-etched fuller",
+    "now": "violet-grey etched fuller",
+    "why": "violet-grey is the block's own highlight colour"
+   },
+   {
+    "family": "shadow_blade",
+    "tier": 3,
+    "was": "red glowing edge",
+    "now": "the red light escapes the fissures and bleeds through the plating in thin seams across the blade face and onto the guard",
+    "why": "main's clause, replacing the tier's light sentence"
+   },
+   {
+    "family": "twin_fangs",
+    "tier": 2,
+    "was": "gold fracture lines along both blades",
+    "now": "dropped",
+    "why": "this family's gold is filigree metal and a fracture line would be the armour's gold veins, which its block forbids; the tier keeps its red edge deepening and gains its core and band from tier_parts"
+   },
+   {
+    "family": "twin_fangs",
+    "tier": 3,
+    "was": "gold-etched spines",
+    "now": "pale white-hot spines",
+    "why": "the family's own pale white-hot core"
+   },
+   {
+    "family": "void_spear",
+    "tier": 2,
+    "was": "gold fracture lines on the head",
+    "now": "thin silver fracture lines on the head",
+    "why": "silver is the family's own metal (silver ring sleeve)"
+   },
+   {
+    "family": "void_spear",
+    "tier": 3,
+    "was": "gold-etched shaft bands",
+    "now": "silver-etched shaft bands",
+    "why": "same"
+   },
+   {
+    "family": "doom_axe",
+    "tier": 2,
+    "was": "gold fracture lines on the crescent",
+    "now": "pale blue fracture lines on the crescent",
+    "why": "the family's pale blue scrollwork colour"
+   },
+   {
+    "family": "doom_axe",
+    "tier": 3,
+    "was": "gold-etched cheek",
+    "now": "pale blue scrollwork across the cheek",
+    "why": "same, and scrollwork is the family's own ornament word"
+   },
+   {
+    "family": "war_claws",
+    "tier": 2,
+    "was": "gold fracture lines on the braces",
+    "now": "cyan fracture lines across the braces",
+    "why": "cyan seams are the family's own accent"
+   },
+   {
+    "family": "war_claws",
+    "tier": 3,
+    "was": "gold-etched bases",
+    "now": "cyan-etched bases",
+    "why": "same"
+   },
+   {
+    "family": "twinblade",
+    "tier": 2,
+    "was": "gold fracture lines on both blades",
+    "now": "blue-white fracture lines along both blades",
+    "why": "the family's blue-white inner edge"
+   },
+   {
+    "family": "twinblade",
+    "tier": 3,
+    "was": "gold-etched fullers",
+    "now": "blue-white etched fullers",
+    "why": "same"
+   },
+   {
+    "family": "war_hammer",
+    "tier": 3,
+    "was": "gold band",
+    "now": "plum band",
+    "why": "the seventh occurrence, in tier 3 rather than tier 2: this block's palette line says 'No gold' outright and plum charcoal is the family's metal"
+   }
+  ],
+  "needs_a_ruling": {
+   "twin_fangs_gold_filigree": "twin_fangs' block allows 'gold scroll engraving on the blade base' and a gold filigree handle, and its own explanation says 'the negative sentence has to name the veins and not the metal'. Its forbidden line nonetheless reads 'gold fracture veins or gold etching anywhere on the weapon', copied from shadow_blade, so the block contradicts itself and its own construction. I narrowed the reader so solid gold metal passes and gold veins and etching do not, which keeps the build green. The block text itself still says 'gold etching anywhere', and under the rule that a tier line cannot grant what the block withholds, a later tier line naming twin_fangs' gold engraving would be a conflict against its own block. Recommendation: narrow twin_fangs' forbidden line to 'gold fracture veins, not gold filigree metal', which is what its explanation section already says."
+  }
  }
 }

@@ -28,8 +28,8 @@ generator needs. If they disagree, the block wins and this file is corrected.
 # and pasted into all eight families it also forbade gold as a built material, which six families' own tier
 # lines ask for and which is twin_fangs' whole identity. A negative has to be about the thing it was written
 # against; a blanket sentence copied into eight families forbids six families' own brief.
-GOLD_VEIN = ("a glowing gold vein or a gold light source; gold as built, etched or inlaid metal is not "
-             "forbidden where the family's own tier line asks for it")
+GOLD_VEIN = ("gold fracture veins or gold etching anywhere on the weapon, and the armour's gold veins, which "
+             "are the armour's identity and not this weapon's")
 
 FAMILIES = {
     "shadow_blade": dict(
@@ -103,7 +103,12 @@ FAMILIES = {
         # name a red edge, and under the ruling light is the ladder, so a negative banning red as a colour
         # forbids the ladder the family is supposed to climb. Violet and teal stay banned: nothing in this
         # family's identity or its ladder is either.
-        negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a vein)",
+        # The gold sentence used to carry "(this family's gold is built filigree metal, not a vein)" - a second
+        # exemption, in the same shape as the tier-line one, and removed for the same reason: the weapon's own
+        # block forbids gold etching anywhere on the weapon, and a negative cannot widen itself. The gold filigree
+        # this family's identity asks for is a conflict with the block, recorded in
+        # manifests/tier_disagreements_2026-12-10.json under gold_filigree, not exempted here.
+        negatives=[GOLD_VEIN,
                    "violet or teal light",
                    # Narrowed 2026-12-10, the same way the gold sentence was. The intent is "this is not a
                    # steel weapon", and it was written as a ban on the material, which then forbade the only

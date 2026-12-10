@@ -194,6 +194,10 @@ NEG_KIND_GROUPS = {
 }
 NEG_KIND_OF = {w: g for g, ws in NEG_KIND_GROUPS.items() for w in ws}
 
+# One form for the words that name a cracked or etched surface, so "gold-etched" meets "gold etching".
+NEG_ETCH_CANON = {"etched": "etching", "etch": "etching", "etches": "etching", "fractures": "fracture",
+                  "veins": "vein", "gilding": "etching", "gilded": "etching"}
+
 # What an object is made of or lit with, as opposed to the kind of thing it is. A negative that names a
 # material forbids that object in that material, not the object: "an unadorned gold handle" and "steel claws"
 # are not bans on handles and claws. So a material only conflicts when the tier line names the same one, and
@@ -243,13 +247,36 @@ def negative_conflicts(fam, tier):
     out = []
     for neg in negs:
         low = neg.lower()
-        # the narrowed gold sentence states its own permission and is not a ban on the material it names
-        if "not forbidden" in low:
-            continue
+        # No negative is skipped for the way it is worded. A clause that states its own permission ("... is not
+        # forbidden where the tier line asks for it") is the exemption this reader exists to refuse: we write the
+        # tier lines, so a permission written into a negative lets any forbidden thing we type later become
+        # allowed. A tier line cannot grant what the weapon's own block withholds; if a tier line asks for a
+        # forbidden thing that is a conflict, resolved in favour of the block and reported.
         nw = _neg_words(low)
         n_nouns = _neg_nouns(nw)
         n_kinds, n_mats = _neg_kinds(nw)
         n_groups = {NEG_KIND_OF[w] for w in nw if w in NEG_KIND_OF}
+        # A negative that bans a material "anywhere on the weapon" bans the whole object, not a part of it, so it
+        # does not need to share a part noun with the tier line: every tier line that names that material is a
+        # hit. This is the gold sentence, and the hole it was falling through: its objects are veins and etching,
+        # neither of which a tier line says, so a reader that insists on a shared part noun found nothing at all
+        # and gold read as legal in every family while the exemption clause was still in place.
+        # The material has to be banned as the thing the negative names, not as metal in general: these blocks
+        # forbid "gold fracture veins or gold etching anywhere on the weapon" and allow a solid gold fitting, and
+        # twin_fangs' block argues that distinction at length. So the tier line must carry the banned form - a
+        # vein, a fracture or etching - beside the material, and a plain gold band is not a hit.
+        # "gold-etched" is one token to the word splitter, so the parts are read as well as the whole word; without
+        # this the compound hides both the material and the banned form, and gold-etched passed as legal.
+        banned_forms = {"vein", "fracture", "etching", "etch", "gilding"}
+        n_parts = set(nw) | {p for w in nw for p in w.split("-") if p}
+        s_parts = set(sw) | {p for w in sw for p in w.split("-") if p}
+        n_mats_p = n_mats | (n_parts & NEG_MATERIALS)
+        s_mats_p = s_mats | (s_parts & NEG_MATERIALS) | s_lit
+        n_forms = {NEG_ETCH_CANON.get(w, w) for w in n_parts} & banned_forms
+        s_forms = {NEG_ETCH_CANON.get(w, w) for w in s_parts}
+        if "anywhere" in nw and (n_mats_p & s_mats_p) and (n_forms & s_forms):
+            out.append((sorted(n_mats_p & s_mats_p), neg + " [banned anywhere on the weapon]"))
+            continue
         shared = n_nouns & s_nouns
         if not shared:
             continue
