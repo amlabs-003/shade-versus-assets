@@ -1,0 +1,28 @@
+{
+ "family": "infernal",
+ "raw": "/downloads/inf_t1_v01.png",
+ "delivered": "NERO/armor/infernal/t1/armor_infernal_t1_showcase_front_v01.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "body_height_px": 805,
+ "body_top": 163,
+ "body_bottom": 967,
+ "shoulder_line_px": 346,
+ "plate_spread_px": 346,
+ "envelope_px": 806,
+ "ink_box_width_px": 378,
+ "ink_box_height_px": 806,
+ "margins_px": {
+  "left": 323,
+  "top": 162,
+  "right": 323,
+  "bottom": 56
+ },
+ "scale": 0.67211,
+ "convention_scale": 0.67211,
+ "fit_note": "body height set to the convention",
+ "prompt_stamp": "63e7dd0ac999",
+ "sha256_16": "73437bbf9b0f5abe"
+}

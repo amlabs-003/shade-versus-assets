@@ -1,0 +1,72 @@
+{
+ "id": "armor_delivery_infernal_2026-12-10",
+ "family": "infernal",
+ "what": "the three tier showcase sprites, drawn from the stamped armour tier prompts and fitted to the figure grid",
+ "drawn_at": "2026-12-10T03:26:00+02:00",
+ "prompt_stamps": {
+  "t1": "63e7dd0ac999",
+  "t2": "fabc166ab2ea",
+  "t3": "f0915b0c584f"
+ },
+ "prompt_stamp_source": "reported by main at 03:10:20; the prompt files carry no stamp line inside them",
+ "fit_tool": "NERO/tools/prep_armor_tier.py",
+ "gate": "main's ruling at 03:22: the gate measures upward, tier 2 to tier 3; tier 1 is a floor, not a ceiling; the envelope is reported as the clipping check; the six percent bar applies to the shoulder line",
+ "tiers": [
+  {
+   "tier": 1,
+   "delivered": "NERO/armor/infernal/t1/armor_infernal_t1_showcase_front_v01.png",
+   "body_height_px": 805,
+   "shoulder_line_px": 346,
+   "envelope_px": 806,
+   "ink_box_width_px": 378,
+   "margins_px": {
+    "left": 323,
+    "top": 162,
+    "right": 323,
+    "bottom": 56
+   },
+   "sha256_16": "73437bbf9b0f5abe"
+  },
+  {
+   "tier": 2,
+   "delivered": "NERO/armor/infernal/t2/armor_infernal_t2_showcase_front_v01.png",
+   "body_height_px": 804,
+   "shoulder_line_px": 334,
+   "envelope_px": 806,
+   "ink_box_width_px": 379,
+   "margins_px": {
+    "left": 324,
+    "top": 163,
+    "right": 321,
+    "bottom": 55
+   },
+   "sha256_16": "b9d2e1edec9a4760"
+  },
+  {
+   "tier": 3,
+   "delivered": "NERO/armor/infernal/t3/armor_infernal_t3_showcase_front_v01.png",
+   "body_height_px": 805,
+   "shoulder_line_px": 353,
+   "envelope_px": 806,
+   "ink_box_width_px": 393,
+   "margins_px": {
+    "left": 317,
+    "top": 163,
+    "right": 314,
+    "bottom": 55
+   },
+   "sha256_16": "d6fc209ed93ddc51"
+  }
+ ],
+ "width_gate": {
+  "t2_to_t3_pct": 3.69,
+  "t3_at_least_t2": true,
+  "note": "the smallest upward step of the four families so far, 379 to 393. The top tier's change is two new parts rather than a wider outline - a heavy spiked collar and layered skirt plates over the hips - plus the lattice reaching both shins and both forearms. It is not confined to a patch, but at sheet size tier 2 and tier 3 read closer than in the other families, and main should see that said plainly."
+ },
+ "shoulder_line_pct": {
+  "t1_to_t2": -3.47,
+  "t2_to_t3": 5.69
+ },
+ "light_check": "ember orange only, and it stays inside the plate at all three tiers: no haze, no motes, nothing cast onto the air",
+ "status": "drawn, fitted and inspected at 1:1; not accepted - acceptance is main's and his"
+}
