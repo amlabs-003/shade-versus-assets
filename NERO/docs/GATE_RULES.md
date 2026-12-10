@@ -93,12 +93,23 @@ one and it passes the first and reports the second.
 |---|---|---|---|
 | `clip_gate` | the weapon leaving the frame | yes: delivered frame clean, ink slid to an edge reported as `(1, 'left')` | - |
 | `figure_box` | the figure being the size the cell declared | yes: delivered frame measures 616, squashed to 60% measures 0.601 of source | - |
-| `head_box` | anatomy: the weapon head found where the pose puts it | yes: a delivered frame where the finder fires, and the same frame with the head erased reporting no head with a reason | - |
+| `head_box` | anatomy: the weapon head found where the pose puts it | yes: a delivered frame where the finder fires, and the same frame with the head erased reporting no head with a reason | fires on only part of what it is handed - see below |
 | `weapon_gate` | weapon size and place | no | finds sheets since `d337d21e`, but nothing proves it rejects a bad one |
 | `pad_delivery` | the delivered margin | no | no pinned case |
 | `band_motion` | the row moving through its bands | no | no pinned case |
 | `build_anim_sheets` | content under the ceiling with soles on the baseline | no | no pinned case |
 | `weapon_mask_scale_check` | mask scale | one pinned case | bad case not yet built |
+
+### head_box fires on part of what it is given
+
+Measured on delivered material: the finder finds a head on **189 of 318 sampled anim cells** and on **15 of the 23
+delivered t3 weapon sprites**. So a "head_box passed" on a frame where it found nothing means nothing at all, and the
+gate is failing open on a large share of what it is handed, the same shape as `weapon_gate`'s filename pattern. It is
+only visible because the self-test went looking for a frame where the finder fires instead of assuming any frame would
+do.
+
+Until the finder is fixed, its pass is only a pass where it reports a box: the count of frames it measured and the count
+it found nothing in belong in the output, and a run that found nothing in every frame is a failure, not a pass.
 
 Two rules that came out of this list:
 
