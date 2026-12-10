@@ -127,3 +127,69 @@ Replace the tier 3 clause `the light leaving the weapon past the tip in a visibl
 
 The second half matters more than the first. The model solved "more light" by lighting a hole, and a prompt that
 does not name that answer will get it again somewhere else.
+
+---
+
+## Addendum 2, 2026-12-10 02:57: main's ruling on the delivered t3, and the exact text to carry it
+
+The t3 drawn on 27af09ae6418 crosses the boundary - there is light off the weapon, and the guard voids stay dark -
+and it is still not readable at arm's length. Main's words: what t3 adds is a pale pink oval below the tip, which
+reads as a smudge rather than as light, and the blade itself looks the same as tier 2. Tier 1 and tier 2 are
+accepted as delivered and are not touched. Two changes, tier 3 only, both in the text.
+
+### Change 1. The flat of the blade itself has to read as lit
+
+The tier sentence asks for "the whole flat of the blade lit with the fissures and the guard lines". The draw
+delivers fissures again: a dark blade with bright lines on it. The flat has to be deep red between the fissures.
+
+In the TIER line, replace:
+
+    the whole flat of the blade lit with the fissures and the guard lines
+
+with:
+
+    the whole flat of the blade burning deep red between the fissures, lit from within so the blade reads as a
+    red blade rather than a dark blade with bright lines on it, and the fissures and the guard lines brighter
+    still inside that red
+
+### Change 2. The pool past the tip has to be red and unmistakable
+
+A soft glow at low opacity over white comes out pink, and pink reads as a smudge. The colour has to be said, and
+so does the size.
+
+In the TIER line, replace:
+
+    the light leaving the weapon past the tip as a soft red glow hanging in the air just beyond the point,
+    entirely outside the weapon's outline and brighter than any light on the weapon itself
+
+with:
+
+    the light leaving the weapon past the tip as a saturated red glow hanging in the air just beyond the point,
+    unmistakably red rather than pale or pink, large enough to be seen from across a room, entirely outside the
+    weapon's outline and brighter than any light on the weapon itself
+
+In the tier's light sentence, replace:
+
+    the light leaves the tip as a soft red glow hanging in the air just beyond the point, brighter than anything
+    on the weapon
+
+with:
+
+    the light leaves the tip as a saturated red glow hanging in the air just beyond the point, unmistakably red
+    and large enough to be seen from across a room, brighter than anything on the weapon
+
+### What is not changed
+
+Nothing else in the family. Tier 1 and tier 2 stay on 22026a40bd79 and 40a40744e702 and their delivered files are
+final. The guard-openwork sentence stays as it is: it worked, the voids are dark.
+
+### The third thing, which is not shadow_blade's
+
+twin_fangs t3 clipped at the top of the frame on three consecutive draws, and void_spear t3 clipped on its first.
+Both texts ask the top tier's light to grow past the weapon and neither leaves room for it. shadow_blade t3 already
+carries the clause that prevents this: "the whole weapon drawn at about four fifths of the canvas height, with clear
+white space above the tip and around the whole weapon, so that light leaving the tip has room to fall into." Every
+family whose top tier grows past the weapon needs the same clause, in its own words:
+
+    the whole weapon drawn at about four fifths of the canvas height, with clear white space above the tip and
+    around the whole weapon, so that the light leaving it has room inside the frame.
