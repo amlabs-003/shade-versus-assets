@@ -3,10 +3,10 @@
  "drawn": false,
  "generated_by": "derive_weapon_row.py",
  "family": "shadow_blade",
- "animation": "ATTACK_1",
+ "animation": "IDLE",
  "frames": 6,
  "sprite": {
-  "path": "src_sprite.png",
+  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
   "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
  },
  "measured": {
@@ -22,129 +22,129 @@
  "transform": {
   "kind": "rotate_about_grip",
   "pivot": "grip",
-  "scale": 0.4274,
-  "reach_px": 355.6,
+  "scale": 0.74519,
+  "reach_px": 620.0,
   "angle_zero": "blade straight down",
   "positive_angle": "blade toward +X"
  },
  "per_frame": [
   {
    "i": 1,
-   "beat": "anticipation",
+   "beat": "settle",
    "hand": [
-    620,
-    360
+    846.0,
+    862.0
    ],
-   "blade_angle_deg": -115.0,
+   "blade_angle_deg": -6.0,
    "tip_est": [
-    297.7,
-    209.7
+    781.2,
+    1478.6
    ],
    "ink_box": [
-    285,
-    191,
-    662,
-    391
+    734,
+    780,
+    940,
+    1502
    ],
    "clips": false
   },
   {
    "i": 2,
-   "beat": "load",
+   "beat": "breath in",
    "hand": [
-    600,
-    345
+    846.0,
+    858.0
    ],
-   "blade_angle_deg": -130.0,
+   "blade_angle_deg": -3.0,
    "tip_est": [
-    327.6,
-    116.4
+    813.6,
+    1477.2
    ],
    "ink_box": [
-    308,
-    101,
-    635,
-    375
+    738,
+    776,
+    945,
+    1500
    ],
    "clips": false
   },
   {
    "i": 3,
-   "beat": "accelerate",
+   "beat": "top",
    "hand": [
-    680,
-    400
+    846.0,
+    855.0
    ],
-   "blade_angle_deg": -60.0,
+   "blade_angle_deg": 0.0,
    "tip_est": [
-    372.0,
-    577.8
+    846.0,
+    1475.0
    ],
    "ink_box": [
-    285,
-    194,
-    720,
-    597
+    742,
+    773,
+    950,
+    1498
    ],
    "clips": false
   },
   {
    "i": 4,
-   "beat": "contact",
+   "beat": "breath out",
    "hand": [
-    735,
-    445
+    846.0,
+    858.0
    ],
-   "blade_angle_deg": 20.0,
+   "blade_angle_deg": 3.0,
    "tip_est": [
-    856.6,
-    779.2
+    878.4,
+    1477.2
    ],
    "ink_box": [
-    478,
-    396,
-    879,
-    797
+    748,
+    776,
+    954,
+    1501
    ],
    "clips": false
   },
   {
    "i": 5,
-   "beat": "follow through",
+   "beat": "settle",
    "hand": [
-    672,
-    470
+    846.0,
+    862.0
    ],
-   "blade_angle_deg": 62.0,
+   "blade_angle_deg": 6.0,
    "tip_est": [
-    986.0,
-    636.9
+    910.8,
+    1478.6
    ],
    "ink_box": [
-    630,
-    441,
-    1001,
-    752
+    753,
+    780,
+    959,
+    1502
    ],
    "clips": false
   },
   {
    "i": 6,
-   "beat": "recover",
+   "beat": "wrap",
    "hand": [
-    670,
-    480
+    846.0,
+    862.0
    ],
-   "blade_angle_deg": 34.0,
+   "blade_angle_deg": -6.0,
    "tip_est": [
-    868.8,
-    774.8
+    781.2,
+    1478.6
    ],
    "ink_box": [
-    643,
-    441,
-    946,
-    788
+    734,
+    780,
+    940,
+    1502
    ],
    "clips": false
   }

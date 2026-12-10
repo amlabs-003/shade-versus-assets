@@ -1,0 +1,133 @@
+{
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_weapon_row.py",
+ "family": "shadow_blade",
+ "animation": "GET_UP",
+ "frames": 5,
+ "sprite": {
+  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+  "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+ },
+ "measured": {
+  "grip_px": [
+   511.6,
+   128.0
+  ],
+  "guard_row": 251,
+  "top_row": 20,
+  "tip_row": 960,
+  "grip_to_tip_px": 832.0
+ },
+ "transform": {
+  "kind": "rotate_about_grip",
+  "pivot": "grip",
+  "scale": 0.74519,
+  "reach_px": 620.0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "on the ground",
+   "hand": [
+    906.0,
+    1192.0
+   ],
+   "blade_angle_deg": -105.0,
+   "tip_est": [
+    307.1,
+    1031.5
+   ],
+   "ink_box": [
+    284,
+    1002,
+    984,
+    1269
+   ],
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "push",
+   "hand": [
+    901.0,
+    1112.0
+   ],
+   "blade_angle_deg": -95.0,
+   "tip_est": [
+    283.4,
+    1058.0
+   ],
+   "ink_box": [
+    259,
+    1001,
+    982,
+    1222
+   ],
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "knee",
+   "hand": [
+    891.0,
+    1012.0
+   ],
+   "blade_angle_deg": -75.0,
+   "tip_est": [
+    292.1,
+    1172.5
+   ],
+   "ink_box": [
+    267,
+    935,
+    970,
+    1205
+   ],
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "rising",
+   "hand": [
+    876.0,
+    912.0
+   ],
+   "blade_angle_deg": -45.0,
+   "tip_est": [
+    437.6,
+    1350.4
+   ],
+   "ink_box": [
+    326,
+    854,
+    934,
+    1373
+   ],
+   "clips": false
+  },
+  {
+   "i": 5,
+   "beat": "standing",
+   "hand": [
+    861.0,
+    862.0
+   ],
+   "blade_angle_deg": -20.0,
+   "tip_est": [
+    648.9,
+    1444.6
+   ],
+   "ink_box": [
+    488,
+    785,
+    928,
+    1467
+   ],
+   "clips": false
+  }
+ ],
+ "note": "a derived row carries no new pose information: the sprite is the only source of pixels, so this is evidence about the sprite and the arc, not about the character"
+}

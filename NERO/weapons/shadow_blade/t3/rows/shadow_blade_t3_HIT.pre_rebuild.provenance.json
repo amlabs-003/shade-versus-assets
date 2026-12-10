@@ -1,0 +1,93 @@
+{
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_weapon_row.py",
+ "family": "shadow_blade",
+ "animation": "HIT",
+ "frames": 3,
+ "sprite": {
+  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+  "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+ },
+ "measured": {
+  "grip_px": [
+   511.6,
+   128.0
+  ],
+  "guard_row": 251,
+  "top_row": 20,
+  "tip_row": 960,
+  "grip_to_tip_px": 832.0
+ },
+ "transform": {
+  "kind": "rotate_about_grip",
+  "pivot": "grip",
+  "scale": 0.74519,
+  "reach_px": 620.0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "impact",
+   "hand": [
+    846.0,
+    842.0
+   ],
+   "blade_angle_deg": -4.0,
+   "tip_est": [
+    802.8,
+    1460.5
+   ],
+   "ink_box": [
+    736,
+    760,
+    943,
+    1484
+   ],
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "recoil",
+   "hand": [
+    831.0,
+    812.0
+   ],
+   "blade_angle_deg": -26.0,
+   "tip_est": [
+    559.2,
+    1369.3
+   ],
+   "ink_box": [
+    534,
+    738,
+    917,
+    1425
+   ],
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "partial recovery",
+   "hand": [
+    841.0,
+    832.0
+   ],
+   "blade_angle_deg": -12.0,
+   "tip_est": [
+    712.1,
+    1438.5
+   ],
+   "ink_box": [
+    622,
+    752,
+    924,
+    1461
+   ],
+   "clips": false
+  }
+ ],
+ "note": "a derived row carries no new pose information: the sprite is the only source of pixels, so this is evidence about the sprite and the arc, not about the character"
+}

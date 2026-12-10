@@ -1,0 +1,153 @@
+{
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_weapon_row.py",
+ "family": "shadow_blade",
+ "animation": "VICTORY",
+ "frames": 6,
+ "sprite": {
+  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+  "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+ },
+ "measured": {
+  "grip_px": [
+   511.6,
+   128.0
+  ],
+  "guard_row": 251,
+  "top_row": 20,
+  "tip_row": 960,
+  "grip_to_tip_px": 832.0
+ },
+ "transform": {
+  "kind": "rotate_about_grip",
+  "pivot": "grip",
+  "scale": 0.74519,
+  "reach_px": 620.0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "gather",
+   "hand": [
+    856.0,
+    852.0
+   ],
+   "blade_angle_deg": 10.0,
+   "tip_est": [
+    963.7,
+    1462.6
+   ],
+   "ink_box": [
+    770,
+    771,
+    998,
+    1486
+   ],
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "raise",
+   "hand": [
+    861.0,
+    822.0
+   ],
+   "blade_angle_deg": -20.0,
+   "tip_est": [
+    648.9,
+    1404.6
+   ],
+   "ink_box": [
+    621,
+    745,
+    959,
+    1456
+   ],
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "raise high",
+   "hand": [
+    866.0,
+    792.0
+   ],
+   "blade_angle_deg": -60.0,
+   "tip_est": [
+    329.1,
+    1102.0
+   ],
+   "ink_box": [
+    308,
+    747,
+    937,
+    1339
+   ],
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "display",
+   "hand": [
+    871.0,
+    782.0
+   ],
+   "blade_angle_deg": -100.0,
+   "tip_est": [
+    260.4,
+    674.3
+   ],
+   "ink_box": [
+    236,
+    642,
+    951,
+    1021
+   ],
+   "clips": false
+  },
+  {
+   "i": 5,
+   "beat": "hold",
+   "hand": [
+    866.0,
+    792.0
+   ],
+   "blade_angle_deg": -70.0,
+   "tip_est": [
+    283.4,
+    1004.1
+   ],
+   "ink_box": [
+    248,
+    683,
+    943,
+    1034
+   ],
+   "clips": false
+  },
+  {
+   "i": 6,
+   "beat": "settle",
+   "hand": [
+    856.0,
+    842.0
+   ],
+   "blade_angle_deg": -30.0,
+   "tip_est": [
+    546.0,
+    1378.9
+   ],
+   "ink_box": [
+    346,
+    765,
+    901,
+    1399
+   ],
+   "clips": false
+  }
+ ],
+ "note": "a derived row carries no new pose information: the sprite is the only source of pixels, so this is evidence about the sprite and the arc, not about the character"
+}
