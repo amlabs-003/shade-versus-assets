@@ -16,7 +16,12 @@
    "cell": "1024-era placement",
    "sprite_path": "src_sprite.png, the local filename, before the rule to record the repository path"
   },
-  "replaced_by": "NERO/manifests/shadow_blade_t3_ATTACK_1.provenance.json at the 1536 cell, which describes the delivered row"
+  "replaced_by": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_ATTACK_1.pre_rebuild.provenance.json, the sidecar beside the delivered row, which describes row_ATTACK_1_6x1536.png in that same directory",
+  "path_claims_checked_against_tree": {
+   "at_commit": "33e9d7e",
+   "checked": "2026-12-10T04:03:00+02:00",
+   "result": "the replaced_by path resolves; the path this field used to name, NERO/manifests/shadow_blade_t3_ATTACK_1.provenance.json, does not exist in the tree and never described a delivered sheet"
+  }
  },
  "provenance": "derived",
  "drawn": false,

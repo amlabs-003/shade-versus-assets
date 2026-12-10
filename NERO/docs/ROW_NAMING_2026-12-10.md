@@ -22,3 +22,12 @@ Beside the row:
 
 The sidecar, not the filename, is the authority on the cell, the ground, the angle and the frame
 count. A name is a label a person reads at a glance; the sidecar is what a gate reads.
+
+## A record that names a path is making a claim about the tree
+
+A file that points at another file has to be checked against the tree at the moment it is written, and
+again whenever the tree moves. A pointer that reads as current and resolves to nothing is worse than no
+pointer at all: a reader follows it and finds a gap where they expected a fact, and nothing in the
+record says the pointer went stale. This is the same fault as a gate that discovers its inputs by
+filename pattern and reports a pass after finding none of them. Where a record does name a path, it
+carries the commit it was checked at and the result of the check beside the path.
