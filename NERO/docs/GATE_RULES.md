@@ -288,6 +288,19 @@ The gate's own check caught this and refused rather than measuring, which is wha
 tip does not land on the sheet's ink on more than half the frames is not used, and the row reports `verdict: incomplete`.
 That check would catch a real mismatch too, so it stays.
 
+### Rows are discovered by path today, and a future pattern needs the wildcard
+
+Nothing globs `NERO/weapons/shadow_blade/t3/rows/`. `weapon_gate.find_sheet` looks only in `NERO/anim/<family>/` for
+`anim_<family>_<anim>_*_v01.png`, and a row reaches the gate because a caller passes its path. That is why the
+`.pre_rebuild` marker could be added to six sheets without breaking anything: no code was reading them by name.
+
+It will not stay that way. Any future discovery pattern for these rows has to be `row_<ANIM>_<n>x1536*.png`, and it
+has to read the cell and the `.pre_rebuild` marker off the name rather than assume either. A pattern without the
+wildcard, `row_<ANIM>_<n>x1536.png`, matches the seven unmarked sheets and silently skips the six marked ones, so a run
+would measure half the library and report a clean result. That is rule 1 above with a different spelling: the pattern
+was complete when it was written and stopped being complete when a marker was added to the name. The wildcard is there
+so that a marked row cannot be lost that way.
+
 ### A test that reports a dramatic drift is as likely to be wrong as the thing it tests
 
 `weapon_length_rotation_test.py` was built to catch the other instruments and its first version reported a blade reading
