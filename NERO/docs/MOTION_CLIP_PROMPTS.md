@@ -110,3 +110,10 @@ person who asked for the fan is the one who can weigh them.
 Allowance at the end of pass 2, Muse's own figure: free weekly limit 98 per cent used, additional
 tokens untouched at 15 per cent used (852M left), reset 2026-12-16 22:41 EET. No third pass this
 week. Nothing was generated on the paid tokens at any point.
+
+## Not yet in this repo
+
+The four frame sheets named above were delivered with the report of 2026-12-10 02:21 and are not
+committed here yet. The browser upload page refused the commit twice with HTTP 400, so they need a
+lane with push credentials to add them beside this file. The clips themselves are in the Muse thread
+named at the top, and the report carried both mp4s.
