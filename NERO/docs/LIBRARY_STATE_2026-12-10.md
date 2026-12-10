@@ -249,5 +249,24 @@ visual verdict on each family, not by a number from this finder. The extent read
 `NERO/manifests/library_state_2026-12-10.jsonl` as an instrument record, and they are not evidence about any
 drawing.
 
-What that costs: nothing that was ever certified. What it changes: the redraw order, which was checked
-against the retirement and does not rest on extent (see `REDRAW_ORDER_2026-12-10.md`).
+### What the retirement leaves unanswered, stated as a gap
+
+**The library now has no instrument that answers whether the weapon is the same size across a family's rows.**
+The visual verdict on a family's tier sprites does not answer it either: the tier sprites are a different asset
+class from the animation rows, and a sprite that holds identity at 1:1 says nothing about a spear drawn at
+two different lengths in two animation rows. So this is a real gap, not a covered one.
+
+**Why it is accepted rather than fixed:** the instrument could not tell a right answer from a wrong one on the
+pinned reference case, where the answer is known. Fifteen scales said one thing and two said another on the
+same artwork, and frame 2 of the same case said something else again. A number from a ruler like that would
+have been worse than no number, because it would have been quoted.
+
+**What the retirement costs, so nobody rediscovers it as a surprise.** The other measures still work: the
+ground line, the clip gate, the character size and the 1:1 identity pass are unaffected. A family can
+therefore still be judged for everything except weapon scale across rows. If weapon scale across rows turns
+out to matter for the game, the answer is a manual check on one family at the end, not a new instrument built
+from scratch, and that check should be written down as a manual check with a named person, not dressed as a
+measure.
+
+What else changes: the redraw order, which was checked against the retirement and does not rest on extent
+(see `REDRAW_ORDER_2026-12-10.md`).
