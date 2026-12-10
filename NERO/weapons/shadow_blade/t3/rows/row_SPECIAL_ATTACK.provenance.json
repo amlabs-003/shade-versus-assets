@@ -1,0 +1,247 @@
+{
+ "family": "shadow_blade",
+ "animation": "SPECIAL_ATTACK",
+ "frames": 10,
+ "cell": 1280,
+ "cell_w": 1344,
+ "cell_h": 1280,
+ "centre_x": 533.9,
+ "ground_y": 1164.9,
+ "layer_origin_offset_px": [
+  -224.1,
+  -195.1
+ ],
+ "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_from_declaration.py",
+ "sprite": {
+  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+  "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+ },
+ "measured": {
+  "grip_px": [
+   512.0,
+   128.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 832.0
+ },
+ "grip_declaration": {
+  "path": "NERO/weapons/shadow_blade/shadow_blade_grip_declaration.json",
+  "declared_point_px": [
+   512.0,
+   128.0
+  ],
+  "declared_by": "NERO foundation lane",
+  "declared_at": "2026-12-10"
+ },
+ "transform": {
+  "kind": "rotate_about_declared_grip",
+  "pivot": "declared grip",
+  "scale": 0.74519,
+  "pose_offset_deg": 0.0,
+  "reach_px": 620.0,
+  "grip_to_tip_px": 832.0,
+  "sprite_carry_deg": 0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "effects": "off: this row is a placement pilot, no smear and no bloom",
+ "note": "composed from the master by rotation, scale and translation about the declared grip. No generated pixels. The grip is the declaration, not a measurement, and the reach is the family's own number from the weapon manifest.",
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "charge",
+   "hand": [
+    621.9,
+    636.9
+   ],
+   "blade_angle_deg": -70.0,
+   "tip_est": [
+    40.0,
+    852.0
+   ],
+   "tip_measured_px": 620.4,
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "charge deep",
+   "hand": [
+    621.9,
+    626.9
+   ],
+   "blade_angle_deg": -120.0,
+   "tip_est": [
+    83.0,
+    319.0
+   ],
+   "tip_measured_px": 620.7,
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "wind",
+   "hand": [
+    631.9,
+    621.9
+   ],
+   "blade_angle_deg": -160.0,
+   "tip_est": [
+    416.0,
+    40.0
+   ],
+   "tip_measured_px": 620.6,
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "spin 1",
+   "hand": [
+    636.9,
+    621.9
+   ],
+   "blade_angle_deg": 150.0,
+   "tip_est": [
+    944.0,
+    83.0
+   ],
+   "tip_measured_px": 620.3,
+   "clips": false
+  },
+  {
+   "i": 5,
+   "beat": "spin 2",
+   "hand": [
+    641.9,
+    624.9
+   ],
+   "blade_angle_deg": 90.0,
+   "tip_est": [
+    1261.0,
+    619.0
+   ],
+   "tip_measured_px": 619.1,
+   "clips": false
+  },
+  {
+   "i": 6,
+   "beat": "spin 3",
+   "hand": [
+    646.9,
+    626.9
+   ],
+   "blade_angle_deg": 30.0,
+   "tip_est": [
+    959.0,
+    1162.0
+   ],
+   "tip_measured_px": 619.5,
+   "clips": false
+  },
+  {
+   "i": 7,
+   "beat": "spin 4",
+   "hand": [
+    651.9,
+    628.9
+   ],
+   "blade_angle_deg": -30.0,
+   "tip_est": [
+    344.0,
+    1167.0
+   ],
+   "tip_measured_px": 620.0,
+   "clips": false
+  },
+  {
+   "i": 8,
+   "beat": "contact",
+   "hand": [
+    661.9,
+    636.9
+   ],
+   "blade_angle_deg": 20.0,
+   "tip_est": [
+    877.0,
+    1218.0
+   ],
+   "tip_measured_px": 619.6,
+   "clips": false
+  },
+  {
+   "i": 9,
+   "beat": "impact",
+   "hand": [
+    651.9,
+    656.9
+   ],
+   "blade_angle_deg": 55.0,
+   "tip_est": [
+    1161.0,
+    1010.0
+   ],
+   "tip_measured_px": 619.6,
+   "clips": false
+  },
+  {
+   "i": 10,
+   "beat": "finish",
+   "hand": [
+    641.9,
+    666.9
+   ],
+   "blade_angle_deg": 30.0,
+   "tip_est": [
+    954.0,
+    1202.0
+   ],
+   "tip_measured_px": 619.5,
+   "clips": false
+  }
+ ],
+ "rebuild_history": {
+  "replaces_sheet": "NERO/weapons/shadow_blade/t3/rows/row_SPECIAL_ATTACK_10x1536.pre_rebuild.png",
+  "replaces_sidecar": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_SPECIAL_ATTACK.pre_rebuild.provenance.json",
+  "frames_before": 10,
+  "cell_before": 1536,
+  "note": "this row replaces the sheet that was built at cell 1536 before the per-row cell ruling. The backup lane renamed that sheet to its .pre_rebuild name at commit af28935, so the pixels stay paired with the .pre_rebuild sidecar that describes them and the live name is free for this row. Checked against the tree at 5d6355dd: both paths resolve.",
+  "why_rebuilt_beyond_the_cell": "frame 4 of the replaced row carries a sweep of 310 degrees where the pose table moves 50: the table reads -160 then +150 and the pipeline smeared the plain difference. Measured on the replaced sheet at commit ab20fb4, frame 4 carries ink across 153.4 of the 360 at radius 300 px down to alpha 5 (99.8 at alpha 10, 42.7 at 20, 10.5 at 40), and its own sidecar records arc null for that frame, so nothing in the record said the disc was there. The step is now the shortest signed rotation (-50) and the trail is interpolated to the unwrapped angle (-210), which is the second half of the fix: correcting the recorded step alone left the disc, because the interpolation still ran the long way. The rebuilt frame carries ink across 54.4 of the 360 at radius 350."
+ },
+ "previous_sidecar": "shadow_blade_t3_SPECIAL_ATTACK.provenance.json",
+ "previous_build": {
+  "generated_by": "derive_weapon_row.py",
+  "cell": 1792,
+  "centre_x": 758.0,
+  "ground_y": 1360.0,
+  "layer_origin_offset_px": null,
+  "grip_px": [
+   511.6,
+   128.0
+  ],
+  "note": "the previous composer sized a fixed cell and placed the row from ground_y = cell - 56, and emitted no layer_origin_offset_px. This build is on the declared-grip composer, which sizes the cell to this row's own ink plus the declared edge and records the offset."
+ },
+ "path_claims": {
+  "path_claims_checked_against_tree": "5d6355dda84ccf41693fe4d1364cc4bd26445e0e",
+  "checked_at": "2026-12-10T04:26:56+02:00",
+  "claims": [
+   {
+    "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+    "resolves": true,
+    "sha256_in_tree": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e",
+    "matches": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/row_SPECIAL_ATTACK_10x1536.pre_rebuild.png",
+    "resolves": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_SPECIAL_ATTACK.pre_rebuild.provenance.json",
+    "resolves": true
+   }
+  ],
+  "note": "every path this record names was resolved in the tree at the commit above; a claim that did not resolve, or whose bytes differ from the hash recorded here, would say so in this block"
+ },
+ "path_claims_note": "these path claims were checked against the tree at the commit named inside them, before this rebuild; the row and sidecar paths they name have changed, so they are kept as the record of what was checked then and not as a claim about this build"
+}

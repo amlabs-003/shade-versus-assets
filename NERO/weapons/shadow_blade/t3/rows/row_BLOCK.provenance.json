@@ -1,0 +1,168 @@
+{
+ "family": "shadow_blade",
+ "animation": "BLOCK",
+ "frames": 4,
+ "cell": 832,
+ "cell_w": 384,
+ "cell_h": 832,
+ "centre_x": 7.6,
+ "ground_y": 690.0,
+ "layer_origin_offset_px": [
+  -750.4,
+  -670.0
+ ],
+ "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_from_declaration.py",
+ "sprite": {
+  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+  "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+ },
+ "measured": {
+  "grip_px": [
+   512.0,
+   128.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 832.0
+ },
+ "grip_declaration": {
+  "path": "NERO/weapons/shadow_blade/shadow_blade_grip_declaration.json",
+  "declared_point_px": [
+   512.0,
+   128.0
+  ],
+  "declared_by": "NERO foundation lane",
+  "declared_at": "2026-12-10"
+ },
+ "transform": {
+  "kind": "rotate_about_declared_grip",
+  "pivot": "declared grip",
+  "scale": 0.74519,
+  "pose_offset_deg": 0.0,
+  "reach_px": 620.0,
+  "grip_to_tip_px": 832.0,
+  "sprite_carry_deg": 0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "effects": "off: this row is a placement pilot, no smear and no bloom",
+ "note": "composed from the master by rotation, scale and translation about the declared grip. No generated pixels. The grip is the declaration, not a measurement, and the reach is the family's own number from the weapon manifest.",
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "guard entered",
+   "hand": [
+    135.6,
+    122.0
+   ],
+   "blade_angle_deg": 4.0,
+   "tip_est": [
+    182.0,
+    740.0
+   ],
+   "tip_measured_px": 619.7,
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "held",
+   "hand": [
+    140.6,
+    120.0
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    209.0,
+    736.0
+   ],
+   "tip_measured_px": 619.8,
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "absorb",
+   "hand": [
+    147.6,
+    124.0
+   ],
+   "blade_angle_deg": 12.0,
+   "tip_est": [
+    280.0,
+    729.0
+   ],
+   "tip_measured_px": 619.3,
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "held again",
+   "hand": [
+    140.6,
+    122.0
+   ],
+   "blade_angle_deg": 6.0,
+   "tip_est": [
+    209.0,
+    738.0
+   ],
+   "tip_measured_px": 619.8,
+   "clips": false
+  }
+ ],
+ "rebuild_history": {
+  "replaces_sheet": "NERO/weapons/shadow_blade/t3/rows/row_BLOCK_4x1536.pre_rebuild.png",
+  "replaces_sidecar": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_BLOCK.pre_rebuild.provenance.json",
+  "frames_before": 4,
+  "cell_before": 1536,
+  "note": "this row replaces the sheet built at cell 1536 by the old pipeline, the one that repeated the blade's texture along the trail and smeared the plain angle difference across the plus or minus 180 boundary. That sheet was renamed to its .pre_rebuild name before this row took the live name, so the pixels stay paired with the .pre_rebuild sidecar that describes them. Checked against the tree at 3eba7c95: both paths resolve.",
+  "no_op_rebuild": {
+   "byte_identical_to_the_sheet_it_replaces": true,
+   "sha256": "439b51a07cfa622793b3bd69722394d630883cc879eb88eac79cb01da2aded5c",
+   "bytes": 544158,
+   "sheet_size_px": [
+    6144,
+    1536
+   ],
+   "measured_how": "the rebuilt row's sha256 equals the .pre_rebuild sheet's at commit 3eba7c95, 439b51a0, and each of the four frames sliced out of both sheets hashes equal in pixels (c6f20e57, f76cf153, 88c3a5a2, c6199f25 for frames 1 to 4)",
+   "why": "no frame in this row enters the trail branch: the steps between poses are 2, 6 and -6 degrees, all under the 8 degree threshold, so there is no trail to draw, no texture to replace and no angle wrap to unwrap. The executed path is place() then glow_of(), and both functions are byte-identical between the script that built the pre-rebuild sheet and the current one. Same sprite, same angles, same code, so the same bytes by construction rather than by coincidence.",
+   "what_it_means": "the live row and its pre-rebuild sibling hold the same pixels; the difference between them is the record, not the drawing. A later comparison that finds them equal has found a row that had nothing wrong with it, not a rebuild that failed to happen."
+  }
+ },
+ "previous_sidecar": "shadow_blade_t3_BLOCK.provenance.json",
+ "previous_build": {
+  "generated_by": "derive_weapon_row.py",
+  "cell": 1536,
+  "centre_x": 758.0,
+  "ground_y": 1360.0,
+  "layer_origin_offset_px": null,
+  "grip_px": [
+   511.6,
+   128.0
+  ],
+  "note": "the previous composer sized a fixed cell and placed the row from ground_y = cell - 56, and emitted no layer_origin_offset_px. This build is on the declared-grip composer, which sizes the cell to this row's own ink plus the declared edge and records the offset."
+ },
+ "path_claims": {
+  "path_claims_checked_against_tree": "3eba7c9593ca21181e7bfeae4404cb171d549e3b",
+  "checked_at": "2026-12-10T04:32:00+02:00",
+  "claims": [
+   {
+    "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+    "resolves": true,
+    "sha256_in_tree": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e",
+    "matches": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/row_BLOCK_4x1536.pre_rebuild.png",
+    "resolves": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_BLOCK.pre_rebuild.provenance.json",
+    "resolves": true
+   }
+  ],
+  "note": "every path this record names was resolved in the tree at the commit above; a claim that did not resolve, or whose bytes differ from the hash recorded here, would say so in this block"
+ },
+ "path_claims_note": "these path claims were checked against the tree at the commit named inside them, before this rebuild; the row and sidecar paths they name have changed, so they are kept as the record of what was checked then and not as a claim about this build"
+}

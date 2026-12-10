@@ -405,5 +405,8 @@
    }
   ],
   "note": "every path this record names was resolved in the tree at the commit above; a claim that did not resolve, or whose bytes differ from the hash recorded here, would say so in this block"
- }
+ },
+ "source_state": "superseded",
+ "superseded_by": "row_SPECIAL_ATTACK.provenance.json",
+ "superseded_note": "the row was re-derived on the declared-grip composer at 2026-12-10 so that the library is built by one composer; the old cell and placement are recorded in the new sidecar's previous_build, and this file is kept as the record of that build"
 }

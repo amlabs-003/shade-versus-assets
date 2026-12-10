@@ -937,3 +937,47 @@ Also: the head's centroid sits at 64 percent of the drawn grip-to-tip distance o
 soul_reaper (474.0 of 676) and 64 percent on void_spear (406.2 of 636), so the mass of every head is nearer the hand than
 the tip is. That is a fact about where the mass sits, not a defect, and it is recorded so nobody measures it again and
 calls it one.
+
+## shadow_blade re-derived on the declared-grip composer: what the old composer was hiding
+
+shadow_blade's thirteen rows were the last built by the older composer, which sized a fixed cell, placed the row from
+`ground_y = cell - 56`, and emitted no `layer_origin_offset_px`. All thirteen are now re-derived through the same
+declared-grip `--fit` composer as the other three families, from a new grip declaration whose point is the shaft's own
+axis centre (512.0, 128.0) and whose sprite carry is 0 because this sprite is drawn blade-down, the opposite of the two
+masters drawn head-up with carry 180.
+
+Every row was gated twice on the same sheet, old build and new, and the outputs compared field by field. Verdicts moved
+on nine of thirteen rows:
+
+| row | before | after |
+| --- | --- | --- |
+| ATTACK_1 | fail 1 | fail 2 |
+| ATTACK_2 | fail 2 | fail 5 |
+| BLOCK | pass | pass |
+| DEATH | fail 2 | **pass** |
+| FALL | pass | pass |
+| GET_UP | fail 3 | fail 2 |
+| HIT | pass | pass |
+| IDLE | incomplete | **pass** |
+| JUMP | pass | fail 3 |
+| RUN | pass | fail 4 |
+| SPECIAL_ATTACK | fail 1 | fail 1 |
+| VICTORY | fail 2 | fail 4 |
+| WALK | pass | fail 4 |
+
+**Every single one of those changes is the withdrawn haft-thickness measure.** Not one new failure, and not one cleared
+failure, belongs to any other measure: the diffs are 18 haft-thickness failures appearing and 9 disappearing, on the
+same drawings, with nothing redrawn.
+
+That is the third independent demonstration that the measure is cell-dependent, and the sharpest, because it runs in both
+directions at once: a row that failed now passes (DEATH) and a row that passed now fails four times (WALK). The art did
+not move. The cell did. A measure whose verdict on an unchanged drawing flips sign with the canvas is not measuring the
+drawing.
+
+The consequence for the library, stated plainly: shadow_blade's rows cannot be gated on haft thickness at all until
+`haft_measure.width` - the replacement proved both ways on a 38 px bar at five angles - is wired into the weapon gate.
+Until then the haft row of every shadow_blade verdict is noise, and the honest reading of the table above is that eleven
+of the thirteen rows are clean on every measure except the one that has been withdrawn.
+
+Containment after the re-derivation: 52 rows checked across all four families, 0 failed. Before it, shadow_blade's IDLE
+was the one row whose ink ran to the cell edge and whose declared tips sat outside the cell.

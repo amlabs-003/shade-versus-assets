@@ -1,0 +1,171 @@
+{
+ "family": "shadow_blade",
+ "animation": "GET_UP",
+ "frames": 5,
+ "cell": 768,
+ "cell_w": 832,
+ "cell_h": 768,
+ "centre_x": 515.0,
+ "ground_y": 613.6,
+ "layer_origin_offset_px": [
+  -243.0,
+  -746.4
+ ],
+ "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_from_declaration.py",
+ "sprite": {
+  "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+  "sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e"
+ },
+ "measured": {
+  "grip_px": [
+   512.0,
+   128.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 832.0
+ },
+ "grip_declaration": {
+  "path": "NERO/weapons/shadow_blade/shadow_blade_grip_declaration.json",
+  "declared_point_px": [
+   512.0,
+   128.0
+  ],
+  "declared_by": "NERO foundation lane",
+  "declared_at": "2026-12-10"
+ },
+ "transform": {
+  "kind": "rotate_about_declared_grip",
+  "pivot": "declared grip",
+  "scale": 0.74519,
+  "pose_offset_deg": 0.0,
+  "reach_px": 620.0,
+  "grip_to_tip_px": 832.0,
+  "sprite_carry_deg": 0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X"
+ },
+ "effects": "off: this row is a placement pilot, no smear and no bloom",
+ "note": "composed from the master by rotation, scale and translation about the declared grip. No generated pixels. The grip is the declaration, not a measurement, and the reach is the family's own number from the weapon manifest.",
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "on the ground",
+   "hand": [
+    663.0,
+    445.6
+   ],
+   "blade_angle_deg": -105.0,
+   "tip_est": [
+    63.0,
+    287.0
+   ],
+   "tip_measured_px": 620.6,
+   "clips": false
+  },
+  {
+   "i": 2,
+   "beat": "push",
+   "hand": [
+    658.0,
+    365.6
+   ],
+   "blade_angle_deg": -95.0,
+   "tip_est": [
+    40.0,
+    313.0
+   ],
+   "tip_measured_px": 620.2,
+   "clips": false
+  },
+  {
+   "i": 3,
+   "beat": "knee",
+   "hand": [
+    648.0,
+    265.6
+   ],
+   "blade_angle_deg": -75.0,
+   "tip_est": [
+    49.0,
+    428.0
+   ],
+   "tip_measured_px": 620.6,
+   "clips": false
+  },
+  {
+   "i": 4,
+   "beat": "rising",
+   "hand": [
+    633.0,
+    165.6
+   ],
+   "blade_angle_deg": -45.0,
+   "tip_est": [
+    195.0,
+    604.0
+   ],
+   "tip_measured_px": 619.7,
+   "clips": false
+  },
+  {
+   "i": 5,
+   "beat": "standing",
+   "hand": [
+    618.0,
+    115.6
+   ],
+   "blade_angle_deg": -20.0,
+   "tip_est": [
+    409.0,
+    699.0
+   ],
+   "tip_measured_px": 619.7,
+   "clips": false
+  }
+ ],
+ "rebuild_history": {
+  "replaces_sheet": "NERO/weapons/shadow_blade/t3/rows/row_GET_UP_5x1536.pre_rebuild.png",
+  "replaces_sidecar": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_GET_UP.pre_rebuild.provenance.json",
+  "frames_before": 5,
+  "cell_before": 1536,
+  "note": "this row replaces the sheet built at cell 1536 by the old pipeline, the one that repeated the blade's texture along the trail and smeared the plain angle difference across the plus or minus 180 boundary. That sheet was renamed to its .pre_rebuild name before this row took the live name, so the pixels stay paired with the .pre_rebuild sidecar that describes them. Checked against the tree at 3eba7c95: both paths resolve."
+ },
+ "previous_sidecar": "shadow_blade_t3_GET_UP.provenance.json",
+ "previous_build": {
+  "generated_by": "derive_weapon_row.py",
+  "cell": 1536,
+  "centre_x": 758.0,
+  "ground_y": 1360.0,
+  "layer_origin_offset_px": null,
+  "grip_px": [
+   511.6,
+   128.0
+  ],
+  "note": "the previous composer sized a fixed cell and placed the row from ground_y = cell - 56, and emitted no layer_origin_offset_px. This build is on the declared-grip composer, which sizes the cell to this row's own ink plus the declared edge and records the offset."
+ },
+ "path_claims": {
+  "path_claims_checked_against_tree": "3eba7c9593ca21181e7bfeae4404cb171d549e3b",
+  "checked_at": "2026-12-10T04:32:00+02:00",
+  "claims": [
+   {
+    "path": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+    "resolves": true,
+    "sha256_in_tree": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e",
+    "matches": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/row_GET_UP_5x1536.pre_rebuild.png",
+    "resolves": true
+   },
+   {
+    "path": "NERO/weapons/shadow_blade/t3/rows/shadow_blade_t3_GET_UP.pre_rebuild.provenance.json",
+    "resolves": true
+   }
+  ],
+  "note": "every path this record names was resolved in the tree at the commit above; a claim that did not resolve, or whose bytes differ from the hash recorded here, would say so in this block"
+ },
+ "path_claims_note": "these path claims were checked against the tree at the commit named inside them, before this rebuild; the row and sidecar paths they name have changed, so they are kept as the record of what was checked then and not as a claim about this build"
+}

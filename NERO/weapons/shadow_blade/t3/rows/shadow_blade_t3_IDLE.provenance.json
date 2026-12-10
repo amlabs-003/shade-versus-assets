@@ -258,5 +258,8 @@
    -2.0
   ],
   "by": "NERO foundation lane"
- }
+ },
+ "source_state": "superseded",
+ "superseded_by": "row_IDLE.provenance.json",
+ "superseded_note": "the row was re-derived on the declared-grip composer at 2026-12-10 so that the library is built by one composer; the old cell and placement are recorded in the new sidecar's previous_build, and this file is kept as the record of that build"
 }

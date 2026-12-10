@@ -1,0 +1,37 @@
+{
+ "family": "shadow_blade",
+ "kind": "grip_declaration",
+ "master": "NERO/weapons/shadow_blade/t3/weapon_shadow_blade_t3_sprite_v09.png",
+ "master_sha256": "02fd4258872348a957c2f933ab938c4a00c63d9de9345e9a3b8d960a63d7401e",
+ "master_note": "the family's rows are composed from this sprite and not from master_shadow_blade.png (343x1024, a different drawing): the t3 sprite is the art the rows were built from, and a declaration must name the image the composer will rotate.",
+ "declared_point_px": [
+  512.0,
+  128.0
+ ],
+ "declared_by": "NERO foundation lane",
+ "declared_at": "2026-12-10",
+ "method": "the grip row was measured by the previous composer (511.6, 128.0) and the x is then set to the shaft's own axis centre, 512.0, measured over 121 rows from y-60 to y+60 as the median left and right edge of the run containing the grip. The axis is used rather than the measured x because the declared point is the pivot the whole row rotates about, and a pivot 0.4 px off the axis makes the weapon orbit rather than turn in place.",
+ "evidence_crop": "NERO/weapons/shadow_blade/shadow_blade_grip_crop.png",
+ "evidence_note": "the sprite at 3x around the declared point, with the row marked in cyan and the point circled in red. The evidence for a declaration is a picture.",
+ "check": {
+  "script": "NERO/tools/sprite_grip.check_declaration",
+  "rules": [
+   "the declared point lies on ink at or above alpha 24",
+   "the cross-section at the declared row is ONE contiguous run containing the point, not two structures",
+   "that run is at most a quarter of the weapon's widest row",
+   "the run belongs to the weapon's largest connected component"
+  ],
+  "can_fail": true
+ },
+ "status": "declared",
+ "axis_measurement": {
+  "method": "the shaft's two edges taken as the median left and right edge of the run containing the declared x, over 121 rows from y-60 to y+60, then the midpoint",
+  "left_edge_px": 502.0,
+  "right_edge_px": 522.0,
+  "centre_px": 512.0,
+  "rows_measured": 121
+ },
+ "sprite_carry_deg": 0,
+ "sprite_carry_note": "the sprite is drawn with the blade BELOW the grip - the grip row is 128 and the tip row is 960 - so angle 0 in the arc table, which means blade straight down, is already the sprite's own orientation and the carry is 0. This is the opposite of doom_axe and soul_reaper, whose masters are drawn head-up and carry 180.",
+ "supersedes": "the previous composer (derive_weapon_row.py --pivot grip) took the grip from a measurement of the sprite and placed the row from ground_y = cell - 56 with a fixed cell. This declaration puts shadow_blade on the same declared-grip composer as the other three families, so a library built by two composers cannot drift."
+}
