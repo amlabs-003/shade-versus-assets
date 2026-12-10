@@ -1,0 +1,83 @@
+{
+ "_what": "1:1 judgement of the twinblade hero master v03, drawn from the restamped master prompt with the shorter chain and the lilac cord",
+ "family": "twinblade",
+ "path": "/downloads/twinblade_master_v03_2026-12-10.png",
+ "delivered": false,
+ "drawn_from": {
+  "prompt": "NERO/prompts/masters/master_twinblade.txt",
+  "sha1_flat": "e40a67951080",
+  "chars_raw": 3032,
+  "references": [
+   "NERO/reference/weapons/w_twinblade_chained_blades.jpg",
+   "NERO/reference/weapons/w_twinblade_ring_blade.jpg"
+  ]
+ },
+ "fit": {
+  "instrument": "NERO/tools/prep_weapon_master.py",
+  "trimmed_canvas": [
+   931,
+   1024
+  ],
+  "scale": 0.87065,
+  "subject_px": [
+   883,
+   976
+  ],
+  "margins_px": {
+   "left": 24,
+   "right": 24,
+   "top": 24,
+   "bottom": 24
+  },
+  "blade_share": {
+   "value": 0.0553,
+   "reading": "the absent-measurement end of the instrument, 54 px of a 976 px weapon, so it is not a blade-length reading and it is not evidence about this sheet either way"
+  },
+  "debris": {
+   "components": 156,
+   "px": 340,
+   "largest_px": 17,
+   "reading": "340 px across 156 specks, an average of 2.2 px, none larger than 17 px: chain-link glints and nothing detached. A reason to look, which I did, and not a defect"
+  }
+ },
+ "parts_at_1to1": [
+  {
+   "part": "two black crescent kama blades with a bright blue-white inner edge",
+   "result": "present"
+  },
+  {
+   "part": "hooked rear spur on each blade",
+   "result": "present"
+  },
+  {
+   "part": "faint blue floral engraving on each upper flat",
+   "result": "present"
+  },
+  {
+   "part": "short grip of lilac cord wrapped over a dark core on each blade",
+   "result": "present and now lilac: pale pink-violet, not the blue-violet of the previous two draws, so the wording change worked"
+  },
+  {
+   "part": "spiked star head end weights with blue tassels",
+   "result": "present on both, and mirror-alike, with one deviation recorded below"
+  },
+  {
+   "part": "dark link chains between them",
+   "result": "present, one continuous strand, loops closed"
+  }
+ ],
+ "identity_result": "6 of 6",
+ "deviations": [
+  {
+   "what": "the star end weights hang on a short chain past the grip instead of sitting at the butt of it",
+   "why_it_matters": "this is the same class of deviation that was recorded against the 2026-12-09 master, where one end weight was threaded out on the chain. Here both are, so the pair is symmetric and the weapon reads as intended, but the mounting is not the butt"
+  },
+  {
+   "what": "the chain is shorter than the last draw and still about 1.6 blade lengths of drop, in three loops",
+   "measured": "the blade runs about 290 px on the 1072 raw and the chain's lowest point sits about 460 px below the blade region",
+   "note": "the clause asked for no more than one blade length and the draw came in over it. Better than the 3.4 of the previous draw and still not the number"
+  }
+ ],
+ "verdict": "identity passes and the cord fix worked; two deviations recorded, neither of which is a missing part. Not delivered and no row may be built on it until main accepts it.",
+ "next": "if main wants the chain and the star mounting exact, both are numbers for the master prompt: the drop to about one blade length and the end weight back at the butt"
+}

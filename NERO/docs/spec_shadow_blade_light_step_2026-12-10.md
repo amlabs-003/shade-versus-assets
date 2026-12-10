@@ -96,3 +96,34 @@ violet-grey etching instead, drop `violet-grey etched` from the summary and the 
 
 Redraw tier 2 and tier 3 only, tier 1 untouched. Then put the three side by side and judge it by whether tier 2 and
 tier 3 can be told apart in one second. If they cannot, report that rather than sending it.
+
+---
+
+# Addendum, second round: the pool past the tip (main's 02:48 order)
+
+The first rebuild of tier 3 lit the whole flat and the guard, but no light crossed the boundary of the object:
+the fitted subject box at tier 3 came back 271x968 against tier 2's 275x976, and the tip was dark. The model
+found a way to add light without leaving the weapon, by lighting the guard's openwork voids from inside, which
+the spec never asked for. Two changes to the tier 3 text.
+
+## 1. Give the pool somewhere to go
+
+Add to the tier 3 line, or to the framing sentence if the builder prefers one place for size:
+
+    the whole weapon drawn at about four fifths of the canvas height, with clear white space above the tip and
+    around the whole weapon, so that light leaving the tip has room to fall into.
+
+The clipping that killed the second attempt was the weapon filling the frame: a light that has to leave the
+object cannot do it in a frame the object already fills.
+
+## 2. Say the pool concretely, and close the wrong answer by name
+
+Replace the tier 3 clause `the light leaving the weapon past the tip in a visible pool` with:
+
+    the light leaving the weapon past the tip as a soft red glow hanging in the air just beyond the point,
+    entirely outside the weapon's outline and brighter than any light on the weapon itself; and no new light
+    inside the guard's openwork, which is a hole and not a light source, so the voids stay dark and the light
+    does not gather in them.
+
+The second half matters more than the first. The model solved "more light" by lighting a hole, and a prompt that
+does not name that answer will get it again somewhere else.
