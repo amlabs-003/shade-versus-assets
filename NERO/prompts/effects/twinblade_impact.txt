@@ -7,7 +7,7 @@ additive blend, 5 frames, 1024x1024 canvas. The layer composites OVER the weapon
 never replace or hide the weapon geometry: keep the area where the shaft, haft or blade sits clear
 enough that the weapon still reads, and put the brightness beside it rather than on top of it.
 
-Weapon it belongs to: Twinblade, two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them
+Weapon it belongs to: Twinblade, two black crescent kama blades with a bright blue-white inner edge, a hooked rear spur, a faint blue floral engraving on each upper flat, a short grip of lilac cord, a pale pink-violet and never a blue-violet, wrapped over a dark core on each blade, spiked star head end weights with blue tassels, and dark link chains between them
 
 Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
 Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.
