@@ -331,6 +331,26 @@ where a fist on the axis would read wide. That is the property to check on every
 a family whose hand point sits on the fist would put hand width into the grip mean.
 
 
+### The hand-point check: it passes on all thirteen shadow_blade rows, and it cannot run on the other four families
+
+The check the grip span depends on: station 0 must sit on the haft, not on a fist. Run over every row with per-frame
+provenance, comparing station 0 with the median of stations 4 to 32.
+
+shadow_blade, thirteen rows, up to eight frames each: station 0 reads 16.0 to 17.0 px against a grip median of 16.0 to
+16.5 px, ratios 0.97 to 1.03. The hand point lands on the haft on every row. This is the strongest form of the check
+available - it is the same property across thirteen poses, not one frame of one row.
+
+The other four families (doom_axe, soul_reaper, twin_fangs, void_spear) could not be measured, and the reason is
+structural rather than a bug in the instrument. Their sheets are the 1024 `anim_*` records, which carry no per-frame
+provenance: `provenance_for` returns no `per_frame`, so there is no hand point and no declared blade angle to measure
+from. Only shadow_blade has pipeline rows in the tree.
+
+So the grip profile can gate pipeline rows today and nothing else. That is not a reason to fall back to the frame's own
+first drawing or to a centroid, both of which are the "frame 1 is a standard" mistake again. It is a scope statement:
+until a family has rows with per-frame provenance, the profile has nothing to measure it from, and the haft gate for
+those families stays in the waiting column with that reason rather than a number.
+
+
 ### The assembler pins the figure layer, not the composite's lowest ink
 
 The assembler used to place every cell by the composite's lowest ink, which on 12 of 13 shadow_blade rows is the blade:
