@@ -121,6 +121,26 @@ LAYER_ORDER = [
     (96, "scarf_front", "front scarf and loose cloth in front of the body"),
 ]
 
+# THE FAR ARM SLOTS ARE OUT OF THE MANIFEST, AND THIS IS WHY, because the reason is not that the armour is
+# unnecessary. The pose spec gives the far arm the same shoulder and elbow angles as the near arm in every frame of
+# every animation - the largest difference across all 80 frames of the void_spear set is 0.00 degrees - so the far arm
+# tracks the near arm exactly and cannot separate from it in any camera. upper_arm_far, forearm_guard_far and
+# glove_far therefore never read on any frame that exists. That is a defect in the animation, not a decision about the
+# armour, and the three slots come back the moment the far arm is posed as a counterbalance instead of a copy of the
+# near arm. Nothing else was changed to accommodate this: the pose spec is not the armour lane's to change, and a
+# revised far arm invalidates every fitted piece if it is done without a plan.
+FAR_ARM_SLOTS_REMOVED = {
+    "slots": ["upper_arm_far", "forearm_guard_far", "glove_far"],
+    "removed_on": "2026-12-11",
+    "reason": "the pose spec poses the far arm at the near arm's angles in every frame of every animation "
+              "(0.00 degrees apart across 80 frames), so the far arm cannot separate from the near arm in any camera",
+    "state": "removed from the manifest; returns if the far arm is ever posed as a counterbalance",
+    "evidence": "NERO/manifests/far_slot_clearance_void_spear_2026-12-11.json",
+    "not_a_precedent_for_the_legs": "the far leg stays: the pose spec separates the feet along the facing axis but "
+                                    "cannot say how much of that shows on screen, so both legs are open rather than "
+                                    "settled until the drawn frames can answer it",
+}
+
 SLOTS = [
     ("head_face", "head", "identity", "face and head; never fully covered by any armor set"),
     ("hair", "head", "identity", "hair mass; never covered by any armor set"),
@@ -132,11 +152,8 @@ SLOTS = [
     ("pauldron_near", "shoulders", "armor", "near shoulder"),
     ("pauldron_far", "shoulders", "armor", "far shoulder"),
     ("upper_arm_near", "arms", "armor", "near upper arm"),
-    ("upper_arm_far", "arms", "armor", "far upper arm"),
     ("forearm_guard_near", "arms", "armor", "near forearm"),
-    ("forearm_guard_far", "arms", "armor", "far forearm"),
     ("glove_near", "hands", "armor", "near hand"),
-    ("glove_far", "hands", "armor", "far hand"),
     ("belt", "waist", "armor", "belt and pouches"),
     ("skirt_front", "waist", "cloth", "front waist cloth"),
     ("skirt_back", "waist", "cloth", "rear waist cloth"),

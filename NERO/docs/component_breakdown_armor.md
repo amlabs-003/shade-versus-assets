@@ -24,11 +24,8 @@ layers fitted to one rig, not a redrawn character.
 | `pauldron_near` | shoulders | near shoulder |
 | `pauldron_far` | shoulders | far shoulder |
 | `upper_arm_near` | arms | near upper arm |
-| `upper_arm_far` | arms | far upper arm |
 | `forearm_guard_near` | arms | near forearm |
-| `forearm_guard_far` | arms | far forearm |
 | `glove_near` | hands | near hand |
-| `glove_far` | hands | far hand |
 | `belt` | waist | belt and pouches |
 | `skirt_front` | waist | front waist cloth |
 | `skirt_back` | waist | rear waist cloth |

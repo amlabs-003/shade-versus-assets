@@ -810,8 +810,8 @@
      "expected_width": 6144,
      "expected_height": 1024,
      "status": "delivered",
-     "state": "record",
-     "do_not_measure": true,
+     "state": "planned",
+     "do_not_measure": false,
      "superseded_by": "the frame lane's build (row_<ANIM>_<n>x1536.png + provenance.json beside the row)",
      "measured": null
     },

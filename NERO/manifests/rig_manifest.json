@@ -529,27 +529,12 @@
    "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
   },
   {
-   "slot": "upper_arm_far",
-   "bone": "arms",
-   "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
-  },
-  {
    "slot": "forearm_guard_near",
    "bone": "arms",
    "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
   },
   {
-   "slot": "forearm_guard_far",
-   "bone": "arms",
-   "pivot_rule": "pivot on the arms bone pivot; the component rotates with that bone and never with the parent"
-  },
-  {
    "slot": "glove_near",
-   "bone": "hands",
-   "pivot_rule": "pivot on the hands bone pivot; the component rotates with that bone and never with the parent"
-  },
-  {
-   "slot": "glove_far",
    "bone": "hands",
    "pivot_rule": "pivot on the hands bone pivot; the component rotates with that bone and never with the parent"
   },
@@ -818,34 +803,16 @@
    "notes": "near upper arm"
   },
   {
-   "id": "upper_arm_far",
-   "region": "arms",
-   "role": "armor",
-   "notes": "far upper arm"
-  },
-  {
    "id": "forearm_guard_near",
    "region": "arms",
    "role": "armor",
    "notes": "near forearm"
   },
   {
-   "id": "forearm_guard_far",
-   "region": "arms",
-   "role": "armor",
-   "notes": "far forearm"
-  },
-  {
    "id": "glove_near",
    "region": "hands",
    "role": "armor",
    "notes": "near hand"
-  },
-  {
-   "id": "glove_far",
-   "region": "hands",
-   "role": "armor",
-   "notes": "far hand"
   },
   {
    "id": "belt",
@@ -929,9 +896,9 @@
  "animation_frame_counts": [
   {
    "animation": "IDLE",
-   "frames": 12,
+   "frames": 6,
    "type": "loop",
-   "notes": "balanced ready stance, weight settled, weapon in its own guard angle [12 frames: the six-frame track moved the tip two tip-widths per frame and read as a tick; the twelve-frame track keeps the same -6 to +6 travel at one tip-width per step.]"
+   "notes": "balanced ready stance, weight settled, weapon in its own guard angle"
   },
   {
    "animation": "WALK",

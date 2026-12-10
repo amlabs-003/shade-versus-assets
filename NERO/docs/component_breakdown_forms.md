@@ -20,11 +20,8 @@ Every form is assembled from the same slots:
 | `pauldron_near` | armor | shoulders |
 | `pauldron_far` | armor | shoulders |
 | `upper_arm_near` | armor | arms |
-| `upper_arm_far` | armor | arms |
 | `forearm_guard_near` | armor | arms |
-| `forearm_guard_far` | armor | arms |
 | `glove_near` | armor | hands |
-| `glove_far` | armor | hands |
 | `belt` | armor | waist |
 | `skirt_front` | cloth | waist |
 | `skirt_back` | cloth | waist |
