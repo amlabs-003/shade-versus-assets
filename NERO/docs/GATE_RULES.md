@@ -1213,15 +1213,22 @@ and its height divides by `cell_h` with no remainder, asserts that the width div
 count, and prints all four numbers - sheet width, sheet height, cell width, cell height - beside whatever it reports. The
 division check is what would have caught the error at the moment of the mistake instead of three messages later.
 
-### The class all five of tonight's defects belong to
+### The class all eleven of tonight's defects belong to
 
 The page axis measured a bar in the wrong frame. The glob searched one of two layouts. The head box anchored to a flame
 lobe instead of a haft. The gate read anim sheets instead of pipeline rows. A reader sliced two cells and called them one.
 
+And six more of the same kind before the night was out: an angle perturbation that was passed and never added, a harness
+that rounded the grip it was meant to keep as a float, a sweep whose output filename was keyed on the basename so 78 rows
+collapsed to 39 because five families all have a `row_IDLE.png`, a discovery glob that named one layout and found half the
+tree, a search over 25 grip offsets that reported a fit better than the instrument's own ceiling, and a band for the tree
+derived from one sprite.
+
 Not one of those was a bug in the drawing, the composer or the arithmetic. Every one was a tool making an assumption about
 the thing in front of it instead of reading the thing in front of it. So the rule is not "be careful": it is that every
 instrument reads its geometry, its path and its anchor from the artefact, and prints what it read next to what it
-measured.
+measured. And every sweep prints what it found next to what it expected, and a count that does not match stops the run
+before it reports anything: three of the eleven were caught by nothing except a count that did not look right.
 
 ### The reproduction measure's sensitivity, on a real row
 
@@ -1279,6 +1286,59 @@ Nothing was re-composed and nothing was re-tuned while writing this. The rows st
 proved they are descriptors in `per_frame` with the floor stated beside them, and the rows are INCOMPLETE rather than PASS
 because the measure that can fail on a composed row, reproduction, is not built yet. INCOMPLETE here means exactly what it
 says: the row has not been checked, not that it is wrong.
+
+## The reproduction measure: the first gate that can fail for a reason in the thing it measures, 2026-12-10 07:28
+
+`NERO/tools/reproduce_row.py` rebuilds every frame of a row from its sidecar and its sprite alone and compares that rebuild
+with the delivered pixels. A wrong grip, a wrong angle, a wrong scale, a wrong carry or the other hand's carry all make the
+rebuild miss the row, and every one of those would ship a broken frame. The forward map is written out inside the measure:
+
+    p_out = hand + scale * [[cos, sin], [-sin, cos]] * (p_in - grip),   th = declared angle + carry
+
+and the composer's code is not called anywhere in the path. If it were, a bug in the composer would appear on both sides of
+the comparison and the measure would go green on exactly the defect it exists to catch.
+
+The negative test is permanent and it reads the same way every run: a twin_fangs right-hand row rebuilt with the left hand's
+carry of 180 reads 0.1427 against 0.9716 for the row against its own declaration. Carry 90 reads 0.0311. The measure sees
+the defect the per-hand model exists to prevent.
+
+### The band is per row, against that row's own ceiling
+
+A ceiling is the same row rebuilt the way the composer builds one - same declaration, same cell, same scale, same angles -
+and read back by this measure, so the only difference between the two numbers is the two resamplers. The ceiling is not one
+number for the tree and it cannot be: the cost of the resampling fringe scales with the perimeter of the ink in the cell, so
+a long thin blade in a large cell has a lower ceiling than a compact one. Measured per row, sweep of 2026-12-10 07:28:
+
+| family | rows | delivered, worst frame | own ceiling, worst frame | worst gap | verdict at margin 0.005 |
+| --- | --- | --- | --- | --- | --- |
+| doom_axe | 13 | 0.9586 | 0.9586 | -0.0001 | pass 13 |
+| twin_fangs | 26 | 0.9376 | 0.9352 | -0.0002 | pass 26 |
+| soul_reaper | 13 | 0.9137 | 0.9108 | +0.0020 | pass 13 |
+| void_spear | 13 | 0.9331 | 0.9299 | +0.0022 | pass 13 |
+| shadow_blade | 13 | 0.8940 | 0.9195 | -0.0282 | fail 13 |
+
+65 pass, 13 fail. A row passes when it is within `MARGIN` of its own ceiling, and the margin is 0.005: five times the worst
+gap among the 65 rows that sit at their ceiling, so the worst good row uses a fifth of the allowance and shadow_blade sits
+nearly six times outside it.
+
+### Two things withdrawn while building it, both by the same argument
+
+- **A one-to-two pixel grip offset.** A +/-2 px search over the declared grip made soul_reaper and void_spear read 0.9684,
+  which is above their own ceilings of 0.9108 and 0.9299. A fit cannot beat the ceiling, because the ceiling is what the
+  same row reads when the declaration is exactly right. The search was fitting the fringe on a soft-edged mask, so the
+  finding is withdrawn, and so is the ruling it earned: the sidecar does not need an effective-transform field to explain
+  these rows.
+- **A single band for the tree.** 0.955 was set from one sprite at five scales and produced 53 failures, all of which were
+  rows sitting at their own ceiling. One band for five ceilings is the same error as comparing every drawing against a
+  ratio carried over from another drawing.
+
+### Open: shadow_blade does not match its own description
+
+All thirteen shadow_blade rows fall between -0.0254 and -0.0282 of their own ceilings, a range of less than three
+thousandths. That tightness is the finding: it is one systematic term in that family, not thirteen separate problems. It
+does not move under translation, it is not the fringe, and it is not explained yet. Scale and rotation convention are the
+candidates and neither has been tested, so this stays open rather than guessed at. The other 65 rows reproduce their
+declarations to within the instrument's own ceiling.
 
 ## ALL.png is a contact sheet, not a reconstruction
 
