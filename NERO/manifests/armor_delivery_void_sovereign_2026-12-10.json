@@ -66,7 +66,11 @@
   "t3_at_least_t2": true,
   "silhouette_delta": {
    "width_pct": 2.27,
-   "height_pct": -0.25
+   "height_pct": -0.25,
+   "ink_area_pct_t2_to_t3": -4.52,
+   "new_ink_outside_t2_silhouette_pct_of_t3": 8.16,
+   "how_measured": "ink is alpha above 24 on the two fitted 1024 files, which share the grid; 'new ink outside' is tier 3's ink that falls more than 6 px outside tier 2's silhouette, as a share of tier 3's own ink",
+   "reading": "the ink box width moves 2.27 percent and the ink area actually falls 4.52 percent, because tier 3's figure is a shade slimmer; but 8.16 percent of tier 3's ink sits where tier 2 had none, and that is the ring and the crown. A bounding box cannot see a new mass that lands inside the box the pauldrons already set, so for this family the ink box is the wrong gate and this is the number that answers main's question. Proposed to main as the second silhouette reading every armour delivery should carry."
   },
   "new_mass_or_surface": "new mass. Tier 3 adds two masses that tier 2 does not have at all: a full eclipse ring arcing behind the head and down behind both shoulders, and a floating shard crown above and around the head. Everything else at tier 3 is surface - the intricate platework and the light in every seam.",
   "but": "both new masses sit inside the outline the pauldrons already set. The ring's own span is about 295 px against an ink box 406 px wide, and the crown's highest shard is level with the top of the hair, so the ink box height does not move at all (807 to 805, inside the fit's 1 px rounding). By main's own test - if it does not move the outline, it has not happened - the parts are delivered and the outline change is not. The ring reads at sheet size because it is bright violet, not because it is big."
