@@ -578,7 +578,7 @@
    "tiers": [
     {
      "tier": 1,
-     "summary": "simple forged pair, matte dark steel, plain grips",
+     "summary": "simple forged pair, plain matte finish on both blades, plain grips",
      "path": "weapons/twin_fangs/t1/weapon_twin_fangs_t1_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -700,7 +700,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel with gold-etched spines, violet thread grips, bright red edges",
+     "summary": "black flame blade with gold-etched spines, violet thread grips, bright red edges",
      "path": "weapons/twin_fangs/t3/weapon_twin_fangs_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3019,7 +3019,7 @@
     },
     {
      "tier": 2,
-     "summary": "four claws per hand, gold fracture lines on the braces",
+     "summary": "gold fracture lines on the braces",
      "path": "weapons/war_claws/t2/weapon_war_claws_t2_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {
@@ -3076,7 +3076,7 @@
     },
     {
      "tier": 3,
-     "summary": "black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light",
+     "summary": "black crystal blades with gold-etched bases, red edges, violet joint light",
      "path": "weapons/war_claws/t3/weapon_war_claws_t3_sprite_v01.png",
      "status": "delivered",
      "grip_anchor_px": {

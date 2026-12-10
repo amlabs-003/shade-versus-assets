@@ -81,7 +81,7 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 | `DEATH` | stagger, the Twin Fangs blades dropping from the grip, then collapse onto the side |
 | `VICTORY` | both daggers displayed, one high one low |
 
-Tiers: T1 simple forged pair, matte dark steel, plain grips; T2 gold fracture lines along both blades, the red edge glow deepened to a hot crimson; T3 black steel with gold-etched spines, violet thread grips, bright red edges.
+Tiers: T1 simple forged pair, plain matte finish on both blades, plain grips; T2 gold fracture lines along both blades, the red edge glow deepened to a hot crimson; T3 black flame blade with gold-etched spines, violet thread grips, bright red edges.
 
 Identity set, constant in every tier: two matched daggers, the second turned half a way round; S-shaped double-curved flame blade, white-hot with a pale core; orange-yellow flame band along the edges, its flame tongues continuous with the blade; round gold boss at the blade base holding one large swirled blue cabochon; flared gold guard curl and one small gold spur at the blade base; crescent-curved gold filigree handle with small blue enamel inlays of varying size; gold beast or bird head with a small crest and one blue eye at the handle end.
 
@@ -221,7 +221,7 @@ Effects: `doom_axe_trail`, `doom_axe_charge`, `doom_axe_impact`, `doom_axe_cleav
 | `DEATH` | stagger, arms falling open, then collapse onto the side with the claws splayed |
 | `VICTORY` | both claws shown with natural hands |
 
-Tiers: T1 four plain curved claws per assembly, strapped leather and iron brace; T2 four claws per hand, gold fracture lines on the braces; T3 black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light.
+Tiers: T1 four plain curved claws per assembly, strapped leather and iron brace; T2 gold fracture lines on the braces; T3 black crystal blades with gold-etched bases, red edges, violet joint light.
 
 Identity set, constant in every tier: one armoured forearm gauntlet from elbow to a closed knuckled hand; dark navy-black plate with a cobalt-blue scale texture and glowing cyan hexagonal seams; two curved horns at the elbow end, the taller one at the upper right; four claws of glowing cyan-white crystal at the fingertips, three long ones sweeping down; the right claw hooked like a thumb, curving up and inward.
 

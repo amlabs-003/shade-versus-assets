@@ -24,7 +24,12 @@ reference image in `NERO/reference/weapons/`. The block is the prose; this is th
 generator needs. If they disagree, the block wins and this file is corrected.
 """
 
-GOLD_VEIN = "gold fracture veins or gold etching anywhere on the weapon"
+# Narrowed 2026-12-10: the sentence was written to stop a glowing gold vein reading as the weapon's light,
+# and pasted into all eight families it also forbade gold as a built material, which six families' own tier
+# lines ask for and which is twin_fangs' whole identity. A negative has to be about the thing it was written
+# against; a blanket sentence copied into eight families forbids six families' own brief.
+GOLD_VEIN = ("a glowing gold vein or a gold light source; gold as built, etched or inlaid metal is not "
+             "forbidden where the family's own tier line asks for it")
 
 FAMILIES = {
     "shadow_blade": dict(

@@ -324,9 +324,9 @@ WEAPONS = [
         },
         "effects": ["twin_fangs_left_trail", "twin_fangs_right_trail", "twin_fangs_cross_slash", "twin_fangs_special_burst", "twin_fangs_block"],
         "tiers": {
-            1: {"summary": "simple forged pair, matte dark steel, plain grips", "grip_anchor_px": [330, 700]},
+            1: {"summary": "simple forged pair, plain matte finish on both blades, plain grips", "grip_anchor_px": [330, 700]},
             2: {"summary": "gold fracture lines along both blades, the red edge glow deepened to a hot crimson", "grip_anchor_px": [330, 700]},
-            3: {"summary": "black steel with gold-etched spines, violet thread grips, bright red edges", "grip_anchor_px": [330, 700]},
+            3: {"summary": "black flame blade with gold-etched spines, violet thread grips, bright red edges", "grip_anchor_px": [330, 700]},
         },
     },
     {
@@ -440,8 +440,8 @@ WEAPONS = [
         "effects": ["war_claws_left_trail", "war_claws_right_trail", "war_claws_cross_slash", "war_claws_special_burst", "war_claws_impact", "war_claws_block"],
         "tiers": {
             1: {"summary": "four plain curved claws per assembly, strapped leather and iron brace", "grip_anchor_px": [330, 620]},
-            2: {"summary": "four claws per hand, gold fracture lines on the braces", "grip_anchor_px": [330, 620]},
-            3: {"summary": "black steel blades with gold-etched bases, a thumb blade, red edges, violet joint light", "grip_anchor_px": [330, 620]},
+            2: {"summary": "gold fracture lines on the braces", "grip_anchor_px": [330, 620]},
+            3: {"summary": "black crystal blades with gold-etched bases, red edges, violet joint light", "grip_anchor_px": [330, 620]},
         },
     },
     {

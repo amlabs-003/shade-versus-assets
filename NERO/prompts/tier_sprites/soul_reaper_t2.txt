@@ -1,3 +1,8 @@
+ACCEPTANCE IS NOT IN THIS FILE. A generated prompt means the tier is ready to draw, never that the
+tier is accepted. The verdict lives in NERO/manifests/weapon_manifest.json and its record in
+NERO/manifests/tier_identity_*.json; this family's tier 2 reads fail there today. Draw from this prompt;
+do not read it as a pass.
+
 NERO weapon tier sprite: Soul Reaper, tier 2.
 
 The weapon alone, no figure and no hands: the Soul Reaper at tier 2, drawn as one object on a plain pure white
@@ -15,6 +20,12 @@ variation of the tier.
  6. five spiked star clusters down the haft with glowing red cores, unevenly spaced
  7. one torn crimson ribbon running between the clusters down the whole shaft
 
+CONSTRUCTION, verbatim from the brief for this family. The identity list says what the parts are; this
+says where each one sits on the object, which part grows out of which, and what is on the left and the
+right. Both hold, and a part drawn in the wrong place is as much a failure as a part that is missing.
+
+a black scythe blade with red veining, a solid crescent of black metal whose two edges are not the same edge and are stated apart: the outer edge carries the barbs, and the inner curve is the cutting edge, a bright red edge running clean from socket to tip with no barb, no tooth and no notch anywhere on it; along the outer edge in order from the socket, bare edge for the first third, one barb at a third of the way along standing no more than a tenth of the blade's width above it, bare edge again, a run of two barbs around the middle of the blade with the taller of them a third of a blade's width tall, bare edge for the next sixth, one barb at about two thirds of the way along, the longest on the blade at half its width, bare edge, and one more barb inside the final quarter standing about a tenth of the blade's width, so the point itself is bare, five barbs along the outer edge and no others, every one of them continuous with the outer edge and growing out of it, and none of them on the inner curve, with the white specular star flash lying on the blade surface as a highlight, never a burst, a hub or a starburst, and never separating any part of the blade from the blade, a four-pointed bright red star core at the blade root, the same star the pendants use, one very long thin spike sweeping up and away from it, several short spikes round the core, and two crescent counter-blades both on the left of the socket, one large hook below and one smaller hook above it, five thin dark chain strands hanging from the crown, at five different depths so they cascade rather than stand in a row, every pendant the same object, a four-pointed spiked star in red and black with a ring link above it and one long tapering spike below, and no dagger and no cross anywhere: reading left to right, a short strand from the left horn with its small spiked star highest, then two long strands hanging to mid-haft with their large pendants lower, then a strand carrying two small star ornaments along its length and ending in a point, then the longest strand at the right of the group with its small star lowest of the five, every chain attached to the weapon, five spiked star clusters down the haft, the first at the socket where the haft meets the blade in among the collar spikes and the four below it clear of the collar, unevenly spaced and tightening toward the butt, the lowest at the butt with a tapering point below it as the ferrule, glowing red cores in each, torn crimson ribbons that begin at the crown and wrap the haft, torn and still,a dark haft under them, one torn crimson ribbon running between each pair of clusters from the collar down the whole shaft, so the five clusters are strung on that one ribbon and it shows in every gap between them, with no gold, bronze or cream veining or etching on it
+
 THE REFERENCE is this family's master, NERO/weapons/soul_reaper/master_soul_reaper.png. Draw this tier from that weapon: its
 construction is fixed by the identity list above, and the tier changes only what the tier line names.
 
@@ -24,11 +35,13 @@ names that part, and no tier may drop or replace an identity part.
 
 The weapon's own light is red.
 
-Not in the drawing: gold fracture veins or gold etching anywhere on the weapon; violet or purple light; a white metal rim; a hooked or double-curved blade; an even comb of evenly spaced teeth of similar size; a dense row of small teeth; a regular saw edge; a starburst hub at the flash with barbs radiating out of it.
+Not in the drawing: a glowing gold vein or a gold light source; gold as built, etched or inlaid metal is not forbidden where the family's own tier line asks for it; violet or purple light; a white metal rim; a hooked or double-curved blade; an even comb of evenly spaced teeth of similar size; a dense row of small teeth; a regular saw edge; a starburst hub at the flash with barbs radiating out of it.
 
-Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,
-measured to its outermost point. The longest axis of the weapon runs corner to corner rather than
-along the frame's own edge, so the head and the butt both sit clear of the border.
+SIZE. The master measures 976 px tall by 712 px wide on its 760 canvas, 124833 px of ink, bounding box rows 24-999 and columns 24-735, alpha at or above 24 on NERO/weapons/soul_reaper/master_soul_reaper.png. That is a comparison, not a target: extent is a report, a weapon seen at an angle is legitimately shorter, and nothing gates on it. This sprite carries no figure; when the weapon is composited into a gameplay frame, its size reads against the figure, which holds 917 to 940 px of body height in the 1024 cell, measured 2026-12-10 across the eight upright void_spear rows.
 
-Tier prompt 55c7d29a906e (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin and the long edge are
+set by the family's fit record, NERO/weapons/soul_reaper/master_soul_reaper.fit.json, and applied by the fit step; this
+prompt states no framing number, because a sentence the model can ignore is not a fit.
+
+Tier prompt 7eee8adcba26 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.

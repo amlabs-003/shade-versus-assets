@@ -75,6 +75,139 @@ def _carried(noun, text):
     return bool(target) and target != noun and _literal(target, text)
 
 
+
+MASTER_EXTENT = "NERO/manifests/master_extent_2026-12-10.json"
+FIGURE_HEIGHT_NOTE = ("917 to 940 px of body height in the 1024 cell, measured 2026-12-10 across the eight "
+                      "upright void_spear rows")
+
+
+def _master_extent():
+    try:
+        return json.load(open(MASTER_EXTENT))["families"]
+    except (IOError, ValueError, KeyError):
+        return {}
+
+
+def _size_facts(fid):
+    m = _master_extent().get(fid)
+    if not m:
+        return ("The master's own extent is not measured yet, so this prompt carries no size comparison. "
+                "That is a gap, not a target.")
+    return ("The master measures %d px tall by %d px wide on its %d canvas, %d px of ink, bounding box rows "
+            "%d-%d and columns %d-%d, alpha at or above 24 on %s. That is a comparison, not a target: extent "
+            "is a report, a weapon seen at an angle is legitimately shorter, and nothing gates on it. This "
+            "sprite carries no figure; when the weapon is composited into a gameplay frame, its size reads "
+            "against the figure, which holds %s."
+            % (m["height_px"], m["width_px"], m["canvas"][0], m["ink_px"], m["rows"][0], m["rows"][1],
+               m["cols"][0], m["cols"][1], m["master"], FIGURE_HEIGHT_NOTE))
+
+
+
+# The materials a family's own "not in the drawing" list forbids. A tier line that asks for one of them is
+# asking for something the prompt also forbids, and the negative wins in practice: on the void_spear
+# comparison, T2 came back with no gold fracture lines and T3 with no gold-etched bands because the family's
+# negatives forbid gold outright, and two of three tier deltas were destroyed before anything was drawn.
+# Colours are deliberately not in this list: a family can forbid "red-orange flame" and still carry a red edge.
+NEGATIVE_MATERIALS = ("gold", "silver", "bronze", "copper", "brass", "iron", "steel", "chrome", "obsidian",
+                      "bone", "ivory", "gilding", "gilded")
+
+
+def negative_conflicts(fam, tier):
+    """Materials this tier line asks for that the family's own negatives forbid."""
+    summary = fam["tiers"][tier]["summary"].lower()
+    try:
+        negs = [str(n).lower() for n in W.negatives(fam["id"])]
+    except Exception:
+        return []
+    out = []
+    for word in NEGATIVE_MATERIALS:
+        if not _literal(word, summary):
+            continue
+        for n in negs:
+            if word not in n:
+                continue
+            # A negative forbids what it is about, and what it is about is at its front: "an unadorned gold
+            # handle" forbids an unadorned handle, not gold, and the narrowed gold sentence states its own
+            # permission. So the word has to sit in the opening of the negative, and a negative that carries a
+            # permission clause is not a ban on that material at all. This check is deliberately conservative:
+            # it is meant to catch "the family forbids this metal" and not to argue about a phrase.
+            if "not forbidden" in n:
+                continue
+            # A negative led by a shape or absence qualifier is not a ban on the material it mentions:
+            # "an unadorned gold handle" forbids an unadorned handle, and "a plain flat butt cap" forbids
+            # a plain cap. Those are shape rules and they are judged on the drawing, not here.
+            if any(q in n for q in ("unadorned", "plain ", "even ", "row of", "regular ", "identical ",
+                                    "no ", "a second ", "a third ")):
+                continue
+            head = " ".join(n.replace(",", " ").split()[:5])
+            if word in head:
+                out.append((word, n))
+                break
+    return out
+
+
+
+def fit_record(fid):
+    return "NERO/weapons/%s/master_%s.fit.json" % (fid, fid)
+
+
+def tier_verdict(fid, tier):
+    """The recorded verdict for one tier, read from the built manifest. Never invented, never defaulted."""
+    try:
+        man = json.load(open(os.path.join(ROOT, "NERO", "manifests", "weapon_manifest.json")))
+    except (IOError, ValueError):
+        return "no manifest built"
+    for fam in man.get("families", []):
+        if fam.get("id") == fid:
+            for t in fam.get("tiers", []):
+                if t.get("tier") == tier:
+                    return str((t.get("identity_check") or {}).get("verdict") or "no recorded verdict")
+    return "no recorded verdict"
+
+
+# A clause in a tier line is a delta only when it changes a material, a finish, a colour or a glow. A clause
+# that names a part and changes none of those is describing the family, not the tier: "hooked tips" and
+# "four blades per hand" were both that, and both read as deltas until someone looked. Geometry is an
+# identity part, so a shape word is not a delta either.
+MATERIAL_WORDS = (
+    "gold", "silver", "iron", "steel", "black", "white", "violet", "purple", "red", "crimson", "cyan", "blue",
+    "green", "orange", "amber", "bronze", "copper", "brass", "bone", "ivory", "obsidian", "chrome", "rust",
+    "verdigris", "glow", "glowing", "glows", "lit", "ember", "embers", "heat", "hot", "dull", "bright", "pale",
+    "dark", "matte", "polished", "etched", "etching", "fracture", "crack", "cracks", "fissure", "banded",
+    "segmented", "reinforced", "gilded", "inlaid", "enamel", "scaled", "scales", "pearlescent", "iridescent",
+    "translucent", "smoked", "burnished", "tempered", "plated", "stained", "venom", "motes", "slit", "light",
+    "ornate", "ornamented", "carved", "filigreed", "inset", "studded", "bound",
+)
+
+# A clause that changes a part's size, number or shape is a delta too: the tier rule lets a tier change a part
+# its own line names, so "longer crossguard with a ward spike" is a change and "four claws per hand" is not.
+SHAPE_CHANGE_WORDS = ("longer", "shorter", "wider", "narrower", "taller", "thicker", "thinner", "larger",
+                      "smaller", "extra", "second", "third", "doubled", "split", "hooked", "curved", "tapered",
+                      "flared", "notched", "segmented", "barbed", "spiked", "ward", "serrated", "coiled",
+                      "twisted", "braided", "layered", "stacked", "pointed", "swept", "widened", "lengthened",
+                      "groove", "channel", "fluted", "fluting")
+
+
+def delta_flags(fam, tier):
+    """Clauses in this tier's line that name a part and change no material, finish, colour or glow."""
+    if tier <= 1:
+        return []
+    summary = fam["tiers"][tier]["summary"].lower()
+    ident = " ".join(fam["identity_parts"]).lower()
+    construction = fam["construction"].lower()
+    out = []
+    for clause in [c.strip() for c in summary.split(",") if c.strip()]:
+        nouns = [n for n in PART_NOUNS if _literal(n, clause)]
+        if not nouns:
+            continue
+        if any(w in clause for w in MATERIAL_WORDS) or any(w in clause for w in SHAPE_CHANGE_WORDS):
+            continue
+        if not any(_carried(n, ident) or _carried(n, construction) for n in nouns):
+            continue          # names a part the family lacks: the other check's job
+        out.append(clause)
+    return out
+
+
 def stamp_of(text):
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
@@ -86,6 +219,13 @@ def body_for(fam, tier):
     master = "NERO/weapons/%s/master_%s.png" % (fam["id"], fam["id"])
     L = []
     a = L.append
+    verdict = tier_verdict(fam["id"], tier)
+    a("ACCEPTANCE IS NOT IN THIS FILE. A generated prompt means the tier is ready to draw, never that the")
+    a("tier is accepted. The verdict lives in NERO/manifests/weapon_manifest.json and its record in")
+    a("NERO/manifests/tier_identity_*.json; this family's tier %d reads %s there today. Draw from this prompt;"
+      % (tier, verdict))
+    a("do not read it as a pass.")
+    a("")
     a("NERO weapon tier sprite: %s, tier %d." % (name, tier))
     a("")
     a("The weapon alone, no figure and no hands: the %s at tier %d, drawn as one object on a plain pure white"
@@ -99,6 +239,12 @@ def body_for(fam, tier):
     for i, p in enumerate(parts, start=1):
         a("%2d. %s" % (i, p))
     a("")
+    a("CONSTRUCTION, verbatim from the brief for this family. The identity list says what the parts are; this")
+    a("says where each one sits on the object, which part grows out of which, and what is on the left and the")
+    a("right. Both hold, and a part drawn in the wrong place is as much a failure as a part that is missing.")
+    a("")
+    a(fam["construction"])
+    a("")
     a("THE REFERENCE is this family's master, %s. Draw this tier from that weapon: its" % master)
     a("construction is fixed by the identity list above, and the tier changes only what the tier line names.")
     a("")
@@ -110,9 +256,11 @@ def body_for(fam, tier):
     a("")
     a("Not in the drawing: %s." % "; ".join(W.negatives(fam["id"])))
     a("")
-    a("Framing: the whole weapon inside the 1024 canvas with at least 40 px of clear white on every side,")
-    a("measured to its outermost point. The longest axis of the weapon runs corner to corner rather than")
-    a("along the frame's own edge, so the head and the butt both sit clear of the border.")
+    a("SIZE. %s" % _size_facts(fam["id"]))
+    a("")
+    a("FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin and the long edge are")
+    a("set by the family's fit record, %s, and applied by the fit step; this" % fit_record(fam["id"]))
+    a("prompt states no framing number, because a sentence the model can ignore is not a fit.")
     return "\n".join(L)
 
 
@@ -143,7 +291,7 @@ def main():
     if os.path.exists(DISAGREE):
         open_list = {k: set(v) for k, v in json.load(open(DISAGREE)).get("open", {}).items()}
     written = kept = 0
-    disagreements, new_disagreements = {}, []
+    disagreements, new_disagreements, negative_hits, delta_hits = {}, [], [], []
     for fam in D.WEAPONS:
         if not fam.get("identity_parts"):
             raise SystemExit("refusing: %s has no identity set, so no tier of it can be drawn" % fam["id"])
@@ -158,6 +306,13 @@ def main():
                 written += 1
             else:
                 kept += 1
+            for clause in delta_flags(fam, tier):
+                delta_hits.append("%s tier %d: %r names a part the family already has and changes no "
+                                  "material, finish, colour or shape" % (fam["id"], tier, clause))
+            n = negative_conflicts(fam, tier)
+            if n:
+                negative_hits.append("%s tier %d asks for %s, which its own negatives forbid: %s"
+                                     % (fam["id"], tier, ", ".join(w for w, _ in n), n[0][1]))
             d = disagreement_for(fam, tier)
             if d:
                 disagreements.setdefault(fam["id"], {})[str(tier)] = d
@@ -167,6 +322,21 @@ def main():
             print("%-14s t%d  stamp %s  %s" % (fam["id"], tier, st,
                                                ("names parts the identity set lacks: " + ", ".join(d)) if d else "agrees"))
     print("\ntier prompts: wrote %d, kept %d" % (written, kept))
+    if delta_hits:
+        print("\nA CLAUSE NAMES A PART AND CHANGES NOTHING, so it is not a tier delta:")
+        for line in delta_hits:
+            print("  " + line)
+        print("\nThis is the class that produced 'hooked tips' and 'four blades per hand': a clause that"
+              "\nrestates the family reads as a delta until someone looks. Drop the clause or say what"
+              "\nchanges, and record it in %s." % os.path.relpath(DISAGREE, ROOT))
+        return 1
+    if negative_hits:
+        print("\nA TIER LINE ASKS FOR WHAT ITS OWN NEGATIVES FORBID, and the negative wins in practice:")
+        for line in negative_hits:
+            print("  " + line)
+        print("\nEither the tier line changes to a material the family carries, or the negative is narrowed to")
+        print("the part it was written for. Record the decision in %s." % os.path.relpath(DISAGREE, ROOT))
+        return 1
     if new_disagreements:
         print("\nTHE BRIEF CONTRADICTS ITSELF, and it is not recorded as open:")
         for line in new_disagreements:

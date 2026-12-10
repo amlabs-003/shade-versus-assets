@@ -1,0 +1,152 @@
+{
+ "_what": "the master's own measured extent, per family, on its own 1024 canvas. The tier prompts cite it as a comparison and never as a target: extent is a report, and a weapon seen at an angle is legitimately shorter.",
+ "date": "2026-12-10",
+ "measure": "alpha at or above 24 on the shipped master sprite, bounding box and ink count",
+ "instrument": "PIL alpha threshold, no resample: measured on the artwork that ships",
+ "families": {
+  "shadow_blade": {
+   "master": "NERO/weapons/shadow_blade/master_shadow_blade.png",
+   "ink_px": 90080,
+   "rows": [
+    24,
+    998
+   ],
+   "cols": [
+    24,
+    318
+   ],
+   "height_px": 975,
+   "width_px": 295,
+   "canvas": [
+    343,
+    1024
+   ]
+  },
+  "twin_fangs": {
+   "master": "NERO/weapons/twin_fangs/master_twin_fangs.png",
+   "ink_px": 246393,
+   "rows": [
+    24,
+    999
+   ],
+   "cols": [
+    24,
+    690
+   ],
+   "height_px": 976,
+   "width_px": 667,
+   "canvas": [
+    715,
+    1024
+   ]
+  },
+  "void_spear": {
+   "master": "NERO/weapons/void_spear/master_void_spear.png",
+   "ink_px": 81902,
+   "rows": [
+    24,
+    999
+   ],
+   "cols": [
+    24,
+    373
+   ],
+   "height_px": 976,
+   "width_px": 350,
+   "canvas": [
+    398,
+    1024
+   ]
+  },
+  "soul_reaper": {
+   "master": "NERO/weapons/soul_reaper/master_soul_reaper.png",
+   "ink_px": 124833,
+   "rows": [
+    24,
+    999
+   ],
+   "cols": [
+    24,
+    735
+   ],
+   "height_px": 976,
+   "width_px": 712,
+   "canvas": [
+    760,
+    1024
+   ]
+  },
+  "war_hammer": {
+   "master": "NERO/weapons/war_hammer/master_war_hammer.png",
+   "ink_px": 196754,
+   "rows": [
+    24,
+    999
+   ],
+   "cols": [
+    24,
+    829
+   ],
+   "height_px": 976,
+   "width_px": 806,
+   "canvas": [
+    854,
+    1024
+   ]
+  },
+  "doom_axe": {
+   "master": "NERO/weapons/doom_axe/master_doom_axe.png",
+   "ink_px": 223013,
+   "rows": [
+    24,
+    999
+   ],
+   "cols": [
+    26,
+    729
+   ],
+   "height_px": 976,
+   "width_px": 704,
+   "canvas": [
+    754,
+    1024
+   ]
+  },
+  "war_claws": {
+   "master": "NERO/weapons/war_claws/master_war_claws.png",
+   "ink_px": 154174,
+   "rows": [
+    164,
+    968
+   ],
+   "cols": [
+    302,
+    722
+   ],
+   "height_px": 805,
+   "width_px": 421,
+   "canvas": [
+    1024,
+    1024
+   ]
+  },
+  "twinblade": {
+   "master": "NERO/weapons/twinblade/master_twinblade.png",
+   "ink_px": 134111,
+   "rows": [
+    24,
+    487
+   ],
+   "cols": [
+    24,
+    999
+   ],
+   "height_px": 464,
+   "width_px": 976,
+   "canvas": [
+    1024,
+    512
+   ]
+  }
+ }
+}
