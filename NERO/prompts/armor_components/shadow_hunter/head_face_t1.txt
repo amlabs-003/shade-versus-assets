@@ -1,0 +1,45 @@
+STAMP 7475779d3259
+This is the sha256 of the text below this block, first twelve characters.
+If it and the text below disagree, the file was edited by hand: rebuild it rather than drawing from it.
+BUILT FROM nero_data 199c19ecefe9 (NERO/tools/nero_data.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+BUILT FROM weapon_model 4fc9977f3373 (NERO/tools/weapon_model.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+BUILT FROM character_model 6e33a3699c36 (NERO/tools/character_model.py). If that is not the current hash of that file, this text came from an
+older source and is stale: rebuild it before drawing from it.
+
+NERO armor component: Shadow Hunter / head_face / tier 1
+
+This slot is a shared base layer, not a piece the set adds: it is provided here so every slot in the rig has a prompt, and the set itself must leave it visible rather than cover it. face and head; never fully covered by any armor set. Bone it mounts on: head. Role in the set: identity.
+
+THIS DRAW IS TIER 1 OF THIS SET AND ONLY TIER 1: practical and worn, minimal ornament, plainly cut plates, visible scuffs | fracture lines: none | energy: faint red rim only
+Tiers 1, 2 and 3 of this piece are three separate drawings. This one carries tier 1's construction,
+tier 1's fracture and tier 1's light, and nothing that belongs to another tier: a draw that mixes two
+tiers is not a tier.
+
+Character identity, fixed by the canonical reference: a bare head, no hood, no helm, no horn, no visor and no mask, with the face in deep shadow under the fringe and no readable features, no eyes, no mouth, no jaw line; spiky black hair with a violet underlayer along the fringe and the outer spikes, reading as spikes in silhouette and never as a smooth cap; a cap plate with a raised crest and four layered lames below it on each shoulder, each pauldron carrying four long spikes along its outer edge with the outermost pointing away from the body, the character's right shoulder carrying the larger pauldron, which is the left of the image on a front-facing figure, so the larger pauldron sits on the viewer's left; matte black plate carrying thin gold fracture lines in a web across the chest, the pauldrons and the greaves, each line running gold at the edge of the crack and warmer orange where it crosses, and the gold belongs to the armour and never to the weapon; a high dark collar with a red inner lining on the near side and a violet inner lining on the far side; black plated gauntlets with fingers segmented in plate and no bare skin anywhere; a ragged waist wrap and a torn skirt whose tears read as tears and not as a hem; red rim light on the near side and violet rim light on the far side, and no other light on the figure.
+
+Family silhouette identity for Shadow Hunter: agile hunter armor: layered dark leather over matte blackened steel, hooded shoulder mantle pulled back off the head, close-fitting segmented chest guard, leather forearm bracers, narrow belt with pouches, reinforced thigh guards, tall laced boots
+
+This component must composite into the existing Shadow Hunter showcase master without a relight:
+same shared character scale (figure height 900 px on a 1024 frame, the soles of both feet at
+y=968), same camera, same light direction from the upper front, same rim lights, same material
+response. Draw the piece in the same 2D side-on-to-three-quarter presentation the showcase uses,
+facing right. The fit brings the piece down to the rig's bone length and rotates it onto the bone's
+own axis, so the draw does not have to arrive axis-aligned; its proportions and its light do have to
+arrive right.
+
+Effects in a character frame: a frame may carry a thin trail along the blade's own path and nothing else.
+Detached fragments, sprays, bursts and impact clouds belong to the effects sheet, never to a character frame.
+This is a standard, not a per-frame judgement: the same rule holds for every family.
+Background: a completely plain pure white studio background (#FFFFFF), no gradient, no
+floor, no horizon, no cast shadow, no vignette, no grid, no text, no labels, no watermark, no
+border. The subject is lit so its edges stay clean against white, ready for a straight alpha key:
+no green screen and no dark backdrop, because green turns the black plate black-on-black and a
+dark key eats the shadowed face and the torso.
+
+Canvas: 1024x1024. The piece is drawn worn on the part of the body it covers, and that part is cut cleanly where the piece ends: nothing of the figure above or below the cut, no head, no torso, no other limb, and at each cut the body's own dark under-layer shows as a flat face filling the opening, so the armour reads as worn and never as an empty shell. Draw the piece as large as the frame holds while keeping clear white space on every side, because the fit brings it down to the rig's bone length and a draw clipped at an edge has lost pixels no fit can restore. One piece only, nothing from another slot, another tier or another variant anywhere in the image.
+
+Edges must be transparent-ready: no white fringe baked into the silhouette, no soft glow bleeding
+past the plate edge, and the joint areas left clean so a neighbouring component can overlap by at
+least 24 px without a seam.

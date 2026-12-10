@@ -168,17 +168,15 @@ def slot_info(slot_id):
             return s
     return (slot_id, "body", "optional", slot_id)
 
-def tier_language(fam):
-    out = []
-    for t in (1, 2, 3):
-        info = fam["tiers"][t]
-        out.append(f"  tier {t}: {info['summary']} | fracture lines: {info['fracture']} | energy: {info['energy']}")
-    return "\n".join(out)
-
 # ---------------------------------------------------------------- 1. armor components
-ARMOR_SLOTS = [s[0] for s in D.SLOTS]  # all 28 slots: 28 x 5 sets = 140 prompts
+ARMOR_SLOTS = [s[0] for s in D.SLOTS]  # 28 slots x 5 sets x 3 tiers = 420 prompts
 counts = {}
 
+# ONE PROMPT PER SLOT PER TIER, not one per slot. The 140 files that stood here listed all three tiers under
+# "tier escalation for this set" and then asked for one draw, so a lane drawing from one of them could not know
+# which tier it was drawing and the model had three to mix. The armour showcase sprites are drawn one tier at a
+# time; the components are prompted the same way, and a component prompt that does not name its tier is not a
+# prompt a lane can draw from.
 n = 0
 for fam in D.ARMOR:
     for slot in ARMOR_SLOTS:
@@ -190,22 +188,28 @@ for fam in D.ARMOR:
                 "One isolated armor piece, drawn on its own.")
         _span = component_span(slot)
         span = ("\n\n" + _span) if _span else ""
-        text = f"""NERO armor component: {fam['name']} / {slot}
+        for tier in (1, 2, 3):
+            info = fam["tiers"][tier]
+            text = f"""NERO armor component: {fam['name']} / {slot} / tier {tier}
 
 {lead} {desc}. Bone it mounts on: {bone}. Role in the set: {role}.
+
+THIS DRAW IS TIER {tier} OF THIS SET AND ONLY TIER {tier}: {info['summary']} | fracture lines: {info['fracture']} | energy: {info['energy']}
+Tiers 1, 2 and 3 of this piece are three separate drawings. This one carries tier {tier}'s construction,
+tier {tier}'s fracture and tier {tier}'s light, and nothing that belongs to another tier: a draw that mixes two
+tiers is not a tier.
 
 {IDENTITY}
 
 Family silhouette identity for {fam['name']}: {fam['design']}
 
-Tier escalation for this set, applied to this component only:
-{tier_language(fam)}
-
 This component must composite into the existing {fam['name']} showcase master without a relight:
 same shared character scale (figure height 900 px on a 1024 frame, the soles of both feet at
 y=968), same camera, same light direction from the upper front, same rim lights, same material
 response. Draw the piece in the same 2D side-on-to-three-quarter presentation the showcase uses,
-facing right, so it drops onto the master with no rotation.
+facing right. The fit brings the piece down to the rig's bone length and rotates it onto the bone's
+own axis, so the draw does not have to arrive axis-aligned; its proportions and its light do have to
+arrive right.
 
 {STUDIO}
 
@@ -214,8 +218,8 @@ facing right, so it drops onto the master with no rotation.
 Edges must be transparent-ready: no white fringe baked into the silhouette, no soft glow bleeding
 past the plate edge, and the joint areas left clean so a neighbouring component can overlap by at
 least 24 px without a seam."""
-        write(f"armor_components/{fam['id']}/{slot}.txt", text)
-        n += 1
+            write(f"armor_components/{fam['id']}/{slot}_t{tier}.txt", text)
+            n += 1
 counts["armor_components"] = n
 
 # ---------------------------------------------------------------- 2. form previews
