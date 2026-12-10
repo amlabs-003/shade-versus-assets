@@ -360,6 +360,15 @@ def _best_place(mask, info, master, angle):
 # frames against 3 px over the grip), so it stays out of the number. See NERO/docs/GATE_RULES.md.
 GRIP_SPAN_PX = 36
 GRIP_STEP_PX = 4
+# THE TOLERANCE IS DECLARED, NOT CALIBRATED. A tenth is about where a change stops reading as the same weapon at
+# gameplay scale, which is a reason that does not reference the drawings. It is NOT the observed spread of the accepted
+# rows: deriving a band from the population it judges is what the withdrawn haft gate did (p10 to p90 of the accepted
+# set, which by construction flags one drawing in eight). The observed spread is reported beside it as the measure's
+# demonstrated precision - 4.3 percent across 13 rows and 80 frames, worst frame 2.6 percent - and labelled as precision.
+#
+# And it FLAGS rather than FAILS. Nothing in 80 frames is more than 2.6 percent out, so the tolerance has never fired and
+# its fire rate is unknown; a gate whose fire rate has never been observed should not be failing anything.
+GRIP_TOL = 0.10
 
 
 def grip_width(a, hand, angle_deg, span=GRIP_SPAN_PX, step=GRIP_STEP_PX):
@@ -879,10 +888,21 @@ def run(family, anim, path=None):
             exp = sw * scale
             grip_ref.update(sprite=spath, sprite_grip=[round(float(v), 1) for v in sgrip],
                             sprite_width=round(sw, 2), scale=round(scale, 5), expected=round(exp, 2))
+            flagged = []
             for row in out["per_frame"]:
                 w = row.get("grip_width")
                 row["grip_vs_sprite"] = None if not w else round(w / exp, 3)
                 row["grip_vs_row"] = None if not (w and row_median) else round(w / row_median, 3)
+                v = row.get("grip_vs_sprite")
+                row["grip_flag"] = bool(v is not None and abs(v - 1.0) > GRIP_TOL)
+                if row["grip_flag"]:
+                    flagged.append(row["frame"])
+            grip_ref["tolerance"] = GRIP_TOL
+            grip_ref["tolerance_reason"] = ("a tenth is about where a change stops reading as the same weapon at "
+                                            "gameplay scale; declared, not calibrated to these drawings")
+            grip_ref["flagged_frames"] = flagged
+            grip_ref["precision_note"] = ("observed spread on the accepted rows is 4.3 percent across 13 rows and 80 "
+                                          "frames, worst frame 2.6 percent - precision, not the band")
     out["grip_reference"] = grip_ref
     out["master_haft_frame1_note"] = (
         "frame 1 is the row's first drawing and is reported as the master for the head measures; it is not the standard "

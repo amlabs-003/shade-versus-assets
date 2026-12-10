@@ -33,6 +33,19 @@ is not the finding; the finding is what it agrees with that it did not produce. 
 instrument that only agrees with itself certifies nothing", is the same shape one level down, inside a single
 instrument's fixture.
 
+## When two things are visible, pick the one the question names, not the one that stands out
+
+At a single station across the haft, the cross-section crosses three solid runs: the haft, and a wing on each side, each
+12 to 20 px wide and each at about 0.9 alpha. Two versions of the width measure picked the wrong one - the first kept the
+largest run, the second kept the run containing the brightest pixel - and on some stations both were measuring a wing.
+Neither was careless. Both asked which structure was most prominent, and the question was which structure the grip
+passes through.
+
+That is the same failure as the original one on this instrument, where a global thinness threshold followed by the
+largest connected component kept the figure's armour instead of the haft. In both cases the answer was available from
+the object's own construction - the grip axis, the hand point, the declared angle - and in both cases the measure
+reached for prominence instead. Prominence is cheap to compute and almost never the thing the question names.
+
 ## Inventing a fixture to make a number look settled is the self-certifying mask, one level up
 
 An instrument with no known answer is a report, and the honest thing to do with a report is to label it. What is not honest is to build a fixture whose answer you already know, run the instrument on it, and call the instrument validated: that is the mask that certified itself by agreeing with the frame it was cut from, moved up a level, where the agreement is with a test the author wrote.
