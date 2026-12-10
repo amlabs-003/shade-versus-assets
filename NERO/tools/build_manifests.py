@@ -562,6 +562,15 @@ for f in D.WEAPONS:
             {"animation": a[0], "frames": a[1], "path": anim_path(f["id"], a[0], a[1]),
              "expected_width": a[1] * 1024, "expected_height": 1024,
              "status": "delivered" if sheet_measure(f["id"], a[0], a[1]) else "planned",
+             # THE 1024 SHEETS ARE RECORDS, NOT CURRENT OUTPUT. Every anim_*_v0* sheet in this tree is the draw
+             # lane's flattened 1024 drawing, made before the cell moved to 1536, and it is the record of what he
+             # accepted rather than a build the pipeline produces. A reader must not measure one and take a clean
+             # number off it: the accepted set is his verdict on the drawings, which is not a verdict on a file
+             # layout. The pipeline writes f01..fNN per cell, row_<ANIM>_<n>x1536.png and provenance.json beside the
+             # row; no 1536 asset is in this tree yet.
+             "state": "record" if sheet_measure(f["id"], a[0], a[1]) else "planned",
+             "do_not_measure": bool(sheet_measure(f["id"], a[0], a[1])),
+             "superseded_by": "the frame lane's build (row_<ANIM>_<n>x1536.png + provenance.json beside the row)",
              "measured": sheet_measure(f["id"], a[0], a[1])}
             for a in D.ANIMATIONS
         ],
@@ -573,7 +582,11 @@ weapon_manifest = {
     "library": "NERO",
     "generated": D.DATE,
     "attachment_rule": "the weapon is never fused into the hand: it is a separate layer parented to grip_near (and grip_far for two-handed and paired weapons), drawn at z 84 (behind the body) or z 88 (in front of it)",
-    "sheet_rule": "one horizontal row per animation, each frame exactly 1024x1024, genuine alpha, character facing +X, sheet width = frames x 1024",
+    "sheet_rule": "one horizontal row per animation, each frame square at the declared cell - 1536 for gameplay rows and "
+                  "1024 for showcase sprites, read from nero_cells rather than restated here - genuine alpha, character "
+                  "facing +X, sheet width = frames x the cell. The 1024 anim_*_v0* sheets in this tree predate the cell "
+                  "change: they are RECORDS of what he accepted, marked state=record and do_not_measure=true on every "
+                  "row, and the build that supersedes them writes row_<ANIM>_<n>x1536.png with provenance.json beside it",
     "frame_budget": {"per_family": sum(a[1] for a in D.ANIMATIONS),
                      "families": len(D.WEAPONS),
                      "gameplay_frames_total": sum(a[1] for a in D.ANIMATIONS) * len(D.WEAPONS)},

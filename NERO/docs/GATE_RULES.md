@@ -204,6 +204,28 @@ px, which is 23.8 px at a 620 px reach. `ALPHA_FRINGE_PX = 23` in `limb_spec.py`
 definitions in one place. No threshold may mix them: the manifest's reach keeps the declared 620 and says which definition
 it is, and a pixel measure holds to the outermost-ink definition because that is the one that needs no tuned threshold.
 
+### What the 1024 sheets are, and a pairing that must not be repeated
+
+Every `anim_*_v0*` sheet in this tree - all 112 of them, including the 44 accepted ones - is the draw lane's flattened
+1024 drawing, made before the cell moved to 1536. They are the record of what he accepted, and his verdict on the drawings
+is not a verdict on a file layout. They are labelled as records in `NERO/manifests/weapon_manifest.json`: every delivered
+sheet carries `state: "record"`, `do_not_measure: true` and the build that supersedes it, and the manifest's `sheet_rule`
+states the cell as a fact read from `nero_cells` rather than restating 1024. **Do not measure a 1024 sheet and take a clean
+number off it.** The frame lane's pipeline has never produced a 1024 file or an `anim_` name: it writes `f01..fNN` per
+cell, `row_<ANIM>_<n>x1536.png`, and `provenance.json` beside the row. A grep for `1536` across this tree returns nothing,
+so no 1536 asset is in the repo yet.
+
+One pairing to record as withdrawn. `NERO/manifests/shadow_blade_t3_ATTACK_1.provenance.json` is an early run of the
+frame lane's script at a 1024 cell, with a local sprite filename from before the repo path was fixed. It was paired with
+`anim_shadow_blade_ATTACK_1_6x1024_v01.png`, which is a flattened figure-plus-weapon drawing from the draw lane. One tip
+landing on ink out of six frames is what two unrelated files give, and it says nothing about either. **The rule that comes
+out of it: a row's provenance is read from the row's own directory and nowhere else**, so the image and the numbers that
+describe it travel together. `weapon_gate.provenance_for` looks beside the sheet and refuses to look anywhere else.
+
+The gate's own check caught this and refused rather than measuring, which is what it is for: a provenance whose recorded
+tip does not land on the sheet's ink on more than half the frames is not used, and the row reports `verdict: incomplete`.
+That check would catch a real mismatch too, so it stays.
+
 ### A test that reports a dramatic drift is as likely to be wrong as the thing it tests
 
 `weapon_length_rotation_test.py` was built to catch the other instruments and its first version reported a blade reading

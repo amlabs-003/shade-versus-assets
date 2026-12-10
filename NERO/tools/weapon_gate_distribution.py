@@ -57,13 +57,20 @@ def judge(path):
         d = WG.run(fam, anim, path)
     except Exception:
         return None
-    # did the locator fire on each frame of this sheet?
+    # Did the locator fire on each frame of this sheet? ASKED THE WAY THE GATE ASKS. This used to call HB.find(a) with
+    # no prefer and no anim, which selects head_box's rest-pose quadrant rule for every frame of every family: a rule
+    # that only means anything for a compact head in an idle pose. That call fired on 164 of the 310 delivered cells and
+    # the number was read as a defect in head_box, when the gate's own call - the family's class and the row's animation -
+    # fires on 310 of 310. A distribution that measures the instrument through a different call than the one under test
+    # reports the call, not the instrument.
+    cls, _why = WG.gate_class(fam)
+    prefer = "blade" if (cls or {}).get("name") == "long_blade" else "compact"
     im = Image.open(path).convert("RGBA")
     f = im.size[1]
     fired = []
     for i in range(im.size[0] // f):
         a = np.array(im.crop((i * f, 0, (i + 1) * f, f)))
-        fired.append(HB.find(a).get("box") is not None)
+        fired.append(HB.find(a, prefer=prefer, anim=anim).get("box") is not None)
     return dict(family=fam, anim=anim, sheet=os.path.basename(path), fired=fired,
                 per_frame=d.get("per_frame", []), fails=d.get("fails", []),
                 thresholds=d.get("thresholds", {}))

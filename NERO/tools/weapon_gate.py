@@ -120,9 +120,6 @@ def slices(path):
     return [np.array(im.crop((i * FRAME, 0, (i + 1) * FRAME, h))) for i in range(n)], (w, h)
 
 
-PROV_DIR = os.path.join(N, "manifests")
-
-
 def provenance_for(family, anim, sheet):
     """The row's declared per-frame blade angle and hand point, or a refusal naming where it looked.
 
@@ -131,12 +128,14 @@ def provenance_for(family, anim, sheet):
     vertical span, under-reads a rotated blade by cos of the pose angle, which looks exactly like a drawing
     that came back short.
     """
-    cand = []
-    if sheet:
-        cand.append(os.path.splitext(sheet)[0] + ".provenance.json")
-    cand += sorted(glob.glob(os.path.join(PROV_DIR, "%s_*_%s.provenance.json" % (family, anim))))
-    if not cand:
-        return None, "no provenance path to try for %s %s" % (family, anim)
+    # BESIDE THE IMAGE, AND NOWHERE ELSE. A provenance that lives in another directory with no image next to it invites
+    # exactly one mistake: pairing it with whatever sheet has a matching name. That happened once tonight - a frame
+    # lane's early 1024 run in NERO/manifests was paired with a draw lane's flattened sheet, and one tip landing on ink
+    # out of six looked like a finding when it was two unrelated files. A row's provenance belongs in the row's own
+    # directory, so the image and the numbers that describe it travel together.
+    if not sheet:
+        return None, "no sheet path, so there is no row directory to read provenance from"
+    cand = [os.path.splitext(sheet)[0] + ".provenance.json"]
     for p in cand:
         if not os.path.exists(p):
             continue
@@ -148,7 +147,8 @@ def provenance_for(family, anim, sheet):
         if not pf:
             return None, "%s carries no per_frame records" % p
         return d, None
-    return None, "no provenance in the tree for %s %s: looked for %s" % (family, anim, ", ".join(cand))
+    return None, ("no provenance beside the row for %s %s: looked for %s. The row's own directory is the only place "
+                  "it is read from, so a provenance elsewhere cannot be paired with this sheet" % (family, anim, ", ".join(cand)))
 
 
 def provenance_matches_sheet(prov, frames):

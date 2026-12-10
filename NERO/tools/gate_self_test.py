@@ -231,14 +231,17 @@ def main():
     ok_off, why_off = WG.provenance_matches_sheet(prov_off, [f_on])
     cases.append(("weapon_gate", "provenance whose tip is on the ink", "accepted", ok_on, why_on))
     cases.append(("weapon_gate", "provenance whose tip is on blank ground", "refused", not ok_off, why_off))
-    real = os.path.join(N, "manifests", "shadow_blade_t3_ATTACK_1.provenance.json")
-    if os.path.exists(real):
-        import json as _json
-        pv = _json.load(open(real))
-        fr, _ = WG.slices(WG.find_sheet("shadow_blade", "ATTACK_1"))
-        ok_real, why_real = WG.provenance_matches_sheet(pv, fr)
-        cases.append(("weapon_gate", "the tree's own ATTACK_1 provenance", "refused against its sheet",
-                      not ok_real, why_real))
+    # provenance is read from the row's own directory and nowhere else: a file in NERO/manifests must not be paired with
+    # a sheet of the same name somewhere else
+    sheet_attack = WG.find_sheet("shadow_blade", "ATTACK_1")
+    stray = os.path.join(N, "manifests", "shadow_blade_t3_ATTACK_1.provenance.json")
+    if sheet_attack and os.path.exists(stray):
+        pv, why = WG.provenance_for("shadow_blade", "ATTACK_1", sheet_attack)
+        cases.append(("weapon_gate", "provenance in manifests, sheet in anim", "not paired",
+                      pv is None and "beside the row" in why, why[:60]))
+        beside = os.path.splitext(sheet_attack)[0] + ".provenance.json"
+        cases.append(("weapon_gate", "the row directory is where it looks", "names the beside-the-row path",
+                      beside in why, os.path.basename(beside)))
 
     # a row with no declared angle must read incomplete, never pass: a measure that examined nothing cannot return the
     # answer of a measure that examined everything and was satisfied
