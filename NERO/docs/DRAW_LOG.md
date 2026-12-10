@@ -445,3 +445,14 @@ drawn the same way 80 times, and the four apparent versions are the coil's occlu
 there, and the forbidden "plain flat butt cap" is nowhere in the family. What the frames do not match is the master's particular
 steel construction. Whether that matters is Main's call, not this lane's: matching the master exactly on a 40 px part is a
 draw-level ask that costs all 80 frames, which is the rebuild already declined once.
+
+### Push route from this working copy, 2026-12-10 02:06
+
+Pushes go through the vault's GitHub push token only: materialised to a private file, read inside the push command, deleted in the
+same call. Nothing is cached between pushes.
+
+The stored `origin` URL carries a second, older token, and it is read-only: `fetch` and `ls-remote` succeed with it while `push` is
+rejected ("Invalid username or token"). That rejection is the stored token and nothing else; the fix is the vault token, not a new
+credential hunt. It cannot be stripped from the agent shell, which refuses a remote change outright ("the workspace git remote is
+managed by setup"), and editing `.git/config` by hand would be getting around that guard rather than fixing anything. Recorded here
+so the next lane that sees a push fail reads this line first.
