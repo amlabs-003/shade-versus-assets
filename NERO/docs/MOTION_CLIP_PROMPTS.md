@@ -139,7 +139,10 @@ transfers; the weapon does not change.
 
 ### The beats, with timing
 
-Total 3.5 s. Five beats, and the last one is a recovery rather than a return to the start.
+Total 3.5 s. Five beats, and the last one is a recovery rather than a return to the start. These are
+the reference's timings. If the render comes back longer, stretch every beat by the same factor and
+keep the strike peak at about half the clip: a peak in the first second leaves the rest of the clip
+with nothing to do, which is what a five second render of a 3.5 second action tends to produce.
 
 | beat | time | what the body does |
 | --- | --- | --- |
