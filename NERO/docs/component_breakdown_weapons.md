@@ -66,8 +66,8 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 - Hands: two. Grip: one compact dagger in each hand, both hands and blades move independently.
 - Class: paired daggers. Reach: 300 px. Mass: very light. Balance: tip-forward, fast recovery.
 - Construction: two matched daggers, the same dagger twice with the second turned half a way round, each an S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame band along its edges, narrowing to a sharp point at its end away from the handle with a few small flame tongues standing off the edge and off that point, every one of them continuous with the blade it comes off and none of them floating free of it, a round gold boss at the blade base holding one large swirled blue cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on the blade base, a crescent-curved gold filigree handle set with small blue enamel inlays of clearly varying size and shape scattered unevenly through the scrollwork with bare gold between them, never a regular row of identical panels, and a gold beast or bird head with a small crest and one blue eye at the handle end.
-- Appears at tier 2 and holds above it, so tier 1 does not carry it: the blades carrying red light along their whole length, the flame tongues continuous with the blade.
-- Appears at tier 3 and holds above it, so tier 1 does not carry it: the fire reaching off the blades onto the guard curl, the boss and the hilt.
+- Appears at tier 2 and holds above it, so tier 1 does not carry it: the flame lit along the cutting edge of each blade.
+- Appears at tier 3 and holds above it, so tier 1 does not carry it: the fire over the whole blade and rising past the blade tips outside the weapon's outline.
 
 | animation | choreography |
 |---|---|
@@ -85,7 +85,7 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 | `DEATH` | stagger, the Twin Fangs blades dropping from the grip, then collapse onto the side |
 | `VICTORY` | both daggers displayed, one high one low |
 
-Tiers: T1 simple forged pair, the blades a dull charcoal-ember under a plain matte finish, the flame tongues standing off the edge as unlit shape; T2 the two blades carrying red-orange flame along their whole length, bright and complete from base to point; T3 the same fire on the blades, now reaching off them onto the guard curl, the boss and the hilt.
+Tiers: T1 simple forged pair, the blades a dull charcoal-ember under a plain matte finish, the flame tongues standing off the edge as unlit shape; T2 the two blades with red-orange flame along their cutting edges, white-hot at the core with the pale band along the edge, the flats the dark charcoal-ember material, and the gold fittings carrying no fire at all; T3 the same fire over the whole of both blades and rising past their tips outside the weapon's outline, so the silhouette itself is on fire, and the gold fittings carrying it as well.
 
 Identity set, constant in every tier: two matched daggers, the second turned half a way round; S-shaped double-curved blade in the family's flame silhouette; a few small flame tongues standing off the blade edge and off its point, continuous with the blade; round gold boss at the blade base holding one large swirled blue cabochon; flared gold guard curl and one small gold spur at the blade base; crescent-curved gold filigree handle with small blue enamel inlays of varying size; gold beast or bird head with a small crest and one blue eye at the handle end.
 

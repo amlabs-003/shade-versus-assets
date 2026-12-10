@@ -125,17 +125,23 @@ FAMILIES = {
         # light" on main's approval: an amount word in a per-set field is the same class as the gold sentence.
         # "carrying red light" rather than "burning", on main's approval: an amount word in a per-set field is the same
         # class as the gold sentence. Tier 1 stays unlit on the declared LIGHT_FROM_TIER, not on this wording.
-        tier_parts={2: ["the blades carrying red light along their whole length, the flame tongues continuous with "
-                        "the blade"],
-                    3: ["the fire reaching off the blades onto the guard curl, the boss and the hilt"]},
+        # Main's ruling 02:50, after he looked at the delivered pair and said tier 2 and tier 3 were the same picture.
+        # The numbers agreed with him: mean luminance 148.4 to 158.5 and bright fraction 0.447 to 0.502 is a real
+        # increase that nobody can see, because the only place that changed was the guard and the hilt, which are a
+        # small part of the picture. So tier 2 comes DOWN to the cutting edge and tier 3 goes UP until the silhouette
+        # itself is on fire: at tier 3 there is flame that is not on the weapon.
+        tier_parts={2: ["the flame lit along the cutting edge of each blade"],
+                    3: ["the fire over the whole blade and rising past the blade tips outside the weapon's outline"]},
         # One light sentence per tier, because a light sentence that does not change between tiers is a light that
         # does not change: light_step_audit.py reads the generated text and found all eight families giving their
         # lit tiers an identical sentence, which left the tier line as the only thing separating them.
-        glow_tier={2: "orange flame, and at this tier it stays on the blades: both blades carry it along their "
-                      "whole length with the flame tongues lit with them, and none of it reaches the guard or the "
-                      "hilt",
-                   3: "the same orange flame, and at this tier it reaches further: it comes off the blades onto the "
-                      "guard curl, the boss and the hilt, with the blades carrying it as they did below"},
+        glow_tier={2: "orange flame, and at this tier it is the cutting edge only: each blade's edge carries it along "
+                      "its length with the white-hot core and the pale band, the flats stay the dark charcoal-ember "
+                      "material, and the gold fittings carry no fire at all",
+                   3: "the same orange flame, and at this tier it covers the whole blade and rises past the tips: the "
+                      "cutting edges and the white-hot core and the pale band are all still lit, the fire is on the "
+                      "flats as well, flames stand above the blade tips outside the weapon's outline so the silhouette "
+                      "itself is on fire, and the gold fittings carry it as well"},
         # "red, violet or teal light" was narrowed to the light source it was written against. Tiers 2 and 3
         # name a red edge, and under the ruling light is the ladder, so a negative banning red as a colour
         # forbids the ladder the family is supposed to climb. Violet and teal stay banned: nothing in this

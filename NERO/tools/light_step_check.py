@@ -73,12 +73,18 @@ def words_of(sentence):
     return out
 
 
+def _canon(w):
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+
+
 def places(sentence):
     lit = sentence
     for clause in re.split(r"[,;:]", sentence):
         if any(u in clause.lower() for u in UNLIT):
             lit = lit.replace(clause, " ")
-    return words_of(lit) & set(SURFACES)
+    # Singular and plural are the same place: "each blade's edge" at tier 2 and "the cutting edges" at tier 3 are one
+    # place lit at both, and a check that reads them as different reports a drop that did not happen.
+    return {_canon(w) for w in words_of(lit)} & {_canon(x) for x in SURFACES}
 
 
 def hues(sentence, allowed):
@@ -146,6 +152,19 @@ def main():
     print("-" * 108)
     for fam, t, added, removed, verdict in rows:
         print("%-13s t%d  %-34s %-20s %s" % (fam, t, ",".join(added)[:34] or "-", ",".join(removed) or "-", verdict))
+    print("\ntop tier, does the sentence put light outside the weapon's outline?")
+    OUTSIDE = ("past the tip", "past the tips", "outside the weapon", "beyond the", "on the ground", "in a pool",
+               "visible pool")
+    outside_yes, outside_no = [], []
+    for fam in ("shadow_blade", "twin_fangs", "void_spear", "soul_reaper", "war_hammer", "doom_axe", "war_claws",
+                "twinblade"):
+        top = light_line(os.path.join(ROOT, "NERO", "prompts", "tier_sprites", "%s_t3.txt" % fam))
+        if not top:
+            continue
+        (outside_yes if any(k in top.lower() for k in OUTSIDE) else outside_no).append(fam)
+    print("  yes: %s" % (", ".join(outside_yes) or "none"))
+    print("  no : %s" % (", ".join(outside_no) or "none"))
+
     print("\nfamilies whose step is a difference and not an increase: %d of 8"
           % len({p.split()[0] for p in problems}))
     for p in problems:

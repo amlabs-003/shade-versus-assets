@@ -26,6 +26,19 @@ he cannot say why, so it reads as a taste problem. twin_fangs was built the othe
 asked tier 2 for a single colour of fire with no white core, and it was rebuilt on his sentence with the tiers
 separated on extent alone.
 
+## At the top tier the light crosses the boundary of the object
+
+A ladder whose tiers all stay inside the weapon separates on how much of the weapon is covered, and at arm's length
+that reads as the same picture. twin_fangs proved it with numbers that agreed with the eye: mean luminance 148.4 to
+158.5 and bright fraction 0.447 to 0.502 between tiers 2 and 3, a real increase nobody could see, because the only
+place that changed was the guard and the hilt, a small part of the picture. He said there was no difference, and he was
+right.
+
+So the top tier's light leaves the weapon: a pool of it past the tip, or flames standing above the blade tips outside
+the outline, so the silhouette itself changes. The middle tier stays contained, which is what makes the two silhouettes
+different. A family whose top tier is still contained has a difference and not a step, and
+`NERO/tools/light_step_check.py` now reports which families those are.
+
 ## A negative belongs to the thing it was written about
 
 A negative is a claim about one object, and applying it to another category does not make it stricter: it makes it
