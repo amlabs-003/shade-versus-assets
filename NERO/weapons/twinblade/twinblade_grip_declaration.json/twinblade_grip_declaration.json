@@ -1,0 +1,46 @@
+{
+ "family": "twinblade",
+ "kind": "grip_declaration",
+ "master": "NERO/weapons/twinblade/t3/weapon_twinblade_t3_sprite_v03.png",
+ "master_sha256": "424250fcaa2e7ceee6d7e49362bb915f52a99fd7e881871a5189de8c0a143dd7",
+ "declared_point_px": [
+  169.0,
+  430.0
+ ],
+ "declared_by": "NERO motion lane, 2026-12-11",
+ "declared_at": "2026-12-11",
+ "method": "declared by eye on a 3x crop of the sprite, not computed. The candidate finder in NERO/tools/sprite_grip.py was rejected on 2026-12-10 because it missed shadow_blade's known grip by 765 px, so the grip is a declaration a person places on a drawing, not a value a rule derives. The point was then placed on the measured axis of the part a hand closes on, because the pivot is what the whole row rotates about.",
+ "evidence_crop": "NERO/weapons/twinblade/twinblade_grip_crop.png",
+ "evidence_note": "the sprite at 3x around the declared point, 25 px grid, the declared row in cyan, the point circled in magenta.",
+ "axis_measurement": {
+  "method": "median left and right edge of the run containing the declared x, over 121 rows from y-60 to y+60, then the midpoint",
+  "left_edge_px": 147.0,
+  "right_edge_px": 191.0,
+  "centre_px": 169.0,
+  "width_px": 44,
+  "rows": 121
+ },
+ "sprite_carry_deg": 0,
+ "sprite_carry_note": "blade ABOVE the grip in the drawing, and the carry is 0, so angle 0 is the weapon as drawn: the held blade up, the chain hanging below the hand to the far blade at its end. The three head-up masters declare 180 to turn a blade that is drawn above the hand into the arc table's blade-down rest. That turn is wrong for this weapon: the twinblade's chain is drawn looping BELOW the grip, so a 180 turn puts the chain arching over the hand in the idle, which is not a pose a chain can hold. The drawn orientation is also the honest one for the declared reach: the weapon's furthest ink from the grip is the far end of the chain (568 px), not the held blade's tip (405 px), and 700 px is the family's reach from the weapon manifest, which for a chained weapon is the chain's length. With carry 0 the scale realises that 700 px along the chain, and the placement guard measures it there.",
+ "check": {
+  "script": "NERO/tools/sprite_grip.check_declaration",
+  "rules": [
+   "the declared point lies on ink at or above alpha 24",
+   "the cross-section at the declared row is ONE contiguous run containing the point, not two structures",
+   "that run is at most a quarter of the weapon widest row, because a hand cannot close on a part wider than a quarter of the weapon widest point",
+   "the run belongs to the weapon largest connected component, so a floating ornament cannot be declared a grip"
+  ],
+  "can_fail": true,
+  "run_at_declared_row_px": [
+   147,
+   191
+  ],
+  "run_width_px": 45,
+  "quarter_of_widest_px": 149.5,
+  "quarter_rule_applies": true,
+  "note": "applies as written"
+ },
+ "sprite_choice_note": "composed from the tier-3 sprite rather than the family master, the same choice the shadow_blade rows make (t3 v09). The twinblade master exists in three versions (master, v02, v03) with no ruling on which is authoritative, while the t3 sprite is the drawing that was judged, so the sprite is the file with no ambiguity about what it is.",
+ "status": "declared",
+ "carry_decided_by": "the drawn pose of the chain, and which end of the weapon the declared reach is measured to"
+}
