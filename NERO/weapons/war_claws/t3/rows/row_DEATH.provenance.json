@@ -1,0 +1,153 @@
+{
+ "family": "war_claws",
+ "animation": "DEATH",
+ "frames": 6,
+ "cell": 896,
+ "cell_w": 576,
+ "cell_h": 896,
+ "centre_x": 147.3,
+ "ground_y": 768.2,
+ "layer_origin_offset_px": [
+  -610.7,
+  -591.8
+ ],
+ "layer_origin_note": "where this layer's origin sits relative to the 1536 px character cell the shadow_blade rows were built in: (758, 1360) is the character's centre and ground line there, and a layer whose cell is larger than the character's is composited at this offset. The offset is not zero here because a 900 px weapon sweeping this arc needs 34 px left of x=758 and the cell's declared 40 px edge.",
+ "provenance": "derived",
+ "drawn": false,
+ "generated_by": "derive_from_declaration.py",
+ "sprite": {
+  "path": "NERO/weapons/war_claws/t3/weapon_war_claws_t3_sprite_v03.png",
+  "sha256": "bb9985ef594f9017d64d9818cd276ad014e2e11d11517f427553573cf1876047"
+ },
+ "measured": {
+  "grip_px": [
+   493.0,
+   505.0
+  ],
+  "grip_source": "declaration, not a measurement of the sprite",
+  "grip_to_tip_px": 469.0
+ },
+ "grip_declaration": {
+  "path": "NERO/weapons/war_claws/war_claws_grip_declaration.json",
+  "declared_point_px": [
+   493.0,
+   505.0
+  ],
+  "declared_by": "NERO motion lane, 2026-12-11",
+  "declared_at": "2026-12-11"
+ },
+ "hand": null,
+ "transform": {
+  "kind": "rotate_about_declared_grip",
+  "pivot": "declared grip",
+  "scale": 0.46908,
+  "pose_offset_deg": 0.0,
+  "reach_px": 220.0,
+  "grip_to_tip_px": 469.0,
+  "sprite_carry_deg": 0,
+  "angle_zero": "blade straight down",
+  "positive_angle": "blade toward +X",
+  "rotation_sign": 1,
+  "forward_map": "p_out = hand + scale * [[cos,sin],[-sin,cos]] * (p_in - grip)"
+ },
+ "effects": "off: this row is a placement pilot, no smear and no bloom",
+ "note": "composed from the master by rotation, scale and translation about the declared grip. No generated pixels. The grip is the declaration, not a measurement, and the reach is the family's own number from the weapon manifest.",
+ "per_frame": [
+  {
+   "i": 1,
+   "beat": "stagger",
+   "hand": [
+    235.3,
+    260.2
+   ],
+   "blade_angle_deg": -6.0,
+   "tip_est": [
+    263.0,
+    484.0
+   ],
+   "tip_measured_px": 219.7,
+   "clips": false,
+   "figure_present": false
+  },
+  {
+   "i": 2,
+   "beat": "give",
+   "hand": [
+    225.3,
+    290.2
+   ],
+   "blade_angle_deg": -20.0,
+   "tip_est": [
+    197.0,
+    513.0
+   ],
+   "tip_measured_px": 219.0,
+   "clips": false,
+   "figure_present": false
+  },
+  {
+   "i": 3,
+   "beat": "knee",
+   "hand": [
+    235.3,
+    360.2
+   ],
+   "blade_angle_deg": -45.0,
+   "tip_est": [
+    115.0,
+    551.0
+   ],
+   "tip_measured_px": 220.0,
+   "clips": false,
+   "figure_present": false
+  },
+  {
+   "i": 4,
+   "beat": "down",
+   "hand": [
+    250.3,
+    460.2
+   ],
+   "blade_angle_deg": -75.0,
+   "tip_est": [
+    51.0,
+    565.0
+   ],
+   "tip_measured_px": 219.6,
+   "clips": false,
+   "figure_present": false
+  },
+  {
+   "i": 5,
+   "beat": "collapse",
+   "hand": [
+    265.3,
+    560.2
+   ],
+   "blade_angle_deg": -110.0,
+   "tip_est": [
+    41.0,
+    532.0
+   ],
+   "tip_measured_px": 220.4,
+   "clips": false,
+   "figure_present": false
+  },
+  {
+   "i": 6,
+   "beat": "settle",
+   "hand": [
+    275.3,
+    620.2
+   ],
+   "blade_angle_deg": -140.0,
+   "tip_est": [
+    94.0,
+    484.0
+   ],
+   "tip_measured_px": 220.9,
+   "clips": false,
+   "figure_present": false
+  }
+ ]
+}
