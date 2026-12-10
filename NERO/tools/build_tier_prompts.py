@@ -113,46 +113,117 @@ def _size_facts(fid):
 
 
 
-# The materials a family's own "not in the drawing" list forbids. A tier line that asks for one of them is
-# asking for something the prompt also forbids, and the negative wins in practice: on the void_spear
-# comparison, T2 came back with no gold fracture lines and T3 with no gold-etched bands because the family's
-# negatives forbid gold outright, and two of three tier deltas were destroyed before anything was drawn.
-# Colours are deliberately not in this list: a family can forbid "red-orange flame" and still carry a red edge.
-NEGATIVE_MATERIALS = ("gold", "silver", "bronze", "copper", "brass", "iron", "steel", "chrome", "obsidian",
-                      "bone", "ivory", "gilding", "gilded")
+# A negative forbids an object, and it usually forbids only one kind of it: "an unadorned gold handle"
+# forbids a handle that is unadorned, and "wrapped cord grips" forbids grips that are wrapped. So the check
+# reads every negative whole, takes the object nouns it names and the words it puts on them, and asks whether
+# a tier line asks for the same object carrying one of the same words. How the negative opens is not part of
+# the question.
+#
+# This replaces a check that read a negative only when its first five words carried a material from a fixed
+# list, and then skipped any negative opening with a shape or absence word. twin_fangs' tier 1 asks for
+# "plain grips" against its own negative "an unadorned gold handle" and the old check never read the negative
+# at all: the pair passed because the check was looking at the first five words of a sentence it had already
+# decided was a shape rule. Conservative meant silent, and a negative that begins with a shape word is still
+# a negative.
+#
+# What this check is not: it is a reader, not a judge. Two sentences naming the same object with the same word
+# on it may still be compatible on the drawing, and a real weapon may carry violet in one place and forbid it
+# in another. So a conflict is reported and has to be decided and recorded; it is not a verdict on the sprite.
+NEG_OBJECT_NOUNS = set(PART_NOUNS) | {
+    "handle", "shaft", "grip", "hilt", "butt", "face", "edge", "tooth", "teeth", "hub", "rim", "crown",
+    "light", "glow", "flame", "mist", "embers", "motes", "haze", "smoke", "radiance", "sheen", "sparks",
+    "wrapping", "cord", "wire", "filigree", "inlay", "plating", "engraving", "head",
+}
+
+# The same object under two words, for the purpose of asking whether two sentences are about one thing.
+# "handle" and "grip" are the same object; so are every word for a light source, because "violet mist" and
+# "violet light" are one question and not two. Words that name genuinely different parts are not merged:
+# a haft and a shaft stay apart here even where a construction carries only one of them, because a negative
+# about how a haft leaves a head is not a statement about a shaft.
+NEG_SYNONYMS = {"handles": "handle", "grips": "grip", "hilt": "grip", "butt": "cap", "crossguard": "guard",
+                "teeth": "tooth", "blades": "blade", "claws": "claw", "spikes": "spike", "panels": "panel",
+                "bands": "band", "chains": "chain", "skulls": "skull", "horns": "horn", "hubs": "hub",
+                "faces": "face", "edges": "edge", "heads": "head", "handle": "grip",
+                "glow": "light", "mist": "light", "embers": "light", "motes": "light", "haze": "light",
+                "smoke": "light", "radiance": "light", "sheen": "light", "sparks": "light"}
+
+# Words that put a kind on the object. A tier line conflicts with the negative only when it asks for the same
+# object AND carries one of the same kinds, or the negative carries no kind at all and so bans the object
+# outright. The groups are the words that mean the same kind, so "plain grips" meets "an unadorned handle".
+NEG_KIND_GROUPS = {
+    "plain": ("unadorned", "plain", "bare", "simple", "undecorated", "undetailed", "unworked", "featureless"),
+    "regular": ("even", "evenly", "regular", "regularly", "identical", "uniform", "matching", "similar",
+                "repeated", "equally"),
+    "additional": ("second", "third", "double", "extra", "another"),
+    "series": ("row", "series", "line", "stack", "column", "comb", "run"),
+}
+NEG_KIND_OF = {w: g for g, ws in NEG_KIND_GROUPS.items() for w in ws}
+
+# What an object is made of or lit with, as opposed to the kind of thing it is. A negative that names a
+# material forbids that object in that material, not the object: "an unadorned gold handle" and "steel claws"
+# are not bans on handles and claws. So a material only conflicts when the tier line names the same one, and
+# it is never enough on its own once the negative has also named a kind.
+NEG_MATERIALS = set("""gold silver bronze copper brass iron steel chrome obsidian bone ivory gilding gilded
+dark white black red orange yellow crimson violet purple teal cyan blue pink mauve plum lavender charcoal
+grey gray cream lilac""".split())
+NEG_STOP = set("""a an the of or and with without in into on at to it its any kind sort this that where is are
+not forbidden no number fixed small from by has have does as so which whose there be been up out over under
+every each all both one two three whole very only still than then if when their them they he she we you i
+like""".split())
+
+
+def _neg_words(text):
+    return re.findall(r"[a-z][a-z-]*", text.lower())
+
+
+def _neg_canon(word):
+    return NEG_SYNONYMS.get(word, word)
+
+
+def _neg_nouns(words):
+    return {_neg_canon(w) for w in words} & {_neg_canon(n) for n in NEG_OBJECT_NOUNS}
+
+
+def _neg_kinds(words):
+    """The words a negative puts on its object, split into the kind of thing and what it is made of."""
+    nouns = _neg_nouns(words)
+    rest = {w for w in words if _neg_canon(w) not in nouns and w not in NEG_STOP}
+    return rest - NEG_MATERIALS, rest & NEG_MATERIALS
 
 
 def negative_conflicts(fam, tier):
-    """Materials this tier line asks for that the family's own negatives forbid."""
+    """Objects a tier line asks for that the family's own negatives forbid, with the kind they forbid them in."""
     summary = fam["tiers"][tier]["summary"].lower()
+    sw = _neg_words(summary)
+    s_nouns = _neg_nouns(sw)
+    s_kinds, s_mats = _neg_kinds(sw)
+    s_groups = {NEG_KIND_OF[w] for w in sw if w in NEG_KIND_OF}
     try:
-        negs = [str(n).lower() for n in W.negatives(fam["id"])]
+        negs = [str(n) for n in W.negatives(fam["id"])]
     except Exception:
         return []
     out = []
-    for word in NEGATIVE_MATERIALS:
-        if not _literal(word, summary):
+    for neg in negs:
+        low = neg.lower()
+        # the narrowed gold sentence states its own permission and is not a ban on the material it names
+        if "not forbidden" in low:
             continue
-        for n in negs:
-            if word not in n:
+        nw = _neg_words(low)
+        n_nouns = _neg_nouns(nw)
+        n_kinds, n_mats = _neg_kinds(nw)
+        n_groups = {NEG_KIND_OF[w] for w in nw if w in NEG_KIND_OF}
+        shared = n_nouns & s_nouns
+        if not shared:
+            continue
+        # a negative that carries no kind and no material bans the object outright. One that carries a kind
+        # bans only that kind, so the tier line has to carry the same kind, in the same word or in a word that
+        # means the same. One that carries only a material bans the object in that material.
+        if n_kinds:
+            if not (n_kinds & s_kinds) and not (n_groups & s_groups):
                 continue
-            # A negative forbids what it is about, and what it is about is at its front: "an unadorned gold
-            # handle" forbids an unadorned handle, not gold, and the narrowed gold sentence states its own
-            # permission. So the word has to sit in the opening of the negative, and a negative that carries a
-            # permission clause is not a ban on that material at all. This check is deliberately conservative:
-            # it is meant to catch "the family forbids this metal" and not to argue about a phrase.
-            if "not forbidden" in n:
-                continue
-            # A negative led by a shape or absence qualifier is not a ban on the material it mentions:
-            # "an unadorned gold handle" forbids an unadorned handle, and "a plain flat butt cap" forbids
-            # a plain cap. Those are shape rules and they are judged on the drawing, not here.
-            if any(q in n for q in ("unadorned", "plain ", "even ", "row of", "regular ", "identical ",
-                                    "no ", "a second ", "a third ")):
-                continue
-            head = " ".join(n.replace(",", " ").split()[:5])
-            if word in head:
-                out.append((word, n))
-                break
+        elif n_mats and not (n_mats & s_mats):
+            continue
+        out.append((sorted(shared), neg))
     return out
 
 
@@ -244,6 +315,123 @@ def stamp_of(text):
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
+# The ladder has to reach the prose, not only the identity list. A part moved onto the ladder is removed
+# from the identity list for the tiers below it, and the construction paragraph and the weapon's-light line
+# are printed verbatim into every tier, so both of them went on describing the part and the model went on
+# drawing it. void_spear's tier 1 came back with the ravens and the flame coil on it, drawn from a prompt
+# whose identity list no longer carried them, because the prose under the list still did.
+#
+# The filter below drops the clauses that describe a part absent at this tier. The key is the part's own
+# leading noun, the first part noun in the part that the remaining identity does not also name, so a ladder
+# part that sits on the collar is keyed on "raven" and not on "collar": the collar is the family's at every
+# tier and a clause about it must survive. A clause is dropped when that key noun appears in its opening
+# words, which is how a clause announces what it is about.
+LADDER_PROSE_WINDOW = 8
+
+# Part nouns plus the words that announce a finish or a light rather than a part, because a ladder part can be
+# a band or a core as easily as a raven or a coil.
+LADDER_KEY_WORDS = tuple(PART_NOUNS) + ("core", "band", "coil", "loop", "sleeve", "ring", "sheen", "inlay",
+                                        "plating", "engraving")
+
+
+def _ladder_keys(fam_id, tier):
+    """For each part that first appears above this tier, the noun a clause would lead with to describe it."""
+    present = " ".join(W.identity_parts_for_tier(fam_id, tier)).lower()
+    out = {}
+    for t, ps in (W.tier_parts(fam_id) or {}).items():
+        if t <= tier:
+            continue
+        for part in ps:
+            low = part.lower()
+            # the key is the first noun the part itself names that the remaining identity does not, so a
+            # part announced as "two ravens perched on the collar" is keyed on the raven and not on a wing
+            # further along its sentence, nor on the collar, which every tier carries
+            hits = []
+            for word in LADDER_KEY_WORDS:
+                m = re.search(r"\b%s(e?s)?\b" % re.escape(word), low)
+                if m and not _literal(word, present):
+                    hits.append((m.start(), word))
+            if hits:
+                out.setdefault(min(hits)[1], t)
+    return out
+
+
+def _filter_fragments(text, keys, dropped):
+    """Drop the comma-level fragments that lead with a part absent at this tier."""
+    toks = re.split(r"(;|\.|,\s+and\s+|,)", text)
+    kept = []
+    for i in range(0, len(toks), 2):
+        frag = toks[i]
+        sep = toks[i + 1] if i + 1 < len(toks) else ""
+        opening = " ".join(frag.lower().split()[:LADDER_PROSE_WINDOW])
+        hit = next(((w, t) for w, t in keys.items() if _literal(w, opening)), None)
+        if not hit and frag.strip():
+            # a fragment can keep its opening and still name an absent part further along ("one at each side
+            # of the haft at the middle and one low above the flame"): the reference to a part that is not in
+            # the drawing is what has to go, so the fragment is split again on "and" and the piece naming it
+            # is dropped. The part that stays is about a part that is here.
+            late = next(((w, t) for w, t in keys.items() if _literal(w, frag.lower())), None)
+            if late:
+                pieces = [x for x in re.split(r"\s+and\s+", frag) if x.strip()]
+                keep_pieces = []
+                for piece in pieces:
+                    if any(_literal(w, piece.lower()) for w in keys):
+                        dropped.append((piece.strip(), late[0], late[1]))
+                    else:
+                        keep_pieces.append(piece)
+                frag = " and ".join(keep_pieces)
+        if hit and frag.strip():
+            dropped.append((frag.strip(), hit[0], hit[1]))
+            if kept:
+                kept[-1] = (kept[-1][0], (sep + " " if sep.strip() else "") or kept[-1][1])
+        else:
+            kept.append((frag, sep))
+    out = ""
+    for j, (frag, sep) in enumerate(kept):
+        out += frag
+        if j < len(kept) - 1:
+            out += sep if sep.strip() else "; "
+    return re.sub(r"(,\s*and|,|;)\s*$", "", out.strip()).strip()
+
+
+def _drop_ladder_prose(text, keys):
+    """Drop the clauses that describe a part absent at this tier, and return the text with what was dropped.
+
+    Two levels, because a construction is usually a run of semicolon-separated parts and a family's finish
+    text is usually one long sentence with the parts comma-separated. A semicolon clause whose opening names
+    an absent part is dropped whole: the words that follow it describe that same part, and dropping only its
+    first fragment would leave "facing inward, wings raised and spread" behind, which is the part again with
+    its name taken off. A semicolon clause that keeps its opening but mentions an absent part further along is
+    filtered at the comma instead, so one comma fragment about a ladder part does not cost the clause.
+    """
+    if not keys:
+        return text, []
+    dropped, out = [], []
+    toks = re.split(r"(;|\.)", text)
+    for i in range(0, len(toks), 2):
+        big = toks[i]
+        sep = toks[i + 1] if i + 1 < len(toks) else ""
+        if not big.strip():
+            continue
+        opening = " ".join(big.lower().split()[:LADDER_PROSE_WINDOW])
+        hit = next(((w, t) for w, t in keys.items() if _literal(w, opening)), None)
+        if hit:
+            dropped.append((big.strip(), hit[0], hit[1]))
+            if out:
+                out[-1] = (out[-1][0], (sep + " " if sep.strip() else "") or out[-1][1])
+            continue
+        if any(_literal(w, big.lower()) for w in keys):
+            out.append((_filter_fragments(big, keys, dropped), sep))
+        else:
+            out.append((big, sep))
+    text_out = ""
+    for j, (frag, sep) in enumerate(out):
+        text_out += frag
+        if j < len(out) - 1:
+            text_out += sep if sep.strip() else "; "
+    return re.sub(r"(,\s*and|,|;)\s*$", "", text_out.strip()).strip(), dropped
+
+
 def body_for(fam, tier):
     name = fam["name"]
     parts = W.identity_parts_for_tier(fam["id"], tier)
@@ -281,7 +469,14 @@ def body_for(fam, tier):
     a("says where each one sits on the object, which part grows out of which, and what is on the left and the")
     a("right. Both hold, and a part drawn in the wrong place is as much a failure as a part that is missing.")
     a("")
-    a(fam["construction"])
+    _keys = _ladder_keys(fam["id"], tier)
+    _construction, _dropped_c = _drop_ladder_prose(fam["construction"], _keys)
+    a(_construction)
+    if _dropped_c:
+        a("")
+        a("One or more clauses of the construction above are omitted at this tier, because each describes a")
+        a("part this family's ladder adds at a higher tier and that part is not in this drawing. The omission")
+        a("is deliberate and the missing part is not to be drawn back in.")
     a("")
     a("THE REFERENCE is this family's master, %s. Draw this tier from that weapon: its" % master)
     a("construction is fixed by the identity list above, and the tier changes only what the tier line names.")
@@ -290,7 +485,11 @@ def body_for(fam, tier):
     a("Materials, finish, glow and colour change between tiers freely. A part changes only where this line")
     a("names that part, and no tier may drop or replace an identity part.")
     a("")
-    a("The weapon's own light is %s." % W.glow(fam["id"]))
+    _light, _dropped_l = _drop_ladder_prose(W.glow(fam["id"]), _keys)
+    a("The weapon's own light is %s." % _light)
+    if _dropped_l:
+        a("A light this family's ladder adds at a higher tier is omitted from that sentence for the same")
+        a("reason: it is not on this drawing.")
     a("")
     a("Not in the drawing: %s." % "; ".join(W.negatives(fam["id"])))
     a("")
@@ -325,11 +524,14 @@ def disagreement_for(fam, tier):
 def main():
     rewrite = "--rewrite" in sys.argv
     os.makedirs(OUT, exist_ok=True)
-    open_list = {}
+    open_list, neg_record = {}, {}
     if os.path.exists(DISAGREE):
-        open_list = {k: set(v) for k, v in json.load(open(DISAGREE)).get("open", {}).items()}
+        _rec = json.load(open(DISAGREE))
+        open_list = {k: set(v) for k, v in _rec.get("open", {}).items()}
+        neg_record = _rec.get("negatives_vs_tier_lines", {})
     written = kept = 0
-    disagreements, new_disagreements, negative_hits, delta_hits, tier_conflicts = {}, [], [], [], []
+    disagreements, new_disagreements, negative_hits, negative_new = {}, [], [], []
+    delta_hits, tier_conflicts = [], []
     for fam in D.WEAPONS:
         if not fam.get("identity_parts"):
             raise SystemExit("refusing: %s has no identity set, so no tier of it can be drawn" % fam["id"])
@@ -352,8 +554,11 @@ def main():
                                       % (fam["id"], tier, noun, t))
             n = negative_conflicts(fam, tier)
             if n:
-                negative_hits.append("%s tier %d asks for %s, which its own negatives forbid: %s"
-                                     % (fam["id"], tier, ", ".join(w for w, _ in n), n[0][1]))
+                key = "%s::t%d" % (fam["id"], tier)
+                objs = ", ".join(sorted({x for shared, _ in n for x in shared}))
+                line = ("%s tier %d asks for %s, which its own negatives forbid: %s"
+                        % (fam["id"], tier, objs, n[0][1]))
+                (negative_hits if key in neg_record else negative_new).append((key, line))
             d = disagreement_for(fam, tier)
             if d:
                 disagreements.setdefault(fam["id"], {})[str(tier)] = d
@@ -379,13 +584,18 @@ def main():
               "\nrestates the family reads as a delta until someone looks. Drop the clause or say what"
               "\nchanges, and record it in %s." % os.path.relpath(DISAGREE, ROOT))
         return 1
-    if negative_hits:
-        print("\nA TIER LINE ASKS FOR WHAT ITS OWN NEGATIVES FORBID, and the negative wins in practice:")
-        for line in negative_hits:
+    if negative_new:
+        print("\nA TIER LINE ASKS FOR WHAT ITS OWN NEGATIVES FORBID, and it is not recorded as decided:")
+        for _, line in negative_new:
             print("  " + line)
         print("\nEither the tier line changes to a material the family carries, or the negative is narrowed to")
-        print("the part it was written for. Record the decision in %s." % os.path.relpath(DISAGREE, ROOT))
+        print("the part it was written for. Record the decision in %s under negatives_vs_tier_lines."
+              % os.path.relpath(DISAGREE, ROOT))
         return 1
+    if negative_hits:
+        print("\nTIER LINES THAT ASK FOR WHAT THEIR OWN NEGATIVES FORBID, each one recorded:")
+        for key, line in negative_hits:
+            print("  [%s] %s" % (neg_record[key].get("status", "no status"), line))
     if new_disagreements:
         print("\nTHE BRIEF CONTRADICTS ITSELF, and it is not recorded as open:")
         for line in new_disagreements:

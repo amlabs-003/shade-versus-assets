@@ -25,5 +25,52 @@
   "tier_delta_restatement": "The builder now compares each tier line against the tier below and fails the build on a clause that names a part the family already has and changes no material, finish, colour or shape. It caught war_claws t2 'four claws per hand' and t3 'a thumb blade', both restating the family's four claws and its hooked thumb claw, and both are dropped; the tiers keep their real deltas, the gold fracture lines on the braces and the black crystal with gold-etched bases. The check cannot see a clause that restates a part in words the identity set does not use, which is why the four conflicts main sent still needed a read.",
   "void_spear_tier_parts": "The brief changed on 2026-12-10: tier 1 and tier 2 have to look different, so the two ravens and the violet-pink flame coil leave void_spear's identity set and become parts that appear at tier 2. They are a delta now, not identity, and tier 1 carries neither. Built as a mechanism rather than a special case: weapon_model carries a tier_parts field keyed by the tier a part first appears at, identity_parts_for_tier returns the family's parts plus everything that has appeared by that tier, and the builder reads the same field for all eight families. The checks follow it in both directions: a tier line naming a ladder part at or above its tier passes, and naming it below its tier fails the build, naming only the part's own nouns so that 'on the collar' does not make the collar a ladder part. Proven: void_spear t2 naming the ravens and the coil passes, a fabricated t1 naming them fails on raven and flame, and the clean t1 passes."
  },
- "aliases_direction": "An alias runs one way only: the key is a word a TIER LINE uses, the value is the part word the family's identity set uses. The check never maps in the other direction, so a tier line saying 'shaft' is not accepted because 'haft' aliases to it, and a family in which a haft and a shaft are two different parts cannot have one silently stand for the other. An alias whose target word is absent from the identity set and the construction is inert and changes nothing, so an alias cannot create a part."
+ "aliases_direction": "An alias runs one way only: the key is a word a TIER LINE uses, the value is the part word the family's identity set uses. The check never maps in the other direction, so a tier line saying 'shaft' is not accepted because 'haft' aliases to it, and a family in which a haft and a shaft are two different parts cannot have one silently stand for the other. An alias whose target word is absent from the identity set and the construction is inert and changes nothing, so an alias cannot create a part.",
+ "negatives_vs_tier_lines": {
+  "_what": "Tier lines that ask for something the family's own negative forbids, found by reading every negative whole and matching on the objects and kinds it names. Each is a decision, not a verdict on a sprite.",
+  "_why_now": "The old check read a negative only when its first five words carried a material, then skipped any negative opening with a shape or absence word. twin_fangs tier 1's 'plain grips' against 'an unadorned gold handle' was never read at all: conservative meant silent.",
+  "shadow_blade::t3": {
+   "status": "open, awaiting main's ruling",
+   "tier_line": "layered black steel, gold-etched fuller, severe ornate guard, red glowing edge, violet mist",
+   "negative": "violet, purple or teal light",
+   "question": "Tier 3 asks for violet mist; the family's negatives forbid violet light. Is the violet mist the ladder's finish, in which case the negative narrows to a light source, or does tier 3 lose the violet?"
+  },
+  "twin_fangs::t1": {
+   "status": "open, awaiting main's ruling, and it blocks the fangs' tier 1",
+   "tier_line": "simple forged pair, plain matte finish on both blades, plain grips",
+   "negative": "an unadorned gold handle",
+   "question": "The identity set carries a crescent-curved gold filigree handle with blue enamel inlays at every tier, and the negative forbids an unadorned gold handle. So a plain grip cannot be drawn at tier 1 without breaking one of the two. Either the tier line says what the grip is at tier 1, or the identity set is wrong about the handle, or the negative narrows to the handle's inlay."
+  },
+  "war_hammer::t3": {
+   "status": "open, awaiting main's ruling",
+   "tier_line": "black steel head with gold band, glowing red cracks, spiked reverse, violet embers",
+   "negative": "violet or teal light",
+   "question": "Tier 3 asks for violet embers against a negative forbidding violet light. Same shape as shadow_blade: is the violet the ladder's finish or is it barred?"
+  },
+  "doom_axe::t3": {
+   "status": "open, awaiting main's ruling",
+   "tier_line": "black steel crescent with gold-etched cheek, glowing red edge, violet embers",
+   "negative": "red or violet glow",
+   "question": "Tier 3 asks for violet embers against a negative forbidding red or violet glow, on a family whose own light is teal-cyan. The embers are neither the family's light nor its ladder."
+  },
+  "war_claws::t3": {
+   "status": "open, awaiting main's ruling",
+   "tier_line": "black crystal blades with gold-etched bases, red edges, violet joint light",
+   "negative": "red or violet light",
+   "question": "Tier 3 asks for violet joint light against a negative forbidding red or violet light, on a family whose own light is cyan to teal."
+  },
+  "twinblade::t2": {
+   "status": "open, awaiting main's ruling",
+   "tier_line": "gold fracture lines on both blades, reinforced grip collars, violet light at the chain's anchor rings",
+   "negative": "red or violet glow",
+   "question": "The family's own glow line says no violet and no red anywhere on the weapon, and its negatives forbid red or violet glow; tier 2 asks for violet light at the chain's anchor rings."
+  },
+  "twinblade::t3": {
+   "status": "open, awaiting main's ruling",
+   "tier_line": "black steel blades with gold-etched fullers, ornate grip collars, red edges, violet mist along the chain",
+   "negative": "red or violet glow",
+   "question": "Tier 3 asks for red edges and violet mist against a negative forbidding red or violet glow, and against the family's own statement that there is no violet and no red anywhere on the weapon."
+  },
+  "pattern": "Six families ask for violet light, mist or embers in their top tier and five of them forbid violet in their own negatives. That is the gold sentence again in a different material: a shared finish written once and pasted down the ladder, with each family's negatives written separately and never read against it."
+ }
 }

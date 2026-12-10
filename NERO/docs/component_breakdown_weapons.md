@@ -64,6 +64,7 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 - Hands: two. Grip: one compact dagger in each hand, both hands and blades move independently.
 - Class: paired daggers. Reach: 300 px. Mass: very light. Balance: tip-forward, fast recovery.
 - Construction: two matched daggers, the same dagger twice with the second turned half a way round, each an S-shaped double-curved flame blade, white-hot with a pale core and an orange-yellow flame band along its edges, narrowing to a sharp point at its end away from the handle with a few small flame tongues standing off the edge and off that point, every one of them continuous with the blade it comes off and none of them floating free of it, a round gold boss at the blade base holding one large swirled blue cabochon with a flared gold guard curl and one small gold spur, gold scroll engraving on the blade base, a crescent-curved gold filigree handle set with small blue enamel inlays of clearly varying size and shape scattered unevenly through the scrollwork with bare gold between them, never a regular row of identical panels, and a gold beast or bird head with a small crest and one blue eye at the handle end.
+- Appears at tier 2 and holds above it, so tier 1 does not carry it: white-hot blade with a pale core and an orange-yellow flame band along its edges, the band's tongues continuous with the blade.
 
 | animation | choreography |
 |---|---|
@@ -83,7 +84,7 @@ Effects: `shadow_blade_trail`, `shadow_blade_charge`, `shadow_blade_impact`, `sh
 
 Tiers: T1 simple forged pair, plain matte finish on both blades, plain grips; T2 gold fracture lines along both blades, the red edge glow deepened to a hot crimson; T3 black flame blade with gold-etched spines, violet thread grips, bright red edges.
 
-Identity set, constant in every tier: two matched daggers, the second turned half a way round; S-shaped double-curved flame blade, white-hot with a pale core; orange-yellow flame band along the edges, its flame tongues continuous with the blade; round gold boss at the blade base holding one large swirled blue cabochon; flared gold guard curl and one small gold spur at the blade base; crescent-curved gold filigree handle with small blue enamel inlays of varying size; gold beast or bird head with a small crest and one blue eye at the handle end.
+Identity set, constant in every tier: two matched daggers, the second turned half a way round; S-shaped double-curved blade in the family's flame silhouette; a few small flame tongues standing off the blade edge and off its point, continuous with the blade; round gold boss at the blade base holding one large swirled blue cabochon; flared gold guard curl and one small gold spur at the blade base; crescent-curved gold filigree handle with small blue enamel inlays of varying size; gold beast or bird head with a small crest and one blue eye at the handle end.
 
 Effects: `twin_fangs_left_trail`, `twin_fangs_right_trail`, `twin_fangs_cross_slash`, `twin_fangs_special_burst`, `twin_fangs_block`.
 

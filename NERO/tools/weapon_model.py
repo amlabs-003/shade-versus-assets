@@ -82,15 +82,25 @@ FAMILIES = {
         identity="two S-shaped flame daggers with gilt crescent handles and a blue cabochon at the blade base",
         identity_parts=[
             'two matched daggers, the second turned half a way round',
-            'S-shaped double-curved flame blade, white-hot with a pale core',
-            'orange-yellow flame band along the edges, its flame tongues continuous with the blade',
+            "S-shaped double-curved blade in the family's flame silhouette",
+            'a few small flame tongues standing off the blade edge and off its point, continuous with the blade',
             'round gold boss at the blade base holding one large swirled blue cabochon',
             'flared gold guard curl and one small gold spur at the blade base',
             'crescent-curved gold filigree handle with small blue enamel inlays of varying size',
             'gold beast or bird head with a small crest and one blue eye at the handle end',
         ],
+        # Main's ruling of 2026-12-10, on the shape-and-light rule: shape is identity, finish and light are the
+        # ladder. The fangs keep their shape, their gold and their blue at every tier; what moves up is the
+        # blade's light and finish, so the white-hot core and the orange-yellow band start at tier 2 and tier 1
+        # carries the blade's silhouette and its tongues without them.
+        tier_parts={2: ["white-hot blade with a pale core and an orange-yellow flame band along its edges, "
+                        "the band's tongues continuous with the blade"]},
+        # "red, violet or teal light" was narrowed to the light source it was written against. Tiers 2 and 3
+        # name a red edge, and under the ruling light is the ladder, so a negative banning red as a colour
+        # forbids the ladder the family is supposed to climb. Violet and teal stay banned: nothing in this
+        # family's identity or its ladder is either.
         negatives=[GOLD_VEIN + " (this family's gold is built filigree metal, not a glowing vein)",
-                   "red, violet or teal light", "dark steel or white metal", "a third blade",
+                   "violet or teal light", "dark steel or white metal", "a third blade",
                    "wrapped cord grips", "a regular row of identical blue enamel panels",
                    "an unadorned gold handle"],
     ),

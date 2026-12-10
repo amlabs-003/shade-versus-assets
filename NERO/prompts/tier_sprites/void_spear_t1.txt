@@ -24,7 +24,11 @@ CONSTRUCTION, verbatim from the brief for this family. The identity list says wh
 says where each one sits on the object, which part grows out of which, and what is on the left and the
 right. Both hold, and a part drawn in the wrong place is as much a failure as a part that is missing.
 
-a long narrow closed spire blade, pale lavender-pink, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; two ravens perched on the collar one each side, facing inward, wings raised and spread, purple-black with a violet sheen; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle and one low above the flame; a small ornate spiked ferrule low on the haft
+a long narrow closed spire blade, pale lavender-pink, with a long diamond-shaped window down its centre filled with glowing red-pink lightning-crack lines, edges mostly smooth with a few small nicks on the upper left edge, uneven in size and spacing, never a regular saw edge and never a repeating notch, and two short pointed flares at the blade base; a dark violet openwork filigree collar of swirling vine-like curls below the blade with a glowing pink-red keyhole core at its upper centre and one curved claw hook at each lower side; a thin straight mauve haft with a small ornate silver ring sleeve at its top, wrapped the whole way down in a thorned vine carrying four purple lotus-like blooms, two near the top, one at each side of the haft at the middle; a small ornate spiked ferrule low on the haft
+
+One or more clauses of the construction above are omitted at this tier, because each describes a
+part this family's ladder adds at a higher tier and that part is not in this drawing. The omission
+is deliberate and the missing part is not to be drawn back in.
 
 THE REFERENCE is this family's master, NERO/weapons/void_spear/master_void_spear.png. Draw this tier from that weapon: its
 construction is fixed by the identity list above, and the tier changes only what the tier line names.
@@ -33,7 +37,9 @@ TIER, and it overrides any other material wording: T1 plain dark shaft, matte ir
 Materials, finish, glow and colour change between tiers freely. A part changes only where this line
 names that part, and no tier may drop or replace an identity part.
 
-The weapon's own light is violet, with a red-pink glow in the blade window and the collar core, and a violet-pink flame coil on the lower haft.
+The weapon's own light is violet, with a red-pink glow in the blade window and the collar core.
+A light this family's ladder adds at a higher tier is omitted from that sentence for the same
+reason: it is not on this drawing.
 
 Not in the drawing: a glowing gold vein or a gold light source; gold as built, etched or inlaid metal is not forbidden where the family's own tier line asks for it; orange or red-orange flame; teal light; a plain flat butt cap; an openwork lattice blade; a winged spearhead; a crossguard; a regular saw edge; an evenly notched edge.
 
@@ -43,5 +49,5 @@ FRAMING IS NOT STATED HERE. The whole weapon inside the canvas, the clear margin
 set by the family's fit record, NERO/weapons/void_spear/master_void_spear.fit.json, and applied by the fit step; this
 prompt states no framing number, because a sentence the model can ignore is not a fit.
 
-Tier prompt 90f7a7af7490 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
+Tier prompt 4bcecf814bc8 (NERO/tools/build_tier_prompts.py). A prompt whose hash is not the
 current one is stale: rebuild it rather than drawing from it.

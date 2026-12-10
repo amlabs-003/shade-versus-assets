@@ -1,0 +1,49 @@
+{
+ "_what": "Main's question of 2026-12-10: which of the eight family candidates are finish and light, and which are ornaments. Rule applied: shape is identity, finish and light are the ladder.",
+ "rule": "A part's absence changes what the weapon is: identity. A part's absence changes only how the weapon is lit or finished: the ladder. A third kind exists and the rule does not name it: a part whose absence changes neither what the weapon is nor how it is lit, which is an ornament.",
+ "answer": "None of the eight is finish or light. All eight are ornaments, so under the new rule not one of them moves. What moves in every family is its finish and its light, which the tier lines already carry.",
+ "families": {
+  "shadow_blade": {
+   "candidate": "small diamond where the fuller ends near the point",
+   "class": "ornament",
+   "finish_and_light_the_rule_points_at": "the red glow through the blade body, and tier 3's violet mist"
+  },
+  "twin_fangs": {
+   "candidate": "flared gold guard curl and one small gold spur",
+   "class": "ornament",
+   "finish_and_light_the_rule_points_at": "the white-hot core and the orange-yellow band, moved to the ladder in this commit"
+  },
+  "void_spear": {
+   "candidate": "the two ravens and the violet flame coil",
+   "class": "ornament",
+   "finish_and_light_the_rule_points_at": "violet at the collar, already the tier 2 line",
+   "note": "already moved to the ladder at the brief's own request; under the new rule they are ornaments rather than light, so they sit in the third kind the rule does not name"
+  },
+  "soul_reaper": {
+   "candidate": "five chain strands with their spiked star pendants",
+   "class": "ornament",
+   "finish_and_light_the_rule_points_at": "the red cores of the five haft clusters and the red veining across the blade face"
+  },
+  "war_hammer": {
+   "candidate": "band set with one red rectangular gem",
+   "class": "ornament",
+   "finish_and_light_the_rule_points_at": "the orange-red fissure and the dull red heat in the cracks, already the tier 2 line"
+  },
+  "doom_axe": {
+   "candidate": "back wing pedestal with one skull, and the spiked collar boss with the second",
+   "class": "ornament",
+   "finish_and_light_the_rule_points_at": "the cream-white-cyan band along the outer arc and the teal flame plume"
+  },
+  "war_claws": {
+   "candidate": "two curved horns at the elbow end",
+   "class": "ornament",
+   "finish_and_light_the_rule_points_at": "the glowing cyan hexagonal seams and the cyan-white of the claws"
+  },
+  "twinblade": {
+   "candidate": "faint blue floral engraving on each upper flat",
+   "class": "ornament",
+   "finish_and_light_the_rule_points_at": "the blue-white inner edge and the blue light in each star head"
+  }
+ },
+ "consequence": "The library needs a third word or a decision. If only finish and light may move, then the void_spear ravens and the flame coil are not ladder parts by this rule, and the spear's tiers differ by light alone. If ornaments may also move, the rule needs to say so, and the eight above become available."
+}

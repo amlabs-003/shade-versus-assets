@@ -12,6 +12,6 @@ Canvas: 1024x1024, one object only. The whole weapon, from its outermost point o
 
 Never: a figure, a character, a body, hands, an arm, a portrait, or any part of a wearer.
 
-Never: gold fracture veins or gold etching anywhere on the weapon; violet, purple or teal light; a second glow colour besides red; an even row of similar spikes on the crown; a mirror-identical pair of crests; a crown with a fixed small number of identical spikes.
+Never: a glowing gold vein or a gold light source; gold as built, etched or inlaid metal is not forbidden where the family's own tier line asks for it; violet, purple or teal light; a second glow colour besides red; an even row of similar spikes on the crown; a mirror-identical pair of crests; a crown with a fixed small number of identical spikes.
 
 One weapon, one rendering, one object in the frame.
