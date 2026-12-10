@@ -67,8 +67,13 @@ def sprite_verdicts():
         with open(f) as fh:
             j = json.load(fh)
         for r in j.get("rows") or []:
-            out[r["piece"]] = {"brightest_row_rel_y": r.get("brightest_row_rel_y"),
+            # Both numbers, every row: the value delta and the silhouette clearance. Neither is the gate - main's
+            # ruling is that a floor set from the rows it judges would encode the wrong thing, since the piece with the
+            # highest delta here is on the redraw list and one that reads sits at half of it. They are the evidence
+            # for the judgement, which stays "does it read at 171 px on the assembled figure".
+            out[r["piece"]] = {"value_delta_at_sprite": r.get("value_delta_at_sprite"),
                                "beyond_body_at_sprite_px": r.get("beyond_body_at_sprite_px"),
+                               "brightest_row_rel_y": r.get("brightest_row_rel_y"),
                                "flag": r.get("flag"),
                                "from": os.path.basename(f)}
     return out

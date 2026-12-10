@@ -2518,8 +2518,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.0,
+    "value_delta_at_sprite": 22.7,
     "beyond_body_at_sprite_px": 16,
+    "brightest_row_rel_y": 0.0,
     "flag": "BRIGHT-MARK-ON-RIM",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
@@ -2569,8 +2570,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.004,
+    "value_delta_at_sprite": 30.0,
     "beyond_body_at_sprite_px": 158,
+    "brightest_row_rel_y": 0.004,
     "flag": "BRIGHT-MARK-ON-RIM",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
@@ -2730,8 +2732,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.75,
+    "value_delta_at_sprite": 17.0,
     "beyond_body_at_sprite_px": 40,
+    "brightest_row_rel_y": 0.75,
     "flag": "",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
@@ -2814,8 +2817,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.084,
+    "value_delta_at_sprite": 5.6,
     "beyond_body_at_sprite_px": 3,
+    "brightest_row_rel_y": 0.084,
     "flag": "BRIGHT-MARK-ON-RIM",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
@@ -2865,8 +2869,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.034,
+    "value_delta_at_sprite": 17.6,
     "beyond_body_at_sprite_px": 7,
+    "brightest_row_rel_y": 0.034,
     "flag": "BRIGHT-MARK-ON-RIM",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
@@ -3081,8 +3086,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.162,
+    "value_delta_at_sprite": 16.1,
     "beyond_body_at_sprite_px": 16,
+    "brightest_row_rel_y": 0.162,
     "flag": "",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
@@ -3132,8 +3138,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.113,
+    "value_delta_at_sprite": 25.2,
     "beyond_body_at_sprite_px": 168,
+    "brightest_row_rel_y": 0.113,
     "flag": "BRIGHT-MARK-ON-RIM",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
@@ -3249,8 +3256,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.72,
+    "value_delta_at_sprite": 10.8,
     "beyond_body_at_sprite_px": 4,
+    "brightest_row_rel_y": 0.72,
     "flag": "",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
@@ -3300,8 +3308,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.78,
+    "value_delta_at_sprite": 17.4,
     "beyond_body_at_sprite_px": 53,
+    "brightest_row_rel_y": 0.78,
     "flag": "",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
@@ -3384,8 +3393,9 @@
     "touches_edge": false
    },
    "sprite": {
-    "brightest_row_rel_y": 0.807,
+    "value_delta_at_sprite": 11.1,
     "beyond_body_at_sprite_px": 104,
+    "brightest_row_rel_y": 0.807,
     "flag": "",
     "from": "sprite_read_shadow_hunter_t1_2026-12-11.json"
    },
