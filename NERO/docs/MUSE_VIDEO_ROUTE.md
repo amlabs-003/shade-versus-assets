@@ -150,3 +150,40 @@ Kept because it cost a pass to learn, and it stays true even though the beat is 
 `raw.githubusercontent.com/<owner>/<repo>/main/<path>` is cached and can lag the branch by minutes; pin the
 commit hash when checking whether a commit landed, or read `git/ref/heads/main` and the commit's parents
 from the API. The measurement behind that warning is recorded in `NERO/reference/motion/README.md`.
+
+## Balance readings: what the account actually said, and when
+
+Appended 2026-12-11 21:35 EET from a read-only visit to the account. The numbers in the section above are
+kept as written; where these disagree with them, these are later and the earlier ones are the record of what
+was known on 2026-12-10.
+
+Read on the same signed-in browser, in the same side chat that has been used for every balance reading
+(`https://muse.ai/thread/a8ae687f-dc29-4c9c-9bf4-915e789792a0`), and cross-checked against the account's own
+usage panel at Settings > General > Usage. Nothing was generated and nothing was bought.
+
+| When (EET) | Free weekly | Additional tokens | Source |
+| --- | --- | --- | --- |
+| 2026-12-10 close | 98% used | 15% used, 852M left | recorded in the section above |
+| 2026-12-11 01:32 | 55% used | 15% used, 852M left | Muse, side chat |
+| 2026-12-11 01:37 | 58% used (after one 5 s render) | untouched at 15%, 852M left | Muse, after the render |
+| 2026-12-11 21:35 | 100% used | 7% used, 1.8B left, "Never expires" | Muse, side chat, and the usage panel |
+
+- **The additional-token pool roughly doubled between the 01:37 and 21:35 readings while our spend did not
+  move.** 852M left at 15% used is a 1.0B pool with about 148M spent. 1.8B left at 7% used is a pool of about
+  1.93B with about the same 135-148M spent. The difference is one grant of about 1B, which is the size and the
+  shape of Meta's invite promo: 1B to each side, shown as additional tokens that never expire.
+- **The account shows no referral, invite, bonus or purchase entry.** Settings > General shows the Meta Account
+  row and the Usage block and nothing else; there is no redeem-code or invite entry; Wallet has no payment
+  method added; the plan still reads "Free plan" with an "Upgrade" button, so no subscription was started.
+  The doubling is therefore read from the balance arithmetic, not from a ledger line, and which side of a
+  referral produced it is not shown anywhere in the app.
+- **Reset:** the usage panel says "Weekly limit resets on Dec 16"; Muse itself says "resets Dec 16 at 10:41 PM
+  EET". Additional tokens never expire.
+- **What one draw costs:** Muse states it has no per-generation token price and reports usage only against the
+  allowance, so the account cannot show a per-draw token figure. The only per-draw readings are percentage
+  deltas of the free weekly, and they are video: an 8-second render moved it 2-3 points (55 to 58, 58 to 61,
+  96 to 98). No image draw's delta has ever been recorded, so the first image drawn from the additional pool
+  is the first measurement of what an image costs there.
+- **The free weekly is no longer the gate.** Muse's own answer: generations draw from the free weekly first,
+  then from additional tokens once it is exhausted, so at 100% the next generation draws from the 1.8B pool.
+  That does not make it free. Those tokens are the user's and are spent on his word only.
