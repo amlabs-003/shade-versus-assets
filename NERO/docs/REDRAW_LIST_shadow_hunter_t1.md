@@ -30,6 +30,7 @@ done for the whole set at once. Nothing here is judged from the full-resolution 
 | `thigh_far` | passes | same. |
 | `upper_arm_near` | passes | the shoulder-to-elbow plate reads. |
 | `upper_arm_far` | passes | reads, though the plate's lower edge stops mid-arm and leaves a dark gap above the forearm. |
+| `cuirass` | **fails, first draw 2026-12-11** | drawn three-quarter front instead of the gameplay side view, so the fit sizes the bust to the 54 px shoulder yoke and lands it 53 x 56 px on a 900 px figure; gold fracture lines where tier 1 says none; armhole and neck are hollow shells, not flat cut faces; pauldron 3 spikes and 3 lames, no far pauldron; violet rim as well as red. `sprite_read` at 171 px reports value delta 22.5 over 86 ink pixels, which measures a patch and not a cuirass. Raw: `NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw01.png`, record: `NERO/manifests/cuirass_t1_draw01_2026-12-11.json`. |
 
 ## The family-level requirement, above the bright ridge
 

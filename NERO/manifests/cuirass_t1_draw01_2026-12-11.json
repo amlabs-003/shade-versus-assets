@@ -1,0 +1,108 @@
+{
+ "schema": "nero.armour_draw_record/v1",
+ "family": "shadow_hunter",
+ "slot": "cuirass",
+ "tier": 1,
+ "drawn_at": "2026-12-11T21:41:00+02:00",
+ "route": "Muse web (muse.ai), main chat thread efda4daa-95cd-4232-a3d7-d6f5b0bdfb6c, config-h, no attachment carried",
+ "prompt": {
+  "file": "NERO/prompts/armor_components/shadow_hunter/cuirass_t1.txt",
+  "sent_as": "the prompt as it stands, with the value-separation requirement repeated as its first paragraph",
+  "chars_sent": 8161
+ },
+ "authority": "user approved this one draw at 21:40 EET ('\u0627\u0639\u0645\u0644'); nothing beyond it",
+ "delivered_file": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw01.png",
+ "delivered_bytes": 739237,
+ "delivered_px": [
+  1024,
+  1024
+ ],
+ "muse_reported": {
+  "native_px": [
+   1600,
+   1600
+  ],
+  "downscaled_to": [
+   1024,
+   1024
+  ],
+  "cost_statement": "no per-generation token price is reported; only the allowance is",
+  "own_faults_named": [
+   "not side view, three-quarter front",
+   "gold fracture lines present at tier 1",
+   "pauldron 3 spikes and 3 lames, not 4 and 4",
+   "far pauldron not visible",
+   "armhole and neck are empty shell openings",
+   "violet rim light as well as the red"
+  ]
+ },
+ "balance": {
+  "instrument": "the account's own usage panel, muse.ai Settings > General > Usage",
+  "before": {
+   "at": "2026-12-11T21:41:00+02:00",
+   "free_weekly_pct_used": 100,
+   "additional_pct_used": 7,
+   "additional_left": "1.8B",
+   "additional_expiry": "Never expires",
+   "panel_reset_line": "Weekly limit resets on Dec 16"
+  },
+  "after": {
+   "at": "2026-12-11T21:44:00+02:00",
+   "free_weekly_pct_used": 100,
+   "additional_pct_used": 7,
+   "additional_left": "1.8B",
+   "additional_expiry": "Never expires"
+  },
+  "delta_absolute_tokens": "not resolvable: the panel reports whole per cent and the balance to 0.1B",
+  "delta_percent": "0 percentage points shown, before and after",
+  "delta_ceiling": "below 1 per cent of the additional pool, about 19M tokens, and below 0.05B on the displayed balance",
+  "note": "the free weekly did not move, so this draw came out of the additional pool, which is what Muse states happens at 100 per cent"
+ },
+ "fit": {
+  "tool": "prep_armor_component.py",
+  "placed_file": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png",
+  "as_drawn_subject_box_px": [
+   21,
+   17,
+   906,
+   957
+  ],
+  "long_axis_unit": [
+   0.3965,
+   0.918
+  ],
+  "rig_rule": "no bone span: placed as drawn, no rotation, scaled to the rig's torso width (the shoulder yoke, 54.0 px) and centred on the chest",
+  "torso_yoke_px": 54.0,
+  "scale": 0.06095,
+  "rotation_deg": 0.0,
+  "placed_box_px": [
+   485,
+   272,
+   538,
+   328
+  ],
+  "touches_edge": false,
+  "matte_rim_px": 4038,
+  "matte_rim_note": "rim_px counts semi-transparent edge pixels brighter than 170 luminance after the matte; a high count is a pale rim left on the piece"
+ },
+ "judged_at": "171 px on the assembled side figure, sprite_read.py plus the eye on the x4 render",
+ "instrument_read": {
+  "instrument": "sprite_read.py, figure at 171 px, scale 0.1900 of the 1024 canvas",
+  "reproduced_known_answer": "yes: the ten pieces already on the redraw list came back at the recorded numbers (boot_near 30.0, shin_near 25.2, boot_far 22.7, head_face 17.6, thigh_near 17.4, forearm_guard_near 17.0, shin_far 16.1, upper_arm_near 11.1, thigh_far 10.8, hair 5.6)",
+  "cuirass_value_delta_at_171": 22.5,
+  "cuirass_own_ink_px_at_171": 86,
+  "cuirass_beyond_bright_row": 0,
+  "cuirass_rim_ratio": 0.482,
+  "cuirass_flag": null
+ },
+ "verdict": "FAILS",
+ "fails_because": [
+  "view: drawn three-quarter front, not the gameplay side view facing right, so the fit has no rotation to apply and sizes the bust to the rig's 54 px shoulder yoke; the piece lands 53 x 56 px on a 900 px figure where a cuirass covers chest to pelvis",
+  "tier: gold and orange fracture lines across the chest; tier 1 says fracture: none",
+  "construction: the armhole and the neck are hollow black shells, not flat near-black cut faces filling the opening",
+  "pauldron: 3 spikes and 3 lames where the identity asks 4 and 4, and no far pauldron in the draw",
+  "light: a violet rim as well as the faint red the tier allows"
+ ],
+ "value_delta_note": "22.5 is a real reading over 86 ink pixels, and it is not evidence that the piece works: it measures a patch on the chest, not a cuirass. The number is kept because the next cuirass draw is measured the same way.",
+ "not_retried": "one draw was approved; a failed draw stops here and is not re-rolled on his budget"
+}

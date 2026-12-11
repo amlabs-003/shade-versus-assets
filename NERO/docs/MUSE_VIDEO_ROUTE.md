@@ -187,3 +187,27 @@ usage panel at Settings > General > Usage. Nothing was generated and nothing was
 - **The free weekly is no longer the gate.** Muse's own answer: generations draw from the free weekly first,
   then from additional tokens once it is exhausted, so at 100% the next generation draws from the 1.8B pool.
   That does not make it free. Those tokens are the user's and are spent on his word only.
+
+## One image draw, measured: what the account can and cannot say about it
+
+First image drawn from the additional-token pool, 2026-12-11 21:41 EET, Shadow Hunter cuirass tier 1, approved as a
+single draw. The reading below is the account's own.
+
+| | free weekly | additional tokens |
+| --- | --- | --- |
+| before, 21:41 | 100% used | 7% used, 1.8B left, never expires |
+| after, 21:44 | 100% used | 7% used, 1.8B left |
+
+**Delta: zero percentage points shown, and the balance reads the same to the tenth of a billion it prints.** The free
+weekly did not move, which is the useful part of the reading: at 100 per cent the draw came out of the additional
+pool, exactly as Muse says it does. The cost itself is below the panel's resolution, so what the account establishes
+is a ceiling and not a number: one image costs less than 1 per cent of the pool, about 19M tokens on a pool of
+1.93B, and less than 0.05B on the printed balance.
+
+The account has no finer display. Muse was asked directly for a per-generation token price and answered that it has
+none to give: usage is reported against the allowance, not as a fixed cost per image or per clip. So the per-draw
+cost of an image cannot be read off this account at any zoom, and the only route to an exact figure would be a
+provider-side usage export that Muse does not expose.
+
+Record for the draw itself: `NERO/manifests/cuirass_t1_draw01_2026-12-11.json`, verdict on the piece in
+`NERO/docs/REDRAW_LIST_shadow_hunter_t1.md`.
