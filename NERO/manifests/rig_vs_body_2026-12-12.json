@@ -1,0 +1,108 @@
+{
+ "schema": "nero.rig_vs_body/v1",
+ "read_at": "2026-12-12",
+ "finding": "THE RIG'S LIMB PIVOTS ARE NOT ON THIS ART'S ANATOMY. The rig manifest's pivots were derived from the canonical proportions; the drawn body base puts the same limbs 20-30 px behind them. Every armour piece was anchored on a rig pivot, so every piece landed forward of the limb it was meant to cover - which is the second cause of main's rejection, under the box-fit cause he named. Nothing here changes either authority: the fit now derives from the art (what the eye judges) and the rig keeps its own job (joints, scale, animation). Re-deriving the rig's limb pivots or repositioning the body base is main's decision, not this lane's.",
+ "measured": {
+  "method": "NERO/tools/piece_geometry_read.py trace_limb: the drawn limb's own centre at the middle row of each slot's span, against the rig pivot that anchors that slot",
+  "rows": [
+   {
+    "slot": "upper_arm_near",
+    "side": "near",
+    "rig_bone_x": 548.0,
+    "drawn_limb_centre_x": 489.5,
+    "rig_minus_art_px": 58.5,
+    "row_px": 336,
+    "limb_span_px": [
+     421.0,
+     558.0
+    ]
+   },
+   {
+    "slot": "forearm_guard_near",
+    "side": "near",
+    "rig_bone_x": 556.0,
+    "drawn_limb_centre_x": 505.5,
+    "rig_minus_art_px": 50.5,
+    "row_px": 472,
+    "limb_span_px": [
+     448.0,
+     563.0
+    ]
+   },
+   {
+    "slot": "thigh_near",
+    "side": "near",
+    "rig_bone_x": 528.0,
+    "drawn_limb_centre_x": 496.0,
+    "rig_minus_art_px": 32.0,
+    "row_px": 593,
+    "limb_span_px": [
+     452.0,
+     540.0
+    ]
+   },
+   {
+    "slot": "thigh_far",
+    "side": "far",
+    "rig_bone_x": 494.0,
+    "drawn_limb_centre_x": 496.0,
+    "rig_minus_art_px": -2.0,
+    "row_px": 593,
+    "limb_span_px": [
+     452.0,
+     540.0
+    ]
+   },
+   {
+    "slot": "shin_near",
+    "side": "near",
+    "rig_bone_x": 536.0,
+    "drawn_limb_centre_x": 506.0,
+    "rig_minus_art_px": 30.0,
+    "row_px": 820,
+    "limb_span_px": [
+     488.0,
+     524.0
+    ]
+   },
+   {
+    "slot": "shin_far",
+    "side": "far",
+    "rig_bone_x": 486.0,
+    "drawn_limb_centre_x": 453.5,
+    "rig_minus_art_px": 32.5,
+    "row_px": 820,
+    "limb_span_px": [
+     433.0,
+     474.0
+    ]
+   },
+   {
+    "slot": "boot_near",
+    "side": "near",
+    "rig_bone_x": 536.0,
+    "drawn_limb_centre_x": 507.0,
+    "rig_minus_art_px": 29.0,
+    "row_px": 834,
+    "limb_span_px": [
+     488.0,
+     526.0
+    ]
+   },
+   {
+    "slot": "boot_far",
+    "side": "far",
+    "rig_bone_x": 486.0,
+    "drawn_limb_centre_x": 507.0,
+    "rig_minus_art_px": -21.0,
+    "row_px": 834,
+    "limb_span_px": [
+     488.0,
+     526.0
+    ]
+   }
+  ]
+ },
+ "consequence": "the contour fit reads the limb from the body mask, so it is not affected by the offset; anything that anchors on a rig pivot still is",
+ "caveat": "at the middle row of the arm slots the limb's run is merged with the torso, so the 'drawn limb centre' there is the merged mass and the difference is larger than the limb's own offset; the useful number on those rows is the exposed edge, which is the run's forward edge (upper_arm_near 558 against a pivot at 548, forearm_guard_near 563 against 556). On the legs, where the run is the limb's own at that row, the offset is 32 px at the near thigh."
+}

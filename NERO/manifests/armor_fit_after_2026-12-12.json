@@ -1,0 +1,676 @@
+{
+ "schema": "nero.armor_fit_read/v1",
+ "read_at": "2026-12-12",
+ "label": "after",
+ "components": "NERO/armor/shadow_hunter/t1/components",
+ "spec": "NERO/manifests/armor_fit_spec.json",
+ "bands": {
+  "gap_px_max": 1.5,
+  "bare_px_max": 1.5,
+  "thickness_px_mean": [
+   4.0,
+   8.0
+  ],
+  "thickness_px_sd_max": 2.0,
+  "over_inner_px_max": 2.0,
+  "joint_overshoot_px_max": 2.0,
+  "joint_shortfall_px_max": 2.0,
+  "sole_to_ground_px_max": 1.0,
+  "toe_overshoot_px_max": 1.0,
+  "detached_parts_max": 0
+ },
+ "counts": {
+  "PASS": 8,
+  "RECORD": 2,
+  "FAIL": 1
+ },
+ "rows": [
+  {
+   "slot": "boot_far",
+   "anchor_kind": "bone",
+   "span_from": "knee",
+   "span_to": "sole",
+   "span_px": 268.0,
+   "side": "far",
+   "role": "armour",
+   "rows_read": 267,
+   "rows_total": 268,
+   "rows_merged": 181,
+   "inner_contour_readable": 86,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 168
+   },
+   "thickness_px": {
+    "mean": 5.01,
+    "min": 5.0,
+    "max": 5.5,
+    "sd": 0.05,
+    "n": 168
+   },
+   "over_inner_px": null,
+   "piece_rows_px": [
+    700,
+    968
+   ],
+   "joint_overshoot_px": 0.0,
+   "joint_shortfall_px": 0.0,
+   "foot": {
+    "ground_y": 968.0,
+    "sole_y": 968.0,
+    "sole_to_ground_px": 0.0,
+    "toe_x_piece": 416.0,
+    "toe_x_limb": 416.0,
+    "toe_overshoot_px": 0.0
+   },
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "largest_px": 13722
+   },
+   "not_applicable": [
+    "over_inner_px: not applicable - a far piece's inner side faces the near limb, which is in front of it, so the far limb's own inner contour is not in the silhouette"
+   ],
+   "state": "PASS",
+   "fails": [],
+   "unread": []
+  },
+  {
+   "slot": "boot_near",
+   "anchor_kind": "bone",
+   "span_from": "knee",
+   "span_to": "sole",
+   "span_px": 268.0,
+   "side": "near",
+   "role": "armour",
+   "rows_read": 267,
+   "rows_total": 268,
+   "rows_merged": 181,
+   "inner_contour_readable": 86,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 168
+   },
+   "thickness_px": {
+    "mean": 5.0,
+    "min": 5.0,
+    "max": 5.5,
+    "sd": 0.04,
+    "n": 168
+   },
+   "over_inner_px": {
+    "mean": -0.79,
+    "min": -9.0,
+    "max": 0.0,
+    "sd": 2.15,
+    "n": 76
+   },
+   "piece_rows_px": [
+    700,
+    968
+   ],
+   "joint_overshoot_px": 0.0,
+   "joint_shortfall_px": 0.0,
+   "foot": {
+    "ground_y": 968.0,
+    "sole_y": 968.0,
+    "sole_to_ground_px": 0.0,
+    "toe_x_piece": 607.0,
+    "toe_x_limb": 607.0,
+    "toe_overshoot_px": 0.0
+   },
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "largest_px": 14188
+   },
+   "state": "PASS",
+   "fails": [],
+   "unread": []
+  },
+  {
+   "slot": "cuirass",
+   "anchor_kind": "torso",
+   "span_from": "chest",
+   "span_to": "pelvis",
+   "span_px": 180.0,
+   "side": "far",
+   "role": "armour",
+   "rows_read": 163,
+   "rows_total": 181,
+   "rows_merged": 0,
+   "inner_contour_readable": 163,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 163
+   },
+   "thickness_px": {
+    "mean": 6.0,
+    "min": 4.0,
+    "max": 10.0,
+    "sd": 1.77,
+    "n": 163
+   },
+   "over_inner_px": null,
+   "piece_rows_px": [
+    208,
+    462
+   ],
+   "joint_overshoot_px": 92.0,
+   "joint_shortfall_px": 18.0,
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "largest_px": 31400
+   },
+   "torso_offsets_px": {
+    "back": {
+     "mean": 6.0,
+     "min": 4.0,
+     "max": 10.0,
+     "sd": 1.77,
+     "n": 163
+    },
+    "front": {
+     "mean": 1.58,
+     "min": -3.0,
+     "max": 10.0,
+     "sd": 3.4,
+     "n": 163
+    },
+    "rule": "declared: back edge 4 px outside the suit's back contour, front edge 3 px inside its front contour"
+   },
+   "not_applicable": [
+    "gap_px",
+    "bare_px",
+    "thickness_px",
+    "over_inner_px",
+    "a torso piece wraps the torso; the wrap measures are for a limb"
+   ],
+   "fails": [],
+   "state": "PASS"
+  },
+  {
+   "slot": "forearm_guard_near",
+   "anchor_kind": "bone",
+   "span_from": "elbow",
+   "span_to": "wrist",
+   "span_px": 136.0,
+   "side": "near",
+   "role": "armour",
+   "rows_read": 135,
+   "rows_total": 137,
+   "rows_merged": 75,
+   "inner_contour_readable": 60,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 135
+   },
+   "thickness_px": {
+    "mean": 5.0,
+    "min": 5.0,
+    "max": 5.5,
+    "sd": 0.04,
+    "n": 135
+   },
+   "over_inner_px": {
+    "mean": -39.43,
+    "min": -64.0,
+    "max": -34.0,
+    "sd": 6.15,
+    "n": 60
+   },
+   "piece_rows_px": [
+    404,
+    540
+   ],
+   "joint_overshoot_px": 0.0,
+   "joint_shortfall_px": 0.0,
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "largest_px": 5065
+   },
+   "state": "PASS",
+   "fails": [],
+   "unread": []
+  },
+  {
+   "slot": "hair",
+   "anchor_kind": "bone",
+   "span_from": "head pivot at the jaw line",
+   "span_to": "crown",
+   "span_px": 120.0,
+   "side": "near",
+   "role": "identity",
+   "rows_read": 108,
+   "rows_total": 111,
+   "rows_merged": 65,
+   "inner_contour_readable": 43,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 19.04,
+    "min": 0.0,
+    "max": 33.0,
+    "sd": 8.96,
+    "n": 108
+   },
+   "thickness_px": {
+    "mean": -18.9,
+    "min": -33.0,
+    "max": 6.0,
+    "sd": 9.28,
+    "n": 108
+   },
+   "over_inner_px": {
+    "mean": -15.21,
+    "min": -48.0,
+    "max": 13.0,
+    "sd": 18.06,
+    "n": 43
+   },
+   "piece_rows_px": [
+    72,
+    188
+   ],
+   "joint_overshoot_px": 0.0,
+   "joint_shortfall_px": 4.0,
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "parts": [],
+    "largest_px": 7335,
+    "bridge_px": 5
+   },
+   "state": "RECORD",
+   "fails": [
+    "bare_px 33.0 > 1.5",
+    "thickness mean -18.9 outside [4.0, 8.0]",
+    "thickness sd 9.3 > 2.0",
+    "over_inner_px 13.0 > 2.0",
+    "joint_shortfall_px 4.0 > 2.0"
+   ],
+   "unread": []
+  },
+  {
+   "slot": "head_face",
+   "anchor_kind": "bone",
+   "span_from": "head pivot at the jaw line",
+   "span_to": "crown",
+   "span_px": 120.0,
+   "side": "near",
+   "role": "identity",
+   "rows_read": 110,
+   "rows_total": 111,
+   "rows_merged": 65,
+   "inner_contour_readable": 45,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 18.77,
+    "min": 0.0,
+    "max": 43.0,
+    "sd": 13.01,
+    "n": 110
+   },
+   "thickness_px": {
+    "mean": -18.0,
+    "min": -43.0,
+    "max": 11.0,
+    "sd": 14.25,
+    "n": 110
+   },
+   "over_inner_px": {
+    "mean": -11.27,
+    "min": -48.0,
+    "max": 14.0,
+    "sd": 17.3,
+    "n": 45
+   },
+   "piece_rows_px": [
+    72,
+    189
+   ],
+   "joint_overshoot_px": 1.0,
+   "joint_shortfall_px": 4.0,
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "parts": [],
+    "largest_px": 8245,
+    "bridge_px": 5
+   },
+   "state": "RECORD",
+   "fails": [
+    "bare_px 43.0 > 1.5",
+    "thickness mean -18.0 outside [4.0, 8.0]",
+    "thickness sd 14.2 > 2.0",
+    "over_inner_px 14.0 > 2.0",
+    "joint_shortfall_px 4.0 > 2.0"
+   ],
+   "unread": []
+  },
+  {
+   "slot": "shin_far",
+   "anchor_kind": "bone",
+   "span_from": "knee",
+   "span_to": "ankle",
+   "span_px": 240.0,
+   "side": "far",
+   "role": "armour",
+   "rows_read": 239,
+   "rows_total": 241,
+   "rows_merged": 147,
+   "inner_contour_readable": 92,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 239
+   },
+   "thickness_px": {
+    "mean": 5.0,
+    "min": 5.0,
+    "max": 5.5,
+    "sd": 0.05,
+    "n": 239
+   },
+   "over_inner_px": null,
+   "piece_rows_px": [
+    700,
+    940
+   ],
+   "joint_overshoot_px": 0.0,
+   "joint_shortfall_px": 0.0,
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "largest_px": 10962
+   },
+   "not_applicable": [
+    "over_inner_px: not applicable - a far piece's inner side faces the near limb, which is in front of it, so the far limb's own inner contour is not in the silhouette"
+   ],
+   "state": "PASS",
+   "fails": [],
+   "unread": []
+  },
+  {
+   "slot": "shin_near",
+   "anchor_kind": "bone",
+   "span_from": "knee",
+   "span_to": "ankle",
+   "span_px": 240.0,
+   "side": "near",
+   "role": "armour",
+   "rows_read": 239,
+   "rows_total": 241,
+   "rows_merged": 153,
+   "inner_contour_readable": 86,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 239
+   },
+   "thickness_px": {
+    "mean": 5.0,
+    "min": 5.0,
+    "max": 5.5,
+    "sd": 0.03,
+    "n": 239
+   },
+   "over_inner_px": {
+    "mean": -3.33,
+    "min": -12.0,
+    "max": 0.0,
+    "sd": 4.29,
+    "n": 86
+   },
+   "piece_rows_px": [
+    700,
+    940
+   ],
+   "joint_overshoot_px": 0.0,
+   "joint_shortfall_px": 0.0,
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "largest_px": 11006
+   },
+   "state": "PASS",
+   "fails": [],
+   "unread": []
+  },
+  {
+   "slot": "thigh_far",
+   "anchor_kind": "bone",
+   "span_from": "hip joint",
+   "span_to": "knee",
+   "span_px": 214.0,
+   "side": "far",
+   "role": "armour",
+   "rows_read": 213,
+   "rows_total": 215,
+   "rows_merged": 143,
+   "inner_contour_readable": 70,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "sd": 0.07,
+    "n": 213
+   },
+   "thickness_px": {
+    "mean": 4.98,
+    "min": -1.0,
+    "max": 5.5,
+    "sd": 0.41,
+    "n": 213
+   },
+   "over_inner_px": null,
+   "piece_rows_px": [
+    486,
+    700
+   ],
+   "joint_overshoot_px": 0.0,
+   "joint_shortfall_px": 0.0,
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "largest_px": 12959
+   },
+   "not_applicable": [
+    "over_inner_px: not applicable - a far piece's inner side faces the near limb, which is in front of it, so the far limb's own inner contour is not in the silhouette"
+   ],
+   "state": "PASS",
+   "fails": [],
+   "unread": []
+  },
+  {
+   "slot": "thigh_near",
+   "anchor_kind": "bone",
+   "span_from": "hip joint",
+   "span_to": "knee",
+   "span_px": 214.0,
+   "side": "near",
+   "role": "armour",
+   "rows_read": 213,
+   "rows_total": 215,
+   "rows_merged": 143,
+   "inner_contour_readable": 70,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 213
+   },
+   "thickness_px": {
+    "mean": 5.0,
+    "min": 5.0,
+    "max": 5.5,
+    "sd": 0.03,
+    "n": 213
+   },
+   "over_inner_px": {
+    "mean": -0.31,
+    "min": -17.0,
+    "max": 0.0,
+    "sd": 2.05,
+    "n": 70
+   },
+   "piece_rows_px": [
+    486,
+    700
+   ],
+   "joint_overshoot_px": 0.0,
+   "joint_shortfall_px": 0.0,
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "largest_px": 13193
+   },
+   "state": "PASS",
+   "fails": [],
+   "unread": []
+  },
+  {
+   "slot": "upper_arm_near",
+   "anchor_kind": "bone",
+   "span_from": "shoulder joint",
+   "span_to": "elbow",
+   "span_px": 136.0,
+   "side": "near",
+   "role": "armour",
+   "rows_read": 135,
+   "rows_total": 137,
+   "rows_merged": 0,
+   "inner_contour_readable": 135,
+   "gap_px": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "bare_px": {
+    "mean": 0.01,
+    "min": 0.0,
+    "max": 2.0,
+    "sd": 0.17,
+    "n": 135
+   },
+   "thickness_px": {
+    "mean": 4.95,
+    "min": -2.0,
+    "max": 5.5,
+    "sd": 0.6,
+    "n": 135
+   },
+   "over_inner_px": {
+    "mean": -89.53,
+    "min": -108.0,
+    "max": -71.0,
+    "sd": 8.47,
+    "n": 135
+   },
+   "piece_rows_px": [
+    268,
+    404
+   ],
+   "joint_overshoot_px": 0.0,
+   "joint_shortfall_px": 0.0,
+   "detached_parts": {
+    "count": 0,
+    "sizes_px": [],
+    "largest_px": 6432
+   },
+   "state": "FAIL",
+   "fails": [
+    "bare_px 2.0 > 1.5"
+   ],
+   "unread": []
+  }
+ ]
+}

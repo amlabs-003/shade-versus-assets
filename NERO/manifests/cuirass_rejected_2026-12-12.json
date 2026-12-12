@@ -1,0 +1,23 @@
+{
+ "schema": "nero.placement_rejection/v1",
+ "slot": "cuirass",
+ "family": "shadow_hunter",
+ "tier": 1,
+ "rejected_at": "2026-12-12",
+ "rejected_by": "main, on inspection of the 900 px sheets",
+ "placement_commit": "89efeedf",
+ "what_was_rejected": "the composed cuirass placed in the slot by 89efeedf: the crop-era record replaced by the composed piece, fitted by the rigid box rule",
+ "faults_named": [
+  "the transferred surface showed a rectangular lattice where the nine tiles met",
+  "the rivets rendered as a row of grey triangular wedges",
+  "the pauldron reached over the neck and past the back like a shell",
+  "the four spikes floated detached above the shoulder"
+ ],
+ "kept": {
+  "component_history": "the crop from cuirass_t1_crop01 and its rigid fit are kept in the fit record's history and in NERO/raws/armor/shadow_hunter/t1/",
+  "draws": "all six cuirass draws are kept",
+  "pass_records": "every composed pass record is kept (cuirass_composed_2026-12-12.json, ..._contour_..., ..._detail_..., ..._transfer_...)"
+ },
+ "replacement": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png, composed again on 2026-12-12: the patch is stretched once instead of tiled nine times, the rivet discs are gone and one dark seam with a light catch runs along the back edge, the pauldron is a cap on the deltoid clipped to the body and to nothing above the clavicle row, and the spikes grow out of that cap's own rim",
+ "why_the_old_checks_missed_it": "the 171 px screening measures value, contrast and flags; none of them can see geometry, which is why NERO/tools/piece_geometry_read.py exists"
+}

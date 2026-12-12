@@ -1,0 +1,48 @@
+{
+ "schema": "nero.armor_fit_spec/v1",
+ "declared": "2026-12-12",
+ "declared_before_measurement": "these bands were written before the geometry instrument was run on any piece, so that no band can be widened to make a delivered row pass; a row that misses a band is reported as failing",
+ "canvas_scale_px": 900,
+ "bands": {
+  "gap_px_max": 1.5,
+  "bare_px_max": 1.5,
+  "thickness_px_mean": [
+   4.0,
+   8.0
+  ],
+  "thickness_px_sd_max": 2.0,
+  "over_inner_px_max": 2.0,
+  "joint_overshoot_px_max": 2.0,
+  "joint_shortfall_px_max": 2.0,
+  "sole_to_ground_px_max": 1.0,
+  "toe_overshoot_px_max": 1.0,
+  "detached_parts_max": 0
+ },
+ "meaning": {
+  "gap_px": "perpendicular distance between the piece and the limb's own surface, at a station where the piece does not touch the limb at all; a piece standing off the limb with background between them",
+  "bare_px": "the limb's own cross-section left uncovered inside the piece's span; a piece too small for the limb",
+  "thickness_px": "how far the piece's exposed edge sits beyond the limb's outer contour; armour has thickness, and a constant one, so the sd is bounded as well as the mean",
+  "over_inner_px": "how far the piece runs past the limb's contour on the side facing the body; a plate hanging past the leg into the background",
+  "joint_overshoot_px": "how far the piece runs past the joint at either end of the bone span",
+  "joint_shortfall_px": "how far the piece stops short of the joint at either end of the bone span",
+  "sole_to_ground_px": "for a foot piece, the distance from the piece's lowest row to the rig's ground line y=968",
+  "toe_overshoot_px": "for a foot piece, how far the piece's toe passes the rig's own toe pivot for that side",
+  "detached_parts": "connected parts of the piece's mask that are not joined to the piece's body; ornament that floats instead of sitting on the piece"
+ },
+ "anchors": {
+  "limb_contour": "read from NERO/base/body/nero_body_base_side_v01.png by walking outward from the bone to the first pixel that is not ink; that is the limb's own exposed surface",
+  "inner_side": "on the side facing the body the limb is often merged with the other leg or the torso, and the near surface is not in the silhouette; the measure then mirrors the exposed side about the bone, which the rig places on the limb's centre line, and the row records how many stations were mirrored",
+  "toe": "the rig's own toe_near / toe_far pivot, because in a side view the two feet overlap in the silhouette and the mask cannot separate them",
+  "ground": "the rig's baseline, y=968"
+ },
+ "why_these_numbers": {
+  "gap": "1.5 px is under one pixel at the 171 px ship size, so a piece inside the band cannot show daylight between itself and the limb where it ships",
+  "thickness": "4 to 8 px on the 900 px figure is 0.8 to 1.5 px at 171: plate thickness that reads as plate and does not read as a second limb",
+  "sd": "a fitted plate follows the limb, so its thickness barely varies; a large sd means the piece is its own shape sitting near the limb"
+ },
+ "fit_targets": {
+  "thickness_out_px": 5.0,
+  "offset_inner_px": 1.0,
+  "rule": "the fitted piece's exposed edge sits 5 px beyond the limb's exposed contour, and where the inner contour is readable the piece's inner edge sits 1 px off it; both are inside the bands below, and neither is adjusted to make a row pass"
+ }
+}

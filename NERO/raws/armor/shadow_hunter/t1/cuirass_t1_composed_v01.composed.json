@@ -28,14 +28,14 @@
   "wear": 26.0,
   "shadow_under": -18.0
  },
- "suit_median_under_piece": 30.2,
+ "suit_median_under_piece": 27.9,
  "planes_absolute": [
-  41.2,
-  36.2,
-  42.2
+  38.9,
+  33.9,
+  39.9
  ],
  "detail": {
-  "rivets": 8,
+  "rivets": 4,
   "seams": 2,
   "hem_lines": 1,
   "rivet_spacing_px": 52,
@@ -50,17 +50,17 @@
  "measured_after_painting": {
   "percentiles": {
    "1": 0.0,
-   "5": 7.2,
-   "10": 12.1,
-   "25": 14.2,
-   "50": 31.2,
+   "5": 0.0,
+   "10": 9.2,
+   "25": 19.2,
+   "50": 35.2,
    "75": 47.2,
-   "90": 74.2,
-   "95": 84.2,
-   "99": 101.2
+   "90": 61.2,
+   "95": 78.2,
+   "99": 103.2
   },
-  "mean": 35.2,
-  "ink_px": 24380
+  "mean": 35.4,
+  "ink_px": 31400
  },
  "painted_transfer": {
   "source": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png",
@@ -75,8 +75,8 @@
    130
   ],
   "tiles": [
-   4,
-   5
+   1,
+   1
   ],
   "sigma": 7.0,
   "gain": 1.2,

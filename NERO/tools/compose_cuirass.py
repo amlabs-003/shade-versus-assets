@@ -118,13 +118,18 @@ def front_edge(rows):
 
 
 def plate_outline(rows):
+    """The plate's outline, walked once round: neck, front edge down, back edge up.
+
+    The arm cut that used to sit between the front edge and the back edge was inserted after the front edge had already
+    run to the hem, so the polygon jumped from the bottom of the plate back to the top and then out to the other side.
+    A self-crossing outline fills by the even-odd rule, and what it left was a dark wedge down the front of the chest
+    where the plate had a hole in it. One walk round the shape, no crossing.
+    """
     back, front = back_edge(rows), front_edge(rows)
     top_back, top_front = back[0], front[0]
     neck = [(top_back[0] + 4, top_back[1] - 6), (top_back[0] + 30, top_back[1] - 14),
             (top_back[0] + 52, top_back[1] - 10), (top_front[0] - 14, top_front[1] - 2)]
-    arm = [(top_front[0] - 2, top_front[1] + 6), (top_front[0] - 10, top_front[1] + 30),
-           (top_front[0] - 6, top_front[1] + 58)]
-    return neck + front + arm + back[::-1]
+    return neck + front + back[::-1]
 
 
 def collar_outline(rows):
@@ -182,24 +187,40 @@ def _stroke(lum, pts, dark=14.0, catch=48.0, width=3):
     return lum
 
 
-def _rivets(lum, mask, pts, r=7.0, spacing=1, dark=14.0, catch=80.0):
-    """Rivets along an edge: a dark disc with a light catch on its upper-left. At 171 px a 10 px disc is a 2 px stud."""
+def _rivet_seam(lum, mask, pts, r=7.0, spacing=1, dark=14.0, catch=80.0):
+    """A rivet line, drawn as what it is at this size: a dark seam with a thin light catch on one side.
+
+    The discs this replaces were 12-16 px across on the canvas and 2-3 px at 171, and at that size a disc with a catch on
+    one corner reads as a grey triangular wedge, not as a rivet. Main's ruling: at this size a rivet line should be a dark
+    seam with a light catch, nothing more. So the points become one dashed dark line - a dash every `spacing` points, so
+    the line keeps the rivet rhythm - with a single light row above it.
+    """
     h, w = lum.shape
-    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    m = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(m)
+    prev = None
     placed = 0
     for i, (px, py) in enumerate(pts):
-        if i % spacing:
+        if i % max(1, int(spacing)):
+            prev = None
             continue
         py_i, px_i = int(py), int(px)
-        near = mask[max(0, py_i - 3):py_i + 4, max(0, px_i - 3):px_i + 4]
-        if not near.any():
+        if not mask[max(0, py_i - 2):py_i + 3, max(0, px_i - 2):px_i + 3].any():
+            prev = None
             continue
-        dx, dy = xx - px, yy - py
-        disc = (dx * dx + dy * dy) <= r * r
-        catch_val = disc & ((dx + dy) < -1.2)
-        lum = np.where(disc & mask, dark, lum)
-        lum = np.where(catch_val & mask, catch, lum)
+        if prev is not None and abs(px - prev[0]) < 90 and abs(py - prev[1]) < 90:
+            d.line([prev, (px, py)], fill=255, width=2)
+        else:
+            d.ellipse([px - 1.5, py - 1.5, px + 1.5, py + 1.5], fill=255)
+        prev = (px, py)
         placed += 1
+    mm = np.asarray(m) > 128
+    if not mm.any():
+        return lum, 0
+    up = np.zeros_like(mm)
+    up[1:, :] = mm[:-1, :]
+    lum = np.where(mm & mask, dark, lum)
+    lum = np.where(up & ~mm & mask, catch, lum)
     return lum, placed
 
 
@@ -226,17 +247,16 @@ def plate_paint(rows, mask, detail=None):
         lum = np.where((rel >= c + 0.010) & (rel < c + 0.020), CREASE_CATCH, lum)
     # seams following the back edge, 14 and 30 px inside it, and a hem line 6 px above the bottom edge
     back = back_edge(rows)
-    for inset in (14, 30):
+    for inset in (16,):
         lum = _stroke(lum, [(x + inset, y) for x, y in back[::7]], width=3)
     hem = [(x, f["y1"] - 6) for x in np.linspace(f["x0"] + 8, f["x1"] - 8, 24)]
     lum = _stroke(lum, hem, width=3)
     # rivets along the back edge and the hem, spaced to survive 171 px (about 50 px here is about 9 px at 171)
-    riv_back = [(x + 8, y) for x, y in back[::44]]
-    riv_hem = [(x, f["y1"] - 13) for x in np.linspace(f["x0"] + 18, f["x1"] - 18, 5)]
-    riv_seam = [(x + 34, y) for x, y in back[::92]]
-    lum, n1 = _rivets(lum, mask, riv_back, r=8.0, dark=RIVET_DARK, catch=RIVET_CATCH)
-    lum, n2 = _rivets(lum, mask, riv_hem, r=7.0, dark=RIVET_DARK, catch=RIVET_CATCH)
-    lum, n3 = _rivets(lum, mask, riv_seam, r=6.5, dark=RIVET_DARK, catch=RIVET_CATCH)
+    # ONE rivet line, along the back edge, drawn as a dark seam with a light catch. The three rows of discs that were here
+    # read as grey wedges, and drawing all three paths as lines put a grid of dark lines across the plate.
+    riv_back = [(x + 8, y) for x, y in back[::30]]
+    lum, n1 = _rivet_seam(lum, mask, riv_back, spacing=2, dark=RIVET_DARK, catch=RIVET_CATCH)
+    n2 = n3 = 0
     # wear where a body rubs: the front corner of the hip flare and the two top corners
     wear_pts = [(f["x1"] - 10, f["y0"] + 22), (f["x0"] + 10, f["y0"] + 10), (f["x1"] - 12, f["y1"] - 26)]
     for wx, wy in wear_pts:
@@ -282,6 +302,14 @@ def crescent(centre, r_out, r_in, a0, a1, steps=200):
     return [(float(p[0]), float(p[1])) for p in np.vstack([outer, inner])]
 
 
+def seg(centre, r, a0, a1, steps=160):
+    """A circular segment: the arc from a0 to a1, closed by the chord. A pauldron plate's own shape."""
+    cx, cy = centre
+    ang = np.deg2rad(np.linspace(a0, a1, steps))
+    pts = [(float(cx + r * np.cos(a)), float(cy + r * np.sin(a))) for a in ang]
+    return pts
+
+
 def lame_paint(mask, off, rim_off=56.0, under_shadow=False, detail=None, top_hold=None):
     """One curved pauldron plate: a plane, a crisp rim on the edge that faces away from the body, a dark underside.
 
@@ -317,19 +345,77 @@ def lame_paint(mask, off, rim_off=56.0, under_shadow=False, detail=None, top_hol
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
 
 
-def pauldron(centre, scale=1.0, side="near", detail_for=None):
-    """Two curved plates that overlap, with a hard dark edge where the upper sits over the lower.
+def _body_ink():
+    a = np.asarray(Image.open(BODY).convert("RGBA"))
+    return a[..., 3] > 24
 
-    In a side view a pauldron reads as a crescent that starts behind the shoulder, crosses the top and ends in front of
-    it. The lower plate is a second, smaller crescent tucked under the first and painted darker, with its own rim, so the
-    shoulder reads as two plates with an edge between them. No bands, no rings: the only lines on it are its own rim and
-    the edge where the upper plate goes over the lower.
+
+def _shoulder_anchor(side="near"):
+    """(cx, cy) for the deltoid, and the row the pauldron may not rise above.
+
+    The rig gives the height - its vertical scale matches the art, the crown and the sole are the rig's own rows - and the
+    ART gives the width, because the drawn shoulders are 25 px behind the rig's pivots. At the clavicle's own row the
+    body's front edge is the drawn shoulder's outer corner; the deltoid sits about 22 px inside it and 26 px below.
+    Reading the top off the mask instead put the pauldron on the chin, which is the topmost ink over the shoulder's x.
+    """
+    rig = json.load(open(os.path.join(N, "manifests", "rig_manifest.json")))
+    piv = {b["id"]: b["pivot"] for b in rig["bones"]}
+    row = int(round(float(piv["clavicle_near" if side == "near" else "clavicle_far"]["y"])))
+    rr = _runs(_body_ink(), row)
+    if not rr:
+        return (536.0, row + 26.0, row)
+    front = max(q[1] for q in rr)
+    back = min(q[0] for q in rr)
+    cx = front - 22.0 if side == "near" else back + 22.0
+    return (float(cx), float(row + 26.0), float(row))
+
+
+def _runs(m, y, min_len=3):
+    xs = np.nonzero(m[int(y)])[0]
+    if not len(xs):
+        return []
+    out, s, p = [], xs[0], xs[0]
+    for x in xs[1:]:
+        if x > p + 1:
+            if p - s + 1 >= min_len:
+                out.append((float(s), float(p)))
+            s = x
+        p = x
+    if p - s + 1 >= min_len:
+        out.append((float(s), float(p)))
+    return out
+
+
+def pauldron(centre, scale=1.0, side="near", detail_for=None):
+    """Two curved plates that overlap, on the DELTOID, stopping at the shoulder's own top and inside its own back.
+
+    Two faults from the last pass set this. The crescent was 52 px about a centre 26 px above the shoulder, so its top
+    reached y=198 - over the neck and past the back like a shell - and the spikes were placed at a point 30 px behind the
+    centre, which put their bases in the air above the shoulder. So: the plate is sized and centred from the drawn
+    shoulder (top row read from the body mask, radius 34), the whole thing is clipped to the body's own silhouette grown
+    by five pixels, and the spikes start ON the plate's outer rim and grow outward from it.
     """
     layer = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
-    cx, cy = centre
-    a0, a1 = (150.0, 392.0) if side == "near" else (152.0, 388.0)
-    upper = poly_mask(crescent((cx, cy), 52 * scale, 24 * scale, a0, a1))
-    lower = poly_mask(crescent((cx, cy + 20 * scale), 46 * scale, 26 * scale, a0 + 10, a1 - 10))
+    cx, cy, top = _shoulder_anchor(side)
+    r_out = 30.0 * scale
+    r_in = 14.0 * scale
+    # A PAULDRON IS A CAP, NOT A RING AND NOT A BALL. A crescent with a hole in it read as a ring hung on the shoulder,
+    # because the deltoid showed through the hole; a filled disc read as a ball. A cap - the outer arc closed by a chord -
+    # covers the top of the deltoid and leaves the arm below it, and two of them offset read as two plates with an edge
+    # between them.
+    a0, a1 = (146.0, 394.0) if side == "near" else (148.0, 392.0)
+    upper = poly_mask(seg((cx, cy), r_out, a0, a1))
+    lower = poly_mask(seg((cx, cy + 13.0 * scale), r_out - 4.0 * scale, a0 + 8, a1 - 8))
+    # THE SHOULDER CLIP: the body's own silhouette, grown five pixels for the plate's overhang, and nothing above the
+    # drawn shoulder's top row. A pauldron cannot sit on a neck it is drawn over.
+    from scipy import ndimage as ndi
+    allow = ndi.binary_dilation(_body_ink(), iterations=5)
+    yy = np.mgrid[0:CANVAS, 0:CANVAS][0]
+    allow &= (yy >= top - 2)
+    upper &= allow
+    lower &= allow
+    if not upper.any():
+        return layer
     d_lower = detail_for(lower) if detail_for else None
     d_upper = detail_for(upper) if detail_for else None
     layer.alpha_composite(lame_paint(lower, OFF_PAULDRON_LOWER, rim_off=34.0, under_shadow=True, detail=d_lower,
@@ -340,17 +426,35 @@ def pauldron(centre, scale=1.0, side="near", detail_for=None):
     dark = np.zeros((CANVAS, CANVAS, 4), np.float64)
     dark[edge] = (12, 12, 14, 255)
     layer.alpha_composite(Image.fromarray(np.clip(dark, 0, 255).astype(np.uint8), "RGBA"))
-    sp = spike_mask((CANVAS, CANVAS), (cx - 30 * scale, cy - 6 * scale),
-                    [188, 202, 216, 230], [78 * scale, 86 * scale, 82 * scale, 70 * scale], 15 * scale)
-    sbase = suit_luminance(sp)
-    f = _field(sp)
+
+    # THE SPIKES GROW OUT OF THE RIM. Their bases sit on the upper plate's own outer edge - eight pixels inside it, so the
+    # base is on the plate and the two are one object - and each grows outward along the radius at its base.
+    sp = Image.new("L", (CANVAS, CANVAS), 0)
+    ds = ImageDraw.Draw(sp)
+    # THE FAR SHOULDER CARRIES NO SPIKES. It sits behind the neck in a side view, so spikes grown from it read as a mass
+    # beside the head rather than as spikes on a shoulder; the reference puts them on the near shoulder only.
+    for k, ang in enumerate((250.0, 264.0, 278.0, 292.0) if side == "near" else ()):
+        a = np.deg2rad(ang)
+        ux, uy = float(np.cos(a)), float(np.sin(a))
+        bx, by = cx + (r_out - 8.0) * ux, cy + (r_out - 8.0) * uy
+        ln = (40.0 + 5.0 * (k % 3)) * scale
+        wd = 13.0 * scale
+        px, py = -uy * wd / 2.0, ux * wd / 2.0
+        tip = (bx + ux * ln, by + uy * ln)
+        mid = (bx + ux * ln * 0.42, by + uy * ln * 0.42)
+        ds.polygon([(bx + px, by + py), (bx - px, by - py),
+                    (mid[0] + px * 0.6, mid[1] + py * 0.6), (mid[0] - px * 0.6, mid[1] - py * 0.6)], fill=255)
+        ds.polygon([(mid[0] + px * 0.6, mid[1] + py * 0.6), (mid[0] - px * 0.6, mid[1] - py * 0.6), tip], fill=255)
+    spm = np.asarray(sp) > 128
+    sbase = suit_luminance(spm)
+    f = _field(spm)
     lum = np.where(f["d"] < 2.4, sbase + 18.0, sbase + 4.0)
     lum = np.where(f["lit"] & (f["d"] < 1.8), sbase + 42.0, lum)
     out = np.zeros((CANVAS, CANVAS, 4), np.float64)
     out[..., 0] = lum
     out[..., 1] = lum
     out[..., 2] = lum + 3
-    out[..., 3] = np.where(sp, 255, 0)
+    out[..., 3] = np.where(spm, 255, 0)
     layer.alpha_composite(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA"))
     return layer
 
@@ -374,34 +478,22 @@ def collar_paint(mask):
 
 
 # -------------------------------------------------------------------------------------------------- painted transfer
-def tile_texture(patch, w, h):
-    """Tile a painted patch over a canvas with mirrored repeats and feathered overlaps.
+def stretch_once(patch, w, h):
+    """Cover the plate with ONE pass of the patch, stretched, instead of tiling it.
 
-    The patch is smaller than the plate, so it has to repeat; a plain repeat reads as a grid of the same scratches, so each
-    tile is mirrored against its neighbour and the tiles are blended with a raised cosine in both axes. What is left is
-    painted surface with no visible tile boundary.
+    The patch is 78x130 and the plate is 150x208, so a tiled cover needed nine copies and the eye found the lattice where
+    they met. Main's instruction: use a larger source region or a blend that hides the repeat, and if the patch is too
+    small to cover the plate without repeating, say so rather than tiling it nine times. There is no larger region in the
+    draw - that is the whole of the cuirass - so it is stretched once and the record says so. At 171 px the plate is 14 px
+    wide and the stretch does not read; at 900 px it reads as a soft painted surface rather than as a grid.
     """
+    from PIL import Image as _I
     ph, pw = patch.shape[:2]
     out = np.zeros((h, w, 3), float)
-    wsum = np.zeros((h, w), float)
-    wy = np.hanning(max(4, ph))[:, None]
-    wx = np.hanning(max(4, pw))[None, :]
-    win = np.clip(np.outer(wy, wx), 0.02, None)
-    sy, sx = max(2, ph // 2), max(2, pw // 2)
-    for iy, y0 in enumerate(range(-sy, h, sy)):
-        for ix, x0 in enumerate(range(-sx, w, sx)):
-            t = patch[::-1, ::-1] if (iy + ix) % 2 else patch
-            t = t[::-1, :] if iy % 2 else t
-            ys0, xs0 = max(0, y0), max(0, x0)
-            ys1, xs1 = min(h, y0 + ph), min(w, x0 + pw)
-            if ys1 <= ys0 or xs1 <= xs0:
-                continue
-            ty0, tx0 = ys0 - y0, xs0 - x0
-            sub = t[ty0:ty0 + (ys1 - ys0), tx0:tx0 + (xs1 - xs0)]
-            wgt = win[ty0:ty0 + (ys1 - ys0), tx0:tx0 + (xs1 - xs0)]
-            out[ys0:ys1, xs0:xs1] += sub * wgt[..., None]
-            wsum[ys0:ys1, xs0:xs1] += wgt
-    return out / np.clip(wsum, 1e-6, None)[..., None]
+    for c in range(3):
+        im = _I.fromarray(np.clip(patch[..., c], 0, 255).astype(np.uint8), "L").resize((max(1, w), max(1, h)), _I.BICUBIC)
+        out[..., c] = np.asarray(im, float)
+    return out
 
 
 def painted_detail(mask, rows, path, box, sigma=9.0, gain=1.0):
@@ -417,7 +509,7 @@ def painted_detail(mask, rows, path, box, sigma=9.0, gain=1.0):
     ys, xs = np.nonzero(mask)
     x0, x1, y0, y1 = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
     W, H = x1 - x0 + 1, y1 - y0 + 1
-    tex = tile_texture(src, W, H)
+    tex = stretch_once(src, W, H)
     tex = np.stack([ndi.gaussian_filter(tex[..., c], 0.6) for c in range(3)], axis=2)
     # warp each row onto the plate's own span at that row, so the surface follows the body's contour
     back = {y: rows[y][0] - BACK_OFFSET - hip_flare(y) * 0.45 for y in rows}
@@ -442,8 +534,8 @@ def painted_detail(mask, rows, path, box, sigma=9.0, gain=1.0):
     hp = np.repeat(hp_lum[..., None], 3, axis=2)      # luminance only: the family's plates are neutral steel
     hp = hp * gain
     return hp, {"patch_box": list(box), "patch_px": [int(box[2] - box[0]), int(box[3] - box[1])],
-                "tiles": [int(np.ceil(H / max(2, (box[3] - box[1]) // 2))),
-                          int(np.ceil(W / max(2, (box[2] - box[0]) // 2)))],
+                "tiles": [1, 1],
+                "repeat": "none: the patch is smaller than the plate and is stretched once rather than tiled; a tiled cover showed a lattice where nine copies met",
                 "sigma": sigma, "gain": gain}
 
 

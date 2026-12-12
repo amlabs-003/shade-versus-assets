@@ -1,77 +1,107 @@
 {
- "schema": "nero.armor_component_fit/v1",
+ "schema": "nero.armor_component_fit/v2",
  "family": "shadow_hunter",
  "tier": 1,
  "slot": "cuirass",
- "raw": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_crop01.png",
+ "raw": null,
  "delivered": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png",
- "canvas": [
-  1024,
-  1024
- ],
- "matte": {
-  "pass": "matte_sheet.matte, the tree's own rule: edge alpha solved from the blend with the ground and the figure's colour kept at the edge",
-  "feathered_px": 2001,
-  "rim_px": 517,
-  "pocket_px": 0,
-  "rim_note": "rim_px counts semi-transparent edge pixels brighter than 170 luminance after the matte; a high count is a pale rim left on the piece"
+ "method": "composed from the body's own contour by NERO/tools/compose_cuirass.py; not a draw and never to be filed as one",
+ "anchor": {
+  "source": "NERO/base/body/nero_body_base_side_v01.png, read row by row",
+  "outline": "back edge 4 px off the suit's back contour, front edge 3 px inside its front contour, hip flare 9 px",
+  "shoulder": "a cap on the deltoid: the rig's clavicle row sets the height, the art's front edge sets the width, and the whole plate is clipped to the body grown 5 px and to nothing above the clavicle row",
+  "spikes": "bases on the cap's outer rim, eight pixels inside it, growing outward from it",
+  "rows_fitted": 255
+ },
+ "kept_from_the_rigid_fit": {
+  "rotation_deg": 0.0,
+  "why": "a composed piece is drawn in the target frame"
  },
  "as_drawn": {
-  "subject_box_px": [
-   8,
-   8,
-   365,
-   270
-  ],
-  "long_axis_unit": [
-   0.5844,
-   0.8114
-  ],
-  "length_px": 333.5
- },
- "rig": {
-  "bone_span": null,
-  "rule": "no bone span: placed as drawn, no rotation, scaled to the rig's torso width (the shoulder yoke, 54.0 px) and centred on the chest",
-  "torso_yoke_px": 54.0,
-  "anchor_px": [
-   512.0,
-   300.0
-  ]
- },
- "placed": {
-  "scale": 0.15084,
-  "rotation_deg": 0.0,
-  "translation_px": [
-   484,
-   280
-  ]
- },
- "pieces_in_draw": {
-  "blobs": 3,
-  "comparable_pieces": 1,
-  "sizes_px": [
-   28173,
-   134,
-   1
-  ],
-  "note": "a piece counts when it is at least 5% of the largest blob's area"
+  "composed": true,
+  "pass": 3,
+  "not_a_draw": "nothing here came from an image generator; this record must never be filed as a draw"
  },
  "placed_box_px": [
-  486,
-  281,
-  538,
-  320
+  413,
+  208,
+  572,
+  462
  ],
  "margins_px": {
-  "left": 486,
-  "top": 281,
-  "right": 485,
-  "bottom": 703
+  "left": 413,
+  "top": 208,
+  "right": 451,
+  "bottom": 561
  },
  "touches_edge": false,
- "margin_ok": true,
  "alpha": {
-  "figure_px": 744,
-  "partial_px": 554
- }
+  "figure_px": 31400,
+  "partial_px": 0
+ },
+ "surface": {
+  "painted_transfer": {
+   "source": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png",
+   "patch_box": [
+    492,
+    300,
+    570,
+    430
+   ],
+   "patch_px": [
+    78,
+    130
+   ],
+   "tiles": [
+    1,
+    1
+   ],
+   "sigma": 7.0,
+   "gain": 1.2,
+   "what_was_taken": "the band above the patch's own large-scale lighting only (scratches, mottling, rivets, fine plate texture), tiled with mirrored repeats and feathered overlaps, warped row by row onto the plate's own span, added UNDER our own edges"
+  },
+  "measured_after_painting": {
+   "percentiles": {
+    "1": 0.0,
+    "5": 0.0,
+    "10": 9.2,
+    "25": 19.2,
+    "50": 35.2,
+    "75": 47.2,
+    "90": 61.2,
+    "95": 78.2,
+    "99": 103.2
+   },
+   "mean": 35.4,
+   "ink_px": 31400
+  }
+ },
+ "detail": {
+  "rivets": "one seam along the back edge: a dark line with a light catch, no discs",
+  "seams": 1,
+  "hem": 1,
+  "rule": "every line is a dark line with a thin light catch on one side"
+ },
+ "history": [
+  {
+   "when": "2026-12-12T03:47",
+   "method": "rigid box fit of the crop from cuirass_t1_crop01",
+   "placed": {
+    "scale": 0.15084,
+    "rotation_deg": 0.0,
+    "translation_px": [
+     484,
+     280
+    ]
+   },
+   "placed_box_px": [
+    486,
+    281,
+    538,
+    320
+   ],
+   "state": "rejected by main 2026-12-12: lattice where nine tiles met, wedge rivets, pauldron over the neck and past the back, spikes floating; kept in history and in raws",
+   "kept_because": "a rebuild adds to a row's history, it never replaces it"
+  }
+ ]
 }

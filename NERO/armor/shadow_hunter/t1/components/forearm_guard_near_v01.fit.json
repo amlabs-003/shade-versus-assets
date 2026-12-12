@@ -1,77 +1,83 @@
 {
- "schema": "nero.armor_component_fit/v1",
+ "schema": "nero.armor_component_fit/v2",
  "family": "shadow_hunter",
  "tier": 1,
  "slot": "forearm_guard_near",
  "raw": "NERO/raws/armor/shadow_hunter/t1/forearm_guard_near_t1_draw02.png",
  "delivered": "NERO/armor/shadow_hunter/t1/components/forearm_guard_near_v01.png",
- "canvas": [
-  1024,
-  1024
- ],
- "matte": {
-  "pass": "matte_sheet.matte, the tree's own rule: edge alpha solved from the blend with the ground and the figure's colour kept at the edge",
-  "feathered_px": 6088,
-  "rim_px": 1697,
-  "pocket_px": 0,
-  "rim_note": "rim_px counts semi-transparent edge pixels brighter than 170 luminance after the matte; a high count is a pale rim left on the piece"
- },
- "as_drawn": {
-  "subject_box_px": [
-   407,
-   28,
-   911,
-   1177
-  ],
-  "long_axis_unit": [
-   0.2044,
-   0.9789
-  ],
-  "length_px": 1162.7
- },
- "rig": {
-  "bone_span_px": 136.4,
-  "from": "elbow",
-  "to": "wrist",
-  "pivot_a": [
-   556.0,
-   404.0
-  ],
-  "pivot_b": [
-   566.0,
+ "method": "contour: the piece's own run on each row is mapped onto the limb's traced contour on the same row",
+ "anchor": {
+  "source": "NERO/base/body/nero_body_base_side_v01.png, traced row by row",
+  "side": "near",
+  "span_from": "elbow",
+  "span_to": "wrist",
+  "span_px": [
+   404.0,
    540.0
   ],
-  "proximal_end_chosen": "the end higher in the image",
-  "proximal_end_px": [
-   79.9,
-   12.3
-  ],
-  "off_axis_px": 0.0
+  "thickness_out_px": 5.0,
+  "offset_inner_px": 1.0,
+  "rows_fitted": 137,
+  "rows_merged": 76,
+  "inner_rule": "on a merged row the limb's inner contour is another body part's surface, so the piece keeps its own drawn width anchored on the exposed edge"
  },
- "placed": {
-  "scale": 0.11727,
+ "kept_from_the_rigid_fit": {
   "rotation_deg": -7.59,
-  "translation_px": [
-   476,
-   392
-  ]
+  "why": "the drawn piece's own tilt is a property of the drawing; the fit changes where it sits and how wide it is, not how it was drawn"
+ },
+ "as_drawn": {
+  "subject_rows_px": [
+   100,
+   1260
+  ],
+  "own_width_median_px": 270.0
  },
  "placed_box_px": [
-  537,
-  403,
-  584,
-  539
+  515,
+  404,
+  590,
+  540
  ],
  "margins_px": {
-  "left": 537,
-  "top": 403,
-  "right": 439,
-  "bottom": 484
+  "left": 515,
+  "top": 404,
+  "right": 433,
+  "bottom": 483
  },
  "touches_edge": false,
- "margin_ok": true,
  "alpha": {
-  "figure_px": 4541,
-  "partial_px": 1113
- }
+  "figure_px": 5065,
+  "partial_px": 0
+ },
+ "specks_dropped": 0,
+ "source_prefilter_sigma_px": 3.7,
+ "top_edge": "as drawn",
+ "matte": {
+  "pass": "matte_sheet.matte, the tree's own rule",
+  "feathered_px": 6088,
+  "rim_px": 1697,
+  "pocket_px": 0
+ },
+ "history": [
+  {
+   "when": "2026-12-12",
+   "method": "rigid: scale, rotation and translation from a bone span or a box",
+   "placed": {
+    "scale": 0.11727,
+    "rotation_deg": -7.59,
+    "translation_px": [
+     476,
+     392
+    ]
+   },
+   "placed_box_px": [
+    537,
+    403,
+    584,
+    539
+   ],
+   "state": "superseded by the contour fit after main rejected the placement on 2026-12-12",
+   "kept_because": "a rebuild adds to a row's history, it never replaces it"
+  }
+ ]
 }
