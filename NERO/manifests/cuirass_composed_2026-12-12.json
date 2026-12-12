@@ -1,0 +1,117 @@
+{
+ "schema": "nero.cuirass_composed/v1",
+ "date": "2026-12-12",
+ "slot": "cuirass",
+ "family": "shadow_hunter",
+ "tier": 1,
+ "why": "six generator draws and one crop failed on the camera (an isolated garment is always drawn as a three-quarter product shot); the cuirass is composed from geometry instead, at no image cost",
+ "what_was_done": "NERO/tools/compose_cuirass.py builds the piece from the rig's body mask and the rig's own joints: back plate, upper chest plate with a raised ridge, lower band overlapping it, collar, near pauldron (cap, four curved lames with shadow gaps, four spikes) and a smaller far pauldron behind the plate. Each plate is painted rather than filled: a broad highlight held off its boundary, an occlusion line at the boundary, one narrow lit rim on the light side, noise and scuff strokes, plus specular streaks on the two big plates. Every contour is wobbled 1.2-1.8 px so no edge is a straight line. Seven compositions were made and judged on the body before this one was kept.",
+ "not_a_draw": "nothing in this record came from an image generator; the composed PNG must never be filed as a draw",
+ "artefacts": {
+  "component": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png (a candidate in raws, NOT the placed slot)",
+  "record": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.composed.json",
+  "tool": "NERO/tools/compose_cuirass.py",
+  "comparison_tool": "NERO/tools/compare_pieces.py",
+  "sheets": [
+   "/downloads/cuirass_family_900.png",
+   "/downloads/cuirass_family_171.png"
+  ]
+ },
+ "judged_against": [
+  "thigh_near",
+  "boot_near",
+  "upper_arm_near"
+ ],
+ "verdict": "FOREIGN. The piece lands on the body at the right place and the right size and it is legible as a chest plate at 171 px, but beside the three placed pieces it does not read as the same family. It reads as a rough stone slab with a stack of bands on the shoulder; the placed pieces read as painted dark metal with one broad highlight, a fine lit edge and painterly surface.",
+ "reasons": [
+  "surface: the placed pieces are painted anime metal, a dark mass with a few large planes and one crisp edge; a procedural fill plus noise reads as concrete, and noise is what makes it read that way",
+  "form: three slabs with visible borders where the family has one large plate with a hip flare and a shoulder made of two big curved plates",
+  "pauldron: four thin curved bands read as a stack of bands; the placed pieces' armour is built from fewer, larger, thicker forms",
+  "bright mark: the instrument puts the piece's brightest row at 12.4% of its own height (rim_ratio 0.893), i.e. the lit lame right at the top edge, the same shape of defect that once made a boot read as a sock"
+ ],
+ "what_would_make_it_fit": [
+  "keep this outline and repaint the surface by hand in the technique of boot_near and thigh_near: dark mass at 22-34, one broad highlight, a thin lit rim, painterly scuffs; the geometry is right, the surface is what is foreign",
+  "rebuild the shoulder as two large curved plates instead of four thin lames, and the chest as one plate plus a hip flare rather than three bordered slabs",
+  "drop the noise entirely and let the form come from a handful of flat planes with one crisp edge each",
+  "or a generator that can hold a side camera on an isolated piece, which six draws and one crop have not achieved"
+ ],
+ "measure": {
+  "instrument": "sprite_read/v1, figure at 171 px (scale 0.19 of the 1024 canvas)",
+  "known_answer_reproduction": "run over all eleven components, it reproduced all ten rows recorded in NERO/manifests/sprite_read_shadow_hunter_t1_2026-12-11.json field for field, including the six flags; only the new cuirass row is new",
+  "rows": {
+   "cuirass_v01.png": {
+    "box_px": [
+     426,
+     176,
+     574,
+     402
+    ],
+    "height_px": 227,
+    "value_delta_at_sprite": 15.5,
+    "brightest_row_rel_y": 0.124,
+    "rim_ratio": 0.893,
+    "piece_ink_at_sprite_px": 713,
+    "beyond_body_at_sprite_px": 123,
+    "flag": "BRIGHT-MARK-ON-RIM",
+    "read_from": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png",
+    "sprite_px": {
+     "height": 43.1,
+     "width": 28.3
+    }
+   },
+   "thigh_near_v01.png": {
+    "box_px": [
+     486,
+     483,
+     571,
+     697
+    ],
+    "height_px": 215,
+    "value_delta_at_sprite": 17.4,
+    "brightest_row_rel_y": 0.78,
+    "rim_ratio": 0.842,
+    "piece_ink_at_sprite_px": 560,
+    "beyond_body_at_sprite_px": 53,
+    "flag": ""
+   },
+   "boot_near_v01.png": {
+    "box_px": [
+     480,
+     697,
+     576,
+     964
+    ],
+    "height_px": 268,
+    "value_delta_at_sprite": 30.0,
+    "brightest_row_rel_y": 0.004,
+    "rim_ratio": 1.744,
+    "piece_ink_at_sprite_px": 585,
+    "beyond_body_at_sprite_px": 158,
+    "flag": "BRIGHT-MARK-ON-RIM"
+   },
+   "upper_arm_near_v01.png": {
+    "box_px": [
+     532,
+     267,
+     584,
+     402
+    ],
+    "height_px": 136,
+    "value_delta_at_sprite": 11.1,
+    "brightest_row_rel_y": 0.807,
+    "rim_ratio": 0.821,
+    "piece_ink_at_sprite_px": 208,
+    "beyond_body_at_sprite_px": 104,
+    "flag": ""
+   }
+  },
+  "note_on_the_flag": "the flag is real and it is the same defect the instrument was built for: the piece's brightest row sits 12.4% down its own height, i.e. the lit top lame, so at 171 px the top edge is the brightest thing on the piece. On the placed pieces that pass, the bright row sits at 0.72-0.81."
+ },
+ "fit": "no fit was run and no placement was changed: the piece was composed at the size the rule already gives the slot (body-width scale, NERO/manifests/cuirass_scale_rule_2026-12-12.json) and the placed pieces were not touched",
+ "cost": {
+  "image_tokens": 0,
+  "draws": 0
+ },
+ "still_open": "whether the composed piece is used at all is a decision for main; the six failed draws and the crop stay where they are and the other twelve placements were not touched",
+ "placed_slot_untouched": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png is byte-identical to commit 22d0731e (sha1 c24fa062d9d9, box 486,281-538,320, 742 ink px). Nothing was re-placed."
+}

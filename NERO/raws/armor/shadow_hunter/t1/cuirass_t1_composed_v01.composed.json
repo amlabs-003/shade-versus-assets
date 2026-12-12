@@ -1,0 +1,26 @@
+{
+ "schema": "nero.armour_component_composed/v1",
+ "slot": "cuirass",
+ "family": "shadow_hunter",
+ "tier": 1,
+ "composed_at": "2026-12-12T03:44:00+02:00",
+ "why": "six generator draws and one crop failed on the camera; the piece is composed instead, at no image cost",
+ "source": {
+  "torso silhouette": "NERO/base/body/nero_body_base_side_v01.png, per-row extents from y=248 to y=452, back edge 3 px off the suit",
+  "rig": "NERO/manifests/rig_manifest.json, clavicle_near (540,258) and clavicle_far (486,258) for the pauldrons, chest (512,300) and pelvis (512,480) for the plate's span",
+  "value ladder": "measured off the placed pieces: suit median 22, plates 34-43, bright edges 72-75, speculars 177-246",
+  "palette": "neutral plate greys with the red rim the body itself carries on its back edge"
+ },
+ "contains": [
+  "back plate",
+  "upper chest plate with a raised central ridge",
+  "lower band overlapping it",
+  "raised collar",
+  "near pauldron: cap, 4 lames with shadow gaps, 4 spikes",
+  "far pauldron behind the plate, 4 lames and 4 spikes"
+ ],
+ "surface": "each plate painted, not filled: broad highlight held off the boundary, occlusion line at the boundary, one narrow lit rim, noise and scuff strokes; every contour wobbled 1.2-1.8 px",
+ "not_a_draw": "nothing here came from an image generator; this record must never be filed as a draw",
+ "out": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png",
+ "not_placed": "this file sits in raws as a candidate. The placed slot NERO/armor/shadow_hunter/t1/components/cuirass_v01.png still holds the crop from commit 22d0731e and was not touched: nothing was re-placed, and the composed piece is offered for a decision, not installed"
+}
