@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Cut the whole armour set out of ONE painted full-figure image, then fit and read each piece.
+
+Why this exists. An isolated garment draw comes back as a three-quarter product shot and cannot hold the side camera,
+which is why six cuirass draws and a composed plate all failed. A full-figure side view the generator can do - draw 03 is
+one. So the set is painted once, on one body, wearing the whole tier-1 armour, and the pieces are cut out of that single
+image: one hand across every piece, painted surfaces, proportions that belong to one drawing.
+
+How a piece is cut. The fitted component already says, in rig coordinates, exactly where each slot sits on the body - its
+alpha mask IS the slot's region, contour-fitted. So the painted figure is brought onto the rig's own frame (crown to sole,
+body centre line) and each slot's pixels are sampled through that alignment. Nothing is re-shaped here: the cut keeps the
+generator's own painted edge wherever the mask boundary runs inside the armour, and the contour fit and the geometry read
+that follow are the ones already in the tree.
+
+What it cannot do: it cannot invent armour the drawing did not paint. Where the painted figure is bodysuit inside a slot's
+region, the cut piece is bodysuit, and the geometry read will still say the piece is fitted - because it is. That is a
+drawing failure and it has to be judged on the image, not on the table; the checks for it are in
+NERO/manifests/armor_set_style_checks.json.
+
+  python3 NERO/tools/cut_painted_set.py --image NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png --out-dir /tmp/cut
+  python3 NERO/tools/cut_painted_set.py --image <draw.png> --out-dir NERO/raws/armor/shadow_hunter/t1/cut_set_v01
+"""
+import argparse
+import glob
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+N = os.path.join(ROOT, "NERO")
+sys.path.insert(0, HERE)
+import matte_sheet as MS                     # noqa: E402
+import prep_armor_component as P             # noqa: E402
+import piece_geometry_read as G              # noqa: E402
+
+CANVAS = 1024
+BODY = os.path.join(N, "base", "body", "nero_body_base_side_v01.png")
+COMP = os.path.join(N, "armor", "shadow_hunter", "t1", "components")
+SPEC = os.path.join(N, "manifests", "armor_fit_spec.json")
+ALPHA = 24
+
+
+def load_figure(path):
+    """The painted figure as RGBA on transparency: alpha if the file has it, otherwise the tree's own matte."""
+    im = Image.open(path).convert("RGBA")
+    a = np.asarray(im)
+    if (a[..., 3] < 250).any():                       # already carries alpha
+        return a, {"alpha": "as delivered"}
+    rgb = MS.load_ground(path)
+    rep = {}
+    out = MS.matte(rgb, rep)
+    return out, {"alpha": "matte_sheet.matte", "feathered_px": rep.get("feathered_px"), "rim_px": rep.get("rim_px")}
+
+
+def alignment(fig):
+    """Where the painted figure's crown, sole and centre line sit, and the transform onto the rig's frame.
+
+    The rig's frame is the one every component is fitted in: crown at y=68, sole at y=968, body centre line x=512. The
+    painted figure is scaled by its own crown-to-sole height - one scale for both axes, because a body has one proportion
+    - and translated so its sole lands on the rig's sole row and its silhouette's centre lands on the rig's centre line.
+    """
+    m = fig[..., 3] >= ALPHA
+    ys, xs = np.nonzero(m)
+    if not len(ys):
+        raise SystemExit("cut_painted_set: no figure found in the image")
+    crown, sole = int(ys.min()), int(ys.max())
+    body = G.mask_of(BODY)
+    bys, bxs = np.nonzero(body >= 0.5)
+    rig_crown, rig_sole = int(bys.min()), int(bys.max())
+    s = (rig_sole - rig_crown) / float(max(1, sole - crown))
+    cx_paint = 0.5 * (float(xs.min()) + float(xs.max()))
+    cx_rig = 0.5 * (float(bxs.min()) + float(bxs.max()))
+    ty = rig_crown - s * crown
+    tx = cx_rig - s * cx_paint
+    return dict(scale=round(float(s), 5), tx=round(float(tx), 2), ty=round(float(ty), 2),
+                painted=dict(crown=crown, sole=sole, centre_x=round(cx_paint, 1),
+                             height=sole - crown, box=[int(xs.min()), crown, int(xs.max()), sole]),
+                rig=dict(crown=rig_crown, sole=rig_sole, centre_x=round(cx_rig, 1)))
+
+
+def cut(fig, al, mask):
+    """Sample the aligned painted figure through one slot's mask. Bilinear, so a sub-pixel alignment does not stair-step."""
+    from scipy import ndimage as ndi
+    ys, xs = np.nonzero(mask)
+    x_src = (xs - al["tx"]) / al["scale"]
+    y_src = (ys - al["ty"]) / al["scale"]
+    out = np.zeros((CANVAS, CANVAS, 4), float)
+    coords = np.stack([y_src, x_src])
+    for c in range(4):
+        out[ys, xs, c] = ndi.map_coordinates(fig[..., c].astype(float), coords, order=1, mode="constant", cval=0.0)
+    out[..., 3] = np.where(mask, 255.0, 0.0)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--image", required=True)
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--report", default="")
+    ap.add_argument("--no-fit", action="store_true", help="cut only; do not run the contour fit or the read")
+    a = ap.parse_args()
+
+    fig, alpha_info = load_figure(a.image)
+    al = alignment(fig)
+    os.makedirs(a.out_dir, exist_ok=True)
+    rg = P.rig()
+    with open(SPEC) as fh:
+        spec = json.load(fh)
+    body = G.mask_of(BODY)
+
+    rows = []
+    for f in sorted(glob.glob(os.path.join(COMP, "*_v01.png"))):
+        slot = os.path.basename(f)[:-8]
+        mask = G.mask_of(f) >= 0.5
+        piece = cut(fig, al, mask)
+        Image.fromarray(np.clip(piece, 0, 255).astype(np.uint8), "RGBA").save(
+            os.path.join(a.out_dir, "%s_v01.png" % slot))
+        # what was actually painted inside the slot: how much of the cut is not the bodysuit's own value
+        lum = 0.2126 * piece[..., 0] + 0.7152 * piece[..., 1] + 0.0722 * piece[..., 2]
+        v = lum[mask]
+        rows.append(dict(slot=slot, mask_px=int(mask.sum()),
+                         cut_median_luminance=round(float(np.median(v)), 1) if len(v) else None,
+                         cut_p90_luminance=round(float(np.percentile(v, 90)), 1) if len(v) else None))
+
+    read = []
+    if not a.no_fit:
+        # the pieces are already in the fitted frame, so the contour fit is a no-op on the masks and the read is the check
+        for slot in [r["slot"] for r in rows]:
+            p = os.path.join(a.out_dir, "%s_v01.png" % slot)
+            fr = G.frame_for(slot, rg)
+            tr = G.trace_limb(body, fr) if fr is not None and fr["kind"] == "bone" else None
+            read.append(G.measure(body, G.mask_of(p), slot, rg, spec, trace=tr))
+
+    doc = {"schema": "nero.painted_set_cut/v1", "image": os.path.relpath(os.path.abspath(a.image), ROOT),
+           "out_dir": os.path.relpath(os.path.abspath(a.out_dir), ROOT), "alpha": alpha_info, "alignment": al,
+           "pieces": rows, "geometry_read": read,
+           "note": "the cut keeps the generator's own painted edge; a slot the drawing left as bodysuit comes back as "
+                   "bodysuit and the style checks, not this table, are what judge that"}
+    if a.report:
+        out = os.path.join(ROOT, a.report)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w") as fh:
+            json.dump(doc, fh, indent=1)
+            fh.write("\n")
+    print(json.dumps({"alignment": al, "pieces": len(rows)}, indent=1))
+    for r in rows:
+        print("  %-20s mask=%6d median_lum=%s" % (r["slot"], r["mask_px"], r["cut_median_luminance"]))
+    for r in read:
+        print("  read %-18s %-10s %s" % (r["slot"], r["state"], "; ".join(r.get("fails", []))[:60]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

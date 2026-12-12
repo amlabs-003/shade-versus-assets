@@ -19,5 +19,20 @@
   "pass_records": "every composed pass record is kept (cuirass_composed_2026-12-12.json, ..._contour_..., ..._detail_..., ..._transfer_...)"
  },
  "replacement": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png, composed again on 2026-12-12: the patch is stretched once instead of tiled nine times, the rivet discs are gone and one dark seam with a light catch runs along the back edge, the pauldron is a cap on the deltoid clipped to the body and to nothing above the clavicle row, and the spikes grow out of that cap's own rim",
- "why_the_old_checks_missed_it": "the 171 px screening measures value, contrast and flags; none of them can see geometry, which is why NERO/tools/piece_geometry_read.py exists"
+ "why_the_old_checks_missed_it": "the 171 px screening measures value, contrast and flags; none of them can see geometry, which is why NERO/tools/piece_geometry_read.py exists",
+ "second_rejection": {
+  "rejected_at": "2026-12-12T04:35",
+  "by": "main, zoomed the chest at 2x",
+  "what": "the composed cuirass built on 2026-12-12 04:33 (patch stretched once, rivet discs replaced by one seam, pauldron a cap on the deltoid, spikes from the rim) and placed in the slot",
+  "faults_named": [
+   "the pauldron reads as a stack of thin black slats, like a blind or a radiator",
+   "the four spikes read as thin outlined needles",
+   "the plate has straight diagonal slashes that read as scratches",
+   "the neckline is a hard diagonal wedge at the shoulder",
+   "it is a slab with marks on it, not armour"
+  ],
+  "route_closed": "main stops the hand-build route here rather than asking for another pass",
+  "route_opened": "the set is generated once, on one body, wearing the whole tier-1 armour, and the pieces are cut out of that single painted image and contour-fitted onto the rig: one hand across every piece, painted surfaces, correct proportions, one draw instead of one per piece",
+  "kept": "every pass record and every composed candidate stays in NERO/raws and NERO/manifests; nothing deleted"
+ }
 }

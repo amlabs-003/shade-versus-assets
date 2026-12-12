@@ -1,0 +1,51 @@
+{
+ "schema": "nero.armor_set_style_checks/v1",
+ "declared": "2026-12-12",
+ "declared_before": "written before the single full-figure draw is spent, so the draw is judged against a bar set in advance and not against whatever comes back",
+ "what_it_judges": "one painted full-figure side view of NERO wearing the whole Shadow Hunter tier-1 set, from which the eleven slots are cut (NERO/tools/cut_painted_set.py) and contour-fitted",
+ "checks": [
+  {
+   "id": "one_set",
+   "question": "does the armour read as one set made by one hand?",
+   "instrument": "NERO/tools/piece_structure_read.py over the cut pieces, plus the eye",
+   "pass": "every cut piece's dark share (luminance 22-34) sits inside the placed set's measured range 21.6-34.2%, its roughness inside 13.4-22.6, and no piece's median is an outlier against the others by more than 8 luminance",
+   "kind": "mechanical, with the eye as the final word"
+  },
+  {
+   "id": "plate_chest_to_waist",
+   "question": "does the plate cover the chest and stop at the waist?",
+   "instrument": "NERO/tools/piece_geometry_read.py (cuirass row: torso offsets) plus the cut piece's own row extent",
+   "pass": "the cut cuirass's rows reach the collar line (y 254 +/- 6) and stop at the waist line (y 462 +/- 6), its back edge sits 2-8 px outside the suit's back contour and its front edge -8 to +2 px against the suit's front",
+   "kind": "mechanical"
+  },
+  {
+   "id": "pauldron_on_deltoid",
+   "question": "does the pauldron sit on the deltoid and stop at the neck?",
+   "instrument": "NERO/tools/compose_cuirass.py _shoulder_anchor gives the deltoid point; the cut pauldron region is read against it",
+   "pass": "the pauldron's own mass is centred within 12 px of the deltoid anchor, and no plate pixel of the pauldron is above the clavicle row",
+   "kind": "mechanical"
+  },
+  {
+   "id": "shared_sole_line",
+   "question": "do the boots share a sole line with the body's own feet?",
+   "instrument": "NERO/tools/piece_geometry_read.py foot rows (sole_to_ground_px) over both cut boots",
+   "pass": "both boots' lowest rows within 1 px of y=968 and within 1 px of each other",
+   "kind": "mechanical"
+  },
+  {
+   "id": "figure_complete",
+   "question": "is the whole figure in frame with the feet visible and nothing in the hands?",
+   "instrument": "NERO/tools/cut_painted_set.py alignment block, plus the eye",
+   "pass": "the painted figure's crown and sole both land inside the frame with at least 20 px of background above and below, both feet have ink on the sole row, and the hand boxes hold no object",
+   "kind": "mechanical + eye"
+  },
+  {
+   "id": "cuttable",
+   "question": "is each slot actually painted, and separable at its edges?",
+   "instrument": "NERO/tools/cut_painted_set.py: per-slot mask size and the cut's median luminance",
+   "pass": "every slot's cut has a median luminance below 200 (a slot that comes back at 255 was never painted - the far legs on draw 03 came back at 255, which is the failure this check exists for) and no slot's mask is empty",
+   "kind": "mechanical"
+  }
+ ],
+ "dry_run": "NERO/tools/cut_painted_set.py run on cuirass_t1_draw03.png on 2026-12-12: 11 slots cut, the geometry read run over the results (7 pass, 1 fails on 2 px of bare limb on one row, 2 identity layers recorded), and two far slots came back at luminance 255 because that draw does not paint the far leg - the pipeline reports that rather than hiding it"
+}
