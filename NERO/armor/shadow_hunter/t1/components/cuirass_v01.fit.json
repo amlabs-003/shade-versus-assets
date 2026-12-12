@@ -3,7 +3,7 @@
  "family": "shadow_hunter",
  "tier": 1,
  "slot": "cuirass",
- "raw": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw02.png",
+ "raw": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw05.png",
  "delivered": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png",
  "canvas": [
   1024,
@@ -11,23 +11,23 @@
  ],
  "matte": {
   "pass": "matte_sheet.matte, the tree's own rule: edge alpha solved from the blend with the ground and the figure's colour kept at the edge",
-  "feathered_px": 8274,
-  "rim_px": 2532,
-  "pocket_px": 40,
+  "feathered_px": 8736,
+  "rim_px": 3148,
+  "pocket_px": 337,
   "rim_note": "rim_px counts semi-transparent edge pixels brighter than 170 luminance after the matte; a high count is a pale rim left on the piece"
  },
  "as_drawn": {
   "subject_box_px": [
-   24,
-   84,
-   1016,
-   949
+   15,
+   105,
+   993,
+   927
   ],
   "long_axis_unit": [
-   0.1991,
-   -0.98
+   0.6749,
+   0.7379
   ],
-  "length_px": 888.4
+  "length_px": 1066.1
  },
  "rig": {
   "bone_span": null,
@@ -39,37 +39,38 @@
   ]
  },
  "placed": {
-  "scale": 0.05438,
+  "scale": 0.05516,
   "rotation_deg": 0.0,
   "translation_px": [
-   484,
+   485,
    272
   ]
  },
  "pieces_in_draw": {
-  "blobs": 1,
+  "blobs": 2,
   "comparable_pieces": 1,
   "sizes_px": [
-   437159
+   495528,
+   1
   ],
   "note": "a piece counts when it is at least 5% of the largest blob's area"
  },
  "placed_box_px": [
   486,
-  276,
+  277,
   538,
-  323
+  322
  ],
  "margins_px": {
   "left": 486,
-  "top": 276,
+  "top": 277,
   "right": 485,
-  "bottom": 700
+  "bottom": 701
  },
  "touches_edge": false,
  "margin_ok": true,
  "alpha": {
-  "figure_px": 1427,
-  "partial_px": 653
+  "figure_px": 1618,
+  "partial_px": 698
  }
 }

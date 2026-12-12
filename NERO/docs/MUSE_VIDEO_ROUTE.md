@@ -232,3 +232,20 @@ finer than a whole point. The printed balance rounds to 0.1B, so it cannot narro
 This is the first per-draw figure in the record, and it is a bracket rather than a number because that is the finest the
 account reports. Records: `NERO/manifests/cuirass_t1_draw01_2026-12-11.json` and
 `NERO/manifests/cuirass_t1_draw02_2026-12-12.json`.
+
+## Five cuirass draws: what the cost bracket settled at, and how an image gets into the composer
+
+The balance readings across all five cuirass draws: 7 per cent before draw 01, 7 after it, 8 after draw 02, and 8 after draws
+03, 04 and 05. Five images moved the displayed additional usage by one point in total. That puts one image at roughly 0.2 to
+0.4 of a percentage point, about 4M to 8M tokens on a pool of 1.93B, and no single draw has ever moved the display by a full
+point. The free weekly stayed at 100 per cent throughout, so every one of them came out of the additional pool.
+
+**Attaching an image does not work through the file input.** `upload-file` stages the bytes and the page then reports
+"Couldn't attach an empty file", for a 235 KB PNG and for a 17 KB JPEG alike. What does work: fetch the image inside the page
+(the repo is public, so a raw.githubusercontent.com URL returns it) and dispatch a paste event on the composer with a File
+built from those bytes. The app then renders a real thumbnail, which is the check that the attachment is good. The rig itself
+was the reference: `NERO/base/body/nero_body_base_side_v01.png`.
+
+**The reference route holds the view only when the figure is drawn.** With the side rig attached, the draw that rendered the
+whole figure came back strictly side-on; every draw that produced an isolated garment came back three-quarter, including the
+one made from a cropped side-on torso. Treat an isolated garment on this generator as a product shot and plan for it.

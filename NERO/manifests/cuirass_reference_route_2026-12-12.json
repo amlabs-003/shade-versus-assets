@@ -1,0 +1,112 @@
+{
+ "schema": "nero.armour_draw_record/v1",
+ "family": "shadow_hunter",
+ "slot": "cuirass",
+ "tier": 1,
+ "route_test": "reference-image route: the side rig attached as image 1, three draws, hard cap",
+ "drawn_at": "2026-12-12T03:22:00+02:00",
+ "authority": "user: '\u0627\u0639\u0645\u0644 \u0627\u064a \u062d\u0627\u062c\u0647'; three draws maximum on the reference route, no more",
+ "how_the_image_was_attached": "the app's own file input returns a zero-byte file from the staging path ('Couldn't attach an empty file'), so the rig was fetched from the public repo inside the page and pasted into the composer as a File; the app generated a real thumbnail from it, which is how the attachment was verified",
+ "draws": [
+  {
+   "draw": "03",
+   "reference": "full side rig",
+   "file": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png",
+   "muse_reported": "view fixed: strict side-on facing right; no fracture; value separation fixed; 4+4 spikes. Wrong: full figure head to feet, not an isolated piece; violet rim carried in from the reference; chest banded",
+   "fit": {
+    "as_drawn_subject_box_px": [
+     289,
+     72,
+     650,
+     970
+    ],
+    "placed_box_px": [
+     485,
+     233,
+     538,
+     367
+    ],
+    "scale": 0.14917,
+    "note": "the matte took the whole figure as one subject, so the fit would place a 361 x 898 px figure as a 53 x 134 px patch on the chest. Not placed."
+   }
+  },
+  {
+   "draw": "04",
+   "reference": "full side rig",
+   "file": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw04.png",
+   "muse_reported": "isolated piece fixed, no fracture, one thin layer, 4+4 spikes, no violet, value separation. Wrong: three-quarter front again; cut faces still hollow shells; near pauldron cap plus 3 lames",
+   "fit": {
+    "as_drawn_subject_box_px": [
+     57,
+     134,
+     957,
+     970
+    ],
+    "placed_box_px": [
+     486,
+     276,
+     538,
+     325
+    ],
+    "scale": 0.05993
+   }
+  },
+  {
+   "draw": "05",
+   "reference": "cropped side torso from the rig",
+   "file": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw05.png",
+   "muse_reported": "isolated armour only, no fracture, one thin layer, 4 spikes and cap plus 4 lames near, 4 spikes far, no violet, value separation. Wrong: three-quarter front; neck, armhole and hem are hollow shell cavities with a red rim",
+   "fit": {
+    "as_drawn_subject_box_px": [
+     15,
+     105,
+     993,
+     927
+    ],
+    "placed_box_px": [
+     486,
+     277,
+     538,
+     322
+    ],
+    "scale": 0.05516
+   },
+   "placed_as_component": true
+  }
+ ],
+ "balance": {
+  "instrument": "the account's own usage panel, muse.ai Settings > General > Usage",
+  "before_route": {
+   "at": "2026-12-12T03:20:00+02:00",
+   "free_weekly_pct_used": 100,
+   "additional_pct_used": 8,
+   "additional_left": "1.8B"
+  },
+  "after_route": {
+   "at": "2026-12-12T03:28:00+02:00",
+   "free_weekly_pct_used": 100,
+   "additional_pct_used": 8,
+   "additional_left": "1.8B"
+  },
+  "delta": "none shown across three draws; the display is whole-percent and did not move",
+  "five_draw_reading": "five cuirass draws together moved the displayed additional usage by one point (7 to 8), so one image is roughly 0.2 to 0.4 of a point, about 4M to 8M tokens on a pool of 1.93B, and no single draw has moved it by a full point"
+ },
+ "instrument_read": {
+  "instrument": "sprite_read.py, figure at 171 px, scale 0.1900 of the 1024 canvas",
+  "reproduced_known_answer": "yes: the ten delivered pieces came back at their recorded numbers",
+  "placed_draw": "05",
+  "cuirass_value_delta_at_171": 30.5,
+  "cuirass_own_ink_px_at_171": 68,
+  "cuirass_beyond_bright_row": 0,
+  "cuirass_rim_ratio": 1.004,
+  "cuirass_flag": null
+ },
+ "verdict": "FAILS",
+ "route_finding": "The reference image controlled the view only when the model drew the whole figure (draw 03). Every isolated-piece draw on this route came back three-quarter front, including the one made from a cropped side torso (draw 05). The generator treats an isolated garment as a product shot and turns it to the camera whatever the prompt or reference says. Isolation, the fracture rule, the spike and lame count, the rim colour, the layer weight and value separation all now follow the prompt; the view does not.",
+ "fails_because": [
+  "view: three-quarter front on every isolated draw, and the only side-on draw is a full figure that cannot be a component without a crop",
+  "cut faces: neck, armhole and hem are hollow shell cavities with a red rim, not flat matte cut faces",
+  "at 171 px the placed piece is a 52 x 45 px patch on the chest and does not read as armour"
+ ],
+ "not_retried": "the three-draw cap on this route is spent; no fourth draw was made"
+}
