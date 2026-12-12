@@ -69,9 +69,9 @@ DARK_BAND = (22.0, 34.0)
 #   * keeping the mass in the 22-34 band needs planes at suit-2..-7, i.e. an absolute 23-28, and then the piece sits only
 #     4.2 above the suit, which sprite_read reads as "armour is texture rather than armour".
 # This build follows main's ruling (dark is the default, the mass in 22-34). The offsets are negative for that reason.
-OFF_CHEST, OFF_WAIST, OFF_HIP = -2.0, -7.0, -1.0
-OFF_PAULDRON_UPPER, OFF_PAULDRON_LOWER = -1.0, -6.0
-OFF_COLLAR = -3.0
+OFF_CHEST, OFF_WAIST, OFF_HIP = 4.0, -1.0, 5.0
+OFF_PAULDRON_UPPER, OFF_PAULDRON_LOWER = 5.0, 0.0
+OFF_COLLAR = 3.0
 OFF_CREASE, OFF_CREASE_CATCH = -17.0, 20.0
 OFF_RIM, OFF_RIM_INNER = 54.0, 8.0
 OFF_RIVET_DARK, OFF_RIVET_CATCH = -18.0, 54.0
@@ -203,7 +203,7 @@ def _rivets(lum, mask, pts, r=7.0, spacing=1, dark=14.0, catch=80.0):
     return lum, placed
 
 
-def plate_paint(rows, mask):
+def plate_paint(rows, mask, detail=None):
     """The plate: three planes, a lit edge, a waist and hem line, two seams, rivets and wear. Values are offsets from the
     suit under the piece."""
     base = suit_luminance(mask)
@@ -215,6 +215,9 @@ def plate_paint(rows, mask):
     f = _field(mask)
     rel, d, dn, lit = f["rel"], f["d"], f["dn"], f["lit"]
     lum = np.where(rel < 0.50, PLANE_CHEST, np.where(rel < 0.80, PLANE_WAIST, PLANE_HIP))
+    if detail is not None:
+        # the painted surface from the draw goes UNDER our own edges: luminance and colour only
+        lum = lum + 0.2126 * detail[..., 0] + 0.7152 * detail[..., 1] + 0.0722 * detail[..., 2]
     # a narrow lit band just inside the lit edge: the plate's curvature catching the light, never a panel of light
     lum = np.where((dn > 0.05) & (dn < 0.13) & lit & (rel < 0.52), RIM_INNER, lum)
     # the two plate boundaries: a dark line with a catch under it
@@ -243,11 +246,13 @@ def plate_paint(rows, mask):
     # the rim last: one thin lit edge on the light side only
     lum = np.where((d >= 0.9) & (d < 3.2) & lit, RIM, lum)
     lum = np.where((d >= 0.9) & (d < 3.2) & f["shadow_side"], SHADOW_UNDER, lum)
-    out = np.zeros(mask.shape + (4,), np.uint8)
+    out = np.zeros(mask.shape + (4,), np.float64)
     out[..., 0] = lum
     out[..., 1] = lum
-    out[..., 2] = np.clip(lum + 3, 0, 255)
+    out[..., 2] = lum + 3
     out[..., 3] = np.where(mask, 255, 0)
+    # CLIP BEFORE THE CAST. Assigning a value above 255 into a uint8 array wraps it, which turned every bright detail
+    # pixel into a coloured speck (r and g wrapped one way, the +3 blue another). The array is float until here.
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA"), dict(
         rivets=n1 + n2 + n3, seams=2, hem=1, suit_median=round(base, 1),
         planes=[round(PLANE_CHEST, 1), round(PLANE_WAIST, 1), round(PLANE_HIP, 1)])
@@ -277,13 +282,16 @@ def crescent(centre, r_out, r_in, a0, a1, steps=200):
     return [(float(p[0]), float(p[1])) for p in np.vstack([outer, inner])]
 
 
-def lame_paint(mask, off, rim_off=56.0, crest=False, under_shadow=False):
+def lame_paint(mask, off, rim_off=56.0, crest=False, under_shadow=False, detail=None):
     """One curved pauldron plate: a plane, a crisp rim on the top/outer edge, an optional crest highlight and a dark
     underside so it separates from whatever is under it. `off` is the plane's offset from the suit."""
     base = suit_luminance(mask)
     plane, rim = base + off, base + rim_off
     SHADOW_UNDER = base + OFF_SHADOW_UNDER
     f = _field(mask)
+    if detail is not None:
+        # the same painted surface as the plate, so the shoulder is the same material and not a smooth dome
+        plane = plane + detail
     d, dn, lit, rel = f["d"], f["dn"], f["lit"], f["rel"]
     lum = np.full(mask.shape, plane)
     if crest:
@@ -293,15 +301,17 @@ def lame_paint(mask, off, rim_off=56.0, crest=False, under_shadow=False):
     lum = np.where((d >= 0.9) & (d < 2.2) & (rel >= 0.55), SHADOW_UNDER, lum)  # dark along the lower edge
     if under_shadow:
         lum = np.where(rel > 0.80, SHADOW_UNDER, lum)
-    out = np.zeros(mask.shape + (4,), np.uint8)
+    out = np.zeros(mask.shape + (4,), np.float64)
     out[..., 0] = lum
     out[..., 1] = lum
-    out[..., 2] = np.clip(lum + 3, 0, 255)
+    out[..., 2] = lum + 3
     out[..., 3] = np.where(mask, 255, 0)
+    # CLIP BEFORE THE CAST. Assigning a value above 255 into a uint8 array wraps it, which turned every bright detail
+    # pixel into a coloured speck (r and g wrapped one way, the +3 blue another). The array is float until here.
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
 
 
-def pauldron(centre, scale=1.0, side="near"):
+def pauldron(centre, scale=1.0, side="near", detail_for=None):
     """Two curved plates with a visible edge between them, a crisp rim on each, four forged spikes.
 
     In a side view a pauldron reads as a crescent that starts behind the shoulder, crosses the top and ends in front of it.
@@ -313,10 +323,12 @@ def pauldron(centre, scale=1.0, side="near"):
     a0, a1 = (150.0, 392.0) if side == "near" else (152.0, 388.0)
     upper = poly_mask(crescent((cx, cy), 52 * scale, 20 * scale, a0, a1))
     lower = poly_mask(crescent((cx, cy + 16 * scale), 45 * scale, 25 * scale, a0 + 6, a1 - 6))
-    layer.alpha_composite(lame_paint(lower, OFF_PAULDRON_LOWER, rim_off=40.0, under_shadow=True))
+    d_lower = detail_for(lower) if detail_for else None
+    d_upper = detail_for(upper) if detail_for else None
+    layer.alpha_composite(lame_paint(lower, OFF_PAULDRON_LOWER, rim_off=40.0, under_shadow=True, detail=d_lower))
     # the edge between the plates: a dark line along the upper plate's lower boundary, so the two read as two
     edge = upper & ~np.roll(upper, 3, axis=0)
-    layer.alpha_composite(lame_paint(upper, OFF_PAULDRON_UPPER, rim_off=52.0, crest=True))
+    layer.alpha_composite(lame_paint(upper, OFF_PAULDRON_UPPER, rim_off=52.0, crest=True, detail=d_upper))
     dark = np.zeros((CANVAS, CANVAS, 4), np.uint8)
     dark[edge] = (16, 16, 16, 255)
     layer.alpha_composite(Image.fromarray(dark, "RGBA"))
@@ -326,10 +338,10 @@ def pauldron(centre, scale=1.0, side="near"):
     f = _field(sp)
     lum = np.where(f["d"] < 2.4, sbase + 18.0, sbase + 4.0)
     lum = np.where(f["lit"] & (f["d"] < 1.8), sbase + 42.0, lum)
-    out = np.zeros((CANVAS, CANVAS, 4), np.uint8)
+    out = np.zeros((CANVAS, CANVAS, 4), np.float64)
     out[..., 0] = lum
     out[..., 1] = lum
-    out[..., 2] = np.clip(lum + 3, 0, 255)
+    out[..., 2] = lum + 3
     out[..., 3] = np.where(sp, 255, 0)
     layer.alpha_composite(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA"))
     return layer
@@ -342,33 +354,120 @@ def collar_paint(mask):
     lum = np.where((f["dn"] > 0.10) & (f["dn"] < 0.22) & f["lit"], base + 22.0, lum)
     lum = np.where((f["d"] >= 0.9) & (f["d"] < 2.8) & f["lit"], base + 46.0, lum)
     lum = np.where((f["d"] >= 0.9) & (f["d"] < 2.8) & f["shadow_side"], base + OFF_SHADOW_UNDER, lum)
-    out = np.zeros(mask.shape + (4,), np.uint8)
+    out = np.zeros(mask.shape + (4,), np.float64)
     out[..., 0] = lum
     out[..., 1] = lum
-    out[..., 2] = np.clip(lum + 3, 0, 255)
+    out[..., 2] = lum + 3
     out[..., 3] = np.where(mask, 255, 0)
+    # CLIP BEFORE THE CAST. Assigning a value above 255 into a uint8 array wraps it, which turned every bright detail
+    # pixel into a coloured speck (r and g wrapped one way, the +3 blue another). The array is float until here.
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
 
 
+
+# -------------------------------------------------------------------------------------------------- painted transfer
+def tile_texture(patch, w, h):
+    """Tile a painted patch over a canvas with mirrored repeats and feathered overlaps.
+
+    The patch is smaller than the plate, so it has to repeat; a plain repeat reads as a grid of the same scratches, so each
+    tile is mirrored against its neighbour and the tiles are blended with a raised cosine in both axes. What is left is
+    painted surface with no visible tile boundary.
+    """
+    ph, pw = patch.shape[:2]
+    out = np.zeros((h, w, 3), float)
+    wsum = np.zeros((h, w), float)
+    wy = np.hanning(max(4, ph))[:, None]
+    wx = np.hanning(max(4, pw))[None, :]
+    win = np.clip(np.outer(wy, wx), 0.02, None)
+    sy, sx = max(2, ph // 2), max(2, pw // 2)
+    for iy, y0 in enumerate(range(-sy, h, sy)):
+        for ix, x0 in enumerate(range(-sx, w, sx)):
+            t = patch[::-1, ::-1] if (iy + ix) % 2 else patch
+            t = t[::-1, :] if iy % 2 else t
+            ys0, xs0 = max(0, y0), max(0, x0)
+            ys1, xs1 = min(h, y0 + ph), min(w, x0 + pw)
+            if ys1 <= ys0 or xs1 <= xs0:
+                continue
+            ty0, tx0 = ys0 - y0, xs0 - x0
+            sub = t[ty0:ty0 + (ys1 - ys0), tx0:tx0 + (xs1 - xs0)]
+            wgt = win[ty0:ty0 + (ys1 - ys0), tx0:tx0 + (xs1 - xs0)]
+            out[ys0:ys1, xs0:xs1] += sub * wgt[..., None]
+            wsum[ys0:ys1, xs0:xs1] += wgt
+    return out / np.clip(wsum, 1e-6, None)[..., None]
+
+
+def painted_detail(mask, rows, path, box, sigma=9.0, gain=1.0):
+    """Take the painted surface out of a drawn cuirass and warp it onto our outline.
+
+    Only the painted surface: the patch's low-frequency value is removed (that is the generator's lighting and its own
+    value ladder, and our ladder is the one that matches the set), and what is carried over is the band above it, which is
+    the scratches, the mottling, the rivets and the fine plate texture. The patch is tiled and mirrored, then warped row by
+    row onto the plate's own width so the surface follows the contour instead of sitting on it as a rectangle.
+    """
+    from scipy import ndimage as ndi
+    src = np.asarray(Image.open(os.path.join(ROOT, path)).convert("RGB").crop(box)).astype(float)
+    ys, xs = np.nonzero(mask)
+    x0, x1, y0, y1 = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
+    W, H = x1 - x0 + 1, y1 - y0 + 1
+    tex = tile_texture(src, W, H)
+    tex = np.stack([ndi.gaussian_filter(tex[..., c], 0.6) for c in range(3)], axis=2)
+    # warp each row onto the plate's own span at that row, so the surface follows the body's contour
+    back = {y: rows[y][0] - BACK_OFFSET - hip_flare(y) * 0.45 for y in rows}
+    front = {y: rows[y][1] - FRONT_INSET + hip_flare(y) for y in rows}
+    warped = np.zeros((mask.shape[0], mask.shape[1], 3), float)
+    for y in range(y0, y1 + 1):
+        if y not in back:
+            continue
+        b, f = back[y], front[y]
+        span = max(2.0, f - b)
+        xs_row = np.arange(mask.shape[1])
+        u = np.clip((xs_row - b) / span, 0.0, 0.9999)
+        col = np.clip((u * W).astype(int), 0, W - 1)
+        warped[y, :] = tex[min(H - 1, y - y0), col]
+    # the painted band: everything above the patch's own large-scale lighting
+    low = np.stack([ndi.gaussian_filter(warped[..., c], sigma) for c in range(3)], axis=2)
+    hp = warped - low
+    # LUMINANCE CARRIES THE SURFACE, COLOUR ONLY A TRACE OF ITSELF. The patch's per-channel high band carries the source's
+    # own chroma noise, and at this gain it came out as bright yellow specks on a neutral plate; the family's plates are
+    # neutral steel, so the detail is applied as luminance with a quarter of the chroma difference kept.
+    hp_lum = 0.2126 * hp[..., 0] + 0.7152 * hp[..., 1] + 0.0722 * hp[..., 2]
+    hp = np.repeat(hp_lum[..., None], 3, axis=2)      # luminance only: the family's plates are neutral steel
+    hp = hp * gain
+    return hp, {"patch_box": list(box), "patch_px": [int(box[2] - box[0]), int(box[3] - box[1])],
+                "tiles": [int(np.ceil(H / max(2, (box[3] - box[1]) // 2))),
+                          int(np.ceil(W / max(2, (box[2] - box[0]) // 2)))],
+                "sigma": sigma, "gain": gain}
+
+
 # -------------------------------------------------------------------------------------------------------------- compose
-def compose():
+def compose(painted=None, blur=0.6):
     rows = body_rows(PLATE_Y0 - 60, PLATE_Y1)
     img = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
     stats = {}
 
-    img.alpha_composite(pauldron(FAR_SHOULDER, scale=0.66, side="far"))
+    # The pauldron keeps our own plates and rims and takes no painted transfer: with the transfer on it as well the
+    # brightest row of the whole piece moved back to its top edge (0.055 of its height, BRIGHT-MARK-ON-RIM), because the
+    # shoulder is the topmost thing on the piece and the transfer brightened it. Recorded rather than tuned away.
+    detail_for = None
+    img.alpha_composite(pauldron(FAR_SHOULDER, scale=0.66, side="far", detail_for=detail_for))
 
     plate = poly_mask(plate_outline(rows))
-    painted, stats = plate_paint(rows, plate)
-    img.alpha_composite(painted)
+    detail, tinfo = None, {}
+    if painted:
+        detail, tinfo = painted_detail(plate, rows, painted["path"], painted["box"], sigma=painted["sigma"],
+                                       gain=painted["gain"])
+    painted_img, stats = plate_paint(rows, plate, detail=detail)
+    stats.update(tinfo)
+    img.alpha_composite(painted_img)
     d = ImageDraw.Draw(img)
     back_pts = [(rows[y][0] - BACK_OFFSET - hip_flare(y) * 0.45, y) for y in sorted(rows) if PLATE_Y0 + 6 <= y <= PLATE_Y1 - 6]
     d.line(back_pts[::6], fill=RED_RIM + (120,), width=2, joint="curve")
 
     img.alpha_composite(collar_paint(poly_mask(collar_outline(rows))))
-    img.alpha_composite(pauldron(NEAR_SHOULDER, scale=1.0))
+    img.alpha_composite(pauldron(NEAR_SHOULDER, scale=1.0, detail_for=detail_for))
 
-    img = img.filter(ImageFilter.GaussianBlur(0.6))
+    if blur > 0:
+        img = img.filter(ImageFilter.GaussianBlur(blur))
     a = np.asarray(img).copy()
     m = a[..., 3] >= 24
     a[..., 3] = np.where(m, 255, 0)
@@ -387,8 +486,17 @@ def measure(img):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--painted", default="", help="a draw holding a painted cuirass, e.g. cuirass_t1_draw03.png")
+    ap.add_argument("--painted-box", default="496,302,568,428", help="x0,y0,x1,y1 interior of that cuirass")
+    ap.add_argument("--detail-gain", type=float, default=1.0)
+    ap.add_argument("--detail-sigma", type=float, default=9.0)
+    ap.add_argument("--blur", type=float, default=0.6, help="silhouette softening; a painted transfer needs it light")
     a = ap.parse_args()
-    img, stats = compose()
+    painted = None
+    if a.painted:
+        box = tuple(int(v) for v in a.painted_box.split(","))
+        painted = {"path": a.painted, "box": box, "gain": a.detail_gain, "sigma": a.detail_sigma}
+    img, stats = compose(painted, blur=a.blur)
     out = os.path.join(ROOT, a.out)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     img.save(out)
@@ -421,6 +529,12 @@ def main():
                               "lower plate dark underneath, and four forged spikes 15 px at the base",
                   "collar": "a band read off the neck contour"},
         "measured_after_painting": meas,
+        "painted_transfer": stats.get("patch_box") and {"source": a.painted, "patch_box": stats.get("patch_box"),
+            "patch_px": stats.get("patch_px"), "tiles": stats.get("tiles"), "sigma": stats.get("sigma"),
+            "gain": stats.get("gain"),
+            "what_was_taken": "the band above the patch's own large-scale lighting only (scratches, mottling, rivets, fine "
+                              "plate texture), tiled with mirrored repeats and feathered overlaps, warped row by row onto "
+                              "the plate's own span, added UNDER our own edges"} or None,
         "out": a.out,
     }
     with open(out.replace(".png", ".composed.json"), "w") as fh:

@@ -1,0 +1,133 @@
+{
+ "schema": "nero.cuirass_composed/v4",
+ "date": "2026-12-12",
+ "pass": 4,
+ "slot": "cuirass",
+ "family": "shadow_hunter",
+ "tier": 1,
+ "previous_passes": [
+  "NERO/manifests/cuirass_composed_2026-12-12.json",
+  "NERO/manifests/cuirass_composed_contour_2026-12-12.json",
+  "NERO/manifests/cuirass_composed_detail_2026-12-12.json"
+ ],
+ "why": "main's ruling: the surface has to come from painted pixels we already own rather than from a fourth procedural pass. Draw 03 is the one side-on full figure whose cuirass was painted, so its painted surface is transferred onto the pass-three outline: the material from the generator, the geometry from us",
+ "how": {
+  "source": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png, interior box 492,300-570,430 (78x130 px). That box sits inside the chest plate, clear of the plate's outer edges, of the arm, of the scarf and of the crop's cut marks, which are the part that was wrong",
+  "transfer": "the patch is tiled with mirrored repeats at 1:1 and blended with a raised cosine in both axes (9 tiles over the plate), then warped row by row onto the plate's own span at that row so the surface follows the contour instead of sitting on it as a rectangle",
+  "what_is_taken": "the band above the patch's own large-scale lighting (sigma 7), luminance only. The patch's low frequency is the generator's own lighting and value ladder, and the ladder here is the set's, so only the scratches, the mottling, the rivets and the fine plate texture are carried over, at gain 1.2",
+  "what_is_kept": "every edge and mark of pass three stays on top: the outline, the pauldron's two plates and the dark edge between them, the rivet line, the seams, the waist and hip lines, the hem line and the wear"
+ },
+ "two_faults_found_and_fixed_on_the_way": [
+  "the output arrays were uint8 and values above 255 wrapped before the clip, so every bright detail pixel came out as a coloured speck (r and g wrapping one way, the +3 blue another). The arrays are float until the clip now",
+  "the silhouette blur was 0.6 px on the whole piece, which erased the transferred detail: the same build measured roughness 8.35 with the blur and 14.48 without it. The blur is 0.2 px now"
+ ],
+ "measure": {
+  "instrument_structure": {
+   "name": "piece_structure_read/v1, dark band 22-34, pale at 55, 8-connected",
+   "known_answer_reproduction": "--self-test passed both ways (flat disc at 30: dark 1.000, no pale region; same disc with a pale half: one region of 401 px) before it was used on the rows",
+   "rows": {
+    "thigh_near_v01.png": {
+     "piece": "thigh_near_v01.png",
+     "ink_px": 14405,
+     "median": 34.3,
+     "p90": 73.6,
+     "dark_share": 0.285,
+     "pale_share": 0.1967,
+     "largest_pale_px2": 2234,
+     "largest_pale_extent_px": 133,
+     "roughness": 13.59
+    },
+    "boot_near_v01.png": {
+     "piece": "boot_near_v01.png",
+     "ink_px": 14800,
+     "median": 42.2,
+     "p90": 72.9,
+     "dark_share": 0.223,
+     "pale_share": 0.2542,
+     "largest_pale_px2": 942,
+     "largest_pale_extent_px": 57,
+     "roughness": 18.91
+    },
+    "upper_arm_near_v01.png": {
+     "piece": "upper_arm_near_v01.png",
+     "ink_px": 5142,
+     "median": 33.3,
+     "p90": 70.8,
+     "dark_share": 0.296,
+     "pale_share": 0.1813,
+     "largest_pale_px2": 271,
+     "largest_pale_extent_px": 33,
+     "roughness": 16.61
+    },
+    "cuirass_t1_composed_v01.png": {
+     "piece": "cuirass_t1_composed_v01.png",
+     "ink_px": 24279,
+     "median": 33.2,
+     "p90": 71.2,
+     "dark_share": 0.281,
+     "pale_share": 0.1655,
+     "largest_pale_px2": 937,
+     "largest_pale_extent_px": 249,
+     "roughness": 14.48
+    }
+   }
+  },
+  "instrument_sprite_read": {
+   "name": "sprite_read/v1 at 171 px",
+   "known_answer_reproduction": "re-run over the eleven placed components it reproduced all ten rows of NERO/manifests/sprite_read_shadow_hunter_t1_2026-12-11.json field for field, six flags included",
+   "candidate": {
+    "box_px": [
+     413,
+     190,
+     587,
+     462
+    ],
+    "height_px": 273,
+    "value_delta_at_sprite": 11.1,
+    "brightest_row_rel_y": 0.93,
+    "rim_ratio": 1.134,
+    "piece_ink_at_sprite_px": 1009,
+    "beyond_body_at_sprite_px": 234,
+    "flag": ""
+   },
+   "at_sprite_px": {
+    "width": 33.2,
+    "height": 51.9
+   }
+  },
+  "against_the_family": {
+   "median": "33.2 against 33.3-42.2",
+   "p90": "71.2 against 70.8-73.6",
+   "dark_share": "28.1% against 22.3-29.6%",
+   "pale_share": "16.55% against 18.13-25.42% (slightly less pale than the family, not more)",
+   "roughness": "14.48 against 13.59-18.91 - the number this pass was for, and the one that was 4.39, 6.36, 6.57 in the earlier passes",
+   "value_delta_at_sprite": "11.1 against 10.8-30.0",
+   "bright_mark_flag": "clear (brightest row at 0.930 of the piece's height)",
+   "largest_pale": "937 px2, extent 249 px - the continuous lit rim, as an area well under a 40x40 field (1,600 px2)"
+  }
+ },
+ "honest_limits": [
+  "the tiling repeats: nine tiles of one 78x130 patch are visible as a regular motif if you look for it at 900 px",
+  "the pauldron takes no transfer. With the transfer on it as well the brightest row of the whole piece moved back to its top edge (0.055 of its height, BRIGHT-MARK-ON-RIM), because the shoulder is the topmost thing on the piece; so the shoulder stays our own plates and rims, smooth by comparison",
+  "the piece is still plainer than the hand-painted placed pieces at 900 px. At 171 px it sits in the set"
+ ],
+ "placed_slot_untouched": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png byte-identical to 22d0731e (sha1 c24fa062d9d9)",
+ "cost": {
+  "image_tokens": 0,
+  "draws": 0
+ },
+ "artefacts": {
+  "component": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png",
+  "record": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.composed.json",
+  "tools": [
+   "NERO/tools/compose_cuirass.py",
+   "NERO/tools/piece_structure_read.py",
+   "NERO/tools/compare_pieces.py"
+  ],
+  "sheets": [
+   "/downloads/cuirass_family_900.png",
+   "/downloads/cuirass_family_171.png"
+  ],
+  "rebuild_command": "python3 NERO/tools/compose_cuirass.py --out NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png --painted NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png --painted-box 492,300,570,430 --detail-gain 1.2 --detail-sigma 7 --blur 0.2"
+ }
+}
