@@ -50,7 +50,7 @@
   "partial_px": 0
  },
  "specks_dropped": 0,
- "source_prefilter_sigma_px": 3.7,
+ "source_prefilter_sigma_px": 3.72,
  "top_edge": "as drawn",
  "matte": {
   "pass": "matte_sheet.matte, the tree's own rule",

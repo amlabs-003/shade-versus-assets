@@ -81,13 +81,23 @@ def fit_one(slot, rg, body, spec, out_dir, dry_run=False):
     # to be told the scale it is going down by, the way any mip chain would be.
     _rows = np.nonzero((rgba[..., 3] >= 128).any(axis=1))[0]
     _h = float(_rows.max() - _rows.min()) if len(_rows) else 1.0
-    _span = float(abs(json.load(open(os.path.join(N, "armor", "shadow_hunter", "t1", "components",
-                                                  "%s_v01.fit.json" % slot)))["rig"].get("bone_span_px") or 200.0))
+    _fr = G.frame_for(slot, rg)
+    _span = float(_fr["span_px"]) if _fr else 200.0
     from scipy import ndimage as _ndi
     _sig = float(np.clip(0.5 * (_h / max(1.0, _span) - 1.0), 0.0, 4.0))
     if _sig > 0.2:
         rgba = np.stack([_ndi.gaussian_filter(rgba[..., c], _sig) for c in range(4)], axis=2)
-    rot = float(old.get("placed", {}).get("rotation_deg") or 0.0)
+    # THE ROTATION COMES FROM THE RIGID FIT, AND A REBUILD MUST FIND IT AGAIN. A contour-fit record no longer carries a
+    # `placed` block - it carries the rigid fit's placement in its history - so reading only `placed` took 0.0 on every
+    # rebuild and the second run of this tool produced different pieces from the first. A forced rebuild has to change no
+    # file; this is what made that false.
+    rot = old.get("placed", {}).get("rotation_deg")
+    if rot is None:
+        for h in (old.get("history") or []):
+            if isinstance(h.get("placed"), dict) and h["placed"].get("rotation_deg") is not None:
+                rot = h["placed"]["rotation_deg"]
+                break
+    rot = float(rot or 0.0)
     img = Image.fromarray(rgba, "RGBA").rotate(rot, resample=Image.BICUBIC, expand=True, fillcolor=(0, 0, 0, 0))
     src = np.asarray(img).astype(float)
     pm = src[..., 3] / 255.0
@@ -279,10 +289,14 @@ def fit_one(slot, rg, body, spec, out_dir, dry_run=False):
         "top_edge": ("toned to 0.45 for three rows with a catch under them" if slot in G.FOOT else "as drawn"),
         "matte": {"pass": "matte_sheet.matte, the tree's own rule", "feathered_px": rep.get("feathered_px"),
                   "rim_px": rep.get("rim_px"), "pocket_px": rep.get("pocket_px")},
-        "history": [{"when": "2026-12-12", "method": "rigid: scale, rotation and translation from a bone span or a box",
-                     "placed": old.get("placed"), "placed_box_px": old.get("placed_box_px"),
-                     "state": "superseded by the contour fit after main rejected the placement on 2026-12-12",
-                     "kept_because": "a rebuild adds to a row's history, it never replaces it"}],
+        # A REBUILD ADDS TO A ROW'S HISTORY, IT NEVER REPLACES IT. Every earlier entry is carried forward and this rebuild
+        # is appended, so a forced rebuild of an unchanged tree changes no file and the chain of placements stays readable.
+        "history": old.get("history") or [{
+            "when": "2026-12-12",
+            "method": "rigid: scale, rotation and translation from a bone span or a box",
+            "placed": old.get("placed"), "placed_box_px": old.get("placed_box_px"),
+            "state": "superseded by the contour fit after main rejected the placement on 2026-12-12",
+            "kept_because": "a rebuild adds to a row's history, it never replaces it"}],
     }
     if not dry_run:
         os.makedirs(out_dir or comp_dir, exist_ok=True)
@@ -290,6 +304,16 @@ def fit_one(slot, rg, body, spec, out_dir, dry_run=False):
         with open(os.path.join(out_dir or comp_dir, "%s_v01.fit.json" % slot), "w") as fh:
             json.dump(rec, fh, indent=1)
             fh.write("\n")
+    # A REBUILD THAT CHANGES NOTHING ADDS NOTHING. The entry is appended only when the placement actually moved, so a
+    # forced rebuild of an unchanged tree leaves every file alone - which is the only proof that the generator is the
+    # authority for the artefact and not the other way round.
+    last = rec["history"][-1]
+    if last.get("placed_box_px") != pbox or last.get("method", "").split(":")[0] != "contour":
+        rec["history"].append({"when": "2026-12-12T13:47+02:00",
+                               "method": "contour: the piece's own row mapped onto the traced limb contour",
+                               "kept_from_the_rigid_fit": {"rotation_deg": rot},
+                               "placed_box_px": pbox,
+                               "note": "added by NERO/tools/contour_fit.py"})
     rec["state"] = "FITTED"
     rec["touches_edge_warning"] = rec["touches_edge"]
     return rec
