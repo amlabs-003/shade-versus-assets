@@ -1,0 +1,73 @@
+{
+ "schema": "nero.armour_placement/v1",
+ "date": "2026-12-12",
+ "slot": "cuirass",
+ "family": "shadow_hunter",
+ "tier": 1,
+ "authority": "main, 2026-12-12 03:44 EET: 'Then, if the flag is clear and the pauldron reads as plates, place it in the slot and run the checks. I am authorising the placement, so do it rather than ask again.'",
+ "placed_file": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png",
+ "placed_sha1": "9056c2e3892e",
+ "provenance": {
+  "kind": "composed, not drawn",
+  "source": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png (identical file), rebuilt by python3 NERO/tools/compose_cuirass.py --out <that path> --painted NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png --painted-box 492,300,570,430 --detail-gain 1.2 --detail-sigma 7 --blur 0.2",
+  "painted_surface": "taken from NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png, interior box 492,300-570,430",
+  "records": [
+   "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.composed.json",
+   "NERO/manifests/cuirass_composed_transfer_2026-12-12.json",
+   "NERO/manifests/cuirass_composed_detail_2026-12-12.json",
+   "NERO/manifests/cuirass_composed_contour_2026-12-12.json",
+   "NERO/manifests/cuirass_composed_2026-12-12.json"
+  ],
+  "must_never_be_filed_as_a_draw": true
+ },
+ "replaced": {
+  "file": "the crop lifted out of draw 03",
+  "commit": "22d0731e",
+  "sha1": "c24fa062d9d9",
+  "kept_in": "git history, and the crop file itself is still NERO/raws/armor/shadow_hunter/t1/cuirass_t1_crop01.png",
+  "why_replaced": "the crop was 53x40 px with 36 ink pixels at ship size: a smudge on the chest, judged FAILS at NERO/manifests/cuirass_crop_2026-12-12.json"
+ },
+ "no_fit_applied": "the piece was composed in the rig's own coordinates on the 1024 canvas, so there was no raw to matte, no bone to scale to and no rotation. Its placed box is 413,190-588,464 as drawn",
+ "pauldron": "rebuilt as geometry, not texture: two curved plates that overlap, a hard dark edge where the upper sits over the lower, a crisp rim on each, the lower one dark underneath. No concentric bands. The shoulder takes the transferred surface at full gain with its top band clamped, so the brightest mass stays on the chest",
+ "checks_run": {
+  "assemble_side_preview": "clean: 12 layers, 11 fitted components, the cuirass composited at z28",
+  "slot_rig_guard": "rig unchanged at 28217f56a2ee",
+  "manifest_field_audit": "no new inferred field",
+  "prompt_header_check": "0 problems",
+  "component_state": "365 rows, 26 slots x 3 tiers x 5 families less 25 absorbed by the cuirass; states unchanged (354 no_raw, 10 screened, 1 fitted) because the state is derived from file existence and the slot already held a file",
+  "sprite_read": "11 components, 5 flagged (boot_far, boot_near, hair, head_face, shin_near). The cuirass is NOT flagged; before placement the crop was unflagged too, but it carried 36 ink px against the composed piece's 1,013",
+  "piece_structure_read": "all 11 placed pieces read; the cuirass sits inside the set on every measure"
+ },
+ "measure": {
+  "instrument": "sprite_read/v1 at 171 px, known answer reproduced first: all ten rows of the 2026-12-11 record field for field",
+  "placed_cuirass": {
+   "box_px": [
+    413,
+    190,
+    588,
+    464
+   ],
+   "height_px": 275,
+   "at_sprite_px": [
+    33.6,
+    52.3
+   ],
+   "value_delta_at_sprite": 11.5,
+   "brightest_row_rel_y": 0.93,
+   "rim_ratio": 0.806,
+   "ink_at_sprite_px": 1013,
+   "beyond_body_at_sprite_px": 237,
+   "flag": null
+  }
+ },
+ "set_context": {
+  "instrument": "piece_structure_read/v1, self-test passed both ways before use",
+  "placed_set_roughness_range": "13.43 (thigh_far) to 22.63 (boot_far)",
+  "placed_set_dark_share_range": "21.6% to 34.2%",
+  "cuirass": "roughness 14.80, dark share 22.2%, pale share 17.60%, median 31.2, p90 74.2"
+ },
+ "cost": {
+  "image_tokens": 0,
+  "draws": 0
+ }
+}

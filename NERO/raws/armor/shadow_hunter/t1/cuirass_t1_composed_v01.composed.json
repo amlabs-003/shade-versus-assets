@@ -13,11 +13,11 @@
  "not_placed": "a candidate in raws; NERO/armor/shadow_hunter/t1/components/cuirass_v01.png was not touched",
  "rule_applied": "dark is the default, light is the exception: at least 70% of the pixels inside the mask in the 22-34 band, no contiguous pale region larger than about 40 px at canvas scale, light only in the lit edge, the rivet catches, the wear marks and the pauldron crest",
  "planes_relative_to_suit_under_the_piece": {
-  "chest": 4.0,
-  "waist": -1.0,
-  "hip": 5.0,
-  "pauldron_upper": 5.0,
-  "pauldron_lower": 0.0,
+  "chest": 11.0,
+  "waist": 6.0,
+  "hip": 12.0,
+  "pauldron_upper": -1.0,
+  "pauldron_lower": -6.0,
   "collar": 3.0,
   "crease": -17.0,
   "crease_catch": 20.0,
@@ -30,9 +30,9 @@
  },
  "suit_median_under_piece": 30.2,
  "planes_absolute": [
-  34.2,
-  29.2,
-  35.2
+  41.2,
+  36.2,
+  42.2
  ],
  "detail": {
   "rivets": 8,
@@ -51,16 +51,16 @@
   "percentiles": {
    "1": 0.0,
    "5": 7.2,
-   "10": 11.2,
+   "10": 12.1,
    "25": 14.2,
-   "50": 33.2,
+   "50": 31.2,
    "75": 47.2,
-   "90": 71.2,
+   "90": 74.2,
    "95": 84.2,
-   "99": 94.2
+   "99": 101.2
   },
-  "mean": 34.4,
-  "ink_px": 24279
+  "mean": 35.2,
+  "ink_px": 24380
  },
  "painted_transfer": {
   "source": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png",

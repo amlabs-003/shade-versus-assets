@@ -69,8 +69,8 @@ DARK_BAND = (22.0, 34.0)
 #   * keeping the mass in the 22-34 band needs planes at suit-2..-7, i.e. an absolute 23-28, and then the piece sits only
 #     4.2 above the suit, which sprite_read reads as "armour is texture rather than armour".
 # This build follows main's ruling (dark is the default, the mass in 22-34). The offsets are negative for that reason.
-OFF_CHEST, OFF_WAIST, OFF_HIP = 4.0, -1.0, 5.0
-OFF_PAULDRON_UPPER, OFF_PAULDRON_LOWER = 5.0, 0.0
+OFF_CHEST, OFF_WAIST, OFF_HIP = 11.0, 6.0, 12.0
+OFF_PAULDRON_UPPER, OFF_PAULDRON_LOWER = -1.0, -6.0
 OFF_COLLAR = 3.0
 OFF_CREASE, OFF_CREASE_CATCH = -17.0, 20.0
 OFF_RIM, OFF_RIM_INNER = 54.0, 8.0
@@ -282,25 +282,31 @@ def crescent(centre, r_out, r_in, a0, a1, steps=200):
     return [(float(p[0]), float(p[1])) for p in np.vstack([outer, inner])]
 
 
-def lame_paint(mask, off, rim_off=56.0, crest=False, under_shadow=False, detail=None):
-    """One curved pauldron plate: a plane, a crisp rim on the top/outer edge, an optional crest highlight and a dark
-    underside so it separates from whatever is under it. `off` is the plane's offset from the suit."""
+def lame_paint(mask, off, rim_off=56.0, under_shadow=False, detail=None, top_hold=None):
+    """One curved pauldron plate: a plane, a crisp rim on the edge that faces away from the body, a dark underside.
+
+    NO CONCENTRIC BANDS. The previous version put a crest band and an inner band on each plate, and because both followed
+    the crescent's own medial line they read as concentric arcs: a ribbed dome, a shell, a snail. A plate has one plane
+    face, one lit rim on the edge that catches the light and one dark edge where it goes under the next plate. Nothing
+    else belongs on it.
+
+    `top_hold` clamps the plate's topmost band, so a transferred surface on the shoulder cannot make the top of the piece
+    its brightest mass: the shoulder is the topmost thing on the cuirass, and the light belongs on the chest.
+    """
     base = suit_luminance(mask)
     plane, rim = base + off, base + rim_off
     SHADOW_UNDER = base + OFF_SHADOW_UNDER
     f = _field(mask)
-    if detail is not None:
-        # the same painted surface as the plate, so the shoulder is the same material and not a smooth dome
-        plane = plane + detail
-    d, dn, lit, rel = f["d"], f["dn"], f["lit"], f["rel"]
+    d, rel = f["d"], f["rel"]
     lum = np.full(mask.shape, plane)
-    if crest:
-        lum = np.where((dn > 0.40) & (dn < 0.56) & (rel < 0.45), plane + 34.0, lum)
-    lum = np.where((dn > 0.06) & (dn < 0.16) & (rel < 0.35), plane + 18.0, lum)
-    lum = np.where((d >= 0.9) & (d < 2.4) & (rel < 0.55), rim, lum)          # crisp rim on the upper edge
-    lum = np.where((d >= 0.9) & (d < 2.2) & (rel >= 0.55), SHADOW_UNDER, lum)  # dark along the lower edge
+    if detail is not None:
+        lum = lum + detail
+        if top_hold is not None:
+            lum = np.where(rel < 0.18, np.minimum(lum, base + off + top_hold), lum)
+    lum = np.where((d >= 0.9) & (d < 2.3) & (rel < 0.62), rim, lum)          # one crisp rim, outer/upper edge
+    lum = np.where((d >= 0.9) & (d < 2.2) & (rel >= 0.62), SHADOW_UNDER, lum)  # dark along the lower edge
     if under_shadow:
-        lum = np.where(rel > 0.80, SHADOW_UNDER, lum)
+        lum = np.where(rel > 0.78, SHADOW_UNDER, lum)
     out = np.zeros(mask.shape + (4,), np.float64)
     out[..., 0] = lum
     out[..., 1] = lum
@@ -312,26 +318,28 @@ def lame_paint(mask, off, rim_off=56.0, crest=False, under_shadow=False, detail=
 
 
 def pauldron(centre, scale=1.0, side="near", detail_for=None):
-    """Two curved plates with a visible edge between them, a crisp rim on each, four forged spikes.
+    """Two curved plates that overlap, with a hard dark edge where the upper sits over the lower.
 
-    In a side view a pauldron reads as a crescent that starts behind the shoulder, crosses the top and ends in front of it.
-    The lower plate is a second, smaller crescent tucked under the first and painted darker, with its own rim, so the
-    shoulder reads as two plates with an edge between them rather than as one smooth ball.
+    In a side view a pauldron reads as a crescent that starts behind the shoulder, crosses the top and ends in front of
+    it. The lower plate is a second, smaller crescent tucked under the first and painted darker, with its own rim, so the
+    shoulder reads as two plates with an edge between them. No bands, no rings: the only lines on it are its own rim and
+    the edge where the upper plate goes over the lower.
     """
     layer = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
     cx, cy = centre
     a0, a1 = (150.0, 392.0) if side == "near" else (152.0, 388.0)
-    upper = poly_mask(crescent((cx, cy), 52 * scale, 20 * scale, a0, a1))
-    lower = poly_mask(crescent((cx, cy + 16 * scale), 45 * scale, 25 * scale, a0 + 6, a1 - 6))
+    upper = poly_mask(crescent((cx, cy), 52 * scale, 24 * scale, a0, a1))
+    lower = poly_mask(crescent((cx, cy + 20 * scale), 46 * scale, 26 * scale, a0 + 10, a1 - 10))
     d_lower = detail_for(lower) if detail_for else None
     d_upper = detail_for(upper) if detail_for else None
-    layer.alpha_composite(lame_paint(lower, OFF_PAULDRON_LOWER, rim_off=40.0, under_shadow=True, detail=d_lower))
-    # the edge between the plates: a dark line along the upper plate's lower boundary, so the two read as two
-    edge = upper & ~np.roll(upper, 3, axis=0)
-    layer.alpha_composite(lame_paint(upper, OFF_PAULDRON_UPPER, rim_off=52.0, crest=True, detail=d_upper))
-    dark = np.zeros((CANVAS, CANVAS, 4), np.uint8)
-    dark[edge] = (16, 16, 16, 255)
-    layer.alpha_composite(Image.fromarray(dark, "RGBA"))
+    layer.alpha_composite(lame_paint(lower, OFF_PAULDRON_LOWER, rim_off=34.0, under_shadow=True, detail=d_lower,
+                                     top_hold=6.0))
+    layer.alpha_composite(lame_paint(upper, OFF_PAULDRON_UPPER, rim_off=40.0, detail=d_upper, top_hold=4.0))
+    # the hard edge: the upper plate's own lower boundary, three pixels of near-black where it sits over the lower one
+    edge = upper & ~np.roll(upper, 4, axis=0)
+    dark = np.zeros((CANVAS, CANVAS, 4), np.float64)
+    dark[edge] = (12, 12, 14, 255)
+    layer.alpha_composite(Image.fromarray(np.clip(dark, 0, 255).astype(np.uint8), "RGBA"))
     sp = spike_mask((CANVAS, CANVAS), (cx - 30 * scale, cy - 6 * scale),
                     [188, 202, 216, 230], [78 * scale, 86 * scale, 82 * scale, 70 * scale], 15 * scale)
     sbase = suit_luminance(sp)
@@ -445,10 +453,15 @@ def compose(painted=None, blur=0.6):
     img = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
     stats = {}
 
-    # The pauldron keeps our own plates and rims and takes no painted transfer: with the transfer on it as well the
-    # brightest row of the whole piece moved back to its top edge (0.055 of its height, BRIGHT-MARK-ON-RIM), because the
-    # shoulder is the topmost thing on the piece and the transfer brightened it. Recorded rather than tuned away.
+    # The shoulder takes the transferred surface too, at a lower gain, with its top band clamped by lame_paint's top_hold
+    # so the brightest mass stays on the chest: the shoulder is the topmost thing on the piece, and without the clamp the
+    # transfer put the brightest row back at the top of the piece.
     detail_for = None
+    if painted:
+        def detail_for(mk):
+            hp, _ = painted_detail(mk, rows, painted["path"], painted["box"], sigma=painted["sigma"],
+                                   gain=painted["gain"])
+            return (0.2126 * hp[..., 0] + 0.7152 * hp[..., 1] + 0.0722 * hp[..., 2])
     img.alpha_composite(pauldron(FAR_SHOULDER, scale=0.66, side="far", detail_for=detail_for))
 
     plate = poly_mask(plate_outline(rows))
