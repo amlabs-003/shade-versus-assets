@@ -1,0 +1,104 @@
+{
+ "schema": "nero.armour_draw_record/v1",
+ "family": "shadow_hunter",
+ "slot": "cuirass",
+ "tier": 1,
+ "draw": "02",
+ "drawn_at": "2026-12-12T02:41:00+02:00",
+ "route": "Muse web (muse.ai), main chat thread efda4daa-95cd-4232-a3d7-d6f5b0bdfb6c, config-h, no attachment carried",
+ "authority": "user said continue; one draw approved, a third was not",
+ "prompt": {
+  "file": "NERO/prompts/armor_components/shadow_hunter/cuirass_t1.txt",
+  "sent_as": "view first and repeated last, value separation second, the component prompt as it stands, then the five corrections from draw 01",
+  "chars_sent": 9969,
+  "corrections_carried": [
+   "strict side view facing right",
+   "no fracture lines at tier 1",
+   "solid cut faces at armhole and neck",
+   "four spikes and four lames, both pauldrons in frame",
+   "faint red rim only, no violet rim"
+  ]
+ },
+ "delivered_file": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw02.png",
+ "delivered_bytes": 489915,
+ "delivered_px": [
+  1024,
+  1024
+ ],
+ "muse_reported": {
+  "fixed": [
+   "no fracture lines",
+   "red rim only, no violet",
+   "both pauldrons in frame"
+  ],
+  "still_failing": [
+   "view is three-quarter front again",
+   "armhole still a hollow black cavity, neck cloth inside an empty collar",
+   "each pauldron still 3 spikes and cap plus 3 lames"
+  ],
+  "regressed": "value separation: near-black plate with no bright reading edge down the middle, scarf reduced to a thin strip, lower bands heavy for tier 1"
+ },
+ "balance": {
+  "instrument": "the account's own usage panel, muse.ai Settings > General > Usage",
+  "before": {
+   "at": "2026-12-12T02:40:00+02:00",
+   "free_weekly_pct_used": 100,
+   "additional_pct_used": 7,
+   "additional_left": "1.8B"
+  },
+  "after": {
+   "at": "2026-12-12T02:42:00+02:00",
+   "free_weekly_pct_used": 100,
+   "additional_pct_used": 8,
+   "additional_left": "1.8B"
+  },
+  "delta_percent": "+1 percentage point across draw 01 and draw 02 together; draw 01 alone showed no change",
+  "per_draw_bound": "one image costs between about 0.25 and 1 percentage point of the additional pool, which is about 5M to 19M tokens on a pool of 1.93B; the panel cannot resolve finer than a point",
+  "free_weekly": "unmoved at 100 per cent, so both draws came out of the additional pool"
+ },
+ "fit": {
+  "tool": "prep_armor_component.py",
+  "raw": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw02.png",
+  "placed_file": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png",
+  "as_drawn_subject_box_px": [
+   24,
+   84,
+   1016,
+   949
+  ],
+  "long_axis_unit": [
+   0.1991,
+   -0.98
+  ],
+  "rig_rule": "no bone span: placed as drawn, no rotation, scaled to the rig's torso width (the shoulder yoke, 54.0 px) and centred on the chest",
+  "torso_yoke_px": 54.0,
+  "scale": 0.05438,
+  "rotation_deg": 0.0,
+  "placed_box_px": [
+   486,
+   276,
+   538,
+   323
+  ],
+  "touches_edge": false,
+  "matte_rim_px": 2532
+ },
+ "instrument_read": {
+  "instrument": "sprite_read.py, figure at 171 px, scale 0.1900 of the 1024 canvas",
+  "reproduced_known_answer": "yes: the ten delivered pieces came back at their recorded numbers again",
+  "cuirass_value_delta_at_171": 27.1,
+  "cuirass_own_ink_px_at_171": 65,
+  "cuirass_beyond_bright_row": 0,
+  "cuirass_rim_ratio": 1.417,
+  "cuirass_flag": "BRIGHT-MARK-ON-RIM",
+  "flag_meaning": "the brightest mark on the placed piece sits on its rim, the same defect the boots and the shin carry"
+ },
+ "verdict": "FAILS",
+ "fails_because": [
+  "view: three-quarter front again, with the prompt carrying the side view first and repeated last. Two draws, two three-quarter results",
+  "construction: the armhole is still a hollow black cavity and the neck is cloth inside an empty collar, not flat solid cut faces",
+  "pauldron: still 3 spikes and cap plus 3 lames per side where the identity asks 4 and 4",
+  "value separation: worse than draw 01. Near-black plate with no bright reading edge, scarf a thin strip, and at 171 px the piece is a 52 x 47 px patch on the chest that does not read as armour"
+ ],
+ "not_retried": "the view failed twice, so no third draw was made. The prompt route has not controlled the camera in two attempts and the next step is a different approach, not another draw"
+}

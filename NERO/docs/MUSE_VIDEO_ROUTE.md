@@ -211,3 +211,24 @@ provider-side usage export that Muse does not expose.
 
 Record for the draw itself: `NERO/manifests/cuirass_t1_draw01_2026-12-11.json`, verdict on the piece in
 `NERO/docs/REDRAW_LIST_shadow_hunter_t1.md`.
+
+## Two image draws: the first bracket on what one costs
+
+Draw 01 on 2026-12-11 21:41 and draw 02 on 2026-12-12 02:41, both from the additional-token pool, with the usage panel
+read before and after each.
+
+| | free weekly | additional tokens |
+| --- | --- | --- |
+| before draw 01 | 100% used | 7% used, 1.8B left |
+| after draw 01 | 100% used | 7% used, 1.8B left |
+| before draw 02 | 100% used | 7% used, 1.8B left |
+| after draw 02 | 100% used | 8% used, 1.8B left |
+
+The free weekly never moved, so both draws came out of the additional pool. One draw stayed inside a single displayed
+point; two draws crossed one. That brackets the cost instead of leaving it open: one image costs somewhere between a
+quarter and one percentage point of the pool, about 5M to 19M tokens on a pool of 1.93B, and the panel cannot resolve
+finer than a whole point. The printed balance rounds to 0.1B, so it cannot narrow this further.
+
+This is the first per-draw figure in the record, and it is a bracket rather than a number because that is the finest the
+account reports. Records: `NERO/manifests/cuirass_t1_draw01_2026-12-11.json` and
+`NERO/manifests/cuirass_t1_draw02_2026-12-12.json`.

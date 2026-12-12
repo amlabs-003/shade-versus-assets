@@ -2684,17 +2684,18 @@
    "tier": 1,
    "prompt": "NERO/prompts/armor_components/shadow_hunter/cuirass_t1.txt",
    "raws": [
-    "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw01.png"
+    "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw01.png",
+    "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw02.png"
    ],
    "component": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png",
    "fit": {
     "rotation_deg": 0.0,
-    "scale": 0.06095,
+    "scale": 0.05438,
     "placed_box_px": [
-     485,
-     272,
+     486,
+     276,
      538,
-     328
+     323
     ],
     "pieces_in_draw": 1,
     "touches_edge": false
