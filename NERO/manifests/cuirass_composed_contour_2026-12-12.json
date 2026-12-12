@@ -1,0 +1,100 @@
+{
+ "schema": "nero.cuirass_composed/v2",
+ "date": "2026-12-12",
+ "slot": "cuirass",
+ "family": "shadow_hunter",
+ "tier": 1,
+ "pass": 2,
+ "previous_pass": "NERO/manifests/cuirass_composed_2026-12-12.json (pass 1: composition from typed polygons, judged foreign)",
+ "why": "main's ruling: the geometry was wrong as well as the surface. Cut the plate to the chest and abdomen contour from the body mask, flare it at the hip, two large curved pauldrons instead of four thin lames, spikes with mass; then kill the noise, use two or three large planes, one broad highlight, a thin lit rim on the light side only, and match the value ladder by sampling the placed pieces' own histograms",
+ "what_changed": {
+  "shape": "the outline is now READ from NERO/base/body/nero_body_base_side_v01.png row by row (extents smoothed over five rows): back edge 4 px off the suit's back contour, front edge 3 px inside its front contour, hip flare up to 9 px below the waist, hem dipping at the front, neckline and armhole cut from the same contour",
+  "shoulder": "two large curved plates per shoulder (a crescent over the shoulder plus one lame tucked under it) and four forged spikes, 15 px at the base tapering, on each shoulder",
+  "surface": "no noise at all; three large planes on the plate, two per pauldron plate; the highlight is read from the distance field so it follows the form instead of being a shape dropped on it; one thin lit rim on the lit side; scuffs at the corners; creases drawn as hard boundaries",
+  "value": "the piece's luminance histogram is matched to the average of thigh_near's and boot_near's, sampled over their own masks"
+ },
+ "measure": {
+  "instrument": "sprite_read/v1 at 171 px (scale 0.19 of the 1024 canvas)",
+  "known_answer_reproduction": "re-run over all eleven placed components, it reproduced all ten rows of NERO/manifests/sprite_read_shadow_hunter_t1_2026-12-11.json field for field including the six flags",
+  "candidate_row": {
+   "box_px": [
+    412,
+    189,
+    588,
+    463
+   ],
+   "height_px": 275,
+   "value_delta_at_sprite": 18.0,
+   "brightest_row_rel_y": 0.237,
+   "rim_ratio": 0.888,
+   "piece_ink_at_sprite_px": 1048,
+   "beyond_body_at_sprite_px": 252,
+   "flag": ""
+  },
+  "candidate_at_sprite_px": {
+   "width": 33.6,
+   "height": 52.2
+  },
+  "bright_mark_flag": "CLEARED: brightest row moved from 0.124 to 0.237 of the piece's own height, so the lit top lame is no longer the brightest mass on the piece",
+  "structure": {
+   "instrument": "inline structural read (no separate tool), threshold 73.6 = thigh_near's own p90, roughness = mean absolute Laplacian of luminance inside the mask",
+   "note": "the bright share and the dark share are set by the histogram match and so cannot fail on this piece; they are printed for completeness and are NOT counted among what passed",
+   "rows": {
+    "thigh_near": {
+     "name": "thigh_near",
+     "bright_share": 10.0,
+     "bright_near_edge_share": 4.0,
+     "dark_share": 50.0,
+     "roughness": 13.59
+    },
+    "boot_near": {
+     "name": "boot_near",
+     "bright_share": 9.7,
+     "bright_near_edge_share": 19.0,
+     "dark_share": 31.6,
+     "roughness": 18.91
+    },
+    "upper_arm_near": {
+     "name": "upper_arm_near",
+     "bright_share": 9.1,
+     "bright_near_edge_share": 5.6,
+     "dark_share": 52.2,
+     "roughness": 16.61
+    },
+    "cuirass (composed)": {
+     "name": "cuirass (composed)",
+     "bright_share": 9.8,
+     "bright_near_edge_share": 1.8,
+     "dark_share": 42.3,
+     "roughness": 6.36
+    }
+   }
+  }
+ },
+ "verdict": "FOREIGN, still. The shape is fixed: the plate follows the chest, the waist and the hip flare, the shoulder is one curved plate instead of a stack of bands, and the four spikes are visible as spikes at 171 px. The surface is not fixed. At 171 px it is the palest, flattest thing on the figure: its bright ten percent is one contiguous pale mass rather than small accents, and its local detail is less than half the placed pieces'.",
+ "the_number_that_says_why": {
+  "roughness": {
+   "thigh_near": 13.59,
+   "boot_near": 18.91,
+   "upper_arm_near": 16.61,
+   "cuirass (composed)": 6.36
+  },
+  "reading": "6.4 against 13.6-18.9: the composed piece carries less than half the local detail of the placed pieces. The value distribution matches (bright share 9.8% against 9.1-10.0%, dark share 42.3% against 31.6-52.2%) and it still reads foreign, because the family's darkness comes from detail as much as from value"
+ },
+ "what_is_left_if_anyone_wants_it": "painted detail rather than noise: rivets, seams, plate lines, wear at the corners, which is what would raise the roughness without bringing back the concrete read. Not done: main's instruction was to stop if it still looked foreign after this pass, and it does",
+ "placed_slot_untouched": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png is byte-identical to commit 22d0731e (sha1 c24fa062d9d9). Nothing was re-placed.",
+ "cost": {
+  "image_tokens": 0,
+  "draws": 0
+ },
+ "artefacts": {
+  "component": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png",
+  "record": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.composed.json",
+  "tool": "NERO/tools/compose_cuirass.py",
+  "comparison_tool": "NERO/tools/compare_pieces.py",
+  "sheets": [
+   "/downloads/cuirass_family_900.png",
+   "/downloads/cuirass_family_171.png"
+  ]
+ }
+}

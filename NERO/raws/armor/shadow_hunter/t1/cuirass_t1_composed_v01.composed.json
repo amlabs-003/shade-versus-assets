@@ -1,26 +1,47 @@
 {
- "schema": "nero.armour_component_composed/v1",
+ "schema": "nero.armour_component_composed/v2",
  "slot": "cuirass",
  "family": "shadow_hunter",
  "tier": 1,
- "composed_at": "2026-12-12T03:44:00+02:00",
- "why": "six generator draws and one crop failed on the camera; the piece is composed instead, at no image cost",
- "source": {
-  "torso silhouette": "NERO/base/body/nero_body_base_side_v01.png, per-row extents from y=248 to y=452, back edge 3 px off the suit",
-  "rig": "NERO/manifests/rig_manifest.json, clavicle_near (540,258) and clavicle_far (486,258) for the pauldrons, chest (512,300) and pelvis (512,480) for the plate's span",
-  "value ladder": "measured off the placed pieces: suit median 22, plates 34-43, bright edges 72-75, speculars 177-246",
-  "palette": "neutral plate greys with the red rim the body itself carries on its back edge"
+ "composed_at": "2026-12-12T03:52:00+02:00",
+ "why": "six generator draws and one crop failed on the camera; the piece is composed from the rig's own body contour instead, at no image cost",
+ "not_a_draw": "nothing here came from an image generator; this record must never be filed as a draw",
+ "not_placed": "this file is a candidate in raws. The placed slot NERO/armor/shadow_hunter/t1/components/cuirass_v01.png was not touched and still holds the crop from commit 22d0731e",
+ "shape": {
+  "outline": "read row by row from NERO/base/body/nero_body_base_side_v01.png, y=254..462, extents smoothed over five rows; back edge 4 px off the suit's back contour, front edge 3 px inside its front contour, hip flare up to 9 px below the waist, hem dips at the front",
+  "shoulder": "two large curved plates (a crescent over the shoulder plus one lame under it) and four forged spikes, 15 px at the base tapering, on each shoulder",
+  "collar": "a band read off the neck contour, y=208..254"
+ },
+ "surface": {
+  "planes": "three large planes on the plate (lit chest, darker waist, hip below the flare), two on each pauldron plate, one broad highlight per plate, one thin lit rim on the light side only, scuffs at the corners",
+  "noise": "none: the earlier versions' noise is what read as concrete",
+  "value_ladder": "matched, not guessed: the piece's luminance histogram is put on the average of thigh_near's and boot_near's, sampled over their own masks (1:5.3, 5:13.8, 10:19.3, 25:27.6, 50:38.3, 75:52.4, 90:73.3, 95:93.2, 99:167.5)",
+  "measured_after_matching": {
+   "percentiles": {
+    "1": 5.2,
+    "5": 13.2,
+    "10": 19.2,
+    "25": 27.2,
+    "50": 38.2,
+    "75": 52.2,
+    "90": 73.2,
+    "95": 93.2,
+    "99": 167.2
+   },
+   "mean": 44.6,
+   "ink_px": 25549
+  }
  },
  "contains": [
-  "back plate",
-  "upper chest plate with a raised central ridge",
-  "lower band overlapping it",
+  "back-and-chest plate following the body contour, with hip flare",
   "raised collar",
-  "near pauldron: cap, 4 lames with shadow gaps, 4 spikes",
-  "far pauldron behind the plate, 4 lames and 4 spikes"
+  "near pauldron: two curved plates and four spikes",
+  "far pauldron: two curved plates and four spikes, behind the plate"
  ],
- "surface": "each plate painted, not filled: broad highlight held off the boundary, occlusion line at the boundary, one narrow lit rim, noise and scuff strokes; every contour wobbled 1.2-1.8 px",
- "not_a_draw": "nothing here came from an image generator; this record must never be filed as a draw",
- "out": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png",
- "not_placed": "this file sits in raws as a candidate. The placed slot NERO/armor/shadow_hunter/t1/components/cuirass_v01.png still holds the crop from commit 22d0731e and was not touched: nothing was re-placed, and the composed piece is offered for a decision, not installed"
+ "source": {
+  "rig": "NERO/manifests/rig_manifest.json: clavicle_near (540,258), clavicle_far (486,258), chest (512,300)",
+  "body": "NERO/base/body/nero_body_base_side_v01.png",
+  "palette": "the placed pieces' own value ladder, plus the red rim the body carries on its back edge"
+ },
+ "out": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png"
 }
