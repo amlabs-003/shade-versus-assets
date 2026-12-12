@@ -1,47 +1,66 @@
 {
- "schema": "nero.armour_component_composed/v2",
+ "schema": "nero.armour_component_composed/v3",
  "slot": "cuirass",
  "family": "shadow_hunter",
  "tier": 1,
- "composed_at": "2026-12-12T03:52:00+02:00",
- "why": "six generator draws and one crop failed on the camera; the piece is composed from the rig's own body contour instead, at no image cost",
- "not_a_draw": "nothing here came from an image generator; this record must never be filed as a draw",
- "not_placed": "this file is a candidate in raws. The placed slot NERO/armor/shadow_hunter/t1/components/cuirass_v01.png was not touched and still holds the crop from commit 22d0731e",
- "shape": {
-  "outline": "read row by row from NERO/base/body/nero_body_base_side_v01.png, y=254..462, extents smoothed over five rows; back edge 4 px off the suit's back contour, front edge 3 px inside its front contour, hip flare up to 9 px below the waist, hem dips at the front",
-  "shoulder": "two large curved plates (a crescent over the shoulder plus one lame under it) and four forged spikes, 15 px at the base tapering, on each shoulder",
-  "collar": "a band read off the neck contour, y=208..254"
- },
- "surface": {
-  "planes": "three large planes on the plate (lit chest, darker waist, hip below the flare), two on each pauldron plate, one broad highlight per plate, one thin lit rim on the light side only, scuffs at the corners",
-  "noise": "none: the earlier versions' noise is what read as concrete",
-  "value_ladder": "matched, not guessed: the piece's luminance histogram is put on the average of thigh_near's and boot_near's, sampled over their own masks (1:5.3, 5:13.8, 10:19.3, 25:27.6, 50:38.3, 75:52.4, 90:73.3, 95:93.2, 99:167.5)",
-  "measured_after_matching": {
-   "percentiles": {
-    "1": 5.2,
-    "5": 13.2,
-    "10": 19.2,
-    "25": 27.2,
-    "50": 38.2,
-    "75": 52.2,
-    "90": 73.2,
-    "95": 93.2,
-    "99": 167.2
-   },
-   "mean": 44.6,
-   "ink_px": 25549
-  }
- },
- "contains": [
-  "back-and-chest plate following the body contour, with hip flare",
-  "raised collar",
-  "near pauldron: two curved plates and four spikes",
-  "far pauldron: two curved plates and four spikes, behind the plate"
+ "pass": 3,
+ "composed_at": "2026-12-12T04:02:00+02:00",
+ "previous_passes": [
+  "NERO/manifests/cuirass_composed_2026-12-12.json",
+  "NERO/manifests/cuirass_composed_contour_2026-12-12.json"
  ],
- "source": {
-  "rig": "NERO/manifests/rig_manifest.json: clavicle_near (540,258), clavicle_far (486,258), chest (512,300)",
-  "body": "NERO/base/body/nero_body_base_side_v01.png",
-  "palette": "the placed pieces' own value ladder, plus the red rim the body carries on its back edge"
+ "not_a_draw": "nothing here came from an image generator; this record must never be filed as a draw",
+ "not_placed": "a candidate in raws; NERO/armor/shadow_hunter/t1/components/cuirass_v01.png was not touched",
+ "rule_applied": "dark is the default, light is the exception: at least 70% of the pixels inside the mask in the 22-34 band, no contiguous pale region larger than about 40 px at canvas scale, light only in the lit edge, the rivet catches, the wear marks and the pauldron crest",
+ "planes_relative_to_suit_under_the_piece": {
+  "chest": -2.0,
+  "waist": -7.0,
+  "hip": -1.0,
+  "pauldron_upper": -1.0,
+  "pauldron_lower": -6.0,
+  "collar": -3.0,
+  "crease": -17.0,
+  "crease_catch": 20.0,
+  "rim": 54.0,
+  "rim_inner": 8.0,
+  "rivet_dark": -18.0,
+  "rivet_catch": 54.0,
+  "wear": 26.0,
+  "shadow_under": -18.0
+ },
+ "suit_median_under_piece": 30.2,
+ "planes_absolute": [
+  28.2,
+  23.2,
+  29.2
+ ],
+ "detail": {
+  "rivets": 8,
+  "seams": 2,
+  "hem_lines": 1,
+  "rivet_spacing_px": 52,
+  "rivet_spacing_at_171": 9.9,
+  "rule": "every line is a dark line with a thin light catch on one side, never a bright line"
+ },
+ "shape": {
+  "outline": "read row by row from the body mask, back edge 4 px off the suit's back contour, front edge 3 px inside its front contour, hip flare up to 9 px, hem dipping at the front",
+  "shoulder": "two curved plates per shoulder with a dark edge between them, crisp rim on each, the lower plate dark underneath, and four forged spikes 15 px at the base",
+  "collar": "a band read off the neck contour"
+ },
+ "measured_after_painting": {
+  "percentiles": {
+   "1": 2.1,
+   "5": 11.0,
+   "10": 12.2,
+   "25": 23.2,
+   "50": 28.2,
+   "75": 29.2,
+   "90": 50.2,
+   "95": 65.2,
+   "99": 83.2
+  },
+  "mean": 29.6,
+  "ink_px": 25566
  },
  "out": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png"
 }

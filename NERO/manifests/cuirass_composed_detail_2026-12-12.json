@@ -1,0 +1,169 @@
+{
+ "schema": "nero.cuirass_composed/v3",
+ "date": "2026-12-12",
+ "pass": 3,
+ "slot": "cuirass",
+ "family": "shadow_hunter",
+ "tier": 1,
+ "previous_passes": [
+  "NERO/manifests/cuirass_composed_2026-12-12.json",
+  "NERO/manifests/cuirass_composed_contour_2026-12-12.json"
+ ],
+ "why": "main's ruling after pass two: dark is the default and light the exception, the pauldron must read as plate not as a ball, and the piece needs real detail (rivets, seams, a waist line, a hem line, wear) because that is what raises roughness honestly",
+ "what_changed": {
+  "value": "the plate's planes were pulled into the 22-34 band (28/23/29 absolute), the histogram match was removed, and every light mark is now a line, a rivet catch or a wear stroke rather than a panel",
+  "pauldron": "two curved plates with a dark edge drawn between them, a crisp rim on each, and the lower plate dark underneath so it separates from the arm",
+  "detail": "8 rivets along the back edge, the hem and the second seam (r=8 px at canvas scale), two seams following the back edge at 14 and 30 px inside it, a hem line 6 px above the bottom edge, a plate line at the waist and one at the hip, wear strokes at the two top corners and the hip flare. Every line is a dark line with a thin light catch on one side",
+  "value_plan": "the planes are now expressed as offsets from the suit's median luminance under the piece, not as absolute numbers, because the suit under this plate is 30.2 while it is about 17 under the thigh"
+ },
+ "measure": {
+  "instrument_sprite_read": {
+   "name": "sprite_read/v1 at 171 px (scale 0.19)",
+   "known_answer_reproduction": "re-run over all eleven placed components it reproduced all ten rows of NERO/manifests/sprite_read_shadow_hunter_t1_2026-12-11.json field for field, six flags included",
+   "candidate": {
+    "box_px": [
+     412,
+     189,
+     588,
+     463
+    ],
+    "height_px": 275,
+    "value_delta_at_sprite": 4.5,
+    "brightest_row_rel_y": 0.15,
+    "rim_ratio": 1.035,
+    "piece_ink_at_sprite_px": 1048,
+    "beyond_body_at_sprite_px": 252,
+    "flag": "BRIGHT-MARK-ON-RIM"
+   },
+   "at_sprite_px": {
+    "width": 33.6,
+    "height": 52.2
+   }
+  },
+  "instrument_structure": {
+   "name": "piece_structure_read/v1, dark band 22-34, pale at 55, 8-connected",
+   "known_answer_reproduction": "--self-test: a flat disc at 30 scores dark_share 1.000 with no pale region; the same disc with a pale half scores one pale region of extent 401 px. Both pass, so the instrument separates a dark piece from a pale one before it is used on real rows",
+   "rows": [
+    {
+     "piece": "thigh_near_v01.png",
+     "ink_px": 14405,
+     "median": 34.3,
+     "p90": 73.6,
+     "dark_share": 0.285,
+     "pale_share": 0.1967,
+     "largest_pale_px2": 2234,
+     "largest_pale_extent_px": 133,
+     "roughness": 13.59
+    },
+    {
+     "piece": "boot_near_v01.png",
+     "ink_px": 14800,
+     "median": 42.2,
+     "p90": 72.9,
+     "dark_share": 0.223,
+     "pale_share": 0.2542,
+     "largest_pale_px2": 942,
+     "largest_pale_extent_px": 57,
+     "roughness": 18.91
+    },
+    {
+     "piece": "upper_arm_near_v01.png",
+     "ink_px": 5142,
+     "median": 33.3,
+     "p90": 70.8,
+     "dark_share": 0.296,
+     "pale_share": 0.1813,
+     "largest_pale_px2": 271,
+     "largest_pale_extent_px": 33,
+     "roughness": 16.61
+    },
+    {
+     "piece": "cuirass_t1_composed_v01.png",
+     "ink_px": 25566,
+     "median": 28.2,
+     "p90": 50.2,
+     "dark_share": 0.589,
+     "pale_share": 0.0834,
+     "largest_pale_px2": 868,
+     "largest_pale_extent_px": 248,
+     "roughness": 6.57
+    }
+   ]
+  },
+  "targets_set_by_main": {
+   "dark_share_22_34": 0.7,
+   "largest_contiguous_pale_px": 40
+  },
+  "targets_result": {
+   "dark_share_22_34": 0.589,
+   "largest_contiguous_pale": {
+    "area_px2": 868,
+    "extent_px": 248,
+    "what_it_is": "the continuous lit rim along the back edge and shoulder. A lit edge that runs the length of a plate is one connected pale region by construction, so a 40 px extent limit and 'light goes into the lit edge' cannot both hold; by area it is 868 px2, under a 40x40 field (1600 px2)"
+   }
+  },
+  "trade_off_measured": {
+   "what": "raising the planes lifts the separation from the suit and drops the share inside the band, because the band is only 12 luminance wide",
+   "rows": [
+    {
+     "plane_bump": 0,
+     "dark_share": 0.597,
+     "value_delta_at_sprite": 4.2
+    },
+    {
+     "plane_bump": 2,
+     "dark_share": 0.591,
+     "value_delta_at_sprite": 5.2
+    },
+    {
+     "plane_bump": 4,
+     "dark_share": 0.583,
+     "value_delta_at_sprite": 6.2
+    },
+    {
+     "plane_bump": 6,
+     "dark_share": 0.204,
+     "value_delta_at_sprite": 7.2
+    },
+    {
+     "plane_bump": 8,
+     "dark_share": 0.194,
+     "value_delta_at_sprite": 8.2
+    },
+    {
+     "suit_relative_+8..+14": {
+      "dark_share": 0.058,
+      "value_delta_at_sprite": 13.7,
+      "note": "the only build that reached the placed pieces' separation band (10.8-30.0), and it made the piece the palest thing on the figure again"
+     }
+    }
+   ],
+   "reading": "the placed pieces themselves are NOT 70% inside 22-34: thigh_near 28.5%, upper_arm_near 29.6%, boot_near 22.3%. Their separation from the suit is what puts them in the family (10.8-30.0), and that needs planes above the band. This build follows main's ruling; the numbers say the rule and the family disagree"
+  },
+  "rivets_at_ship_size": {
+   "canvas_r_px": 8,
+   "at_171_px": 1.5,
+   "reading": "they survive as faint marks, not as studs. A stud that reads at 171 px needs about 15 px at canvas scale, which is a bump on a piece 52 px tall at ship size"
+  }
+ },
+ "verdict": "NOT THE PALEST ANY MORE, STILL THE FLATTEST. At 171 px the piece now sits in the family's value range and reads as a dark chest piece with a riveted seam down the side; it is no longer a pale patch. It is still the flattest thing in the set: roughness 6.57 against 13.59, 18.91 and 16.61 on thigh_near, boot_near and upper_arm_near, and its bright tenth is a rim rather than the scattered accents the painted pieces carry. The pauldron reads as a shoulder pad rather than as two plates at ship size.",
+ "what_this_means": "the deterministic route has reached its ceiling. Its surface is built from fields and lines, and the family's surface is painted: the last stretch of detail is hand work, not a parameter. A different route for this slot is the honest next step, not a fourth pass",
+ "placed_slot_untouched": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png byte-identical to 22d0731e (sha1 c24fa062d9d9)",
+ "cost": {
+  "image_tokens": 0,
+  "draws": 0
+ },
+ "artefacts": {
+  "component": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.png",
+  "record": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_composed_v01.composed.json",
+  "tools": [
+   "NERO/tools/compose_cuirass.py",
+   "NERO/tools/piece_structure_read.py",
+   "NERO/tools/compare_pieces.py"
+  ],
+  "sheets": [
+   "/downloads/cuirass_family_900.png",
+   "/downloads/cuirass_family_171.png"
+  ]
+ }
+}
