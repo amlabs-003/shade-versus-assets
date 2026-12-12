@@ -197,13 +197,33 @@ rig = {
         "identity_anchors": [
             "spiky black hair with a violet edge light",
             "face held in shadow under the fringe, no readable facial features",
-            "layered matte black plate with thin gold fracture lines",
+            "layered matte black plate with a cool grey crease at every panel join",
             "red rim light on the near side, violet rim light on the far side",
             "ragged waist wrap and torn skirt of cloth strips",
             "spiked pauldron on the character's right shoulder",
             "spiked shin and boot plates",
             "long straight blade with a red glowing edge, held in the right hand",
         ],
+        # THE TIERS ARE TOLD APART BY GOLD, AND TIER 1 CARRIES NONE. Main's ruling, 2026-12-12: a gold fracture line was
+        # flagged as a defect on an earlier tier-1 piece, and the identity anchor above was still asking every prompt that
+        # read it for one. So gold is not a colour that appears everywhere: it is the marker that separates tier 2 and
+        # tier 3 from tier 1, and tier 1's own line treatment is a cool grey crease at the panel joins.
+        "identity_anchors_by_tier": {
+            "1": ["layered matte black plate with a cool grey crease at every panel join",
+                  "no gold anywhere on the armour"],
+            "2": ["layered matte black plate with a cool grey crease at every panel join",
+                  "a thin gold fracture line tracing the plate edges: the tier marker that separates tier 2 from tier 1"],
+            "3": ["layered matte black plate with a cool grey crease at every panel join",
+                  "a thin gold fracture line tracing the plate edges, denser than tier 2: the tier marker that separates "
+                  "tier 3 from tier 2"],
+        },
+        "tier_rule": "tier 1 carries no gold anywhere; gold appears at tier 2 and grows denser at tier 3, so the tiers read "
+                     "as a progression instead of sharing one palette",
+        "design_authority": "THIS ANCHOR LIST IS A DESIGN AUTHORITY AND A LANE MAY NOT EDIT IT ON ITS OWN. The tier rule "
+                            "above was set by the user's ruling through main on 2026-12-12; a lane that needs an anchor "
+                            "changed asks, and the reason and the ruling are recorded here beside the change. It is "
+                            "recorded because the last defect came from exactly this: a prompt generator faithfully asking "
+                            "for a line the anchors still carried.",
         "reference_crop_note": "the reference is a full-body front view on a flat dark backdrop; proportions and silhouette are read from it, exact pixel pivots are derived from the canonical proportions below",
     },
     "canvas": D.CANVAS,
