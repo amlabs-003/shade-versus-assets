@@ -1,0 +1,141 @@
+{
+ "schema": "nero.armour_scale_rule_measurement/v1",
+ "made_at": "2026-12-12T03:33:00+02:00",
+ "decision": "user keeps the four spikes and fixes the rule: the plate is measured without its spikes, the ornaments are placed relative to the body",
+ "rule_change": "a slot with no bone span is scaled by the piece's own body width, not by its full silhouette. The body box is the mask's thick core grown back to the surface (BODY_CORE_FRACTION 0.5 of the maximum distance to the background), so spike fans, banners and tassels are excluded from the scale; the body is centred on the anchor and the ornament then protrudes past it",
+ "why": "the Shadow Hunter cuirass silhouette is 373 px wide and its plate is about 150 px of that; scaled by the silhouette to the 54 px shoulder yoke the plate came out about 20 px wide on the 900 px figure and could not read at 171 px, whatever the draw",
+ "regression_check": {
+  "piece": "thigh_near",
+  "bone_span_slot": true,
+  "result": "fit record identical to the committed one, so the change touches no bone-span piece",
+  "scale_new": 0.1884,
+  "scale_old": 0.1884,
+  "box_new": [
+   486,
+   483,
+   571,
+   697
+  ],
+  "box_old": [
+   486,
+   483,
+   571,
+   697
+  ]
+ },
+ "cuirass_re_measured": {
+  "scale": 0.0675,
+  "body_box_px": [
+   113,
+   112,
+   912,
+   925
+  ],
+  "silhouette_box_px": [
+   15,
+   105,
+   993,
+   927
+  ],
+  "ornament_px": {
+   "left": 98,
+   "right": 81,
+   "top": 7,
+   "bottom": 2
+  },
+  "plate_w_px_900": 53.9,
+  "plate_h_px_900": 54.9,
+  "plate_w_px_171": 10.2,
+  "plate_h_px_171": 10.4,
+  "placed_box_px": [
+   478,
+   272,
+   543,
+   327
+  ],
+  "silhouette_w_px_900": 65,
+  "silhouette_h_px_900": 55,
+  "scale_if_silhouette_width": 0.05516,
+  "source": "cuirass_t1_draw05.png, four spikes kept, spikes excluded from the scale"
+ },
+ "cuirass_under_the_old_rule": {
+  "scale": 0.05516,
+  "placed_box_px": [
+   486,
+   277,
+   538,
+   322
+  ],
+  "w": 52,
+  "h": 45
+ },
+ "side_view_crop_for_reference": {
+  "scale": 0.35294,
+  "body_box_px": [
+   140,
+   39,
+   292,
+   268
+  ],
+  "silhouette_box_px": [
+   8,
+   8,
+   365,
+   270
+  ],
+  "ornament_px": {
+   "left": 132,
+   "right": 73,
+   "top": 31,
+   "bottom": 2
+  },
+  "plate_w_px_900": 53.6,
+  "plate_h_px_900": 80.8,
+  "plate_w_px_171": 10.2,
+  "plate_h_px_171": 15.4,
+  "placed_box_px": [
+   440,
+   249,
+   565,
+   341
+  ],
+  "silhouette_w_px_900": 125,
+  "silhouette_h_px_900": 92,
+  "scale_if_silhouette_width": 0.15084,
+  "source": "cuirass_t1_crop01.png, the only side-view piece that exists"
+ },
+ "note_on_the_spikes_removed_variant": "measured once for comparison before the decision arrived, and not kept: no spikes-removed raw is in the tree and it is not a prepared candidate. It came out at the same plate size as the kept variant, 53.9 x 54.9 px, so dropping the spikes would have bought nothing in plate size.",
+ "what_still_limits_the_piece": "its aspect. A three-quarter bust is nearly square, so a width-based scale cannot make it 150 px tall. The side-view crop, which has the right proportion, measures 53.6 x 80.8 px at 900 and 10.2 x 15.4 px at 171 under the same rule, and it is still short of 150 because the crop lost its lower left behind the arm.",
+ "placed_pieces_affected": {
+  "count_checked": 11,
+  "none_shrunk_by_an_ornament": [
+   "boot_far",
+   "boot_near",
+   "forearm_guard_near",
+   "hair",
+   "head_face",
+   "shin_far",
+   "shin_near",
+   "thigh_far",
+   "thigh_near",
+   "upper_arm_near"
+  ],
+  "why": "every one of them takes its scale from a bone or from the crown, never from a silhouette width, so an ornament has never shrunk one and their corrected size is their current size",
+  "wrong_under_the_new_rule_and_not_re_placed": [
+   "cuirass"
+  ],
+  "ornament_fraction_of_silhouette_width": {
+   "boot_far": 4.3,
+   "boot_near": 0.0,
+   "cuirass": 54.7,
+   "forearm_guard_near": 2.1,
+   "hair": 15.5,
+   "head_face": 7.3,
+   "shin_far": 5.6,
+   "shin_near": 3.8,
+   "thigh_far": 3.5,
+   "thigh_near": 0.0,
+   "upper_arm_near": 3.8
+  }
+ }
+}

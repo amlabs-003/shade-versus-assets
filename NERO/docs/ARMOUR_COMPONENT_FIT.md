@@ -18,6 +18,32 @@ code carries the same text next to each rule, because the fit is where they are 
    Everything else is placed as drawn and scaled by its extent **along** the bone.
 5. Scale, then place, then test the margins and the frame edge.
 
+## The width a piece with no bone span is scaled by: its body, not its ornament
+
+A slot the rig gives no bone span for is scaled by the piece's own width against the shoulder yoke. **That width is the
+body's, not the widest thing sticking out of it.** The rule changed on 2026-12-12, and this is the reason, so that no later
+lane quietly puts it back.
+
+The Shadow Hunter cuirass carries two spike fans. Its alpha silhouette is 373 px wide; the plate inside them is about 150 px.
+Scaled by the silhouette to the rig's 54 px shoulder yoke, the plate came out about 20 px wide on the 900 px figure and was
+unreadable at 171 px, and that was true of every one of five draws and of a crop lifted off the best of them. The draws were
+not the whole fault: the fit was spending the scale on the ornament.
+
+`body_box()` in `prep_armor_component.py` is the rule. It takes the mask's distance to the background, keeps the thick core
+(pixels at least `BODY_CORE_FRACTION` = 0.5 of the mask's own maximum distance), and grows that core back by the same margin
+so it reaches the body's surface. A spike, a banner, a tassel is thin, so its distance is small beside the mass it is mounted
+on, and it falls outside the box. The scale is `yoke / body width`, the **body** is centred on the slot's anchor, and the
+ornament then protrudes where it protrudes. Centring the silhouette instead would slide the plate off the bone by half the
+ornament's overhang.
+
+Every fit record now carries `body_box_px`, `silhouette_box_px`, `ornament_px` on each side, `body_thickness_px`,
+`scale_width_px`, and `scale_if_silhouette_width`, so a reader can see what the old rule would have done without re-running
+anything. The check that the change is safe: a bone-span piece must come out byte-identical, and `thigh_near` does
+(scale 0.1884, box 486,483,571,697 before and after).
+
+What this rule does not do is fix an aspect. A three-quarter bust is nearly square, so a width-based scale still cannot make
+it 150 px tall. That is the draw's problem, not the fit's.
+
 ## The span each slot is sized by
 
 | slot | span | why |

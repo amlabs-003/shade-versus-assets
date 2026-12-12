@@ -83,6 +83,32 @@ SLOT_ANCHOR = {
 }
 TORSO_YOKE = ("clavicle_near", "clavicle_far")
 
+# THE WIDTH A PIECE IS SCALED BY IS ITS BODY, NOT ITS ORNAMENT. A slot with no bone span is scaled by the piece's own
+# width against the shoulder yoke, and until 2026-12-12 that width was the whole alpha silhouette. On the Shadow Hunter
+# cuirass the silhouette's width was two spike fans, 373 px, so the plate inside them came out about 20 px wide on the
+# 900 px figure: the ornaments spent the scale the body needed, and the piece was unreadable at 171 px however well it
+# was drawn. A spike, a banner, a tassel is thin, so its distance to the background is small beside the mass it is
+# mounted on. The body box below is the mask's thick core grown back to the surface; what falls outside it is ornament,
+# measured and recorded separately so the record says how far the piece protrudes past its own body.
+BODY_CORE_FRACTION = 0.5
+
+
+def body_box(fig, core_fraction=BODY_CORE_FRACTION):
+    """(box, max_thickness) for the piece's own body, with thin protrusions left out."""
+    from scipy import ndimage as ndi
+    d = ndi.distance_transform_edt(fig)
+    dmax = float(d.max())
+    ys, xs = np.nonzero(fig)
+    full = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+    if dmax <= 1.0:
+        return full, dmax
+    core = d >= core_fraction * dmax
+    pad = int(round(core_fraction * dmax))
+    cy, cx = np.nonzero(core)
+    box = [max(0, int(cx.min()) - pad), max(0, int(cy.min()) - pad),
+           min(fig.shape[1] - 1, int(cx.max()) + pad), min(fig.shape[0] - 1, int(cy.max()) + pad)]
+    return box, dmax
+
 
 def rig():
     with open(os.path.join(ROOT, "NERO", "manifests", "rig_manifest.json")) as fh:
@@ -186,24 +212,40 @@ def main():
         (x0, y0), (x1, y1) = piv[TORSO_YOKE[0]], piv[TORSO_YOKE[1]]
         yoke = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
         ys0, xs0 = np.nonzero(fig)
-        width = float(xs0.max() - xs0.min() + 1)
+        full_box = [int(xs0.min()), int(ys0.min()), int(xs0.max()), int(ys0.max())]
+        full_w = float(full_box[2] - full_box[0] + 1)
+        # THE SCALE COMES FROM THE BODY, NOT FROM THE WIDEST ORNAMENT. See BODY_CORE_FRACTION above.
+        bbox, thick = body_box(fig)
+        body_w = float(bbox[2] - bbox[0] + 1)
+        width = body_w if body_w > 0 else full_w
         s = yoke / width if width else 1.0
         img = Image.fromarray(rgba, "RGBA").convert("RGBa").resize(
             (max(1, round(rgba.shape[1] * s)), max(1, round(rgba.shape[0] * s))), Image.LANCZOS).convert("RGBA")
-        m = np.asarray(img)[..., 3] >= ALPHA_FIG
-        ys1, xs1 = np.nonzero(m)
         anchor = piv.get(SLOT_ANCHOR.get(a.slot, "chest"), (rg["scale"]["body_center_x"], 480.0))
-        shift = np.array([anchor[0] - (xs1.min() + xs1.max()) / 2.0, anchor[1] - (ys1.min() + ys1.max()) / 2.0])
+        # THE BODY IS CENTRED ON THE ANCHOR; THE ORNAMENT THEN PROTRUDES WHERE IT PROTRUDES. Centring the silhouette
+        # instead would slide the plate off the bone by half of the ornament's overhang.
+        bcx = (bbox[0] + bbox[2]) / 2.0
+        bcy = (bbox[1] + bbox[3]) / 2.0
+        shift = np.array([anchor[0] - bcx * s, anchor[1] - bcy * s])
         placed = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
         placed.alpha_composite(img, (int(round(shift[0])), int(round(shift[1]))))
         out["rig"] = {"bone_span": None,
                       "rule": "no bone span: placed as drawn, no rotation, scaled to the rig's torso width (the "
-                              "shoulder yoke, %0.1f px) and centred on the %s"
+                              "shoulder yoke, %0.1f px) by the piece's own BODY width and centred on the %s"
                               % (yoke, SLOT_ANCHOR.get(a.slot, "chest")),
                       "torso_yoke_px": round(yoke, 1),
+                      "scale_width_px": round(width, 1),
+                      "body_box_px": bbox,
+                      "silhouette_box_px": full_box,
+                      "ornament_px": {"left": bbox[0] - full_box[0], "right": full_box[2] - bbox[2],
+                                      "top": bbox[1] - full_box[1], "bottom": full_box[3] - bbox[3]},
+                      "body_thickness_px": round(thick, 1),
                       "anchor_px": [round(float(anchor[0]), 1), round(float(anchor[1]), 1)]}
         out["placed"] = {"scale": round(float(s), 5), "rotation_deg": 0.0,
-                         "translation_px": [int(round(shift[0])), int(round(shift[1]))]}
+                         "translation_px": [int(round(shift[0])), int(round(shift[1]))],
+                         "scale_by": "body width, ornament excluded"}
+        # what the old silhouette-width rule would have given, so the change is visible in every record
+        out["placed"]["scale_if_silhouette_width"] = round(float(yoke / full_w), 5) if full_w else None
     else:
         (ax, ay), (bx, by), rig_len, name_a, name_b = span
         bone = np.array([bx - ax, by - ay], float)
