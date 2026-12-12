@@ -2693,12 +2693,12 @@
    "component": "NERO/armor/shadow_hunter/t1/components/cuirass_v01.png",
    "fit": {
     "rotation_deg": 0.0,
-    "scale": 0.05516,
+    "scale": 0.15084,
     "placed_box_px": [
      486,
-     277,
+     281,
      538,
-     322
+     320
     ],
     "pieces_in_draw": 1,
     "touches_edge": false

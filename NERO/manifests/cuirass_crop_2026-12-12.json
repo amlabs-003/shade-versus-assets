@@ -1,0 +1,52 @@
+{
+ "schema": "nero.armour_draw_record/v1",
+ "family": "shadow_hunter",
+ "slot": "cuirass",
+ "tier": 1,
+ "route": "crop repair: the cuirass lifted out of draw 03, the one draw that held the side view",
+ "made_at": "2026-12-12T03:31:00+02:00",
+ "authority": "user: do the crop; it costs nothing",
+ "source_draw": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_draw03.png",
+ "how_it_was_lifted": "the tree's own matte, then a hand-traced polygon around the plate, both pauldrons and the spikes, excluding the head, the near arm, the hand, the hanging scarf tail and the background. Polygon kept beside this record in the script that produced it; the lifted piece is cuirass_t1_crop01.png",
+ "lifted_file": "NERO/raws/armor/shadow_hunter/t1/cuirass_t1_crop01.png",
+ "fit": {
+  "tool": "prep_armor_component.py",
+  "as_drawn_subject_box_px": [
+   8,
+   8,
+   365,
+   270
+  ],
+  "long_axis_unit": [
+   0.5844,
+   0.8114
+  ],
+  "rig_rule": "no bone span: placed as drawn, no rotation, scaled to the rig's torso width (the shoulder yoke, 54.0 px) and centred on the chest",
+  "torso_yoke_px": 54.0,
+  "scale": 0.15084,
+  "rotation_deg": 0.0,
+  "placed_box_px": [
+   486,
+   281,
+   538,
+   320
+  ],
+  "touches_edge": false
+ },
+ "instrument_read": {
+  "instrument": "sprite_read.py, figure at 171 px, scale 0.1900 of the 1024 canvas",
+  "reproduced_known_answer": "yes: the ten delivered pieces came back at their recorded numbers",
+  "cuirass_value_delta_at_171": 48.2,
+  "cuirass_own_ink_px_at_171": 36,
+  "cuirass_rim_ratio": 1.052,
+  "cuirass_flag": null,
+  "reading": "48.2 looks strong and is not: it is the mean over 36 ink pixels. The piece is a smudge on the chest at ship size, not armour."
+ },
+ "verdict": "FAILS",
+ "answers_to_the_two_questions": {
+  "good_enough_to_ship_as_a_component": "No. Three concrete reasons. The fit sizes a no-bone-span slot by the piece's full width, and this crop's width is both spike fans (373 px), so the plate itself collapses to about 20 px inside a 52 x 39 px placement. The crop carries its cut edges: a straight diagonal where the near arm crossed the plate, a straight cut across the collar's top, and one truncated spike left floating free of the cluster. And it has no flat cut faces at all, because the piece was never drawn as a whole object here: its lower left is simply missing, with the arm's own shading ending it.",
+  "what_it_looks_like_at_171_px": "Nothing. 36 ink pixels on the 171 px figure: a small dark smudge at the top of the chest. It does not read as armour, and it is less legible than the three-quarter draws, which at least had a plate-shaped silhouette."
+ },
+ "fit_box_comparison": "53 x 56 (draw 01), 52 x 47 (draw 02), 52 x 49 (draw 04), 52 x 45 (draw 05), 52 x 39 (this crop). The crop is the smallest of the five, because the spike fans spend the scale that the plate needs.",
+ "next": "the crop route is closed. The next step is a different generator for the component pass, not more of his tokens"
+}
