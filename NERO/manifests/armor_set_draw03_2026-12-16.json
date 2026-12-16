@@ -71,5 +71,14 @@
   ],
   "muse_verdict": "revision 4 is the first draw that gets the camera, the spike count and the leg breaks together. The head and the back of the wrap are the two remaining defects"
  },
- "next": "revision 5 changes two things only, both of them the faults left: the head, which has now failed three draws, and the wrap length. Nothing else in revision 4 is touched, because revision 4 is the first one that holds the camera, the spikes and the leg breaks at once"
+ "next": "revision 5 changes two things only, both of them the faults left: the head, which has now failed three draws, and the wrap length. Nothing else in revision 4 is touched, because revision 4 is the first one that holds the camera, the spikes and the leg breaks at once",
+ "cutting_source": {
+  "asked_by_main": "if draw 03's camera, spikes and leg pieces can be trusted as a cutting source, say so plainly",
+  "answer": "YES for those three, and plainly: the camera is a straight profile with the far shoulder behind the near one and no back or chest turn; the near shoulder guard carries four spikes on its own rim with none on the far side; and the thigh plate, shin plate and boot read as three separate pieces with breaks at the knee and the ankle. Those three are the things that have blocked every cut so far, and they are now right in the paint",
+  "what_is_not_trusted": [
+   "the head: tilted down with the face angled at the ground and hair over it, so the hair and head_face slots would be cut from a bowed head",
+   "the waist wrap: strips to mid thigh, so the thigh slots would be cut through cloth"
+  ],
+  "so": "the only thing standing between this draw and a cut is the head, plus the wrap length. A draw that fixes those two on this same camera and stance is a cutting source for the near side and both boots, as revision 4's trade already says"
+ }
 }
