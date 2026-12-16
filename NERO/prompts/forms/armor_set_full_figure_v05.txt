@@ -1,0 +1,78 @@
+NERO — SHADOW HUNTER TIER 1, FULL FIGURE, SIDE VIEW (single draw for the whole set)
+
+revision 6, 2026-12-16. Two changes only: the shoulder spikes are restored word for word from revision 4, and the waist
+is now a plated hip girdle instead of a hanging piece. The head and the camera are revision 5 unchanged, because
+revision 5 produced the first true profile. Nothing else moves.
+
+revision 5, 2026-12-16: the head written as a shape instead of an instruction, and the waist piece made to end at the
+top of the thigh plate. It produced the profile and kept the camera; the shoulder spikes regressed.
+revision 4, 2026-12-16: the camera and the head moved to the front and made absolute, the separation said as limb
+positions rather than as what the viewer can see. It held the camera, the four spikes and the three leg breaks.
+
+revision 3, 2026-12-16: the stance rewritten for separability, the head asked to be level, the waist piece shortened,
+the negative made to name failures. It solved the occlusion and lost the camera.
+revision 2, 2026-12-12: no limb occluded, the gold fracture line removed from the style block.
+
+THE TRADE THIS DRAW MAKES, WRITTEN DOWN SO NOBODY READS IT AS A DEFECT LATER. The camera comes first, so the far
+arm and the far leg are behind the near ones and are not painted separably. That is accepted: this draw is the
+source for the near-side pieces and both boots, and the far arm and the far thigh come from a separate draw later.
+A draw that shows the far side to make it cuttable is the wrong image.
+
+CAMERA — THIS COMES FIRST AND IT IS ABSOLUTE
+Orthographic straight profile. The camera is level with the waist, at eye level, no perspective tilt, no three-quarter
+turn, no rotation of the body toward the viewer. The subject's RIGHT side faces the camera and the body is square to
+the viewer's line of sight, so the two shoulders overlap: the far shoulder is hidden behind the near shoulder and only
+the near shoulder's shape reads. The head follows the camera and is written as a shape rather than as a pose: the face's profile is outlined
+against the flat background, the nose and the chin break that outline, the ear sits centred in the head mass, and the
+hair is swept back off the forehead so nothing crosses the face.
+
+Any view in which both shoulders are visible is the wrong image. Any view showing the back, the far pauldron, or the
+chest turning away is the wrong image. A head whose silhouette is broken by hair rather than by the face is the wrong
+image. A bowed head, a chin dropped toward the chest, or a face angled at the ground is the wrong image.
+
+SUBJECT
+One character, NERO, full body, head to feet, standing still in a neutral stance. The whole figure inside the frame with
+clear space above the hair and below the soles. Both feet visible, flat on an invisible ground line. Hands empty, relaxed
+at his sides, nothing held, no weapon in frame.
+
+POSE — WHERE THE LIMBS ARE, NOT WHAT THE VIEWER SEES
+The far leg is stepped back along the same line as the near leg, so the two legs sit one behind the other on one line of
+travel. The far arm hangs at his side behind the near arm, in line with it. The figure stands upright, weight even, and
+the body stays square to the viewer's line of sight throughout: the stance is set by the limbs' own positions and never
+by turning the torso or the hips toward the camera. Both feet stay inside the frame, the far foot behind the near one.
+
+WHAT HE WEARS — THE COMPLETE SHADOW HUNTER TIER 1 SET, ALL AT ONCE
+- A cuirass of layered matte black plate over the chest and back, closing at the waist, with a collar standing at the
+  throat and a shoulder guard on the near shoulder made of two overlapping curved plates with a hard edge between them.
+- EXACTLY FOUR short forged spikes on the near shoulder guard, each growing out of the guard's own outer rim, thick at
+  the base. Four on the near guard: not three, not five. No spikes anywhere else, and none on the far shoulder.
+- A plate guard on the near upper arm, a bracer on the near forearm.
+- A plated hip girdle: smooth plate over the hip, closing the cuirass at the waist. The thigh plate's top edge is
+  visible below it, nothing hangs over that edge, and there is no ragged edge anywhere below the waist.
+- THREE SEPARATE LEG PIECES, with a visible break between each pair: a thigh plate that ends above the knee, a shin
+  plate that starts below the knee and ends above the ankle, and a boot laced to the knee with a plated toe and heel.
+  They are not one continuous armoured boot, and the knee and the ankle each show a clear joint between the pieces.
+- The set is one set: the same plate language, the same edge treatment, the same wear on every piece.
+
+STYLE — THE LIBRARY'S OWN
+Painted 2D game art, dark fantasy, high contrast, matte black plate with a cool grey to near-black crease at every panel
+join and no gold anywhere on the armour. A red rim light on the near side, a violet rim light on the far side, deep
+shadow under every plate edge, no readable facial features under the fringe. Background: flat neutral mid-dark grey,
+nothing else in the frame. No text, no logo, no border, no watermark, no UI.
+
+THE THING THIS DRAW IS FOR
+The armour must be painted ON the body, in one pass, by one hand: every plate follows the limb it covers, every edge is
+the generator's own painted edge, and the pieces will be cut out of this single image afterwards. So the armour has to be
+cleanly separable from the bodysuit at its edges on the near side, and no piece may be drawn as a separate object beside
+the body.
+
+NEGATIVE
+No weapon, no second character, no props, no floating armour parts, no exploded view, no cropped feet, no cut-off head,
+no visible seams between separately generated pieces. No gold line, no gold fracture, no gold trim on the armour.
+
+THE THREE FAILURES, NAMED SO THEY CANNOT BE READ AS PREFERENCES.
+Both shoulders visible, or any part of the back, or the chest turning away: the wrong image, whatever else it gets right.
+A head whose outline is broken by hair instead of by the face, a head that is not level, a chin below the collar,
+a face angled at the ground: the wrong image.
+Three spikes on the near guard, or spikes on the far shoulder: the wrong image. One continuous armoured boot with no
+break at the knee and the ankle: the wrong image.
