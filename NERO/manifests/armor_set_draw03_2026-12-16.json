@@ -1,0 +1,75 @@
+{
+ "schema": "nero.armor_set_draw/v1",
+ "family": "shadow_hunter",
+ "slot": "set",
+ "tier": 1,
+ "draw": "03",
+ "drawn_at": "2026-12-16T22:57:00+02:00",
+ "route": "muse.ai main chat thread, config-h saving browser, one send on a fresh page load, prompt filled as one line",
+ "authority": "main 2026-12-16 22:56: revision 4 approved as written including the trade; draw it, check the four named failures before cutting, stop and report if any fails",
+ "prompt": {
+  "file": "NERO/prompts/forms/armor_set_full_figure_v03.txt",
+  "revision": 4,
+  "chars_sent": 5612,
+  "composer_readback": "5612 characters before send"
+ },
+ "delivered": {
+  "file_webp": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw03.webp",
+  "file_png": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw03.png",
+  "bytes": 207066,
+  "px": [
+   1152,
+   2048
+  ],
+  "sha256": "772e708ea728c68e598e46e3153934c1298d656d3ba9e671b668b7da8d1d8779"
+ },
+ "gate_before_cutting": {
+  "order": "main: both shoulders, head level, spike count, three separate leg pieces; any failure stops the cut",
+  "checks": [
+   {
+    "id": "both_shoulders_visible",
+    "state": "PASS",
+    "evidence": "a straight profile: one shoulder mass reads, the far shoulder is behind it, no back and no chest turn. The camera clause held, which is the first time it has"
+   },
+   {
+    "id": "head_level",
+    "state": "FAIL",
+    "evidence": "the head is still tilted down and the face angled at the ground, hair falling forward over it, chin below the collar line. The same fault as draws 01 and 02, now with the head named in the camera block as well"
+   },
+   {
+    "id": "spike_count",
+    "state": "PASS",
+    "evidence": "four spikes on the near shoulder guard, growing from its own rim, none on the far shoulder"
+   },
+   {
+    "id": "three_leg_pieces",
+    "state": "PASS",
+    "evidence": "thigh plate ends above the knee, shin plate runs from below the knee to above the ankle, boot laced to the knee: three pieces with a visible break at the knee and the ankle"
+   }
+  ]
+ },
+ "gate_verdict": "STOPPED BEFORE CUTTING on the head. Nothing cut from this draw, no fit run",
+ "further_faults": [
+  "the waist wrap still hangs in long strips to mid thigh, which is the skirt the brief asked not to have. Muse reported it unprompted as 'the back of the wrap'",
+  "the bodysuit reads clean under the armour, with no bare skin, which is a change for the better from draw 02"
+ ],
+ "muse_reported": {
+  "landed": [
+   "full body with space above and below",
+   "hands empty",
+   "no weapon",
+   "layered cuirass with standing collar",
+   "two-plate near shoulder guard",
+   "upper-arm plate and bracer",
+   "bodysuit back under the armour, no bare skin",
+   "no gold",
+   "red near rim and violet far rim"
+  ],
+  "failing": [
+   "the head",
+   "the back of the wrap"
+  ],
+  "muse_verdict": "revision 4 is the first draw that gets the camera, the spike count and the leg breaks together. The head and the back of the wrap are the two remaining defects"
+ },
+ "next": "revision 5 changes two things only, both of them the faults left: the head, which has now failed three draws, and the wrap length. Nothing else in revision 4 is touched, because revision 4 is the first one that holds the camera, the spikes and the leg breaks at once"
+}
