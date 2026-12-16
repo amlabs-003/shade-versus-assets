@@ -1,0 +1,19 @@
+NERO armour component: Shadow Hunter / pauldron_near / tier 1 — CANDIDATE B, SMOOTH DOME
+Written 2026-12-16. NOT SENT. Held for his answer on which reference is the Shadow Hunter armour.
+Candidate B is for the answer "the armour family reference": the pauldron is a smooth engraved dome.
+
+One isolated armour piece, drawn on its own, on flat white. The near shoulder only. No body, no head, no arm, no hand, no second piece, nothing else in the frame.
+
+VIEW. Gameplay side view, the same view as the rig this piece is placed on: seen from the side, the wearer facing right, the piece's outer face toward the viewer. The piece is drawn at the angle the shoulder actually holds on the rig, in silhouette as it reads from the side, not straightened and not turned to show more of its face.
+
+WHAT IT IS. Tier 1 of the Shadow Hunter near pauldron, and only tier 1: plainly cut plate, minimal ornament, visible scuffs and worn edges, a faint red rim only, no fracture and no glow. A smooth rounded dome of plate over the shoulder, its top unbroken and cleanly curved from front to back, sitting on a raised rim band that runs right around the dome's lower edge. Below the rim band hang two narrow overlapping lames, each shorter than the one above it, each ending in a soft point at its outer end. The dome's only ornament is a fine engraved lattice across its face, shallow and worn, following the dome's curve.
+
+The plate is matte black with a cool grey to near-black crease at every panel join. The brightest mark on the piece runs down the middle of the dome's own form and carries its curve; no bright horizontal line sits on the rim band, because a bright band at a rim reads as cloth.
+
+READING EDGE. This piece is seen at 171 px tall on screen and has to read as armour at that size. The plate must stand clearly apart from the white ground in value and in silhouette: a dark plate with one bright reading edge on the light side, so the form reads at 171 px and not only at full size. At that size the dome, the rim band and the two lames must each be readable as separate pieces of plate.
+
+DRAW THE PIECE AND NOTHING ELSE. The hand below the wrist is the glove slot, the chest beside it is the cuirass slot, and neither is drawn here even where the body's shape would pull the drawing on. No bodysuit, no skin, no hair, no cloth, no straps hanging off the frame.
+
+STYLE. Painted 2D game art, dark fantasy, high contrast, matte black plate, a red rim light on the near side, a violet rim light on the far side, deep shadow under every plate edge. Background: flat pure white, nothing else in the frame. No text, no logo, no border, no watermark, no UI, no ground shadow.
+
+NEGATIVE. No weapon, no body, no head, no second character, no props, no floating parts, no exploded view, no gold anywhere, no fracture lines, no glow, no flame, no hood, no cloth, and nothing rising off the top of the dome: its crown stays smooth and closed all the way round.

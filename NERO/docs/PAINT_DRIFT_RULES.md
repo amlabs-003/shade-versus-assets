@@ -32,6 +32,37 @@ spike from each). They drew five, five and six. Revision 4's four is variance, n
 worked. A count that has to hold belongs in its own draw at full size on white, where it can be
 counted and corrected, not in a full-body prompt.
 
+## The noun rule: naming an object invites it, and a negative still names it
+
+Four consecutive body prompts asked for a waist of "ragged cloth strips" and four consecutive draws
+came back with a skirt to mid-thigh, whatever the length, the end point or the negative said. The
+noun went, the waist became a plated hip girdle described in its own terms, and the first draw of the
+new wording closed the waist correctly. Nothing else changed.
+
+- **A strip is a thing with a free end.** No adjective and no negative beats a named object, because
+the model draws the object and then treats the adjectives as style.
+- **A negative is a mention.** "no strips", "no skirt", "not five", "not three" all put the word in
+front of the model. The file is what gets sent, header notes and trade notes included.
+- **What to do instead:** describe the structure you want, in words that do not contain the thing you
+do not want, and give the unwanted thing no name anywhere in the file.
+- **Removing the word is necessary and not sufficient.** Revision 7 removed "five" and "not three"
+from every line and still drew six. A noun that is absent cannot be drawn; a number that is absent is
+still not a number the model will hold (see the count rule above).
+
+## The silhouette rule: describe the shape, never the instruction
+
+Three prompts asked for the head to be level: "face level", "chin parallel to the ground", "eye line
+horizontal". None of them moved it; the head stayed bowed for three draws. What worked first time was
+describing the silhouette instead: the face's outline running against the flat background, the nose
+and the chin breaking that outline, the ear centred in the head mass, the hair swept back so nothing
+crosses the face. Draw 04 came back with a true profile.
+
+The same holds for the camera. "Clear background between the legs" and "far arm away from the body"
+rotated the body into three-quarter, because they are written as what the viewer should see. Written
+as limb positions - the far leg stepped back along the same line, the far arm hanging in line behind
+the near one - the stance held its profile. Instruction words describe a result the model cannot
+measure; a shape describes what to draw.
+
 **Rule: read the family reference before arguing about a feature.** The Shadow Hunter armour
 reference had never been read at full size until the count was questioned six draws in. It shows no
 pauldron spikes at all. See `ARMOUR_REFERENCE_READS.md`.
