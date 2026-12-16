@@ -43,3 +43,15 @@ next draw rather than guessed at in a full-figure paint.
 
 Draw once, judge only the pauldron's form and, if candidate A, its count. Then the body sheet's
 cuirass slot takes this piece and the body sheet stops carrying the shoulder at all.
+
+## The palette split, and why the candidates differ in colour too
+
+Candidate A carries the identity palette (matte black plate, red near rim, violet far rim) because it
+comes from the identity reference. Candidate B carries the family palette, sampled from
+`armor_ref_08_shadow_hunter.jpg` and recorded in `NERO/docs/ARMOUR_REFERENCE_READS.md`: slate
+blue-grey plate at #596772, silver rim band at #c1c1c2, near-white lattice hairlines at #f0f5f9, and
+no warm colour anywhere in the frame (14 warm-red pixels in 962,688).
+
+His answer therefore settles shape and palette together, and whichever way he answers it is one draw
+and not two. If he names the family reference but wants the character's rim lights kept, that is a
+third variant and it should be asked before it is drawn, not discovered afterwards.

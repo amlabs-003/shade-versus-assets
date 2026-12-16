@@ -184,3 +184,45 @@ gold fracture lines, torn cloth skirt, spiked boots, two-handed sword.
 4. **A body sheet cannot settle it.** The count is a small feature in a full-figure paint and it has
    moved on every draw. It belongs in a pauldron drawn alone on white, at full size, from whichever
    reference he names, where it can be counted and corrected.
+
+## Palette read: shadow_hunter, precise enough to paint without the image open
+
+Sampled from `armor_ref_08_shadow_hunter.jpg` at its own size (736 x 1308) on 2026-12-16, by median
+and by cluster over named regions, so these are measurements and not impressions. Read this with
+`armor_ref_08_pauldron_4x.png` beside it.
+
+**The image is cool and near-neutral throughout.** Mean saturation over the whole frame is 4.4 out of
+255. Warm-red pixels, counting anything with red 30 above both green and blue, come to **14 pixels in
+962,688, one speck at the knee.** There is no red rim light anywhere in this reference, and no gold.
+If this reference is the one he names, the piece is painted in cold blue-silver and the character's
+red-near and violet-far rim lights do not belong on it.
+
+| region | measured | value |
+|---|---|---|
+| dome, mid tone | median of the dome interior | **#596772** |
+| dome, cluster shares | 5-colour cluster | **#d4d7da** 28% (the lattice and the lit face), **#22272f** 22%, **#525961** 18%, **#7d8b95** 17%, **#374854** 15% |
+| dome, deepest | darkest 5% of the shoulder | **#07080b** |
+| dome, brightest | brightest 1% | **#f4f7fb** |
+| rim band | 60% of the band | **#c1c1c2** and **#c6c7c8**, grooves **#2b2c34** |
+| lames below the band | 4-colour cluster | **#4a5058** 31%, **#30343c** 28%, **#15181f** 24%, **#8d959d** 18% |
+| lattice lines | brightest 5% inside the dome | **#f0f5f9** |
+| cloak and hood | median | **#2d2e37** |
+| hip cloth | median | **#3d3c3f** |
+| sword blade | median | **#656568** |
+| the reference's own ground | median | **#959596** |
+
+**How the rim band behaves.** It is the brightest large element on the shoulder and the only bright
+horizontal on the piece. It runs right round the dome's lower edge as a raised ring, neutral silver,
+with its engraved grooves dropping to #2b2c34, and it is what separates the dome from the lames. It
+is a band with depth, not a painted line.
+
+**How fine the lattice is.** Hairlines, measured across the dome: line width median 2 px, mean 2.7 px
+(so 1 to 3 px), and the gaps between lines median 2 px, mean 8.5 px. At this size that is a dense
+woven net across the whole dome, not bold engraving, and it is the brightest thing on the plate
+after the rim band. A lattice drawn with wide strokes or few cells will not read as this reference.
+
+**What this changes for candidate B.** Candidate B in `NERO/prompts/pauldron_decision/` carries this
+palette in its STYLE block, so if he names the family reference the piece can be drawn once without
+reopening the image. Candidate A carries the identity palette (matte black, red near rim, violet far
+rim) because that is the reference it comes from. The two candidates therefore differ in shape and
+in palette together, which is the pair of decisions his answer settles at once.
