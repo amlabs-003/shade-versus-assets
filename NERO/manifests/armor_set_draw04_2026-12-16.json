@@ -1,0 +1,67 @@
+{
+ "schema": "nero.armor_set_draw/v1",
+ "family": "shadow_hunter",
+ "slot": "set",
+ "tier": 1,
+ "draw": "04",
+ "drawn_at": "2026-12-16T22:59:00+02:00",
+ "route": "muse.ai main chat thread, config-h saving browser, one send on a fresh page load, prompt filled as one line",
+ "authority": "main 2026-12-16 22:59: revision 5 approved as written, send it and spend the free draw; judge draw 05 on the head and the wrap only; report the four checks and say whether the head is a true profile",
+ "prompt": {
+  "file": "NERO/prompts/forms/armor_set_full_figure_v04.txt",
+  "revision": 5,
+  "chars_sent": 6293,
+  "composer_readback": "6293 characters before send"
+ },
+ "delivered": {
+  "file_webp": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw04.webp",
+  "file_png": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw04.png",
+  "bytes": 240246,
+  "px": [
+   1152,
+   2048
+  ],
+  "sha256": "ef04fc9fb4f8e2914f3777ab27733aa3c44fdd58ae63c6e0a136bfcbb48c3716"
+ },
+ "checks": [
+  {
+   "id": "head_level_and_profile",
+   "state": "PASS",
+   "evidence": "a true profile, in this lane's own eyes and not only in Muse's read: the face's outline runs against the flat background from the brow to the chin, the nose and the chin break that outline, the ear reads centred in the head mass, the hair is swept back off the forehead and nothing crosses the face. The shape wording moved it where three prompts of 'face level' did not"
+  },
+  {
+   "id": "both_shoulders_visible",
+   "state": "PASS",
+   "evidence": "straight profile, far shoulder behind the near one, no back and no chest turn"
+  },
+  {
+   "id": "spike_count",
+   "state": "FAIL",
+   "evidence": "the near guard's spikes do not read as four from its own rim, and there are spikes on the far shoulder. Muse reported the count as the thing revision 5 lost: 'revision 5 owns the head and the camera, revision 4 owns the spike count'"
+  },
+  {
+   "id": "three_leg_pieces",
+   "state": "PASS",
+   "evidence": "thigh plate, shin plate and boot still read as three pieces with breaks at the knee and the ankle"
+  },
+  {
+   "id": "wrap_end_point",
+   "state": "FAIL",
+   "evidence": "the strips still hang to mid thigh over the hip and thigh plate, the same skirt as draws 01 to 03. Muse: the back of the wrap has now failed in every draw that had the camera right"
+  }
+ ],
+ "verdict": "HEAD SOLVED, WRAP NOT. The head is a true profile for the first time, which was the last thing standing between this lane and a cut, and the wrap is the one fault that has survived every revision. The spike count also regressed, so no single draw yet holds all of the camera, the head, the four spikes, the three leg pieces and a short wrap",
+ "cutting_source": {
+  "for_head_and_camera": "draw 04 is now the reference for the head and the camera: it is the first true profile with the face breaking the outline",
+  "for_spikes_and_leg_pieces": "draw 03 remains the reference, per main: cut those from draw 03 unless a later draw clearly beats it on them",
+  "for_the_wrap": "no draw has it right yet"
+ },
+ "balance": {
+  "free_weekly_pct_used": 0,
+  "additional_pct_used": 8,
+  "additional_left": "1.8B",
+  "instrument": "Muse's own balance side chat",
+  "note": "unchanged across all four draws tonight; the panel reports whole points"
+ },
+ "next": "the wrap is the only fault left, and it has now outlived four prompts written three different ways (a length, an end point, and a named negative). The next attempt should describe what the hip looks like rather than where the strips end: a smooth plated hip with the thigh plate's top edge visible and nothing hanging over it, and no ragged edge anywhere below the waist"
+}
