@@ -1,0 +1,239 @@
+{
+ "schema": "nero.armour_set_draw/v1",
+ "family": "shadow_hunter",
+ "slot": "set",
+ "tier": 1,
+ "draw": "01",
+ "drawn_at": "2026-12-16T22:45:00+02:00",
+ "route": "muse.ai, main chat thread (the thread id efda4daa resolves to muse.ai/), config-h saving browser, one send on a fresh page load, prompt filled as one line",
+ "authority": "main 2026-12-16 12:21: resume at 22:41 when the free weekly resets, one full side-view figure drawn once, the tier-1 pieces cut out of it; paid bonus balance untouched",
+ "prompt": {
+  "file": "NERO/prompts/forms/armor_set_full_figure_v01.txt",
+  "stamp": "0668de46ed03",
+  "chars_sent": 3200,
+  "sent_as": "revision 2 exactly as approved, newlines flattened to spaces, nothing added or removed",
+  "composer_readback": "3200 characters before send, 0 after; a send that truncates leaves a prefix in the composer, which this did not"
+ },
+ "delivered": {
+  "file_webp": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw01.webp",
+  "file_png": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw01.png",
+  "bytes": 236614,
+  "px": [
+   1152,
+   2048
+  ],
+  "sha256": "d03f6955bf4aa2f9918154c60c5f1a0bede99b5cd0b5eed0071a06e10a3f8dc2",
+  "captured": "read off the page's own blob for the opened image (1152x2048, image/webp) in three base64 slices and decoded to the identical 236614 bytes; the in-thread thumbnail is 498x885 and is not the original"
+ },
+ "balance": {
+  "instrument": "Muse's own balance side chat, asked in words: free weekly percentage used plus additional tokens used and remaining",
+  "before": {
+   "at": "2026-12-16T22:44:00+02:00",
+   "free_weekly_pct_used": 0,
+   "additional_pct_used": 8,
+   "additional_left": "1.8B"
+  },
+  "after": {
+   "at": "2026-12-16T22:48:00+02:00",
+   "free_weekly_pct_used": 0,
+   "additional_pct_used": 8,
+   "additional_left": "1.8B"
+  },
+  "delta": "no change the panel can resolve: the reset had landed (0 per cent free weekly used, against 100 per cent on Dec 12), the draw came out of the free weekly, and the additional pool was not touched",
+  "free_weekly_note": "the panel reports whole percentage points, so one 1152x2048 image sits below its resolution"
+ },
+ "muse_reported": {
+  "landed": [
+   "full body, clear space above the hair and below the soles",
+   "side view facing right, no three-quarter turn",
+   "no facial features under the fringe",
+   "hands empty, no weapon",
+   "layered cuirass with standing collar",
+   "near shoulder guard in two overlapping plates with four spikes",
+   "near upper-arm plate and bracer",
+   "ragged waist wrap",
+   "near thigh and shin plates",
+   "boots laced to the knee",
+   "no gold anywhere",
+   "red rim on the near side, violet on the far side"
+  ],
+  "still_failing": [
+   "the far arm is not clear of the torso: only its forearm and hand show in front of the body, the upper arm is merged into the torso",
+   "the far leg is mostly hidden behind the near leg and the waist wrap, so the far thigh plate is not painted separably; only the far shin and boot read cleanly",
+   "the head bows down rather than standing neutral",
+   "the waist wrap hangs long like a skirt, which is what swallows the far thigh"
+  ],
+  "muse_verdict": "as a cutting source, the near-side pieces and both boots are usable; the far arm and far thigh are not"
+ },
+ "cut": {
+  "report": "NERO/manifests/armor_set_cut_2026-12-16.json",
+  "tool": "NERO/tools/cut_painted_set.py",
+  "out_dir": "NERO/raws/armor/shadow_hunter/t1/cut_set_v01",
+  "pieces": 11,
+  "ground_key": {
+   "alpha": "border-colour key",
+   "ground_rgb": [
+    63,
+    62,
+    65
+   ],
+   "ground_dist": 12,
+   "figure_px": 632858
+  },
+  "ground_key_why": "the brief asks for a flat neutral mid-dark grey ground (measured 63,62,65 on this frame) and matte_sheet.matte keys near-white only, so on the first run it keyed nothing, the whole canvas read as figure, and the alignment put the crown on row 0 and the sole on row 2047. The border-colour key was added for that, and the white-ground path still reproduces the draw 03 dry run exactly (see regression below)",
+  "alignment": {
+   "scale": 0.46146,
+   "tx": 264.16,
+   "ty": 47.77,
+   "painted": {
+    "crown": 46,
+    "sole": 1992,
+    "centre_x": 536.0,
+    "height": 1946,
+    "box": [
+     198,
+     46,
+     874,
+     1992
+    ]
+   },
+   "rig": {
+    "crown": 69,
+    "sole": 967,
+    "centre_x": 511.5
+   }
+  },
+  "known_answer_regression": "same tool, same day, on cuirass_t1_draw03.png (white ground, the old route): 11 slots, shin_far and thigh_far at median luminance 255 because that draw does not paint the far leg, upper_arm_near failing on 2 px of bare limb, hair and head_face recorded. Identical to the 2026-12-12 dry run, so the ground-key change did not disturb the white-ground path"
+ },
+ "alignment_vs_body": {
+  "instrument": "the painted figure keyed and put on the rig frame by the cut's own transform, compared row by row with NERO/base/body/nero_body_base_side_v01.png",
+  "iou": 0.594,
+  "rows": {
+   "200": {
+    "painted": [
+     443,
+     609
+    ],
+    "body": [
+     459,
+     535
+    ]
+   },
+   "300": {
+    "painted": [
+     413,
+     585
+    ],
+    "body": [
+     420,
+     557
+    ]
+   },
+   "420": {
+    "painted": [
+     410,
+     600
+    ],
+    "body": [
+     427,
+     562
+    ]
+   },
+   "560": {
+    "painted": [
+     416,
+     666
+    ],
+    "body": [
+     451,
+     599
+    ]
+   },
+   "700": {
+    "painted": [
+     371,
+     608
+    ],
+    "body": [
+     436,
+     535
+    ]
+   },
+   "860": {
+    "painted": [
+     433,
+     534
+    ],
+    "body": [
+     429,
+     534
+    ]
+   },
+   "940": {
+    "painted": [
+     411,
+     602
+    ],
+    "body": [
+     417,
+     544
+    ]
+   }
+  },
+  "reading": "the painted figure is 20 to 70 px wider than the rig's body from the shoulder to the shin, and 65 px wide of it on the near side at row 700. Some of that is armour that belongs there; the rest is a different body, a bowed head that shortens the crown-to-sole height, and a skirt that hangs over the legs. One scale and one translation cannot hold a per-limb fit across that"
+ },
+ "instrument_read": {
+  "instrument": "NERO/tools/piece_geometry_read.py, run by the cut over each cut piece",
+  "states": {
+   "FAIL": [
+    "upper_arm_near"
+   ],
+   "PASS": [
+    "boot_far",
+    "boot_near",
+    "cuirass",
+    "forearm_guard_near",
+    "shin_far",
+    "shin_near",
+    "thigh_far",
+    "thigh_near"
+   ],
+   "RECORD": [
+    "hair",
+    "head_face"
+   ]
+  },
+  "self_satisfying_caveat": "on a cut piece this read measures the slot's own component mask against the body, and the cut does not change that mask, so it cannot fail on a cut row: it is a structural check that the slot still sits on its limb, not evidence that the painting landed inside it. It is recorded, not counted as a pass"
+ },
+ "style_checks": {
+  "figure_complete": {
+   "state": "PASS",
+   "why": "crown row 46, sole row 1992, 46 px of ground above the hair and 56 px below the soles, both feet in frame, hands empty"
+  },
+  "cuttable": {
+   "state": "PASS mechanically",
+   "why": "11 slots cut, every cut's median luminance 17.1 to 22.7, none blank, so no slot came back as empty ground"
+  },
+  "one_set": {
+   "state": "NOT JUDGED at this scale",
+   "why": "piece_structure_read over the cut pieces gives roughness 9.06 to 12.94 against the placed set's 13.4 to 22.6, and dark share 5.2 to 35.8 against 21.6 to 34.2. The cut pieces are resampled to 46 per cent of the painted scale, and roughness is a scale-dependent measure, so the comparison is not fair at this scale and is not used as a verdict. The one number that is not a scale artefact: shin_far's dark share is 5.2 per cent, so the far shin carries the skirt's pale content rather than plate"
+  },
+  "plate_chest_to_waist": {
+   "state": "FAIL",
+   "why": "the cut cuirass's painted content does not land on the torso: the sheet shows the collar line above the body's neck and the waist edge off the waist, because the painted body is a different body"
+  },
+  "pauldron_on_deltoid": {
+   "state": "FAIL",
+   "why": "the near shoulder guard's mass sits above and outboard of the body's deltoid in the composite; the four spikes are painted and on the guard's own rim, so the construction is right and the placement is not"
+  },
+  "shared_sole_line": {
+   "state": "FAIL",
+   "why": "the cut boots do not share the body's sole row: in the composite the near boot sits below and left of the body's own foot"
+  }
+ },
+ "verdict": "DRAWN AND CUT, NOT FITTED. The draw itself is the best full-figure this lane has had: side view held, no gold, four spikes on the guard's own rim, both rims right, flat grey ground, nothing in the hands. It fails its own brief on the far side (far upper arm merged into the torso, far thigh behind the skirt) and bows the head. The cut pipeline runs end to end and cuts all eleven slots, but its one-scale alignment cannot put a painted limb on a different body's limb, and the composite shows it. Two things follow and neither is mine to choose alone: the far side needs a redraw or the far pieces get recorded as not painted, and the cut needs a per-limb alignment (fit the painted limb to the rig limb, the mechanism the contour fit already uses) instead of one crown-to-sole scale",
+ "next": [
+  "per-limb alignment in cut_painted_set.py: trace the painted figure's own limb per slot and map it onto the rig's limb rows, as contour_fit.py does against the body",
+  "decide the far side: a second draw, or the far arm and far thigh recorded as not painted in this draw"
+ ]
+}
