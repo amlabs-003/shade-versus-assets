@@ -1,0 +1,233 @@
+{
+ "schema": "nero.armor_set_align_experiment/v1",
+ "date": "2026-12-16",
+ "question": "can one painted full figure be made to fit the rig, or is the painted body simply a different body",
+ "order": "main 2026-12-16 22:50: per-limb alignment first on this draw, then decide the far side on the evidence",
+ "modes": {
+  "global": {
+   "manifest": "NERO/manifests/armor_set_cut_2026-12-16.json",
+   "sheets": "NERO/previews/armor_set_cut_v01_900.png",
+   "what": "one crown-to-sole scale and one translation",
+   "iou_painted_vs_body": 0.594,
+   "row_edges": {
+    "200": {
+     "painted": [
+      443,
+      609
+     ],
+     "body": [
+      459,
+      535
+     ]
+    },
+    "300": {
+     "painted": [
+      413,
+      585
+     ],
+     "body": [
+      420,
+      557
+     ]
+    },
+    "420": {
+     "painted": [
+      410,
+      600
+     ],
+     "body": [
+      427,
+      562
+     ]
+    },
+    "560": {
+     "painted": [
+      416,
+      666
+     ],
+     "body": [
+      451,
+      599
+     ]
+    },
+    "700": {
+     "painted": [
+      371,
+      608
+     ],
+     "body": [
+      436,
+      535
+     ]
+    },
+    "860": {
+     "painted": [
+      433,
+      534
+     ],
+     "body": [
+      429,
+      534
+     ]
+    },
+    "940": {
+     "painted": [
+      411,
+      602
+     ],
+     "body": [
+      417,
+      544
+     ]
+    }
+   }
+  },
+  "per_limb": {
+   "manifest": "NERO/manifests/armor_set_cut_perlimb_2026-12-16.json",
+   "sheets": "NERO/previews/armor_set_cut_v02_900.png",
+   "what": "every bone slot's painted limb span laid onto the rig limb's span row by row, one horizontal scale per row",
+   "result": "SHEARS. The painted thigh is 1.66 times the body's width on the same rows, so the rows compress by about a third; the boots and shins smear, the thigh plate becomes a band, and the sheet shows it",
+   "residual_after": "a span-based residual after this map is zero by construction and is not evidence of anything"
+  },
+  "slot_affine": {
+   "manifest": "NERO/manifests/armor_set_cut_slotaffine_2026-12-16.json",
+   "sheets": "NERO/previews/armor_set_cut_v03_900.png",
+   "what": "one scale per axis per slot, the painted limb's box laid onto the rig limb's box",
+   "result": "CANNOT BE PRODUCED for 8 of 11 slots: the painted traces are merged on 49 to 86 per cent of their rows, so the box is the skirt's or the torso's, and the scale guard rejects it. The three that produced a map are not trustworthy either: upper_arm_near asked for 1.808, a 73 px painted arm stretched onto a 132 px body span that is the torso, not the arm"
+  }
+ },
+ "traces_cannot_separate_near_from_far": {
+  "evidence": "thigh_near and thigh_far return identical numbers (rows 215, width ratio 1.66, centre offset 13.5 median), and so do shin_near/shin_far, boot_near/boot_far and hair/head_face. The tracer follows one connected object from the rig pivot, and in the painted figure the near and far limbs are the same object",
+  "meaning": "an automatic per-slot fit cannot be built on these traces. A fit would need hand-placed correspondences per slot, the way manual_drift.py places its five landmarks, not an automatic trace"
+ },
+ "per_slot_residuals_before": {
+  "upper_arm_near": {
+   "state": "measured",
+   "rows": 137,
+   "width_ratio_painted_over_body": 0.883,
+   "centre_offset_px_median": 28.5,
+   "centre_offset_px_max": 83.0,
+   "vertical_residual_px": [
+    0.0,
+    0.0
+   ],
+   "painted_trace_merged_share": 0.69
+  },
+  "forearm_guard_near": {
+   "state": "measured",
+   "rows": 137,
+   "width_ratio_painted_over_body": 1.369,
+   "centre_offset_px_median": 24.5,
+   "centre_offset_px_max": 58.0,
+   "vertical_residual_px": [
+    0.0,
+    0.0
+   ],
+   "painted_trace_merged_share": 0.58
+  },
+  "thigh_near": {
+   "state": "measured",
+   "rows": 215,
+   "width_ratio_painted_over_body": 1.66,
+   "centre_offset_px_median": 13.5,
+   "centre_offset_px_max": 56.5,
+   "vertical_residual_px": [
+    0.0,
+    0.0
+   ],
+   "painted_trace_merged_share": 0.49
+  },
+  "thigh_far": {
+   "state": "measured",
+   "rows": 215,
+   "width_ratio_painted_over_body": 1.66,
+   "centre_offset_px_median": 13.5,
+   "centre_offset_px_max": 56.5,
+   "vertical_residual_px": [
+    0.0,
+    0.0
+   ],
+   "painted_trace_merged_share": 0.49
+  },
+  "shin_near": {
+   "state": "measured",
+   "rows": 241,
+   "width_ratio_painted_over_body": 1.1,
+   "centre_offset_px_median": 14.0,
+   "centre_offset_px_max": 83.0,
+   "vertical_residual_px": [
+    0.0,
+    0.0
+   ],
+   "painted_trace_merged_share": 0.74
+  },
+  "shin_far": {
+   "state": "measured",
+   "rows": 241,
+   "width_ratio_painted_over_body": 1.091,
+   "centre_offset_px_median": 35.5,
+   "centre_offset_px_max": 83.0,
+   "vertical_residual_px": [
+    0.0,
+    0.0
+   ],
+   "painted_trace_merged_share": 0.74
+  },
+  "boot_near": {
+   "state": "measured",
+   "rows": 267,
+   "width_ratio_painted_over_body": 1.119,
+   "centre_offset_px_median": 15.0,
+   "centre_offset_px_max": 83.0,
+   "vertical_residual_px": [
+    0.0,
+    -1.0
+   ],
+   "painted_trace_merged_share": 0.71
+  },
+  "boot_far": {
+   "state": "measured",
+   "rows": 267,
+   "width_ratio_painted_over_body": 1.119,
+   "centre_offset_px_median": 15.0,
+   "centre_offset_px_max": 83.0,
+   "vertical_residual_px": [
+    0.0,
+    -1.0
+   ],
+   "painted_trace_merged_share": 0.71
+  },
+  "cuirass": {
+   "state": "not a bone slot",
+   "kind": "torso"
+  },
+  "hair": {
+   "state": "measured",
+   "rows": 104,
+   "width_ratio_painted_over_body": 1.128,
+   "centre_offset_px_median": 30.8,
+   "centre_offset_px_max": 41.0,
+   "vertical_residual_px": [
+    7.0,
+    0.0
+   ],
+   "painted_trace_merged_share": 0.86
+  },
+  "head_face": {
+   "state": "measured",
+   "rows": 104,
+   "width_ratio_painted_over_body": 1.128,
+   "centre_offset_px_median": 30.8,
+   "centre_offset_px_max": 41.0,
+   "vertical_residual_px": [
+    7.0,
+    0.0
+   ],
+   "painted_trace_merged_share": 0.86
+  }
+ },
+ "residual_reading": "on the rows both traces cover, the global transform leaves a median centre offset of 13.5 to 35.5 px per slot and up to 83 px on a row, and the painted limb is 0.88 to 1.66 times the body's width. The vertical residual this method reports is 0 by construction (both traces run the slot's own row span), so it says nothing and is marked not measured",
+ "answer": "the painted body is a different body, not the same body at the wrong scale. Height is pinned by the sole and the crown, and at that height the painted thigh is 1.66 times the rig thigh's width and the painted silhouette sits 20 to 70 px wide of the body from the shoulder to the shin. No one-scale or per-limb map built from automatic traces closes that without distorting the painting",
+ "consequence": "per main's order: the near side did not come inside tolerance, so this draw does not become the set master by fitting. The next draw has to fix the pose and the separability, and that prompt change is written in NERO/prompts/forms/armor_set_full_figure_v02.txt as a proposal, not sent",
+ "not_claimed": "no piece is called fitted. piece_geometry_read still returns its 8/1/2 on every mode because it measures the slot mask, which no mode changes"
+}
