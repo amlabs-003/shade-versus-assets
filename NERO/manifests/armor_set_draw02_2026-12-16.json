@@ -1,0 +1,89 @@
+{
+ "schema": "nero.armor_set_draw/v1",
+ "family": "shadow_hunter",
+ "slot": "set",
+ "tier": 1,
+ "draw": "02",
+ "drawn_at": "2026-12-16T22:54:00+02:00",
+ "route": "muse.ai main chat thread, config-h saving browser, one send on a fresh page load, prompt filled as one line",
+ "authority": "main 2026-12-16 22:52: send v02 revision 3 and draw; before cutting, check the master against the three faults and stop if any is still wrong",
+ "prompt": {
+  "file": "NERO/prompts/forms/armor_set_full_figure_v02.txt",
+  "revision": 3,
+  "chars_sent": 4301,
+  "composer_readback": "4301 characters before send, 0 after"
+ },
+ "delivered": {
+  "file_webp": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw02.webp",
+  "file_png": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw02.png",
+  "bytes": 233598,
+  "px": [
+   1152,
+   2048
+  ],
+  "sha256": "3fbc43d44d1a179369022daf557bcd6b7191be4bb162493645e2ec1c9972c4c8"
+ },
+ "balance": {
+  "before": {
+   "at": "2026-12-16T22:52:00+02:00",
+   "free_weekly_pct_used": 0,
+   "additional_pct_used": 8,
+   "additional_left": "1.8B"
+  },
+  "after": {
+   "at": "2026-12-16T22:55:00+02:00",
+   "free_weekly_pct_used": 0,
+   "additional_pct_used": 8,
+   "additional_left": "1.8B"
+  },
+  "instrument": "Muse's own balance side chat, asked in words; the panel reports whole points and one image sits below its resolution"
+ },
+ "gate_before_cutting": {
+  "order": "main: head level, background between the legs, background between the far arm and the torso; if any is still wrong in the paint, stop and report instead of cutting",
+  "checks": [
+   {
+    "id": "head_level",
+    "state": "FAIL",
+    "evidence": "the head is still bowed and turned down toward the chest, the chin below the collar line, the face angled at the ground. The prompt asked for the face level, chin parallel to the ground, eyes forward. Same fault as draw 01"
+   },
+   {
+    "id": "background_between_legs",
+    "state": "PASS",
+    "measure": "at the shin row (y=1441 of 1950) the silhouette is two runs, 373-526 and 583-752, a 57 px gap of background between the legs. Draw 01 had no such gap"
+   },
+   {
+    "id": "background_far_arm_to_torso",
+    "state": "PASS",
+    "measure": "at the waist row (y=856) the silhouette is two runs, 291-408 and 495-719, an 87 px gap between the near mass and the far arm"
+   }
+  ]
+ },
+ "gate_verdict": "STOPPED BEFORE CUTTING on the head. Nothing was cut from this draw and no fit was run on it",
+ "further_faults_noticed": [
+  "the camera broke: the torso is turned so both shoulders and part of the back read, which is a three-quarter view rather than the orthographic side the brief asks for. Muse reported the same unprompted: 'revision 3 solved occlusion and broke the camera'",
+  "three spikes on the near shoulder guard where the identity asks four, plus large spikes on the far shoulder (Muse's read, and the sheet agrees)",
+  "thigh plate, shin plate and boot merge into thigh-high armoured boots rather than reading as three separate pieces",
+  "the waist wrap is shorter than draw 01 but still hangs in strips over the top of the thigh"
+ ],
+ "muse_reported": {
+  "landed": [
+   "occlusion solved",
+   "full body with space above and below",
+   "hands empty",
+   "no weapon",
+   "layered matte black plate",
+   "standing collar",
+   "near upper-arm plate and bracer",
+   "boots laced to the knee",
+   "no gold anywhere",
+   "red near rim and violet far rim"
+  ],
+  "failing": [
+   "camera: three-quarter rather than side",
+   "three spikes on the near guard instead of four, plus far-shoulder spikes",
+   "thigh and shin plates merge into thigh-high boots"
+  ],
+  "muse_verdict": "revision 3 solved occlusion and broke the camera. Revision 2 had the camera and failed occlusion. Neither is yet the single cutting source the brief is for"
+ },
+ "next": "a revision 4 that keeps revision 3's stance and puts the camera and the head back: orthographic side view with the far side turned away, the face level and forward, and the spike count and the three leg pieces named again. Not written yet and not sent"
+}
