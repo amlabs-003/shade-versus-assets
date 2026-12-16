@@ -1,0 +1,64 @@
+{
+ "schema": "nero.armor_set_draw/v1",
+ "family": "shadow_hunter",
+ "slot": "set",
+ "tier": 1,
+ "draw": "06",
+ "drawn_at": "2026-12-16T23:19:00+02:00",
+ "route": "muse.ai main chat thread, config-h saving browser, one send on a fresh page load, prompt filled as one line",
+ "authority": "main 2026-12-16 23:16: spend the free draw on the spikes with the positional lever, bind the count to a structure that already has the right number of parts, say it once, no count word anywhere including the negatives; judge the spikes only; if the count still will not hold, stop drawing and stop cutting and report",
+ "prompt": {
+  "file": "NERO/prompts/forms/armor_set_full_figure_v06.txt",
+  "revision": 7,
+  "chars_sent": 6583,
+  "composer_readback": "6583 characters before send",
+  "changes_from_revision_6": [
+   "the spike clause replaced by a rivet-bound clause: the guard's four rivets run along its outer rim and a spike rises from each, so the number is a consequence of a structure already in the armour",
+   "the count words removed from the whole file: no 'five' anywhere, no 'not three', no 'not five', no 'exactly', and the revision-4 history line no longer names a spike count",
+   "the failure list reworded from a count to a mechanism: a spike that does not rise from a rivet, or a spike on the far shoulder",
+   "the heading 'THE THREE FAILURES' renamed 'THE FAILURES' so no numeral sits next to the spike clause",
+   "camera, head, hip girdle, leg pieces, style, negative and trade note byte for byte from revision 6"
+  ]
+ },
+ "delivered": {
+  "file_webp": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw06.webp",
+  "file_png": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw06.png",
+  "bytes": 187160,
+  "px": [
+   1152,
+   2048
+  ],
+  "sha256": "6e73e0de327491271881250f136d48066db4b8df2b86ea07307fc2454645cfd0"
+ },
+ "checks": [
+  {
+   "id": "spike_count",
+   "state": "FAIL",
+   "evidence": "six, counted by eye in a 3x crop of the shoulder (previews/armor_set_draw06_spikes_1200.png): six tips in a row along the top of the near guard, and each one now sits on its own round rivet boss on the guard's rim. The mechanism in the sentence landed exactly as written; the number did not follow it"
+  },
+  {
+   "id": "spike_mechanism",
+   "state": "PASS",
+   "evidence": "every spike grows out of a round mount on the guard's own rim, thick at the base, none floating, none on the far shoulder in a way that reads as a separate guard"
+  },
+  {
+   "id": "everything_else",
+   "state": "DRIFTED",
+   "evidence": "Muse reported the camera, head, hip and legs as held, and they read as held in kind, but the paint is not revision 6's paint: the hand is now gloved black where draw 05 had a bare hand, the hair silhouette is taller and spikier, the build is slimmer, and the near pauldron is smaller and flatter than draw 05's layered guard. Adding a rivet row to the shoulder made the model repaint that whole region and take the rest of the figure with it"
+  }
+ ],
+ "verdict": "COUNT STILL NOT HELD, AND THE DRAW IS NO LONGER DRAW 05. Six spikes under a rivet-bound clause, after four under restored quantity wording and five under quantity wording. Three different ways of writing it have produced three different counts, so the sentence is not what sets the count; revision 4's four reads as variance rather than as a wording that worked. The one thing the new clause did control is how the spikes attach, and that control cost the pauldron's shape and the rest of the paint",
+ "cutting_source": {
+  "for_head_camera_hip_and_legs": "draw 05 remains the only settled paint: true profile, hip girdle, three leg pieces, bare hand, and the one draw this lane would cut",
+  "for_spikes": "no draw in six has four on a settled body; draw 03 has four and a bowed head",
+  "note": "not cutting. A body sheet cut now would either carry a wrong count or splice a guard from a different paint into draw 05's head and collar"
+ },
+ "balance": {
+  "free_weekly_pct_used": 0,
+  "additional_pct_used": 5,
+  "additional_left": "2.8B",
+  "instrument": "Muse's own balance side chat, read at 23:19 before this draw",
+  "note": "free weekly untouched; the paid pool was not opened"
+ },
+ "next": "the count is not a prompt problem. Two routes that do not ask a full-body draw to hold it: draw the spiked pauldron as its own asset on white from his reference image, the route that fixed the weapons and the same move that fixed the waist, and let the body sheet carry a plain guard; or cut draw 05 as the body and treat the pauldron as a separate layer. Both are main's call"
+}
