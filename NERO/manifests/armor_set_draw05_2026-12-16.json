@@ -1,0 +1,73 @@
+{
+ "schema": "nero.armor_set_draw/v1",
+ "family": "shadow_hunter",
+ "slot": "set",
+ "tier": 1,
+ "draw": "05",
+ "drawn_at": "2026-12-16T23:12:00+02:00",
+ "route": "muse.ai main chat thread, config-h saving browser, one send on a fresh page load, prompt filled as one line",
+ "authority": "main 2026-12-16 23:03: revision 6 written and committed, one draw, judge the spikes and the hip only; if both pass cut the body sheet, if one fails say which and why before spending another draw",
+ "prompt": {
+  "file": "NERO/prompts/forms/armor_set_full_figure_v05.txt",
+  "revision": 6,
+  "chars_sent": 6304,
+  "composer_readback": "6304 characters before send",
+  "changes_from_revision_5": [
+   "the shoulder-spike clause restored byte for byte from revision 4",
+   "the waist piece replaced by a plated hip girdle, in main's words",
+   "the words strips, cloth, wrap and skirt removed from the whole file, including the header notes and the trade note",
+   "the camera block and the head sentences byte for byte from revision 5"
+  ]
+ },
+ "delivered": {
+  "file_webp": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw05.webp",
+  "file_png": "NERO/raws/armor/shadow_hunter/t1/set_t1_master_draw05.png",
+  "bytes": 226056,
+  "px": [
+   1152,
+   2048
+  ],
+  "sha256": "a4ebdede020babc31c7d56d75d0219aee20a181b581e6e5e4eec67a7fb72c0da"
+ },
+ "checks": [
+  {
+   "id": "head_level_and_profile",
+   "state": "PASS",
+   "evidence": "true profile held from revision 5: the face's outline runs against the flat background from brow to chin, the nose and the chin break that outline, the ear sits centred in the head mass, the hair is swept back and nothing crosses the face. One fringe point crosses the forehead but does not break the silhouette"
+  },
+  {
+   "id": "both_shoulders_visible",
+   "state": "PASS",
+   "evidence": "straight profile, only the near shoulder reads, far shoulder hidden behind it, no back and no chest turn"
+  },
+  {
+   "id": "spike_count",
+   "state": "FAIL",
+   "evidence": "FIVE spikes on the near shoulder guard, counted by eye in a 3x crop of the shoulder (previews/armor_set_draw05_spikes_1200.png): five distinct tips growing from the guard's rim, left to right along the top of the pauldron. Restoring revision 4's sentence word for word did not restore revision 4's count, so the count is carried by the draw and not by that sentence"
+  },
+  {
+   "id": "three_leg_pieces",
+   "state": "PASS",
+   "evidence": "thigh plate, shin plate and laced boot read as three pieces with a break at the knee and at the ankle"
+  },
+  {
+   "id": "hip_girdle",
+   "state": "PASS",
+   "evidence": "smooth plated bands over the hip closing the cuirass at the waist; the thigh plate's top edge is visible below them with a hard red-lined edge; nothing hangs over that edge; no ragged edge anywhere below the waist, front or back. First draw in five where the waist is not a hanging piece"
+  }
+ ],
+ "verdict": "WAIST SOLVED, SPIKES NOT. Revision 6 got the architecture right: the plated hip girdle closed the waist in one draw after four prompts that all produced a hanging piece, so the noun was the cause and not the wording. The head, the camera, the hip and the leg breaks now sit in one draw together. The spike count is the single named failure left standing: five, not four, and it survived the sentence that produced four in revision 4",
+ "cutting_source": {
+  "for_head_camera_and_hip": "draw 05 is now the reference: first draw with a true profile, the hip girdle and the three leg pieces together",
+  "for_spikes": "draw 03 is still the only draw with four, and it has a bowed head",
+  "note": "a cut cannot take the head from draw 05 and the near shoulder guard from draw 03: the guard, the collar and the neck are one continuous region and the two draws carry different head angles, so the seam would not close"
+ },
+ "balance": {
+  "free_weekly_pct_used": 0,
+  "additional_pct_used": 8,
+  "additional_left": "1.8B",
+  "instrument": "Muse's own balance side chat, last read 2026-12-16 before this draw",
+  "note": "not re-read after this draw; the panel reports whole points and one image sits below its resolution"
+ },
+ "next": "the spike count is the last fault. Two levers, neither spent: say the count as a position on the guard (one at each corner of the near guard's rim and one between them, which is four by construction) instead of as a quantity, or accept five and re-author the armour as five, which changes the library's spec and is main's call, not this lane's"
+}
