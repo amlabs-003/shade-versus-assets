@@ -51,11 +51,11 @@ def label(im, text, sz=18):
     return im
 
 
-def panel(slots):
+def panel(slots, comp=COMP):
     fig = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
     fig.alpha_composite(Image.open(BODY).convert("RGBA"))
     for s in slots:
-        p = os.path.join(COMP, "%s_v01.png" % s)
+        p = os.path.join(comp, "%s_v01.png" % s)
         if os.path.exists(p):
             fig.alpha_composite(Image.open(p).convert("RGBA"))
     g = Image.new("RGBA", (CANVAS, CANVAS), GROUND)
@@ -66,14 +66,17 @@ def panel(slots):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(N, "previews", "armor_fit_shadow_hunter_t1"))
+    ap.add_argument("--pieces", default=COMP,
+                    help="directory of <slot>_v01.png pieces to composite; the default is the fitted set, and a cut "
+                         "set (NERO/tools/cut_painted_set.py --out-dir) is already in the rig frame so it sheets as is")
     a = ap.parse_args()
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
 
     big, small = [], []
     for name, slots in PANELS:
-        p = panel(slots).crop(WINDOW)
+        p = panel(slots, a.pieces).crop(WINDOW)
         big.append(label(p, name))
-        sc = panel(slots).resize((SPRITE_H, SPRITE_H), Image.LANCZOS)
+        sc = panel(slots, a.pieces).resize((SPRITE_H, SPRITE_H), Image.LANCZOS)
         w = tuple(int(v * SPRITE_H / FIG_H) for v in WINDOW)
         small.append(label(sc.crop(w).resize(((w[2] - w[0]) * 4, (w[3] - w[1]) * 4), Image.NEAREST), name, 20))
 
@@ -90,11 +93,11 @@ def main():
 
     # one crop per placed piece, the body plus that piece alone
     crops = 0
-    for f in sorted(os.listdir(COMP)):
+    for f in sorted(os.listdir(a.pieces)):
         if not f.endswith("_v01.png"):
             continue
         slot = f[:-8]
-        c = panel([slot]).crop(WINDOW)
+        c = panel([slot], a.pieces).crop(WINDOW)
         c = c.resize((c.width * 3, c.height * 3), Image.LANCZOS)
         out = a.out + "_crop_" + slot + ".png"
         label(c, slot, 26).save(out)

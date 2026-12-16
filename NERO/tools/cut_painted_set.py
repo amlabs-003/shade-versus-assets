@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 N = os.path.join(ROOT, "NERO")
 sys.path.insert(0, HERE)
+from scipy import ndimage                    # noqa: E402
 import matte_sheet as MS                     # noqa: E402
 import prep_armor_component as P             # noqa: E402
 import piece_geometry_read as G              # noqa: E402
@@ -42,15 +43,47 @@ BODY = os.path.join(N, "base", "body", "nero_body_base_side_v01.png")
 COMP = os.path.join(N, "armor", "shadow_hunter", "t1", "components")
 SPEC = os.path.join(N, "manifests", "armor_fit_spec.json")
 ALPHA = 24
+WHITE_GROUND_MIN = 200      # a border this bright is the animation route's white ground
+GROUND_DIST = 12            # max-channel distance from the border colour that still counts as ground
+
+
+def key_border_colour(rgb):
+    """Alpha from a ground that is not white.
+
+    The armour set brief asks for a flat neutral mid-dark grey ground, and matte_sheet.matte keys near-white only: on a
+    grey ground it keys nothing, every pixel stays figure, and the figure box becomes the whole canvas, which puts the
+    crown on row 0 and the sole on the last row and scales the whole cut wrong. So the ground colour is read off the
+    frame's own border and the figure is everything further than GROUND_DIST from it; the largest connected component is
+    kept so compression speckle cannot stretch the box. On the first set master the separation is flat from 8 to 24, so
+    12 is not a tuned number, it is the middle of a plateau.
+    """
+    ring = np.concatenate([rgb[0:8].reshape(-1, 3), rgb[-8:].reshape(-1, 3),
+                           rgb[:, 0:8].reshape(-1, 3), rgb[:, -8:].reshape(-1, 3)])
+    bg = np.median(ring, axis=0)
+    d = np.abs(rgb.astype(float) - bg).max(axis=2)
+    fig = d > GROUND_DIST
+    lab, n = ndimage.label(fig)
+    if not n:
+        raise SystemExit("cut_painted_set: the border colour key found no figure")
+    sizes = ndimage.sum(fig, lab, index=range(1, n + 1))
+    fig = lab == (int(np.argmax(sizes)) + 1)
+    alpha = np.where(fig, 255, 0).astype(np.uint8)
+    return (np.dstack([rgb.astype(np.uint8), alpha]),
+            dict(alpha="border-colour key", ground_rgb=[int(v) for v in bg], ground_dist=GROUND_DIST,
+                 figure_px=int(fig.sum())))
 
 
 def load_figure(path):
-    """The painted figure as RGBA on transparency: alpha if the file has it, otherwise the tree's own matte."""
+    """The painted figure as RGBA on transparency: alpha if the file has it, otherwise the ground keyed off its border."""
     im = Image.open(path).convert("RGBA")
     a = np.asarray(im)
     if (a[..., 3] < 250).any():                       # already carries alpha
         return a, {"alpha": "as delivered"}
     rgb = MS.load_ground(path)
+    ring = np.concatenate([rgb[0:8].reshape(-1, 3), rgb[-8:].reshape(-1, 3),
+                           rgb[:, 0:8].reshape(-1, 3), rgb[:, -8:].reshape(-1, 3)])
+    if float(np.median(ring)) < WHITE_GROUND_MIN:     # not a white ground: key the border colour
+        return key_border_colour(rgb)
     rep = {}
     out = MS.matte(rgb, rep)
     return out, {"alpha": "matte_sheet.matte", "feathered_px": rep.get("feathered_px"), "rim_px": rep.get("rim_px")}
